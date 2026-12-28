@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "cardanjoint": {
+      "at": {
+        "shafts": "Tres ejes uno tras otro, unidos por dos juntas cardán. Cada junta consta de dos horquillas y una cruceta entre ellas. Así un eje puede unirse en ángulo al siguiente y aun así hacerlo girar. En los camiones, por ejemplo, estos árboles cardán llevan el giro de la caja de cambios al eje motriz.",
+        "watch": "El primer eje, el de entrada, gira de manera del todo uniforme. Mire el del medio: dos veces por vuelta se adelanta y dos veces se retrasa. ¿Y el último, el de salida?"
+      },
+      "shafts": {
+        "drive": "Entrada",
+        "middle": "Medio",
+        "last": "Salida"
+      },
+      "view_shafts": "Tres ejes con dos juntas cardán y, debajo, para cada eje una aguja con su velocidad en este instante",
+      "view_speed": "La velocidad de los tres ejes durante una vuelta del eje de entrada",
+      "view_lead": "Cuánto adelanta o retrasa cada una de las dos juntas a su eje, durante una vuelta",
+      "chart": {
+        "axes": "Ángulo girado por la entrada",
+        "caption": "Con qué rapidez gira cada eje comparado con el de entrada, durante una vuelta de este; 1,0× significa igual de rápido. La línea vertical es este instante."
+      },
+      "trick": {
+        "first": "1.ª junta",
+        "second": "2.ª junta",
+        "both": "ambas",
+        "caption": "Cuánto adelanta (arriba) o retrasa (abajo) cada junta a su eje cuando ambas forman un ángulo de 40°. Juntas dan cero."
+      },
+      "play": {
+        "title": "Girar de manera uniforme",
+        "hint": "Compare cada aguja con la discontinua, que gira de manera uniforme. Enderece luego una junta o gire entre sí las horquillas del eje del medio.",
+        "caption": "Arriba, los tres ejes vistos en oblicuo, con una aguja en cada uno y las crucetas en las juntas. Abajo, las mismas agujas vistas a lo largo del eje; en línea discontinua, dónde estarían con un giro uniforme. Una vuelta dura aquí {{seconds}} s, mucho más que a la velocidad elegida.",
+        "starts": {
+          "pair": "Ambas iguales",
+          "single": "Solo una en ángulo",
+          "crossed": "Horquillas giradas",
+          "unequal": "Ángulos desiguales"
+        },
+        "first_deg": "Ángulo en la primera junta",
+        "first_deg_hint": "A 0°, el eje de entrada y el del medio están en línea recta",
+        "second_deg": "Ángulo en la segunda junta",
+        "second_deg_hint": "Se dobla hacia atrás: si ambos son iguales, la salida queda paralela a la entrada",
+        "twist_deg": "Horquillas del medio giradas",
+        "twist_deg_hint": "A 0°, las dos horquillas del eje del medio están alineadas",
+        "rpm": "Velocidad del eje de entrada",
+        "rpm_hint": "Vueltas por minuto, abreviado 1/min. El dibujo va siempre igual de lento",
+        "middle_low": "Medio, lo más lento",
+        "middle_high": "Medio, lo más rápido",
+        "last_low": "Salida, lo más lento",
+        "last_high": "Salida, lo más rápido",
+        "middle_lead_deg": "Medio, adelanto y retraso",
+        "last_lead_deg": "Salida, adelanto y retraso",
+        "like_deg": "Como una sola junta de",
+        "middle_rad_s2": "Medio, aceleración máxima",
+        "status": {
+          "middle_even": "El eje del medio gira de manera uniforme a {{rpm}} 1/min.",
+          "middle_nearly": "El eje del medio gira casi de manera uniforme a {{rpm}} 1/min.",
+          "middle_varies": "El eje del medio oscila dos veces por vuelta entre {{low}} y {{high}} 1/min.",
+          "last_even": "La salida gira de manera uniforme a {{rpm}} 1/min.",
+          "last_nearly": "La salida gira casi de manera uniforme a {{rpm}} 1/min.",
+          "last_varies": "La salida oscila entre {{low}} y {{high}} 1/min, como tras una sola junta con un ángulo de {{like}}°."
+        }
+      },
+      "sweet": {
+        "answer": "Porque la segunda junta quita los tirones de la primera. Tras una junta cardán en ángulo, el eje no gira de manera uniforme: a 40° se adelanta hasta 7,6° y luego se retrasa otro tanto. La segunda junta comete el mismo error, pero desfasado un cuarto de vuelta. Donde la primera adelanta el eje, la segunda le quita exactamente lo mismo.",
+        "set": "Eso solo funciona si se cumplen dos cosas: ángulos iguales y las dos horquillas del eje del medio alineadas. Si están giradas 90°, los errores se suman: con dos veces 40°, la salida oscila entre 587 y 1704 1/min en vez de 1000 constantes. También los ángulos desiguales se pagan. 40° y 30° no actúan como un resto de 10°, sino como una sola junta de 27,8°.",
+        "parallel": "Los ángulos iguales salen solos si la entrada y la salida están paralelas. Por eso el eje de un vehículo puede subir y bajar con la suspensión: ambos ángulos cambian igual mientras los ejes sigan paralelos.",
+        "still": "El eje del medio sigue dando tirones, aunque en la salida no se note. A 40° y 1000 1/min se acelera hasta 6319 rad/s², y al triple de velocidad, nueve veces más. Eso carga los cojinetes. En las ruedas delanteras que dirigen y traccionan, ni siquiera la segunda junta ayuda: al girar la dirección, la rueda deja de estar paralela a la entrada y los ángulos se vuelven desiguales. Por eso se usan allí juntas que giran de manera uniforme por sí solas.",
+        "to_sundial": "Hooke reconoció que el eje tras una junta gira de manera tan desigual como avanza la sombra por un reloj de sol. Para un reloj de sol horizontal a 47,5° norte, la junta debería formar un ángulo de 42,5°. Otro reloj de sol:",
+        "to_gears": "También los engranajes dan tirones si sus dientes tienen la forma equivocada:",
+        "to_differential": "Donde termina el árbol cardán, el giro se reparte entre dos ruedas:"
+      },
+      "model": {
+        "cross": "La cruceta tiene dos brazos, siempre en ángulo recto. Uno está en la horquilla del eje que impulsa y el otro en la del impulsado. Cada brazo gira en un plano perpendicular a su eje. Si los ejes forman un ángulo, también lo forman esos planos, y pasos iguales en uno son desiguales en el otro.",
+        "angles": "Como los brazos siguen en ángulo recto, los dos ángulos de giro se relacionan así. Se cuentan desde la posición en que la horquilla que impulsa está en el plano que forman los dos ejes.",
+        "speeds": "De ahí se sigue con qué rapidez gira el eje impulsado comparado con el que impulsa. Es más rápido cuando la horquilla que impulsa está en el plano de los dos ejes y más lento un cuarto de vuelta después. Ambas cosas ocurren dos veces por vuelta.",
+        "numbers": "A 40° y 1000 1/min, el eje del medio oscila entre 766 y 1305 1/min, unas 33 veces por segundo. Los 40° son tan grandes aquí para que se vea. A 10° son solo de 985 a 1015 1/min.",
+        "together": "Dos juntas seguidas impulsan la salida como lo haría una sola con el ángulo βₑ. Caso (a): las horquillas del eje del medio están alineadas; β₁ es aquí el ángulo mayor. Caso (b): están giradas 90°. En (a), con ángulos iguales, βₑ es cero y la salida gira de manera uniforme.",
+        "history": "La junta cardán se conocía desde hacía tiempo, y se suponía que el eje de detrás giraba exactamente como el de delante. Robert Hooke lo midió en el siglo XVII y halló la oscilación, como describió Allan Mills en 2007. En 1683 Hooke propuso dos juntas con un eje entre ellas."
+      },
+      "computed": {
+        "chain": "Para cada instante, la página calcula el ángulo tras la primera junta y lo introduce en la segunda. Si las horquillas del eje del medio están alineadas, la segunda junta empieza desfasada un cuarto de vuelta. No se aproxima nada; cada magnitud tiene su fórmula.",
+        "spread": "Hasta aquí oscila la salida: entre e⁻ˣ veces y eˣ veces la velocidad de la entrada. Con ángulos iguales y horquillas alineadas, x es cero. Esta fórmula se ha deducido aquí; no se halló una fuente para ella.",
+        "jolt": "Con esta fuerza se acelera (más) y se frena (menos) el eje tras la primera junta. La velocidad de la entrada cuenta al cuadrado.",
+        "left_out": "No se tienen en cuenta el rozamiento, la holgura, la masa de los ejes ni que se retuercen. En el modelo, la entrada gira siempre de manera uniforme; en una máquina, los tirones actúan sobre ella. El dibujo muestra la salida doblada hacia atrás. Si siguiera doblándose en el mismo plano, giraría igual."
+      },
+      "symbols": {
+        "theta": "ángulo de la horquilla que impulsa, desde el plano de los dos ejes",
+        "phi": "ángulo girado por el eje impulsado",
+        "beta": "ángulo entre los dos ejes",
+        "omega1": "velocidad angular del eje que impulsa",
+        "alpha": "aceleración angular del eje impulsado",
+        "omega2": "velocidad angular del eje impulsado",
+        "beta1": "ángulo en la primera junta",
+        "beta2": "ángulo en la segunda junta",
+        "betae": "ángulo de la junta única que actúa igual",
+        "x": "medida de la oscilación de la salida",
+        "c1": "coseno del primer ángulo",
+        "c2": "coseno del segundo ángulo",
+        "delta": "giro entre las horquillas del eje del medio",
+        "A": "parte de las horquillas giradas",
+        "B": "parte de los ángulos desiguales"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cardanjoint_theta": "ángulo de la horquilla que impulsa, desde el plano de los dos ejes",
+        "cardanjoint_phi": "ángulo girado por el eje impulsado",
+        "cardanjoint_beta": "ángulo entre los dos ejes",
+        "cardanjoint_omega1": "velocidad angular del eje que impulsa",
+        "cardanjoint_alpha": "aceleración angular del eje impulsado",
+        "cardanjoint_n1": "velocidad de la entrada",
+        "cardanjoint_nmax": "velocidad máxima tras las juntas",
+        "cardanjoint_n3": "velocidad de la salida",
+        "cardanjoint_q": "oscilación total, dividida por la velocidad de la entrada"
+      },
+      "cases": {
+        "cardanjoint": {
+          "faster": {
+            "title": "Una junta a 25°: 110,34 en vez de 100",
+            "setting": "Solo la primera junta en ángulo, 25°; 100 1/min.",
+            "reads": "La velocidad máxima es la de la entrada dividida por el coseno del ángulo.",
+            "why": "Comprueba la oscilación tras una junta con un ejemplo resuelto."
+          },
+          "permitted": {
+            "title": "Se permite ± 6 %: como mucho 19,64°",
+            "setting": "Solo la primera junta en ángulo, 19,64° (se muestra 20°); 500 1/min.",
+            "reads": "Los apuntes toman ± 6 % como una oscilación total del 12 % y hallan 19,64°.",
+            "why": "Comprueba la oscilación total, de la velocidad mínima a la máxima. El ángulo está redondeado en los apuntes; por eso se permite un 0,2 %."
+          },
+          "flywheel": {
+            "title": "La aceleración máxima: 3080 rad/s²",
+            "setting": "Ambas juntas a 20°, horquillas alineadas; 1500 1/min. Se compara el eje del medio.",
+            "reads": "Los apuntes hallan la posición de aceleración máxima y en ella 3080,29 rad/s².",
+            "why": "Comprueba los tirones del eje del medio. Los apuntes calculan con 157 rad/s redondeados; por eso se permite un 0,2 %."
+          },
+          "double": {
+            "title": "Dos juntas iguales: otra vez 1500 1/min",
+            "setting": "Ambas juntas a 20°, horquillas alineadas; 1500 1/min.",
+            "reads": "Con ángulos iguales y las horquillas bien colocadas, el último eje gira tan rápido como el primero.",
+            "why": "Comprueba la respuesta a la pregunta de esta página: incluso la velocidad máxima de la salida es la de la entrada."
+          },
+          "crossed": {
+            "title": "Horquillas giradas: el doble de rápido",
+            "setting": "Ambas juntas a 45°, horquillas giradas 90°; 1000 1/min.",
+            "reads": "Tras una sola junta de 60°, el eje llega a ser el doble de rápido que la entrada.",
+            "why": "Comprueba que dos juntas mal colocadas se refuerzan, y el cálculo con una sola junta en su lugar.",
+            "step": "Giradas 90°, ambas juntas son más rápidas en el mismo instante: 1/cos 45° por 1/cos 45° es 2. Eso es 1/cos 60°, lo mismo que con una junta de 60°."
+          },
+          "lead": {
+            "title": "Cuánto se adelanta el eje del medio: 7,6°",
+            "setting": "Ambas juntas a 40°, horquillas alineadas; 1000 1/min.",
+            "reads": "Stachel: la tangente del ángulo de giro tras la junta es la del ángulo de antes, dividida por el coseno del ángulo de la junta.",
+            "why": "Comprueba el ángulo que se ve en las agujas, no solo la velocidad.",
+            "step": "El eje va más adelantado cuando gira justo tan rápido como la entrada. Entonces tan θ es la raíz de cos β, y θ y φ suman 90°. El adelanto es, pues, 90° menos dos veces θ."
+          }
+        }
+      }
+    }
+  }
+}

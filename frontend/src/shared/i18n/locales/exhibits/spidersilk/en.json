@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spidersilk": {
+      "at": {
+        "web": "An insect flies right into an orb web. On the left you see the web from the front, on the right from the side. The coloured thread is the one it strikes: one of those that run like spokes from the middle to the rim.",
+        "thread": "The spoke thread stretches until the insect stands still, then pulls it back. The bar below shows where the energy is: in the motion, in the stretched thread or in heat.",
+        "real": "Make the insect heavier or faster until the thread tears. A real web has more to offer than this one thread: the threads beside it, a frame that gives, the sticky capture spiral and the air."
+      },
+      "view_scene": "Orb web from the front and from the side; an insect stretches the spoke thread it strikes; below, a bar with the energy",
+      "view_chart": "Stress in the thread over its stretch, on the way out and on the way back",
+      "view_trick": "How far the insect swings over time, in spider silk and in a thread as springy as rubber",
+      "scene": {
+        "motion": "motion",
+        "stretch": "stretch",
+        "heat": "heat"
+      },
+      "chart": {
+        "up": "stress (MPa)",
+        "across": "stretch (%)",
+        "caption": "The dot is the thread. Solid: the way out, up to the tear (cross); dashed: the way back of the first pull. The area between them the thread keeps as heat; if it tears, that is the whole area."
+      },
+      "trick": {
+        "up": "out of the web (cm)",
+        "across": "time (s)",
+        "silk": "spider silk",
+        "rubber": "springy as rubber",
+        "caption": "The same insect in two threads that pull equally hard on the way out. One keeps half the energy of each pull as heat, the other only 5%."
+      },
+      "play": {
+        "title": "An insect flies into the web",
+        "hint": "“Fly” sends the insect into the web, in slow motion. Then change its mass, its speed or the thread, and send it off again.",
+        "fly": "Fly",
+        "caption": "Left, the web from the front, its spiral with fewer turns than a real one. Right, the struck spoke thread from the side, to scale, the frame at the top and the hub at the bottom; the insect is drawn larger.",
+        "places": {
+          "start": "As at the start",
+          "heavy": "Heavy insect",
+          "two": "Heavy, two threads",
+          "rubber": "Springy as rubber"
+        },
+        "mass_mg": "Insect’s mass",
+        "mass_mg_hint": "insects that researchers caught beside orb webs weighed 91 mg on average",
+        "speed_m_s": "Speed",
+        "speed_m_s_hint": "the same insects flew at 1.3 m/s on average",
+        "threads": "Spoke threads struck",
+        "threads_hint": "a large insect, or one near the middle, strikes several",
+        "diameter_um": "Thickness of the thread",
+        "diameter_um_hint": "a micrometre is a thousandth of a millimetre",
+        "loss_pct": "Share that turns to heat",
+        "loss_pct_hint": "spider silk up to 70%, rubber less than 5% a pull",
+        "energy": "Insect’s energy",
+        "capacity": "Tears only at",
+        "needed": "Threads it takes",
+        "reach": "How far the web gives",
+        "strain": "Stretch of the thread",
+        "stop": "Time to a standstill",
+        "stop_torn": "Time to the tear",
+        "force": "Greatest force on the insect",
+        "weights": "That force, times its weight",
+        "after": "Speed swinging back",
+        "after_torn": "Speed after the tear",
+        "status": {
+          "ready": "The insect brings {{energy}} µJ. Tearing takes {{capacity}} µJ.",
+          "coming": "The insect flies towards the web at {{v}} m/s.",
+          "out": "{{cm}} cm, {{v}} m/s: the thread stretches and brakes the insect.",
+          "back": "{{cm}} cm, {{v}} m/s: the thread pulls the insect back but does not return everything. Heat so far: {{heat}}%.",
+          "through": "{{cm}} cm, {{v}} m/s: the insect sticks, swings through and stretches the thread anew. Heat so far: {{heat}}%.",
+          "torn": "Torn after {{most}} cm. The insect flies on at {{v}} m/s. Threads needed to hold it: {{needed}}.",
+          "caught": "Caught. After {{pulls}} pulls, at most a hundredth of the energy is left. At its farthest the web gave {{most}} cm."
+        }
+      },
+      "model": {
+        "intro": "In the model the insect strikes one spoke thread in its middle, at right angles to the web. The thread is held at the hub and at the frame. The insect pulls it out into a V, and the farther it gets, the harder the thread pulls back.",
+        "energy": "The insect stands still once the thread has taken up all its energy of motion. How much the thread takes up is the area under its curve in the chart.",
+        "strain": "This is how much the thread is stretched when the insect has pulled it out of the web by y. Even in the web at rest it is slightly taut.",
+        "force": "Both halves of the thread pull the insect back, each at a slant. At first they pull almost entirely sideways and hardly brake; as the insect gets farther out, the force grows quickly.",
+        "numbers": "At the start an insect of 91 mg at 2 m/s brings an energy of 182 µJ. The thread stretches by 19.4% and gives 5.9 cm. After 38 ms the insect stands still. The force stays small: 13.7 mN at most, about 15 times its weight.",
+        "silk": "Then the thread pulls the insect back. A spring or a rubber band would return almost everything, and the insect would fly out almost as fast as it came. Spider silk keeps a large part as heat.",
+        "back": "This is how fast the insect swings back through the web. If the thread keeps half, it is 1.41 instead of 2 m/s.",
+        "glue": "So it is swung back after all, only more weakly. The glue does the rest: it holds the insect on the web, and every further pull again costs half. After 7 pulls at most a hundredth is left; with a thread that keeps only 5%, not until 90.",
+        "tear": "An insect of 300 mg brings 600 µJ; in the model the thread takes only 371 µJ. It tears when the web has given 7.1 cm, and the insect flies on at 1.24 m/s. Two threads together hold it.",
+        "whole": "The rest of the web stays whole. In a computation with a complete web, the damage was confined to the thread that was pulled, and trials on a garden spider’s web confirmed it. With up to a tenth of the threads missing, the web bore almost the same."
+      },
+      "computed": {
+        "curve": "The silk’s curve in three pieces: stiff up to a stretch of 2%, then soft and ever stiffer up to 17%, then steep until it tears at 27%. Researchers fitted it to pulling tests on the silk of the garden spider.",
+        "motion": "Above, the way out; below, the way back: there the thread pulls more weakly at the same stretch, by just the share that turns to heat.",
+        "steps": "The farthest point follows from the energy alone, found by halving. The time is added up from 48 pieces for each pull; on the way back it passes more slowly, as the force is smaller.",
+        "chosen": "The web is put together from two species: the silk’s curve is the garden spider’s, the thread’s length (18.3 cm) and its tension at rest are those of another orb weaver, Argiope radon. The 50% of heat is what researchers assumed for all webs in their reckoning; up to 70% has been measured.",
+        "left_out": "Left out: the threads beside it, which help, and the give of frame and hub; the capture spiral and the air, which by the measurements rarely contribute more than 30% and 10%; that a thread once stretched hard stays longer and softer; the insect’s weight and struggling. The glue always holds here."
+      },
+      "sweet": {
+        "answer": "Because the silk returns only part of the energy. It stretches far, brakes the insect over several centimetres and, in the model, turns half its energy into heat with every pull. So the insect swings back more weakly each time, and all the while the glue holds it in the web.",
+        "why": "Strong and stretchy at once: only both together swallow a lot of energy. A strong but rigid thread would be under great force after a short way; a soft one would offer too little resistance.",
+        "one": "The work is done by the spoke threads, not by the sticky spiral. If one tears, the web is short of that one thread only and goes on catching.",
+        "eggcatch": "Here, too, a long way to stop helps against a great force:",
+        "shockabsorber": "A car, too, needs something that turns swinging into heat:",
+        "rubber": "The thread that returns almost everything:"
+      },
+      "symbols": {
+        "m": "mass of the insect",
+        "v": "speed at the impact",
+        "n": "number of threads struck",
+        "V": "volume of one thread",
+        "w": "work per cubic metre of silk up to this stretch",
+        "epsilon": "stretch of the thread, as a share of its length",
+        "epsilon0": "stretch in the web at rest",
+        "y": "how far the insect is out of the web",
+        "a": "half the length of the thread",
+        "F": "force on the insect",
+        "A": "cross-section of one thread",
+        "sigma": "stress in the thread",
+        "v1": "speed swinging back",
+        "H": "share that turns to heat",
+        "sigma_n": "stress in the first, second and third piece",
+        "x": "stretch beyond 0.02",
+        "z": "stretch beyond 0.17"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spidersilk": {
+          "strength": {
+            "title": "The thread tears at 1200 MPa",
+            "setting": "The silk of the start, stretched to its tear at 27%.",
+            "reads": "Cranford and others give 1200 MPa for the stress at which the garden spider’s silk breaks, and all values of the curve.",
+            "why": "Checks that the three pieces of the curve join properly and end in the right place. A ten-thousandth is allowed, as the printed values are rounded."
+          },
+          "toughness": {
+            "title": "Up to the tear the silk takes up 168 MJ/m³",
+            "setting": "The silk of the start, stretched to its tear at 27%.",
+            "reads": "Agnarsson and others give about 150 MJ/m³ for spider silk of this kind, more than steel and Kevlar.",
+            "why": "Checks the area under the curve, from which all else follows. The value compared is rounded and holds for spiders in general, not for this silk; 15% is allowed."
+          },
+          "impact": {
+            "title": "A heavy insect brings 1500 µJ",
+            "setting": "750 mg at 2 m/s, the largest insect in the researchers’ computation.",
+            "reads": "Harmer and others: masses of 50 to 750 mg at 2 m/s correspond to energies of 100 to 1500 µJ.",
+            "why": "Checks the energy and its units, from milligrams to microjoules. 10⁻⁹ is allowed."
+          },
+          "reach": {
+            "title": "The thread gives 5.9 cm",
+            "setting": "The values of the start: 91 mg, 2 m/s, one thread.",
+            "reads": "Cranford and others: the silk’s curve. Harmer and others: the spoke threads absorb most of the energy.",
+            "why": "Checks the search for the farthest point in a second way, from the force instead of the area. A millionth is allowed, the error of the small steps.",
+            "step": "The force of the thread’s two halves is worked out anew every hundredth of a millimetre and multiplied by the step. The insect stands still where the sum reaches its 182 µJ: at 5.9 cm."
+          },
+          "back": {
+            "title": "Back at 1.41 instead of 2 m/s",
+            "setting": "The values of the start; the silk keeps half the energy.",
+            "reads": "Sensenig and others reckoned for all webs with a share of 0.5 that is lost in the thread.",
+            "why": "Checks that more is left of the speed than of the energy. 10⁻⁹ is allowed.",
+            "step": "Half the energy is left. It grows with the square of the speed, so the square root of a half is left of the speed: 2 · √0.5 = 1.41 m/s."
+          },
+          "rubber": {
+            "title": "Like rubber: 90 pulls instead of 7",
+            "setting": "The same insect; the thread keeps only 5% of each pull.",
+            "reads": "Sensenig and others: rubber loses less than 5% of the energy in a cycle.",
+            "why": "Checks that every pull costs the same share. A whole number is compared.",
+            "step": "After k pulls the share 0.95 to the power k is left. It falls below a hundredth once k is greater than ln 0.01 / ln 0.95 = 89.8, so after 90 pulls."
+          }
+        }
+      },
+      "symbols": {
+        "spidersilk_epsilon": "stretch of the thread, as a share of its length",
+        "spidersilk_m": "mass of the insect",
+        "spidersilk_v": "speed at the impact",
+        "spidersilk_H": "share that turns to heat",
+        "spidersilk_sigma": "stress in the thread",
+        "spidersilk_w": "work per cubic metre of silk up to the tear",
+        "spidersilk_E": "energy of the insect’s motion",
+        "spidersilk_y": "way to the standstill",
+        "spidersilk_y1": "place on the way out, from 0 to y",
+        "spidersilk_F": "force of the stretched threads on the insect",
+        "spidersilk_v1": "speed swinging back",
+        "spidersilk_k": "number of pulls until a hundredth is left"
+      }
+    }
+  }
+}

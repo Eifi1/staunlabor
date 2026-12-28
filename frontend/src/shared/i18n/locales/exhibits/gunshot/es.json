@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gunshot": {
+      "at": {
+        "shot": "Un disparo de fusil visto desde arriba. A la izquierda está el arma; a la derecha, junto a la trayectoria, un micrófono. Una bala de fusil suele volar más rápido que el sonido. Por eso hay dos ruidos: el estampido del arma en la boca del cañón y el chasquido de la bala, un pequeño estampido sónico que arrastra por toda su trayectoria.",
+        "page": "El círculo es el estampido del arma; la cuña detrás de la bala, su propio chasquido. Fíjese en cuál de los dos llega primero al micrófono y después en las líneas discontinuas: muestran de dónde vino cada ruido."
+      },
+      "view_scene": "Un disparo desde arriba: a la izquierda el estampido del arma se extiende en círculo, la bala arrastra una cuña y a la derecha está el micrófono",
+      "view_chart": "Gráfico: las esperas del fogonazo al estampido y del primer ruido al segundo, según la distancia del arma",
+      "view_lead": "Tres barras: cuánto tardan el sonido y la bala en recorrer 100 m, y la ventaja de la bala",
+      "scene": {
+        "mic": "micrófono",
+        "gun": "arma",
+        "crack": "chasquido de la bala",
+        "blast": "estampido del arma"
+      },
+      "chart": {
+        "flash": "Del fogonazo al estampido del arma, en s",
+        "assumed": "Entre los dos ruidos, a {{v}} m/s constantes",
+        "bullet": "Entre los dos ruidos, con esta bala",
+        "axis": "Distancia a lo largo de la trayectoria, en m"
+      },
+      "lead": {
+        "sound": "Sonido: {{ms}} ms para 100 m",
+        "bullet": "Bala a 800 m/s: {{ms}} ms",
+        "lead": "Ventaja: {{ms}} ms"
+      },
+      "play": {
+        "title": "Dos ruidos, un disparo",
+        "hint": "Ponga en marcha el reloj. Aleje después el micrófono y compare el tiempo entre los dos ruidos.",
+        "caption": "Visto desde arriba, distancias y ondas a escala. Las líneas discontinuas llevan al lugar desde donde se emitió cada ruido.",
+        "chart_caption": "Quien ve el fogonazo solo necesita la velocidad del sonido. Quien solo oye los dos ruidos necesita también la velocidad de la bala. Los puntos son su micrófono.",
+        "along_m": "Distancia a lo largo de la trayectoria",
+        "along_m_hint": "Del arma al micrófono, medida en la dirección del disparo.",
+        "beside_m": "Distancia lateral a la trayectoria",
+        "beside_m_hint": "A 0 m la bala pasa muy cerca del micrófono.",
+        "muzzle_m_s": "Velocidad en la boca del cañón",
+        "muzzle_m_s_hint": "A 20 °C, por debajo de 343 m/s la bala es más lenta que el sonido.",
+        "temperature_c": "Temperatura del aire",
+        "temperature_c_hint": "En aire más cálido el sonido es más rápido.",
+        "air": "Aire",
+        "air_brakes": "frena la bala",
+        "air_even": "no frena",
+        "status": {
+          "ready": "Aún no se ha disparado.",
+          "flying": "A los {{s}} s la bala ha recorrido {{m}} m. En el micrófono aún no se oye nada.",
+          "cracked": "A los {{s}} s llegó el chasquido de la bala. El estampido del arma aún está en camino.",
+          "done": "Primero sonó la bala y {{gap}} ms después el arma. Está a {{m}} m.",
+          "done_far": "Primero sonó la bala y {{gap}} ms después el arma. Está a {{m}} m. Aquí la bala ya era más lenta que el sonido, por eso la ventaja apenas crece.",
+          "done_slow": "A los {{s}} s sonó el arma, nada más. Esta bala es más lenta que el sonido y no produce chasquido.",
+          "done_aside": "A los {{s}} s sonó el arma, nada más. El micrófono está demasiado a un lado: el chasquido de la bala no pasa por él."
+        },
+        "tiles": {
+          "gap": "Tiempo entre los dos ruidos",
+          "estimate": "Distancia deducida, suponiendo 800 m/s",
+          "shortcut": "Mal calculado: tiempo por velocidad del sonido",
+          "crack": "Chasquido de la bala a los",
+          "sent": "Se produjo a esta distancia del arma",
+          "apart": "Ángulo entre las direcciones de los ruidos",
+          "cone": "Medio ángulo de la cuña en la boca del cañón",
+          "passing": "Velocidad junto al micrófono",
+          "reach": "Más rápida que el sonido hasta",
+          "none": "sin chasquido de la bala",
+          "slower": "más lenta que el sonido",
+          "all_the_way": "toda la trayectoria"
+        }
+      },
+      "model": {
+        "intro": "Para un micrófono muy cerca de la trayectoria es una carrera: el estampido del arma y la bala salen a la vez, la bala es más rápida y su propio chasquido llega con ella. Con cada metro su ventaja crece lo mismo, mientras mantenga su velocidad.",
+        "gap": "El tiempo entre los ruidos es lo que tarda el sonido menos lo que tarda la bala. A la inversa, del tiempo medido se obtiene la distancia.",
+        "speed": "Con 800 m/s de media y aire a 20 °C, cada segundo entre los ruidos equivale a 601 m. Pero hay que conocer la velocidad: en una grabación de 2024 un perito en audio midió 217 ms. Suponiendo 800 m/s eran 135 m; con 600 m/s habrían sido 182 m y con 900 m/s, 124 m.",
+        "cone_intro": "Si el micrófono está al lado de la trayectoria, el chasquido de la bala aún tiene que llegar hasta él. No sale en todas direcciones, sino en oblicuo hacia delante:",
+        "cone": "Con este ángulo respecto a la trayectoria sale el chasquido de la bala; la cuña que se ve es perpendicular a él. A 840 m/s son 66°, y el medio ángulo de la cuña, 24°.",
+        "aside": "Por eso al lado y detrás del arma solo se oye el arma. A 840 m/s y 20 °C, el chasquido de la bala solo llega a los lugares que, vistos desde el arma, se desvían menos de 66° de la dirección del disparo.",
+        "link_boom": "El mismo estampido, mucho mayor y desde arriba:"
+      },
+      "computed": {
+        "sound_intro": "La velocidad del sonido depende de la temperatura:",
+        "sound": "A 20 °C son 343 m/s.",
+        "brake_intro": "El aire frena la bala. Mientras es bastante más rápida que el sonido, la resistencia crece aproximadamente con la potencia 3/2 de la velocidad. Entonces la raíz de la velocidad disminuye de manera uniforme:",
+        "brake": "Así se obtienen la velocidad y el tiempo de vuelo en cada punto. El número κ procede de una sola bala, que sale a 841 m/s y tras 135 m aún lleva 749,5 m/s. Otras balas se frenan de otro modo.",
+        "first_intro": "De cada punto de la trayectoria sale un trozo de chasquido. El primero que se oye es el que llega antes al micrófono:",
+        "first": "Tiempo de vuelo hasta el punto x más el del sonido desde allí al micrófono, lo más breve posible en total. El ordenador halla el punto dividiendo una y otra vez por la mitad; allí se cumple cos θ = c/v.",
+        "limit": "Con 840 m/s en la boca del cañón, la bala del modelo es tan lenta como el sonido a los 870 m. Junto a la trayectoria, el tiempo entre los ruidos crece hasta allí a 914 ms y luego no cambia. Más lejos ya no revela la distancia. La ley de frenado solo está respaldada hasta 1,2 veces la velocidad del sonido; por eso el último tramo es incierto. Después, la página dibuja la bala a la velocidad del sonido. También dibuja sin frenar una bala que ya sale más lenta que el sonido; para lo que se oye, eso no cambia nada.",
+        "left_out": "No se calcula: ecos del suelo y de las paredes, viento, capas de aire más cálidas y más frías, la caída de la bala ni la intensidad de los ruidos. Lejos de la trayectoria, el chasquido de la bala puede perderse en el ruido."
+      },
+      "sweet": {
+        "trick": "En una tormenta se cuenta del relámpago al trueno; la luz llega prácticamente al instante y el sonido tarda unos 3 s por cada 1 km. Aquí el primer mensajero no es la luz sino la bala, que también necesita tiempo. Quien multiplica sin más el tiempo entre los ruidos por la velocidad del sonido se queda muy corto: 188 m en vez de 400 m en el ejemplo de arriba. Hay que preguntar cuánta ventaja gana la bala en cada metro.",
+        "caption": "Lo que cuestan 100 m a 20 °C: la ventaja es el tiempo entre los ruidos, junto a la trayectoria.",
+        "unknown": "Ni aun así sale exacto. En el ejemplo de arriba, suponer 800 m/s lleva a 330 m en vez de 400 m: la bala ha perdido velocidad por el camino y el micrófono está a 20 m de la trayectoria. Quien ve el fogonazo lo tiene mejor: del fogonazo al estampido del arma solo cuenta el sonido.",
+        "direction": "El primer ruido engaña también sobre la dirección. No viene del arma, sino del punto de la trayectoria donde se produjo. En el ejemplo está a 386 m del arma, casi al lado del micrófono, y las dos direcciones distan 52°. Solo el segundo ruido señala el arma.",
+        "link_thunder": "Cómo el trueno revela la distancia de un rayo:"
+      },
+      "symbols": {
+        "dt": "tiempo entre los dos ruidos",
+        "L": "distancia del arma a lo largo de la trayectoria",
+        "c": "velocidad del sonido",
+        "v": "velocidad de la bala, media en la trayectoria",
+        "mu": "medio ángulo de la cuña detrás de la bala",
+        "v0": "velocidad en la boca del cañón",
+        "kappa": "cuánto frena el aire, aquí 0,0120",
+        "b": "distancia del micrófono a la trayectoria",
+        "theta": "ángulo entre la trayectoria y el camino del chasquido",
+        "temperature": "temperatura del aire",
+        "vx": "velocidad de la bala tras el camino x",
+        "x": "camino desde la boca del cañón",
+        "tx": "tiempo de vuelo hasta allí",
+        "tK": "llegada del chasquido al micrófono",
+        "rho": "camino del punto x al micrófono"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gunshot_dt": "tiempo entre los dos ruidos",
+        "gunshot_L": "distancia del arma a lo largo de la trayectoria",
+        "gunshot_c": "velocidad del sonido",
+        "gunshot_v": "velocidad de la bala, media en la trayectoria",
+        "gunshot_mu": "medio ángulo de la cuña detrás de la bala",
+        "gunshot_v0": "velocidad en la boca del cañón",
+        "gunshot_kappa": "cuánto frena el aire, aquí 0,0120",
+        "gunshot_b": "distancia del micrófono a la trayectoria",
+        "gunshot_xK": "punto de la trayectoria donde se produjo el chasquido",
+        "gunshot_t": "tiempo de vuelo hasta el micrófono",
+        "gunshot_vL": "velocidad junto al micrófono",
+        "gunshot_s": "camino en que la bala es más rápida que el sonido"
+      },
+      "cases": {
+        "gunshot": {
+          "cone": {
+            "title": "Medio ángulo de la cuña: 23,2°",
+            "setting": "6,3 m por delante, 3,7 m al lado de la trayectoria, 831,5 m/s, −5,4 °C, sin frenado.",
+            "reads": "El medio ángulo de la cuña en la boca del cañón.",
+            "why": "Comprueba cómo la cuña resulta de las dos velocidades. La fuente da 831,5 y 328 m/s."
+          },
+          "recorded": {
+            "title": "Medido: 4,39 ms entre los dos ruidos",
+            "setting": "6,3 m por delante, 3,7 m al lado de la trayectoria, 831,5 m/s, −5,4 °C, sin frenado.",
+            "reads": "El tiempo entre los ruidos.",
+            "why": "Comprueba ambas llegadas con un disparo grabado. Las distancias se dan solo con 10 cm de precisión, por eso se admite un 2 % de desviación."
+          },
+          "sent": {
+            "title": "Dónde se produjo el chasquido: 4,75 m",
+            "setting": "6,3 m por delante, 3,7 m al lado de la trayectoria, 831,5 m/s, −5,4 °C, sin frenado.",
+            "reads": "A qué distancia del arma se produjo el chasquido.",
+            "why": "Comprueba de qué punto de la trayectoria viene el primer ruido. También aquí las distancias están redondeadas a 10 cm; se admite un 1 %."
+          },
+          "estimate": {
+            "title": "Distancia a partir de 217 ms: 135 m",
+            "setting": "182 m por delante, junto a la trayectoria, 600 m/s sin frenado, 31,7 °C.",
+            "reads": "La distancia si se suponen 800 m/s.",
+            "why": "Comprueba a la vez los dos números de la fuente: si la bala fuera solo a 600 m/s y el arma estuviera a 182 m, con 800 m/s saldría la misma estimación de 135 m."
+          },
+          "brake": {
+            "title": "135 m a 795 m/s de media: 169,8 ms",
+            "setting": "135 m por delante, junto a la trayectoria, 841 m/s, con frenado.",
+            "reads": "Cuándo llega el chasquido de la bala.",
+            "why": "Comprueba el tiempo de vuelo de la bala frenada. La fuerza del frenado se fija con las mismas dos velocidades; el caso no comprueba, pues, la ley misma."
+          },
+          "longest": {
+            "title": "Tiempo máximo entre los ruidos: 914 ms",
+            "setting": "1000 m por delante, junto a la trayectoria, 840 m/s, 20 °C, con frenado.",
+            "reads": "El tiempo entre los ruidos.",
+            "why": "Comprueba que la ventaja deja de crecer cuando la bala es tan lenta como el sonido. No hemos encontrado mediciones.",
+            "step": "Las raíces de las tres velocidades dan 870 m hasta que la bala se frena a 343 m/s. El sonido tarda 2534 ms; la bala, 1620 ms."
+          }
+        }
+      }
+    }
+  }
+}

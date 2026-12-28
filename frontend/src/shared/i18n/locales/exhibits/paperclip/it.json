@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "paperclip": {
+      "at": {
+        "clip": "Una graffetta aperta si lascia piegare avanti e indietro. A lungo non succede nulla. Poi si spezza, anche se non la si è piegata più di prima.",
+        "page": "Qui un pezzo di filo sta in un supporto e viene piegato. I suoi strati più esterni sono colorati nel punto della piega: uno viene allungato, l’altro compresso, e se si piega da entrambi i lati, a ogni piega si scambiano. La barra sotto mostra quanta vita del filo è consumata. Ogni piega se ne prende una fetta."
+      },
+      "view_scene": "Un filo in un supporto viene piegato avanti e indietro; sotto, una barra con la vita consumata",
+      "view_chart": "Diagramma: quante pieghe regge l’acciaio a seconda della deformazione, con 31 barre misurate e il Suo filo",
+      "view_trick": "Barre: le pieghe fino alla rottura a 90, 60, 45, 30 e 20 gradi",
+      "scene": {
+        "bends": "Piega {{value}}",
+        "strain": "La deformazione oscilla di ±{{value}} %",
+        "used": "Vita consumata: {{value}} %"
+      },
+      "chart": {
+        "bends": "Pieghe fino alla rottura",
+        "strain": "Deformazione, ±",
+        "bars": "31 barre d’acciaio misurate",
+        "formula": "Formula",
+        "wire": "Il Suo filo"
+      },
+      "play": {
+        "title": "Pieghi finché il filo si spezza",
+        "hint": "Avvii, oppure pieghi una volta alla volta. Poi pieghi solo la metà e confronti.",
+        "caption": "Tratteggiato: fin dove si piega. Le piccole crepe non sono disegnate, solo la rottura.",
+        "batch": "Poiché questo filo dura a lungo, ogni movimento disegnato vale {{times}} pieghe.",
+        "chart_caption": "Più piccola è la deformazione, più a lungo regge l’acciaio. Ogni passo a destra è cento volte tanto, ogni passo in su dieci volte.",
+        "bend_once": "Piegare una volta",
+        "bend_many": "Piegare {{times}} volte",
+        "sides": "Si piega",
+        "both": "da entrambi i lati",
+        "one": "da un lato e ritorno",
+        "angle": "Angolo",
+        "angle_hint": "Di quanto il filo viene piegato dalla linea retta. Può cambiare l’angolo anche tra una piega e l’altra.",
+        "wire": "Spessore del filo",
+        "wire_hint": "A parità di arco, un filo sottile si allunga meno all’esterno.",
+        "length": "Lunghezza della zona piegata",
+        "length_hint": "La piega si distribuisce su questa lunghezza. Corta significa una piega netta.",
+        "tiles": {
+          "strain": "La deformazione dello strato esterno oscilla di ±",
+          "plastic": "Di questa resta, senza ritorno elastico",
+          "share": "Una piega consuma",
+          "bends": "Si spezza alla piega"
+        },
+        "status": {
+          "ready": "Il filo è nuovo. Piegato così, in questo modello si spezza alla piega {{total}}.",
+          "going": "Dopo la piega {{bends}} è consumato il {{used}} % della sua vita. Continuando così, pieghe che mancano alla rottura: {{left}}.",
+          "broken": "Spezzato alla piega {{bends}}. Da sola, nessuna era di troppo."
+        }
+      },
+      "model": {
+        "tired": "Il metallo è fatto di cristalli in cui strati di atomi possono scorrere gli uni sugli altri. Succede quando si piega, e per questo il filo resta storto. Piegandolo indietro scorrono al contrario, ma non tutto torna al suo posto. Ogni volta le tracce si accumulano in bande sottili. Lì nascono crepe minuscole, e ogni nuova piega le fa crescere un poco. Questa è la stanchezza del metallo. Riposare non gli serve.",
+        "link_raft": "Come strati di atomi scorrono gli uni sugli altri lo mostra una zattera di bolle di sapone:",
+        "outside": "Quanto una piega costa al filo si legge nel suo strato più esterno. All’esterno dell’arco viene allungato, all’interno compresso. Piegando dall’altra parte è il contrario.",
+        "strain": "Più il filo è spesso, più ampia è la rotazione e più corta la zona piegata, maggiore è la deformazione. Nel filo dell’inizio passa dal 13,1 % in più al 13,1 % in meno di lunghezza.",
+        "bars": "Quante volte un acciaio lo regge bisogna misurarlo. I valori sono di S. Keshevan, Università di Waterloo, 1967. Tirò e compresse 31 barre di acciaio dolce finché si ruppero. La più deformata resse 5 inversioni, la meno deformata 16 milioni.",
+        "life": "Questa formula di Basquin, Coffin e Manson passa per i punti misurati. La prima parte è la deformazione che torna indietro, la seconda quella che resta. Nel filo dell’inizio il 98 % è di quella che resta.",
+        "adding": "Se un filo regge 20 pieghe uguali, ciascuna consuma un ventesimo della sua vita. Così semplice è la regola di Palmgren e Miner, che somma anche pieghe grandi e piccole. Dopo dieci pieghe di 90° se n’è andato il 46,6 %. Da lì il filo si spezza all’11ª piega in più di 90°, oppure alla 36ª di 45°.",
+        "sum": "Ogni piega contribuisce con uno diviso per il numero di pieghe del suo tipo che il filo reggerebbe. Quando la somma è 1, si spezza. La primissima parte dal filo diritto, quindi è ampia solo la metà e consuma l’1,5 % invece del 5,0 %.",
+        "debate": "Non tutti gli esperti la chiamano fatica. Due periti hanno esaminato graffette piegate fino a spezzarsi e nel 2024 hanno riferito di metallo deformato a freddo e di una rottura duttile per sovraccarico, non di una rottura per fatica. Con pieghe così poche e così forti si è al limite di ciò che la parola significa."
+      },
+      "computed": {
+        "data": "I quattro numeri della formula sono stati adattati dall’Università di Waterloo alle barre di Keshevan: 0,00428 e −0,1235 per la parte che torna, 0,729 e −0,5814 per quella che resta. L’acciaio si chiama SAE 1015 e contiene lo 0,14 % di carbonio.",
+        "bisect": "La formula dice a quale deformazione l’acciaio si rompe dopo n pieghe. Si chiede l’inverso. Per questo il computer dimezza più e più volte un intervallo finché n è fissato. Una piega è qui il percorso da un estremo all’altro. Andata e ritorno sono quindi due.",
+        "assumed": "Si sono assunti 1 mm di filo, una zona piegata di 6 mm e 90°. Il filo di una graffetta è trafilato a freddo e più duro delle barre, e quanto è netta la piega dipende dalle dita. La Sua graffetta può quindi spezzarsi prima o dopo di quanto dica la pagina.",
+        "scatter": "Nemmeno barre uguali si rompono allo stesso modo. 29 su 31 durarono fra la metà e il doppio di quanto dice la formula. Due con la stessa deformazione dell’1,25 % si ruppero dopo 1010 e dopo 3300 inversioni. La meno deformata resse circa sette volte più a lungo del calcolato.",
+        "left_out": "Non calcolati: che il filo piegandosi si indurisce e si scalda; che in una piega netta si appiattisce; che piegando da un solo lato ogni strato è sempre soltanto allungato o sempre soltanto compresso, perché lo si calcola come una piega da entrambi i lati con uguale oscillazione; se vengono prima le pieghe grandi o le piccole, cosa che in realtà conta; dove comincia la crepa e con che rapidità cresce."
+      },
+      "sweet": {
+        "trick": "In questo modello nulla annuncia la rottura: la ventesima piega sembra la seconda e consuma esattamente altrettanto. La ventunesima è di troppo solo perché prima ce ne sono state venti.",
+        "caption": "Pieghe fino alla rottura, in questo modello, a seconda dell’angolo. Il filo è spesso 1 mm ed è piegato da entrambi i lati su una lunghezza di 6 mm.",
+        "small": "Chi piega solo un terzo arriva a quasi sette volte più pieghe. Le pieghe piccole fanno molto meno danno, ma contano anche loro. Il filo più sottile, piegato il più dolcemente possibile, nel modello si spezza dopo circa 730 000 pieghe. Eppure circa tre quarti della sua deformazione tornano ogni volta indietro.",
+        "axles": "August Wöhler lo studiò in modo sistematico sugli assi ferroviari nell’Ottocento, perché un asse sotto carico si piega un poco avanti e indietro a ogni giro. Diagrammi come quello di questa pagina si chiamano, da lui, curve di Wöhler. Per alcuni acciai si suppone un limite sotto il quale non si affaticano mai. Se esista davvero è controverso. La formula qui non ne ha.",
+        "comet": "Nel 1954 due aerei di linea Comet si spezzarono in volo. A ogni volo una cabina viene gonfiata una volta e poi scaricata. In una vasca d’acqua si ripeté questo su una terza fusoliera finché scoppiò dopo 3057 voli, 1221 veri e 1836 simulati. La crepa partì dal foro di un bullone presso un portello."
+      },
+      "symbols": {
+        "eps": "metà dell’oscillazione della deformazione nello strato esterno",
+        "d": "spessore del filo",
+        "dphi": "rotazione in una piega, in radianti",
+        "L": "lunghezza della zona piegata",
+        "n": "pieghe fino alla rottura",
+        "epsE": "deformazione che torna per n = 1, qui 0,00428",
+        "b": "esponente della parte che torna, qui −0,1235",
+        "epsF": "deformazione che resta per n = 1, qui 0,729",
+        "c": "esponente della parte che resta, qui −0,5814",
+        "D": "parte consumata della vita",
+        "ni": "pieghe fino alla rottura se fossero tutte come la prima, come la seconda e così via"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperclip": {
+          "twenty": {
+            "title": "A ±13,07 % di deformazione l’acciaio regge 20 pieghe",
+            "setting": "Il filo dell’inizio dopo 20 pieghe; la sua deformazione è ±13,09 %.",
+            "reads": "Le pieghe fino alla rottura alla deformazione della tabella. Il filo qui sopra è quasi alla fine dopo 20 pieghe.",
+            "why": "Verifica la formula là dove sta la graffetta, con la tabella dell’Università di Waterloo."
+          },
+          "long": {
+            "title": "A ±0,155 % di deformazione sono 200 000",
+            "setting": "Filo da 0,5 mm, zona piegata di 20 mm, 14° da un lato e ritorno; ne viene ±0,153 %.",
+            "reads": "Le pieghe fino alla rottura alla deformazione della tabella. Il filo qui sopra ha una deformazione un po’ minore, perciò dura un po’ di più.",
+            "why": "Verifica l’altro capo della curva, dove prevale la parte che torna. La tabella arrotonda la deformazione a tre cifre; di qui la tolleranza."
+          },
+          "scatter": {
+            "title": "29 barre su 31 stanno entro un fattore due",
+            "setting": "Tutte le 31 barre misurate, i punti del diagramma.",
+            "reads": "Quante barre durarono almeno la metà e al massimo il doppio di quanto dice la formula.",
+            "why": "Verifica fin dove ci si può fidare della formula: circa fino al doppio o alla metà.",
+            "step": "La fonte dà misure e formula, non la dispersione. Qui si conta per quante barre la deformazione misurata sta fra i valori della formula per il doppio e per la metà del numero."
+          },
+          "strain": {
+            "title": "Deformazione dello strato esterno: ±13,09 %",
+            "setting": "Filo da 1 mm, zona piegata di 6 mm, 90° da entrambi i lati.",
+            "reads": "La deformazione; la pagina mostra 13,1 %.",
+            "why": "Verifica la geometria: metà dello spessore divisa per il raggio dell’arco, qui 3,8 mm."
+          },
+          "sum": {
+            "title": "Dieci pieghe consumano il 46,6 %",
+            "setting": "Il filo dell’inizio dopo dieci pieghe.",
+            "reads": "La vita consumata, nella riga di stato e sotto la barra.",
+            "why": "Verifica la somma, e che la prima piega è ampia solo la metà delle altre.",
+            "step": "Regola e formula sono nelle fonti, l’esempio no. La prima piega copre 90°, altre nove 180°. I loro numeri n₁ = 67,6 e n₂ = 19,9 si trovano qui con il metodo di Newton, sulla pagina dimezzando."
+          },
+          "one_side": {
+            "title": "Da un lato e ritorno: si spezza alla piega 68",
+            "setting": "Filo da 1 mm, zona piegata di 6 mm, 90° da un lato e di nuovo diritto.",
+            "reads": "La piega alla quale il filo si spezza.",
+            "why": "Verifica che conta l’ampiezza del movimento, non l’angolo massimo. Con metà ampiezza dura più del triplo.",
+            "step": "Ogni piega copre 90° invece di 180°, quindi la deformazione è la metà. Dalla formula il metodo di Newton dà n = 67,6, e il filo è spezzato al numero intero successivo."
+          }
+        }
+      },
+      "symbols": {
+        "paperclip_eps": "metà dell’oscillazione della deformazione nello strato esterno",
+        "paperclip_n": "pieghe fino alla rottura secondo la formula",
+        "paperclip_d": "spessore del filo",
+        "paperclip_L": "lunghezza della zona piegata",
+        "paperclip_nbar": "inversioni misurate fino alla rottura",
+        "paperclip_R": "raggio dell’arco",
+        "paperclip_D": "parte consumata della vita",
+        "paperclip_n1": "pieghe fino alla rottura se fossero tutte come la prima",
+        "paperclip_n2": "pieghe fino alla rottura se fossero tutte come le successive"
+      }
+    }
+  }
+}

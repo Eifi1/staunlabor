@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "trickroping": {
+      "at": {
+        "rope": "Une corde passe dans un petit œillet à l’une de ses extrémités et forme ainsi une boucle. Le morceau qui remonte de l’œillet à la main, nous l’appelons ici le brin.",
+        "spin": "La main décrit un petit cercle. Si elle tourne assez vite, la boucle flotte sous elle, ronde et presque horizontale. Si elle tourne trop lentement, la boucle se referme."
+      },
+      "view_scene": "Le lasso vu d’en haut, de biais : en haut la main sur son petit cercle, le brin qui en descend jusqu’à l’œillet, en dessous la boucle qui tourne",
+      "view_map": "La part de la corde dans la boucle, selon la vitesse de la main",
+      "view_pull": "La tension dans la boucle qui tourne et la tension dont le brin a besoin, selon la taille de la boucle",
+      "scene": {
+        "hand": "Main"
+      },
+      "chart": {
+        "share": "Corde dans la boucle (%)",
+        "speed": "tours par seconde",
+        "grows": "grandit",
+        "shuts": "se referme",
+        "pull": "Tension (N)",
+        "spin": "ce que tire la rotation",
+        "carry": "ce qu’il faut à la charge",
+        "caption": "Le point est la boucle en ce moment. Sur la ligne pleine, elle reste ; dans la zone colorée, elle grandit jusque-là. Sous la ligne en tirets et à gauche de la zone, elle se referme."
+      },
+      "play": {
+        "title": "Faire tourner le lasso",
+        "hint": "« Lancer » commence avec la boucle réglée. La vitesse de la main peut être changée pendant que le lasso tourne.",
+        "begin": "Lancer",
+        "caption": "Le point sombre en haut est la main, le point coloré sur le brin est l’œillet ; la marque en face montre la corde qui tourne. La main a un quart de tour d’avance sur l’œillet. Quand la boucle pend plus bas que l’image, le brin est interrompu.",
+        "per_second": "/s",
+        "starts": {
+          "large": "Grande boucle (75 %)",
+          "small": "Petite boucle (45 %)"
+        },
+        "hand_hz": "Vitesse de la main",
+        "hand_hz_hint": "tours par seconde",
+        "start_share": "Corde dans la boucle au départ",
+        "start_share_hint": "le reste est le brin",
+        "rope_m": "Longueur de la corde",
+        "rope_m_hint": "boucle et brin ensemble",
+        "gram_per_m": "Poids de la corde",
+        "gram_per_m_hint": "ne change que la force sur la main",
+        "least": "Vitesse minimale pour cette corde",
+        "open": "Elle reste ouverte avec",
+        "edge": "Elle se referme sous",
+        "angle": "Inclinaison du brin",
+        "spin_n": "Tension due à la rotation",
+        "carry_n": "Tension qu’il faut à la charge",
+        "rope_speed": "Vitesse de la corde",
+        "status": {
+          "ready": "La boucle contient {{share}} % de la corde. La main ne tourne pas encore.",
+          "grows": "La rotation tire plus fort que la charge ne le demande : la boucle grandit, elle contient {{share}} % de la corde.",
+          "shrinks": "La charge demande plus de tension que la rotation n’en donne : la boucle rétrécit, elle contient {{share}} % de la corde.",
+          "open": "La boucle est ouverte : {{share}} % de la corde, {{across}} m de diamètre, le brin incliné de {{angle}}°.",
+          "shut_slow": "Refermée : la main tourne trop lentement. Il faut à cette corde au moins {{least}} tours par seconde.",
+          "shut_small": "Refermée : la boucle était trop petite. À cette vitesse, elle doit contenir plus de {{edge}} % de la corde."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, la boucle est un cercle horizontal et la main se trouve juste au-dessus de son centre. La corde glisse sans frottement dans l’œillet. C’est ainsi que calculent Chris Tully et Kirk McDonald, de l’université de Princeton.",
+        "spin": "Chaque morceau de la boucle qui tourne veut continuer tout droit, et la corde le force à suivre le cercle. Il faut pour cela cette tension dans la corde.",
+        "carry": "La même tension agit dans le brin. Sa part dirigée vers le haut porte la boucle et l’œillet.",
+        "size": "Les deux ensemble donnent la taille d’une boucle qui reste ouverte.",
+        "mass": "Le poids de la corde s’élimine : une corde lourde forme la même boucle qu’une légère, elle tire seulement plus fort sur la main.",
+        "rope": "Toute la corde se trouve dans le tour de la boucle et dans le brin. La taille et l’inclinaison découlent donc de la vitesse de la main.",
+        "least": "La main doit faire au moins ce nombre de tours par seconde. Le 8,0 est la plus petite valeur que donne le calcul pour toutes les inclinaisons du brin.",
+        "numbers": "Pour 4,6 m de corde, cela fait 1,86 tour par seconde ; pour 8 m, 1,41 suffit. À 2 tours par seconde, la boucle faite de 4,6 m de corde reste ouverte avec 81 % de la corde : 1,19 m de diamètre, le brin incliné de 43°. À 2,5, ce sont 85 % et 63°.",
+        "tilt": "Elle n’est pas tout à fait horizontale. Pour un brin incliné de 45°, Tully et McDonald calculent une inclinaison de la boucle d’environ 7°.",
+        "hand": "Le petit cercle de la main n’est pas dans le modèle. En réalité, c’est lui qui entraîne la boucle, car l’air la freine : la main a un quart de tour d’avance sur l’œillet et tire ainsi la boucle avec elle. Carey Bunks décrit ce quart de tour dans son livre sur le lasso.",
+        "dent": "Un creux dans la boucle qui tourne remonte la corde exactement aussi vite que la corde tourne. Vu de l’extérieur, il reste sur place, comme sur une chaîne en marche :"
+      },
+      "computed": {
+        "balance": "L’ordinateur cherche par dichotomie où la boucle reste ouverte et où elle bascule : il resserre la taille pour laquelle les deux tensions sont égales.",
+        "way": "Entre les deux, la boucle grandit ou rétrécit. Le sens vient de la différence entre les deux tensions. La rapidité est supposée : τ vaut 0,5 s.",
+        "steps": "L’ordinateur résout cette équation par pas de 5 ms au plus, avec la méthode de Runge et Kutta. Une boucle qui contient moins de 10 % de la corde compte comme refermée.",
+        "left_out": "Sont laissés de côté : l’air, et avec lui l’entraînement par la main ; le frottement dans l’œillet, qui peut retenir une boucle même hors de l’équilibre ; le poids du brin ; la raideur de la corde et le fait qu’elle se torde. L’œillet est juste assez lourd pour que la boucle reste ronde. Le sol manque aussi : en réalité, une boucle au bout d’un long brin serait vite posée dessus."
+      },
+      "sweet": {
+        "answer": "C’est la rotation qui la tient ouverte. Chaque morceau de la boucle pousse vers l’extérieur et tend la corde. Le poids agit à l’inverse : il fait passer de la corde par l’œillet dans le brin et referme ainsi la boucle.",
+        "twice": "Les deux augmentent avec la taille de la boucle, mais pas de la même façon. À 2 tours par seconde et avec 4,6 m de corde, les deux tensions sont égales deux fois :",
+        "caption": "La tension selon la taille de la boucle. Sous 56 % de la corde, la charge l’emporte et la boucle se referme. Entre 56 % et 81 %, la rotation l’emporte et elle grandit. À 81 %, elle reste, car au-delà le brin est si plat qu’il ne porte presque plus la charge.",
+        "large": "C’est pourquoi, dans le modèle, mieux vaut commencer grand que petit. Si la main tourne plus lentement, les deux points se rapprochent. À 1,86 tour par seconde, ils se rejoignent, avec 72 % de la corde dans la boucle. Plus lentement encore, aucune boucle ne tient.",
+        "ropers": "Les artistes du lasso connaissent des chiffres semblables : une corde d’environ 4,6 m, le brin incliné d’environ 45° et long d’un quart à un cinquième du tour de la boucle. Le physicien Pierre-Thomas Brun, qui a étudié le lasso avec un modèle plus exact et un robot, conseille environ deux tours par seconde et 70 à 75 % de la corde dans la boucle. Ce sont des règles pratiques ; il ne faut pas prendre la comparaison au pour cent près.",
+        "whirl": "Une corde sans boucle s’écarte aussi quand on la fait tourner, mais seulement sous certaines formes :"
+      },
+      "symbols": {
+        "T": "tension de la corde",
+        "mu": "masse de la corde par mètre",
+        "omega": "vitesse angulaire de la boucle",
+        "r": "rayon de la boucle",
+        "theta": "angle du brin avec la verticale",
+        "g": "accélération de la pesanteur",
+        "S": "longueur de toute la corde",
+        "n0": "plus petit nombre de tours de la main par seconde",
+        "q": "part de la corde qui est dans la boucle",
+        "t": "temps",
+        "tau": "temps supposé qui fixe la rapidité du changement",
+        "T1": "tension due à la rotation",
+        "T2": "tension qu’il faut à la charge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trickroping": {
+          "radius": {
+            "title": "Brin incliné de 45° : rayon de 0,614 m",
+            "setting": "4,73 m de corde, 2 tours par seconde.",
+            "reads": "Tully et McDonald : la taille de la boucle dépend de la vitesse angulaire et de l’angle du brin, selon leur équation (4).",
+            "why": "Vérifie la taille de la boucle ouverte avec la formule. La longueur de la corde est choisie pour que le brin soit incliné de 45°."
+          },
+          "pull": {
+            "title": "Tension de la corde : 3,57 N",
+            "setting": "4,73 m de corde de 60 g par mètre, 2 tours par seconde.",
+            "reads": "Tully et McDonald : la tension dans la boucle est la masse par mètre fois le carré de la vitesse de la corde, et elle est la même dans le brin.",
+            "why": "Vérifie la tension qu’il faut au brin pour porter la charge avec celle due à la rotation."
+          },
+          "tilt": {
+            "title": "Presque horizontale : environ 7° d’inclinaison",
+            "setting": "4,73 m de corde, 2 tours par seconde, le brin incliné de 45°.",
+            "reads": "Tully et McDonald donnent en exemple environ 7° pour 45°.",
+            "why": "Vérifie l’inclinaison de la boucle avec l’exemple de la source. Celle-ci arrondit au degré, d’où la tolérance d’un demi-degré."
+          },
+          "spoke": {
+            "title": "Le brin : d’un quart à un cinquième du tour",
+            "setting": "4,6 m de corde, 2 tours par seconde.",
+            "reads": "Bunks : un lasso de débutant mesure environ 4,6 m, et le brin entre un quart et un cinquième du tour de la boucle. Brun : environ deux tours par seconde.",
+            "why": "Vérifie le rapport entre le brin et la boucle avec la règle pratique d’un artiste du lasso. La tolérance va du cinquième au quart."
+          },
+          "share": {
+            "title": "70 à 75 % de la corde dans la boucle",
+            "setting": "4,6 m de corde, 1,9 tour par seconde, juste au-dessus de la vitesse minimale ; au départ, 75 % de la corde dans la boucle.",
+            "reads": "Live Science sur le travail de Brun, Audoly et Ribe : le lasso idéal a une grande boucle, avec 70 à 75 % de toute la longueur de la corde.",
+            "why": "Compare la part à la vitesse minimale avec le conseil des chercheurs. Ils utilisent un modèle plus exact, et leur conseil ne vise pas expressément la vitesse minimale ; la tolérance va de 70 à 75 %."
+          },
+          "slowest": {
+            "title": "Vitesse minimale : 1,86 tour par seconde",
+            "setting": "4,6 m de corde.",
+            "reads": "Tully et McDonald donnent le rayon de la boucle pour chaque angle du brin ; Bunks indique 4,6 m pour un lasso.",
+            "why": "Vérifie la plus petite vitesse à laquelle une boucle reste ouverte.",
+            "step": "Le tour et le brin font ensemble toute la corde. Avec l’équation (4) pour le rayon, chaque angle demande sa propre vitesse. La plus petite parmi 10 000 angles entre 20° et 30° se trouve vers 25°."
+          }
+        }
+      },
+      "symbols": {
+        "trickroping_T": "tension de la corde",
+        "trickroping_mu": "masse de la corde par mètre",
+        "trickroping_omega": "vitesse angulaire de la boucle",
+        "trickroping_r": "rayon de la boucle",
+        "trickroping_theta": "angle du brin avec la verticale",
+        "trickroping_g": "accélération de la pesanteur",
+        "trickroping_S": "longueur de toute la corde",
+        "trickroping_n0": "plus petit nombre de tours de la main par seconde",
+        "trickroping_q": "part de la corde qui est dans la boucle",
+        "trickroping_L": "longueur du brin",
+        "trickroping_alpha": "inclinaison de la boucle",
+        "trickroping_e": "masse de l’œillet divisée par celle de la boucle",
+        "trickroping_l": "masse du brin divisée par celle de la boucle"
+      }
+    }
+  }
+}

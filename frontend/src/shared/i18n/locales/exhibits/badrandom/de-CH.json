@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "badrandom": {
+      "view_cloud": "Ein Würfel voller Punkte, von schräg oben gesehen; seine drei Kanten sind mit 1, 2 und 3 angeschrieben",
+      "view_slice": "Zwei Quadrate mit Punkten: bei RANDU in schrägen Streifen, bei MINSTD überall verstreut",
+      "at": {
+        "cube": "Ein Computer rechnet Zahlen zwischen 0 und 1 aus, die zufällig aussehen sollen. Je drei aufeinanderfolgende Zahlen geben einen Punkt: Die erste sagt, wie weit nach rechts, die zweite, wie weit nach hinten, die dritte, wie weit nach oben. So füllt sich ein Würfel mit Punkten.",
+        "turn": "Drehen Sie den Würfel. Aus fast jeder Richtung ist er voller Nebel. Nur aus wenigen ordnen sich die Punkte zu Streifen: Sie liegen alle auf wenigen Ebenen, und Sie sehen diese von der Kante."
+      },
+      "cloud": {
+        "caption": "Jeder Punkt steht für drei Zahlen hintereinander, die Ziffern 1, 2 und 3 nennen deren Kante. Gezeichnet ist ohne Perspektive: Was hinten liegt, ist gleich gross."
+      },
+      "play": {
+        "title": "Die Punktwolke drehen",
+        "hint": "Lassen Sie den Würfel sich drehen, ziehen Sie ihn selbst, oder stellen Sie ihn auf die Kante der Ebenen. Dann nehmen Sie eine andere Maschine.",
+        "again": "Neuer Startwert",
+        "to_edge": "Auf die Kante",
+        "machine": "Zufallsmaschine",
+        "machine_randu": "RANDU",
+        "machine_minstd": "MINSTD",
+        "machine_tiny": "Winzling",
+        "about_randu": "RANDU war vor allem in den 1960er- und 1970er-Jahren im Einsatz. Es nimmt die letzte Zahl mal 65539 und behält den Rest beim Teilen durch 2147483648.",
+        "about_minstd": "MINSTD wurde 1988 als Mindeststandard vorgeschlagen. Das Rezept ist dasselbe, nur mit anderen Zahlen: mal 16807, Rest beim Teilen durch 2147483647.",
+        "about_tiny": "Der Winzling rechnet mal 37 plus 1 und behält den Rest beim Teilen durch 128. Nach 128 Zahlen beginnt er von vorn, und jeder weitere Punkt fällt auf einen alten.",
+        "yaw": "Drehung",
+        "tilt": "Neigung",
+        "tilt_hint": "Bei 90° schauen Sie genau von oben.",
+        "points": "Punkte",
+        "planes_tile": "Ebenen mit Punkten",
+        "gap_tile": "Abstand der Ebenen, Teil der Kante",
+        "most_tile": "Höchstens mögliche Ebenen",
+        "sixes_tile": "Anteil Sechser, gerecht wären 16.7 %",
+        "different_tile": "Verschiedene Punkte",
+        "period_tile": "Zahlen, bis es von vorn beginnt",
+        "status": {
+          "striped": "Von der Kante gesehen: {{points}} verschiedene Punkte auf {{planes}} Ebenen.",
+          "off": "Der Blick geht {{off}}° an den Ebenen vorbei. Drehen Sie weiter.",
+          "steep": "Der Blick geht {{off}}° an den Ebenen vorbei. So steil von oben hilft kein Drehen, nur weniger Neigung.",
+          "fine": "Auch diese Punkte liegen auf Ebenen, auf höchstens {{planes}}. Ihr Abstand ist {{gap}} % der Kante: zu eng, um sie zu sehen."
+        }
+      },
+      "sweet": {
+        "answer": "Allein mit Rechnen nicht. Gleicher Startwert, gleiche Zahlen: Wer das Rezept und die letzte Zahl kennt, kennt alle weiteren. Ein gutes Rezept versteckt diese Ordnung, ein schlechtes zeigt sie, sobald man aus der richtigen Richtung schaut.",
+        "third": "Bei RANDU steckt die Ordnung in drei Zahlen hintereinander: Die dritte ist sechsmal die zweite minus neunmal die erste, davon nur der Teil hinter dem Komma. Im Bild unten stehen nur Punkte, deren zweite Zahl fast genau ein halb ist. Kennt man dann auch die erste, bleibt für die dritte kaum eine Wahl.",
+        "caption": "Eine dünne Scheibe aus der Wolke: nach rechts die erste Zahl, nach oben die dritte. Gezeigt sind von 30 000 Punkten jene, deren zweite Zahl zwischen 0.49 und 0.51 liegt.",
+        "why_hidden": "Warum fällt das nicht auf? Einzeln gezählt sind die Zahlen unauffällig: Rund ein Sechstel wären Sechser. Und die Streifen zeigen sich nur in einem schmalen Bereich: Schaut man rund 5° daneben, verschmiert jede Ebene schon bis zur nächsten.",
+        "good": "Auch MINSTD hat Ebenen, wie jede Maschine dieser Art. Sie liegen aber 59-mal so dicht. Im Würfel sieht man sie nicht mehr, vorhersagen lassen sich die Zahlen trotzdem."
+      },
+      "model": {
+        "intro": "Alle drei Maschinen folgen einem Rezept, dem linearen Kongruenzgenerator: malnehmen, zuzählen, den Rest behalten. Mehr geschieht nicht, und nichts daran ist Zufall.",
+        "recipe": "So entsteht aus einer Zahl die nächste. Geteilt durch m liegt sie zwischen 0 und 1.",
+        "three": "Bei RANDU ist der Faktor 65539, und das ist 2¹⁶ + 3. Mit ihm lässt es sich im Computer bequem rechnen. Genau das rächt sich, wenn man ihn zweimal hintereinander anwendet:",
+        "square": "Zwei Schritte sind einmal malnehmen mit a². Darin ist 2³² ein Vielfaches von 2³¹ und fällt beim Rest weg. Übrig bleibt eine kurze Regel für drei Zahlen hintereinander.",
+        "planes": "Durch m geteilt heisst die Regel: Für jeden Punkt ist diese Summe eine ganze Zahl. Jede ganze Zahl gibt eine Ebene. Im Würfel haben nur die fünfzehn von −5 bis 9 Platz.",
+        "gap": "So weit ist es von einer Ebene zur nächsten, gemessen in Würfelkanten: gut ein Elftel.",
+        "bound": "Die Punkte jeder Maschine dieser Art passen auf höchstens so viele Ebenen. Die Grenze stammt von George Marsaglia. Für RANDU wären es 2344 statt 15.",
+        "left_out": "Weggelassen: Es gibt viele andere Rezepte, und Geräte, die ihren Zufall messen statt rechnen. Ein Rezept besteht noch viele andere Prüfungen oder fällt durch; hier geht es nur um die Ebenen im Raum.",
+        "quantumdice_link": "Zufall, den auch niemand ausrechnen kann, der das Rezept kennt:",
+        "runs_link": "Woran man eine erfundene Zufallsreihe erkennt:",
+        "poissonrain_link": "Warum echter Zufall Klumpen bildet:"
+      },
+      "computed": {
+        "exact": "Die Seite rechnet mit ganzen Zahlen und deshalb ohne Rundungsfehler. Für die Ebenen zählt sie, wie viele verschiedene ganze Zahlen k unter den gezeigten Punkten vorkommen.",
+        "edge": "Bei dieser Drehung und Neigung liegt der Blick genau in den Ebenen von RANDU. Ohne Neigung sind es 56.3°. Der Knopf löst dieselbe Gleichung für jede Maschine.",
+        "others": "Zu jeder Maschine gehört eine eigene Regel mit kleinen ganzen Zahlen: 9, −6, 1 bei RANDU, 90, −44, 631 bei MINSTD, 2, 1, 1 beim Winzling. Es ist jene, deren Ebenen am weitesten auseinanderliegen. Von Streifen spricht die Seite, sobald eine Ebene über die Tiefe des Würfels um weniger als den halben Abstand verschmiert; diese Schwelle ist unsere Wahl.",
+        "sources": "Grundlage sind Wikipedia, die Zahlenfolge A096555 der OEIS und ein Aufsatz von Guy Steele und Sebastiano Vigna (2020), aus dem auch der Winzling stammt. Dessen Zugabe von 1 ist unsere Wahl. Marsaglias Aufsatz von 1968, «Random Numbers Fall Mainly in the Planes», wurde nicht im Original gelesen."
+      },
+      "symbols": {
+        "x": "n-te Zahl der Maschine, eine ganze Zahl",
+        "u": "dieselbe Zahl geteilt durch m, zwischen 0 und 1",
+        "a": "Faktor der Maschine",
+        "c": "was dazugezählt wird: 1 beim Winzling, sonst 0",
+        "m": "Zahl, durch die geteilt wird",
+        "mod": "Rest beim Teilen",
+        "a_randu": "Faktor von RANDU, 65539",
+        "k": "Nummer der Ebene, eine ganze Zahl",
+        "d": "Abstand von Ebene zu Ebene, in Würfelkanten",
+        "N": "Zahl der Ebenen im Würfel",
+        "phi": "Drehung in Grad",
+        "theta": "Neigung in Grad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "badrandom": {
+          "sequence": {
+            "title": "Die 25. Zahl von RANDU",
+            "setting": "RANDU mit dem Startwert 1.",
+            "reads": "24-mal malnehmen und den Rest behalten.",
+            "why": "Prüft die Rechnung Zahl um Zahl gegen die veröffentlichte Folge."
+          },
+          "planes": {
+            "title": "RANDU: 15 Ebenen",
+            "setting": "RANDU, 2000 Punkte.",
+            "reads": "Die ganzen Zahlen, die im Würfel Platz haben.",
+            "why": "Prüft, auf wie vielen Ebenen die gezeigten Punkte wirklich liegen."
+          },
+          "bound": {
+            "title": "Höchstens 2344 Ebenen möglich",
+            "setting": "RANDU, m = 2³¹.",
+            "reads": "Die dritte Wurzel aus 6 mal m, abgerundet.",
+            "why": "Prüft Marsaglias Grenze gegen den Wert der Quelle."
+          },
+          "round": {
+            "title": "Der Winzling wiederholt sich nach 128 Zahlen",
+            "setting": "Winzling, 2000 Punkte.",
+            "reads": "Die Runde ist so lang wie m.",
+            "why": "Prüft, dass unter 2000 Punkten nur 128 verschiedene sind. 37 und 1 erfüllen die drei Bedingungen der Quelle."
+          },
+          "gap": {
+            "title": "Von Ebene zu Ebene 9.2 % der Kante",
+            "setting": "RANDU.",
+            "reads": "Eins durch die Länge des Pfeils (9, −6, 1).",
+            "why": "Prüft den Abstand der Ebenen.",
+            "step": "Die Regel der Quelle, 9 mal die erste minus 6 mal die zweite plus die dritte Zahl, gibt den Pfeil (9, −6, 1), der senkrecht auf den Ebenen steht. Seine Länge ist die Wurzel aus 81 + 36 + 1 = 118, der Abstand eins durch diese Länge."
+          },
+          "edge": {
+            "title": "Ohne Neigung auf der Kante bei 56.31°",
+            "setting": "RANDU, Drehung 56.31°, Neigung 0°.",
+            "reads": "Der Tangens der Drehung ist 9 durch 6.",
+            "why": "Prüft die Richtung, aus der die Streifen erscheinen.",
+            "step": "Der Blick liegt in den Ebenen, wenn er senkrecht zum Pfeil (9, −6, 1) steht. Waagrecht hat er die Richtung (cos φ, sin φ, 0). Also ist 9 cos φ − 6 sin φ = 0."
+          }
+        }
+      },
+      "symbols": {
+        "badrandom_x": "n-te Zahl der Maschine, eine ganze Zahl",
+        "badrandom_u": "dieselbe Zahl geteilt durch m, zwischen 0 und 1",
+        "badrandom_m": "Zahl, durch die geteilt wird",
+        "badrandom_k": "Nummer der Ebene, eine ganze Zahl",
+        "badrandom_d": "Abstand von Ebene zu Ebene, in Würfelkanten",
+        "badrandom_N": "Zahl der Ebenen im Würfel",
+        "badrandom_phi": "Drehung in Grad",
+        "badrandom_P": "Zahlen, bis die Maschine von vorn beginnt"
+      }
+    }
+  }
+}

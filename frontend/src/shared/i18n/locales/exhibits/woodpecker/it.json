@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "woodpecker": {
+      "at": {
+        "bird": "Un picchio nero batte su un tronco. La testa arriva a 3,8 m/s, il becco entra di 9 mm nel legno e dopo 3,7 ms la testa è ferma. Lei vede uno di questi colpi di lato, mille volte rallentato.",
+        "brains": "Sotto ci sono due cervelli nello stesso colpo: quello dell’uccello e uno umano. Il colore mostra di quanto vi sale e scende la pressione. E può dare al picchio ciò che spesso gli si attribuisce: un cuscinetto tra becco e cervello."
+      },
+      "view_peck": "La testa di un picchio di lato, con il becco nel tronco tagliato",
+      "view_brains": "Due cervelli nella stessa scala, quello dell’uccello e uno umano, colorati secondo la pressione",
+      "view_slowing": "La frenata della testa nel tempo, con la soglia umana",
+      "view_length": "Quale frenata sopporta un cervello secondo la sua lunghezza, con i colpi più duri di tre specie di picchi",
+      "scene": {
+        "hole": "Foro",
+        "bird": "Uccello",
+        "human": "Umano",
+        "of_threshold": "della soglia",
+        "major": "Picchio rosso maggiore",
+        "pileatus": "Picchio pileato",
+        "martius": "Picchio nero"
+      },
+      "chart": {
+        "time": "Tempo",
+        "slowing": "Frenata (g)",
+        "length": "Lunghezza del cervello (mm)",
+        "caption": "La frenata finché la testa è ferma; il punto è l’istante del disegno. La linea orizzontale è la soglia umana di commozione cerebrale. Con il cuscinetto, la linea tratteggiata mostra lo stesso colpo con la testa rigida."
+      },
+      "play": {
+        "title": "Un colpo, mille volte rallentato",
+        "hint": "«Becca» lancia la testa contro il tronco. I pulsanti le danno un cranio rigido o un cuscinetto, i cursori cambiano velocità, legno e cervello. A riposo il disegno mostra il punto più profondo.",
+        "strike": "Becca",
+        "caption": "Il tronco è tagliato. In alto stanno la profondità del foro, la frenata e il tempo dal contatto. La molla a zigzag è il cuscinetto. Testa e becco sono disegnati sempre della stessa grandezza, qualunque lunghezza abbia il cervello.",
+        "brains_caption": "I due cervelli nella stessa scala e nello stesso colpo. Il colpo viene da sinistra: lì la pressione sale, a destra scende di altrettanto. Più il colore è forte, più la soglia è vicina; oltre il 100 % non diventa più forte.",
+        "heads": {
+          "stiff": "Testa rigida",
+          "cushion": "Con cuscinetto",
+          "as_deep": "Cuscinetto, stesso foro"
+        },
+        "speed_ms": "Velocità all’impatto",
+        "speed_ms_hint": "media dei picchi neri filmati: 3,8 m/s",
+        "give_mm": "Il cuscinetto cede",
+        "give_mm_hint": "zero è una testa rigida",
+        "give_unit": "mm ogni 100 N",
+        "brain_mm": "Lunghezza del cervello dell’uccello",
+        "brain_mm_hint": "picchio rosso maggiore 23 mm, picchio pileato 28 mm, picchio nero 33 mm, umano 151 mm; cambia solo la pressione, non la testa",
+        "wood_kn_m": "Rigidezza del legno",
+        "wood_kn_m_hint": "13 kN/m: ogni millimetro in più chiede 13 N in più",
+        "slowing": "Frenata massima",
+        "force": "Forza massima",
+        "depth": "Profondità del foro",
+        "squeeze": "Cuscinetto schiacciato di",
+        "wood_share": "Energia che va nel legno",
+        "pressure": "Pressione nel cervello dell’uccello, più e meno",
+        "longest": "Lunghezza di cervello che raggiunge la soglia",
+        "status": {
+          "stiff": "La testa si ferma in {{stop}} ms, frenata fino a {{slowing}} g. Nel cervello di {{brain}} mm la pressione sale al {{share}} % della soglia, in uno umano sarebbe al {{human}} %. Il foro è profondo {{depth}} mm.",
+          "cushion": "La testa si ferma in {{stop}} ms, frenata fino a {{slowing}} g. Nel cervello di {{brain}} mm la pressione sale al {{share}} % della soglia, in uno umano sarebbe al {{human}} %. Il foro è profondo {{depth}} mm; a questa velocità una testa rigida arriverebbe a {{stiff}} mm."
+        }
+      },
+      "model": {
+        "intro": "Nel modello la testa è un’unica massa di 72 g. Il legno resiste tanto più quanto più a fondo sta il becco: 13 N in più a ogni millimetro. È il valore che lo studio di Van Wassenbergh e altri (2022) dà per il suo picchio nero, e questa pagina segue quello studio.",
+        "stop": "La frenata massima cresce con la velocità e con la radice della rigidezza del legno. Quanto dura l’arresto non dipende dalla velocità.",
+        "hole": "Nel punto più profondo è solo la forza del legno a trattenere la testa. Più il foro è profondo, dunque, più forte è la frenata.",
+        "numbers": "A 3,8 m/s risultano 3,7 ms, 1615 m/s² o 165 g, 116 N e un foro di 8,9 mm. La simulazione dello studio, più dettagliata, ha 1700 m/s² e 9,05 mm. Al doppio della velocità, o in un legno quattro volte più rigido: il doppio della frenata.",
+        "pressure": "Qui il cervello è acqua in una scatola chiusa. Dal lato del colpo la pressione sale di p, dal lato opposto scende di altrettanto. Cresce con la frenata e con la lunghezza nella direzione del colpo.",
+        "threshold": "Per un cervello umano lo studio calcola a 1350 m/s² una pressione di 103 kPa davanti e di −101 kPa dietro. È la sua soglia di commozione cerebrale, per un colpo di circa 4 ms. Ne segue la lunghezza di 151 mm del modello, e allo stesso modo dai dati dello studio seguono 23, 28 e 33 mm per le tre specie di picchi. La soglia è una stima, e un cervello sopporta meglio i colpi più brevi che quelli più lunghi.",
+        "cushion": "Un cuscinetto cede di C a ogni newton. Legno e cuscinetto, uno dietro l’altro, agiscono come un’unica molla più morbida di rigidezza K; nella prima formula essa prende il posto di k.",
+        "faster": "Tanto veloce deve essere una testa con cuscinetto perché il foro sia altrettanto profondo.",
+        "same": "Allora i due effetti si annullano: la frenata è di nuovo quella senza cuscinetto. È cresciuto solo il lavoro dell’uccello, del 65 % con 5 mm ogni 100 N; il di più resta nel cuscinetto.",
+        "to_hammernail": "Lo stesso calcolo con martello e chiodo:",
+        "to_airbag": "Dove un lungo spazio di frenata aiuta davvero:"
+      },
+      "computed": {
+        "closed": "Fino al punto più profondo la testa si muove come una massa su una molla, per un quarto di oscillazione. La soluzione è una sinusoide in forma chiusa; la pagina non ha bisogno di passi di tempo.",
+        "system": "Più strada ha fatto la testa dal contatto, più forte viene frenata.",
+        "fitted": "Un numero è adattato: i 72 g, in modo che l’arresto duri 3,7 ms come nello studio. La profondità del foro, la frenata e la velocità con cuscinetto ne seguono da sé e si scostano da quelle dello studio dell’1 fino al 5 %.",
+        "left_out": "Tralasciati: il collo, che continua a spingere e ruota; la massa propria del becco; la rotazione e il moto laterale del cervello; molti colpi di seguito; e come il becco torna fuori. Per questo l’orologio si ferma nel punto più profondo."
+      },
+      "sweet": {
+        "answer": "Perché il suo cervello è corto, dice lo studio che questa pagina segue. Quando la testa si ferma, il cervello preme sulla propria estremità anteriore, e più è lungo, più massa preme lì. Nel modello un cervello umano raggiunge la soglia di commozione cerebrale a 138 g. Uno di 33 mm ha la stessa pressione solo a 630 g. Il colpo più duro filmato di un picchio nero era di 377 g.",
+        "caption": "La curva mostra a quale frenata un cervello di questa lunghezza raggiunge la pressione della soglia umana. I colpi più duri filmati stanno tutti sotto: picchio rosso maggiore 452 g, picchio pileato 294 g, picchio nero 377 g. Sono il 50, il 39 e il 60 % della pressione.",
+        "cushion": "L’osso spugnoso dietro il becco è stato a lungo creduto un ammortizzatore. Ma nei filmati l’occhio, che sta appena davanti al cervello, era frenato praticamente quanto il becco, in alcuni uccelli perfino di più. In questo modello un cuscinetto non servirebbe nemmeno: se cede di 5 mm ogni 100 N, la frenata scende da 165 a 128 g, ma il foro da 8,9 a 7,0 mm. Per lo stesso foro l’uccello deve colpire a 4,9 m/s, e ha di nuovo i suoi 165 g.",
+        "open": "Con ciò non è dimostrato che martellare non lasci alcuna traccia. Il confronto è con una soglia per un solo colpo nell’essere umano. Un altro studio (Farah e altri, 2018) ha trovato in cervelli di picchi depositi della proteina tau; se siano patologici, secondo lo studio, non si sa.",
+        "to_scaling": "Che cos’altro cambia la grandezza negli animali:"
+      },
+      "symbols": {
+        "a": "frenata massima",
+        "v": "velocità all’impatto",
+        "m": "massa della testa",
+        "k": "rigidezza del legno",
+        "K": "rigidezza di legno e cuscinetto insieme",
+        "C": "cedevolezza del cuscinetto",
+        "t": "tempo fino all’arresto",
+        "d": "profondità del foro",
+        "vC": "velocità con cuscinetto per lo stesso foro",
+        "p": "pressione all’estremità del cervello",
+        "rho": "densità dell’acqua",
+        "L": "lunghezza del cervello nella direzione del colpo",
+        "x": "strada della testa dal contatto",
+        "time": "tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "woodpecker": {
+          "hole": {
+            "title": "Foro: 9 mm",
+            "setting": "Picchio nero, 3,8 m/s, legno da 13 kN/m, testa rigida.",
+            "reads": "Van Wassenbergh e altri: nella loro simulazione il becco entra di 9,05 mm.",
+            "why": "Verifica la profondità del foro con la simulazione più dettagliata dello studio. Questa ha anche un collo che ruota e continua a spingere."
+          },
+          "slowing": {
+            "title": "Frenata: 1700 m/s²",
+            "setting": "Picchio nero, 3,8 m/s, legno da 13 kN/m, testa rigida.",
+            "reads": "Van Wassenbergh e altri: con 13 000 N/m il loro modello raggiunge una frenata massima di 1,7·10³ m/s² e una durata di 3,7 ms.",
+            "why": "Verifica la frenata massima. La massa è adattata solo alla durata, non alla frenata."
+          },
+          "cushion": {
+            "title": "Cuscinetto, stesso foro: 4,83 m/s",
+            "setting": "Cuscinetto da 5 mm ogni 100 N, cioè 20 000 N/m; legno da 13 kN/m.",
+            "reads": "Van Wassenbergh e altri: con una molla da 20 000 N/m alla testa servono 4,83 invece di 3,80 m/s per un foro altrettanto profondo.",
+            "why": "Verifica quanto più veloce deve essere una testa con cuscinetto."
+          },
+          "hardest": {
+            "title": "Colpo più duro: 60 % della soglia",
+            "setting": "8,7 m/s, che nel modello danno 3697 m/s²; cervello di 33 mm.",
+            "reads": "Van Wassenbergh e altri: al colpo più duro del picchio nero, 3697 m/s², sarebbe il 60 % della pressione umana.",
+            "why": "Verifica la pressione nel cervello. I 33 mm si leggono anche con la barra di scala della figura 4 dello studio."
+          },
+          "seventh": {
+            "title": "Sette volte più corto: circa 1000 g",
+            "setting": "Cervello di 21,6 mm, un settimo di 151 mm.",
+            "reads": "Van Wassenbergh e Mielke: il cervello del picchio è lungo circa un settimo di quello umano; la sua soglia sarebbe 7 × 135 g, o circa 1000 g.",
+            "why": "Verifica quanta più frenata sopporta un cervello più corto. La fonte arrotonda 945 a 1000."
+          },
+          "same": {
+            "title": "Stesso foro, stessa frenata",
+            "setting": "Cuscinetto da 5 mm ogni 100 N, 4,88 m/s, legno da 13 kN/m.",
+            "reads": "Van Wassenbergh e altri: se le teste con cuscinetto colpiscono così veloci che il foro è altrettanto profondo, il cervello non è protetto meglio.",
+            "why": "Verifica che il cuscinetto non serve al cervello, se il foro deve essere altrettanto profondo.",
+            "step": "Il cuscinetto rende la molla 1 + 13/20 = 1,65 volte più morbida e chiede una velocità √1,65 volte maggiore. Nella frenata i due effetti si annullano: 3,8 · √(13 000/0,072) = 1615 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "woodpecker_v": "velocità all’impatto",
+        "woodpecker_m": "massa della testa",
+        "woodpecker_k": "rigidezza del legno",
+        "woodpecker_a": "frenata massima",
+        "woodpecker_C": "cedevolezza del cuscinetto",
+        "woodpecker_L": "lunghezza del cervello nella direzione del colpo",
+        "woodpecker_d": "profondità del foro",
+        "woodpecker_vC": "velocità con cuscinetto per lo stesso foro",
+        "woodpecker_p": "pressione all’estremità del cervello",
+        "woodpecker_aH": "soglia umana",
+        "woodpecker_LH": "lunghezza del cervello umano",
+        "woodpecker_aL": "soglia per un cervello di lunghezza L",
+        "woodpecker_pH": "pressione nel cervello umano alla sua soglia"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "inkthread": {
+      "at": {
+        "pipe": "Da una vasca l’acqua entra, attraverso un imbuto, in un tubo di vetro orizzontale. Un tubicino aggiunge inchiostro, proprio nel mezzo. Finché l’acqua scorre piano, l’inchiostro traccia un filo dritto per tutto il tubo.",
+        "tap": "Apra di più il rubinetto in fondo. Prima passano singole chiazze di vortici, poi il filo si strappa del tutto e il colore riempie il tubo.",
+        "reynolds": "Così lo descrisse Osborne Reynolds nel 1883. Il numero in basso nell’immagine porta il suo nome."
+      },
+      "view_pipe": "Una vasca, un tubo di vetro e un rubinetto; in mezzo al tubo un filo d’inchiostro; sotto, la scala del numero di Reynolds",
+      "view_loss": "La perdita di pressione per metro di tubo secondo la velocità, con il filo dritto e strappato",
+      "view_edge": "La velocità a cui il filo si strappa, secondo la larghezza del tubo",
+      "scene": {
+        "straight": "filo dritto",
+        "patches": "passano chiazze di vortici",
+        "torn": "filo strappato",
+        "scale": "n. di Reynolds Re"
+      },
+      "chart": {
+        "up": "Perdita di pressione per metro di tubo (Pa)",
+        "along": "Velocità dell’acqua (m/s)",
+        "straight": "dritto",
+        "torn": "strappato",
+        "caption": "Punto: la sua acqua. Linea continua: ciò che accade con questo afflusso; tratteggiata: quanto costerebbe con l’altro. Nella fascia colorata la perdita cambia a ogni chiazza di vortici; lì, al posto del punto, c’è una linea."
+      },
+      "edge": {
+        "up": "Velocità dell’acqua (m/s)",
+        "along": "Larghezza del tubo (mm)",
+        "straight": "dritto",
+        "torn": "strappato",
+        "calm": "con afflusso calmo"
+      },
+      "play": {
+        "title": "Aprire il rubinetto",
+        "hint": "Faccia scorrere l’acqua più veloce finché il filo si strappa. Poi restringa il tubo, raffreddi l’acqua o calmi l’afflusso: il filo torna dritto?",
+        "caption": "Che cosa si muove: l’acqua con granelli fini, da sinistra a destra, e nei vortici l’inchiostro. L’acqua più veloce è disegnata più veloce, ma non in scala. Se il filo si strappa è calcolato; dove si strappa e come si arriccia è disegnato.",
+        "inflow": "Afflusso",
+        "inflows": {
+          "ordinary": "normale",
+          "calm": "molto calmo"
+        },
+        "speeds": {
+          "slow": "Piano",
+          "faster": "Un po’ più veloce",
+          "fast": "Veloce"
+        },
+        "speed": "Velocità dell’acqua",
+        "speed_hint": "La velocità media nel tubo. Il segno mostra fin dove il filo resta dritto, se sta sulla scala.",
+        "width": "Larghezza del tubo",
+        "water": "Temperatura dell’acqua",
+        "water_hint": "L’acqua calda è più fluida: a 50 °C ha poco più di metà della viscosità che ha a 20 °C.",
+        "reynolds": "Numero di Reynolds",
+        "edge": "Dritto fino a",
+        "litres": "Portata",
+        "viscosity": "Viscosità",
+        "loss_straight": "Perdita, filo dritto",
+        "loss_torn": "Perdita, filo strappato",
+        "loss_torn_note": "calcolata da Re = 4000",
+        "status": {
+          "straight": "Il filo resta dritto: numero di Reynolds {{re}}. In questo tubo vale fino a {{edge}} m/s.",
+          "calm": "Numero di Reynolds {{re}}, eppure il filo resta dritto, perché l’acqua entra così calma. Qui vale fino a {{edge}} m/s.",
+          "patches": "Passano chiazze di vortici e in mezzo il filo è dritto: numero di Reynolds {{re}}. Qui è così da {{edge}} a {{high}} m/s.",
+          "torn": "Il filo è strappato: numero di Reynolds {{re}}. Ogni metro di tubo costa {{times}} volte la pressione che serve con il filo dritto."
+        }
+      },
+      "symbols": {
+        "Re": "numero di Reynolds",
+        "rho": "densità dell’acqua",
+        "v": "velocità media dell’acqua",
+        "D": "larghezza del tubo",
+        "eta": "viscosità dell’acqua",
+        "vk": "velocità fino a cui il filo resta dritto",
+        "f": "fattore d’attrito",
+        "dp": "perdita di pressione per metro di tubo"
+      },
+      "model": {
+        "intro": "Nel tubo si contrastano due cose. L’inerzia può trascinare con sé un disturbo e farlo crescere, se è abbastanza grande; la viscosità, l’attrito interno dell’acqua, lo spiana. Osborne Reynolds trovò che conta il loro rapporto:",
+        "reynolds": "Inerzia contro viscosità: acqua più veloce, un tubo più largo e un liquido più fluido aumentano il numero. Non ha unità.",
+        "edge": "Risolvendo: la velocità a cui il numero di Reynolds raggiunge 2300. Nel tubo della pagina, largo 20 mm con acqua a 20 °C, sono 0,116 m/s.",
+        "borders": "La pagina calcola con limiti fissi, come li danno i manuali: dritto (laminare) sotto 2300, vortici ovunque (turbolento) sopra 4000, in mezzo chiazze di vortici. Vale per acqua che entra normalmente. Con l’afflusso molto calmo, nel modello il filo resta dritto fino a 13 000 e poi si strappa di colpo.",
+        "measured": "In realtà il limite non è così netto. In tubi di piombo con acqua agitata Reynolds trovò un limite inferiore vicino a 2000. Vasudevan Mukund e Björn Hof misurarono da dove le chiazze di vortici non si spengono più, per quanto lungo sia il tubo: tra 2020 e 2060.",
+        "loss": "L’attrito costa pressione: senza spinta da dietro l’acqua si fermerebbe. Quanto costa un metro di tubo sta nel fattore d’attrito.",
+        "friction": "Sopra per il filo dritto, secondo Hagen e Poiseuille; sotto per i vortici in un tubo liscio, secondo misure riassunte da Blasius, valida fino a Re = 100 000.",
+        "f_straight": "fattore d’attrito con il filo dritto",
+        "f_torn": "fattore d’attrito con il filo strappato",
+        "numbers": "Nel tubo della pagina passano, al limite inferiore, 2,2 litri al minuto; un secchio da 10 litri richiede così 4,6 minuti. Chi lo riempie più in fretta con un afflusso normale ha, nel modello, vortici nel tubo. Con il filo dritto il doppio della velocità costa il doppio della pressione, nei vortici 3,4 volte: 80,8 Pa al metro a 0,3 m/s, 271,9 Pa a 0,6 m/s.",
+        "energy": "La perdita di pressione è anche energia: 1 Pa significa 1 joule per ogni metro cubo d’acqua. Con il filo dritto gli strati d’acqua sfregano l’uno sull’altro; altrimenti i vortici prendono l’energia e si dividono in vortici sempre più piccoli. Alla fine, in entrambi i casi, è calore."
+      },
+      "computed": {
+        "closed": "Non ci sono passi di tempo. Larghezza, velocità e temperatura danno il numero di Reynolds; da questo e dall’afflusso viene lo stato del filo; la perdita di pressione è una formula chiusa. La viscosità dell’acqua viene da una formula adattata, la densità resta 998 kg/m³.",
+        "explicit": "Le stesse due perdite con il numero di Reynolds sostituito: sopra (I) con il filo dritto, sotto (II) con il filo strappato. Sopra conta solo la viscosità e non la densità; sotto conta quasi solo l’inerzia.",
+        "drawn": "I vortici sono disegnati, non calcolati. Il punto in cui il filo si strappa segue ciò che vide Reynolds: con la velocità si avvicina all’imbocco, ma mai a meno di circa 30 larghezze di tubo.",
+        "left_out": "Tralasciati: il primo tratto dopo l’imbocco, dove la corrente cerca ancora la sua forma e la perdita è maggiore; pareti ruvide, curve e valvole; e quanto forte dev’essere una spinta per strappare il filo. Solo i due afflussi ne tengono il posto."
+      },
+      "sweet": {
+        "answer": "Quando velocità per larghezza è abbastanza grande rispetto alla viscosità: nel modello, con afflusso normale, da un numero di Reynolds di 2300. Per questo in un tubo largo la metà il filo si strappa solo a velocità doppia: a 10 mm da 0,23 m/s, a 20 mm da 0,12 m/s. E l’acqua calda lo strappa prima: a 0,1 m/s resta dritto a 20 °C (Re = 1989), ma non più a 50 °C (Re = 3658).",
+        "caption": "I limiti per acqua a 20 °C, entrambi gli assi in potenze di dieci. Linea in basso: dritto fin qui. In alto: strappato da qui. In mezzo passano chiazze di vortici. Tratteggiata: fin dove il filo resta dritto con un afflusso molto calmo.",
+        "push": "Ma il numero da solo non decide. Reynolds ebbe l’impressione che ci voglia un disturbo perché il filo si strappi. Se lasciava entrare l’acqua molto calma, restava dritto fin verso 13 000. La stessa acqua, nello stesso tubo e alla stessa velocità, può dunque fare entrambe le cose: a 0,3 m/s un metro costa 24,1 Pa con il filo dritto e 80,8 Pa con il filo strappato.",
+        "vessels": "Quanto costa una corrente liscia in tubi stretti lo mostra anche",
+        "unstir": "Con un numero di Reynolds molto sotto 1 l’inchiostro si può persino rimescolare all’indietro:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inkthread": {
+          "number": {
+            "title": "Numero di Reynolds nel tubo della pagina: 996",
+            "setting": "Tubo di 20 mm, acqua a 20 °C, 0,05 m/s.",
+            "reads": "Università di Warwick: il numero di Reynolds è il rapporto tra forze d’inerzia e forze viscose. Wikipedia: l’acqua a 20 °C ha 1,0016 mPa·s.",
+            "why": "Controlla il numero da cui dipende tutto. La pagina usa una formula adattata per la viscosità, da cui lo 0,2 % di differenza."
+          },
+          "edge": {
+            "title": "Tubo di 17 mm: dritto fino a 0,136 m/s",
+            "setting": "Tubo di 17 mm, acqua a 20 °C, afflusso normale, 0,13 m/s: appena sotto il limite.",
+            "reads": "Università di Warwick, esempio 1: a quale velocità l’acqua a 20 °C in un tubo di 17 mm raggiunge il limite accettato di 2300?",
+            "why": "Controlla la velocità al limite con l’esercizio di un laboratorio universitario."
+          },
+          "calm": {
+            "title": "Il tubo di vetro di Reynolds, acqua calma: 0,627 m/s",
+            "setting": "Tubo di 26,8 mm, acqua a 10 °C, afflusso molto calmo, 0,6 m/s.",
+            "reads": "Reynolds 1883: per tubi di vetro con acqua quasi calma vale questo valore critico, con larghezze in metri e temperature in °C.",
+            "why": "Controlla il limite con afflusso calmo con la formula di Reynolds stesso. La pagina arrotonda a 13 000, da cui fino al 2 % di differenza."
+          },
+          "straight": {
+            "title": "Perdita di pressione, filo dritto: 4,01 Pa/m",
+            "setting": "Tubo di 20 mm, acqua a 20 °C, 0,05 m/s.",
+            "reads": "Wikipedia: per il flusso laminare il fattore d’attrito 64/Re segue dalla legge di Poiseuille, che viene da una soluzione esatta.",
+            "why": "Controlla la perdita con il filo dritto, con la viscosità della tabella."
+          },
+          "torn": {
+            "title": "Perdita di pressione, filo strappato: 80,8 Pa/m",
+            "setting": "Tubo di 20 mm, acqua a 20 °C, afflusso normale, 0,3 m/s.",
+            "reads": "Wikipedia: la formula di Blasius per tubi lisci vale fino a un numero di Reynolds di 100 000.",
+            "why": "Controlla la perdita nei vortici, con la viscosità della tabella."
+          },
+          "slope": {
+            "title": "La misura di Reynolds: esponente 1,722",
+            "setting": "Tubo di 20 mm, acqua a 20 °C, la velocità raddoppiata da 0,3 a 0,6 m/s.",
+            "reads": "Reynolds 1883: sopra il limite, la perdita nei suoi due tubi di piombo cresceva con la velocità elevata a 1,722.",
+            "why": "Controlla quanto ripida cresce la perdita nei vortici, con una misura. La formula di Blasius ha 1,75, da cui l’1,6 % di differenza."
+          }
+        }
+      },
+      "symbols": {
+        "inkthread_Re": "numero di Reynolds",
+        "inkthread_rho": "densità dell’acqua",
+        "inkthread_v": "velocità media dell’acqua",
+        "inkthread_D": "larghezza del tubo",
+        "inkthread_eta": "viscosità dell’acqua",
+        "inkthread_vk": "velocità fino a cui il filo resta dritto",
+        "inkthread_P": "misura della viscosità di Reynolds, 1 a 0 °C",
+        "inkthread_T": "temperatura dell’acqua",
+        "inkthread_dp": "perdita di pressione per metro di tubo",
+        "inkthread_dpv": "perdita di pressione alla velocità v",
+        "inkthread_n": "esponente: quanto ripida cresce la perdita con la velocità"
+      }
+    }
+  }
+}

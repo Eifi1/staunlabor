@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "wrongpresent": {
+      "at": {
+        "hat": "Zwölf Gäste wollen einander beschenken. Jeder schreibt seinen Namen auf einen Zettel, alle Zettel kommen in einen Hut, und jeder zieht einen: Wessen Name darauf steht, der bekommt von ihm ein Geschenk. Dumm nur, wenn jemand sich selbst zieht. Dann ist die Auslosung missglückt, und alle beginnen von vorn.",
+        "try": "Laden Sie mehr Gäste ein und raten Sie zuerst: Glückt die Auslosung dann öfter oder seltener? Losen Sie danach hundertmal aus."
+      },
+      "view_draw": "Die Gäste mit den gezogenen Zetteln; wer den eigenen Namen gezogen hat, ist hervorgehoben",
+      "view_chart": "Diagramm: wie wahrscheinlich es ist, dass so viele Gäste den eigenen Namen ziehen",
+      "view_guests": "Diagramm: die Chance, dass niemand den eigenen Namen zieht, bei zwei bis zwölf Gästen",
+      "chart": {
+        "axis": "So viele Gäste ziehen den eigenen Namen",
+        "chance": "berechnete Chance",
+        "played": "Ihre Auslosungen",
+        "caption": "Ganz links die geglückten Auslosungen: Niemand zieht den eigenen Namen. Die Rauten erscheinen, sobald Sie neu auslosen."
+      },
+      "guests": {
+        "axis": "Zahl der Gäste",
+        "caption": "Die Chance, dass niemand den eigenen Namen zieht. Sie pendelt und kommt schon bei sechs Gästen fast zur Ruhe. Die Achse beginnt bei 30 %, nicht bei null."
+      },
+      "play": {
+        "title": "Eine Auslosung",
+        "hint": "Lassen Sie die Gäste einen nach dem anderen ziehen, losen Sie neu aus oder gleich hundertmal.",
+        "caption_numbers": "Jeder Kreis ist ein Gast mit seiner Nummer, darunter der Zettel, den er gezogen hat. Eingerahmt: Gast und Zettel haben dieselbe Nummer.",
+        "caption_dots": "Jeder Punkt ist ein Gast. Grau: hat noch nicht gezogen. Gross und umrandet: hat den eigenen Namen gezogen.",
+        "guests": "Gäste",
+        "guests_hint": "Von 2 bis 10’000, so viele Zettel wie Gäste. Eine andere Zahl löscht die gezählten Auslosungen.",
+        "again": "Neu auslosen",
+        "series": "{{rounds}} Auslosungen",
+        "tally": "Geglückte Auslosungen: {{worked}} von {{made}}. Eigene Namen je Auslosung im Durchschnitt: {{average}}.",
+        "nobody_tile": "Chance, dass niemand sich selbst zieht",
+        "each_tile": "Chance eines Gastes, sich selbst zu ziehen",
+        "average_tile": "Eigene Namen je Auslosung, im Durchschnitt",
+        "draws_tile": "Auslosungen, bis es glückt, im Durchschnitt",
+        "status": {
+          "running": "Gezogen haben {{drawn}} von {{guests}} Gästen, den eigenen Namen bisher: {{own}}.",
+          "nobody": "Geglückt: Von {{guests}} Gästen hat niemand den eigenen Namen gezogen.",
+          "one": "Missglückt: Von {{guests}} Gästen hat einer den eigenen Namen gezogen, Nr. {{who}}.",
+          "several": "Missglückt: Von {{guests}} Gästen haben {{own}} den eigenen Namen gezogen."
+        }
+      },
+      "model": {
+        "intro": "Gerechnet wird mit gut gemischten Zetteln: Jede denkbare Verteilung der Namen ist gleich wahrscheinlich. Gezogen wird, bis der Hut leer ist, und niemand legt einen Zettel zurück.",
+        "sum": "Die Chance einer geglückten Auslosung, Schritt für Schritt. Von 100 % gehen die Chancen aller Gäste ab, sich selbst zu ziehen: zusammen nochmals 100 %. Damit sind Auslosungen mit zwei eigenen Namen doppelt abgezogen; 50 % kommen zurück. Das ist für drei eigene Namen wieder zu viel: 16.7 % gehen weg, dann kommen 4.2 % dazu, und so fort. Mit jedem weiteren Gast kommt ein Schritt hinzu, aber die Schritte werden rasch winzig.",
+        "limit": "Diesem Wert nähert sich die Chance. Zwischen zehn und zehntausend Gästen ändert sie sich um weniger als ein Hunderttausendstel Prozentpunkt.",
+        "law": "So wahrscheinlich ziehen genau k Gäste den eigenen Namen, wenn es viele Gäste sind. Es ist das Gesetz, dem seltene Ereignisse folgen, wenn im Durchschnitt eines eintritt: die Poisson-Verteilung.",
+        "until": "So oft muss man im Durchschnitt auslosen, bis niemand sich selbst zieht. Nach zehn Versuchen hat es mit einer Chance von 99 % mindestens einmal geklappt.",
+        "circle": "Es geht auch ohne Wiederholen: Man legt die gemischten Zettel in einen Kreis, und jeder beschenkt den Nächsten im Kreis. So trifft es nie jemanden selbst. Dafür kommen nicht mehr alle Verteilungen vor, etwa keine, in der zwei einander gegenseitig beschenken (ausser bei nur zwei Gästen).",
+        "history": "Die Frage ist alt. Pierre Rémond de Montmort stellte sie 1708 in einem Buch über Glücksspiele und löste sie 1713, etwa gleichzeitig mit Nikolaus Bernoulli. Oft wird sie mit Hüten erzählt, die an der Garderobe zufällig zurückgegeben werden.",
+        "more": "Dieselbe Zahl 1/e, noch ein Glücksspiel für viele und dieselbe Verteilung in einem Jahr voller Unfälle:"
+      },
+      "computed": {
+        "draw": "Für jede Auslosung mischt der Browser die Zettel mit einem Zufallsgenerator und vergleicht Gast um Gast. Die Rauten im Diagramm sind solche Auslosungen. Die Balken und die Kacheln stammen dagegen aus einer Rechnung über alle denkbaren Verteilungen.",
+        "exact": "Die genaue Chance für k eigene Namen: k Gäste treffen sich selbst, und unter den übrigen n − k trifft es niemanden. Bei vielen Gästen genügen die ersten 26 Glieder der Summe; die späteren ändern an der Zahl im Rechner nichts mehr.",
+        "left_out": "Weggelassen ist, was an echten Festen vorkommt: Wer sich selbst zieht, legt den Zettel gleich zurück und zieht nochmals, Paare sollen einander nicht beschenken, Zettel kleben zusammen. Damit ändern sich die Chancen."
+      },
+      "sweet": {
+        "balance": "Bei zehntausend Gästen trifft es sicher jemanden, möchte man meinen: So viele können sich selbst ziehen! Aber mit jedem Gast liegt auch ein Zettel mehr im Hut. Bei zehn Gästen zieht jeder mit der Chance 1/10 sich selbst, bei zehntausend nur noch mit 1/10’000.",
+        "average": "Mehr Gäste mal eine kleinere Chance: Beides hebt sich genau auf. Im Durchschnitt vieler Auslosungen zieht immer einer sich selbst, wie viele auch mitmachen.",
+        "spread": "Einer im Durchschnitt heisst nicht jedes Mal einer. Bei zwölf Gästen trifft es in 36.8 % der Auslosungen niemanden, in ebenfalls 36.8 % genau einen und in den übrigen 26.4 % mehrere. Auch diese Anteile bleiben fast gleich, wenn mehr Gäste kommen.",
+        "answer": "Wie wahrscheinlich zieht also niemand den eigenen Namen? In 36.8 % der Auslosungen, gut einem Drittel, und das ab sechs Gästen bei jeder Zahl. Nur in ganz kleinen Runden schwankt es: Bei zwei Gästen sind es 50 %, bei dreien 33.3 %."
+      },
+      "symbols": {
+        "p0": "Chance, dass niemand den eigenen Namen zieht",
+        "n": "Zahl der Gäste und der Zettel",
+        "e": "eulersche Zahl, 2.718",
+        "W": "Zahl der Auslosungen bis zur ersten geglückten, im Durchschnitt",
+        "A": "Zahl der Gäste, die sich selbst ziehen, im Durchschnitt",
+        "i": "Nummer des Schritts, ab null gezählt",
+        "pk": "Chance, dass genau k Gäste den eigenen Namen ziehen",
+        "k": "Zahl der Gäste, die den eigenen Namen ziehen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wrongpresent_p0": "Chance, dass niemand den eigenen Namen zieht",
+        "wrongpresent_n": "Zahl der Gäste und der Zettel",
+        "wrongpresent_e": "eulersche Zahl, 2.718",
+        "wrongpresent_W": "Zahl der Auslosungen bis zur ersten geglückten, im Durchschnitt",
+        "wrongpresent_A": "Zahl der Gäste, die sich selbst ziehen, im Durchschnitt",
+        "wrongpresent_D": "Zahl der Verteilungen, in denen niemand den eigenen Namen hat",
+        "wrongpresent_p2": "Chance, dass genau zwei den eigenen Namen ziehen",
+        "wrongpresent_D2": "Zahl der Verteilungen, in denen genau zwei den eigenen Namen haben"
+      },
+      "cases": {
+        "wrongpresent": {
+          "four": {
+            "title": "Vier Gäste, von Hand gezählt",
+            "setting": "4 Gäste.",
+            "reads": "Wikipedia, «Derangement»: Von 24 Verteilungen lassen 9 niemanden bei sich selbst, das sind 37.50 %.",
+            "why": "Prüft die Chance an einer Runde, die sich auf einem Blatt Papier ganz aufschreiben lässt."
+          },
+          "ten": {
+            "title": "Zehn Gäste",
+            "setting": "10 Gäste.",
+            "reads": "Wikipedia, «Derangement»: 1’334’961 geglückte Verteilungen, von 10! = 3’628’800 insgesamt. Das sind 36.79 %.",
+            "why": "Prüft die kleinere der beiden Zahlen im Titel an einer veröffentlichten Tabelle."
+          },
+          "two": {
+            "title": "Sieben Geschenke, zwei am richtigen Ort",
+            "setting": "7 Gäste.",
+            "reads": "Wikipedia, «Rencontres numbers»: 924 Verteilungen, von 7! = 5040. Das sind 18.33 %, der Balken bei 2.",
+            "why": "Prüft einen anderen Balken des Diagramms als den ersten."
+          },
+          "crowd": {
+            "title": "Zehntausend Gäste",
+            "setting": "10’000 Gäste.",
+            "reads": "Wikipedia, «Rencontres numbers»: Bei sehr vielen nähert sich die Chance 1/e, das sind 36.79 %.",
+            "why": "Prüft, dass es bei zehntausend Gästen nicht schwerer ist als bei zehn."
+          },
+          "average": {
+            "title": "Im Durchschnitt einer",
+            "setting": "100 Gäste.",
+            "reads": "Wikipedia, «Rencontres numbers»: Im Durchschnitt bleibt genau 1 am eigenen Platz, wie viele es auch sind.",
+            "why": "Prüft, ob die Balken zusammen diesen Durchschnitt ergeben. Die Seite rechnet ihn aus den Chancen, nicht aus der Abkürzung n · 1/n."
+          },
+          "until": {
+            "title": "So oft auslosen, bis es glückt",
+            "setting": "4 Gäste.",
+            "reads": "Aus Wikipedia, «Derangement» und «Geometric distribution»: 24/9 Auslosungen im Durchschnitt, das sind 2.67.",
+            "why": "Prüft, wie viel Geduld eine kleine Runde braucht.",
+            "step": "Eine Auslosung unter vier Gästen glückt mit der Chance 9/24. Die Auslosungen wissen nichts voneinander, darum braucht es im Durchschnitt eins geteilt durch diese Chance: 24/9."
+          }
+        }
+      }
+    }
+  }
+}

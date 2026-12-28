@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "ollie": {
+      "at": {
+        "jump": "Un monopatín salta al aire con su patinador, y este no lo sujeta por ninguna parte. Parece pegado a sus pies. Sin embargo, primero lo pisa hacia abajo: el extremo trasero golpea el suelo.",
+        "act": "Hágalo saltar, a cámara lenta. Ajuste a qué velocidad golpea el extremo trasero y con cuánta fuerza aprieta después el pie delantero. ¿Queda la tabla horizontal mientras el patinador sigue en el aire?",
+        "history": "El salto se llama ollie, por el apodo de Alan Gelfand, que lo mostró en 1978 en piscinas de bordes redondeados. Rodney Mullen lo presentó en 1982 en suelo llano. Esta página calcula por qué funciona; no es un manual."
+      },
+      "view_scene": "Monopatín y patinador durante el salto, de lado",
+      "view_heights": "Cuánto suben la tabla y el patinador con el tiempo",
+      "view_trick": "Altura de la tabla horizontal según la presión del pie delantero",
+      "heights": {
+        "axis": "Subida del centro de masas, cm",
+        "time": "segundos desde el golpe",
+        "board": "tabla",
+        "rider": "patinador",
+        "caption": "En el salto con que empieza la página, la tabla sube más que el centro de masas del patinador: entre ambos se pliegan las piernas. La altura de la tabla se cuenta desde que rueda, la del patinador desde el despegue. En la línea de puntos la tabla está horizontal."
+      },
+      "trick": {
+        "axis": "Ruedas sobre el suelo, tabla horizontal, cm",
+        "force": "presión del pie delantero, N",
+        "taped": "con lija",
+        "bare": "sin rozamiento",
+        "caption": "Para el golpe con que empieza la página. A la izquierda de cada curva el pie aprieta demasiado poco: la tabla cae antes de quedar horizontal. El punto es el salto de la página."
+      },
+      "play": {
+        "title": "Golpear y enderezar",
+        "hint": "Cada control vale para el salto siguiente. Si su dispositivo pide menos movimiento, verá enseguida el momento en que la tabla queda horizontal.",
+        "jump": "Saltar",
+        "caption": "A escala, visto por alguien que va al lado. El punto en el patinador es su centro de masas. Flechas: el golpe del suelo atrás, después la presión del pie delantero y el rozamiento que arrastra la tabla hacia la punta. El cuerpo y la preparación hasta el golpe son esbozos.",
+        "tail_m_s": "Golpe del extremo trasero",
+        "tail_m_s_hint": "la velocidad con que llega al suelo",
+        "foot_n": "Presión del pie delantero",
+        "foot_n_hint": "perpendicular a la tabla, hasta que está horizontal; 10 N son más o menos el peso de 1 kg",
+        "foot_m": "Pie delantero ante el centro",
+        "foot_m_hint": "más adelante, la misma presión gira más",
+        "grip": "Coeficiente de rozamiento",
+        "grip_hint": "zapatilla sobre lija; 0: totalmente liso",
+        "jump_m": "Salto del patinador",
+        "jump_m_hint": "lo que sube su centro de masas",
+        "blow": "Golpe del suelo",
+        "rise": "La tabla sube después a",
+        "turn": "Giro después",
+        "level": "Horizontal tras",
+        "height": "Altura de las ruedas entonces",
+        "bare": "Altura sin rozamiento",
+        "status": {
+          "ready": "La tabla rueda, con los dos pies encima.",
+          "popping": "El pie trasero pisa el extremo: la tabla bascula sobre las ruedas traseras.",
+          "pressed": "{{t}} s después del golpe, la punta a {{tilt}}°. El pie delantero la empuja hacia abajo; el trasero está en el aire.",
+          "free": "{{t}} s después del golpe, la punta a {{tilt}}°. Ningún pie aprieta, la tabla sigue girando.",
+          "fits": "Horizontal tras {{t}} s, las ruedas a {{height}} cm del suelo. Del centro de masas del patinador a la tabla hay {{legs}} cm: en este momento las piernas llegan hasta ahí.",
+          "tight": "Horizontal tras {{t}} s, las ruedas a {{height}} cm del suelo. Al patinador le quedan {{legs}} cm hasta su centro de masas: las piernas no se pliegan tanto. Tendría que saltar más alto.",
+          "far": "Horizontal tras {{t}} s, las ruedas a {{height}} cm del suelo. Hasta el centro de masas del patinador hay {{legs}} cm: las piernas no son tan largas y los pies pierden la tabla.",
+          "late": "Horizontal tras {{t}} s, las ruedas a {{height}} cm del suelo. Demasiado tarde: el patinador ya ha bajado.",
+          "fell": "De nuevo en el suelo tras {{t}} s, la punta a {{tilt}}°: el pie delantero no ha enderezado la tabla a tiempo.",
+          "untouched": "De nuevo en el suelo tras {{t}} s, la punta a {{tilt}}°: sin pie delantero, la tabla no queda horizontal."
+        }
+      },
+      "model": {
+        "intro": "El pie trasero hace bascular la tabla sobre las ruedas traseras. Cuando el extremo toca el suelo, el suelo empuja a su vez. Este golpe actúa por detrás del centro de masas y por eso hace dos cosas: lanza toda la tabla hacia arriba y frena su giro.",
+        "shares": "El golpe P da al centro de masas velocidad hacia arriba, más a una tabla ligera que a una pesada. Como actúa a una distancia L por detrás del centro de masas, quita giro al mismo tiempo.",
+        "blow": "Así de fuerte es el golpe si el extremo rebota con la fracción e de su velocidad. Para e la página toma 0,8, como el estudio en que se apoya.",
+        "numbers": "En el salto de esta página el extremo golpea a 2,3 m/s. La tabla está entonces a 34°, y su centro de masas ya sube a 1,8 m/s porque la tabla gira. El golpe de 2,7 N·s lo convierte en 2,9 m/s. De 634° de giro por segundo quedan 167.",
+        "foot": "Ahora la tabla vuela, pero sigue girando. Si ningún pie la aprieta, en este modelo cae con la punta a 121°, más allá de la vertical. El pie delantero la gira de vuelta, porque está delante del centro y aprieta. Al hacerlo resbala hacia delante, y la lija áspera arrastra la tabla.",
+        "force": "Esta es la fuerza hacia arriba que viene del pie delantero. Su presión apunta en parte hacia abajo; el rozamiento, en parte hacia arriba. Si F es negativa, enderezar cuesta altura.",
+        "grip": "Con un coeficiente de rozamiento de 0,8, el pie solo levanta la tabla cuando está más inclinada que 51°. En el salto de esta página llega como mucho a 40°. El rozamiento, pues, no la levanta: abarata la presión. De 100 N de presión, 76 apuntan allí hacia abajo, y el rozamiento devuelve 52.",
+        "rider": "El patinador salta por su cuenta. Aquí su centro de masas sube 20 cm, y la tabla queda horizontal a 45 cm del suelo. Es posible porque encoge las piernas: del centro de masas a la tabla quedan entonces 82 cm. Los pies suben con la tabla, no la llevan.",
+        "chosen": "La masa (2,377 kg), el momento de inercia (0,122 kg·m²) y la forma de la tabla, el coeficiente de rozamiento y los límites de las piernas (46,6 cm a 1,13 m) proceden de un estudio de la Universidad Técnica de Delft de 2023 y de su programa. La velocidad del golpe, la presión y el lugar del pie delantero y el salto del patinador los hemos elegido nosotros."
+      },
+      "computed": {
+        "tilt": "El pie delantero frena el giro de manera uniforme y lo invierte. La tabla está horizontal cuando θ es cero, en el salto de esta página tras 0,26 s.",
+        "height": "La altura del centro de masas: un lanzamiento, más lo que el pie da o quita. La integral cuenta cada fuerza con el tiempo que aún le queda; se calcula en 40 franjas.",
+        "catch": "Cuando la tabla está horizontal, el pie trasero se apoya y detiene el giro. También eso la empuja un poco hacia abajo; después vuela libre en este modelo. El patinador ha aterrizado cuando su centro de masas está tan bajo como en el despegue.",
+        "left_out": "Se deja fuera: todo lo que ocurre hacia delante y hacia atrás, aquí la tabla está siempre bajo el patinador; la flexión de la madera; que un pie real aprieta unas veces más y otras menos, y se desplaza; que el rozamiento actúa encima de la tabla, a 1,5 cm sobre el centro de masas.",
+        "study": "Con un cálculo mucho más completo, el estudio busca el ollie más alto: 88 cm la tabla, 27 cm el centro de masas del patinador. Su golpe, 1082° por segundo, llevaría la tabla de esta página a 116 cm, más de lo que permiten las piernas. Ambas cosas están calculadas, no medidas."
+      },
+      "sweet": {
+        "answer": "Lo lanzan hacia arriba el pisotón y el suelo. El pie trasero hace bascular la tabla sobre las ruedas traseras, y su centro ya sube. Cuando el extremo golpea el suelo, el rebote le da más velocidad hacia arriba y frena el giro. El pie delantero la pone horizontal, y los pies encogidos suben con ella. Nada tiene que pegarse.",
+        "force": "Todo depende del pie delantero. Si en el salto de esta página aprieta con menos de 6,2 N, la tabla cae antes de quedar horizontal. Llega más alto con unos 16 N, a 46 cm. Con 50 N queda horizontal antes, pero a solo 35 cm: el pie la empuja hacia abajo.",
+        "glue": "Sin ningún rozamiento, la tabla de esta página llegaría a 32 en vez de 45 cm. La lija, pues, no la sujeta al pie: ahorra altura.",
+        "sweetspot": "Lo que hace un golpe con una vara, según dónde caiga:",
+        "wheelie": "También una moto se levanta sobre su rueda trasera:"
+      },
+      "symbols": {
+        "P": "golpe del suelo, un impulso: fuerza por duración",
+        "m": "masa de la tabla",
+        "L": "distancia del extremo trasero al centro de masas, a lo largo del suelo",
+        "I": "momento de inercia de la tabla respecto a su eje transversal",
+        "u": "velocidad del centro de masas hacia arriba, antes y después del golpe",
+        "omega": "giro de la tabla, punta hacia arriba, antes y después del golpe",
+        "e": "fracción de su velocidad con que rebota el extremo",
+        "v": "velocidad del extremo trasero al golpear",
+        "F": "fuerza del pie delantero hacia arriba",
+        "N": "presión del pie delantero, perpendicular a la tabla",
+        "mu": "coeficiente de rozamiento entre zapatilla y tabla",
+        "theta": "inclinación de la tabla, punta hacia arriba",
+        "theta1": "inclinación en el golpe",
+        "omega1": "giro después del golpe",
+        "s": "distancia del pie delantero al centro",
+        "t": "tiempo desde el golpe",
+        "y": "altura del centro de masas",
+        "y1": "altura del centro de masas en el golpe",
+        "u1": "velocidad hacia arriba después del golpe",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "tau": "momento en que actúa la fuerza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ollie": {
+          "turning": {
+            "title": "Lo que el golpe deja del giro: 286° por segundo",
+            "setting": "El golpe del estudio: la tabla gira a 1082° por segundo.",
+            "reads": "Estudio: en el choque, el giro baja de 1082 a 286° por segundo, calculado con la ley del choque de Newton y e = 0,8.",
+            "why": "Comprueba el golpe con un cálculo ajeno para la misma tabla. Permitido: 0,5 %."
+          },
+          "rise": {
+            "title": "La velocidad hacia arriba: 5 m/s",
+            "setting": "El mismo golpe.",
+            "reads": "Estudio: la velocidad hacia arriba crece de 3 a 5 m/s.",
+            "why": "Comprueba el lanzamiento. El estudio solo da metros por segundo enteros. Permitido: 1 %."
+          },
+          "loss": {
+            "title": "Lo que se traga el golpe: 1,8 J",
+            "setting": "El mismo golpe.",
+            "reads": "Estudio, tabla 1: 2,377 kg, 0,122 kg·m², pérdida en el choque 1,778 J.",
+            "why": "Comprueba la energía que se queda en el suelo y en la madera. La masa, el momento de inercia y el giro del estudio están redondeados; la página da un 1,4 % más. Permitido: 2 %."
+          },
+          "rider": {
+            "title": "El patinador al despegar: 2,26 m/s",
+            "setting": "El patinador del estudio: su centro de masas sube 26,6 cm.",
+            "reads": "Estudio, tabla 1: altura del salto 0,266 m, velocidad máxima 2,261 m/s.",
+            "why": "Comprueba a qué velocidad sale el patinador para llegar tan alto. Permitido: 1,5 %."
+          },
+          "kept": {
+            "title": "Lo que el golpe no puede cambiar: 2,92 kg·m²/s",
+            "setting": "El salto de la página.",
+            "reads": "Wikipedia: el momento angular se conserva si no hay un par externo.",
+            "why": "Comprueba el momento angular respecto al extremo trasero antes y después del golpe. Permitido: 10⁻⁹.",
+            "step": "El golpe cae justo en el extremo trasero, así que respecto a ese punto no tiene brazo. El momento angular respecto a él es el giro por el momento de inercia, más masa por distancia por velocidad hacia arriba; calculado a mano antes del golpe, en el modelo después."
+          },
+          "level": {
+            "title": "La altura en pasos pequeños: 45 cm",
+            "setting": "El salto de la página.",
+            "reads": "Estudio: el rozamiento hace que la fuerza del pie apunte más hacia arriba que la presión sola; así la tabla baja menos mientras se endereza.",
+            "why": "Comprueba fórmula e integral con un cálculo en pasos de una cienmilésima de segundo. Permitido: 0,1 %.",
+            "step": "En cada paso el pie quita al giro 20 · 0,25/0,122 rad/s². La velocidad hacia arriba cambia en 20 · (0,8 · sen θ − cos θ)/2,377 − 9,81 m/s². Ambas se suman hasta que la tabla está horizontal; se resta la altura del centro de masas al rodar."
+          }
+        }
+      },
+      "symbols": {
+        "ollie_L": "distancia del extremo trasero al centro de masas",
+        "ollie_m": "masa de la tabla",
+        "ollie_I": "momento de inercia de la tabla",
+        "ollie_P": "golpe del suelo",
+        "ollie_v": "velocidad del extremo trasero al golpear",
+        "ollie_g": "aceleración de la gravedad",
+        "ollie_omega1": "giro después del golpe",
+        "ollie_omega0": "giro antes del golpe",
+        "ollie_u0": "velocidad hacia arriba antes del golpe",
+        "ollie_u1": "velocidad hacia arriba después del golpe",
+        "ollie_W": "energía perdida",
+        "ollie_e": "fracción de su velocidad con que rebota el extremo",
+        "ollie_uR": "velocidad del patinador al despegar",
+        "ollie_h": "lo que sube su centro de masas",
+        "ollie_y": "altura del centro de masas",
+        "ollie_N": "presión del pie delantero",
+        "ollie_mu": "coeficiente de rozamiento",
+        "ollie_theta": "inclinación de la tabla"
+      }
+    }
+  }
+}

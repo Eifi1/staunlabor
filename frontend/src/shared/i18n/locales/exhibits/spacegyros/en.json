@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "spacegyros": {
+      "at": {
+        "station": "The International Space Station flies flat above the Earth. It is to turn upside down without engines. Four heavy wheels run on its frame, the gyros, each at 6600 turns a minute. Motors can tilt their axles in any direction.",
+        "task": "When a motor tilts a gyro’s axle, the station turns in return. That works until all the gyros point the same way. Try how fast and how slowly the station may turn."
+      },
+      "view_scene": "Left, the space station from the side above the Earth; right, its gyros round the axis of the turn",
+      "view_held": "The angular momentum in the gyros over time",
+      "view_parts": "What gravity gives, what the turning takes and what the gyros hold",
+      "view_need": "The most the gyros have to hold, over how long the turn takes",
+      "scene": {
+        "earth": "Earth",
+        "flight": "Direction of flight",
+        "pull": "Gravity: {{torque}} N·m",
+        "gyros": "The gyros",
+        "tilt": "tilted by {{tilt}}°",
+        "full": "{{share}} % full"
+      },
+      "chart": {
+        "held": "Angular momentum in the gyros (N·m·s)",
+        "full": "full",
+        "minutes": "Minutes since the start",
+        "caption": "The curve shows what the gyros hold; at the dashed lines they are full. The grey part is the half hour after the turn. The fine continuation is what they would still have had to hold; it can run out of the picture. The upright line is the moment in the picture above.",
+        "spin": "Angular momentum (N·m·s)",
+        "given": "from gravity",
+        "turning": "for the turning",
+        "rest": "in the gyros",
+        "need": "At most in the gyros (N·m·s)",
+        "length": "Length of the turn in minutes"
+      },
+      "play": {
+        "title": "Turn the space station",
+        "hint": "Set how far and for how long the station is to turn, and start. Ten minutes pass in a second. Once the gyros are full, the run ends.",
+        "caption": "On the left the station turns with its nose downwards; the bent arrow is gravity’s torque. On the right each arrow carries a gyro. The dashed line is the axis of the turn, drawn upright here: on the left it points towards you. The gyros fold towards it like an umbrella.",
+        "minutes": "Length of the turn",
+        "minutes_hint": "this is how long the station takes from rest to rest",
+        "angle_deg": "Angle",
+        "angle_deg_hint": "180° means upside down",
+        "gyros": "Gyros at work",
+        "pull": "Gravity pulls unevenly",
+        "pull_hint": "It pulls harder below than above, and that turns the station. Switched off: as if the Earth were far away.",
+        "most": "The whole turn asks for at most",
+        "capacity": "The gyros can hold",
+        "fastest": "Fastest turning",
+        "deg_min": "°/min",
+        "hold": "Gravity at the end (with a minus: back)",
+        "status": {
+          "ready": "The station lies flat and in balance. Its gyros point outwards all round and cancel one another.",
+          "turning": "After {{min}} min the station has turned by {{angle}}°. The gyros are tilted by {{tilt}}° and {{share}} % full.",
+          "full_turning": "After {{min}} min, at {{angle}}°, all the gyros point the same way: full. The turning takes more spin than they and gravity supply. Now engines would have to help.",
+          "full_pull": "After {{min}} min, at {{angle}}°, all the gyros point the same way: full. Gravity gives more spin than the turning takes. Now engines would have to help.",
+          "full_back": "After {{min}} min, at {{angle}}°, all the gyros point the same way: full. Gravity pulls the station back for too long. Now engines would have to help.",
+          "full_holding": "The station has turned by {{angle}}°, but it is not in balance. Holding it there has filled the gyros: after {{min}} min they all point the same way.",
+          "holding": "The station has turned by {{angle}}°, but it is not in balance. Gravity turns it with {{torque}} N·m, and the gyros hold against it until they are full after {{min}} min.",
+          "done": "After {{min}} min the station has turned by {{angle}}°. The gyros are empty again, and nothing turns the station: it can stay like this."
+        }
+      },
+      "model": {
+        "intro": "The model is the space station of March 2007, 211 tonnes, as a rigid body. It turns in the plane of its orbit. Every running wheel has angular momentum, spin, and it points along the axle. At first the gyros’ axles point outwards all round, and the angular momenta cancel.",
+        "held": "This is how much angular momentum the gyros hold together along the axis of the turn when each is tilted towards it by δ.",
+        "limit": "Each gyro has 4760 N·m·s. At δ = 90° all four point the same way and hold 19,040 N·m·s together. There is no more: they are said to be saturated. To empty them takes a torque from outside: from engines or, as in the real turn of March 2007, from gravity.",
+        "gravity": "Gravity’s torque on the station. Flat (0°), upright (90°) and upside down (180°) it is nought, at 45° it is greatest.",
+        "why": "Gravity pulls a little harder at the lower end than at the upper one. At 45° that makes 57.4 N·m, as much as pulling on a spanner one metre long with the weight of just under 6 kg. But it does not stop: held aslant at 45°, it fills the empty gyros in 5.5 minutes. Even 1° off balance they are full after 2.6 hours.",
+        "balance": "What the gyros hold: all that gravity has given so far, less what the station needs for its turning.",
+        "empty": "Over 180° gravity takes back in the second half what it gave in the first. In the end the gyros are empty. Over 90° the second half is missing: along this path the turn never works in the model, however long it takes (20 to 240 minutes).",
+        "real": "The real station did not lie quite flat: its masses sit askew, and by these numbers it is tilted by 8.2° when in balance. It flew at 8.5° and 8°. The page counts the angle from the balance.",
+        "to_wheel": "Instead of tilting the axle one can also make a wheel run faster. That is how a space telescope does it:",
+        "to_swivel": "Tilting a running wheel and turning as one does so works on a chair too:"
+      },
+      "computed": {
+        "numbers": "The mass and the moments of inertia are in a report on the flight of March 2007, a gyro’s angular momentum in NASA conference proceedings of 2010. The moment of inertia says how hard something is to turn: about the axis of the turn it is 37.9 million kg·m². Once round the Earth takes the station 91 minutes.",
+        "path": "The path is given: the turn begins and ends gently and is fastest in the middle.",
+        "integral": "The page works out the integral with Simpson’s rule in 120 pieces, and finds the moment the gyros are full by halving again and again. Everything else is a closed formula.",
+        "without": "Without gravity only the turning counts, and along this gentle path it cannot be done faster than this. For 180° with four gyros it is 208.5 minutes.",
+        "left_out": "Left out: that such a turn also tips the station a little out of its plane, the push of the thin air, solar panels that turn as well, how the real control shares the work among the gyros, and how fast the gyros can be tilted. The path of the turn and the half hour after it are the page’s choice."
+      },
+      "sweet": {
+        "answer": "It tilts the axles of its gyros. The spin the gyros gain one way, the station gains the other way. Electric motors do the tilting, and it takes no fuel. But the station is heavy: even with all four pointing the same way, their spin alone is enough for only 1.7° a minute.",
+        "gravity": "Yet in a turn by 180° in 80 minutes it turns at 4.5° a minute half-way. That works because gravity helps: it tends to set the station upright. Up to there it drives the turn, afterwards it brakes it. The gyros hold only the difference.",
+        "parts": "The turn by 180° in 80 minutes: gravity gives up to 60,400 N·m·s, the turning takes up to 49,600, and at most 14,800 stay in the gyros. Dashed: full.",
+        "window": "So it must be neither too fast nor too slow. In 60 minutes the turning takes too much, and the gyros are full after only 12 minutes. In 120 minutes gravity gives too much, and they are full after 41 minutes. In the model it works in 73 to 86 minutes, with three gyros only in 82, and with two not at all.",
+        "need": "The most four gyros have to hold for 180°, over how long it takes. They suffice only where the curve is below the dashed line.",
+        "flown": "The real station turned by 180° on 3 March 2007, without fuel and with only three gyros. It did so differently from here: about its upright axis, so that it flew backwards afterwards, on a curved path worked out beforehand, in 10,000 seconds, a good 2.7 hours. The gyros were never more than 76 % full. The same turn with engines had cost about 50 kg of fuel two months earlier."
+      },
+      "symbols": {
+        "H": "angular momentum the gyros hold together",
+        "h": "angular momentum of one gyro",
+        "N": "number of gyros",
+        "delta": "angle by which each is tilted towards the axis of the turn",
+        "M": "gravity’s torque",
+        "n": "angular velocity of the station on its orbit",
+        "dJ": "difference between the greatest and the smallest moment of inertia in the plane of the turn",
+        "theta": "angle the station has turned by so far",
+        "J": "moment of inertia of the station about the axis of the turn",
+        "t": "time since the start",
+        "dtheta": "angular velocity of the turn",
+        "Theta": "angle of the whole turn",
+        "T": "length of the turn",
+        "Tmin": "shortest length without gravity, along this path"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacegyros": {
+          "capacity": {
+            "title": "Four gyros hold 18,981 N·m·s",
+            "setting": "Four gyros, all tilted the same way.",
+            "reads": "NASA report of 2003: each gyro has 4745 N·m·s, and four together hold at most 18,981. A conference paper of 2010 gives a gyro 4760; the page reckons with that.",
+            "why": "Checks when the gyros are full."
+          },
+          "torque": {
+            "title": "One gyro turns with 258 N·m",
+            "setting": "One gyro whose axle is tilted at 3.1° a second.",
+            "reads": "Conference paper of 2010: a gyro can turn with 258 N·m. NASA report of 2003: it is not tilted faster than 3.1° a second.",
+            "why": "Checks a gyro’s angular momentum against the torque it gives when tilted."
+          },
+          "balance": {
+            "title": "The station flies tilted by 8.5°",
+            "setting": "The moments of inertia of March 2007.",
+            "reads": "Report on the flight: before the turn the station was tilted by 8.5°, after it by 8°.",
+            "why": "Checks the balance from which the page counts. The real station also balances the push of the thin air; so 5 % of difference is allowed."
+          },
+          "hold": {
+            "title": "Aslant at 45°: 57.4 N·m",
+            "setting": "45° in 30 minutes; gravity at the end.",
+            "reads": "NASA report of 2003: gravity’s torque follows from 3n² and the moments of inertia; these are in the report on the flight of 2007, n in a paper on such turns.",
+            "why": "Checks gravity’s torque.",
+            "step": "In the plane of the turn, 3n² times the cross product becomes the formula above. ΔJ is the distance between the two solutions of the quadratic equation for the principal moments of inertia, 29.1 million kg·m²; with sin 90° = 1 that leaves 57.4 N·m."
+          },
+          "still": {
+            "title": "Without gravity: 180° in 209 minutes",
+            "setting": "180° in 209 minutes, gravity switched off.",
+            "reads": "Report on the flight: the moment of inertia about the crosswise axis.",
+            "why": "Checks what the turning alone asks for.",
+            "step": "Along this page’s path the turn is twice as fast in the middle as on average, so 2Θ/T. Times the moment of inertia that is 18,999 N·m·s, just under what four gyros can hold."
+          },
+          "back": {
+            "title": "Upside down the gyros are empty again",
+            "setting": "180° in 80 minutes.",
+            "reads": "NASA report of 2003: gravity’s torque follows from 3n², the moments of inertia and the direction to the Earth. So it depends only on how the station stands to the Earth.",
+            "why": "Checks the integral over the torque.",
+            "step": "For every angle before 90° there is one after it at which gravity turns equally hard the other way and which the station passes equally fast. Over the whole turn it all cancels: 0 N·m·s."
+          }
+        }
+      },
+      "symbols": {
+        "spacegyros_H": "angular momentum the gyros hold together",
+        "spacegyros_h": "angular momentum of one gyro",
+        "spacegyros_M": "gravity’s torque",
+        "spacegyros_n": "angular velocity of the station on its orbit",
+        "spacegyros_theta": "angle the station has turned by so far",
+        "spacegyros_dJ": "difference between the greatest and the smallest moment of inertia in the plane of the turn",
+        "spacegyros_J": "moment of inertia of the station about the axis of the turn",
+        "spacegyros_Theta": "angle of the whole turn",
+        "spacegyros_t": "time since the start",
+        "spacegyros_ddelta": "angular velocity at which the axle is tilted",
+        "spacegyros_T": "torque of one gyro on the station",
+        "spacegyros_eps": "angle by which the station is tilted when in balance",
+        "spacegyros_Ixz": "product of inertia: how askew the masses sit",
+        "spacegyros_Iz": "moment of inertia about the upright axis",
+        "spacegyros_Ix": "moment of inertia about the long axis",
+        "spacegyros_time": "length of the turn"
+      }
+    }
+  }
+}

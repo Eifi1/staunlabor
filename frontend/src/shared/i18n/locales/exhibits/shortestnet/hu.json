@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "shortestnet": {
+      "at": {
+        "task": "Négy város fekszik egy téglalap sarkaiban. Bármelyikből bármelyikbe el kell jutni, és ehhez a lehető legkevesebb utat szabad építeni. Az utak a szabad mezőn is keresztezhetik egymást.",
+        "page": "Itt Ön két kereszteződést mozgat, és leolvassa, mennyi út kell a hálózathoz. Vagy egy szappanhártyára bízza: két üveglap és négy pálca között az magától összehúzódik."
+      },
+      "view_map": "Térkép: négy város, A-tól D-ig, egy téglalap sarkaiban, két középső kereszteződésen át összekötve; szaggatottan a téglalap három oldala",
+      "view_chart": "Grafikon: a hálózat hossza a két kereszteződés minden távolságánál, balra egymás fölött, jobbra egymás mellett; egy golyó mutatja a térkép hálózatát",
+      "play": {
+        "title": "A kereszteződések mozgatása",
+        "hint": "Húzza szét a kereszteződéseket, és figyelje a hosszt. Aztán indítsa el a szappanhártyát. Próbálja ki olyan téglalappal is, amely nem egészen négyzet.",
+        "way": "A két kereszteződés helye",
+        "ways": {
+          "across": "egymás mellett",
+          "up": "egymás fölött"
+        },
+        "gap": "A kereszteződések távolsága",
+        "gap_hint": "0 km-nél egyetlen kereszteződés van középen, a legnagyobb távolságnál a kereszteződések a téglalap két oldalán fekszenek.",
+        "width": "A téglalap szélessége",
+        "height": "A téglalap magassága",
+        "caption": "Vastagon: a hálózat. Szaggatottan: a téglalap három legrövidebb oldala, ezek is összekötik a városokat. A nyilak azt mutatják, merre húzza a szappanhártya a kereszteződéseket; nyugalomban eltűnnek.",
+        "chart_caption": "A golyó a térkép hálózatát jelöli. Középen egyetlen kereszteződés van. A szappanhártya mindig lefelé gurul, a legközelebbi völgybe.",
+        "status": {
+          "cross": "Minden út egyetlen kereszteződésben találkozik, ez {{length}} km. A három szaggatott oldal mentén {{sides}} km volna. Lehet rövidebb?",
+          "close": "A hálózat hossza {{length}} km. A kereszteződésből a városokhoz vezető két út között {{angle}}° van, kevesebb mint 120°: a kereszteződések túl közel vannak egymáshoz.",
+          "wide": "A hálózat hossza {{length}} km. A kereszteződésből a városokhoz vezető két út között {{angle}}° van, több mint 120°: a kereszteződések túl messze vannak egymástól.",
+          "slope": "A hálózat hossza {{length}} km. Ennél a téglalapnál ebben az irányban annál rövidebb, minél közelebb kerülnek egymáshoz a kereszteződések. A szappanhártya egészen összehúzza, majd a másik irányban széthúzza őket.",
+          "best": "Rövidebb nem lehet: {{length}} km, vagyis {{saved}} km-rel kevesebb, mint a három oldal mentén. Mindkét kereszteződésben mindenütt 120° van az utak között.",
+          "trap": "Itt is mindenütt 120° van, és minden kis elmozdítás hosszabbá teszi a hálózatot. Mégis túl hosszú: {{length}} km, {{more}} km-rel több a kelleténél. A másik irányban {{shortest}} km volna."
+        },
+        "tiles": {
+          "length": "A hálózat hossza",
+          "sides": "Három oldal",
+          "cross": "Egyetlen kereszteződéssel",
+          "angle": "A városokhoz vezető utak szöge"
+        }
+      },
+      "scene": {
+        "angle": "Szög a kereszteződésekben: {{angle}}°"
+      },
+      "chart": {
+        "axis_y": "A hálózat hossza, km",
+        "sides": "három oldal",
+        "up": "egymás fölött",
+        "across": "egymás mellett",
+        "axis_x": "A kereszteződések távolsága, km"
+      },
+      "table": {
+        "towns": "Városok",
+        "ways": "lehetséges hálózatok",
+        "caption": "Ennyi hálózat van, ha annyi kereszteződést építünk, amennyi legfeljebb hasznos lehet: kettővel kevesebbet, mint ahány város van."
+      },
+      "model": {
+        "intro": "A legkisebb összhosszúságú hálózatot keressük. A vidék sík és üres, az utak egyenesek. A két kereszteződés a téglalap középvonalán fekszik, egyenlő távolságra a közepétől.",
+        "length": "Ennyi út kell a hálózathoz: a kereszteződések közti szakasz és négy egyforma hosszú út a városokhoz.",
+        "pull": "Ha a kereszteződések távolodnak, a köztük lévő szakasz hosszabb lesz, a városokhoz vezető utak rövidebbek. Elképzelhetjük, hogy minden út egyforma erősen húzza a kereszteződését, mint egy feszes gumiszalag, amelynek húzása nem függ a hosszától.",
+        "balance": "A kereszteződés akkor nyugszik, ha a városokhoz vezető két út együtt ugyanolyan erősen húz kifelé, mint a harmadik befelé. Ez θ = 60°-nál van így, vagyis ha a két út között 120° van. Ekkor a kereszteződés mindhárom szöge egyenlő.",
+        "film": "Pontosan ezt teszi a szappanhártya. Két üveglap és a pálcák között minden falat egyforma erősen húz össze, és minél kevesebb a fal, annál kevesebb energia van benne. Felülről nézve a falak az utak.",
+        "two": "A szappanhártya azonban nem keres, csak lefelé csúszik. Ha a hosszú oldal kevesebb mint 1,73-szor olyan hosszú, mint a rövid, két völgy van, és a legközelebbi nem mindig a mélyebb. Valódi kísérletekben három vagy négy pálcával a hártya többnyire megtalálta a legrövidebb hálózatot, de nem mindig, több pálcával pedig ritkábban.",
+        "link_film": "Hogy mit tesz a szappanhártya két gyűrű között, azt itt láthatja:"
+      },
+      "computed": {
+        "rest": "Ennél a távolságnál a húzások egyensúlyban vannak. Ha a kisebb, mint c/√3, ebben az irányban nincs nyugalmi helyzet: a kereszteződések középen találkoznak, és a másik irányban válnak szét.",
+        "shortest": "Ilyen hosszú a legrövidebb hálózat. Kereszteződései a hosszabb oldal mentén fekszenek. A négyzetnél a két irány egyformán jó.",
+        "numbers": "A 100 km oldalú négyzetnél a három oldal 300 km, az egyetlen kereszteződés 282,8 km, a legrövidebb hálózat 273,2 km, 8,9 %-kal kevesebb a három oldalnál. A 100-szor 75 km-es téglalapnál a legrövidebb 229,9 km; ha a kereszteződések a rövidebb oldal mentén fekszenek, a szappanhártya 248,2 km-nél megáll.",
+        "pace": "Ilyen gyorsan engedi az oldal húzni a szappanhártyát, lépésről lépésre számolva: minél erősebb a húzás, annál gyorsabban. A v tempót, 100 km/s-ot, szabadon választottuk. Egy valódi hártyákkal végzett kísérletben a lecsúszás néha nagyjából tíz másodpercig tartott.",
+        "many": "Négy városnál csak néhány hálózatot kell összehasonlítani. n városnál legfeljebb n − 2 további kereszteződés hasznos, és mindegyikben három út találkozik. A kérdés az, hogy ki kivel van összekötve.",
+        "count": "Ennyiféleképpen köthető össze n város n − 2 kereszteződésen át.",
+        "hard": "Sokat gyorsan ki lehet zárni közülük, és mindegyikhez kiszámítható a kereszteződések legjobb helye. De senki sem ismer olyan módszert, amely akárhány városra biztosan megtalálja a legrövidebb hálózatot, és amelynek munkája közben csak mérsékelten nő. Egy majdnem ugyanilyen rövidet sokkal könnyebb találni.",
+        "link_salesman": "Ugyanilyen nehéz a legrövidebb körút kérdése:",
+        "left_out": "Nem számoljuk: a városok más elhelyezkedését, a hegyeket és folyókat, a már meglévő utakat, és hogy hányan hová akarnak menni. A valódi szappanhártyák a vastag pálcákon is fennakadnak, vagy buborékot zárnak be; itt ez nem fordul elő."
+      },
+      "sweet": {
+        "trick": "A hálózat attól lesz rövidebb, hogy hozzáteszünk valamit: olyan kereszteződéseket, amelyeket senki sem kért. Ott két város ugyanazt az útszakaszt használja, és nem kell mindkettőnek saját.",
+        "nudge": "Hogy mennyi közös út jó, azt a szög mondja meg. 120°-nál kevesebbnél két út olyan közel fut egymáshoz, hogy megéri egy közös szakasz. 120°-nál többnél a közös szakasz már túl hosszú. Ezért lesz a végén minden kereszteződésben ugyanaz a szög, akármekkora a téglalap.",
+        "price": "A kevés út nem jelent rövid utazást. A négyzetben A-ból C-be a legrövidebb hálózaton 157,7 km az út, egyetlen kereszteződésen át csak 141,4 km.",
+        "most": "Mennyit lehet így egyáltalán megtakarítani? Három, szabályos háromszögben fekvő városnál 13,4 %-ot. Hogy a városok semmilyen elhelyezkedésénél nem több, azt Edgar Gilbert és Henry Pollak sejtette meg 1968-ban. Egy 1990-es bizonyításban hézag maradt, a kérdés nyitott.",
+        "link_honeycomb": "A méhek lépében is mindig három fal találkozik 120°-os szögben:"
+      },
+      "symbols": {
+        "L": "az egész hálózat hossza",
+        "d": "a két kereszteződés távolsága",
+        "a": "a téglalap azon oldala, amely mentén a kereszteződések fekszenek",
+        "c": "a másik oldal",
+        "theta": "a városokhoz vezető két út szögének fele",
+        "d0": "a kereszteződések távolsága nyugalomban",
+        "L0": "a legrövidebb hálózat hossza",
+        "l": "a téglalap hosszabb oldala",
+        "k": "a rövidebb oldal",
+        "t": "idő",
+        "v": "a szappanhártya tempója ezen az oldalon, 100",
+        "Z": "a hálózatok száma",
+        "n": "a városok száma, legalább 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shortestnet": {
+          "square": {
+            "title": "Négy város négyzetben: 273,2 km",
+            "setting": "100-szor 100 km, kereszteződések egymás mellett, 42,3 km-re.",
+            "reads": "A hálózat hossza.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi. Az 1 oldalú négyzetre a forrás 1 + √3 hosszt ad meg."
+          },
+          "sides": {
+            "title": "A négyzet három oldala: 300 km",
+            "setting": "100-szor 100 km, egyetlen kereszteződés.",
+            "reads": "A három oldal hossza.",
+            "why": "Azt ellenőrzi, amihez az oldal hasonlít: a további kereszteződés nélküli hálózatot, amely a forrásban 1 oldalnál 3."
+          },
+          "angle": {
+            "title": "A kereszteződésben 120° van",
+            "setting": "140-szer 80 km, kereszteződések egymás mellett, 93,8 km-re.",
+            "reads": "A városokhoz vezető két út szöge.",
+            "why": "Azt ellenőrzi, hogy a nem négyzet alakú téglalapnál is akkora a szög a nyugalmi helyzetben, amekkorát a források minden további kereszteződésre megadnak."
+          },
+          "trap": {
+            "title": "A szappanhártya 248,2 km-nél megáll",
+            "setting": "100-szor 75 km, kereszteződések egymás fölött, kezdetben középen. Indítsa el a szappanhártyát.",
+            "reads": "A hossz, amelynél nyugalomba jut.",
+            "why": "Azt ellenőrzi, hogy a szappanhártya olyan völgyben is megállhat, amely nem a legmélyebb. A legrövidebb hálózat 229,9 km.",
+            "step": "Mindegyik város 50 km-re van a középvonaltól, amelyen a kereszteződések vannak: négy út, egyenként 50/sin 60° = 57,74 km, köztük 75 − 2 · 50/tan 60° = 17,26 km. 230,94 + 17,26 = 248,2 km."
+          },
+          "turn": {
+            "title": "A szappanhártya irányt vált: 236,6 km",
+            "setting": "150-szer 50 km, kereszteződések egymás fölött, 50 km-re. Indítsa el a szappanhártyát.",
+            "reads": "A hossz, amelynél nyugalomba jut.",
+            "why": "A hosszú, keskeny téglalapot ellenőrzi: egymás fölött nincs nyugalmi helyzet, a kereszteződések találkoznak, és egymás mellé válnak szét.",
+            "step": "Mindegyik város 25 km-re van a középvonaltól, amelyen a kereszteződések vannak: négy út, egyenként 25/sin 60° = 28,87 km, köztük 150 − 2 · 25/tan 60° = 121,13 km. 115,47 + 121,13 = 236,6 km."
+          },
+          "count": {
+            "title": "Tíz város: 2 027 025 lehetséges hálózat",
+            "setting": "Mint kezdetben; a szám a lentebbi táblázatban áll.",
+            "reads": "A nyolc kereszteződéses hálózatok száma.",
+            "why": "Azt ellenőrzi, milyen gyorsan nő a lehetséges hálózatok száma. A forrás tízvégű családfákat számol, ez ugyanaz a feladat."
+          }
+        }
+      },
+      "symbols": {
+        "shortestnet_L": "a hálózat hossza",
+        "shortestnet_l": "a téglalap hosszabb oldala",
+        "shortestnet_k": "a rövidebb oldal",
+        "shortestnet_a": "az az oldal, amely mentén a kereszteződések fekszenek",
+        "shortestnet_c": "a másik oldal",
+        "shortestnet_theta": "a városokhoz vezető két út szögének fele",
+        "shortestnet_Z": "a hálózatok száma",
+        "shortestnet_n": "a városok száma"
+      }
+    }
+  }
+}

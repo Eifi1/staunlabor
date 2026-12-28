@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "randomparking": {
+      "view_street": "Una strada vista dall’alto su al massimo quattro righe, con le auto parcheggiate lungo il bordo e gli spazi tra loro",
+      "view_gaps": "Tutti gli spazi come barre, prima il più lungo, accanto alla lunghezza di un’auto",
+      "view_filling": "Quanta parte di una strada lunga è occupata, man mano che passano le auto",
+      "at": {
+        "street": "Lungo questo bordo non ci sono posti dipinti. Ogni auto arriva in un punto a caso. Se c’è spazio, ci resta per sempre. Altrimenti prosegue e non torna.",
+        "compare": "A un certo punto non ci sta più nessuna auto, anche se molta strada è ancora libera. Confronti con auto che si accostano una all’altra e con posti dipinti."
+      },
+      "street": {
+        "caption": "La strada continua nella riga seguente, come un testo. Con lo sfondo colorato: gli spazi in cui ci sta ancora un’auto. Finché la strada non è piena, l’ultima auto arrivata ha un colore tutto suo."
+      },
+      "gaps": {
+        "open": "spazio in cui ci sta un’auto",
+        "short": "spazio troppo corto",
+        "car": "lunghezza di un’auto",
+        "axis": "spazi, prima il più lungo",
+        "caption": "A sinistra in lunghezze d’auto. Gli spazi di oltre due lunghezze sono tagliati in alto. Dove le auto si toccano non ci sono barre."
+      },
+      "filling": {
+        "axis": "auto arrivate per ogni lunghezza d’auto",
+        "percent": "{{value}} %",
+        "caption": "Da una tacca all’altra le auto sono dieci volte tante. Tratteggiato: quanto si riempie alla fine, in media, una strada lunga."
+      },
+      "play": {
+        "title": "Parcheggiare finché non ci sta più niente",
+        "hint": "Lasci arrivare le auto o sorteggi una strada nuova. Ce n’è una che si riempie del tutto?",
+        "again": "Strada nuova",
+        "way": "Come parcheggiano le auto",
+        "way_random": "A caso",
+        "way_close": "Accostate",
+        "way_bays": "Nei posti",
+        "street": "Strada, in lunghezze d’auto",
+        "street_hint": "Tutte le auto sono lunghe uguali.",
+        "bay": "Posto, in lunghezze d’auto",
+        "bay_hint": "Con 1 il posto è lungo esattamente come l’auto.",
+        "cars_tile": "Auto parcheggiate",
+        "average_tile": "Auto in media, parcheggiate a caso",
+        "longest_tile": "Spazio più lungo, in lunghezze d’auto",
+        "away_tile": "Hanno cercato invano",
+        "status": {
+          "empty": "La strada è vuota.",
+          "so": "Auto: {{cars}}. Occupato: {{covered}} %.",
+          "looking": "Hanno cercato invano: {{away}}. Spazi in cui ci sta ancora un’auto: {{open}}.",
+          "full": "Hanno cercato invano: {{away}}. Ora non ce ne sta più nessuna, perché lo spazio più lungo misura {{gap}} lunghezze d’auto.",
+          "close": "Ogni auto si accosta all’ultima.",
+          "close_full": "Più piena non può essere. Però nessuna auto nel mezzo potrebbe più uscire.",
+          "bays": "Posti liberi: {{open}}.",
+          "bays_full": "Tutti i posti sono occupati. Parcheggiando a caso le auto sarebbero in media {{average}}."
+        }
+      },
+      "sweet": {
+        "answer": "Circa tre quarti di quelle che ci starebbero paraurti contro paraurti. Su 40 lunghezze d’auto, in questo modello, sono in media 29,7 auto, e da 28 a 31 in nove strade su dieci. Un quarto della strada resta libero, ma a pezzi: ogni spazio è più corto di un’auto. Nessuna auto si sposta, perciò lo spazio non si può riunire.",
+        "slow": "All’inizio si va veloci. Quando è arrivata un’auto per ogni lunghezza d’auto, una strada lunga è già occupata in media al 47,1 %, dopo dieci al 71,6 %, dopo cento al 74,4 %. Gli ultimi spazi sono appena più lunghi di un’auto, e quasi nessuno li centra. Prima che 40 lunghezze siano piene, nella metà dei casi circa 700 auto o più hanno cercato invano.",
+        "bays": "Conviene dipingere i posti? In questo modello sì, su una strada lunga, finché un posto misura al massimo circa 1,34 lunghezze d’auto. Posti più lunghi sprecano più spazio del caso. Su una strada corta dipende da quanti posti interi ci stanno: su 10 lunghezze d’auto sono 7 posti da 1,3, contro 7,2 auto in media parcheggiate a caso.",
+        "london": "Le strade vere sono diverse. A Londra sono stati misurati {{gaps}} spazi tra auto parcheggiate, larghi in media {{width}} cm. Il modello semplice del caso non corrispondeva: lì gli spazi più piccoli sono i più frequenti, a Londra quelli molto piccoli erano rari. Nessuno infatti parcheggia alla cieca, e serve spazio per fare manovra.",
+        "molecules": "L’idea si adatta meglio a particelle che urtano una superficie e vi restano attaccate, per esempio proteine. Nel modello più semplice neanche loro si spostano. Per dischi rotondi su una superficie è finita già al {{discs}} %."
+      },
+      "model": {
+        "intro": "Il modello è del matematico ungherese Alfréd Rényi (1958). Tutte le auto sono lunghe uguali e ogni punto del bordo è ugualmente probabile. Chi toccherebbe un’auto parcheggiata prosegue.",
+        "average": "Tante auto ci sono alla fine, in media, su una strada di L lunghezze d’auto. La parte m di una strada molto lunga è 0,7476. Su una corta è un po’ meno: il 74,1 % con 40 lunghezze.",
+        "late": "Tanto manca ancora quando sono arrivate a auto per ogni lunghezza d’auto. Vale per a grande: dieci volte tante auto lasciano un decimo di ciò che mancava.",
+        "left_out": "Si tralascia che le auto hanno lunghezze diverse, che per parcheggiare serve più della lunghezza dell’auto, che chi guida cerca un buon punto e che le auto ripartono.",
+        "packing_link": "Le palline che possono scivolare si impacchettano molto meglio:",
+        "parking_link": "Quanto spazio serve davvero per parcheggiare:",
+        "poissonrain_link": "Neanche lì il caso distribuisce in modo uniforme:"
+      },
+      "computed": {
+        "draws": "La pagina non prova un punto dopo l’altro, perché verso la fine fallirebbero spesso centinaia di tentativi. Sorteggia il punto direttamente tra quelli ancora possibili. Sorteggia anche quante auto sono arrivate prima invano. Ne escono strade con le stesse probabilità. La prima strada ha il numero 1958, dal lavoro di Rényi. Con 28 auto sta sotto la media.",
+        "filling": "Tanto è piena in media una strada lunga quando sono arrivate a auto per ogni lunghezza d’auto. Per a sempre più grande diventa m, la costante di Rényi. La pagina lo calcola in 200 passi.",
+        "others": "Accostate vuol dire che ogni auto arriva fino a toccare l’ultima. Nei posti ogni auto sta al centro del suo, e i posti si riempiono in ordine casuale. Sono due confronti di questa pagina, non misure.",
+        "sources": "Il lavoro di Rényi non è stato letto. Le sue formule si trovano in MathWorld, in Wikipedia e in una rassegna di Julian Talbot e altri (1999). I dati di Londra sono di S. Rawal e G. J. Rodgers (2005), ripresi qui da articoli di A. Y. Abul-Magd e M. Girardi."
+      },
+      "symbols": {
+        "M": "auto alla fine, in media",
+        "L": "lunghezza della strada in lunghezze d’auto",
+        "m": "costante di Rényi, 0,7476: parte occupata alla fine in una strada molto lunga",
+        "theta": "parte occupata quando sono arrivate a auto per ogni lunghezza d’auto",
+        "a": "auto arrivate per ogni lunghezza d’auto",
+        "f": "integrale interno: conta quanto in fretta gli spazi si accorciano",
+        "u": "auto per ogni lunghezza d’auto arrivate fino a quel momento",
+        "v": "variabile della somma da 0 a u"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomparking": {
+          "limit": {
+            "title": "Strada lunga: occupata al 74,76 %",
+            "setting": "Niente da impostare: il numero vale per una strada senza fine.",
+            "reads": "L’integrale come sta nella fonte.",
+            "why": "Verifica il calcolo della pagina con la costante di Rényi. La fonte dà 0,7475979."
+          },
+          "average": {
+            "title": "40 lunghezze d’auto: in media 29,65 auto",
+            "setting": "40 lunghezze d’auto, parcheggiando a caso.",
+            "reads": "La costante di Rényi per 41, meno 1.",
+            "why": "Verifica le strade sorteggiate con la media. Si contano 1000 strade, perciò resta una piccola differenza."
+          },
+          "late": {
+            "title": "Dopo 100 auto per lunghezza manca lo 0,32 %",
+            "setting": "Niente da impostare: il numero appartiene alla curva sotto «Il trucco».",
+            "reads": "La formula per i tempi tardi, con a = 100.",
+            "why": "Verifica quanto lentamente si riempiono gli ultimi spazi."
+          },
+          "three": {
+            "title": "Tre lunghezze d’auto: sempre due auto",
+            "setting": "3 lunghezze d’auto, parcheggiando a caso.",
+            "reads": "1 più 2/2 per l’integrale delle medie da 0 a 2.",
+            "why": "Verifica le strade sorteggiate in un caso senza caso. Una terza auto ci starebbe solo se la prima fosse esattamente nel punto giusto.",
+            "step": "Sotto una lunghezza non ci sta nessuna auto, da 1 a 2 esattamente una. L’integrale delle medie da 0 a 2 è quindi 1. La regola della fonte dà 1 + 2/2 · 1 = 2."
+          },
+          "four": {
+            "title": "Quattro lunghezze d’auto: in media 2,74 auto",
+            "setting": "4 lunghezze d’auto, parcheggiando a caso.",
+            "reads": "1 più 2/3 per l’integrale delle medie da 0 a 3.",
+            "why": "Verifica le strade sorteggiate dove il caso decide tra due e tre auto. Si contano 1000 strade.",
+            "step": "Tra 2 e 3 lunghezze la regola della fonte dà 3 − 2/(x − 1). Il suo integrale è 3 − 2 ln 2, e da 0 a 2 si aggiunge 1. In tutto: 1 + 2/3 · (4 − 1,386) = 2,742."
+          }
+        }
+      },
+      "symbols": {
+        "randomparking_m": "parte occupata alla fine in una strada senza fine",
+        "randomparking_f": "integrale interno",
+        "randomparking_x": "auto arrivate per ogni lunghezza d’auto",
+        "randomparking_y": "variabile della somma da 0 a x",
+        "randomparking_M": "auto alla fine, in media",
+        "randomparking_L": "lunghezza della strada in lunghezze d’auto",
+        "randomparking_theta": "parte occupata quando sono arrivate a auto per ogni lunghezza d’auto",
+        "randomparking_a": "auto arrivate per ogni lunghezza d’auto",
+        "randomparking_gamma": "costante di Eulero, 0,5772",
+        "randomparking_ln": "logaritmo naturale di 2, 0,693"
+      }
+    }
+  }
+}

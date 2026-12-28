@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "tiredbattery": {
+      "at": {
+        "torch": "A torch goes out. You take the battery out and put it into a wall clock: the clock ticks on as if nothing had happened.",
+        "set": "Here one battery stands between the two devices. Use up its charge and see which gives up first. You can also set how much the torch needs and how cold it is inside it."
+      },
+      "view_scene": "A battery between a torch and a wall clock",
+      "view_power": "The battery’s power over the current, with what the torch needs",
+      "view_voltage": "The voltage over the charge left, at rest and in the torch",
+      "scene": {
+        "torch": "Torch",
+        "clock": "Wall clock",
+        "lit": "shines",
+        "dark": "dark",
+        "runs": "goes",
+        "stopped": "stopped"
+      },
+      "power": {
+        "up": "Power",
+        "along": "Current",
+        "need": "Torch needs {{power}} W",
+        "caption": "The curve shows what the battery gives at each current. Pale: there it is below 0.8 V and the torch gives up. The dot is the torch at work. If the strong part of the curve lies wholly below the dashed line, it stays dark."
+      },
+      "voltage": {
+        "up": "Voltage",
+        "along": "Charge left",
+        "clock": "in the clock",
+        "torch": "in the torch"
+      },
+      "play": {
+        "title": "One battery, two devices",
+        "hint": "Let the charge run down, or move the slider. Then: how far does the same battery go in the frost, or with a weaker torch?",
+        "caption": "Both devices with the same battery: what would they do now? Under the battery stand its charge and its voltage at rest, that is, with no device on it. The hands turn only as a sign that the clock goes, not at their real pace.",
+        "charge": "Charge left",
+        "power": "The torch’s power",
+        "power_hint": "What the torch asks of the battery. Its electronics keep the light even and need at least 0.8 V. The value is chosen here.",
+        "celsius": "Temperature in the torch",
+        "celsius_hint": "Cold raises the resistance inside the battery. The clock hangs indoors, so this does not touch it.",
+        "frost": "Frost",
+        "warm": "Indoors",
+        "inner": "Resistance inside",
+        "most": "At most for the torch",
+        "heat": "Stays in the battery as heat",
+        "torch_left": "Torch shines for",
+        "clock_left": "Clock goes for",
+        "clock_drop": "The clock lowers the voltage by",
+        "status": {
+          "both": "Charge {{charge}}%: the torch gets its {{need}} W at {{under}} V. The battery can give no more than {{most}} W. The clock goes too.",
+          "dark": "Charge {{charge}}%: too weak for the torch. It needs {{need}} W and the battery can give only {{most}} W. The clock will go on for {{days}} d.",
+          "light": "Charge {{charge}}%: now the clock has stopped. Below 1.2 V it does not go, and even at rest the battery has no more than {{rest}} V. For this weak torch that is still enough.",
+          "none": "Charge {{charge}}%: both have stopped. Even at rest the battery has no more than {{rest}} V, too little for the clock, and with {{most}} W it gives too little power for the torch."
+        }
+      },
+      "model": {
+        "intro": "A battery holds not only a voltage but also a resistance: the current has to pass through the battery itself. One pictures it as a perfect source of voltage with a resistance in front.",
+        "drop": "The more current flows, the more voltage is lost inside the battery. With no current one measures the full voltage, even on a tired battery.",
+        "power": "The power for the device is voltage times current. The last part is the heat that stays in the battery. It grows with the square of the current and at some point eats up the gain: more current then brings less power, not more.",
+        "most": "This is the most the battery can give the torch without falling below 0.8 V. As it is used up, its voltage at rest falls and its resistance rises: 0.45 Ω full, 0.61 Ω half empty, 0.90 Ω empty. Both push the limit down, from 1.40 W to 0.27 W.",
+        "cold": "Cold acts like age. Energizer writes that it slows the chemical reactions and makes the ions in the electrolyte less mobile; at −20 °C the resistance of a fresh battery in its chart is 2.7 times that at 20 °C. In this model even a full battery then gives only 0.52 W. But no charge is lost: in the warm the power comes back.",
+        "chemistry": "What is used up in an alkaline battery is zinc and manganese dioxide. Zinc turns into zinc oxide, and the manganese dioxide takes up the electrons. Energizer puts the rising resistance down to by-products forming on the surfaces of the electrodes and to the substances running short."
+      },
+      "computed": {
+        "intro": "The battery’s curves are measured, not calculated. In 2004 Texas Instruments drained an AA battery at an even 330 mW and recorded the voltage at rest and under load. Wikipedia gives both curves for every tenth of the charge; between them this page draws straight lines.",
+        "inner": "The resistance follows from the two voltages: what is missing under load, divided by the current. That it stays the same for stronger and weaker currents is an assumption. The 330 mW were probably measured at the output of the converter that raises the voltage; the battery then gave a little more, and its resistance would be a little smaller.",
+        "under": "The voltage in the torch at work. If it falls, the electronics draw more current to get the same power, and that pushes the voltage down further. With a full battery and 1 W it is 1.22 V.",
+        "hours": "How long the torch shines is summed over 200 small steps of the charge. The whole charge is taken as 2 Ah: that is what a Duracell AA battery gave at 0.25 W, by its data sheet, until it was down to 0.8 V.",
+        "compared": "How well does that fit? At 0.5 W the torch lasts 3.8 h here; the Duracell battery managed 3.7 h. At 1 W it is only 0.5 h here and about 0.9 h there: in the model such strong torches go out too early. And Texas Instruments’ own battery lasted about 5.2 h at 330 mW instead of 6.7 h. Batteries differ.",
+        "left_out": "Left out is that a battery recovers during a pause, that it gives more charge at a small current, and that over years it also loses some by itself. An older torch with a filament bulb and no electronics would not go out suddenly: it would grow dimmer and dimmer."
+      },
+      "sweet": {
+        "answer": "A battery is only ever empty for a particular device: when it can no longer deliver that device’s power at a sufficient voltage. For the torch of 1 W, in this model, that is already so with 77% of the charge left; a Duracell battery, by its maker’s chart, had about 60% left then. The clock goes on for another 370 days with it.",
+        "caption": "The same battery, full at the left edge, empty at the right. In the clock it keeps almost its voltage at rest; in the torch of 1 W the voltage collapses. The dots show where the device stops, the dashed lines how many volts it needs.",
+        "torch": "Just before the torch goes out it draws 1.25 A, and 41% of the work stays in the battery as heat. A moment later no current can deliver the watt any more without the voltage falling below 0.8 V. The clock, though, asks for less than a four-thousandth of that. It lowers the voltage by not even a tenth of a millivolt.",
+        "clock": "This is how long the charge lasts. The reckoning is with 150 µA and at least 1.2 V. These come from the data sheet of a clock movement with two AA batteries, a pendulum and a chime; the pendulum’s drive is not included in them, and here a single battery drives only the hands. At rest it has 1.2 V until 10% is left. A fresh battery lasts 500 days with it. Thriftier movements go on longer.",
+        "tester": "That is why a voltmeter on a resting battery misleads: at 77%, in this model, it still shows 1.37 V. Energizer advises measuring the voltage under load, for a 1.5 V cell across about 10 Ω.",
+        "links": "Where the voltage comes from, what moves in a battery that can be charged, and what a small consumption adds up to in a year:"
+      },
+      "symbols": {
+        "V": "the voltage the device gets",
+        "V0": "the battery’s voltage at rest",
+        "r": "the resistance inside the battery",
+        "I": "the current",
+        "P": "the power the device gets",
+        "Vmin": "the least voltage the torch needs, 0.8 V",
+        "VT": "the voltage in the test, under 330 mW",
+        "PT": "the power in the test, 0.33 W",
+        "t": "the time the device runs",
+        "Q": "the usable charge; 1 Ah is 3600 coulombs",
+        "Pmax": "the greatest power the battery can give the torch"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "tiredbattery_V": "the voltage the device gets",
+        "tiredbattery_V0": "the battery’s voltage at rest",
+        "tiredbattery_r": "the resistance inside the battery",
+        "tiredbattery_I": "the current",
+        "tiredbattery_P": "the power the device gets",
+        "tiredbattery_Vmin": "the least voltage the torch needs, 0.8 V",
+        "tiredbattery_VT": "the voltage in the test, under 330 mW",
+        "tiredbattery_PT": "the power in the test, 0.33 W",
+        "tiredbattery_t": "the time the device runs",
+        "tiredbattery_Q": "the usable charge; 1 Ah is 3600 coulombs",
+        "tiredbattery_f": "how many times higher the resistance is in this cold than at 20 °C",
+        "tiredbattery_Vm": "the mean voltage in the torch"
+      },
+      "cases": {
+        "tiredbattery": {
+          "loaded": {
+            "title": "Half empty under 330 mW: 1.12 V",
+            "setting": "Charge 50%, a torch of 0.33 W, 20 °C.",
+            "reads": "The voltage in the torch.",
+            "why": "Checks that the page gives the measurement back. It is no independent proof: the resistance comes from the same table."
+          },
+          "tester": {
+            "title": "A fifth left, tested: 1.1 V",
+            "setting": "Charge 20%. Across 10 Ω, 1.1 V are a power of 0.121 W; that is what the torch draws here.",
+            "reads": "The voltage in the torch.",
+            "why": "Compares with Energizer’s rule of thumb. The page has 1.17 V: another battery, and the source says “approximately”."
+          },
+          "half": {
+            "title": "A torch of 0.5 W: 3.7 h",
+            "setting": "A full battery, a torch of 0.5 W, 20 °C.",
+            "reads": "How long the torch shines until it goes out.",
+            "why": "Compares with a Duracell battery down to 0.8 V, read off the chart in its data sheet. The page has 3.79 h."
+          },
+          "dark": {
+            "title": "When the torch goes out: at 77%",
+            "setting": "A torch of 1 W, 20 °C.",
+            "reads": "The charge still there when it goes out.",
+            "why": "Checks the page’s answer: the charge at which 1 W can only just be had at 0.8 V.",
+            "step": "At 80% the left side is 0.8 · 0.58 = 0.464, the right 0.423: enough. At 70% they are 0.432 and 0.509: not enough. So the surplus falls from 0.041 to −0.077 and is naught after 0.35 of the way, at 76.5%."
+          },
+          "frost": {
+            "title": "A full battery in the frost: 1.2 Ω",
+            "setting": "A full battery, −20 °C in the torch.",
+            "reads": "The resistance inside the battery.",
+            "why": "Checks how the page reckons the cold into the resistance.",
+            "step": "From the test: (1.59 − 1.49) · 1.49 / 0.33 = 0.4515 Ω at 20 °C. Energizer’s chart has 0.4 Ω at −20 °C and 0.15 Ω at 20 °C, so 2.67 times as much: 1.204 Ω."
+          },
+          "clock": {
+            "title": "A fresh battery in the clock: 500 days",
+            "setting": "A full battery.",
+            "reads": "How many days the clock still goes.",
+            "why": "Checks how long the clock goes. The data sheet promises “≥ 6 months”, but for a movement with two batteries that also chimes and drives a pendulum. Only its 150 µA without the pendulum and its 1.2 V are taken over, here for one battery.",
+            "step": "Of 2 Ah, 90% can be used until the voltage at rest is down to 1.2 V: 1.8 Ah. Divided by 0.00015 A that is 12000 h, or 500 days."
+          }
+        }
+      }
+    }
+  }
+}

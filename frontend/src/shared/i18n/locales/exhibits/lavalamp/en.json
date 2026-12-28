@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "lavalamp": {
+      "at": {
+        "lamp": "A lump of wax lies in a glass full of water, with a light bulb burning underneath. After a while a ball comes away from the bottom and rises. It hangs at the top for a time, then sinks again. So it goes on for as long as the lamp is lit.",
+        "page": "Here there are three balls of wax, a small, a middle and a large one. The water is hot at the bottom and cooler at the top. You set both yourself, and how heavy the wax is too."
+      },
+      "view_lamp": "Lava lamp with three wax balls of different sizes in the water; an arrow in each ball shows whether it is lighter or heavier than the water beside it",
+      "view_chart": "Chart: the density of wax and of water from 28 to 68 °C; the wax’s line falls more steeply and crosses the water’s",
+      "play": {
+        "title": "Set up the lamp",
+        "hint": "Wait until the small ball rises. Then make the lamp too cool or too hot.",
+        "caption": "The arrow in a ball shows which way it is pulled. At the bottom and at the top the ball stays until the arrow turns round. At the dashed line the water is just so warm that wax of the same temperature would weigh the same.",
+        "chart_caption": "The full dot is the middle ball, the ring is the water beside it. When the dot lies lower than the ring, the ball rises. The grey band runs from the temperature at the top of the lamp to the one at the bottom.",
+        "speeds": {
+          "x1": "Real time",
+          "x20": "20 times faster",
+          "x60": "60 times faster"
+        },
+        "lamps": {
+          "right": "A lamp that works",
+          "cool": "Too cool",
+          "hot": "Too hot"
+        },
+        "foot_c": "Water at the bottom",
+        "drop_k": "Cooler at the top by",
+        "heavy_pct": "Heavy liquid in the wax",
+        "heavy_hint": "Its share of the weight. Without it wax always floats on top.",
+        "tiles": {
+          "even": "Same weight at",
+          "at_foot": "Wax minus water, bottom",
+          "at_top": "Wax minus water, top",
+          "small": "One round, small ball",
+          "middle": "One round, middle ball",
+          "large": "One round, large ball"
+        },
+        "no_round": {
+          "lies": "stays at the bottom",
+          "floats": "stays at the top",
+          "goes": "turns back on the way"
+        },
+        "status": {
+          "warms": "The middle ball lies at the bottom and is warming up: {{t}} °C. At {{go}} °C it rises.",
+          "rises": "The middle ball is rising, at {{t}} °C.",
+          "cools": "The middle ball hangs at the top and is cooling: {{t}} °C. At {{go}} °C it sinks.",
+          "sinks": "The middle ball is sinking, at {{t}} °C.",
+          "turns": "The middle ball is at {{t}} °C. In this lamp it turns back before it reaches the other end.",
+          "lies": "Even at the bottom, where the water is warmest, this wax does not get lighter than water: it sinks and stays down.",
+          "floats": "Even at the top, where the water is coolest, this wax does not get heavier than water: it rises and stays up."
+        }
+      },
+      "scene": {
+        "even": "{{t}} °C: same weight",
+        "top": "top {{t}} °C",
+        "foot": "bottom {{t}} °C",
+        "lighter": "lighter than the water beside it",
+        "heavier": "heavier than the water beside it"
+      },
+      "chart": {
+        "wax": "wax with heavy liquid",
+        "water": "water",
+        "axis": "Temperature in °C; left, grams in one litre"
+      },
+      "model": {
+        "expands": "Whatever is warmed expands: a litre of it weighs less. That holds for wax and for water, but wax expands about twice as much. So on warming it gets light faster than the water does.",
+        "even": "That is why there is a temperature at which both weigh the same, 49.3 °C in this lamp. Colder than that, the wax sinks in water as warm as itself; warmer, it floats up. It is never much: one degree off makes half a gram in a litre that weighs about a kilogram.",
+        "push": "This is how strongly a ball is drawn upwards. What counts is the water right beside it. If the wax is denser than that water, F is negative and the ball sinks.",
+        "round": "At the bottom the water is hotter than 49.3 °C, at the top cooler. A ball lying at the bottom warms up, gets lighter than the water and rises. At the top it gives off its heat, gets heavier than the water and sinks. At the bottom it all starts again.",
+        "warms": "The ball approaches the temperature of the water, quickly at first and then ever more slowly. In the time τ the difference shrinks to a little over a third.",
+        "waits": "A round is almost all waiting. In the model the middle ball takes 6.2 minutes, and for 93 % of them it lies at the bottom or hangs at the top; the way up takes 13 seconds. The large ball is twice as wide as the small one and takes 3.6 times as long, because the heat has further to go and more wax to warm."
+      },
+      "computed": {
+        "stuff": "Pure liquid paraffin weighs only 769 g a litre at 40 °C and always floats. The page computes with octadecane, a paraffin whose properties are well measured, and with carbon tetrachloride. That is the heavy liquid in the lamp’s patent of 1968, about 60 % denser than water. It is toxic; lamps for the US market have not contained it since 1970. What the wax is made of today the makers keep secret.",
+        "mix": "The density of the mixture: the two volumes add up. The density of water follows a formula by Kell from 1975.",
+        "lag": "This is how long a ball takes to warm up. The heat has to pass through the thin layer of water around the ball and through the wax itself. For the water a formula by Ranz and Marshall holds: when the ball moves, it goes faster.",
+        "moves": "The motion of the ball. Some water moves along with it, half of what it displaces. The drag comes from the formula of Schiller and Naumann.",
+        "numbers": "In the model the middle ball leaves the bottom at 52.6 °C and the top at 45.7 °C. A round takes the small ball 3.2 minutes and the large one 11.8. The computation goes in steps of a twentieth of a second.",
+        "left_out": "In a real lamp the wax at the bottom hangs together, draws out into columns and pinches off; surface tension decides how large a blob gets, and a wire coil at the bottom helps the blobs to merge again. Here they are balls that take no notice of one another. Their sizes, the 20 cm of way and the even cooling of the water towards the top are our choice, and so is the share of the heavy liquid, 45.4 %. Not computed are the currents in the water, the currents inside the balls and the warming up of the lamp. Around a resting ball the water is quite still here. In reality it starts to flow beside the ball and brings or takes the heat faster: by a usual formula for this the waits would be a good 40 % shorter. Pure octadecane melts at 28 °C already, the mixture of this page even earlier; the wax of a real lamp is solid or very thick at room temperature."
+      },
+      "sweet": {
+        "difference": "It is not the heat that drives the lamp but the difference. If the water is too hot everywhere, the wax floats at the top and stays there. If it is too cool everywhere, the wax stays down. The lamp works only when the temperature at which both weigh the same lies between the one at the bottom and the one at the top. Heat has to go in at the bottom and out again at the top.",
+        "recipe": "For that the wax must be almost exactly as heavy as water. A tenth of a per cent more of the heavy liquid shifts the temperature by 1.3 degrees, a whole per cent by 14 degrees: then the wax would stay at the bottom of this lamp.",
+        "over": "A ball does not yet rise at 49.3 °C. The water at the bottom is hot too, and therefore light; the ball has to reach 52.6 °C to be lighter still. At the top, the other way round, it has to cool to 45.7 °C. Once it is on its way, the water around it gets cooler and heavier with every centimetre, and that drives it on upwards.",
+        "wait": "This is how long a ball waits at one end of the lamp until it has warmed or cooled from the temperature T₁ to T₂. The closer T₂ lies to the temperature of the water, the longer it takes.",
+        "real": "In 2009 Balázs Gyüre and Imre Jánosi of Budapest described a lamp of salt water and silicone oil, heated at the bottom and cooled at the top. There too warm blobs rose, hung at the top for a while and sank back cold, according to a report on it for two weeks, like clockwork. In a lamp from a shop things go less regularly.",
+        "link_convection": "Even without wax, a liquid heated from below starts to move:",
+        "link_lake": "Below four degrees water does the opposite and gets lighter as it cools:"
+      },
+      "symbols": {
+        "F": "upward force on the ball",
+        "rhoW": "density of the water beside the ball",
+        "rho": "density of the wax",
+        "V": "volume of the ball",
+        "g": "acceleration of gravity",
+        "T": "temperature of the ball",
+        "Tw": "temperature of the water beside it",
+        "t": "time",
+        "tau": "time in which the difference shrinks to a little over a third",
+        "h": "heavy liquid’s share of the weight",
+        "rhoL": "density of the pure wax",
+        "rhoS": "density of the heavy liquid",
+        "c": "heat that warms one kilogram by one degree",
+        "R": "radius of the ball",
+        "alpha": "heat transfer through the water at the ball",
+        "lambda": "thermal conductivity of the wax",
+        "v": "speed upwards",
+        "W": "drag of the water",
+        "tWait": "waiting time",
+        "T1": "temperature of the ball at the start",
+        "T2": "temperature at which it comes away"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lavalamp_T": "temperature",
+        "lavalamp_T0": "temperature at which both weigh the same",
+        "lavalamp_rho": "density of the wax",
+        "lavalamp_rhoW": "density of the water",
+        "lavalamp_rhoL": "density of the pure wax",
+        "lavalamp_rhoS": "density of the heavy liquid",
+        "lavalamp_h": "heavy liquid’s share of the weight",
+        "lavalamp_beta": "expansion of the water",
+        "lavalamp_t": "time",
+        "lavalamp_Tw": "temperature of the water",
+        "lavalamp_tau": "time the ball takes to warm up",
+        "lavalamp_V": "volume of the ball",
+        "lavalamp_v": "speed",
+        "lavalamp_F": "upward force",
+        "lavalamp_W": "drag of the water"
+      },
+      "cases": {
+        "lavalamp": {
+          "works": {
+            "title": "The lamp works at 45 to 50 °C",
+            "setting": "The page’s lamp.",
+            "reads": "The temperature at which wax and water weigh the same.",
+            "why": "Tests whether the model turns over where, by the patent, the lamp works. We chose the share of the heavy liquid for that; the patent’s whole range is allowed, 2.5 degrees up and down."
+          },
+          "water": {
+            "title": "At 50 °C water expands by 0.45 per mille a degree",
+            "setting": "Water at 50 °C throughout.",
+            "reads": "How much lighter water gets from 49 to 51 °C, per degree.",
+            "why": "Tests the formula for the density of water against a table. Its values are rounded; 2 % is allowed."
+          },
+          "heavy": {
+            "title": "The heavy liquid is 60 % denser than water",
+            "setting": "The page’s lamp.",
+            "reads": "The density of carbon tetrachloride over that of water, both at 20 °C.",
+            "why": "Tests the liquid that makes the wax heavy. The source says “about 60%”; 1 % is allowed."
+          },
+          "even": {
+            "title": "The same weight at 49.3 °C, by hand",
+            "setting": "The page’s lamp.",
+            "reads": "The temperature at which wax and water weigh the same.",
+            "why": "Tests where the two lines cross, with the water densities of NIST, the US institute of standards. One per mille is allowed.",
+            "step": "At 45 °C a litre of wax weighs 2.24 g more than water, at 50 °C 0.38 g less. Joined by a straight line: 45 + 5 · 2.24/(2.24 + 0.38) = 49.28 °C."
+          },
+          "lighter": {
+            "title": "At the bottom the wax is 2.8 g lighter",
+            "setting": "Water at the bottom 55 °C.",
+            "reads": "By how much a litre of wax at 55 °C is lighter than a litre of water.",
+            "why": "Tests the small difference that drives the lamp. 2 per mille is allowed.",
+            "step": "Wax: 1/(0.546/758.7 + 0.454/1524.9) = 982.9 g. Water: 985.7 g. Difference: 2.8 g."
+          },
+          "round": {
+            "title": "One round of the middle ball: 6.2 minutes",
+            "setting": "The page’s lamp.",
+            "reads": "One round of the middle ball, from bottom to bottom.",
+            "why": "Tests warming, rising, cooling and sinking together, by a second method of computing. 3 per mille is allowed.",
+            "step": "The same equations for temperature and motion, step by step after Heun, 50 steps a second, from one departure to the next: 6.21 minutes."
+          }
+        }
+      }
+    }
+  }
+}

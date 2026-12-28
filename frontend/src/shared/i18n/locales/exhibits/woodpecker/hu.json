@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "woodpecker": {
+      "at": {
+        "bird": "Egy fekete harkály egy fatörzset vág. A feje 3,8 m/s sebességgel érkezik, a csőr 9 mm mélyen hatol a fába, és 3,7 ms után a fej áll. Egy ilyen ütést lát oldalról, ezerszeres lassításban.",
+        "brains": "Alatta két agy látható ugyanabban az ütésben: a madáré és egy emberé. A szín azt mutatja, mennyire nő és csökken bennük a nyomás. És beépítheti a harkályba azt, amit gyakran mondanak róla: egy párnát a csőr és az agy közé."
+      },
+      "view_peck": "Harkályfej oldalról, csőre a felvágott fatörzsben",
+      "view_brains": "Két agy azonos méretarányban, a madáré és egy emberé, a nyomás szerint színezve",
+      "view_slowing": "A fej lassulása az idő függvényében, az emberi küszöbbel",
+      "view_length": "Mekkora lassulást visel el egy agy a hossza szerint, három harkályfaj legkeményebb ütéseivel",
+      "scene": {
+        "hole": "Lyuk",
+        "bird": "Madár",
+        "human": "Ember",
+        "of_threshold": "a küszöbhöz képest",
+        "major": "Nagy fakopáncs",
+        "pileatus": "Kontyos harkály",
+        "martius": "Fekete harkály"
+      },
+      "chart": {
+        "time": "Idő",
+        "slowing": "Lassulás (g)",
+        "length": "Az agy hossza (mm)",
+        "caption": "A lassulás, amíg a fej megáll; a pont a képen látható pillanat. A vízszintes vonal az agyrázkódás emberi küszöbe. Párnával a szaggatott vonal ugyanezt az ütést mutatja merev fejjel."
+      },
+      "play": {
+        "title": "Egy ütés, ezerszeres lassításban",
+        "hint": "A „Kopp” a fatörzsnek röpíti a fejet. A gombok merev koponyát vagy párnát adnak neki, a csúszkák a sebességet, a fát és az agyat változtatják. Nyugalomban a kép a legmélyebb pontot mutatja.",
+        "strike": "Kopp",
+        "caption": "A fatörzs fel van vágva. Felül a lyuk mélysége, a lassulás és az érintés óta eltelt idő áll. A cikcakkos rugó a párna. A fej és a csőr mindig ugyanakkora a rajzon, bármilyen hosszúra állítja az agyat.",
+        "brains_caption": "A két agy azonos méretarányban, ugyanabban az ütésben. Az ütés balról jön: ott nő a nyomás, jobbra ugyanannyival csökken. Minél erősebb a szín, annál közelebb a küszöb; 100 % fölött már nem erősödik.",
+        "heads": {
+          "stiff": "Merev fej",
+          "cushion": "Párnával",
+          "as_deep": "Párna, ugyanaz a lyuk"
+        },
+        "speed_ms": "Sebesség a becsapódáskor",
+        "speed_ms_hint": "a filmezett fekete harkályok átlaga: 3,8 m/s",
+        "give_mm": "A párna enged",
+        "give_mm_hint": "a nulla merev fejet jelent",
+        "give_unit": "mm / 100 N",
+        "brain_mm": "A madár agyának hossza",
+        "brain_mm_hint": "nagy fakopáncs 23 mm, kontyos harkály 28 mm, fekete harkály 33 mm, ember 151 mm; csak a nyomást változtatja, a fejet nem",
+        "wood_kn_m": "A fa merevsége",
+        "wood_kn_m_hint": "13 kN/m: minden további milliméterhez 13 N-nal több kell",
+        "slowing": "Legnagyobb lassulás",
+        "force": "Legnagyobb erő",
+        "depth": "A lyuk mélysége",
+        "squeeze": "A párna összenyomódása",
+        "wood_share": "A fába jutó energia",
+        "pressure": "Nyomás a madár agyában, plusz és mínusz",
+        "longest": "Agyhossz, amely eléri a küszöböt",
+        "status": {
+          "stiff": "A fej {{stop}} ms alatt megáll, a legnagyobb lassulás {{slowing}} g. A {{brain}} mm hosszú agyban a nyomás a küszöb {{share}} %-áig nő, egy emberiben {{human}} % lenne. A lyuk mélysége {{depth}} mm.",
+          "cushion": "A fej {{stop}} ms alatt megáll, a legnagyobb lassulás {{slowing}} g. A {{brain}} mm hosszú agyban a nyomás a küszöb {{share}} %-áig nő, egy emberiben {{human}} % lenne. A lyuk mélysége {{depth}} mm; merev fejjel ennél a sebességnél {{stiff}} mm lenne."
+        }
+      },
+      "model": {
+        "intro": "A modellben a fej egyetlen, 72 g tömegű test. A fa annál erősebben áll ellen, minél mélyebben van a csőr: milliméterenként 13 N-nal jobban. Ezt az értéket adja Van Wassenbergh és mások tanulmánya (2022) a fekete harkályra, és ez az oldal azt a tanulmányt követi.",
+        "stop": "A legnagyobb lassulás a sebességgel és a fa merevségének négyzetgyökével nő. Az, hogy a megállás mennyi ideig tart, nem függ a sebességtől.",
+        "hole": "A legmélyebb ponton csak a fa ereje tartja vissza a fejet. Minél mélyebb tehát a lyuk, annál erősebb a lassulás.",
+        "numbers": "3,8 m/s sebességnél ez 3,7 ms, 1615 m/s² vagy 165 g, 116 N és egy 8,9 mm mély lyuk. A tanulmány részletesebb szimulációjában 1700 m/s² és 9,05 mm áll. Kétszeres sebességgel vagy négyszer merevebb fában: kétszeres lassulás.",
+        "pressure": "Az agy itt víz egy zárt dobozban. Az ütés oldalán a nyomás p-vel nő, a túloldalon ugyanannyival csökken. A lassulással és az ütés irányába eső hosszal nő.",
+        "threshold": "Emberi agyra a tanulmány 1350 m/s² mellett elöl 103 kPa, hátul −101 kPa nyomást számol. Ez nála az agyrázkódás küszöbe, nagyjából 4 ms hosszú ütésre. Ebből adódik a modell 151 mm-es hossza, és a tanulmány adataiból ugyanígy 23, 28 és 33 mm a három harkályfajra. A küszöb becslés, és az agy a rövidebb ütéseket jobban viseli, mint a hosszabbakat.",
+        "cushion": "Egy párna newtononként C-vel enged. A fa és a párna egymás mögött úgy hat, mint egyetlen lágyabb, K merevségű rugó; az első képletben ez lép k helyére.",
+        "faster": "Ilyen gyorsnak kell lennie egy párnás fejnek, hogy a lyuk ugyanolyan mély legyen.",
+        "same": "Ekkor a kettő kioltja egymást: a lassulás ismét ugyanakkora, mint párna nélkül. Csak a madár munkája nőtt meg, 5 mm / 100 N esetén 65 %-kal; a többlet a párnában marad.",
+        "to_hammernail": "Ugyanez a számítás kalapáccsal és szöggel:",
+        "to_airbag": "Ahol a hosszú fékút valóban segít:"
+      },
+      "computed": {
+        "closed": "A legmélyebb pontig a fej úgy mozog, mint egy tömeg egy rugón, negyed rezgésen át. A megoldás zárt alakú szinuszgörbe; az oldalnak nincs szüksége időlépésekre.",
+        "system": "Minél messzebb jutott a fej az érintés óta, annál erősebben lassul.",
+        "fitted": "Egy szám illesztett: a 72 g, úgy, hogy a megállás 3,7 ms-ig tartson, mint a tanulmányban. A lyuk mélysége, a lassulás és a párnás fej sebessége ezután magától adódik, és 1–5 %-kal tér el a tanulmányétól.",
+        "left_out": "Kimaradt: a nyak, amely tovább tol és elfordul; a csőr saját tömege; az agy forgása és oldalirányú mozgása; a sok egymás utáni ütés; és az, hogyan jön ki újra a csőr. Ezért áll meg az óra a legmélyebb ponton."
+      },
+      "sweet": {
+        "answer": "Mert rövid az agya, mondja a tanulmány, amelyet ez az oldal követ. Amikor a fej megáll, az agy a saját elülső végére nehezedik, és minél hosszabb, annál nagyobb tömeg nyomja ott. A modellben az emberi agy 138 g-nél éri el az agyrázkódás küszöbét. Egy 33 mm-es agyban csak 630 g-nél ugyanekkora a nyomás. Egy fekete harkály legkeményebb filmezett ütése 377 g volt.",
+        "caption": "A görbe azt mutatja, mekkora lassulásnál éri el egy ilyen hosszú agy az emberi küszöb nyomását. A legkeményebb filmezett ütések mind alatta vannak: nagy fakopáncs 452 g, kontyos harkály 294 g, fekete harkály 377 g. Ez a nyomás 50, 39 és 60 %-a.",
+        "cushion": "A csőr mögötti szivacsos csontot sokáig lengéscsillapítónak tartották. A filmeken azonban a szem, amely közvetlenül az agy előtt ül, gyakorlatilag ugyanolyan erősen lassult, mint a csőr, néhány madárnál még erősebben is. Ebben a modellben a párna sem hozna semmit: ha 100 N-ra 5 mm-t enged, a lassulás 165-ről 128 g-re csökken, a lyuk viszont 8,9-ről 7,0 mm-re. Ugyanahhoz a lyukhoz a madárnak 4,9 m/s sebességgel kell ütnie, és újra megvan a 165 g.",
+        "open": "Ez nem mutatja meg, hogy a kopácsolás egyáltalán nem hagy nyomot. Az összehasonlítás alapja egyetlen ütés küszöbe embernél. Egy másik tanulmány (Farah és mások, 2018) taufehérje-lerakódásokat talált harkályok agyában; hogy ezek kórosak-e, az a tanulmány szerint nem ismert.",
+        "to_scaling": "Mi mást változtat meg a méret az állatoknál:"
+      },
+      "symbols": {
+        "a": "legnagyobb lassulás",
+        "v": "sebesség a becsapódáskor",
+        "m": "a fej tömege",
+        "k": "a fa merevsége",
+        "K": "a fa és a párna együttes merevsége",
+        "C": "a párna engedékenysége",
+        "t": "a megállásig eltelt idő",
+        "d": "a lyuk mélysége",
+        "vC": "sebesség párnával ugyanahhoz a lyukhoz",
+        "p": "nyomás az agy végén",
+        "rho": "a víz sűrűsége",
+        "L": "az agy hossza az ütés irányában",
+        "x": "a fej útja az érintés óta",
+        "time": "idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "woodpecker": {
+          "hole": {
+            "title": "Lyuk: 9 mm",
+            "setting": "Fekete harkály, 3,8 m/s, 13 kN/m merevségű fa, merev fej.",
+            "reads": "Van Wassenbergh és mások: a szimulációjukban a csőr 9,05 mm mélyre hatol.",
+            "why": "A lyuk mélységét ellenőrzi a tanulmány részletesebb szimulációjával. Abban egy nyak is van, amely elfordul és tovább tol."
+          },
+          "slowing": {
+            "title": "Lassulás: 1700 m/s²",
+            "setting": "Fekete harkály, 3,8 m/s, 13 kN/m merevségű fa, merev fej.",
+            "reads": "Van Wassenbergh és mások: 13 000 N/m mellett a modelljük 1,7·10³ m/s² legnagyobb lassulást és 3,7 ms időtartamot ér el.",
+            "why": "A legnagyobb lassulást ellenőrzi. A tömeg csak az időtartamhoz van illesztve, a lassuláshoz nem."
+          },
+          "cushion": {
+            "title": "Párna, ugyanaz a lyuk: 4,83 m/s",
+            "setting": "5 mm / 100 N párna, azaz 20 000 N/m; 13 kN/m merevségű fa.",
+            "reads": "Van Wassenbergh és mások: 20 000 N/m merevségű rugóval a fejnek 3,80 helyett 4,83 m/s kell egy ugyanolyan mély lyukhoz.",
+            "why": "Azt ellenőrzi, mennyivel gyorsabbnak kell lennie egy párnás fejnek."
+          },
+          "hardest": {
+            "title": "Legkeményebb ütés: a küszöb 60 %-a",
+            "setting": "8,7 m/s, ez a modellben 3697 m/s²; 33 mm-es agy.",
+            "reads": "Van Wassenbergh és mások: a fekete harkály legkeményebb ütésénél, 3697 m/s² mellett, ez az emberi nyomás 60 %-a lenne.",
+            "why": "Az agyban ébredő nyomást ellenőrzi. A 33 mm a tanulmány 4. ábrájának méretlécéről is leolvasható."
+          },
+          "seventh": {
+            "title": "Hétszer rövidebb: nagyjából 1000 g",
+            "setting": "21,6 mm-es agy, a 151 mm hetede.",
+            "reads": "Van Wassenbergh és Mielke: a harkály agya nagyjából hetedannyi hosszú, mint az emberé; a küszöbe 7 × 135 g, vagyis nagyjából 1000 g lenne.",
+            "why": "Azt ellenőrzi, mennyivel nagyobb lassulást visel el egy rövidebb agy. A forrás a 945-öt 1000-re kerekíti."
+          },
+          "same": {
+            "title": "Ugyanaz a lyuk, ugyanaz a lassulás",
+            "setting": "5 mm / 100 N párna, 4,88 m/s, 13 kN/m merevségű fa.",
+            "reads": "Van Wassenbergh és mások: ha a párnás fejek olyan gyorsan ütnek, hogy a lyuk ugyanolyan mély legyen, az agy nincs jobban védve.",
+            "why": "Azt ellenőrzi, hogy a párna semmit sem hoz az agynak, ha a lyuknak ugyanolyan mélynek kell lennie.",
+            "step": "A párna a rugót 1 + 13/20 = 1,65-szor lágyabbá teszi, és √1,65-ször nagyobb sebességet kíván. A lassulásban a kettő kioltja egymást: 3,8 · √(13 000/0,072) = 1615 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "woodpecker_v": "sebesség a becsapódáskor",
+        "woodpecker_m": "a fej tömege",
+        "woodpecker_k": "a fa merevsége",
+        "woodpecker_a": "legnagyobb lassulás",
+        "woodpecker_C": "a párna engedékenysége",
+        "woodpecker_L": "az agy hossza az ütés irányában",
+        "woodpecker_d": "a lyuk mélysége",
+        "woodpecker_vC": "sebesség párnával ugyanahhoz a lyukhoz",
+        "woodpecker_p": "nyomás az agy végén",
+        "woodpecker_aH": "emberi küszöb",
+        "woodpecker_LH": "az emberi agy hossza",
+        "woodpecker_aL": "egy L hosszúságú agy küszöbe",
+        "woodpecker_pH": "nyomás az emberi agyban a küszöbénél"
+      }
+    }
+  }
+}

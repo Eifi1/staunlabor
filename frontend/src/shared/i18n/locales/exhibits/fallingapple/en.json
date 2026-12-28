@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "fallingapple": {
+      "at": {
+        "apple": "An apple hangs on a branch, and somebody aims a ball at it. At the very moment the ball leaves the hand, the apple lets go and falls.",
+        "act": "Throw, aiming straight at the apple, and then change the speed. After that let the apple go too late or not at all, and switch the air on.",
+        "known": "In physics the problem is mostly called “monkey and hunter”. In lecture halls a ball flies from an air gun at a target that is held by an electromagnet and let go at the moment of the shot."
+      },
+      "view_scene": "The throw from the side, with the line of aim, ball and apple",
+      "view_apple": "The same throw as the falling apple sees it",
+      "view_trick": "How far above the apple the ball passes, depending on the speed",
+      "trick": {
+        "axis": "The ball passes this many metres above the apple",
+        "speed": "speed of the throw in km/h",
+        "once": "falls at once, no air",
+        "air": "falls at once, with air",
+        "late": "falls {{late}} s too late",
+        "stays": "stays on the branch",
+        "caption": "Aimed straight at the apple, from the place the page starts with. Nought means centre on centre; below nought the ball passes too low."
+      },
+      "play": {
+        "title": "Throw and hit",
+        "hint": "“Throw” starts the throw. Every change of a slider puts ball and apple back.",
+        "launch": "Throw",
+        "caption": "Dashed: the line of aim. The two upright strokes show how far the ball has fallen below the line and the apple below its branch. The dots stand every 0.1 s. All is to scale, only ball and apple are drawn larger; the tree stands behind the path.",
+        "caption_apple": "This is how the apple sees it: it stays in its place, and the ball comes towards it. Dashed: the line of aim.",
+        "apple": "The apple",
+        "apples": {
+          "falls": "falls",
+          "stays": "stays put"
+        },
+        "air": "Air",
+        "airs": {
+          "without": "without",
+          "with": "with"
+        },
+        "above_m": "Aim this far above the apple",
+        "above_m_hint": "0: straight at the apple",
+        "speed_m_s": "Speed of the throw",
+        "speed_m_s_hint": "how fast the ball leaves the hand",
+        "late_s": "Apple lets go too late by",
+        "late_s_hint": "time after the ball has left the hand",
+        "apart_m": "Distance to the apple",
+        "apart_m_hint": "level, from the hand",
+        "up_m": "Height of the apple",
+        "up_m_hint": "above the hand; the hand is 1.5 m above the ground",
+        "pass": "Under the branch after",
+        "gap": "Ball above the apple",
+        "least": "Slowest straight hit without air",
+        "still": "If it stayed: aim above it, without air",
+        "status": {
+          "ready_falls": "Ready. The apple lets go as soon as the ball leaves the hand.",
+          "ready_late": "Ready. The apple lets go only {{late}} s after the ball has left the hand.",
+          "ready_stays": "Ready. The apple stays on its branch.",
+          "hanging": "{{t}} s: the ball is {{ball}} m below the line of aim, the apple hangs.",
+          "falling": "{{t}} s: the ball is {{ball}} m below the line of aim, the apple {{apple}} m below its branch.",
+          "hit": "Hit after {{t}} s, {{high}} m above the ground.",
+          "under": "Missed: the ball passed {{gap}} m below the apple.",
+          "over": "Missed: the ball passed {{gap}} m above the apple.",
+          "short": "Missed: the ball was on the ground after {{t}} s, before it was under the branch."
+        }
+      },
+      "model": {
+        "intro": "Without gravity the ball would fly along the line of aim, and the apple would stay in mid-air. Gravity pulls both down equally fast, even though the ball flies forwards as well. So after the same time both have lost the same height.",
+        "both": "The height of the ball and that of the apple, without air. The ball loses as much against the line of aim as the apple against its branch. When the ball is under the branch, at x = d, the two heights are equal.",
+        "numbers": "At the start the apple on this page hangs 4 m above the hand and 9 m away. At 54 km/h the ball is there after 0.66 s, and by then both have fallen 2.11 m. At 36 km/h it is 4.76 m, at 108 km/h only 0.53 m. It hits every time, only further down or further up.",
+        "late": "How far above the apple the ball passes if the apple lets go too late by τ: the value is negative, so below it. The formula holds without air and as long as the apple lets go before the ball gets there.",
+        "late_numbers": "If the apple lets go 0.2 s too late, the ball passes 1.09 m below it. At just 0.02 s it is 13 cm, and it flies past. If the apple stays, 2.11 m are missing: one would then have to aim 2.76 m above it.",
+        "air": "With air it no longer works out exactly. The air slows the fast ball more than the apple, and its falling too. So in this model the ball passes 13 cm above the apple at 54 km/h. At 108 km/h the difference is so small that it hits."
+      },
+      "computed": {
+        "motion": "The acceleration of the ball: gravity, and the air, which brakes against the direction of flight, with the square of the speed. Without air k is nought.",
+        "solved": "The ball is reckoned in steps of 0.01 s, after Runge and Kutta; without air that is exact. For the apple there is a ready formula with air too. It counts as a hit when ball and apple touch, both in their real size.",
+        "least": "The slowest straight throw that still meets the apple above the ground, without air. For the throw the page starts with it is 33.5 km/h.",
+        "stays": "How steeply one has to throw without air if the apple stays; it is the flatter of two possible angles. If w is less than nought, the ball does not get as far as the apple.",
+        "chosen": "The ball is a tennis ball: 57 g, radius 3.3 cm, drag coefficient 0.55 (R. Cross). The apple weighs 118 g and measures 6.3 cm, the mean of the cultivar Delbarstival in a study of the University of Tehran; as its drag coefficient we take a sphere’s, 0.47. Distance, height, speed and the hand 1.5 m above the ground are our choice.",
+        "left_out": "Left out are wind and spin, the tug of the stalk, leaves and branches, and the question how well anybody aims. In the model the drag coefficients stay the same at every speed."
+      },
+      "sweet": {
+        "answer": "Straight at the apple. As soon as the ball leaves the hand, both fall alike: the apple away from its branch, the ball away from the line of aim. The speed only decides how far down they meet.",
+        "frame": "Imagine that you were falling beside the apple. Then it stays quietly next to you, and the ball comes straight at it, always equally fast. That is what the second drawing shows.",
+        "condition": "Three things have to be right: the apple lets go exactly at the throw, the air does not interfere, and the ball is fast enough for the two to meet above the ground.",
+        "weightless": "Whoever falls along feels no weight. So it is for the people in the space station:",
+        "freekick": "Here one aims beside the goal on purpose, and the air brings the ball in:",
+        "rulerdrop": "And how late you are yourself when something starts to fall:"
+      },
+      "symbols": {
+        "yB": "height of the ball above the hand",
+        "yA": "height of the apple above the hand",
+        "H": "height of the branch above the hand",
+        "d": "level distance from the hand to the branch",
+        "x": "level way of the ball",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "t": "time since the throw",
+        "a": "height of the ball above the apple when it is under the branch",
+        "tau": "delay of the apple",
+        "T": "time until the ball is under the branch",
+        "vmin": "speed of the slowest straight hit",
+        "L": "way from the hand to the apple, straight",
+        "h": "height of the hand above the ground, 1.5 m",
+        "theta": "angle of the throw above the horizontal",
+        "v": "speed of the throw",
+        "w": "helping quantity under the root",
+        "vec_v": "velocity of the ball",
+        "vec_g": "acceleration of free fall, downwards",
+        "k": "braking effect of the air on the ball",
+        "rho": "density of the air, 1.21 kg/m³",
+        "C": "drag coefficient",
+        "A": "cross-section",
+        "m": "mass of the ball"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fallingapple": {
+          "time": {
+            "title": "Under the branch after 0.66 s",
+            "setting": "The throw the page starts with: 54 km/h, distance 9 m, height 4 m, without air.",
+            "reads": "Wikipedia: the level way is x = v₀·t·cos θ.",
+            "why": "Checks when the ball crosses the vertical under the branch. Allowed: 10⁻⁹."
+          },
+          "meeting": {
+            "title": "The meeting point: 1.89 m above the hand",
+            "setting": "The same throw.",
+            "reads": "Wikipedia: the height is y = v₀·t·sin θ − ½·g·t², and target and projectile fall the same distance in the same time.",
+            "why": "Checks whether the apple is then where the formula puts the ball. Allowed: 10⁻⁹."
+          },
+          "angle": {
+            "title": "An apple that stays: 36.9° steep",
+            "setting": "The apple stays, the aim is 2.76 m above it.",
+            "reads": "Wikipedia: the angle at which a point is hit with a given speed, the flatter of the two.",
+            "why": "Checks how far above the apple one has to aim according to the page, as an angle. Allowed: 10⁻⁹."
+          },
+          "fall": {
+            "title": "The apple in air: fallen 2.54 m",
+            "setting": "The first throw, but with air; the ball now takes 0.72 s.",
+            "reads": "Wikipedia: the way fallen in air, y = (v∞²/g)·ln cosh(g·t/v∞). Study from Tehran: 118.43 g, 63.38 mm.",
+            "why": "Checks the fall of the apple up to the moment at which the ball is under the branch. Allowed: 10⁻⁹."
+          },
+          "late": {
+            "title": "0.2 s too late: 1.09 m below",
+            "setting": "The first throw; the apple lets go 0.2 s after the ball.",
+            "reads": "Wikipedia: without air both fall the same distance in the same time, namely ½·g·t².",
+            "why": "Checks how far below the apple the ball passes. Allowed: 10⁻⁹.",
+            "step": "The ball has fallen ½·g·T², the apple only ½·g·(T − τ)². The difference is g·τ·(T − τ/2) = 9.81 · 0.2 · 0.557 m."
+          },
+          "air": {
+            "title": "With air: 13 cm above",
+            "setting": "The first throw, but with air for ball and apple.",
+            "reads": "Wikipedia: the air brakes with the square of the speed. R. Cross: 0.55 as the drag coefficient of a tennis ball, radius 3.3 cm.",
+            "why": "Checks the page’s path against a second reckoning by another method. Allowed: a millionth.",
+            "step": "The second reckoning goes in steps of 0.00002 s, each with the speed at its middle, until the ball is 9 m away. From its height the apple’s, by the ready formula, is taken off."
+          }
+        }
+      },
+      "symbols": {
+        "fallingapple_s": "way the apple has fallen",
+        "fallingapple_u": "highest falling speed of the apple",
+        "fallingapple_y": "height above the hand",
+        "fallingapple_m": "mass of the apple",
+        "fallingapple_d": "level distance from the hand to the branch",
+        "fallingapple_H": "height of the branch above the hand",
+        "fallingapple_v": "speed of the throw",
+        "fallingapple_theta": "angle of the throw above the horizontal",
+        "fallingapple_g": "acceleration of free fall, 9.81 m/s²",
+        "fallingapple_T": "time until the ball is under the branch",
+        "fallingapple_a": "height of the ball above the apple when it is under the branch",
+        "fallingapple_k": "braking effect of the air on the ball",
+        "fallingapple_w": "helping quantity under the root",
+        "fallingapple_rho": "density of the air, 1.21 kg/m³",
+        "fallingapple_C": "drag coefficient",
+        "fallingapple_A": "cross-section",
+        "fallingapple_tau": "delay of the apple",
+        "fallingapple_vec_v": "velocity of the ball",
+        "fallingapple_vec_g": "acceleration of free fall, downwards"
+      }
+    }
+  }
+}

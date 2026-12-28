@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "wholewords": {
+      "view_trial": "Une carte sombre à quatre places et, dessous, la part de réponses justes pour trois sortes",
+      "view_net": "Le modèle : en bas l’écran, au-dessus les lettres, en haut les mots actifs",
+      "view_curve": "L’activité de la lettre E au fil des cycles, dans le texte montré et seule",
+      "view_push": "Avec quelle force cinq suites de lettres excitent ou inhibent le mot READ",
+      "push_title": "Poussée sur READ, par cycle",
+      "net": {
+        "words": "Mots actifs en ce moment",
+        "no_word": "aucun mot",
+        "letters": "Lettres, chacune à sa place",
+        "screen": "À l’écran",
+        "mask": "À l’écran : le masque",
+        "up": "excitent des mots",
+        "back": "les mots aident",
+        "no_back": "retour fermé",
+        "not_reached": "n’atteint pas les mots"
+      },
+      "chart": {
+        "active": "Activité de {{letter}} (1 = pleine)",
+        "in_text": "dans {{text}}",
+        "alone": "seule parmi des signes",
+        "cycles": "cycles depuis l’apparition"
+      },
+      "at": {
+        "flash": "Quatre lettres ou signes apparaissent un instant, puis un motif de traits, le masque, les couvre aussitôt. Une place est alors encadrée, et vous choisissez laquelle de deux lettres s’y trouvait. C’est tantôt un mot, tantôt ses lettres mélangées, tantôt une lettre seule parmi des signes.",
+        "private": "Vos réponses restent sur cette page : rien n’est enregistré, rien n’est envoyé. C’est une expérience, pas un test de votre personne. Rien ne clignote avant que vous ne lanciez, puis tout au plus toutes les deux secondes environ, et vous pouvez arrêter à tout moment.",
+        "model": "Dessous, vous voyez un modèle de la lecture au travail. Il connaît des mots anglais. Les barres montrent avec quelle force il « pense » à chaque lettre et à chaque mot à cet instant."
+      },
+      "run": {
+        "title": "Quelle lettre était là ?",
+        "hint": "Regardez la croix. Après l’apparition, choisissez la lettre qui se trouvait à la place encadrée. Devinez si vous n’avez rien vu.",
+        "start": "Lancer",
+        "stop": "Arrêter",
+        "wipe": "Effacer les réponses",
+        "offer": "Les deux lettres au choix",
+        "offer_first": "Première lettre, bientôt",
+        "offer_second": "Deuxième lettre, bientôt",
+        "progress": "{{n}} sur {{all}}",
+        "length": "La prochaine apparition dure environ {{ms}} ms.",
+        "caption": "Barres : combien de fois vous aviez raison. Deviner à l’aveugle donne la moitié. Le trait dessous montre où peut se trouver votre vraie part.",
+        "kinds": {
+          "word": "Dans un mot",
+          "jumble": "Lettres mélangées",
+          "alone": "Seule parmi des signes"
+        },
+        "status": {
+          "idle": "Prêt. Une série compte 24 images et dure un peu plus d’une minute.",
+          "look": "Regardez la carte.",
+          "ask": "Quelle lettre se trouvait dans le cadre ?",
+          "right": "Juste, {{letter}}. C’était {{text}}.",
+          "wrong": "C’était {{letter}}, dans {{text}}.",
+          "late": "L’écran a montré l’image trop longtemps. Elle ne compte pas.",
+          "few": "Trop peu d’images comptent encore pour conclure. Faites encore une série.",
+          "found": "Dans un mot, vous en avez eu {{word}} sur {{word_all}}, seule parmi des signes {{alone}} sur {{alone_all}}.",
+          "clear": "C’est net : le mot vous aide.",
+          "reversed": "Chez vous, c’est l’inverse des études.",
+          "open": "Cela peut encore être un hasard. Les séries suivantes s’y ajoutent."
+        }
+      },
+      "play": {
+        "title": "Un modèle qui lit",
+        "hint": "Les traits excitent des lettres, les lettres excitent des mots, et les mots actifs soutiennent leurs lettres. Puis le masque arrive et efface tout. Faites-le tourner.",
+        "kind": "Ce qui apparaît",
+        "kinds": {
+          "word": "Mot : READ",
+          "near": "Presque un mot : YEAD",
+          "jumble": "Mélange : AEDR",
+          "alone": "Seule : #E##"
+        },
+        "mask_at": "Masque après tant de cycles",
+        "mask_hint": "Un cycle est un pas de calcul du modèle, pas un temps mesuré.",
+        "feedback": "Avec quelle force les mots aident leurs lettres",
+        "feedback_hint": "0,30 est la valeur des auteurs. À 0, aucune lettre ne reçoit rien des mots.",
+        "right_tile": "Choix juste",
+        "alone_tile": "Juste si seule",
+        "cycle_tile": "Cycle",
+        "active_tile": "{{letter}} active",
+        "asked": "On demande la deuxième place : {{letter}} ou {{other}} ? Qui ne sait rien a raison dans 50 % des cas.",
+        "caption_net": "Barres : l’activité de chaque lettre et de chaque mot. Quatre mots au plus sont montrés. Le chemin du retour est aussi large que l’aide des mots.",
+        "caption_curve": "Dans la zone grise, le masque est à l’écran. Le point est l’instant que montre le dessin du haut.",
+        "status": {
+          "helps": "Le modèle choisit juste le {{letter}} de {{text}} dans {{here}} % des cas, le {{letter}} seul dans {{alone}} % seulement.",
+          "hardly": "Ici, pas de différence visible : le modèle a juste pour le {{letter}} de {{text}} et le {{letter}} seul aussi souvent, dans {{alone}} % des cas.",
+          "no_back": "Les mots n’aident plus en retour. L’avantage a disparu : le {{letter}} de {{text}} est choisi juste dans {{here}} % des cas, exactement comme seul.",
+          "alone": "Parmi des signes, le {{letter}} est livré à lui-même. Aucun mot ne l’aide, et le modèle le choisit juste dans {{alone}} % des cas."
+        }
+      },
+      "model": {
+        "intro": "James McClelland et David Rumelhart ont présenté ce modèle en 1981. Il y a une cellule pour chaque lettre à chaque place et pour chaque mot connu. Elle est plus ou moins active, et à chaque cycle toutes agissent les unes sur les autres en même temps. Seules les cellules actives agissent. Les nombres sont ceux des auteurs.",
+        "words": "Un mot est excité par les lettres à la bonne place, inhibé par les autres et freiné par tous les autres mots actifs.",
+        "letters": "Une lettre est excitée par les traits qui lui conviennent, fortement inhibée par les autres, et soutenue par les mots actifs qui l’ont à cette place. Cette dernière partie est le retour. À chaque place, 14 traits sont possibles. Un trait convient s’il est présent à l’écran et dans la lettre, ou s’il manque aux deux.",
+        "change": "Voici comment chaque cellule change en un cycle : la poussée agit d’autant moins que la cellule est près de sa limite, et une petite part se perd. Les limites sont 1 et −0,2.",
+        "average": "Ce qui est rapporté n’est pas l’instant, mais une moyenne paresseuse. C’est pourquoi s’allumer brièvement ne suffit pas.",
+        "choice": "Plus la moyenne est haute, plus la lettre a de chances d’être nommée. Si ce n’est aucune des deux proposées, le hasard décide. Le modèle lit au meilleur moment.",
+        "numbers": "Si le masque arrive après 15 cycles, le E de READ est monté jusque-là à 0,76, le E seul à 0,45. Il est choisi juste dans 80 % des cas, seul dans 68 %. Sans le retour, c’est aussi 68 % dans le mot. Dans ce modèle, tout l’avantage revient donc des mots.",
+        "near": "YEAD n’est pas un mot, et pourtant il aide le E presque autant : 80 % aussi. Sept mots connus partagent trois lettres avec lui, HEAD et YEAR par exemple, et le soutiennent ensemble. Avec le mélange AEDR, c’est encore 73 %."
+      },
+      "computed": {
+        "measured": "James Johnston et James McClelland l’ont mesuré en 1973 : avec une écriture claire et un masque, leurs participants choisissaient juste dans 80 % des cas dans un mot, dans 65 % parmi des signes. Quand l’écriture était sombre et suivie d’un simple champ vide, il ne restait que 5 des 15 points d’avance. Le modèle publié arrivait à 81 et 66 %.",
+        "ours": "Le modèle présenté ici est une reconstruction. Les 1179 mots des auteurs ne sont pas imprimés dans leur article ; ici, il y a 766 mots anglais courants, tous également familiers. En moyenne sur 48 mots, il choisit juste dans 79 % des cas dans le mot, dans 68 % seule. Avec 11 points, l’avance est donc plus petite que celle des auteurs. Le masque efface ici en un cycle ; le leur en prend plusieurs.",
+        "yours": "Votre essai adapte la durée : après une réponse juste, l’image suivante dure 17 ms de moins, après une fausse, 51 ms de plus. Il se stabilise ainsi là où vous avez raison dans environ 75 % des cas, les trois sortes confondues. En trois séries, chaque paire de mots passe une fois dans chaque sorte. Une avance de 15 points ne devient nette qu’après quelque 130 images de chaque sorte ; une série en a 8.",
+        "left_out": "Il manque : la fréquence d’un mot, son son et son sens, les mots plus longs, les traits à demi vus et l’endroit que fixe l’œil. Les mesures aussi ont leurs limites. Randi Starrfelt et ses collègues ont trouvé en 2013 que des mots isolés sont traités plus vite que des lettres isolées ; quand plusieurs apparaissaient à la fois, c’était l’inverse."
+      },
+      "sweet": {
+        "answer": "Voici l’explication de ce modèle : ensemble, les lettres éveillent un mot, et le mot tient ses lettres en éveil. Elles sont plus fortes quand le masque arrive, et il en reste donc davantage. Une lettre seule n’a personne pour l’aider.",
+        "guess": "Ce n’est pas une simple devinette. En 1969, Gerald Reicher proposait deux lettres qui donnent toutes deux un mot, comme ici READ et ROAD. Savoir l’anglais ne suffit pas pour dire lequel était là. Cette page interroge de la même façon.",
+        "shape": "Lit-on donc des mots entiers au lieu de lettres ? Pas dans ce modèle : les quatre lettres sont lues, mais toutes à la fois, et le mot en naît.",
+        "caption": "Vers la droite, le mot READ est excité, vers la gauche, inhibé. Seules comptent les lettres à leur place.",
+        "limit": "Ici s’arrête le modèle. RAED, avec deux lettres échangées, lui est aussi étranger que ROUD, avec deux fausses : tous deux poussent READ de 0,06, le mot lui-même de 0,28. Les gens sont différents. Pour eux, un mot aux lettres échangées reste plus proche du bon : ils mettent plus de temps à le rejeter comme faux mot que s’il a des lettres remplacées.",
+        "cambridge": "C’est aussi pourquoi on arrive à lire le texte qui circule sur le net depuis septembre 2003 : selon une étude de Cambridge, disait-il, l’ordre des lettres n’a pas d’importance tant que la première et la dernière sont justes. Le chercheur en langage Matt Davis travaille à Cambridge et n’y connaissait aucune étude de ce genre. Et l’ordre compte : avec des lettres échangées à l’intérieur des mots, les participants lisaient 11 % plus lentement.",
+        "crowding": "Les voisines peuvent aussi nuire, au bord du champ visuel :",
+        "attentionblink": "Ce qui est couvert se perd aussi dans une suite rapide :"
+      },
+      "symbols": {
+        "nw": "poussée sur un mot",
+        "fits": "somme des lettres actives qui conviennent au mot à leur place",
+        "misses": "somme des autres lettres actives",
+        "others": "somme de tous les autres mots actifs",
+        "nb": "poussée sur une lettre",
+        "strokes_with": "nombre de traits qui conviennent (présents ou absents des deux côtés), sur 14",
+        "strokes_against": "nombre de traits faux",
+        "rho": "force du retour, le curseur",
+        "own": "somme des mots actifs ayant cette lettre à cette place",
+        "a": "activité d’une cellule, de −0,2 à 1",
+        "next": "la même cellule un cycle plus tard",
+        "n": "poussée, sur un mot ou une lettre",
+        "r": "valeur de repos : 0 pour les lettres, −0,025 pour les mots",
+        "mean": "moyenne paresseuse d’une lettre",
+        "mean_next": "la même moyenne un cycle plus tard",
+        "Pk": "part des cas où la lettre k est nommée ; la somme porte sur les 26",
+        "Pr": "la même chose pour la bonne lettre",
+        "Pf": "la même chose pour la fausse des deux proposées",
+        "C": "part de choix justes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wholewords": {
+          "in_words": {
+            "title": "Dans un mot : 81 % dans l’article",
+            "setting": "Masque après 15 cycles, retour 0,30, moyenne sur 48 mots. L’un d’eux, READ, est réglé.",
+            "reads": "Le modèle publié choisissait juste dans 81 % des cas, les gens dans 80 %.",
+            "why": "Vérifie tout le montage sur le calcul des auteurs. La reconstruction est 2 % plus bas ; elle connaît moins de mots et d’autres ; 3 % sont admis."
+          },
+          "by_itself": {
+            "title": "Seule parmi des signes : 66 % dans l’article",
+            "setting": "Les mêmes 48 lettres seules, masque après 15 cycles. Le E est réglé.",
+            "reads": "Le modèle publié arrivait à 66 %, les gens à 65 %.",
+            "why": "Vérifie les traits, le masque et la lecture sans les mots. La reconstruction est 3 % plus haut, 4 % sont admis : les lettres sont autres, et le masque efface plus vite."
+          },
+          "near": {
+            "title": "Presque un mot : 78 % dans l’article",
+            "setting": "YEAD, masque après 15 cycles, retour 0,30.",
+            "reads": "Les faux mots prononçables aident presque autant que les mots : 78 % dans le modèle des auteurs et chez les gens.",
+            "why": "Vérifie que des mots semblables aident ensemble. Ici, un seul faux mot est comparé à la moyenne de beaucoup ; il est 3 % plus haut, 4 % sont admis."
+          },
+          "settles": {
+            "title": "Sans hâte : le E monte vers 0,8",
+            "setting": "READ, 40 cycles sans masque, retour 0,30.",
+            "reads": "Dans l’exemple des auteurs, le K de WORK monte vers 0,8.",
+            "why": "Vérifie où la lettre et le mot se stabilisent ensemble. La source donne une décimale et un autre mot ; 2 % sont admis."
+          },
+          "by_hand": {
+            "title": "À la main : une lettre seule",
+            "setting": "E parmi des signes, 15 cycles jusqu’au masque.",
+            "reads": "Les 14 traits conviennent : six sont là, huit manquent à juste titre. Aucun mot n’aide. Il ne dépasse jamais 0,5 ; après 15 cycles, c’est 0,448.",
+            "why": "Vérifie le cycle du modèle, exact à l’arrondi près.",
+            "step": "Les traits donnent 14 fois 0,005, soit 0,07. Selon la source, cela agit sur ce qui manque jusqu’à 1, et 0,07 de ce qui est là se perd. Ensemble : 0,07 plus 0,86 fois l’ancienne valeur. En partant de 0, cela fait après n cycles 0,5 fois (1 − 0,86 puissance n)."
+          },
+          "no_way_back": {
+            "title": "Retour fermé : le mot n’aide plus",
+            "setting": "READ, 15 cycles jusqu’au masque, retour 0.",
+            "reads": "Le E dans le mot monte exactement comme le E seul, à 0,448.",
+            "why": "Vérifie que l’avantage passe par le seul retour et que rien d’autre ne va du mot à la lettre.",
+            "step": "Selon la source, l’avantage repose sur la rétroaction des mots. Si elle est 0, il ne reste à la lettre que ses traits, et le même calcul vaut que pour la lettre seule : 0,5 fois (1 − 0,86 puissance 15)."
+          }
+        }
+      },
+      "symbols": {
+        "wholewords_mean": "part de choix justes, moyenne sur 48 mots",
+        "wholewords_C": "part de choix justes",
+        "wholewords_x": "valeur de l’article",
+        "wholewords_a": "activité de la lettre demandée",
+        "wholewords_an": "la même chose après n cycles",
+        "wholewords_n": "nombre de cycles",
+        "wholewords_rho": "force du retour"
+      }
+    }
+  }
+}

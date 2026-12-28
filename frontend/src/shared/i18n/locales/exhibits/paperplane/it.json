@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "paperplane": {
+      "at": {
+        "strip": "Una striscia di carta da fotocopie, profonda 5 cm e larga 15 cm, lanciata piatta con la mano: fa capriole e cade a terra rotolando.",
+        "clip": "Una piccola graffetta sul bordo anteriore fa della stessa carta un aereo. Se è troppo leggera, l’aereo s’impenna o finisce sul dorso; se è troppo pesante, va in picchiata.",
+        "picture": "In alto vede il lancio di lato, con la striscia molto ingrandita. Sotto, la striscia sta ferma e si vede dove l’aria la solleva in quel momento e dove si trova il suo centro di massa."
+      },
+      "view_scene": "Il lancio di lato: la persona che lancia, la traiettoria e la striscia di carta in volo",
+      "view_wing": "La striscia di carta di lato, con il punto in cui agisce la portanza, il centro di massa e la direzione del vento relativo",
+      "view_trick": "Il punto in cui agisce la portanza secondo l’angolo d’attacco, e il centro di massa per tre pesi",
+      "wing": {
+        "wind": "vento relativo",
+        "lift": "portanza",
+        "mass": "centro di massa",
+        "caption": "La striscia tenuta ferma, con il bordo anteriore a destra. La freccia mostra dove e da che parte spinge l’aria, non con quanta forza. Se spinge verso l’alto davanti al centro di massa, alza il muso; dietro, lo abbassa. A destra l’angolo d’attacco: da dove arriva l’aria, misurato dalla striscia."
+      },
+      "trick": {
+        "axis_place": "distanza dal bordo anteriore, % della profondità dell’ala",
+        "axis_wind": "angolo d’attacco",
+        "without": "senza graffetta",
+        "lift": "qui agisce la portanza",
+        "caption": "La curva mostra dove agisce la portanza, le linee orizzontali dove si trova il centro di massa: senza graffetta, con 0,5 g e con 1,0 g. Nel punto i due si incontrano, e lì l’aereo plana. Punteggiato, l’angolo intorno al quale la corrente si stacca."
+      },
+      "play": {
+        "title": "Lanciare e guardare",
+        "hint": "Regoli la graffetta e lanci. Gli ultimi due voli restano nell’immagine, tratteggiati, per confronto.",
+        "throw": "Lanciare",
+        "caption": "Di lato, la traiettoria in scala, la striscia molto ingrandita. Viene lasciata a 2 m da terra. Il punto sul bordo anteriore è la graffetta.",
+        "throws": {
+          "bare": "Senza graffetta",
+          "right": "Con 0,5 g",
+          "heavy": "Con 1 g",
+          "loop": "0,5 g, lanciato forte"
+        },
+        "clip_g": "Graffetta sul muso",
+        "clip_g_hint": "La striscia da sola pesa 0,59 g.",
+        "speed_m_s": "Velocità del lancio",
+        "speed_m_s_hint": "2 m/s è un lancio dolce.",
+        "launch_deg": "Direzione del lancio",
+        "launch_deg_hint": "0° è orizzontale; sopra, verso l’alto.",
+        "mass": "Centro di massa dietro il bordo anteriore",
+        "wind": "Angolo d’attacco in equilibrio",
+        "ratio": "Efficienza in equilibrio",
+        "steady": "Velocità in equilibrio",
+        "status": {
+          "ready": "Pronto al lancio. Il centro di massa è al {{mass}} % della profondità dell’ala, contato dal bordo anteriore.",
+          "ahead": "Angolo d’attacco {{angle}}°: la portanza agisce davanti al centro di massa, a una distanza pari al {{share}} % della profondità dell’ala.",
+          "back": "Angolo d’attacco {{angle}}°: la portanza agisce dietro il centro di massa, a una distanza pari al {{share}} % della profondità dell’ala.",
+          "level": "Angolo d’attacco {{angle}}°: la portanza agisce proprio nel centro di massa.",
+          "tumble": "Fa capriole, giri completi: {{turns}}.",
+          "over": "Finisce sul dorso.",
+          "dive": "Va in picchiata ed è presto a terra.",
+          "stall": "S’impenna: con un angolo d’attacco fino a {{angle}}° la corrente si stacca.",
+          "glide": "Plana senza che la corrente si stacchi.",
+          "before": "Atterrato dopo {{time}} s, {{reach}} m più avanti.",
+          "behind": "Atterrato dopo {{time}} s, {{reach}} m più indietro."
+        }
+      },
+      "model": {
+        "intro": "L’aereo qui è una striscia di carta piatta e rigida con un peso sul bordo anteriore. Così l’hanno fatta volare e calcolata H. Li, T. Goodwill, Z. J. Wang e L. Ristroph nel 2022. Decidono due punti: il centro di massa, intorno al quale gira, e il punto in cui l’aria agisce nel suo insieme, qui detto in breve «portanza».",
+        "mass": "Dove si trova il centro di massa: il foglio da solo lo ha nel mezzo. La graffetta sta mezza profondità d’ala più avanti e lo tira verso di sé. r si conta dal mezzo, in profondità d’ala.",
+        "lift": "Dove agisce la portanza, con piccoli angoli d’attacco, sempre contando dal mezzo: più piccolo è l’angolo, più avanti. I numeri sono adattati a momenti misurati.",
+        "balance": "In equilibrio i due punti coincidono e niente fa girare l’aereo. Questo fissa l’angolo, e l’angolo fissa l’efficienza: tanti metri in avanti per ogni metro di altezza.",
+        "numbers": "Con 0,5 g il centro di massa è al 27 % della profondità dell’ala dal bordo anteriore. Lì la portanza lo incontra a 7,8°; l’aereo avanza di 3,8 m per ogni metro di altezza, a 1,8 m/s. Lanciato dolcemente e in orizzontale, nel modello atterra dopo 4,3 s e 7,7 m. Da 0,88 g in poi il centro di massa è così avanti che la portanza non lo raggiunge a nessun angolo: allora si va solo giù in verticale.",
+        "modes": "Nell’esperimento la striscia senza peso faceva capriole. Con il centro di massa al 36 % dal bordo anteriore volava inquieta, a balzi; al 26 % planava; al 19 % andava in picchiata. Anche nel modello fa capriole senza graffetta, plana al 26 % e va in picchiata al 19 %. Al 36 %, però, qui finisce sul dorso o fa capriole, invece di continuare a balzi. Un equilibrio c’è anche senza graffetta, cadendo piatta a 90°, ma la striscia non lo mantiene.",
+        "waves": "Chi lancia un po’ più forte della velocità di planata vede delle onde: l’aereo veloce sale, rallenta, scende e torna veloce. Lanciato a 3 m/s, l’aereo con 0,5 g nel modello si rovescia sul dorso e vola così all’indietro; atterra 5,6 m dietro la mano. Può farlo perché una lastra piatta vola altrettanto bene sul dorso; un aereo piegato non è uguale sopra e sotto. A 5 m/s fa prima un giro della morte intero.",
+        "wave": "Quanto dura un’onda se l’angolo d’attacco non cambia, l’onda è piccola e niente frena: la portanza cresce con il quadrato della velocità e riporta l’aereo sulla sua traiettoria. Per l’aereo con 0,5 g dà 0,8 s; il calcolo completo, in cui oscilla anche l’angolo, dà 0,7 s."
+      },
+      "computed": {
+        "steps": "La pagina calcola il volo a passi di 2 ms secondo Runge e Kutta: luogo, inclinazione e il loro cambiamento, da peso, portanza, resistenza e dall’aria che la striscia trascina con sé.",
+        "turning": "Che cosa fa girare l’aereo: la forza dell’aria perpendicolare alla striscia per la sua distanza dal centro di massa, meno quanto l’aria frena la rotazione.",
+        "fitted": "Portanza, resistenza e punto d’azione sono curve che i ricercatori hanno adattato a misure in un canale ad acqua; solo l’attrito senza angolo, con coefficiente 0,1, l’hanno preso da esperimenti precedenti. Intorno a 14° passano dalla corrente aderente a quella staccata.",
+        "kinds": "Le parole sotto i cursori seguono limiti fissi: capriole da un giro completo in su, sul dorso da 150°, picchiata se è a terra in meno di 1,3 s, impennata se l’angolo d’attacco supera 14°, altrimenti planata. Senza graffetta il punto d’arrivo dipende da inezie del lancio; una striscia vera cade ogni volta altrove.",
+        "left_out": "È tralasciato tutto ciò che è laterale, rollio e curve, e poi il piegarsi della carta, le estremità dell’ala, la piega e il corpo di un aereo piegato, e la resistenza della graffetta. Questa conta come un punto sul bordo anteriore; una vera si estende all’indietro e deve quindi pesare di più. Robert Stengel ritiene quasi impossibile lanciare molto oltre i 5 m/s senza che la carta si deformi."
+      },
+      "sweet": {
+        "answer": "In planata l’aria non agisce nel mezzo dell’ala, ma a circa un quarto dal bordo anteriore. Se il centro di massa è più indietro, l’aria alza il muso finché la corrente si stacca. Il muso pesante porta il centro di massa in avanti, là dove l’aria sostiene.",
+        "moves": "Il volo è stabile perché la portanza si sposta. Se una scossa alza il muso, l’angolo cresce e la portanza scivola indietro: riabbassa il muso. Se il muso scende, scivola in avanti e lo alza. Per questo l’aereo non ha bisogno di una coda.",
+        "folded": "Un aereo piegato spesso fa a meno della graffetta: davanti ci sono più strati di carta. Planano così anche i semi del rampicante Alsomitra macrocarpa, con il centro di massa vicino al quarto e da 3 a 4 m in avanti per ogni metro di altezza.",
+        "wing": "Perché l’aria solleva un’ala lo mostra:"
+      },
+      "symbols": {
+        "r": "centro di massa, in profondità d’ala davanti al mezzo",
+        "p": "punto in cui agisce la portanza, in profondità d’ala davanti al mezzo",
+        "clip": "massa della graffetta",
+        "paper": "massa della carta, 0,59 g",
+        "alpha": "angolo d’attacco, tra la striscia e il vento relativo",
+        "G": "efficienza",
+        "cA": "coefficiente di portanza",
+        "cW": "coefficiente di resistenza",
+        "T": "durata di un’onda",
+        "v": "velocità in equilibrio",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "I": "momento d’inerzia, con l’aria trascinata",
+        "omega": "cambiamento della velocità di rotazione",
+        "F": "forza dell’aria perpendicolare alla striscia",
+        "chord": "profondità dell’ala, 5,08 cm",
+        "MD": "momento frenante dell’aria"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperplane": {
+          "best": {
+            "title": "La migliore efficienza: 3,8",
+            "setting": "Graffetta da 0,46 g, il peso migliore nel modello.",
+            "reads": "Li e altri: le loro lastre planavano meglio con il centro di massa a circa un quarto dal bordo anteriore, e le efficienze migliori erano tra 3 e 4.",
+            "why": "Verifica l’efficienza del modello con il mezzo dei valori misurati, 3,5. È ammesso il 10 %, che resta tra 3 e 4. Si è misurato con lastre in acqua; in equilibrio l’efficienza del modello non dipende da ciò in cui si plana."
+          },
+          "edge": {
+            "title": "Da qui solo picchiata: 0,30 davanti al mezzo",
+            "setting": "Graffetta da 0,88 g; il centro di massa è a 0,30 profondità d’ala davanti al mezzo.",
+            "reads": "Li e altri: con il perno a circa 0,3 profondità davanti al mezzo diventa stabile la posizione senza angolo d’attacco. Un aereo di carta con 0,24 planava, uno con 0,31 andava in picchiata.",
+            "why": "Verifica il punto più avanzato in cui agisce la portanza: 0,299. È ammesso l’1 %. La formula è stata adattata alle stesse misure; il caso verifica soprattutto che sia riportata bene."
+          },
+          "quarter": {
+            "title": "Una graffetta pesante come la carta: un quarto",
+            "setting": "Graffetta da 0,59 g, quanto la striscia.",
+            "reads": "Li e altri: la striscia pesa 0,59 g, il peso aggiunto sta sul bordo anteriore. Plana meglio ciò che ha il centro di massa vicino al quarto.",
+            "why": "Verifica il centro di massa con il calcolo a mano: 0,25. È ammesso 10⁻⁹.",
+            "step": "Il centro di due masse uguali sta a metà strada tra loro. Una è nel mezzo della striscia, l’altra mezza profondità d’ala più avanti: quindi un quarto più avanti."
+          },
+          "dive": {
+            "title": "La velocità della picchiata: 5,8 m/s",
+            "setting": "Graffetta da 1 g.",
+            "reads": "Li e altri: senza angolo d’attacco resta un coefficiente d’attrito di 0,1. La striscia misura 5,1 cm per 15 cm e pesa 0,59 g.",
+            "why": "Verifica la velocità finale della caduta verticale. È ammesso lo 0,6 %: nel modello la corrente aderente passa dolcemente a quella staccata, e perciò anche a 0° manca un centesimo dell’attrito.",
+            "step": "Alla velocità finale la resistenza è pari al peso: ½·ϱ·v²·A·0,1 = m·g. Con 1,59 g, 1,2 kg/m³ e 5,08 cm per 15,24 cm sono 5,79 m/s. Da 2 m di altezza non viene raggiunta."
+          },
+          "slope": {
+            "title": "Il dardo di Stengel: 11° verso il basso",
+            "setting": "Efficienza 5,2, quella di un dardo piegato da un foglio intero. Viene impostato l’aereo della pagina.",
+            "reads": "Stengel: con un angolo d’attacco di 9,3° l’efficienza del dardo di carta è la migliore, 5,2. Allora scende planando a 11° e 3,7 m/s.",
+            "why": "Verifica il legame tra efficienza e pendenza: 10,9°. È ammesso il 2 %, la fonte dà due cifre."
+          },
+          "wave": {
+            "title": "Il dardo di Stengel: un’onda in 1,7 s",
+            "setting": "Velocità di planata 3,7 m/s, quella del dardo piegato. Viene impostato l’aereo della pagina.",
+            "reads": "Stengel: lanciato con un angolo sbagliato, il dardo oscilla intorno alla sua traiettoria. Un’oscillazione dura 1,7 s e l’onda è quasi un seno.",
+            "why": "Verifica la formula della durata di un’onda, che questa pagina ricava, con il calcolo a passi di Stengel: 1,68 s. È ammesso il 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "paperplane_G": "efficienza",
+        "paperplane_alpha": "angolo d’attacco",
+        "paperplane_p": "punto in cui agisce la portanza, in profondità d’ala davanti al mezzo",
+        "paperplane_v": "velocità",
+        "paperplane_g": "accelerazione di gravità",
+        "paperplane_cA": "coefficiente di portanza",
+        "paperplane_cW": "coefficiente di resistenza",
+        "paperplane_r": "centro di massa, in profondità d’ala davanti al mezzo",
+        "paperplane_mK": "massa della graffetta",
+        "paperplane_mP": "massa della carta",
+        "paperplane_m": "massa di carta e graffetta",
+        "paperplane_rho": "densità dell’aria",
+        "paperplane_A": "superficie della striscia",
+        "paperplane_c0": "coefficiente d’attrito senza angolo d’attacco, 0,1",
+        "paperplane_gamma": "pendenza della traiettoria",
+        "paperplane_T": "durata di un’onda"
+      }
+    }
+  }
+}

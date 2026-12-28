@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "howmuchbet": {
+      "at": {
+        "game": "A hundred players have 100 francs each and a coin that helps them: on average they win 60 of 100 tosses. Before every toss each stakes the same share of all he has at that moment. If he wins, he gets his stake back and as much again. If he loses, the stake is gone.",
+        "question": "What share would you stake? Everything here is only reckoned, nobody plays for money. The page gives no advice on gambling or investing, stores nothing and sends nothing."
+      },
+      "view": {
+        "players": "The money of a hundred players, toss by toss, the middle one marked",
+        "francs": "Francs per player",
+        "tosses": "tosses",
+        "broke": "under 1 franc",
+        "growth": "Growth per toss by the share staked, for the middle player and for the average",
+        "per_toss": "Growth per toss, %",
+        "share": "share staked, %"
+      },
+      "legend": {
+        "players": "one player",
+        "middle": "the middle player",
+        "average": "average of all conceivable players"
+      },
+      "play": {
+        "title": "Stake a share and toss",
+        "hint": "Choose what share of his money each stakes, and let them toss. Then move the share: the same tosses fall, only the stake is different.",
+        "other": "Other luck",
+        "caption": "The scale counts in powers of ten: 10⁶ is a million. The thick line is the middle: half of the players have more, half have less. Less than a hundredth of a franc is drawn at the lower edge; very large sums leave the picture at the top.",
+        "share": "Share staked",
+        "chance": "Chance to win a toss",
+        "tosses": "Tosses so far",
+        "status": {
+          "start": "No toss yet: {{players}} players with 100 francs each.",
+          "running": "The coins are falling.",
+          "after": "After toss {{tosses}}: {{players}} players, {{ahead}} of them ahead and {{broke}} with less than 1 franc."
+        },
+        "verdict": {
+          "nothing": "Who stakes nothing wins nothing and loses nothing.",
+          "less": "With {{share}} % staked, the money in the middle grows by {{growth}} % per toss in the long run. With a little more staked it would go faster.",
+          "best": "With {{share}} % staked, the money in the middle grows by {{growth}} % per toss in the long run. With this coin it cannot go faster.",
+          "more": "With {{share}} % staked, the money in the middle grows by {{growth}} % per toss in the long run. With a little less staked it would go faster.",
+          "still": "With {{share}} % staked, the money in the middle all but marks time in the long run, although the coin wins {{chance}} of 100 tosses.",
+          "shrinks": "With {{share}} % staked, the money in the middle shrinks by {{growth}} % per toss in the long run, although the coin wins {{chance}} of 100 tosses.",
+          "all": "Who stakes everything has nothing left after the first toss lost."
+        }
+      },
+      "figures": {
+        "middle": "Middle player, francs",
+        "ahead": "Players ahead",
+        "broke": "Players under 1 franc",
+        "richest": "Richest one’s share of all the money"
+      },
+      "sweet": {
+        "answer": "In this game the middle player’s money grows fastest if he stakes as many per cent as the coin wins more often than it loses. With 60 tosses won and 40 lost in 100 that is 20 %. From just under twice that, 38.9 %, growing turns into shrinking.",
+        "why": "The reason: a win and a loss do not cancel. Whoever stakes half and first wins, then loses, goes from 100 to 150 and then to 75 francs. Even three wins to two losses, as the coin brings on average, are not enough: 84 francs are left. Whoever stakes only 20 % has 111 after the same five tosses.",
+        "middle": "middle player",
+        "average": "average",
+        "caption": "At a {{chance}} % chance to win: the full dot is where it grows fastest, at {{best}} % staked. From {{even}} % on it shrinks. The ring is your stake; where it shrinks by more than 4 % per toss, it stands at the lower edge.",
+        "few": "The average tells the opposite: the more is staked, the faster it grows. With half staked and a 60 % chance to win, it comes to some 260 trillion francs after 300 tosses. A few with unheard-of luck carry it. At the same time 74 of 100 players on average have less than 1 franc, and only 13 are ahead.",
+        "twice": "At a 60 % chance to win, half the stake, 10 %, still brings three quarters of the fastest growth: 1.52 instead of 2.03 % per toss. With twice the stake, 40 %, the money in the middle already shrinks by 0.24 % per toss. Staking too little costs speed, staking too much costs the money."
+      },
+      "shares": {
+        "table": "Four stakes after 300 tosses",
+        "share": "Stake",
+        "middle": "Middle, francs",
+        "ahead": "ahead, %",
+        "broke": "under 1 fr., %",
+        "half": "{{share}} %, half",
+        "best": "{{share}} %, fastest",
+        "double": "{{share}} %, double",
+        "all": "{{share}} %, everything"
+      },
+      "model": {
+        "intro": "In the model the chance to win is known exactly and always the same, and no toss knows anything of the one before. The money can be divided as finely as one likes, and there is no upper limit.",
+        "money": "Every win multiplies the money by 1 + f, every loss by 1 − f. Only the number of wins and losses counts, not their order.",
+        "average": "The average over all conceivable players. With a favourable coin it rises with every per cent more staked. Whoever looks at it alone would have to stake everything.",
+        "growth": "This is how the money in the middle grows per toss in the long run: a share p of the tosses wins, a share q loses. With a 60 % chance to win and 20 % staked it is 2.03 % per toss, while the average grows by 4 %.",
+        "best": "The share at which this growth is greatest. By so much the coin wins more often than it loses.",
+        "bits": "In 1956 John L. Kelly found communication theory in it. Imagine a noisy wire that reports every outcome in advance and is right with the probability p. The fastest growth, counted in doublings per toss, is exactly the information it transmits. At {{chance}} % it is {{bits}} bits per toss. One whole bit would mean that the money doubles at every toss.",
+        "ruin": "Whoever stakes everything is finished after five tosses in 92 of 100 cases at a 60 % chance to win. Whoever stakes less never has exactly nothing in the model; “less than 1 franc” is this page’s own limit. But if the stake lies above the point where shrinking begins, the money almost surely falls at some time for good below any sum, however small.",
+        "people": "People stake differently. Victor Haghani and Richard Dewey gave {{subjects}} people, mostly students and young professionals in finance, 25 dollars each and a coin on a computer that shows heads in 60 of 100 tosses. All of them knew that. They could stake as much as they liked each time, for half an hour, and win 250 dollars at most; how high this ceiling was they learnt only when they came near it. {{bust}} % had less than 2 dollars at the end, {{reached}} % reached the ceiling or came near it. {{all}} people staked everything on one toss at some point.",
+        "limits": "The model is no advice. In life one seldom knows the chance exactly, and whoever overrates it stakes too much by the same rule. The fastest growth is also only one aim among several, and it swings strongly: with a 60 % chance to win and 20 % staked, 4 of 100 players still have less than at the start after 300 tosses.",
+        "ruin_link": "Fixed stakes until a purse is empty:",
+        "stpetersburg_link": "Another average that hardly anyone lives to see:",
+        "parrondo_link": "When the odds are bad and one still wins:"
+      },
+      "computed": {
+        "draw": "There is no differential equation here, only chance. A random generator with a fixed start settles 300 tosses for each of 100 players. With another stake the same tosses fall. Another coin gets the same random numbers too; it only makes wins of more or fewer of them.",
+        "binomial": "The table in the trick does without drawn tosses: this is how likely W tosses won out of n are. Added up over all W, it gives the middle, the players ahead and those under 1 franc.",
+        "even": "There is no simple formula for the stake from which it shrinks. It is found by closing in: the range it must lie in is halved sixty times.",
+        "left_out": "Left out are: a smallest stake, a ceiling to the winnings, a chance that is only estimated, stakes that change in the course of the game, other odds, and what the money means to its owner."
+      },
+      "symbols": {
+        "f": "share of the money staked, 0 to 1",
+        "p": "chance to win a toss, 0 to 1",
+        "q": "chance to lose it, 1 − p",
+        "M0": "money at the start, in francs",
+        "M": "money after the tosses, in francs",
+        "W": "number of tosses won",
+        "L": "number of tosses lost",
+        "E": "average over all conceivable players, in francs",
+        "n": "number of tosses",
+        "w": "growth in the middle per toss, 0.02 means 2 %",
+        "best": "share with the fastest growth, 0 to 1",
+        "G": "fastest growth, in bits per toss",
+        "PW": "probability that exactly W tosses win"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "howmuchbet_f": "share of the money staked, 0 to 1",
+        "howmuchbet_p": "chance to win a toss, 0 to 1",
+        "howmuchbet_q": "chance to lose it, 1 − p",
+        "howmuchbet_M0": "money at the start, in francs",
+        "howmuchbet_M": "money after the tosses, in francs",
+        "howmuchbet_E": "average over all conceivable players, in francs",
+        "howmuchbet_n": "number of tosses",
+        "howmuchbet_w": "growth in the middle per toss, 0.02 means 2 %",
+        "howmuchbet_best": "share with the fastest growth, 0 to 1",
+        "howmuchbet_even": "share from which it shrinks, 0 to 1",
+        "howmuchbet_P": "chance to have lost everything"
+      },
+      "cases": {
+        "howmuchbet": {
+          "best": {
+            "title": "At a 53 % chance to win, 6 % is fastest",
+            "setting": "Chance to win 53 %, stake 6 %.",
+            "reads": "Chance to win less chance to lose.",
+            "why": "Tests the share with the fastest growth on Thorp’s example. By hand: 0.53 − 0.47 = 0.06."
+          },
+          "rate": {
+            "title": "With 6 % it grows by 0.18 % per toss",
+            "setting": "Chance to win 53 %, stake 6 %.",
+            "reads": "The growth of the money in the middle, per toss.",
+            "why": "Tests the growth curve at its highest point. 0.03 % is allowed, since the source gives four digits.",
+            "step": "Thorp gives the natural logarithm of the factor per toss: 0.001801. The factor itself is e to the 0.001801, that is 1.0018026. This is a growth of 0.18026 %."
+          },
+          "even": {
+            "title": "From just under 12 % it shrinks",
+            "setting": "Chance to win 53 %, stake 12 %.",
+            "reads": "The stake at which the money in the middle neither grows nor shrinks.",
+            "why": "Tests the closing in. Thorp prints 0.11973 with a minus behind it, that is a little under it. The page comes to 0.11971. 0.03 % is allowed."
+          },
+          "allin": {
+            "title": "Who stakes everything is mostly finished after five tosses",
+            "setting": "Chance to win 60 %, stake 100 %, 5 tosses.",
+            "reads": "All cases but five wins in a row.",
+            "why": "Tests the sum over all outcomes on a case one can follow in one’s head. By hand: 0.6 to the fifth is 0.07776, which leaves 92.224 %. The hundred players drawn lie near it."
+          },
+          "middle": {
+            "title": "In the middle 100 francs become 42,000",
+            "setting": "Chance to win 60 %, stake 20 %, 300 tosses.",
+            "reads": "180 tosses won and 120 lost.",
+            "why": "Tests the middle as Haghani and Dewey give it for their experiment. A hundredth of a per cent is allowed, since they round to whole dollars.",
+            "step": "There one starts with 25 dollars and ends with 10,504. Here it is 100 francs, four times as much: 42,016."
+          },
+          "average": {
+            "title": "The average of the same tosses: 12.9 million",
+            "setting": "Chance to win 60 %, stake 20 %, 300 tosses.",
+            "reads": "The money averaged over all conceivable players.",
+            "why": "Tests the dashed line. The average grows by 4 % per toss and after 300 tosses is some three hundred times the middle.",
+            "step": "There it is 3,220,637 dollars from 25. From 100 francs it becomes four times as much: 12,882,548."
+          }
+        }
+      }
+    }
+  }
+}

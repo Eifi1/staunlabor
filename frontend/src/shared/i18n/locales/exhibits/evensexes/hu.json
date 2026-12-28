@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "evensexes": {
+      "view": {
+        "herd": "Egy nemzedék száz kicsinye, és az apák meg az anyák része a következő kicsinyekből",
+        "course": "A hímek aránya nemzedékről nemzedékre",
+        "worth": "Kicsinyek fiúnként és lányonként, a hímek aránya szerint",
+        "males": "{{males}} hím, ebből apa: {{fathers}}",
+        "females": "{{females}} nőstény",
+        "shared": "Ugyanazok a kicsinyek, kétszer elosztva",
+        "generation": "nemzedék",
+        "percent": "{{value}} %",
+        "males_pct": "hímek a kicsinyek közt, %"
+      },
+      "play": {
+        "title": "Egy csorda 200 nemzedéken át",
+        "hint": "Merre tart a hímek aránya, ha nem kevéssel, hanem sokkal kezd?",
+        "other": "Másik csorda",
+        "caption": "E nemzedék száz kicsinye, kerekítve: a négyzetek hímek, kitöltve a leendő apák; a korongok nőstények. A két sáv ugyanaz a következő nemzedék. Egy darab az, ami átlagosan egy apára vagy egy anyára jut.",
+        "start_pct": "Hímek az elején",
+        "fathers_pct": "Apává váló hímek",
+        "fathers_hint": "Minden nemzedékben sorsolás dönti el, kiből lesz apa. A többieknek nincs kicsinyük.",
+        "cost": "Egy fiú költsége",
+        "cost_hint": "Lányokban számolva: 2-nél egy fiú annyiba kerül az anyjának, mint két lány. Minden anya ugyanannyiból gazdálkodik.",
+        "generation": "Nemzedék",
+        "status": {
+          "now": "{{generation}}. nemzedék: a kicsinyek {{males}} %-a hím. Egy fiú átlagosan {{son}} kicsinyt hoz, egy lány {{daughter}} kicsinyt.",
+          "sons": "Azonos ráfordítással a fiúk hoznak többet. Ez a több fiút szülő anyáknak kedvez.",
+          "daughters": "Azonos ráfordítással a lányok hoznak többet. Ez a több lányt szülő anyáknak kedvez.",
+          "alike": "Azonos ráfordítással a fiúk és a lányok nagyjából ugyanannyit hoznak."
+        }
+      },
+      "legend": {
+        "males": "hímek a kicsinyek közt, %",
+        "balance": "egyensúly",
+        "son": "fiú",
+        "daughter": "lány"
+      },
+      "figures": {
+        "son": "kicsinyek fiúnként",
+        "daughter": "kicsinyek lányonként",
+        "father": "kicsinyek apánként",
+        "balance": "hímek az egyensúlyban",
+        "growth": "anyák az egyensúlyhoz képest"
+      },
+      "table": {
+        "name": "A fiúk legjobb aránya egy fügében",
+        "mothers": "Anyák a fügében",
+        "sons": "Fiúk, %"
+      },
+      "model": {
+        "intro": "Az érvet Ronald Fisherről nevezték el, aki 1930-ban nyomtatásban közölte. Carl Düsing 1884-ig már megjelentetett egy hasonlót. Csak apákat és anyákat számol.",
+        "same": "Minden kicsinynek pontosan egy apja és egy anyja van. Az összes hímnek együtt tehát ugyanannyi kicsinye van, mint az összes nősténynek együtt.",
+        "each": "Ha a csorda mérete nem változik, a hímek ezeken a kicsinyeken osztoznak. Minél kevesebben vannak, átlagosan annál több jut egyre. Ugyanez igaz a nőstényekre.",
+        "cost": "Egy anya csak egyszer költheti el, amije van. Az arány ott állapodik meg, ahol egy fiú a költségéért ugyanannyit hoz, mint egy lány. Ha egyforma a költségük, ez a fele. Ha egy fiú kétszer annyiba kerül, akkor 33 % hím: kevesebb fiú, de ugyanannyi ráfordítás a két nemre.",
+        "spreads": "Akinek a ritkább nemből van több, annak átlagosan több unokája lesz. Az unokák öröklik a hajlamot, az elterjed, és a ritkább nem gyakoribbá válik. Ezzel el is tűnik az előnye.",
+        "chromosomes": "Az emlősöknél a nemi kromoszómák amúgy is nagyjából fele-fele arányban sorsolnak. Az érv azt mondja meg, miért nem maradna fenn az ettől való eltérés, ha öröklődik. Hogy az embernél így van-e, vitatott.",
+        "fig": "A kivétel: a fügedarazsak abban a fügében párosodnak, amelyikben kikelnek. Ha ott csak néhány anya rak petét, a fiúk főleg a testvéreikkel versengenek. Ilyenkor kevesebb fiú éri meg. William Hamilton kiszámolta, melyik arány verhetetlen n anyánál. A második tört abból adódik, hogy a hím darazsak megtermékenyítetlen petékből kelnek ki, és a testvérek egymással párosodnak. Keveset számít: két anyánál ez 14-ből 3, nélküle 4-ből 1 lenne.",
+        "wasps": "Egyetlen anyára a képlet nullát ad. Ezt úgy kell érteni: épp annyi fiú, hogy minden lány megtermékenyüljön. 39 fajnál ez átlagosan 100-ból 12 volt. Ahol két anya rak petét, 24 fajból 16-nál még kevesebb fiú volt, mint amennyit a képlet mond.",
+        "firstgirl_link": "Miért nem változtatják meg a családok az arányt azzal, hogy megállnak:",
+        "drift_link": "Mit tesz a puszta sorsolás egy öröklött tulajdonsággal:"
+      },
+      "computed": {
+        "herd": "A böngészője egy kitalált csordát követ 200 nemzedéken át, nemzedékenként 1000 kicsinnyel. Minden kicsiny sorsolással kap anyát és apát, és egyiküktől örökli a hajlamot. Hogy hím lesz-e, azt az anyja hajlama dönti el, ismét sorsolással.",
+        "pace": "Közben a hajlam véletlenszerűen, legfeljebb 8 százalékponttal változik, és 2 és 98 % között marad. Ez feltevés, és ez szabja meg a tempót: vele gyorsabban megy, mint a kísérlet ecetmuslicáinál. Az egyensúly helye nem függ tőle. Kevés apánál az arány jobban ingadozik körülötte.",
+        "left_out": "Kimaradt, hogy az egyik nem gyakrabban pusztul el fiatalon, hogy a nemzedékek átfedik egymást, hogy az apáknak is van beleszólásuk, és hogy a nőstényeknél elért siker öröklődik. A kicsinyek száma is mindig ugyanannyi itt."
+      },
+      "symbols": {
+        "x": "a hímek aránya a kicsinyek közt, 0 és 1 között",
+        "s": "kicsinyek fiúnként, átlagosan",
+        "d": "kicsinyek lányonként, átlagosan",
+        "balance": "a fiúk aránya az egyensúlyban, 0 és 1 között",
+        "M": "a hímek száma",
+        "F": "a nőstények száma",
+        "N": "a következő nemzedék kicsinyeinek száma",
+        "k": "egy fiú költsége, lányokban",
+        "n": "az ugyanabba a fügébe petéző anyák száma"
+      },
+      "sweet": {
+        "answer": "Mert a ritka hímeknek átlagosan több kicsinyük van. 20 hímnél és 80 nősténynél a következő nemzedék 100 kicsinyének mindegyikének van apja és anyja. Egy hímre átlagosan 5 jut, egy nőstényre 1,25. Egy fiú tehát négyszer annyi unokát hoz a szüleinek, mint egy lány. Ez addig igaz, míg ugyanannyi nem lesz a kettőből.",
+        "harem": "De nem elég egy hím sok nősténynek? Az északi elefántfókáknál egy erős bika 30–100 tehénből álló háremet tart, és sok hím talán sohasem párosodik. Az átlagon ez nem változtat: ha tízből csak egy hímből lesz apa, tíz fiúból kilenc semmit sem hoz, a tizedik viszont 5 helyett 50 kicsinyt. A fiú sorsjeggyé válik, és a sorsjegy átlagosan ugyanannyit ér.",
+        "caption": "Kicsinyek fiúnként és lányonként, azonos ráfordítással. Egy fiú költsége itt {{cost}} lány. Ahol a vonalak metszik egymást, egyik sem éri meg jobban a másiknál.",
+        "herd": "A csordának nem ez a legjobb. Négy nőstényre egy hímmel 1,6-szer annyi anyja volna, mint egyenlő aránynál, és gyorsabban nőhetne. De a kiválasztódás itt nem a csordát nézi. Az terjed el, ami egy anyának több unokát hoz, mint a többieknek.",
+        "flies": "Egy 1998-as kísérlet ezt ecetmuslicákon mutatta meg. Az állományok 16 % hímmel indultak, és 49 nemzedék alatt 32 %-ig jutottak. Hogy majdnem elérjék a felét, ahhoz a kutatók becslése szerint 330 nemzedék kellett volna."
+      },
+      "at": {
+        "herd": "Ebben a csordában eleinte csak minden ötödik kicsinye hím, és csak minden tizedik hímből lesz apa. A következő nemzedékhez ez elég. Hogy egy anyának hány fia van, egy hajlamon múlik, amelyet a kicsinyei öröklik.",
+        "try": "Hagyja futni a nemzedékeket. Kevés marad a hím? És mi változik, ha még kevesebből lesz apa, vagy ha egy fiú többe kerül, mint egy lány?"
+      }
+    },
+    "checks": {
+      "cases": {
+        "evensexes": {
+          "half": {
+            "title": "A felénél ér véget",
+            "setting": "20 % hím az elején, mindből apa lesz, a költség 1.",
+            "reads": "A 200 nemzedék utolsó százának átlaga.",
+            "why": "Az egész oldal eredményét ellenőrzi: azonos költségnél a fele-fele az egyensúly. A csorda kissé ingadozik körülötte."
+          },
+          "harem": {
+            "title": "Kevés apával is a fele",
+            "setting": "20 % hím az elején, 10 %-ukból lesz apa, a költség 1.",
+            "reads": "A 200 nemzedék utolsó százának átlaga.",
+            "why": "Azt ellenőrzi, hogy a hárem nem tolja el az egyensúlyt.",
+            "step": "A forrás szerint a hímek együtt adják az összes ős felét, akárhányukból lesz is apa. Az f aránynak fejenként s/f kicsinye van, a többinek egy sem: az átlag s marad, az egyensúly tehát ½."
+          },
+          "cost": {
+            "title": "Drága fiúk: egyharmad",
+            "setting": "50 % hím az elején, mindből apa lesz, a költség 2.",
+            "reads": "A 200 nemzedék utolsó százának átlaga.",
+            "why": "A költséget ellenőrzi: ha egy fiú annyiba kerül, mint két lány, két nőstényre egy hím jut."
+          },
+          "prospects": {
+            "title": "A ritka fiú: négyszer annyi",
+            "setting": "20 % hím, a költség 1.",
+            "reads": "A fiúnkénti kicsinyek száma osztva a lányonkéntivel.",
+            "why": "Egyetlen nemzedék kilátásait ellenőrzi, amelyekből minden más következik.",
+            "step": "A forrás a két nemnek együttvéve ugyanannyi kicsinyt ad. 100 kicsiny 20 hímre elosztva 5 fejenként, 80 nőstényre 1,25: 5/1,25 = 4."
+          },
+          "herd": {
+            "title": "Ennyibe kerül a csordának: 1,6-szeres",
+            "setting": "20 % hím, a költség 1.",
+            "reads": "A száz kicsiny közti anyák száma osztva az egyensúlybeli anyákéval.",
+            "why": "Azt ellenőrzi, mennyivel gyorsabban nőhetne egy kevés hímmel élő csorda.",
+            "step": "A forrás csak annyit mond, hogy az egyenlő arány fékezi a növekedést. 20 % hímnél 100 kicsinyből 80 leendő anya, az egyensúlyban 50: 80/50 = 1,6."
+          },
+          "fig": {
+            "title": "Két darázs egy fügében: 14-ből 3",
+            "setting": "Nincs mit beállítani: az oldal csordája nem fügékben él.",
+            "reads": "A fiúk aránya, amelyet két anyánál semelyik másik nem múl felül.",
+            "why": "A kivétel képletét ellenőrzi."
+          }
+        }
+      },
+      "symbols": {
+        "evensexes_balance": "a hímek aránya az egyensúlyban",
+        "evensexes_k": "egy fiú költsége, lányokban",
+        "evensexes_s": "kicsinyek fiúnként, átlagosan",
+        "evensexes_f": "az apává váló hímek aránya",
+        "evensexes_d": "kicsinyek lányonként, átlagosan",
+        "evensexes_g": "anyák az egyensúlyhoz képest",
+        "evensexes_x": "a hímek aránya a kicsinyek közt",
+        "evensexes_n": "az anyák száma a fügében, 2"
+      }
+    }
+  }
+}

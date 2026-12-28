@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "password": {
+      "at": {
+        "blocks": "Három jelszó áll egymás alatt, darabjaira vágva: kisorsolt szavak, kisorsolt karakterek és az, amit sokan maguktól választanak. Minél szélesebb egy darab, annál több munkát ad annak, akinek találgatnia kell.",
+        "thief": "Tegyen hozzá egy szót vagy egy karaktert, és olvassa le jobbra, mennyi idő kell a tolvajnak. Azt is beállíthatja, milyen gyorsan próbálkozik.",
+        "private": "Ez az oldal nem kér jelszót, és semmit sem küld el. A látható jelszavak is csak rögzített példák."
+      },
+      "view": "Három jelszó darabok soraként, alattuk az, hogy meddig jut egy tolvaj egy másodperc, egy nap és egy év alatt",
+      "rows": {
+        "words": "Kisorsolt szavak",
+        "characters": "Kisorsolt karakterek",
+        "habit": "A szokásos minta"
+      },
+      "examples": {
+        "words": "fésű köd csésze madár levél rét lámpa zebra",
+        "habit": "Tavasz"
+      },
+      "marks": {
+        "million": "1 millió év",
+        "universe": "A világegyetem kora"
+      },
+      "time": {
+        "under": "1 másodpercnél kevesebb",
+        "millions": "{{number}} millió év",
+        "billions": "{{number}} milliárd év",
+        "years": "{{number}} év"
+      },
+      "status": {
+        "times": "Átlagosan szükséges idő a szavaknál: {{words}}, a karaktereknél: {{characters}}.",
+        "words": "A szavak ennyiszer annyi munkát adnak: {{ratio}}.",
+        "characters": "A karakterek ennyiszer annyi munkát adnak: {{ratio}}.",
+        "even": "A kettő gyakorlatilag ugyanannyi munkát ad."
+      },
+      "play": {
+        "title": "Hagyja találgatni a tolvajt",
+        "hint": "Először vegyen el egy szót, aztán tegyen hozzá egyet. Utána váltson a lassú bcrypt eljárásra.",
+        "more": "Még egy szó",
+        "caption": "Minden téglalap a jelszó egy darabja. A mintában a keskeny csík azt jelzi, hogy az első betű nagy vagy kicsi. Szaggatottan: átlagosan meddig jut a tolvaj ennyi idő alatt.",
+        "words": "Szavak száma",
+        "words_hint": "Minden szót egy 7776 szavas listából sorsolnak, például öt dobókockával.",
+        "length": "Karakterek száma",
+        "kind": "Miből sorsolják a karaktereket",
+        "digits": "Számjegyek a mintában",
+        "digits_hint": "A minta: egy szó nagy vagy kis kezdőbetűvel, utána számjegyek, a végén egy különleges jel.",
+        "rate": "Próbálkozás másodpercenként",
+        "rate_hint": "Ilyen gyorsan próbálgatja a tolvaj a jelszavakat egy ellopott listán. A gombok egy 2022-es videokártyán mért értékeket állítanak be, a bcryptnél 32 körre.",
+        "method": "Egy videokártya ez ellen"
+      },
+      "kinds": {
+        "digits": "számjegyek (10)",
+        "lower": "kisbetűk (26)",
+        "lower_digits": "kisbetűk és számjegyek (36)",
+        "letters_digits": "betűk és számjegyek (62)",
+        "all": "a teljes angol billentyűzet (94)"
+      },
+      "methods": {
+        "bcrypt": "bcrypt",
+        "sha256": "SHA-256",
+        "md5": "MD5"
+      },
+      "tiles": {
+        "words": "Szavak",
+        "characters": "Karakterek",
+        "habit": "Minta"
+      },
+      "pieces": {
+        "view": "Hat sáv: mennyivel szorozza meg egy további darab a tolvaj munkáját",
+        "capital": "Nagy vagy kis kezdőbetű",
+        "digit": "Egy számjegy",
+        "letter": "Egy kisbetű",
+        "sign": "Egy különleges jel",
+        "character": "A 94 karakter bármelyike",
+        "word": "Egy szó a listából",
+        "caption": "Mennyivel szorozza meg a munkát egy kisorsolt darab. Azonos hosszú sáv azonos szorzást jelent."
+      },
+      "model": {
+        "intro": "A tolvaj, akinek találgatnia kell, minden lehetőséget végigpróbál. Feltesszük, hogy ismeri a receptet: tudja, hogy öt szóról van szó, és megvan neki a lista. Csak a sorsolást nem ismeri. Akkor egyedül az számít, hány jelszót adhat a recept.",
+        "count": "Minden darabot ugyanannyi lehetőségből sorsolnak, tehát minden darab szoroz. Nyolc karakter 94-ből 6 billiárd jelszót ad, öt szó 7776-ból 28 trilliót.",
+        "bits": "Az ilyen számok kényelmetlenek. Ezért azt számoljuk, hányszor kétszereződik meg a munka, és ezt bitnek hívjuk. Egy szó 12,9 bitet ad, egy karakter a 94-ből 6,6-ot. Ilyen szélesre vannak rajzolva a darabok.",
+        "time_intro": "Hogy ez mennyi ideig tart, a tolvajtól függ. Van egy ellopott listája, amelyen a jelszavak helyett az ujjlenyomatuk áll, és minden próbálkozást ezzel vet össze.",
+        "time": "Átlagosan az összes lehetőség fele után talál. Az SHA-256 eljárásnál, egy videokártyával ez 1,6 nap nyolc karakterre a 94-ből és 20 év öt szóra.",
+        "habit_intro": "És ha magunk találjuk ki a jelszót? Sokan fognak egy szót, talán nagybetűvel kezdik, és hozzátesznek egy számjegyet meg egy különleges jelet. Ezt a mintát is ismeri a tolvaj.",
+        "habit": "Egy szó a 7776-ból, nagy vagy kis kezdőbetűvel, a számjegyek és a 32 különleges jel egyike: egy számjeggyel 5 millió lehetőség, vagyis 22,2 bit. Olyan hosszúnak látszik, mint nyolc kisorsolt karakter, és ebben a modellben az SHA-256 ellen egy másodpercnél rövidebb idő alatt kitalálható."
+      },
+      "computed": {
+        "intro": "Itt semmit sem szimulálunk, csak számolunk és osztunk. Az idők átlagban érvényesek; a tolvajnak hamarabb is szerencséje lehet.",
+        "rates": "A három sebességet Sam Croley biztonsági szakember mérte 2022-ben egy RTX 4090 videokártyán: másodpercenként 164 milliárd próbálkozás az MD5, 22 milliárd az SHA-256, de csak 184 000 a bcrypt ellen. Ez az eljárás szándékosan lassú: sok körben számol, 32 körrel mérték, és több körrel ennek arányában tovább tart. 32 körrel ugyanaz a nyolc karakter 525 évig tartana ki 1,6 nap helyett. Több vagy újabb kártyával ennek arányában gyorsabb.",
+        "hashing": "Hogy mi egy ilyen ujjlenyomat, itt látható:",
+        "people": "Hogy a mintában minden szó egyformán valószínű, a mi feltevésünk, és kedvez a mintának. A valódi embereknek vannak kedvenceik, és a tolvaj azokkal kezdi. Joseph Bonneau 2012-ben csaknem 70 millió valódi jelszót elemzett anélkül, hogy látta volna őket. Egy ilyen tolvajjal szemben csak mintegy 20 bitre becsüli őket.",
+        "login": "Aki magán a bejelentkező oldalon találgat, nem jut ilyen messzire. Az amerikai szabványügyi intézet, a NIST ott legfeljebb 100 sikertelen próbálkozást enged egymás után. Az egy számjegyes mintát így 50 000 esetből egyszer találnák el, ha tényleg minden szó egyformán valószínű volna.",
+        "left_out": "Kimaradt minden, ami ellen a hossz nem segít: aki hamis oldalon írja be a jelszavát, annak nyolc szó sem ér semmit. Ugyanez igaz, ha valaki két helyen használja, és az egyik olvasható formában veszíti el. A NIST azt is írja, hogy a «legalább egy számjegy és egy különleges jel» típusú szabályok kevesebbet érnek, mint egykor gondolták."
+      },
+      "sweet": {
+        "answer": "Egy jelszó nem attól erős, hogy bonyolultnak látszik. Akkor erős, ha nagyon sok egyformán valószínű közül sorsolták ki. Akkor a tolvaj ismerheti a receptet, sőt a szólistát is.",
+        "pieces": "Minden kisorsolt darab megszorozza a munkát. Egy különleges jel a végén 32-szeresére növeli, egy szó 7776-szorosára.",
+        "longer": "Ezért győzi le a hossz a változatosságot: tizenkét kisorsolt kisbetű 16-szor annyi munkát ad, mint nyolc karakter mind a 94-ből. Két szó pedig pontosan annyit ér, mint öt karakter a kisbetűk és számjegyek közül. Négy szó még nem egészen elég nyolc karakter ellen a 94-ből, öt szó 4664-szer annyi munkát ad.",
+        "lot": "Ez csak akkor igaz, ha tényleg a sorsolás dönt. Egy dalszöveg sora is öt szó lehet, de sokkal kevesebb dal van, mint sorsolás.",
+        "entropy": "Hogyan mérjük, mennyi van egy üzenetben, itt látható:",
+        "lock": "És hogy milyen végigpróbálni egy zárat:"
+      },
+      "symbols": {
+        "Z": "hány jelszót adhat a recept",
+        "N": "hány lehetőségből sorsolnak egy darabot: 94 karakter vagy 7776 szó",
+        "L": "a darabok száma",
+        "H": "az erősség: hányszor kétszereződik meg a munka",
+        "t": "mennyi idő kell átlagosan a tolvajnak",
+        "v": "a másodpercenkénti próbálkozások",
+        "d": "a számjegyek száma a mintában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "password": {
+          "letters": {
+            "title": "Tíz kisbetű: 47,0 bit",
+            "setting": "Tíz karakter 26 kisbetűből sorsolva.",
+            "reads": "A kisorsolt karakterek erőssége.",
+            "why": "Azt ellenőrzi, helyesek-e a bitek, amelyekkel ez az oldal számol. A forrás egy tizedest ad."
+          },
+          "five_words": {
+            "title": "Öt szó: 64,6 bit",
+            "setting": "Öt szó 7776-ból sorsolva.",
+            "reads": "A kisorsolt szavak erőssége.",
+            "why": "Azt az értéket ellenőrzi, amelyet a dobókockás Diceware módszer feltalálója maga ad meg."
+          },
+          "alphanumeric": {
+            "title": "Nyolc betű és számjegy: 252 nap",
+            "setting": "Nyolc karakter 62-ből, másodpercenként tízmillió próbálkozás.",
+            "reads": "Mennyi idő mindet végigpróbálni: az átlagos idő kétszerese.",
+            "why": "A lehetőségektől az időig vezető utat ellenőrzi egy 2012-es számításon, amely egész napokat ad."
+          },
+          "habit": {
+            "title": "A szokásos minta: mintegy 20 bit",
+            "setting": "A minta egy számjeggyel.",
+            "reads": "A minta erőssége.",
+            "why": "A feltételezett mintánkat csaknem 70 millió valódi jelszó becslésével veti össze. 22,2 bit jön ki, tehát inkább túl kedvező."
+          },
+          "four_words": {
+            "title": "Négy szó nyolc karakter ellen: 0,6",
+            "setting": "Négy szó 7776-ból, nyolc karakter 94-ből.",
+            "reads": "Mennyi munkát adnak a szavak a karakterekhez képest.",
+            "why": "Azt ellenőrzi, miért öt szó áll a címben, nem négy. A forrás a kettőt nagyjából egyformának mondja; a számítás kis előnyt ad a karaktereknek.",
+            "step": "7776 = 6⁵, négy szó tehát 6²⁰, vagyis 3,66·10¹⁵. Nyolc karakter 94⁸, vagyis 6,10·10¹⁵. Elosztva 0,60."
+          },
+          "six_words": {
+            "title": "Hat szó az SHA-256 ellen: 159 000 év",
+            "setting": "Hat szó, egy 2022-es videokártya.",
+            "reads": "Mennyi idő kell átlagosan a tolvajnak.",
+            "why": "Az átlagos időt ellenőrzi azzal a mért sebességgel, amely az oldal megnyitásakor be van állítva.",
+            "step": "7776⁶ = 2,21·10²³ jelszó. A fele osztva másodpercenként 21,98 milliárddal 5,03·10¹² másodperc, és egy évben 31,6 millió másodperc van."
+          }
+        }
+      },
+      "symbols": {
+        "password_H": "az erősség: hányszor kétszereződik meg a munka",
+        "password_T": "az összes lehetőség ideje",
+        "password_Z": "hány jelszót adhat a recept",
+        "password_q": "mennyi munkát adnak a szavak a karakterekhez képest",
+        "password_t": "mennyi idő kell átlagosan a tolvajnak"
+      }
+    }
+  }
+}

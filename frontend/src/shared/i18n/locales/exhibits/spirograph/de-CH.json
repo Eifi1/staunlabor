@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "spirograph": {
+      "at": {
+        "wheel": "Ein Ring liegt fest auf dem Papier, innen hat er Zähne. Darin rollt ein kleineres Zahnrad, Zahn in Zahn, ohne zu rutschen. In einem Loch des Rads steckt ein Stift und zeichnet mit.",
+        "watch": "Jedes Mal, wenn der Stift weit nach aussen kommt, entsteht die Spitze eines Blütenblatts. Irgendwann trifft die Linie wieder auf ihren Anfang. Wie viele Blätter sind es dann?"
+      },
+      "view_flower": "Ein Ring mit Zähnen von oben, darin ein Zahnrad mit einem Stift und die Linie, die er bisher gezeichnet hat",
+      "view_small": "Die fertige Blume eines Rads mit {{wheel}} Zähnen in einem Ring mit {{ring}} Zähnen: {{petals}} Blütenblätter",
+      "view_chart": "Die Zahl der Blütenblätter für jedes Rad von der kleinsten bis zur grössten Zähnezahl",
+      "chart": {
+        "caption": "Wie viele Blütenblätter jedes Rad im gewählten Ring zeichnet, wenn der Stift nicht in der Mitte sitzt. Nachbarn unterscheiden sich um einen Zahn.",
+        "axis": "Zähne des Rads",
+        "chosen": "{{wheel}} Zähne: {{petals}} Blätter"
+      },
+      "trick": {
+        "caption": "Zuerst die Blume vom Anfang. Bei der zweiten hat das Rad einen Zahn weniger, bei der dritten der Ring einen mehr.",
+        "small": "Rad {{wheel}}, Ring {{ring}}: {{petals}}"
+      },
+      "play": {
+        "title": "Eine Blume rollen",
+        "hint": "Wählen Sie ein Rad und einen Ring und schätzen Sie, wie viele Blätter es gibt. Ändern Sie dann die Zähne um einen einzigen.",
+        "caption": "Der Ring liegt fest, das Rad rollt im Uhrzeigersinn darin herum und dreht sich dabei anders herum. Der Punkt ist der Stift. Bis 24 Blätter sind die Spitzen in der Reihenfolge nummeriert, in der sie entstehen.",
+        "finish": "Fertig zeichnen",
+        "pairs": "Zähne von Rad und Ring",
+        "pair": "{{wheel}} / {{ring}}",
+        "wheel_teeth": "Zähne des Rads",
+        "wheel_teeth_hint": "Mehr Zähne heissen auch ein grösseres Rad, denn alle Zähne sind gleich breit",
+        "ring_teeth": "Zähne des Rings",
+        "ring_teeth_hint": "Der Ring ist immer gleich gross gezeichnet; mit mehr Zähnen werden sie schmaler",
+        "hole_pct": "Abstand des Lochs von der Radmitte",
+        "hole_pct_hint": "In Prozent des Radius; nahe der Mitte werden die Blätter zu Wellen, die man kaum sieht",
+        "petals": "Blütenblätter",
+        "rounds": "Runden im Ring",
+        "shared": "Grösster gemeinsamer Teiler",
+        "own_turns": "Drehungen des Rads",
+        "teeth": "Abgerollte Zähne",
+        "step_deg": "Von Spitze zu Spitze",
+        "far_pct": "Stift, am weitesten aussen",
+        "near_pct": "Stift, am weitesten innen",
+        "status": {
+          "drawing": "Runde {{round}} von {{rounds}}: {{done}} von {{petals}} Blütenblättern sind gezeichnet.",
+          "middle": "Der Stift steckt genau in der Mitte des Rads und kommt nie weiter nach aussen oder innen.",
+          "circle": "Geschlossen nach einer Runde, ohne Blütenblatt: Der Stift in der Mitte des Rads zeichnet einen Kreis.",
+          "line": "Geschlossen nach einer Runde: Das Rad ist halb so gross wie der Ring, und vom Rand aus zeichnet es nur einen geraden Strich.",
+          "ellipse": "Geschlossen nach einer Runde: Das Rad ist halb so gross wie der Ring, und die zwei Blütenblätter bilden zusammen eine Ellipse.",
+          "closed_one": "Die Blume ist geschlossen: {{petals}} Blütenblätter nach einer einzigen Runde.",
+          "closed": "Die Blume ist geschlossen: {{petals}} Blütenblätter nach {{rounds}} Runden."
+        }
+      },
+      "sweet": {
+        "answer": "So viele, wie der Ring Zähne hat, geteilt durch die grösste Zahl, die in beiden Zähnezahlen aufgeht. 96 und 60 lassen sich beide durch 12 teilen und durch nichts Grösseres. Also gibt es 96 geteilt durch 12, das sind 8 Blütenblätter.",
+        "why": "Von einer Spitze zur nächsten rollt das Rad einmal alle seine 60 Zähne ab. Geschlossen ist die Linie, wenn dabei auch der Ring aufgeht: Nach 5 Runden sind 5-mal 96 Zähne vorbei, also 480, und das sind genau 8-mal 60.",
+        "less": "Mit 59 statt 60 Zähnen haben Rad und Ring nur noch die 1 als gemeinsamen Teiler. Jetzt braucht es 59 Runden, und es entstehen 96 Blätter, so viele wie der Ring Zähne hat.",
+        "prime": "Und mit einem Zahn mehr am Ring wird jede Blume so dicht. 97 ist eine Primzahl: Kein kleineres Rad hat mit ihr einen Teiler ausser eins gemeinsam, und jedes zeichnet 97 Blätter.",
+        "trick": "96 hat viele Teiler, und darum gibt dieser Ring viele verschiedene Blumen: Von den 65 Rädern mit 20 bis 84 Zähnen zeichnen nur 21 alle 96 Blätter. Wie weit das Loch von der Mitte liegt, ändert die Form der Blätter, aber nicht ihre Zahl. Nur ganz in der Mitte gibt es keine.",
+        "to_epicycles": "Rad und Stift sind zwei Kreise, einer auf dem anderen. Mit genügend vielen Kreisen lässt sich fast jede Linie beliebig genau annähern:",
+        "to_cicadas": "Wann zwei Zählungen wieder zusammenfallen, fragt auch diese Seite, und auch dort spielen Primzahlen mit:",
+        "to_harmonograph": "Zwei Pendel zeichnen ähnliche Blumen, aber ihre Linie läuft aus, statt sich zu schliessen:"
+      },
+      "model": {
+        "petal": "Ein Blütenblatt heisst hier der Weg des Stifts von einem äussersten Punkt zum nächsten. Dafür rollt das Rad genau so viele Zähne ab, wie es selbst hat. Die Spitzen entstehen nicht der Reihe nach: Bei der ersten Blume springt die Linie jedes Mal über mehrere Plätze, bis alle besetzt sind.",
+        "closing": "Geschlossen ist die Linie, sobald beides ganze Zahlen sind: die Blätter und die Runden. Gesucht sind die kleinsten ganzen Zahlen, für die links und rechts gleich viele Zähne abgerollt sind.",
+        "count": "Diese kleinsten Zahlen findet man, indem man beide Zähnezahlen durch ihren grössten gemeinsamen Teiler teilt. Aus dem Ring werden so die Blätter, aus dem Rad die Runden.",
+        "same": "Zwei verschiedene Räder können gleich viele Blätter zeichnen. Im Ring mit 96 Zähnen geben 32 und 64 Zähne beide drei: das kleine Rad nach einer Runde, das grosse nach zwei.",
+        "curve": "Wo der Stift gerade ist: Der erste Teil führt die Radmitte im Kreis herum, der zweite den Stift um die Radmitte, in der Gegenrichtung. Weil alle Zähne gleich breit sind, stehen die Zähnezahlen hier für die Radien. Diese Kurve heisst Hypotrochoide.",
+        "history": "Geräte, die solche Linien zeichnen, sind älter als das Spielzeug: Schon 1827 warb der Architekt Peter Hubert Desvignes für seinen Speiragraph. Das bekannte Set aus Plastikrädern entwickelte der Ingenieur Denys Fisher, verkauft wird es seit 1965. Sein Name, Spirograph, ist eine eingetragene Marke."
+      },
+      "computed": {
+        "euclid": "Den grössten gemeinsamen Teiler findet die Seite wie Euklid: Man teilt die grössere Zahl durch die kleinere, behält den Rest und macht mit der kleineren Zahl und dem Rest weiter. Aus 96 und 60 wird so 36, dann 24, dann 12. Beim nächsten Mal bleibt kein Rest, also ist 12 der Teiler.",
+        "reach": "So weit kommt der Stift nach aussen und nach innen, von der Mitte des Rings aus. Die senkrechten Striche heissen: ohne Vorzeichen.",
+        "drawn": "Für jedes Bild rechnet die Seite aus, wo Rad und Stift stehen; angenähert wird nichts ausser der Linie, die aus vielen kurzen geraden Stücken besteht. Blumen mit vielen Runden zeichnet sie schneller, sonst dauerte es Minuten.",
+        "left_out": "Weggelassen sind das Spiel zwischen den Zähnen, die Dicke des Stifts und ein Rad, das aus dem Ring springt. Ein echtes Rad hat Löcher nur an bestimmten Stellen und keines direkt am Rand. Es kann auch aussen um den Ring rollen; das zeigt diese Seite nicht."
+      },
+      "symbols": {
+        "R": "Zähne des Rings",
+        "r": "Zähne des Rads",
+        "p": "Zahl der Blütenblätter",
+        "u": "Runden des Rads im Ring, bis die Linie geschlossen ist",
+        "d": "Abstand des Stifts von der Radmitte, im gleichen Mass wie die Radien",
+        "gcd": "grösster gemeinsamer Teiler der beiden Zahlen",
+        "a": "grösster Abstand des Stifts von der Ringmitte",
+        "b": "kleinster Abstand des Stifts von der Ringmitte",
+        "xy": "Ort des Stifts, von der Ringmitte aus, im gleichen Mass wie die Radien",
+        "t": "Winkel, um den die Radmitte im Ring herumgelaufen ist"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spirograph_R": "Zähne des Rings",
+        "spirograph_r": "Zähne des Rads",
+        "spirograph_p": "Zahl der Blütenblätter",
+        "spirograph_u": "Runden des Rads im Ring, bis die Linie geschlossen ist",
+        "spirograph_d": "Abstand des Stifts von der Radmitte, im gleichen Mass wie die Radien",
+        "spirograph_gcd": "grösster gemeinsamer Teiler der beiden Zahlen",
+        "spirograph_a": "grösster Abstand des Stifts von der Ringmitte",
+        "spirograph_n": "Drehungen des Rads, vom Papier aus gesehen",
+        "spirograph_e": "Exzentrizität: null beim Kreis, eins beim Strich"
+      },
+      "cases": {
+        "spirograph": {
+          "eight": {
+            "title": "Rad 60 im Ring 96: 8 Blütenblätter",
+            "setting": "Ring mit 96, Rad mit 60 Zähnen, Loch bei 70 %.",
+            "reads": "Eine Tabelle für echte Ringe und Räder nennt 8 für dieses Paar.",
+            "why": "Prüft die Antwort auf die Frage dieser Seite an der Blume, mit der sie beginnt."
+          },
+          "dense": {
+            "title": "Rad 52 im Ring 105: 105 Blütenblätter",
+            "setting": "Ring mit 105, Rad mit 52 Zähnen, Loch bei 70 %.",
+            "reads": "Dieselbe Tabelle nennt 105. Ring und Rad haben nur die Eins als gemeinsamen Teiler.",
+            "why": "Prüft die dichteste Blume, die ein Ring geben kann: ein Blatt für jeden seiner Zähne."
+          },
+          "twice": {
+            "title": "Dreieinhalbmal so gross: 2 Runden",
+            "setting": "Ring mit 105, Rad mit 30 Zähnen, Loch bei 70 %. Verglichen werden die Runden.",
+            "reads": "Ist der Ring sieben Halbe so gross wie das Rad, schliesst sich die Linie laut Katie Steckles nach zwei ganzen Runden mit 7 Blättern.",
+            "why": "Prüft die Runden, nicht nur die Blätter: Nach der ersten Runde ist die Linie noch offen."
+          },
+          "own_turns": {
+            "title": "So oft dreht sich das Rad selbst: 3-mal",
+            "setting": "Ring mit 96, Rad mit 60 Zähnen, Loch bei 70 %. Verglichen werden die Drehungen des Rads.",
+            "reads": "Das Rad dreht sich, vom Papier aus gesehen, so oft wie Blätter minus Runden.",
+            "why": "Prüft das Rollen: Rutschte das Rad oder drehte es falsch herum, käme eine andere Zahl heraus."
+          },
+          "ellipse": {
+            "title": "Rad halb so gross: eine Ellipse",
+            "setting": "Ring mit 96, Rad mit 48 Zähnen, Loch bei 25 %.",
+            "reads": "Ist das Rad halb so gross wie der Ring, wird aus der Blume eine Ellipse. Ihre Exzentrizität hängt nur davon ab, wo das Loch sitzt.",
+            "why": "Prüft den grössten und den kleinsten Abstand des Stifts gemeinsam; aus beiden rechnet die Seite die Exzentrizität."
+          },
+          "farthest": {
+            "title": "So weit aussen liegen die Spitzen: 81.25 %",
+            "setting": "Ring mit 96, Rad mit 60 Zähnen, Loch bei 70 %. Verglichen wird mit dem Radius des Rings.",
+            "reads": "Die Gleichungen der Hypotrochoide sagen für jeden Augenblick, wo der Stift ist.",
+            "why": "Prüft die Grösse der gezeichneten Blume, nicht nur die Zahl ihrer Blätter.",
+            "step": "Am Anfang, bei t = 0, sind beide Kosinus eins. Dann liegen die beiden Strecken hintereinander, 36 und 42 Zähne lang, zusammen 78 von 96."
+          }
+        }
+      }
+    }
+  }
+}

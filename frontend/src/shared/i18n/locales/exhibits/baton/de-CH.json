@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "baton": {
+      "at": {
+        "throw": "Jemand wirft einen Stab hoch, der an einem Ende einen schweren Knauf trägt und am anderen eine leichte Spitze. Er überschlägt sich, und seine Enden ziehen wilde Kurven durch die Luft.",
+        "mark": "Auf dem Stab sitzt eine farbige Marke, die sich verschieben lässt. Zusammen mit dem Stab fliegt ein kleiner Ball. Schieben Sie die Marke, bis sie den ganzen Flug über beim Ball bleibt.",
+        "twirl": "Auch der Stab beim Twirling hat ein grosses und ein kleines Gummiende, soll aber genau in der Mitte balancieren. Unserer ist mit Absicht ungleich."
+      },
+      "view_scene": "Der Flug von der Seite: der wirbelnde Stab mit seiner Marke, deren Bahn und der Bogen des mitgeworfenen Balls",
+      "view_riding": "Derselbe Stab, gesehen von jemandem, der mit dem Ball mitfliegt",
+      "view_trick": "Was jeder Punkt des Stabs ausser der Schwere braucht, vom Knauf bis zur Spitze",
+      "scene": {
+        "mark": "Marke und ihre Bahn",
+        "ball": "mitgeworfener Ball"
+      },
+      "riding": {
+        "caption": "Vom Ball aus gesehen, im selben Augenblick: Er steht still, und der Stab dreht sich gleichmässig um ihn. Farbig der Kreis der Marke, gestrichelt die Kreise der beiden Enden."
+      },
+      "trick": {
+        "caption": "Ausgezogen der Stab der Seite, gestrichelt ein gleich schwerer mit zwei gleichen Enden. Jeder hat einen einzigen Punkt, der nichts als die Schwere braucht.",
+        "axis": "nötig ausser der Schwere (m/s²)",
+        "ball_end": "am Knauf",
+        "tip_end": "an der Spitze"
+      },
+      "play": {
+        "title": "Werfen und die Marke verschieben",
+        "hint": "«Werfen» lässt den Stab und den Ball fliegen. Schieben Sie die Marke, auch während des Flugs oder danach: Ihre Bahn wird sofort neu gezeichnet.",
+        "throw": "Werfen",
+        "caption": "Von der Seite, massstäblich. Der Ring ist die Marke, die Linie dahinter ihre Bahn; gestrichelt der Bogen des Balls. Blass der Stab, wie er nach jedem Achtel des Flugs stand.",
+        "mark_m": "Ort der Marke",
+        "mark_m_hint": "vom Ende mit dem Knauf aus gemessen",
+        "ball_kg": "Knauf",
+        "ball_kg_hint": "0 g: kein Knauf",
+        "tip_kg": "Spitze",
+        "tip_kg_hint": "0 g: keine Spitze",
+        "rod_kg": "Stange",
+        "rod_kg_hint": "überall gleich dick; 0 g: so gut wie masselos",
+        "length_m": "Länge",
+        "length_m_hint": "von Ende zu Ende",
+        "turns_s": "Umdrehungen",
+        "turns_s_hint": "je Sekunde",
+        "up_m_s": "Abwurf nach oben",
+        "up_m_s_hint": "Geschwindigkeit des Schwerpunkts beim Loslassen",
+        "along_m_s": "Abwurf zur Seite",
+        "along_m_s_hint": "0 m/s: gerade hinauf",
+        "places": {
+          "ball": "Auf den Knauf",
+          "middle": "In die Mitte",
+          "balance": "Auf den Schwerpunkt",
+          "tip": "Auf die Spitze"
+        },
+        "balance": "Schwerpunkt, vom Knauf aus",
+        "off": "Marke daneben um",
+        "extra": "Marke braucht zusätzlich",
+        "peak": "Gipfel des Balls",
+        "flight": "Flugzeit",
+        "inertia": "Trägheitsmoment",
+        "momentum": "Drehimpuls",
+        "status": {
+          "ready": "Noch nicht geworfen. Die Marke sitzt {{off}} cm neben dem Ball.",
+          "ready_on": "Noch nicht geworfen. Die Marke sitzt genau beim Ball, auf dem Schwerpunkt.",
+          "flying": "{{t}} s, {{turns}} Umdrehungen: Die Marke kreist im Abstand von {{off}} cm um den Ball.",
+          "flying_on": "{{t}} s, {{turns}} Umdrehungen: Die Marke bleibt beim Ball, sie fliegt seinen Bogen.",
+          "flying_still": "{{t}} s: Der Stab dreht sich nicht, alle seine Punkte fliegen gleiche Bögen nebeneinander.",
+          "done": "Nach {{t}} s wieder auf Abwurfhöhe, {{turns}} Umdrehungen: Die Marke kreiste im Abstand von {{off}} cm um den Ball.",
+          "done_on": "Nach {{t}} s wieder auf Abwurfhöhe, {{turns}} Umdrehungen: Die Marke flog genau den Bogen des Balls.",
+          "done_still": "Nach {{t}} s wieder auf Abwurfhöhe: Ohne Drehung flogen alle Punkte des Stabs gleiche Bögen nebeneinander."
+        }
+      },
+      "model": {
+        "intro": "Der Stab ist im Modell eine starre, gerade Stange, deren Masse gleichmässig verteilt ist, mit einem Knauf und einer Spitze, beide als Punkte gerechnet. Er dreht sich in einer Ebene.",
+        "balance": "Der Schwerpunkt ist das Mittel aller Orte, gewichtet nach Masse. Die Stange zählt, als sässe sie in ihrer Mitte. Dort, wo dieser Punkt liegt, balanciert der Stab auf einem Finger.",
+        "forces": "Im Flug zieht die Schwere an jedem Teil. Dazu halten die Teile einander fest, aber jede dieser Kräfte hat im Stab ihre gleich grosse Gegenkraft. In der Summe bleibt nur die Schwere, und der Schwerpunkt fliegt wie ein geworfener Ball.",
+        "arc": "Der Bogen des Schwerpunkts: zur Seite gleichmässig, nach oben immer langsamer und dann hinunter, eine Parabel.",
+        "point": "Jeder andere Punkt läuft dazu auf einem Kreis um den Schwerpunkt. Je weiter weg er sitzt, desto grösser der Kreis; am Schwerpunkt selbst ist s = a, und es bleibt der Bogen allein.",
+        "numbers": "Beim Wurf der Seite wiegt der Knauf 120 g, die Stange 100 g, die Spitze 30 g. Der Schwerpunkt liegt 22.4 cm vom Knauf und 12.6 cm neben der Mitte. Er steigt 1.27 m hoch und ist nach 1.02 s wieder auf Abwurfhöhe; der Stab hat sich dabei 2.04-mal gedreht. Diese Werte haben wir gewählt, nicht gemessen.",
+        "extra": "Um auf seinem Kreis zu bleiben, braucht ein Punkt ausser der Schwere einen Zug zur Mitte des Kreises. In der Stabmitte sind es hier 19.9 m/s², an der Spitze 75.2 m/s², mehr als das Siebenfache der Schwere. Diesen Zug übt der Stab aus. Am Schwerpunkt ist er null.",
+        "bat": "Der Physiker David Kagan hat das für einen Baseballschläger gezeichnet, den der Profi Hanley Ramirez nach dem Schlag durch die Luft wirbeln liess: Bild für Bild aus einem Video. Die Lagen sehen wirr aus; der Schwerpunkt allein läuft wie ein geworfener Ball. Es ist eine Skizze, einige Lagen waren schlecht zu erkennen."
+      },
+      "computed": {
+        "closed": "Kein Zeitschritt: Der Ort jedes Punkts steht für jeden Augenblick in geschlossener Form, Bogen plus Kreis. Darum lässt sich die Marke auch mitten im Flug verschieben.",
+        "flight": "Gipfelhöhe und Flugzeit hängen nur davon ab, wie schnell der Schwerpunkt beim Loslassen steigt. Drehung und Massen kommen nicht vor.",
+        "spin": "Die Schwere hat um den Schwerpunkt keinen Hebel. Also bleibt der Drehimpuls, hier 0.232 kg·m²/s, und mit ihm die Drehung den ganzen Flug über gleich. Das Trägheitsmoment zählt jede Masse mit dem Quadrat ihres Abstands vom Schwerpunkt.",
+        "left_out": "Weggelassen: die Luft; die Grösse von Knauf und Spitze; wie sich die Stange biegt; jede Drehung aus der Bildebene heraus. Auch die Hand kommt nicht vor: Der Wurf beginnt mit waagrechtem Stab und der eingestellten Geschwindigkeit."
+      },
+      "sweet": {
+        "answer": "Es ist der Schwerpunkt: der Punkt, an dem der Stab auf einem Finger balanciert. Bei diesem Stab liegt er 22.4 cm vom Knauf, nicht in der Mitte bei 35.0 cm.",
+        "why": "Kein Teil des Stabs kann den ganzen Stab aus der Bahn ziehen: Was der eine am anderen zieht, zieht der andere zurück. Darum fliegt das Mittel aller Massen wie ein Ball. Jeder andere Punkt muss zusätzlich im Kreis herum, und dafür zieht der Stab an ihm, umso stärker, je weiter er vom Schwerpunkt weg sitzt.",
+        "middle": "In der Mitte liegt der Punkt nur, wenn beide Enden gleich schwer sind. Machen Sie den Knauf schwerer, rückt er zum Knauf hin. Wie hoch, wie weit und wie schnell gedreht Sie werfen, verschiebt ihn dagegen nicht. Nur wenn sich der Stab gar nicht dreht, verrät er sich nicht: Dann fliegen alle Punkte gleiche Bögen.",
+        "racket": "Hier dreht sich der Stab brav in einer Ebene. Ein geworfener Schläger kann mehr:",
+        "highjump": "Ein Körper, der sich im Flug um seinen Schwerpunkt biegt:",
+        "sweetspot": "Noch ein besonderer Punkt am Stab, der, an dem ein Schlag den Griff ruhig lässt:"
+      },
+      "symbols": {
+        "a": "Schwerpunkt, vom Knauf aus gemessen",
+        "L": "Länge des Stabs",
+        "m0": "Masse der Stange",
+        "m1": "Masse des Knaufs",
+        "m2": "Masse der Spitze",
+        "XY": "Ort des Schwerpunkts, zur Seite und nach oben",
+        "xy": "Ort des Punkts, zur Seite und nach oben",
+        "u": "Geschwindigkeit des Schwerpunkts zur Seite",
+        "w": "Geschwindigkeit des Schwerpunkts nach oben beim Loslassen",
+        "t": "Zeit seit dem Loslassen",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "s": "Ort des Punkts, vom Knauf aus gemessen",
+        "omega": "Winkelgeschwindigkeit, 2π mal die Umdrehungen je Sekunde",
+        "z": "Beschleunigung, die der Punkt ausser der Schwere braucht",
+        "h": "Gipfelhöhe über dem Abwurf",
+        "T": "Flugzeit bis zurück auf Abwurfhöhe",
+        "D": "Drehimpuls um den Schwerpunkt",
+        "I": "Trägheitsmoment um den Schwerpunkt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "baton": {
+          "peak": {
+            "title": "Der Gipfel des Bogens: 1.27 m",
+            "setting": "Der Wurf der Seite: 5 m/s nach oben.",
+            "reads": "OpenStax: Die grösste Höhe ist das Quadrat der Geschwindigkeit nach oben, geteilt durch 2g. Wikipedia: Die Normfallbeschleunigung ist 9.80665 m/s².",
+            "why": "Prüft, wie hoch der Schwerpunkt auf halbem Weg steht, gegen die Formel für einen geworfenen Körper: 1.2746 m. Erlaubt sind 10⁻⁹."
+          },
+          "balance": {
+            "title": "Zwei Gewichte, drei zu eins: ein Viertel der Länge",
+            "setting": "Eine masselose Stange von 80 cm mit 150 g am einen und 50 g am anderen Ende.",
+            "reads": "Wikipedia: Bei nur zwei Teilchen liegt der Schwerpunkt bei (m₁r₁ + m₂r₂)/(m₁ + m₂).",
+            "why": "Prüft den Ort des Schwerpunkts: 20 cm vom schweren Ende. Erlaubt sind 10⁻⁹."
+          },
+          "bare": {
+            "title": "Die nackte Stange: 0.009 kg·m²",
+            "setting": "Eine Stange von 60 cm und 300 g ohne Knauf und ohne Spitze.",
+            "reads": "OpenStax: Das Trägheitsmoment einer dünnen Stange um ihren Schwerpunkt ist ein Zwölftel von mL².",
+            "why": "Prüft das Trägheitsmoment der Stange für sich. Erlaubt sind 10⁻⁹."
+          },
+          "pair": {
+            "title": "Zwei Gewichte allein: 0.024 kg·m²",
+            "setting": "Dieselbe masselose Stange von 80 cm mit 150 g und 50 g.",
+            "reads": "Wikipedia: Zwei Punktmassen im Abstand x haben um ihren Schwerpunkt das Trägheitsmoment m₁m₂/(m₁ + m₂) · x².",
+            "why": "Prüft den Anteil der beiden Enden am Trägheitsmoment. Erlaubt sind 10⁻⁹."
+          },
+          "circle": {
+            "title": "Der Zug an der Spitze: 75.2 m/s²",
+            "setting": "Der Wurf der Seite, die Marke auf der Spitze, 47.6 cm vom Schwerpunkt; zwei Umdrehungen je Sekunde.",
+            "reads": "Wikipedia: Die Kraft zur Kreismitte ist m·r·ω².",
+            "why": "Prüft, was die Spitze ausser der Schwere braucht: ω² mal 0.476 m. Erlaubt sind 10⁻⁹."
+          },
+          "mean": {
+            "title": "Das Mittel des Stabs fällt wie ein Ball: 1.215 m",
+            "setting": "Der Wurf der Seite, 0.4 s nach dem Loslassen.",
+            "reads": "OpenStax: Der Schwerpunkt einer zerplatzten Rakete ist ein geworfener Körper, seine Bahn eine Parabel. Kagan: Der Schwerpunkt des Schlägers bewegt sich genau wie ein Ball, der gleich schnell und in gleicher Richtung geworfen wird.",
+            "why": "Prüft, dass Knauf, Stange und Spitze dort gezeichnet sind, wo ihr Mittel auf dem Bogen des Balls liegt. Erlaubt sind 10⁻⁹.",
+            "step": "Knauf, Stangenmitte und Spitze stehen auf drei verschiedenen Höhen. Mit 120, 100 und 30 g gewichtet und durch 250 g geteilt ergeben sie eine einzige Höhe. Ein Ball mit 5 m/s nach oben ist nach 0.4 s auf 5 · 0.4 − 9.80665 · 0.4²/2 = 1.215 m."
+          }
+        }
+      },
+      "symbols": {
+        "baton_I": "Trägheitsmoment um den Schwerpunkt",
+        "baton_L": "Länge des Stabs",
+        "baton_m1": "Masse des Knaufs",
+        "baton_m2": "Masse der Spitze",
+        "baton_w": "Geschwindigkeit nach oben beim Loslassen",
+        "baton_g": "Fallbeschleunigung",
+        "baton_h": "Gipfelhöhe über dem Abwurf",
+        "baton_a": "Schwerpunkt, vom Knauf aus",
+        "baton_m": "Masse der Stange",
+        "baton_z": "Beschleunigung ausser der Schwere",
+        "baton_omega": "Winkelgeschwindigkeit",
+        "baton_r": "Abstand der Spitze vom Schwerpunkt",
+        "baton_mi": "Masse von Knauf, Stange oder Spitze",
+        "baton_yi": "Höhe dieses Teils",
+        "baton_t": "Zeit seit dem Loslassen"
+      }
+    }
+  }
+}

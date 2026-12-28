@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "propeller": {
+      "view_scene": "Ein Propeller von der Seite: breit und langsam strömt es heran, schmal und schnell strömt es weg",
+      "view_chart": "Die kleinste Leistung über dem Durchmesser des Propellers, im Stand und bei 20 m/s",
+      "at": {
+        "scales": "Ein Propeller drückt gegen eine Waage, und ein Messgerät zeigt seine Leistung. Dann kommt ein grösserer an die Reihe. Die Waage zeigt denselben Schub, das Messgerät aber weniger, und der Wind dahinter ist sanfter geworden.",
+        "page": "Auf dieser Seite wählen Sie, wie gross der Kreis ist, den die Flügel überstreichen, wie stark er schieben soll und wie schnell die Fahrt geht, in Luft oder in Wasser. Die Punkte in der Zeichnung sind die Luft oder das Wasser auf dem Weg hindurch."
+      },
+      "play": {
+        "title": "Gleicher Schub, andere Scheibe",
+        "hint": "Vergrössern Sie die Scheibe und achten Sie auf die Leistung und auf das Tempo hinter dem Propeller.",
+        "caption": "Die Punkte laufen von links nach rechts, langsamer als in Wirklichkeit; schneller als bei 40 m/s laufen sie nie. Wo es weit vorn beinahe stillsteht, fehlen sie. Der Pfeil ist der Schub. Die Grösse der Scheibe ist nicht massstäblich.",
+        "enlarge": "Scheibe mal vier",
+        "medium": "Der Propeller dreht sich in",
+        "media": {
+          "air": "Luft",
+          "water": "Meerwasser"
+        },
+        "diameter_m": "Durchmesser",
+        "diameter_m_hint": "Der Kreis, den die Flügel überstreichen. Doppelter Durchmesser heisst vierfache Fläche.",
+        "thrust_n": "Schub",
+        "thrust_n_hint": "Die Kraft, mit der der Propeller schiebt. 1000 N tragen auf der Erde rund 100 kg.",
+        "speed_m_s": "Fahrt",
+        "speed_m_s_hint": "Wie schnell das Fahrzeug unterwegs ist. Bei 0 schwebt es an Ort oder liegt fest.",
+        "tiles": {
+          "power": "Kleinste Leistung",
+          "fourfold": "Mit vierfacher Scheibe",
+          "useful": "Davon schiebt",
+          "flow": "Durch die Scheibe",
+          "area": "Fläche der Scheibe",
+          "density": "Dichte"
+        },
+        "status": {
+          "rest": "Im Stand kostet dieser Schub mindestens {{power}}. Mit der vierfachen Scheibe wäre es die Hälfte: {{four}}.",
+          "moving": "Bei {{speed}} m/s kostet dieser Schub mindestens {{power}}. Davon bewegen {{useful}} % das Fahrzeug, der Rest bleibt im Strahl zurück.",
+          "fourfold": "Mit der vierfachen Scheibe wären es {{four}}.",
+          "spent": "Eine noch grössere Scheibe brächte hier fast nichts mehr.",
+          "rough": "Der Strahl ist schneller als 100 m/s: Bei so schneller Luft wird das Modell ungenau.",
+          "nearly_all": "Bei {{speed}} m/s kostet dieser Schub mindestens {{power}}. Fast alles davon bewegt das Fahrzeug."
+        }
+      },
+      "scene": {
+        "thrust": "Schub",
+        "power": "mindestens",
+        "ahead": "weit vorn",
+        "disc": "in der Scheibe",
+        "behind": "weit hinten"
+      },
+      "chart": {
+        "power": "kleinste Leistung in kW",
+        "size": "Durchmesser in m",
+        "rest": "im Stand",
+        "cruise": "bei 20 m/s",
+        "caption": "Für 1000 N in Luft, beide Achsen logarithmisch. Die Punkte gehören zu 2 m und zu 4 m Durchmesser, also zur vierfachen Scheibe."
+      },
+      "sweet": {
+        "air": "Ein Propeller schiebt, indem er Luft oder Wasser nach hinten wirft. Für den Schub zählt die Masse je Sekunde mal ihr Tempo. Für die Energie, die im Strahl davonzieht, zählt das Tempo im Quadrat. Doppelt so viel Luft mit halbem Tempo schiebt also gleich stark und kostet nur halb so viel. Im Stand braucht es dafür die vierfache Scheibe, denn die Luft geht dann auch langsamer hindurch.",
+        "rest": "Im Stand: Die kleinste Leistung sinkt mit der Wurzel aus der Fläche. Ein dichterer Stoff hilft genauso. Mit 2 m Durchmesser kosten 1000 N in Luft 11.4 kW, in Meerwasser nur 0.39 kW.",
+        "moving": "Unterwegs wird der Gewinn kleiner. Bei 20 m/s gehen 20 kW allein in die Fahrt, daran ändert keine Scheibe etwas. Mit 2 m sind es zusammen mindestens 25.2 kW, mit 4 m noch 21.5 kW.",
+        "ship": "Schiffe sind langsam und brauchen viel Schub, darum lohnt sich die Grösse bei ihnen. Der Motorenbauer MAN rechnet es an einem Öltanker von 80 000 Tonnen Tragfähigkeit vor, der 14.5 Knoten fährt: Der grösste Propeller, der Platz hat, misst 7.2 m und braucht 8820 kW. Mit 7.4 m wären es 8690 kW. Die Grenze setzt der Rumpf: Der Propeller braucht Abstand zu ihm und soll auch beim leeren Schiff ganz im Wasser bleiben."
+      },
+      "model": {
+        "intro": "Das Modell ersetzt den Propeller durch eine dünne Scheibe, die gleichmässig auf alles drückt, was hindurchströmt. Wie viele Flügel es sind und wie schnell sie drehen, kommt nicht vor. Darum gilt das Ergebnis als untere Grenze für jeden freien Propeller dieser Grösse.",
+        "thrust": "Oben: Was in einer Sekunde durch die Scheibe geht, ist Dichte mal Fläche mal Tempo. Unten: Der Schub ist diese Masse mal das Tempo, das sie insgesamt gewinnt. Die Hälfte davon, v, hat sie schon in der Scheibe, die andere Hälfte kommt dahinter dazu.",
+        "power": "Die Leistung hat zwei Teile. Der erste bewegt das Fahrzeug, der zweite bleibt als Strahl zurück. Nur den zweiten macht eine grössere Scheibe kleiner.",
+        "numbers": "Zu Beginn der Seite, mit 2 m und 1000 N im Stand, gehen 44 kg Luft in der Sekunde hindurch. In der Scheibe hat sie 11.4 m/s, weit dahinter 22.8 m/s. Mit 4 m sind es 88 kg in der Sekunde, und weit dahinter bleiben 11.4 m/s.",
+        "helicopters": "Bei Helikoptern zählt, wie viel Gewicht auf jeden Quadratmeter Rotorkreis kommt. Beim leichten Robinson R22 sind es voll beladen 14 kg, beim schweren Mil Mi-26 71 kg. Um zu schweben, braucht der R22 im Modell mindestens 73 W für jedes Kilogramm, der Mi-26 165 W.",
+        "atlas": "Der Helikopter Atlas flog 2013 allein mit Muskelkraft, an vier Rotoren von je 20.4 m Durchmesser. Er wog 55 kg, dazu kam der Pilot. Mit 80 kg für ihn gibt das Modell 851 W. Das Team hatte im Mittel 550 W vorausberechnet und brauchte im Flug gut 700 W. Dass es weniger sein kann als im Modell, liegt am nahen Boden: Er hilft dem Rotor, und das rechnet diese Seite nicht mit.",
+        "to_helicopter": "Warum ein Helikopter hinten noch einen kleinen Rotor braucht:",
+        "to_jetengine": "Dieselbe Idee beim Flugzeug, mit Fan statt Propeller:",
+        "to_windturbine": "Ein Windrad ist gross, weil es Leistung aus dem Wind holt, statt welche hineinzustecken:",
+        "left_out": "Jeder wirkliche Propeller braucht mehr. Die Flügel haben Widerstand, der Strahl dreht sich mit, und an den Spitzen geht etwas verloren. Grössere Flügel sind schwerer und haben mehr Widerstand, darum gibt es für jeden Zweck eine beste Grösse. Es fehlen auch sehr schnelle Luft, Dampfblasen im Wasser und der Rumpf, in dessen Kielwasser ein Schiffspropeller dreht."
+      },
+      "computed": {
+        "system": "Gegeben sind Schub, Fläche, Fahrt und Dichte. Die beiden Gleichungen für Masse und Schub zusammen sind quadratisch in v, und nur eine Lösung ist positiv.",
+        "solved": "Das Tempo, das in der Scheibe dazukommt. Im Stand ist V null, und es bleibt die Wurzel. Mit wachsender Fahrt wird v immer kleiner.",
+        "browser": "Die Seite rechnet mit dieser Formel im Browser. Die Enden der Strömung und das Tempo in der Scheibe stammen aus dem Modell. Der Übergang dazwischen ist gezeichnet: So steigt das Tempo auf der Achse eines gleichmässigen Wirbelrohrs."
+      },
+      "symbols": {
+        "flow": "Masse, die in einer Sekunde durch die Scheibe geht",
+        "rho": "Dichte von Luft oder Wasser",
+        "A": "Fläche der Scheibe",
+        "V": "Fahrt des Fahrzeugs",
+        "v": "Tempo, das bis in die Scheibe dazukommt",
+        "T": "Schub",
+        "P": "kleinste Leistung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "propeller": {
+          "static": {
+            "title": "80 N im Stand kosten mindestens 860 W",
+            "setting": "Ein Propeller von 0.6 m Durchmesser, 80 N, im Stand, Luft auf Meereshöhe",
+            "reads": "Leistung ist Schub mal Tempo in der Scheibe.",
+            "why": "Prüft die Leistung im Stand an einem Rechenbeispiel aus einem Lehrbuch. Der gemessene Propeller dort braucht 1.35 kW, deutlich mehr als dieses Mindestmass."
+          },
+          "flight": {
+            "title": "Ein Flugzeugpropeller bei 55 m/s",
+            "setting": "2 m Durchmesser, 1800 N, 55 m/s, Luft mit 1.18 kg/m³",
+            "reads": "Leistung ist Schub mal Fahrt plus Schub mal dem Tempo, das in der Scheibe dazukommt.",
+            "why": "Prüft die Leistung unterwegs. Von den 106.4 kW bewegen 99 kW das Flugzeug."
+          },
+          "small": {
+            "title": "Zwei Grössen: der kleine Propeller",
+            "setting": "1.5 m Durchmesser, 2000 N, 45 m/s, Luft mit 1.10 kg/m³",
+            "reads": "Leistung ist Schub mal Fahrt plus Schub mal dem Tempo, das in der Scheibe dazukommt.",
+            "why": "Prüft den Einfluss der Grösse, zusammen mit dem nächsten Beispiel."
+          },
+          "large": {
+            "title": "Zwei Grössen: der grosse Propeller",
+            "setting": "2.2 m Durchmesser, sonst wie der kleine",
+            "reads": "Leistung ist Schub mal Fahrt plus Schub mal dem Tempo, das in der Scheibe dazukommt.",
+            "why": "Prüft, dass der grössere Propeller 9.3 kW weniger braucht. Das Lehrbuch nennt auch, was dagegen steht: Widerstand der Flügel, Tempo der Spitzen, Gewicht und Bodenabstand."
+          },
+          "boat": {
+            "title": "Was ein kleiner Bootspropeller nutzt",
+            "setting": "0.3 m Durchmesser, 1000 N, 4 m/s, Meerwasser",
+            "reads": "Der Anteil, der das Boot bewegt, hängt nur am Schub im Verhältnis zu Fläche, Dichte und Fahrt im Quadrat.",
+            "why": "Prüft den nützlichen Anteil in Wasser mit der Formel aus einem Skript des MIT. Die Zahlen dieses Boots sind unsere."
+          },
+          "fourfold": {
+            "title": "Vierfache Scheibe, halbe Leistung",
+            "setting": "4 m Durchmesser statt 2 m, 1000 N, im Stand",
+            "reads": "Vierfache Fläche unter der Wurzel macht aus der Leistung die Hälfte.",
+            "why": "Prüft den Satz, um den sich die Seite dreht.",
+            "step": "Im Stand ist das Tempo weit hinten doppelt so gross wie in der Scheibe. Daraus folgt für 2 m die Leistung 11.4 kW. Die vierfache Fläche halbiert sie auf 5.7 kW."
+          }
+        }
+      },
+      "symbols": {
+        "propeller_P": "kleinste Leistung",
+        "propeller_T": "Schub",
+        "propeller_rho": "Dichte von Luft oder Wasser",
+        "propeller_A": "Fläche der Scheibe",
+        "propeller_V": "Fahrt des Fahrzeugs",
+        "propeller_v": "Tempo, das bis in die Scheibe dazukommt",
+        "propeller_eta": "Anteil der Leistung, der das Fahrzeug bewegt",
+        "propeller_P4": "kleinste Leistung mit vierfacher Scheibe"
+      }
+    }
+  }
+}

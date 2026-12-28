@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "numbersound": {
+      "at": {
+        "plug": "In 1987 a plug came on the market that let a PC make sound through its printer port. Inside were little more than a few resistors, arranged like a ladder. Soon many people soldered their own.",
+        "page": "Here is such a ladder. Eight switches set a number, each of them at 5 V or at 0 V. The number becomes a voltage, and the voltage pushes the cone of a loudspeaker. When the numbers follow one another fast enough, they become a tone."
+      },
+      "view_ladder": "The ladder of resistors with a switch for each binary digit, the loudspeaker at the left",
+      "view_tone": "The voltage at the output over time: the tone in steps and the smooth tone",
+      "view_worth": "The highest of four switches beside the other three: 8 against 4 + 2 + 1",
+      "scene": {
+        "number": "Number {{number}}"
+      },
+      "chart": {
+        "axis_volts": "voltage (V)",
+        "axis_time": "{{numbers}} numbers in {{ms}} ms",
+        "caption": "A tone of 440 Hz as it leaves the ladder: each voltage stays until the next number comes. Dashed, the smooth tone. The dot is the number on the switches; a number set by hand is a level line."
+      },
+      "trick": {
+        "alone": "The highest of four switches",
+        "others": "The other three together",
+        "caption": "Four switches: the highest counts 8, the other three together 7. Exactly one step is missing."
+      },
+      "play": {
+        "title": "Put a number on the ladder",
+        "hint": "Set a number with the switches, or let the numbers of a tone run through with ▶, greatly slowed down. With the sound on you hear it at full speed.",
+        "caption": "At the left the loudspeaker, beside it the ladder. Each switch lies to the left at the voltage of a 1 or to the right at 0 V. Under it stand its digit and what that digit counts. How far the cone moves is only hinted at.",
+        "switches": "Switches",
+        "switch": "Switch {{worth}}",
+        "sound_hint": "“Smooth” is the pure tone of 440 Hz, “Steps” the same tone from your ladder, “Tune” a round from your ladder.",
+        "sounds": {
+          "smooth": "Smooth",
+          "steps": "Steps",
+          "tune": "Tune"
+        },
+        "number": "Number",
+        "number_hint": "What the switches add up to.",
+        "bits": "Binary digits",
+        "bits_hint": "So many switches the ladder has. Each further one doubles the number of steps.",
+        "off": "Top resistor wrong by",
+        "off_hint": "How far the resistor at the highest switch, the one at the far left, is off 2R. All the others are right.",
+        "reference": "Voltage of a 1",
+        "reference_hint": "What the switch is connected to when its digit is 1.",
+        "voltage": "At the output",
+        "levels": "Possible values",
+        "step": "One step, all resistors right",
+        "jump": "Step to the highest digit",
+        "lead": "Tone above the rest",
+        "status": {
+          "output": "Number {{number}}, in binary {{binary}}: {{volts}} V at the output.",
+          "even": "One step is {{step}} mV.",
+          "rises": "From {{below}} to {{half}} the voltage rises by {{jump}} mV instead of {{step}} mV.",
+          "falls": "From {{below}} to {{half}} the voltage falls by {{jump}} mV instead of rising by {{step}} mV."
+        }
+      },
+      "model": {
+        "intro": "A number in a computer is a row of noughts and ones. Each of these digits is a switch here: for a 1 it connects 5 V, for a 0 only 0 V. The resistors give each digit the weight it has in the number.",
+        "voltage": "The voltage at the output grows in step with the number D. One step is the voltage U of a 1 divided by the count of possible values. D adds up the switches that stand at 1, each with its power of two.",
+        "numbers": "The number 200 is 128 + 64 + 8, in binary 11001000. The output is then at 3.906 V. Eight digits give 256 values, each 19.5 mV above the one before.",
+        "rounding": "A tone is a vibration. For a tone of 440 Hz the page takes the height of the vibration 11,025 times a second and writes down the step the value falls in. Whatever is finer than a step is lost. This rounding error is heard as hiss or buzz.",
+        "rule": "An approximation for a tone that uses all the steps: each further digit lifts it some 6 dB more above its rounding error.",
+        "decibels": "Worked out, it is 49.8 dB with eight digits, 25.6 dB with four and 6.3 dB with a single one. With one digit the voltage only jumps back and forth between two values.",
+        "crossing": "This is how much the voltage changes when the highest digit takes over from all the others, with eight digits from 127 to 128. Below nought means that it falls. ε is the top resistor’s error, 0.01 for one per cent too much.",
+        "off": "In the model, with the top resistor 1 % too large the voltage falls by 5.2 mV from 127 to 128 instead of rising by 19.5 mV. The limit lies just under 0.8 %. At 5 % too much the tone stands only 36.3 dB above the rest, less than with six digits and the right resistors (37.7 dB).",
+        "covox": "The plug of 1987 was called the Covox Speech Thing. Its patent names eight resistors of 200 and seven of 100 kΩ, with a capacitor that smooths the steps, and holds that no precision resistors are needed. Its ladder ends a little differently from the one computed here. In the model here the steps stay in order only as long as the top one is not too large. Today such converters nearly always sit in a chip, and many are built another way."
+      },
+      "computed": {
+        "folded": "The page does not use the formula above, so that a wrong resistor may stand in the ladder too. It begins at the far end: everything behind a node can be replaced by a single voltage v behind a single resistance r, which is Thévenin’s theorem. Then the next switch joins, and so on up to the output.",
+        "fold": "One step: the switch with its resistor s joins v and r, then the R up to the next node. After the highest switch there is no such R.",
+        "tone": "For the decibels the page takes 2205 numbers, exactly 88 cycles; after that everything repeats. It takes the pure tone out of the voltages and compares its power with that of all that is left. The constant part of the voltage does not count.",
+        "sound": "For listening the page holds each voltage until the next number comes, as the ladder does. The holding brings along a side tone at 10,585 Hz even when every step is right. A filter dampens it, as behind a real converter; the page’s decibels leave it out. The tune is the beginning of “Frère Jacques”.",
+        "left_out": "Left out: short spikes while the switches turn, the resistance of the switches themselves, errors in the other resistors, amplifier and loudspeaker. In the model the amplifier draws no current from the ladder."
+      },
+      "sweet": {
+        "answer": "A number becomes a voltage, the voltage moves a cone, and many numbers in quick succession are a tone. The trick is in the first step: each digit must contribute half as much as the one to its left. Two kinds of resistor are enough for that, since seen from any node the rest of the ladder has the same resistance 2R, however many rungs follow.",
+        "same": "Two equal resistances 2R side by side, the one at the switch and all the rest behind it, act as one R. With the R up to the next node it is 2R again.",
+        "halves": "So a switch’s contribution is halved at every further node on its way to the output. At 5 V the highest brings 2.5 V, the next 1.25 V, the third 0.625 V.",
+        "worth": "The highest switch must bring exactly one step more than all the others together. With eight digits that is 128 against 127, less than one per cent apart. That is how exact the top resistor has to be; at the lowest one 1 % makes almost no difference.",
+        "links": "How often one must listen, how current becomes sound and how switches add:"
+      },
+      "symbols": {
+        "V": "voltage at the output",
+        "U": "voltage of a 1",
+        "n": "number of binary digits",
+        "D": "the number set",
+        "b": "digit k: 0 or 1",
+        "k": "the digit’s place, the lowest being 0",
+        "L": "how far the tone stands above its rounding error",
+        "jump": "the voltage’s step to the highest digit",
+        "off": "the top resistor’s error, as a share",
+        "v": "the replacing voltage before and after the step",
+        "r": "the replacing resistance before and after the step",
+        "s": "the resistor at the switch, 2R",
+        "b1": "this switch’s digit: 0 or 1",
+        "R": "the smaller of the two resistors"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numbersound": {
+          "highest": {
+            "title": "The highest of five digits: 3.197 V",
+            "setting": "Five digits, all at 1, so the number 31; a 1 has 3.3 V.",
+            "reads": "Wikipedia: with five digits and 3.3 V the voltage lies between 0 and 3.3 · 31/32 = 3.196875 V.",
+            "why": "Checks the whole ladder with every switch at 1. The page works node by node, not by the formula. 10⁻⁹ is allowed."
+          },
+          "step": {
+            "title": "One step: 0.103 V",
+            "setting": "Five digits, only the lowest at 1; a 1 has 3.3 V.",
+            "reads": "Wikipedia: the step with five digits and 3.3 V is 3.3 · 1/32 = 0.103125 V.",
+            "why": "Checks the switch at the far end, whose contribution is halved at every node. 10⁻⁹ is allowed."
+          },
+          "rule": {
+            "title": "Eight digits: 49.8 dB against 49.9",
+            "setting": "Eight digits, all resistors right, as at the start.",
+            "reads": "Wikipedia: for a sine wave at full strength the rounding error lies about 1.761 + 6.02 · Q dB lower, Q the number of digits. For 8 that is 49.92 dB.",
+            "why": "Checks how far the tone stands above the rest against the approximation. 0.4 % is allowed: it takes the error as evenly spread over the step, the page adds up the real errors."
+          },
+          "per_digit": {
+            "title": "One more digit: 6.05 dB against 6.02",
+            "setting": "Seven digits and then eight; seven are set.",
+            "reads": "Wikipedia: one more digit changes the ratio of the powers by a factor of 4, that is by 10 · log₁₀ 4, about 6 dB.",
+            "why": "Checks the gain from the seventh digit to the eighth. 1 % is allowed, since the source says approximately."
+          },
+          "one_digit": {
+            "title": "A single digit: 6.31 dB",
+            "setting": "Only one switch, at 1.",
+            "reads": "Wikipedia: in a square wave all the overtones together have √(π²/8 − 1) times the fundamental, 48.3 %. Compared are the power of a sine wave and that of all that is left.",
+            "why": "Checks how the page parts the tone from the rest, on a wave whose rest is known. 10⁻⁵ is allowed, since it takes 2205 numbers and not every moment.",
+            "step": "With one digit there are only two voltages, and the tone becomes a square wave. The ratio of the powers is the square of 1/0.483, so 1/(π²/8 − 1); ten times its common logarithm is 6.31 dB."
+          },
+          "crossing": {
+            "title": "One per cent too much: 128 lies below 127",
+            "setting": "Eight digits, 5 V, the top resistor 1 % too large, the number 128.",
+            "reads": "Wikipedia: small errors in the resistors of the highest digits can entirely swamp what the lowest contribute. At major crossings the voltage may then fall instead of rising, as from 01111 to 10000.",
+            "why": "Checks the step from 127 to 128 with a wrong resistor: −5.247 mV. 10⁻⁹ is allowed.",
+            "step": "Without the highest switch the rest of the ladder is a voltage behind 2R: nought at 128 and 127/128 of 5 V at 127. The highest joins through 2.02R, with 5 V at 128 and nought at 127. The two dividers give 5 · 2/4.02 and 5 · 127/128 · 2.02/4.02 V."
+          }
+        }
+      },
+      "symbols": {
+        "numbersound_U": "voltage of a 1",
+        "numbersound_n": "number of binary digits",
+        "numbersound_V": "voltage at the output",
+        "numbersound_D": "the number set",
+        "numbersound_L": "how far the tone stands above the rest",
+        "numbersound_dV": "one step of the voltage",
+        "numbersound_Ln": "how far the tone stands above the rest with n digits",
+        "numbersound_jump": "the voltage’s step from 127 to 128"
+      }
+    }
+  }
+}

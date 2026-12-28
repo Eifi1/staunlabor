@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "missingsquare": {
+      "at": {
+        "task": "Auf dem Tisch liegen vier Teile aus kariertem Karton: zwei Dreiecke und zwei Winkelstücke. Zusammen sehen sie aus wie ein grosses Dreieck, 13 Kästchen breit und 5 hoch.",
+        "page": "Legt man dieselben Teile anders, entsteht das gleiche Dreieck noch einmal, nur ist jetzt ein Kästchen leer. Legen Sie die Teile um und suchen Sie den Unterschied."
+      },
+      "view_pieces": "Zwei Dreiecke und die Kästchen auf kariertem Grund, zusammen ein grosses Dreieck; nach dem Umlegen ist ein Kästchen leer und dick umrandet",
+      "view_edge": "Die schräge Kante beider Lagen gegen eine gerade gestrichelte Linie, stark gestreckt: einmal ein Knick darüber, einmal darunter, dazwischen je ein halbes Kästchen",
+      "play": {
+        "title": "Die Teile umlegen",
+        "hint": "Legen Sie die Teile um und zählen Sie die Kästchen. Versuchen Sie dann eine kleinere und eine grössere Figur.",
+        "size": "Breite × Höhe in Kästchen",
+        "moved": "Umgelegt",
+        "width": "Breite auf dem Papier",
+        "width_hint": "So breit wäre die ganze Figur auf Papier. Davon hängt nur ab, wie gross ein Kästchen in Millimetern ist.",
+        "caption": "Die Zahlen am Rand zählen die Kästchen. Bis 13 × 5 bilden die Kästchen zwei Teile, in den grösseren Figuren wandert jedes einzeln.",
+        "answer": "Das Kästchen steckt in der schrägen Kante. Sie ist in keiner der beiden Lagen gerade: In der ersten hängt sie ein wenig durch, in der anderen wölbt sie sich ein wenig vor.",
+        "edge_caption": "Die schräge Kante beider Lagen, verglichen mit einer geraden Linie (gestrichelt). Die Höhen sind stark gestreckt. Jede der beiden Flächen ist ein halbes Kästchen gross, zusammen sind sie das leere.",
+        "status": {
+          "full": "Zwei Dreiecke und {{squares}} Kästchen sehen zusammen aus wie ein grosses Dreieck. Was geschieht, wenn man sie umlegt?",
+          "moving": "Dieselben Teile wandern in die andere Lage.",
+          "gap": "Dieselben Teile, aber ein Kästchen ist leer: Es gibt {{places}} Plätze für {{squares}} Kästchen."
+        },
+        "tiles": {
+          "pieces": "Alle Teile, in Kästchen",
+          "triangle": "Echtes Dreieck, in Kästchen",
+          "outline": "Die Figur, wie sie liegt, in Kästchen",
+          "strip": "Breite des Streifens"
+        }
+      },
+      "scene": {
+        "above": "andere Lage: 1/{{wide}} Kästchen zu hoch",
+        "below": "erste Lage: 1/{{wide}} Kästchen zu tief",
+        "stretched": "Höhen {{times}}-fach gestreckt"
+      },
+      "model": {
+        "intro": "Die beiden Dreiecke sehen aus, als wären sie gleich steil. Das lässt sich nachrechnen, am bekannten Beispiel mit 13 auf 5 Kästchen.",
+        "slopes": "Die Steigung ist die Höhe geteilt durch die Breite. Das eine Dreieck hat 3/8 = 0.375, das andere 2/5 = 0.4. Das ist fast gleich, aber nicht ganz. Hier heissen sie das flache und das steile.",
+        "kink": "Wo die beiden aneinanderstossen, hat die schräge Kante darum einen Knick von 1.245 Grad. Liegt das flache Dreieck in der spitzen Ecke, verläuft die Kante unter der geraden Linie. Liegt das steile dort, verläuft sie darüber.",
+        "area": "So gross sind alle Teile zusammen: 12 und 5 Kästchen für die Dreiecke, 15 für das Rechteck, das gibt 32. Ein echtes Dreieck von 13 auf 5 hätte 32.5. Schon die erste Figur ist also ein halbes Kästchen zu klein.",
+        "rectangles": "Unter dem oberen Dreieck bleibt immer ein Rechteck. Zuerst misst es 5 auf 3 Kästchen, das sind 15. Nach dem Umlegen misst es 8 auf 2, das sind 16. Zu füllen gibt es aber nur 15.",
+        "answer": "Verschwunden ist also nichts. Die Teile sind gleich gross geblieben, aber die zweite Figur ist um ein Kästchen grösser als die erste: Ihre schräge Kante liegt ein wenig weiter aussen."
+      },
+      "computed": {
+        "off": "So weit liegt der Knick neben der geraden Linie von Ecke zu Ecke, senkrecht gemessen. Bei 13 auf 5 ist es ein Dreizehntel eines Kästchens, in der ersten Lage darunter, in der anderen darüber.",
+        "strip": "Zwischen der geraden Linie und jeder der beiden Kanten liegt ein sehr flaches Dreieck, so lang wie die Figur breit ist. Jedes hat ein halbes Kästchen Fläche, der ganze Streifen also eines. Das gilt für alle sechs Figuren.",
+        "width": "So breit ist der Streifen, quer gemessen: die Fläche eines Kästchens, verteilt auf die lange Seite des Streifens. Diese ist die schräge Kante des grösseren Dreiecks. Mit Kästchen von 20 mm sind es bei 13 auf 5 nur 2.3 mm.",
+        "left_out": "Nicht gerechnet: wie dick die Linien sind, wie genau die Teile geschnitten sind und ab wann ein Auge den Knick bemerkt. In den Figuren ab 21 auf 8 liegen die Kästchen einzeln, weil wir dort keine Quelle für einen Schnitt in zwei Teile haben."
+      },
+      "sweet": {
+        "trick": "Beide Figuren sehen aus wie dasselbe Dreieck, aber keine ist eines. Zwischen ihren schrägen Kanten liegt ein langer, dünner Streifen, und der hat genau die Fläche des leeren Kästchens. Ein Loch sieht man sofort, einen Streifen von 2.3 mm Breite übersieht man leicht.",
+        "fibonacci": "Die Seiten der Teile sind 2, 3, 5, 8 und 13 Kästchen lang. Das sind Fibonacci-Zahlen: Jede ist die Summe der beiden vorigen. Nimmt man die nächsten der Reihe, unterscheiden sich die beiden Rechtecke wieder um genau ein Kästchen.",
+        "larger": "Grosse Figuren verbergen es besser. Bei 5 auf 2 beträgt der Knick 8.13 Grad. Bei 55 auf 21 sind es noch 0.07 Grad, und auf 26 cm Papierbreite ist der Streifen dann 0.13 mm breit. Das Kästchen selbst ist dort 4.7 mm gross.",
+        "history": "Erfunden hat das Rätsel laut Martin Gardner der New Yorker Amateurzauberer Paul Curry im Jahr 1953. Ein verwandtes mit einem zerschnittenen Schachbrett veröffentlichte der Mathematiker Oskar Schlömilch schon 1868.",
+        "golden": "Je grösser die Figur, desto näher rücken beide Steigungen an 0.382. Diese Zahl gehört zum Goldenen Schnitt. Mit seinen Längen wären die Steigungen gleich, und kein Kästchen bliebe leer. Mehr zu ihm:"
+      },
+      "symbols": {
+        "m1": "Steigung des flachen Dreiecks",
+        "m2": "Steigung des steilen Dreiecks",
+        "b1": "Breite des flachen Dreiecks, in Kästchen",
+        "h1": "Höhe des flachen Dreiecks, in Kästchen",
+        "b2": "Breite des steilen Dreiecks, in Kästchen",
+        "h2": "Höhe des steilen Dreiecks, in Kästchen",
+        "A": "Fläche aller Teile, in Kästchen",
+        "d": "Abstand des Knicks von der geraden Linie, in Kästchen",
+        "B": "Breite der ganzen Figur, in Kästchen",
+        "H": "Höhe der ganzen Figur, in Kästchen",
+        "S": "Fläche des Streifens, in Kästchen",
+        "w": "Breite des Streifens",
+        "k": "Seite eines Kästchens",
+        "b": "Breite des grösseren Dreiecks, in Kästchen",
+        "h": "Höhe des grösseren Dreiecks, in Kästchen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "missingsquare": {
+          "pieces": {
+            "title": "Alle Teile haben 32 Kästchen",
+            "setting": "13 × 5, 26 cm breit, nicht umgelegt.",
+            "reads": "Die Fläche aller Teile, in Kästchen.",
+            "why": "Prüft, dass schon die erste Figur kein echtes Dreieck ist. Dieses hätte 32.5 Kästchen."
+          },
+          "hole": {
+            "title": "Mit dem Loch sind es 33",
+            "setting": "13 × 5, 26 cm breit, umgelegt.",
+            "reads": "Die Fläche der Figur samt dem leeren Kästchen.",
+            "why": "Prüft, dass die zweite Figur um genau ein Kästchen grösser ist als die erste."
+          },
+          "angle": {
+            "title": "Der Knick: 1.245 Grad",
+            "setting": "13 × 5, 26 cm breit, nicht umgelegt.",
+            "reads": "Der Winkel zwischen den Steigungen der beiden Dreiecke.",
+            "why": "Prüft, wie stark die schräge Kante gebogen ist. Die Quelle rechnet ihn für das Schachbrett aus, das dieselben beiden Steigungen hat."
+          },
+          "strip": {
+            "title": "Der Streifen ist ein Kästchen gross",
+            "setting": "13 × 5, 26 cm breit, umgelegt.",
+            "reads": "Die Fläche zwischen den schrägen Kanten beider Lagen, in Kästchen.",
+            "why": "Prüft die Antwort auf die Frage der Seite. Gerechnet wird sie aus den vier Ecken des Streifens."
+          },
+          "width": {
+            "title": "Der Streifen ist 2.34 mm breit",
+            "setting": "13 × 5, 26 cm breit, umgelegt.",
+            "reads": "Die Breite des Streifens, quer gemessen.",
+            "why": "Prüft, wie dünn das Kästchen ausgewalzt ist. Die Quellen nennen Fläche und Seiten des Streifens, nicht seine Breite.",
+            "step": "Ein Kästchen ist 260/13 = 20 mm breit. Die lange Seite des Streifens misst √73 = 8.544 Kästchen. Fläche 1 geteilt durch 8.544, mal 20 mm, gibt 2.341 mm."
+          },
+          "larger": {
+            "title": "Auch 34 × 13 hat ein Kästchen zu viel",
+            "setting": "34 × 13, 26 cm breit, umgelegt.",
+            "reads": "Die Fläche der Figur samt dem leeren Kästchen.",
+            "why": "Prüft die Regel der Fibonacci-Zahlen an einer grösseren Figur. Die Quelle sagt, dass sich die beiden Rechtecke immer um 1 unterscheiden.",
+            "step": "Die Dreiecke haben 21 · 8/2 = 84 und 13 · 5/2 = 32.5 Kästchen, das grössere Rechteck 21 · 5 = 105. Zusammen sind das 221.5. Das kleinere Rechteck hat 13 · 8 = 104, eines weniger."
+          }
+        }
+      },
+      "symbols": {
+        "missingsquare_A": "Fläche aller Teile, in Kästchen",
+        "missingsquare_Agap": "Fläche der Figur samt Loch, in Kästchen",
+        "missingsquare_b1": "Breite des flachen Dreiecks",
+        "missingsquare_h1": "Höhe des flachen Dreiecks",
+        "missingsquare_b2": "Breite des steilen Dreiecks",
+        "missingsquare_h2": "Höhe des steilen Dreiecks",
+        "missingsquare_delta": "Winkel des Knicks",
+        "missingsquare_S": "Fläche des Streifens, in Kästchen",
+        "missingsquare_w": "Breite des Streifens",
+        "missingsquare_k": "Seite eines Kästchens",
+        "missingsquare_b": "Breite des grösseren Dreiecks",
+        "missingsquare_h": "Höhe des grösseren Dreiecks"
+      }
+    }
+  }
+}

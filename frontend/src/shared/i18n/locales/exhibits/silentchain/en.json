@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "silentchain": {
+      "at": {
+        "chain": "On a smooth table lies a taut cord with balls at equal distances, light and heavy in turn. A hand holds the first ball and shakes it to and fro across the cord. You see the table from above.",
+        "you": "Here you choose how fast the hand shakes and watch what reaches the last ball. For comparison a second cord lies beside it. Its balls weigh the same altogether, but they are all alike."
+      },
+      "view_scene": "Two cords with balls from above, a hand at the left of each: at the top light and heavy balls in turn, below balls all alike",
+      "view_chart": "Curves: how much of the hand's swing reaches the last ball at each beat, for both cords",
+      "view_edges": "Two waves of the same length on the cord: in one only the heavy balls swing, in the other only the light ones",
+      "scene": {
+        "mixed": "{{light}} g and {{heavy}} g in turn",
+        "even": "all alike, {{mean}} g",
+        "last": "last ball: {{pct}} %"
+      },
+      "chart": {
+        "share": "swing of the last ball, % of the hand's",
+        "beat": "the hand's beat, Hz",
+        "gap": "gap",
+        "mixed": "in turn",
+        "even": "all alike",
+        "caption": "How far the last ball swings compared with the hand. Grey is the gap between the two bands of the chain with balls in turn. The dots are your setting."
+      },
+      "edges": {
+        "low": "Only the heavy ones swing: {{hz}} Hz",
+        "high": "Only the light ones swing: {{hz}} Hz"
+      },
+      "play": {
+        "title": "Shaking the chain",
+        "hint": "Raise the hand's beat slowly. When does nothing arrive at the far end any more, and when does something again?",
+        "beats": {
+          "slow": "slow, {{hz}} Hz",
+          "middle": "medium, {{hz}} Hz",
+          "fast": "fast, {{hz}} Hz"
+        },
+        "caption": "{{slower}} times slower than in reality. The hand goes 1 cm to each side. The swing is drawn enlarged; where balls swing much wider than the hand, the whole picture is drawn smaller.",
+        "beat_hz": "The hand's beat",
+        "beat_hz_hint": "How often the hand goes to and fro in a second. Shown is what remains after long shaking.",
+        "heavy_g": "Heavy balls",
+        "heavy_g_hint": "The heavier they are, the lower the lower band ends.",
+        "light_g": "Light balls",
+        "light_g_hint": "The lighter they are, the higher the upper band begins. Set both kinds to 100 g and the gap vanishes.",
+        "arrives": "Swing of the last ball",
+        "even_arrives": "The same with equal balls",
+        "even_note": "one band up to {{hz}} Hz",
+        "per_pair": "Left from one light ball to the next",
+        "heavy_swing": "Swing of the first heavy ball compared with the hand",
+        "low_end": "Lower band ends at",
+        "high_start": "Upper band begins at",
+        "top": "Upper band ends at",
+        "power": "The hand's power on average",
+        "status": {
+          "low": "{{hz}} Hz: the wave runs through. The last ball swings {{pct}} % as far as the hand.",
+          "high": "{{hz}} Hz: this fast shaking runs through too. The last ball swings {{pct}} % as far as the hand.",
+          "edge": "{{hz}} Hz, close to the edge of a band: the wave only creeps, and friction wears it down on the way. Swing of the last ball: {{pct}} %.",
+          "gap": "{{hz}} Hz lies in the gap: each light ball swings only {{pair}} % as far as the light one before it. Swing of the last ball: {{pct}} %.",
+          "thin": "{{hz}} Hz lies in the gap, but close to its edge. From one light ball to the next {{pair}} % are left, and 20 balls are too few to stop the swing. Swing of the last ball: {{pct}} %.",
+          "above": "{{hz}} Hz is too fast: no wave can run along this chain that quickly. From one light ball to the next {{pair}} % are left. Swing of the last ball: {{pct}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Yes. It is enough that something changes in a regular way, here light and heavy. Slow shaking runs through the chain, and so does fast. Between the two lies a gap, with this page's balls from 2.60 to 4.50 Hz. The cord of the same weight with balls all alike has no such gap: everything up to 4.50 Hz gets through. Above 5.20 Hz nothing gets through this chain in any case.",
+        "edges": "Where does the gap come from? Take a wave four ball distances long. It can sit on the chain in two ways: so that only the heavy balls swing and the light ones rest, or the other way round. Both times the cord pulls equally hard. But the heavy balls are more sluggish and so swing more slowly. One single wavelength thus has two frequencies, and no wave fits those in between.",
+        "caption": "The same wave in two ways, dashed half a swing later. At the top the light balls rest, below the heavy ones.",
+        "echo": "One can also see it as an echo. At every heavy ball part of the wave turns back. Two heavy balls lie half a wavelength apart. There and back that makes a whole one, so all the echoes return in step and add up. Less and less is left to go forward.",
+        "energy": "So the chain does not swallow the swing, it gives it back. At 1.5 Hz the hand gives 6.9 mW on average, at 3.5 Hz only 0.08 mW, and friction takes that.",
+        "sculpture": "It works with sound too. In Madrid stands a sculpture by Eusebio Sempere made of upright metal tubes 10 cm apart. In 1995 researchers measured what it lets through: sound travelling across the tubes was strongly attenuated at 1670 Hz. Sound of 1715 Hz has half a wavelength of 10 cm in air, which roughly fits. It is not wholly silent behind it, and the direction matters."
+      },
+      "model": {
+        "intro": "When a ball is moved aside, the two pieces of cord pull it back, each the more strongly the farther the ball stands to the side of its neighbour. The pieces of cord act like springs. A little friction is added.",
+        "pull": "Mass times acceleration is the pull of the two neighbours, less the friction. A piece of cord acts like a spring of stiffness k: the cord's pull divided by the distance between the balls.",
+        "pull_numbers": "On this page the cord is under a pull of 2 N, with a ball every 10 cm. That makes 20 N/m. The friction is so small that a ball swinging freely takes 14 s to come down to half its swing.",
+        "edges": "The lower band reaches up to f₁, where only the heavy balls swing. The upper one begins at f₂, where only the light ones swing, and ends at f₃. Between f₁ and f₂ lies the gap.",
+        "edges_numbers": "With 50 g and 150 g the edges lie at 2.60, 4.50 and 5.20 Hz. If all the balls weigh the same, f₁ and f₂ fall together and the gap is gone. The more unequal the balls, the wider it is.",
+        "middle": "In the middle of the gap, measured by the squares of the frequencies, the swing shrinks from one light ball to the next by the ratio of the masses.",
+        "middle_numbers": "With this page's balls that is at 3.68 Hz, and a third is left each time. After ten pairs it is less than one part in fifty thousand.",
+        "tones": "This page's chain cannot be heard; the hand shakes far too slowly for that. But the rule holds for any beat. Pull the cord a hundred times as hard, and all the edges lie ten times as high.",
+        "to_ropewave": "Why part of a wave turns back at a heavier spot is shown by one flick of a rope:",
+        "to_bandgap": "Electrons in a crystal have bands and a gap too, and what conducts electricity depends on it:",
+        "to_silence": "A tone can also be cancelled by a second tone:"
+      },
+      "computed": {
+        "steady": "The reckoning takes no steps in time; it gives the state after long shaking. Every ball then swings in the hand's beat, only differently far and differently late. Both together can be written as one complex number. From one light ball to the next this number is multiplied by the same z each time.",
+        "pair": "What is left from one pair to the next. The value s stands for one kind of ball: once for the light, once for the heavy.",
+        "root": "The equation has two solutions, one the inverse of the other. The one that counts is the one with which the swing shrinks along the chain. Without friction z would have a size of exactly 1 in the bands, and in the gap it would still be smaller. So the gap does not come from friction.",
+        "left_out": "Not in the model: how the swing builds up after the first shake; the end of the chain, which is thought to be so far off that nothing comes back from it; the cord's mass and the balls' size. The formulas hold for small swings. At the edge of the lower band the heavy balls in the model swing up to ten times as far as the hand, which a real cord would not follow. The masses, the pull and the friction are this page's choice."
+      },
+      "symbols": {
+        "m": "mass of the ball",
+        "a": "acceleration of the ball",
+        "v": "speed of the ball",
+        "x": "how far the ball is to the side",
+        "x12": "how far the two neighbouring balls are to the side",
+        "k": "stiffness of a piece of cord as a spring",
+        "T": "pull of the cord",
+        "d": "distance between the balls",
+        "gamma": "friction, the same for all balls",
+        "f1": "end of the lower band",
+        "f2": "start of the upper band",
+        "f3": "end of the upper band",
+        "mL": "mass of a light ball",
+        "mS": "mass of a heavy ball",
+        "q": "swing of a light ball, as a share of the light one before it",
+        "z": "swing and delay of a light ball compared with the light one before it",
+        "s": "the value s for the light and for the heavy ball",
+        "omega": "2π times the hand's beat",
+        "i": "the imaginary unit, i² = −1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "silentchain": {
+          "low_end": {
+            "title": "Lower band ends at 2.60 Hz",
+            "setting": "Balls of 50 g and 150 g, spring stiffness 20 N/m.",
+            "reads": "Only the heavy balls swing, to either side in turn. The light ones rest, since both neighbours pull equally hard at them.",
+            "why": "Checks the lower edge of the gap. It depends on the heavy balls alone."
+          },
+          "high_start": {
+            "title": "Upper band begins at 4.50 Hz",
+            "setting": "Balls of 50 g and 150 g, spring stiffness 20 N/m.",
+            "reads": "The same with the parts exchanged: only the light balls swing.",
+            "why": "Checks the upper edge of the gap. It depends on the light balls alone."
+          },
+          "top": {
+            "title": "Upper band ends at 5.20 Hz",
+            "setting": "Balls of 50 g and 150 g, spring stiffness 20 N/m.",
+            "reads": "Neighbouring balls swing against each other and their centre of mass rests. What counts for that is the reduced mass of the two.",
+            "why": "Checks the highest frequency that still runs through the chain."
+          },
+          "middle": {
+            "title": "In the middle of the gap a third is left",
+            "setting": "Balls of 50 g and 150 g, a beat of 3.68 Hz.",
+            "reads": "The swing falls from pair to pair by the ratio of the masses.",
+            "why": "Checks how quickly the swing falls in the gap. The source reckons without friction, the page with a little; so a deviation of one part in ten thousand is allowed."
+          },
+          "equal": {
+            "title": "Equal balls: one band up to 4.50 Hz",
+            "setting": "All balls 100 g, spring stiffness 20 N/m.",
+            "reads": "The highest frequency of a chain of equal masses.",
+            "why": "Checks the limiting case without a gap by a formula that knows only one mass."
+          },
+          "lag": {
+            "title": "At 1 Hz each pair is 51.7° later",
+            "setting": "Balls of 50 g and 150 g, a beat of 1 Hz.",
+            "reads": "For every delay from pair to pair the formula gives the frequency of the lower band.",
+            "why": "Checks the wave in the band. Some seven pairs make a wavelength here. The source reckons without friction, the page with a little; so a deviation of one part in ten thousand is allowed.",
+            "step": "Wikipedia gives the frequency for a delay. Wanted is the reverse: the delay is narrowed down by halving again and again until the formula yields 1 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "silentchain_f": "frequency",
+        "silentchain_k": "stiffness of a piece of cord as a spring",
+        "silentchain_mL": "mass of a light ball",
+        "silentchain_mS": "mass of a heavy ball",
+        "silentchain_mr": "reduced mass of the two balls",
+        "silentchain_m": "mass of each ball",
+        "silentchain_q": "swing of a light ball, as a share of the light one before it",
+        "silentchain_phi": "delay from one light ball to the next",
+        "silentchain_AW": "short for the two expressions below"
+      }
+    }
+  }
+}

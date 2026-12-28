@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "crackedglass": {
+      "at": {
+        "glass": "Se echa agua hirviendo en un vaso grueso y frío. Por un momento no pasa nada; luego se oye un chasquido y una grieta recorre la pared. Un vaso fino suele resistir la misma agua.",
+        "page": "Aquí ve un trozo de la pared del vaso en corte: a la izquierda el agua, a la derecha el aire. La mitad superior muestra cómo avanza el calor hacia fuera; la inferior, dónde el vidrio está comprimido (azul) y dónde estirado (naranja). Si la tracción es demasiado fuerte, la pared se raja."
+      },
+      "view_wall": "Corte de una pared de vidrio entre el agua y el aire: arriba la temperatura, abajo compresión y tracción",
+      "view_chart": "Gráfico: la tracción máxima según el grosor de la pared en dos tipos de vidrio, y la tracción que aguanta el vidrio",
+      "play": {
+        "title": "Echar el agua",
+        "hint": "Deje entrar el agua. Después haga la pared más fina, caliente antes el vaso o tome el otro vidrio.",
+        "kinds": {
+          "soda": "Sodocálcico",
+          "boro": "Borosilicato"
+        },
+        "spoon": "Con cuchara",
+        "wall_mm": "Grosor de la pared",
+        "water_c": "Temperatura del agua",
+        "glass_c": "Temperatura del vaso",
+        "strength_mpa": "Tracción que aguanta el vidrio",
+        "strength_mpa_hint": "Depende del arañazo más profundo, por eso cada vaso aguanta una tracción distinta. El valor inicial es un supuesto.",
+        "transfer": "Transferencia de calor del agua",
+        "transfer_hint": "Es el calor que el agua da a la pared por metro cuadrado y grado. Lo típico para el agua es de 500 a 10 000: poco si está quieta, mucho si corre. El valor inicial es un supuesto.",
+        "caption": "El grosor de la pared está ampliado a escala. El naranja es más intenso a partir de 18 MPa de tracción; el azul, a partir de 36 MPa de compresión. Aquí cada llenado dura 8 s, dure lo que dure en realidad; el recorrido de la grieta está dibujado libremente.",
+        "chart_caption": "Cuanto más gruesa la pared, más fuerte la tracción. El punto es la pared elegida. Si está por encima de la línea discontinua, se raja.",
+        "status": {
+          "ready": "El agua está lista a {{water}} °C; el vaso está todo a {{glass}} °C. Todavía no hay tensión.",
+          "same": "El agua y el vaso están ambos a {{water}} °C. No pasa nada.",
+          "hot": "A los {{seconds}} s: {{inner}} °C dentro, {{outer}} °C fuera. La cara exterior está estirada con {{pull}} MPa; este vidrio aguanta {{bears}} MPa.",
+          "cold": "A los {{seconds}} s: {{inner}} °C dentro, {{outer}} °C fuera. La cara interior está estirada con {{pull}} MPa; este vidrio aguanta {{bears}} MPa.",
+          "cracked_hot": "El vaso se raja a los {{seconds}} s. La tracción en la cara exterior ha llegado a {{bears}} MPa, y no aguanta más.",
+          "cracked_cold": "El vaso se raja a los {{seconds}} s. La tracción en la cara interior ha llegado a {{bears}} MPa, y no aguanta más.",
+          "at_once": "El vaso se raja ya en la primera décima de segundo. La tracción en la cara interior ha llegado a {{bears}} MPa, y no aguanta más.",
+          "held_hot": "El vaso aguanta. La tracción fue máxima a los {{when}} s, con {{most}} MPa en la cara exterior; habría aguantado {{bears}} MPa.",
+          "held_cold": "El vaso aguanta. La tracción fue máxima a los {{when}} s, con {{most}} MPa en la cara interior; habría aguantado {{bears}} MPa."
+        },
+        "tiles": {
+          "peak": "Tracción máxima, sin grieta",
+          "when": "Tracción máxima a los",
+          "bears": "Salto que aguanta la pared",
+          "biot": "Número de Biot",
+          "spoon": "Una cuchara enfría el agua en"
+        }
+      },
+      "scene": {
+        "above": "Arriba: dentro {{inner}} °C, fuera {{outer}} °C",
+        "below": "Abajo: dentro {{inner}} MPa, fuera {{outer}} MPa",
+        "water": "Agua",
+        "air": "Aire",
+        "squeezed": "comprimido",
+        "pulled": "estirado"
+      },
+      "chart": {
+        "soda": "Sodocálcico: tracción máxima en MPa",
+        "boro": "Borosilicato: tracción máxima en MPa",
+        "bears": "Tracción que aguanta el vidrio",
+        "axis": "Grosor de la pared en mm"
+      },
+      "model": {
+        "lag": "El vidrio conduce mal el calor. Cuando entra agua caliente, la cara interior se calienta enseguida, mientras la exterior aún no nota nada. El vidrio caliente necesita más sitio.",
+        "held": "Pero el interior y el exterior son una sola pieza. La cara interior caliente quiere dilatarse y la exterior fría la retiene: queda comprimida. A cambio, la exterior queda estirada. El vidrio soporta bien la compresión y mal la tracción, porque esta abre cada arañazo fino.",
+        "stress": "Cada capa está tanto más estirada cuanto más fría está que la media de la pared. En el vidrio sodocálcico, el corriente, cada grado supone 0,79 MPa.",
+        "thick": "En una pared fina el calor llega fuera casi enseguida y las diferencias son pequeñas. Una gruesa se queda atrás mucho tiempo. En el modelo, el agua hirviendo en un vaso a 20 °C estira una pared de 2 mm con 9,6 MPa como máximo y una de 8 mm con hasta 15,5 MPa. Se supone que el vidrio aguanta 13 MPa: entonces una pared de 4 mm resiste el agua y una de 5 mm se raja.",
+        "biot": "El número de Biot compara lo fácil que entra el calor en el vidrio con lo difícil que le resulta atravesarlo. Si es mucho menor que 1, la pared se calienta casi por igual. Aquí vale 2 con 2 mm y 8 con 8 mm.",
+        "kinds": "El vidrio de borosilicato, el de los recipientes de laboratorio, se dilata por grado solo algo más de un tercio. Con él, la misma pared de 8 mm queda estirada con 4,9 MPa como máximo y aguanta en el modelo.",
+        "cold": "Al revés es peor. Si entra agua a 20 °C en un vaso a 100 °C, la cara interior se encoge enseguida y la tracción está donde está el agua. Con 35 MPa llega a más del doble. Entonces se raja también la pared de 2 mm.",
+        "link_tear": "Cómo una tensión congelada puede incluso reforzar un vidrio lo muestra"
+      },
+      "computed": {
+        "wall": "Se calcula un trozo plano de pared. Desde el primer momento hay dentro agua a una temperatura fija, y fuera no se pierde calor hacia el aire. Como el vaso está cerrado en redondo, la pared puede dilatarse, pero no curvarse.",
+        "series": "Así de caliente está la pared en cada punto y en cada momento. Cada término de la suma se extingue por su cuenta, primero los finos. La página usa 120 términos.",
+        "formula": "Para el agua caliente hay una regla práctica de Lu y Fleck, que aquí acierta con un 1 %. σ₀ sería la tracción si una cara estuviera ya del todo caliente y el resto aún frío: 63 MPa para un salto de 80 K. Incluso en la pared más gruesa llega a la cara exterior como mucho el 31 %.",
+        "assumed": "Son supuestos la transferencia de calor de 1000 W/(m²·K) y los 13 MPa que aguanta el vidrio. Ambos deciden si se raja: con 500 W/(m²·K) también aguantaría la pared de 8 mm, con 12,8 MPa y por muy poco.",
+        "measured": "Los investigadores Bradt y Martens calcularon qué salto rápido de temperatura resisten los recipientes de cocina: unos 56 K los de vidrio sodocálcico y unos 183 K los de borosilicato, 3,3 veces más. La pared de 8 mm de aquí aguanta 67 y 212 K, 3,2 veces más. La proporción no depende de los 13 MPa supuestos; los dos valores, sí.",
+        "left_out": "No se calcula: la base y el borde, donde la pared es más gruesa o curva y muchos vasos se rajan primero; que el agua se enfría junto al vidrio; que los arañazos crecen despacio bajo tracción; las tensiones que quedaron al fabricarlo; por dónde corre la grieta."
+      },
+      "sweet": {
+        "answer": "El vaso se raja desde su cara fría, no donde está el agua caliente. El interior se dilata y desgarra el exterior.",
+        "sooner": "Grueso significa más fácilmente, no antes. Si el vidrio aguantara solo 8 MPa, en el modelo se rajaría también la pared de 2 mm, y ya a los 0,8 s; la de 8 mm, solo a los 4,1 s. Pero la fina suele librarse de la tracción fuerte.",
+        "spoon": "¿Y la cuchara en el vaso? Hace unos cien años, una obra de consulta para estudiantes ya decía que una cuchara de plata toma el primer calor. Hechas las cuentas, una cuchara de acero de 30 g enfría 200 g de agua hirviendo en 1,3 K. La tracción baja de 15,5 a 15,2 MPa, y el vaso se raja igualmente.",
+        "splash": "Aunque la cuchara enfriara solo el primer chorro de 20 g, y al instante, serían 11,5 K. Si el agua siguiera así, aún estiraría demasiado, con 13,2 MPa. Si ayuda porque rompe el chorro, la página no lo calcula; no hemos encontrado ninguna medición.",
+        "warm": "Más importa la temperatura del vaso. Si está a 40 en lugar de 20 °C, queda estirado con 11,6 MPa como máximo, y la pared de 8 mm aguanta en el modelo.",
+        "link_steam": "Cuánto calor hay en el agua caliente y en el vapor lo muestra"
+      },
+      "symbols": {
+        "s": "tensión en una capa, tracción positiva",
+        "E": "módulo de Young, 70 000",
+        "alpha": "dilatación por grado, 9 · 10⁻⁶",
+        "nu": "coeficiente de Poisson, 0,2",
+        "mean": "temperatura media de la pared",
+        "T": "temperatura de la capa",
+        "Bi": "número de Biot",
+        "h": "transferencia de calor del agua a la pared",
+        "H": "grosor de la pared",
+        "k": "conductividad térmica del vidrio, 1",
+        "TW": "temperatura del agua",
+        "T0": "temperatura del vaso al principio",
+        "beta": "soluciones de la segunda línea, una por término",
+        "Cn": "peso de cada término",
+        "x": "distancia a la cara exterior",
+        "kappa": "difusividad térmica del vidrio, 5,6 · 10⁻⁷",
+        "t": "tiempo desde que se echa el agua",
+        "smax": "tracción máxima en la cara exterior",
+        "s0": "tracción si una cara estuviera del todo caliente y el resto frío",
+        "dT": "diferencia entre el agua y el vaso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crackedglass": {
+          "hot": {
+            "title": "Agua caliente: 15,5 MPa en la cara exterior",
+            "setting": "Pared 8 mm, vaso 20 °C, agua 100 °C, vidrio sodocálcico.",
+            "reads": "La tracción máxima, sin grieta.",
+            "why": "Comprueba todo el cálculo con la fórmula que Lu y Fleck ajustaron a su solución exacta. Aquí acierta con 6 por mil; se permite un 1 %."
+          },
+          "cold": {
+            "title": "Agua fría: 34 MPa en la cara interior",
+            "setting": "Pared 8 mm, vaso 100 °C, agua 20 °C, vidrio sodocálcico.",
+            "reads": "La tracción máxima, sin grieta.",
+            "why": "Comprueba el caso inverso con la fórmula para agua fría. Es una aproximación; el modelo da 35 MPa y se permite un 3 %."
+          },
+          "when": {
+            "title": "Máxima a los 16 s",
+            "setting": "Pared 8 mm, vaso 20 °C, agua 100 °C, vidrio sodocálcico.",
+            "reads": "El tiempo hasta la tracción máxima, sin grieta.",
+            "why": "Comprueba lo rápido que el calor atraviesa la pared. El modelo da 17,5 s, una décima parte más tarde que la aproximación; se permite un 12 %. La tracción apenas cambia en ese momento."
+          },
+          "ratio": {
+            "title": "El borosilicato aguanta 3,3 veces más",
+            "setting": "Pared 8 mm, vidrio de borosilicato, comparado con el sodocálcico.",
+            "reads": "El salto que aguanta la pared, dividido por el del vidrio sodocálcico.",
+            "why": "Comprueba la comparación de los dos vidrios con el cálculo de Bradt y Martens para recipientes de cocina. El modelo da 3,2; se permite un 10 %."
+          },
+          "spoon": {
+            "title": "La cuchara quita 1,3 K",
+            "setting": "Cuchara de 30 g a 20 °C, agua de 200 g a 100 °C.",
+            "reads": "Cuánto enfría la cuchara el agua.",
+            "why": "Comprueba cuánto calor puede tomar la cuchara como máximo. Las dos masas son supuestos.",
+            "step": "Por grado, la cuchara almacena 30 · 0,466 = 14,0 J y el agua 200 · 4,181 = 836 J. De los 80 K de diferencia, el agua pierde la parte 14,0/850: 1,3 K."
+          }
+        }
+      },
+      "symbols": {
+        "crackedglass_s": "tracción máxima",
+        "crackedglass_S0": "tracción si una cara hubiera cambiado ya del todo y el resto nada",
+        "crackedglass_E": "módulo de Young, 70 000",
+        "crackedglass_alpha": "dilatación por grado, 9 · 10⁻⁶",
+        "crackedglass_nu": "coeficiente de Poisson, 0,2",
+        "crackedglass_dT": "diferencia entre el agua y el vaso, 80",
+        "crackedglass_Bi": "número de Biot, 8",
+        "crackedglass_t": "tiempo hasta la tracción máxima",
+        "crackedglass_H": "grosor de la pared, 0,008",
+        "crackedglass_kappa": "difusividad térmica del vidrio, 5,6 · 10⁻⁷",
+        "crackedglass_r": "proporción de los dos saltos",
+        "crackedglass_dTB": "salto que aguanta el borosilicato, 330",
+        "crackedglass_dTK": "salto que aguanta el vidrio sodocálcico, 100",
+        "crackedglass_delta": "enfriamiento del agua",
+        "crackedglass_dTS": "diferencia entre el agua y la cuchara, 80",
+        "crackedglass_m": "masa de la cuchara, 30",
+        "crackedglass_c": "calor específico del acero, 0,466",
+        "crackedglass_M": "masa del agua, 200",
+        "crackedglass_cW": "calor específico del agua, 4,181"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slipperyice": {
+      "at": {
+        "push": "Two equal steel balls, held so that they slide and do not roll: one on ice, one on glass. Both get the same small push.",
+        "layer": "On the glass the ball stops almost at once, on the ice it slides on. The difference lies in the ice's topmost layer: its molecules do not sit as firmly as those beneath."
+      },
+      "view_scene": "From the side: a ball on ice above, one on glass below, and under them a scale in millimetres",
+      "view_chart": "The coefficient of friction over the ice's temperature, for the loose layer and for the groove",
+      "view_trick": "The pressure under which ice gives way and the pressure under which it melts, over the temperature",
+      "scene": {
+        "ice": "Ice, {{c}} °C",
+        "glass": "Glass"
+      },
+      "chart": {
+        "axis_c": "temperature of the ice (°C)",
+        "axis_mu": "coefficient of friction",
+        "glass": "glass",
+        "layer": "loose top layer",
+        "groove": "groove in the ice",
+        "measured": "measured, steel ball",
+        "caption": "The smaller the coefficient of friction, the more slippery. The larger of the two curves counts, with the broad band behind it; the dot is your ice. On the left the stiff top layer brakes, on the right the groove. The squares, at −100 and −7 °C, belong to the steel ball only."
+      },
+      "trick": {
+        "axis_mpa": "pressure (MPa)",
+        "melts": "under this pressure it melts",
+        "yields": "here the ice gives way",
+        "joly": "Joly's skate, {{mpa}} MPa",
+        "caption": "Pressed slowly, at 3.8 µm/s, ice gives way before it melts; only warmer than −1.5 °C is it the other way round. Pressed fast, it bears far more. Dashed, the pressure Joly worked out for a skate."
+      },
+      "play": {
+        "title": "Push and let slide",
+        "hint": "“Push” sends both balls off at 10 cm/s. It is shown ten times slower. Then change the ice's temperature.",
+        "push": "Push",
+        "caption": "The ways are to scale, the balls are not. The dots stand for molecules, drawn far too large: coloured is the ice's top layer; the more mobile it is, the farther they tremble. The thick line is the groove, drawn only when it is what brakes the ball.",
+        "temperature_c": "Temperature of the ice",
+        "temperature_c_hint": "The ticks: the best temperatures of the three balls",
+        "radius_mm": "Radius of the ball",
+        "radius_mm_hint": "A small ball sinks in deeper",
+        "load_n": "Load on the ball",
+        "load_n_hint": "1 N is the weight of about 100 g",
+        "friction": "Friction coefficient on ice",
+        "best": "Most slippery at",
+        "hardness": "Ice gives way from",
+        "melting": "Ice melts from",
+        "balls": {
+          "steel": "Steel ball, 2.4 mm",
+          "small": "Small ball, 0.75 mm",
+          "large": "Large ball, 6 mm"
+        },
+        "status": {
+          "ready": "Coefficient of friction on the ice {{ice}}, on the glass {{glass}}. Give the balls a push.",
+          "under_way": "On the ice the ball is still sliding. On the glass it takes only {{glass}} s.",
+          "slid": "{{ice}} mm on the ice, {{glass}} mm on the glass.",
+          "best": "In the model the ice hardly gets more slippery for this ball: here the two curves meet.",
+          "groove": "What braked it was the groove, {{width}} mm wide: the ice is too soft for this ball.",
+          "layer": "What braked it was the top layer: the colder the ice, the stiffer it is."
+        }
+      },
+      "model": {
+        "intro": "The model comes from Amsterdam: in 2021 R. Liefferink and others measured how strongly ice brakes small balls. Two things brake, and in the model the stronger one counts.",
+        "surface": "First, the top layer. Its molecules have fewer neighbours to hold them and change places easily. The warmer, the more easily, and the smaller the friction. c is fitted to the measurements.",
+        "surface_says": "At −100 °C this gives 0.44, almost as much as steel on glass; at −7 °C 0.027. In the model the layer is 16 times as mobile there. Simulations of single molecules gave nearly the same energy ΔE for their mobility as the friction did.",
+        "groove": "Second, the groove. Where the ball presses harder than the ice can bear, it sinks in and pushes ice ahead of it. A small ball sinks in deeper than a large one.",
+        "hardness": "How much the ice can bear depends on the temperature: the straight line starts at 19.2 MPa at 0 °C and rises by about 1 MPa with every degree of cold. It was measured with a ball pushed in at only 3.8 µm/s; pressed faster, ice bears far more. In the last degree and a half below zero it no longer holds; there ice pressed so slowly melts first.",
+        "measured": "Warmth makes the layer more mobile but the ice softer. In between lies a best temperature: for the steel ball −7.4 °C in the model, about −7 °C measured, where according to the researchers most skating rinks are kept too. For a piece of a real skate they measured −7.7 ± 2.3 °C, with a coefficient of 0.039. The least value the model meets less well: 0.01 was measured for the steel ball, the layer alone gives 0.027.",
+        "melting": "And the pressure? Ice takes up more room than water, so under pressure it melts below zero already: every degree takes 13.5 MPa.",
+        "melting_says": "At −7 °C it would take 94.5 MPa. Pressed slowly, the ice gives way at 26 MPa already; only warmer than about −1.5 °C does it melt first. Under something fast, such as a skate, it bears far more. These measurements do not tell which comes first there."
+      },
+      "computed": {
+        "larger": "Everything stands in closed form; only the best temperature is searched for, by halving the range again and again until the two curves meet. Taking the larger of the two frictions is this page's simplification, after the curves in the paper.",
+        "way": "The push gives 0.1 m/s. The coefficients on the ice were measured at 0.38 mm/s, some 260 times slower; that they hold here too is this page's assumption. The friction brakes evenly; the load cancels out. For steel on glass 0.5 is used, a typical value for dry friction.",
+        "left_out": "Left out: the heat made by rubbing; that the ice’s friction and hardness depend on the speed too; how rough the ball is, since the pressure is higher at its peaks; water and snow on the ice. Just below zero the groove gets deep, and its formula is only rough."
+      },
+      "sweet": {
+        "answer": "One slips on ice because its topmost layer is never quite solid. Ice in winter is close to its melting point, and the molecules at the surface change places easily. Glass in a room is far from getting soft. That it is the warmth that matters is shown by the cold: at −7 °C the push carries the ball 18.5 mm in the model, on glass 1.0 mm. At −100 °C it is only 1.2 mm on the ice as well. This is worked out with coefficients measured on far slower balls.",
+        "pressure": "For a long time it was said that the skate's pressure melts the ice. In 1886 John Joly reckoned with 466 atmospheres, 47 MPa, and so came to a melting point of −3.5 °C. But one can still skate at −30 °C. By the same reckoning, that would take more than eight times this pressure.",
+        "debate": "It is not fully settled. A paper of 2026 holds the heat of friction to be the main cause as soon as something slides faster than about 0.1 m/s. The researchers in Amsterdam, however, found ice at −20 °C slippery even when the ball crept only a thousandth of a millimetre a second, which makes hardly any heat.",
+        "to_wire": "Where pressure really does melt the ice:",
+        "to_glassmaking": "At what heat glass gets soft:"
+      },
+      "symbols": {
+        "mu_s": "coefficient of friction of the loose layer",
+        "c": "fitted factor, 1.5·10⁻⁴",
+        "dE": "energy for changing places, 11,500",
+        "R": "gas constant, 8.314",
+        "T": "temperature of the ice above absolute zero",
+        "mu_g": "coefficient of friction of the groove",
+        "a": "radius of the ball",
+        "N": "load on the ball",
+        "Ph": "pressure under which the ice gives way",
+        "theta": "temperature of the ice",
+        "Pm": "pressure under which the ice melts",
+        "s": "way until it stops",
+        "v": "speed after the push",
+        "mu": "coefficient of friction, the larger of the two",
+        "g": "acceleration of free fall"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slipperyice": {
+          "cold": {
+            "title": "At −100 °C: 0.44 against a measured 0.5",
+            "setting": "Ice at −100 °C, a steel ball of 2.4 mm radius, 1 N.",
+            "reads": "Weber and others: the coefficient of 0.5 at −100 °C is typical of dry friction, such as between the same steel ball and glass. Liefferink and others: c = 1.5·10⁻⁴, ΔE = 11.5 kJ/mol.",
+            "why": "Checks that very cold ice is not slippery. Allowed: 12 %, since the measured value has a single digit and the formula was fitted to other balls."
+          },
+          "best": {
+            "title": "The best temperature: −7.4 against about −7 °C",
+            "setting": "The steel ball of 2.4 mm radius under 1 N; ice at −7 °C is what is set up.",
+            "reads": "Weber and others: from the cold up to roughly −7 °C the coefficient falls steeply, above that it rises sharply again.",
+            "why": "Checks where the two curves meet. Allowed: 7 %, half a degree, since the source says “roughly”."
+          },
+          "joly": {
+            "title": "Joly's skate: 47 MPa for −3.5 °C",
+            "setting": "Ice at −3.5 °C.",
+            "reads": "Rosenberg: Joly calculated a pressure of 466 atmospheres and a melting point of −3.5 °C.",
+            "why": "Checks the melting pressure against Joly's reckoning of 1886; one atmosphere is 0.101325 MPa. Allowed: 1.5 %, since his melting point has two digits."
+          },
+          "yields": {
+            "title": "Where melting comes before giving way: −1.5 °C",
+            "setting": "Ice at −1.5 °C.",
+            "reads": "Liefferink and others: warmer than −1.5 °C the pressure for melting is lower than the hardness; the hardness is (−1.01·T + 19.2) MPa.",
+            "why": "Checks where the two pressures are equal: −1.54 °C. Allowed: 3.5 %, since the source rounds to one decimal. Both hold for a ball pushed in at 3.8 µm/s; pressed faster, ice is harder."
+          },
+          "groove": {
+            "title": "A small ball's groove: 0.132",
+            "setting": "Ice at −10 °C, a ball of 0.75 mm radius, 2.5 N.",
+            "reads": "Liefferink and others: in sliding only the front half bears, ½·π·r²; the depth is r²/2a; the hardness (−1.01·T + 19.2) MPa.",
+            "why": "Checks the groove's formula against the ice the ball pushes aside. Allowed: 10⁻⁹.",
+            "step": "The hardness at −10 °C is 29.3 MPa. From 2.5 N = 29.3·½·π·r² follows r. The groove's cross-section, a parabola of width 2r, times the hardness is the force backwards; divided by 2.5 N that is the coefficient of friction."
+          },
+          "way": {
+            "title": "The way on ice at −20 °C: 14.4 mm",
+            "setting": "The page's ice, −20 °C, and the steel ball.",
+            "reads": "Liefferink and others: c = 1.5·10⁻⁴, ΔE = 11.5 kJ/mol.",
+            "why": "Checks the end of the way that the page draws frame by frame. Allowed: 10⁻⁹.",
+            "step": "At 253.15 K the coefficient of friction is 1.5·10⁻⁴·e^(11,500/(8.314·253.15)) = 0.0354. The way is v²/(2·μ·g) with 0.1 m/s and 9.80665 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "slipperyice_mu": "coefficient of friction",
+        "slipperyice_theta": "temperature of the ice",
+        "slipperyice_Ph": "pressure under which the ice gives way",
+        "slipperyice_N": "load on the ball",
+        "slipperyice_a": "radius of the ball",
+        "slipperyice_c": "fitted factor",
+        "slipperyice_dE": "energy for changing places",
+        "slipperyice_R": "gas constant",
+        "slipperyice_T": "temperature above absolute zero",
+        "slipperyice_Pm": "pressure under which the ice melts",
+        "slipperyice_s": "way until it stops",
+        "slipperyice_v": "speed after the push",
+        "slipperyice_g": "acceleration of free fall"
+      }
+    }
+  }
+}

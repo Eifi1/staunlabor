@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "rocketequation": {
+      "at": {
+        "fuel": "Eine Rakete stösst heisses Gas nach hinten aus und wird dadurch schneller. Den Treibstoff dafür trägt sie selbst mit. Solange er an Bord ist, muss auch er beschleunigt werden. Treibstoff heisst hier alles, was das Triebwerk verbraucht, auch der mitgeführte Sauerstoff.",
+        "candle": "Hier ist die Rakete wie eine Kerze gezeichnet, die von unten abbrennt. Jede Scheibe ist der Treibstoff für einen Kilometer pro Sekunde mehr. Zuoberst steht, was ankommt: Nutzlast, Tanks und Triebwerke. Wählen Sie ein Ziel und lassen Sie die Kerze brennen."
+      },
+      "view_rocket": "Eine Rakete von 100 t als Kerze: links die Geschwindigkeit in gleichen Schritten, rechts der Treibstoff für jeden davon",
+      "view_planet": "Startmasse für jede angekommene Tonne nach dem Radius der Welt, die die Rakete verlässt",
+      "scene": {
+        "speed": "km/s",
+        "left": "Kommt an",
+        "fuel": "Treibstoff"
+      },
+      "chart": {
+        "up": "Startmasse je Tonne, die ankommt (t)",
+        "along": "Radius der Welt (Erde = 1)",
+        "limit": "{{left}} % bleiben",
+        "earth": "Erde"
+      },
+      "play": {
+        "title": "Die Rakete als Kerze",
+        "hint": "Starten Sie und schauen Sie, wie langsam die Geschwindigkeit am Anfang steigt und wie schnell am Schluss. Ändern Sie dann Ziel und Abgas.",
+        "caption": "Links die Geschwindigkeit in gleichen Schritten, rechts die Rakete; die Höhe steht für die Masse, die Spitze zählt nicht mit. Die oberste Treibstoffscheibe kann für weniger als 1 km/s stehen. Blass ist, was verbraucht ist. In einer wirklichen Rakete leeren sich die Tanks im Innern.",
+        "speed": "Gewünschte Geschwindigkeit",
+        "speed_hint": "In den 9.7 km/s für die Umlaufbahn ist enthalten, was Schwerkraft und Luft unterwegs kosten. Die drei anderen Ziele sind Fluchtgeschwindigkeiten ohne solche Verluste.",
+        "exhaust": "Geschwindigkeit des Abgases",
+        "exhaust_hint": "Don Pettit (NASA) nennt für feste Treibstoffe 3.0 km/s, für Kerosin mit Sauerstoff 3.1 km/s, für Wasserstoff mit Sauerstoff 4.5 km/s und für ein Versuchstriebwerk mit Kernreaktor 8.3 km/s.",
+        "goal": "Ziel: ganz weg oder in die Umlaufbahn",
+        "launch": "Startmasse je Tonne, die ankommt",
+        "more": "Schwerer für 1 km/s mehr",
+        "half": "Nach der Hälfte des Treibstoffs",
+        "jet": "Energie in jedem kg Abgas",
+        "fastest": "Höchstens, wenn 4 % bleiben",
+        "widest": "Grösste Welt, von der das reicht (Erdradien)",
+        "goals": {
+          "moon": "vom Mond",
+          "mars": "vom Mars",
+          "orbit": "Umlaufbahn",
+          "earth": "von der Erde"
+        },
+        "status": {
+          "ready": "Von den 100 t beim Start sind {{fuel}} t Treibstoff. Für Nutzlast, Tanks und Triebwerke bleiben {{left}} t.",
+          "ready_light": "Von den 100 t beim Start sind {{fuel}} t Treibstoff. Es bleiben nur {{left}} t; unter {{least}} t gilt die Rakete hier als nicht baubar.",
+          "burning": "{{burnt}} t Treibstoff sind verbraucht. Erreicht sind {{speed}} von {{goal}} km/s.",
+          "done": "{{goal}} km/s sind erreicht. Von den 100 t sind noch {{left}} t da: Nutzlast, Tanks und Triebwerke.",
+          "done_light": "{{goal}} km/s wären erreicht, aber nur {{left}} t sind übrig. Unter {{least}} t gilt die Rakete hier als nicht baubar."
+        }
+      },
+      "model": {
+        "intro": "Im leeren Raum gibt es nichts, wovon man sich abstossen könnte. Die Rakete stösst sich von ihrem eigenen Abgas ab: Es fliegt nach hinten, sie wird nach vorn schneller.",
+        "push": "Jedes ausgestossene Stück gibt der Rakete einen kleinen Zuwachs an Geschwindigkeit. Je leichter die Rakete schon ist, desto grösser ist er. Das Minus steht da, weil ihre Masse abnimmt.",
+        "equation": "Zählt man alle Stücke zusammen, kommt die Raketengleichung heraus. Es zählt nur das Verhältnis der Massen vor und nach dem Brennen, nicht die Grösse der Rakete und nicht die Dauer.",
+        "power": "Umgekehrt gelesen steht die Geschwindigkeit im Exponenten. Jeder weitere km/s vervielfacht die Startmasse mit derselben Zahl: bei 4.5 km/s Abgas um 25 %. Das ist der Treibstoff für den Treibstoff.",
+        "energy": "Ein schnelleres Abgas würde viel helfen. Bei chemischen Triebwerken setzt aber die Energie der Verbrennung eine Grenze. Laut Don Pettit gibt es für bemannte Raketen keine energiereichere Verbrennung als Wasserstoff mit Sauerstoff.",
+        "jet": "So viel Bewegungsenergie steckt in jedem Kilogramm Abgas, von der Rakete aus gesehen: 10.1 MJ bei 4.5 km/s. Für doppelt so schnelles Abgas braucht es viermal so viel.",
+        "history": "Die Gleichung trägt den Namen von Konstantin Ziolkowski, der sie 1903 veröffentlichte. William Moore hatte sie schon 1810 im Umriss. Robert Goddard kam 1912 und Hermann Oberth 1920 auf dasselbe Ergebnis, jeder für sich."
+      },
+      "computed": {
+        "intro": "Die Rakete wiegt hier immer 100 t beim Start, so ist eine Tonne gerade ein Prozent. Alles wird direkt aus der Gleichung berechnet, ohne Zeitschritte.",
+        "share": "Das ist der Anteil des Treibstoffs an der Startmasse.",
+        "burn": "So schnell ist die Rakete, wenn erst ein Teil des Treibstoffs verbraucht ist. In der Animation fliesst er gleichmässig, in 12 Sekunden ist er weg; eine wirkliche Rakete braucht Minuten.",
+        "left_out": "Weggelassen sind Schwerkraft und Luft auf dem Weg, ausser in den 9.7 km/s für die Umlaufbahn. Die Rakete ist aus einem Stück und wirft keine leeren Tanks ab. Ihr Abgas ist immer gleich schnell, und ob das Triebwerk sie überhaupt vom Boden hebt, wird nicht geprüft."
+      },
+      "sweet": {
+        "answer": "Weil der grösste Teil des Treibstoffs dafür da ist, anderen Treibstoff zu beschleunigen. Mit Abgas von 4.5 km/s kostet der erste km/s auf dem Weg in die Umlaufbahn 19.9 t von 100 t. Der neunte kostet noch 3.4 t, denn dann ist die Rakete schon leicht. Die erste Hälfte des Treibstoffs bringt nur 2.6 km/s, die zweite 7.1 km/s.",
+        "real": "Wirkliche Raketen sind ähnlich. Laut Don Pettit bestand die Saturn V auf der Startrampe zu 85 % aus Treibstoff, die Sojus zu 91 %. Eine Getränkedose besteht zu 94 % aus Getränk. Von der Saturn V kamen etwa 4 % der Startmasse als Nutzlast in die Umlaufbahn.",
+        "planet": "Auf einer grösseren Erde wäre es schwieriger. Bei gleicher Dichte wächst die Fluchtgeschwindigkeit mit dem Radius, und die Startmasse wächst mit ihr im Exponenten. Pettit nimmt an, dass sich höchstens 96 % Treibstoff bauen lassen, wie beim Aussentank des Space Shuttle. Dann käme eine Rakete aus einem Stück mit 4.5 km/s Abgas auf höchstens 14.5 km/s. In diesem Modell reicht das für eine Welt mit 1.3-mal dem Radius der Erde, ohne jede Nutzlast und ohne Verluste.",
+        "caption": "So viel muss die Rakete beim Start wiegen, damit eine Tonne ankommt, mit dem oben eingestellten Abgas. Über der gestrichelten Linie blieben weniger als 4 %. Der orange Punkt ist die grösste Welt, die sie noch für immer verlassen kann. Ein Punkt, der im Bild keinen Platz hat, fehlt.",
+        "widest": "Der grösste Radius, von dem eine solche Rakete für immer wegkommt, im Vergleich zur Erde.",
+        "others": "Das ist keine Grenze für jede Rakete: Mit Stufen, die leere Tanks abwerfen, kommt man weiter. Pettit selbst schätzt die Grenze bei einer um die Hälfte grösseren Erde, sagt aber nicht, mit welcher Dichte; diese Seite kommt nicht auf seine Zahl. Michael Hippke hält chemische Raketen bis zu etwa zehn Erdmassen für denkbar, dann aber riesig.",
+        "links": "Leere Tanks abwerfen, von einem kleinen Himmelskörper abspringen, und eine Rakete aus Wasser und Luft:"
+      },
+      "symbols": {
+        "v": "die Geschwindigkeit, die die Rakete gewinnt",
+        "u": "die Geschwindigkeit des Abgases, von der Rakete aus gesehen",
+        "m": "die Masse der Rakete in diesem Augenblick",
+        "dv": "der kleine Zuwachs an Geschwindigkeit",
+        "dm": "die kleine Änderung der Masse, negativ beim Brennen",
+        "m0": "die Masse beim Start, mit dem Treibstoff",
+        "m1": "die Masse am Schluss: Nutzlast, Tanks und Triebwerke",
+        "q": "die Bewegungsenergie in jedem Kilogramm Abgas",
+        "phi": "der Anteil des Treibstoffs an der Startmasse",
+        "vs": "die Geschwindigkeit, wenn der Teil s des Treibstoffs verbraucht ist",
+        "s": "der verbrauchte Teil des Treibstoffs, von 0 bis 1",
+        "R": "der Radius der grössten Welt",
+        "RE": "der Radius der Erde, 6371",
+        "vE": "die Fluchtgeschwindigkeit der Erde, 11.186"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocketequation": {
+          "orbit": {
+            "title": "In die Umlaufbahn: 88.4 % Treibstoff",
+            "setting": "9.7 km/s mit Abgas von 4.5 km/s.",
+            "reads": "Der Treibstoff von 100 t.",
+            "why": "Prüft die Raketengleichung an einem Beispiel aus Wikipedia, das auf ein Zehntelprozent rundet."
+          },
+          "stage": {
+            "title": "Eine erste Stufe: 67.1 % Treibstoff",
+            "setting": "5.0 km/s mit Abgas von 4.5 km/s.",
+            "reads": "Der Treibstoff von 100 t.",
+            "why": "Prüft eine zweite Geschwindigkeit. Wikipedia rechnet so die erste von zwei Stufen."
+          },
+          "hydrogen": {
+            "title": "Pettits Rakete mit Wasserstoff: 83 % Treibstoff",
+            "setting": "8.0 km/s mit Abgas von 4.5 km/s.",
+            "reads": "Der Treibstoff von 100 t.",
+            "why": "Vergleicht mit der Tabelle eines Astronauten der NASA. Er rundet auf ganze Prozent, die Seite hat 83.1."
+          },
+          "away": {
+            "title": "Weg von der Erde: etwa 26 t je Tonne",
+            "setting": "11.2 km/s mit Abgas von 3.43 km/s.",
+            "reads": "Die Startmasse für jede Tonne, die ankommt.",
+            "why": "Vergleicht mit einer Arbeit von Michael Hippke. Er rundet, die Seite hat 26.1."
+          },
+          "half": {
+            "title": "Nach der Hälfte des Treibstoffs: 2.63 km/s",
+            "setting": "9.7 km/s mit Abgas von 4.5 km/s.",
+            "reads": "Die Geschwindigkeit, wenn die Hälfte des Treibstoffs verbraucht ist.",
+            "why": "Prüft den Logarithmus ohne ihn: durch Zusammenzählen vieler kleiner Stösse.",
+            "step": "Die Hälfte des Treibstoffs, 44.2 t, wird in 20 000 gleichen Stücken ausgestossen. Jedes gibt 4.5 km/s mal seinen Anteil an der Masse, die gerade noch da ist. Die Summe ist 2.63 km/s."
+          },
+          "widest": {
+            "title": "Die grösste Welt: 1.29 Erdradien",
+            "setting": "Abgas von 4.5 km/s; 4 % der Startmasse bleiben.",
+            "reads": "Der Radius im Vergleich zur Erde, bei gleicher Dichte.",
+            "why": "Prüft die Grenze im Diagramm.",
+            "step": "Aus 100 t bleiben 4 t, das Verhältnis ist 25. Das gibt höchstens 4.5 · ln 25 = 14.48 km/s. Die Fluchtgeschwindigkeit wächst mit dem Radius, also 14.48 / 11.186 = 1.29."
+          }
+        }
+      },
+      "symbols": {
+        "rocketequation_v": "die Geschwindigkeit, die die Rakete gewinnt",
+        "rocketequation_u": "die Geschwindigkeit des Abgases, von der Rakete aus gesehen",
+        "rocketequation_m0": "die Masse beim Start, mit dem Treibstoff",
+        "rocketequation_m1": "die Masse am Schluss: Nutzlast, Tanks und Triebwerke",
+        "rocketequation_phi": "der Anteil des Treibstoffs an der Startmasse",
+        "rocketequation_R": "der Radius der grössten Welt",
+        "rocketequation_RE": "der Radius der Erde, 6371",
+        "rocketequation_vE": "die Fluchtgeschwindigkeit der Erde, 11.186",
+        "rocketequation_vh": "die Geschwindigkeit nach der Hälfte des Treibstoffs"
+      }
+    }
+  }
+}

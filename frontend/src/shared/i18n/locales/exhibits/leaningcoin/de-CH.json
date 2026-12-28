@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "leaningcoin": {
+      "view_scene": "Die Münze von hinten und ihre Spur auf dem Tisch von oben",
+      "view_lean": "Die Neigung der Münze über der Zeit, dazu eine Münze auf einer Schiene",
+      "view_bends": "Der Radius der Kurve über dem Tempo, für drei Neigungen",
+      "at": {
+        "coin": "Eine Münze rollt auf dem Rand über den Tisch. Man lässt sie ein wenig schief los und zielt geradeaus.",
+        "bend": "Sie fällt nicht um und rollt auch nicht geradeaus: Sie biegt zu der Seite ab, auf die sie sich neigt. Mit der Zeit wird sie langsamer, die Bögen werden enger, und am Ende kringelt sie sich fast liegend auf der Stelle."
+      },
+      "play": {
+        "title": "Schief loslassen und zusehen",
+        "hint": "Stellen Sie Tempo und Neigung ein und lassen Sie die Münze los. Links sehen Sie sie von hinten, rechts ihre Spur von oben.",
+        "caption": "Links: die Münze von hinten, gestrichelt die Senkrechte. Rechts: der Tisch von oben mit der Spur ihres Auflagepunkts. Dort ist die Münze grösser gezeichnet als im Massstab, wenn sie sonst zu klein wäre.",
+        "roll": "Loslassen",
+        "time": "Zeit",
+        "time_hint": "Sekunden seit dem Loslassen. Schieben Sie, um eine Stelle der Bahn anzusehen.",
+        "speed_m_s": "Tempo beim Loslassen",
+        "speed_m_s_hint": "Wie schnell die Münze geradeaus losrollt.",
+        "lean_deg": "Neigung beim Loslassen",
+        "lean_deg_hint": "Wie schief die Münze steht; 0° wäre senkrecht.",
+        "slowing_1_s": "Bremsung",
+        "slowing_1_s_hint": "Welcher Anteil der Drehung um die eigene Achse in jeder Sekunde verloren geht. Bei 0 behält die Münze ihre Energie. Eine Annahme, keine Messung.",
+        "diameter_mm": "Durchmesser",
+        "diameter_mm_hint": "31.45 mm hat der Fünfliber.",
+        "bend": "Kurvenradius jetzt",
+        "speed": "Tempo der Münzenmitte",
+        "grip": "Nötige Haftreibungszahl",
+        "circle": "Gleichmässiger Kreis",
+        "upright": "Aufrecht stabil ab",
+        "rail": "Auf der Schiene gefallen nach",
+        "status": {
+          "ready": "Die Münze steht {{lean}}° schief und soll mit {{speed}} m/s geradeaus losrollen.",
+          "ready_slow": "Die Münze steht {{lean}}° schief und soll mit {{speed}} m/s geradeaus losrollen. Das ist weniger als {{upright}} m/s: So langsam rollte sie auch aufrecht nicht stabil.",
+          "straight": "Sie ist {{lean}}° geneigt und rollt fast geradeaus.",
+          "bend": "Sie ist {{lean}}° geneigt und rollt eine Kurve mit {{radius}} cm Radius. Runden bisher: {{turns}}.",
+          "over": "Nach {{time}} s endet die Rechnung. Die Münze ist {{lean}}° geneigt, Runden: {{turns}}.",
+          "down": "Nach {{time}} s liegt sie fast flach: {{lean}}° geneigt, Runden: {{turns}}."
+        }
+      },
+      "scene": {
+        "behind": "Von hinten",
+        "above": "Von oben"
+      },
+      "lean": {
+        "lean": "Neigung (°)",
+        "time": "Zeit (s)",
+        "rail": "auf einer Schiene",
+        "caption": "Die ganze Linie ist die rollende Münze, die gestrichelte dieselbe Münze, wenn eine Schiene sie am Abbiegen hindert."
+      },
+      "bends": {
+        "speed": "Tempo (m/s)",
+        "radius": "Radius (cm)",
+        "caption": "Der gleichmässige Kreis bei 5, 10 und 20° Neigung. Gestrichelt: Hier würde schon ein kleiner Stoss die Münze vom Kreis abbringen. Die senkrechte Linie ist das Tempo, ab dem sie aufrecht stabil rollt."
+      },
+      "symbols": {
+        "theta": "Neigung gegen die Senkrechte",
+        "tilt": "Tempo, mit dem die Münze kippt",
+        "Omega": "Drehung der Münze um die Senkrechte, also wie schnell sie abbiegt",
+        "dOmega": "wie schnell das Abbiegen zunimmt",
+        "omega": "Drehung der Münze um ihre eigene Achse",
+        "ddtheta": "wie schnell das Kippen zunimmt",
+        "g": "Fallbeschleunigung",
+        "a": "Radius der Münze",
+        "v": "Tempo der Münzenmitte",
+        "b": "Radius des Kreises, den die Münzenmitte rollt",
+        "domega": "wie schnell sich die Drehung um die eigene Achse ändert",
+        "s": "Bremsung, Anteil je Sekunde"
+      },
+      "model": {
+        "intro": "Eine rollende Münze ist ein Kreisel. Will das Gewicht sie zur Seite kippen, so gibt sie nicht einfach nach: Während sie kippt, beginnt sie abzubiegen, und zwar zu der Seite, auf die sie sich neigt.",
+        "turn": "Kippt die Münze, so nimmt ihr Abbiegen zu, und das umso stärker, je schneller sie rollt.",
+        "hold": "Das erste Glied ist das Gewicht, das die Münze kippt. Das zweite ist das Abbiegen beim Rollen: Es richtet sie auf. Rollt sie schnell genug, hält es dem Gewicht die Waage.",
+        "rail": "Die Kurve ist also kein Umweg vor dem Fall, sie verhindert ihn. Zwingt man dieselbe Münze auf eine gerade Schiene, so hilft ihr kein Tempo: Aus 5° Neigung ist sie im Modell nach 0.16 s umgefallen.",
+        "to_gyroscope": "Dass ein Kreisel quer ausweicht, spürt man in der Hand:",
+        "to_countersteer": "Auch wer Motorrad fährt, neigt sich für die Kurve:",
+        "circle_intro": "Bei passendem Tempo und passender Neigung rollt die Münze einen Kreis, auf dem sich nichts mehr ändert.",
+        "circle": "Je schneller und je enger der Kreis, desto stärker muss die Münze sich neigen. Der grosse Teil des Kreisels steckt in der Zahl 3/2: Ohne die Drehung der Münze stünde dort 1. Der letzte Bruch zählt nur in ganz engen Kreisen.",
+        "circle_numbers": "Bei 0.5 m/s und 5° misst der Kreis 44 cm im Radius. Ein Körper ohne drehende Masse führe mit derselben Neigung einen engeren Kreis von 29 cm. Geradeaus losgelassen, pendelt die Münze erst um eine etwas grössere Neigung, bei diesem Tempo rund siebenmal in der Sekunde.",
+        "upright_intro": "Auch eine fast senkrechte Münze braucht Tempo.",
+        "upright": "Nur schneller als so rollt eine Münze aufrecht stabil: Ein kleiner Stoss lässt sie dann nur pendeln. Eine viermal so grosse Scheibe braucht das doppelte Tempo.",
+        "upright_numbers": "Für den Fünfliber sind das 0.23 m/s, für eine volle Scheibe von 70 cm Durchmesser 1.07 m/s. Beim Start der Seite ist die Münze nach 3 s auf 0.22 m/s gebremst. Ihre Neigung, nach 2 s erst 13°, beträgt dann 24° und nach 4 s 36°.",
+        "to_disk": "Wie es weitergeht, wenn die Scheibe fast flach auf ihrem Rand kreist:",
+        "left_out": "Weggelassen sind das Rutschen, die Dicke der Münze, ihr gerändelter Rand, die Luft und das Nachgeben des Tischs. Eine echte Münze verliert ihr Tempo verwickelter als hier, und wo der Tisch glatt ist, rutscht sie weg. Unsere Bremsung trifft nur die Drehung um die eigene Achse. Rechnet man über die 6 s der Seite hinaus, legt sich die Münze darum nicht hin wie eine echte: Nach 25 s kreist sie, knapp 60° geneigt, fast auf der Stelle."
+      },
+      "computed": {
+        "loop": "Der Rechner lässt eine dünne, volle Scheibe rollen, ohne zu rutschen, in Schritten von einer halben Tausendstelsekunde, bis 6 s vorbei sind oder die Münze 80° geneigt ist. Dann gilt sie als umgefallen.",
+        "spin": "Zu den beiden Gleichungen oben kommt eine dritte für die Drehung um die eigene Achse. Ihr letztes Glied, die Bremsung, ist unsere Annahme; ohne sie bliebe die Energie erhalten.",
+        "grip": "Aus der Beschleunigung der Münzenmitte folgt, wie gross die Haftreibungszahl zwischen Rand und Tisch sein muss. Auf dem gleichmässigen Kreis beim Start der Seite sind es 0.06, im Lauf der 6 s bis zu 0.46."
+      },
+      "sweet": {
+        "trick": "Halbes Tempo, viertel Radius: Bei gleicher Neigung schrumpft der Kreis fast mit dem Quadrat des Tempos. Darum sieht man eine Münze erst weite Bögen rollen und dann plötzlich kringeln, obwohl sie nur gemächlich langsamer wird.",
+        "numbers": "Bei 5° Neigung misst der Kreis 44 cm bei 0.5 m/s und 11 cm bei 0.25 m/s. Doppelt so schief, bei 10° und 0.5 m/s, sind es 22 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leaningcoin": {
+          "upright": {
+            "title": "Aufrecht stabil ab 0.23 m/s",
+            "setting": "Der Fünfliber, 31.45 mm im Durchmesser.",
+            "reads": "McDonald und McDonald, Gleichung (52): Geradeaus rollt eine Scheibe nur stabil, wenn das Quadrat ihrer Drehung grösser ist als g/(2(2k + 1)a); k ist 1/4 für eine volle Scheibe.",
+            "why": "Prüft das Tempo, ab dem die Seite die Münze stabil nennt. Erlaubt: 10⁻⁹."
+          },
+          "swing": {
+            "title": "Die Neigung pendelt in 0.143 s hin und her",
+            "setting": "Ein halbes Grad schief, 0.5 m/s, ohne Bremsung.",
+            "reads": "McDonald und McDonald, Gleichung (51): die Schwingung einer Scheibe, die geradeaus rollt und einen kleinen Stoss bekommt.",
+            "why": "Prüft den Zeitlauf: gemessen wird die Zeit bis zum ersten Umkehrpunkt, mal zwei. Erlaubt: 10⁻³, denn die Formel gilt streng nur für verschwindende Neigung."
+          },
+          "circle": {
+            "title": "Ein Kreis von 20 cm",
+            "setting": "10° Neigung und das Tempo, das für 20 cm nötig ist, 0.48 m/s.",
+            "reads": "McDonald und McDonald, Gleichung (29): die Drehung um die Senkrechte auf einem Kreis vom Radius b bei gegebener Neigung.",
+            "why": "Prüft den Kreis der Seite. Sie rechnet umgekehrt, aus Tempo und Neigung den Radius. Erlaubt: 10⁻⁹.",
+            "step": "Das Tempo ist Drehung mal Radius. Gleichung (29) mit b = 20 cm gibt 0.48 m/s; daraus muss die Seite wieder 20 cm finden. Ihr Radius gilt der Spur und ist um a·sin θ grösser."
+          },
+          "limit": {
+            "title": "Bis 71.4° zum Tisch hält jeder Kreis",
+            "setting": "18.6° Neigung, das sind 71.4° zum Tisch, und 0.13 m/s.",
+            "reads": "Batista, Gleichung (5): Bis zu 71.4° zwischen Scheibe und Tisch ist der gleichmässige Kreis bei jedem Radius stabil. Im Text der Quelle sind die Werte von k für Scheibe und Ring vertauscht; ihre Formel gibt 71.4° für k = 1/4, die volle Scheibe.",
+            "why": "Prüft, wo die Seite Kreise gestrichelt zeichnet. Erlaubt: 7·10⁻⁴, denn die Quelle nennt eine Dezimale."
+          },
+          "rail": {
+            "title": "Auf der Schiene in 0.157 s umgefallen",
+            "setting": "5° Neigung; die Münze kann nicht abbiegen.",
+            "reads": "McDonald und McDonald, Gleichung (24): die Bewegungsgleichung für die Neigung.",
+            "why": "Prüft den Zeitlauf bis zur grossen Neigung von 80°. Erlaubt: 2·10⁻⁶, die Genauigkeit der beiden Rechnungen.",
+            "step": "Ohne Abbiegen bleibt von Gleichung (24) nur das Gewicht. Die Energie gibt das Kipptempo bei jeder Neigung, und die Summe der Zeiten von 5° bis 80° gibt 0.157 s."
+          }
+        }
+      },
+      "symbols": {
+        "leaningcoin_g": "Fallbeschleunigung",
+        "leaningcoin_a": "Radius der Münze",
+        "leaningcoin_k": "Form der Scheibe: 1/4 für eine volle, dünne Scheibe",
+        "leaningcoin_omega": "Drehung der Münze um ihre eigene Achse",
+        "leaningcoin_theta": "Neigung gegen die Senkrechte",
+        "leaningcoin_b": "Radius des Kreises der Münzenmitte",
+        "leaningcoin_v0": "kleinstes stabiles Tempo, aufrecht",
+        "leaningcoin_T": "Dauer einer Pendelbewegung der Neigung",
+        "leaningcoin_v": "Tempo der Münzenmitte",
+        "leaningcoin_alpha": "Winkel zwischen Münze und Tisch"
+      }
+    }
+  }
+}

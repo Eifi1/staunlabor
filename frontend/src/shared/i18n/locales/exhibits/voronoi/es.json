@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "voronoi": {
+      "at": {
+        "task": "En un terreno hay pozos, y cada casa saca el agua del más cercano. ¿Por dónde pasa la frontera entre dos pozos, y cuánto terreno abastece cada uno?",
+        "page": "Aquí usted mueve pozos y una casa y ve cómo las fronteras se mueven con ellos. Después deje que cada pozo pase al centro de su campo, una y otra vez: los campos se vuelven más uniformes. Dibujados como piel, recuerdan a una jirafa reticulada."
+      },
+      "view_land": "Mapa: pozos numerados, cada uno rodeado de su campo de fronteras rectas, y una casa con su camino al pozo más cercano",
+      "view_coat": "Los mismos campos como piel: manchas marrones con juntas claras entre ellas",
+      "view_chart": "Diagrama: el camino típico al pozo más cercano después de cada ronda y, en línea discontinua, el límite que ponen los hexágonos iguales",
+      "play": {
+        "title": "Repartir el terreno",
+        "hint": "Arrastre un pozo o la casa a otro lugar, o toque el terreno para poner allí la casa. Después inicie el centrado.",
+        "start": "Los pozos empiezan",
+        "starts": {
+          "scattered": "al azar",
+          "grid": "en cuadrícula",
+          "london": "como en Londres en 1854"
+        },
+        "look": "Dibujado como",
+        "looks": {
+          "map": "mapa",
+          "coat": "piel de jirafa"
+        },
+        "rounds": "Rondas",
+        "rounds_hint": "En una ronda cada pozo pasa al centro de su campo y después el terreno se reparte de nuevo. Entre dos rondas los pozos se deslizan en línea recta.",
+        "count": "Número de pozos",
+        "house_x": "Casa, desde el borde izquierdo",
+        "house_y": "Casa, desde el borde inferior",
+        "again": "Repartir al azar de nuevo",
+        "caption_map": "Círculos: los pozos. Cruces: los centros de los campos, hacia donde van los pozos. En color: el campo en el que está la casa.",
+        "caption_coat": "Las manchas son los campos de los pozos, con una junta clara entre ellos. Los pozos mismos no están dibujados.",
+        "london": "El número 7 es la bomba de Broad Street. Antes de la primera ronda, las 13 bombas están como en el mapa de John Snow.",
+        "chart_caption": "El punto representa el terreno tal como está dibujado arriba. Con este número de pozos nadie baja de la línea discontinua.",
+        "status": {
+          "own": "La casa pertenece al pozo {{well}}, el camino mide {{near}} m. Hasta el pozo {{second}} serían {{far}} m.",
+          "border": "La casa está en una frontera: el pozo {{well}} y el pozo {{second}} quedan igual de lejos, a {{near}} m.",
+          "corner": "La casa está en una esquina: al menos tres pozos quedan igual de lejos, a {{near}} m, entre ellos el pozo {{well}} y el pozo {{second}}.",
+          "even": "Las {{patches}} manchas pertenecen a campos de tamaño casi igual.",
+          "coat": "El mayor de los {{patches}} campos es {{ratio}} veces tan grande como el menor. Al centrar, los tamaños suelen igualarse."
+        },
+        "tiles": {
+          "typical": "Camino típico al pozo",
+          "farthest": "Camino más largo",
+          "largest": "Campo mayor",
+          "smallest": "Campo menor"
+        }
+      },
+      "chart": {
+        "axis_y": "Camino típico al pozo más cercano, en m",
+        "hexagon": "Límite: solo hexágonos iguales",
+        "axis_x": "Rondas"
+      },
+      "model": {
+        "intro": "El terreno es un cuadrado de 1500 m de lado, es decir, 225 hectáreas. Cada lugar pertenece al pozo que le queda más cerca, medido en línea recta. Un reparto así se llama diagrama de Voronói, por el matemático Gueorgui Voronói.",
+        "nearest": "El lugar x está en el campo del pozo i si ningún otro pozo j le queda más cerca.",
+        "cut": "¿Por dónde pasa la frontera? Con solo dos pozos, justo por el medio: se unen con una línea y por su punto medio se traza otra en ángulo recto.",
+        "border": "Todos los lugares de esta recta están igual de lejos de los dos pozos. La fórmula dice: el camino del punto medio al lugar forma un ángulo recto con la línea que une los pozos.",
+        "corner": "Con más pozos, se corta el terreno una vez por cada uno de los otros pozos, a lo largo de su recta. Lo que queda es el campo: un polígono de lados rectos y sin esquinas hacia dentro. En una esquina en el interior del terreno, tres o más pozos quedan igual de lejos.",
+        "snow": "En 1854 estalló el cólera en el barrio londinense de Soho. El médico John Snow investigó 83 muertes. Solo 10 ocurrieron en casas claramente más cercanas a otra bomba, 73 en la zona de la bomba de Broad Street. Y de esas diez, cinco familias iban siempre a buscar el agua allí de todos modos, y tres niños iban a la escuela cerca.",
+        "line": "Más tarde Snow trazó en su mapa una línea alrededor de la bomba: desde ella, Broad Street quedaba igual de lejos que alguna de las bombas vecinas. Pero él midió el camino más corto por la calle. Nuestra página usa la línea recta, por eso el campo se ve distinto aquí.",
+        "giraffe": "La jirafa reticulada tiene manchas marrones con muchas esquinas, separadas por líneas claras y finas. Se parece a un diagrama de Voronói, pero eso no significa que las manchas nazcan así. Un modelo de investigación hace que células de la piel se dividan y actúen unas sobre otras; aquí no lo calculamos.",
+        "link_zebra": "Otro modelo para las pieles de animales, con dos sustancias, se ve en"
+      },
+      "computed": {
+        "rule": "El centrado va por rondas: cada pozo pasa al centro de su campo y después se reparte de nuevo. El método lo propuso Stuart Lloyd en 1957, para la transmisión de señales.",
+        "centre": "El centro es el centro de gravedad del campo. Se divide en triángulos, cada uno del pozo a un lado, y se promedian sus centros de gravedad; los triángulos grandes cuentan más.",
+        "typical": "¿Cómo de bueno es un reparto? La página toma para cada lugar el camino a su pozo al cuadrado, hace la media de todo el terreno y saca la raíz. Así los caminos largos cuentan más que en una media corriente.",
+        "better": "Por eso ayuda centrar: la primera parte no depende del pozo, la segunda desaparece cuando el pozo está en el centro. Si luego se reparte de nuevo, cada lugar recibe un pozo que está como mucho tan lejos como antes. Ninguna ronda alarga el camino típico.",
+        "hexagon": "Menos no es posible: así de largo sería el camino típico si todos los campos fueran hexágonos regulares del mismo tamaño. László Fejes Tóth demostró que n pozos en un cuadrado nunca lo mejoran. Un cuadrado no se puede llenar así sin resto, por eso siempre queda una diferencia.",
+        "numbers": "En el ejemplo del comienzo, con 20 pozos, el camino típico mide primero 247 m, tras una ronda 170 m y tras sesenta rondas 138 m. El límite está en 134 m. El campo mayor se reduce de 29,2 a 13,0 hectáreas, el menor crece de 2,8 a 8,8.",
+        "left_out": "No se calcula: calles, colinas, cuánta agua da un pozo ni cuánta gente vive en cada sitio. En el borde el terreno simplemente termina; unos pozos de fuera quitarían algo a los campos de allí. Los pozos repartidos al azar están aquí al menos a 90 m unos de otros."
+      },
+      "sweet": {
+        "trick": "Nadie planifica todo el terreno. Cada pozo conoce solo su propio campo y pasa a su centro. Aun así el conjunto se vuelve uniforme, porque cada movimiento desplaza también las fronteras con los vecinos.",
+        "first": "Casi todo ocurre enseguida. En el ejemplo del comienzo, el camino típico se acorta 109 m en sesenta rondas, y 77 m los consigue ya la primera.",
+        "grid": "Pero el método no encuentra necesariamente lo mejor. En la cuadrícula cada pozo está ya en el centro, así que nada se mueve: 153,1 m, mientras que el límite está en 150,2 m. Arrastre un solo pozo un poco hacia un lado e inicie después. En nuestras pruebas la cuadrícula nunca volvió; terminó la mayoría de las veces en 152,9 m, un poco mejor.",
+        "link_honeycomb": "Por qué las abejas construyen hexágonos se ve en"
+      },
+      "symbols": {
+        "x": "un lugar del terreno",
+        "pi": "lugar del pozo i",
+        "pj": "lugar de cualquier otro pozo j",
+        "way": "distancia en línea recta",
+        "xb": "un lugar de la frontera",
+        "m": "punto medio entre los dos pozos",
+        "pij": "lugares de los dos pozos",
+        "s": "centro del campo, su centro de gravedad",
+        "A": "área del campo",
+        "Dk": "área del triángulo entre el pozo y el lado k",
+        "ck": "centro de gravedad de este triángulo",
+        "w": "camino típico al pozo más cercano",
+        "F": "área de todo el terreno",
+        "Zi": "campo del pozo i",
+        "w6": "menor camino típico posible",
+        "n": "número de pozos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voronoi": {
+          "broad": {
+            "title": "El campo de Broad Street: 21,7 ha",
+            "setting": "Londres en 1854, antes de la primera ronda.",
+            "reads": "El área del campo de la bomba 7; la imagen lo muestra en color.",
+            "why": "Comprueba todo el reparto en un campo que otros han calculado: un paquete de datos sobre el mapa de Snow contiene las esquinas de los 13 campos."
+          },
+          "border": {
+            "title": "En la frontera entre dos bombas: 192,3 m",
+            "setting": "Londres en 1854, la casa justo entre la bomba 6 y la bomba 7.",
+            "reads": "El camino de la casa a la segunda bomba más cercana.",
+            "why": "Comprueba que la frontera está a medio camino entre dos pozos: el camino al segundo más cercano es tan largo como el camino al más cercano.",
+            "step": "Las bombas están separadas 370,7 m en una dirección y 102,6 m en la otra, en total √(370,7² + 102,6²) = 384,6 m. La mitad son 192,3 m."
+          },
+          "corner": {
+            "title": "En una esquina: tres bombas, a 284,1 m cada una",
+            "setting": "Londres en 1854, la casa en la esquina entre los campos 6, 7 y 8.",
+            "reads": "El camino de la casa a la bomba más cercana.",
+            "why": "Comprueba que en una esquina tres pozos quedan igual de lejos: es el centro del círculo que pasa por los tres.",
+            "step": "Las tres bombas forman un triángulo de lados 384,6, 470,4 y 562,0 m. El círculo que pasa por sus vértices tiene un radio de 284,1 m."
+          },
+          "square": {
+            "title": "La cuadrícula: 153,1 m",
+            "setting": "Cuadrícula con 16 pozos.",
+            "reads": "El camino típico al pozo.",
+            "why": "Comprueba el camino típico en un campo para el que se puede calcular a mano.",
+            "step": "Cada campo es un cuadrado de lado b = 1500/4 = 375 m con el pozo en el centro. La media del cuadrado del camino es b²/12 en cada una de las dos direcciones, en total b²/6, y 375/√6 = 153,1 m."
+          },
+          "hexagon": {
+            "title": "El límite para 16 pozos: 150,2 m",
+            "setting": "Cuadrícula con 16 pozos.",
+            "reads": "La línea discontinua del diagrama.",
+            "why": "Comprueba el límite que ponen los hexágonos iguales. El número está en una tabla; la demostración del límite, en la segunda fuente."
+          },
+          "halves": {
+            "title": "Dos pozos dividen el terreno en mitades: 484,1 m",
+            "setting": "Dos pozos repartidos al azar, después de sesenta rondas.",
+            "reads": "El camino típico al pozo.",
+            "why": "Comprueba el centrado hasta el reposo: dos pozos que empiezan en cualquier sitio acaban en los centros de dos rectángulos iguales.",
+            "step": "Cada mitad mide 750 por 1500 m, con el pozo en el centro: √((750² + 1500²)/12) = 484,1 m."
+          }
+        }
+      },
+      "symbols": {
+        "voronoi_w": "camino típico al pozo",
+        "voronoi_b": "ancho del campo",
+        "voronoi_h": "alto del campo",
+        "voronoi_A": "área del campo",
+        "voronoi_xk": "esquina número k del campo en el mapa",
+        "voronoi_d": "camino de la casa al pozo",
+        "voronoi_a": "distancia entre las dos bombas",
+        "voronoi_abc": "lados del triángulo de las tres bombas",
+        "voronoi_K": "área de este triángulo",
+        "voronoi_s": "la mitad del perímetro de este triángulo",
+        "voronoi_G": "número característico del hexágono, 0,080187537",
+        "voronoi_F": "área del terreno",
+        "voronoi_n": "número de pozos"
+      }
+    }
+  }
+}

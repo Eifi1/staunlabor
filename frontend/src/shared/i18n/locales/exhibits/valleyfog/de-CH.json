@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "valleyfog": {
+      "at": {
+        "valley": "Ein Tal im Herbst, quer durchgeschnitten, mit einem Dorf am Boden und einer Hütte 600 m darüber. Blau ist die Luft, die kälter ist als am Abend, je blauer, desto kälter. Grau ist Nebel. Die gestrichelte Linie ist der Deckel: Bis dort wird es nach oben wärmer, darüber wieder kälter.",
+        "page": "Lassen Sie drei Nächte und drei Tage vorbeiziehen, zwei Stunden in jeder Sekunde. Achten Sie auf die Temperatur im Dorf und bei der Hütte. Stellen Sie danach den Dezember ein."
+      },
+      "view_scene": "Ein Tal im Schnitt: unten kalte Luft und Nebel über dem Dorf, darüber am Hang eine Hütte",
+      "view_profile": "Diagramm: Temperatur und Taupunkt der Luft vom Talboden bis 1000 m darüber",
+      "view_days": "Diagramm: wie hoch die kalte Luft und der Nebel in drei Nächten und Tagen reichen",
+      "scene": {
+        "night": "{{number}}. Nacht, {{h}} h nach Sonnenuntergang",
+        "day": "{{number}}. Tag, {{h}} h nach Sonnenaufgang"
+      },
+      "chart": {
+        "now": "Temperatur jetzt",
+        "evening": "Temperatur am ersten Abend",
+        "dew": "Taupunkt: darunter gibt es Nebel",
+        "celsius": "°C",
+        "lid": "Deckel der kalten Luft, m über dem Boden",
+        "fog": "Nebel",
+        "night": "Nacht",
+        "hours": "Stunden nach dem ersten Sonnenuntergang"
+      },
+      "play": {
+        "title": "Drei Nächte im Tal",
+        "hint": "Starten Sie die Uhr. Vergleichen Sie dann Oktober und Dezember, und machen Sie das Tal unten schmal oder breit.",
+        "caption": "Die Höhen stimmen, die Breite des Tals, die Häuser, Sonne und Mond sind frei gezeichnet. Über den Rändern wird nichts gerechnet.",
+        "profile_caption": "Die Punkte sind Dorf und Hütte. Im grauen Bereich ist die Luft kälter als ihr Taupunkt am Abend: Dort steht Nebel.",
+        "days_caption": "Die senkrechte Linie zeigt, wo die Uhr steht.",
+        "month": "Monat",
+        "gap": "Abendluft über ihrem Taupunkt",
+        "gap_hint": "Um so viel muss die Luft am Talboden abkühlen, bis Nebel entsteht. Kleine Zahl: feuchte Luft.",
+        "albedo": "Sonnenlicht, das der Nebel zurückwirft",
+        "albedo_hint": "Bei dichtem Nebel sind es laut dem Lehrbuch von Roland Stull 60 bis 90 %.",
+        "floor": "Breite des Talbodens",
+        "floor_hint": "Im Vergleich zur Breite zwischen den Rändern. 100 % heisst: eine Ebene, kein Tal.",
+        "hours": "Zeit nach dem ersten Sonnenuntergang",
+        "tiles": {
+          "night": "Länge der Nacht",
+          "lid": "Deckel beim ersten Sonnenaufgang",
+          "floor": "Im Dorf beim ersten Sonnenaufgang",
+          "plain": "Dasselbe auf einer Ebene",
+          "loss": "Wärme, die der Boden in 24 h verliert",
+          "sun": "Sonne eines klaren Tages"
+        },
+        "status": {
+          "none": "Keine kalte Luft im Tal: Im Dorf sind es {{floor}} °C, bei der Hütte {{hut}} °C.",
+          "pool": "Kalte Luft steht {{lid}} m hoch im Tal, ohne Nebel. Im Dorf sind es {{floor}} °C, bei der Hütte {{hut}} °C.",
+          "fog_day": "Im Dorf ist es grau und {{floor}} °C, bei der Hütte scheint die Sonne, bei {{hut}} °C. Der Nebel reicht {{fog}} m hoch.",
+          "fog_night": "Der Nebel reicht {{fog}} m hoch. Im Dorf sind es {{floor}} °C, bei der Hütte unter den Sternen {{hut}} °C.",
+          "hut_in_fog": "Der Nebel reicht {{fog}} m hoch, auch die Hütte steckt darin. Im Dorf sind es {{floor}} °C, bei der Hütte {{hut}} °C."
+        },
+        "first_fog": {
+          "none": "In diesen drei Tagen bildet sich kein Nebel.",
+          "stays": "Der erste Nebel kommt {{from}} h nach dem ersten Sonnenuntergang und bleibt bis zum Ende der drei Tage.",
+          "gone": "Der erste Nebel kommt {{from}} h nach dem ersten Sonnenuntergang und ist {{until}} h nach diesem Sonnenuntergang wieder weg."
+        }
+      },
+      "model": {
+        "night": "An einem gewöhnlichen Abend ist es oben kälter als unten. In einer klaren Nacht gibt der Boden Wärme an den Himmel ab, und die Luft an ihm kühlt mit. Kalte Luft ist schwerer als warme. Sie fliesst die Hänge hinunter und bleibt im Tal liegen.",
+        "tub": "Das Tal füllt sich wie eine Wanne. Der Luft weiter oben fehlt keine Wärme, sie bleibt, wie sie am Abend war. So kehrt sich die Reihenfolge um: Vom Dorf an wird es nach oben zuerst wärmer. Fachleute nennen das eine Inversion, eine Umkehr.",
+        "profile": "Die Temperatur in der Höhe z, solange z unter dem Deckel h liegt. Im Modell wird es dort alle 100 m um 1.5 °C wärmer, über dem Deckel alle 100 m um 0.65 °C kälter. Am Ende der ersten Oktobernacht sind es im Dorf 1.1 °C, am Deckel in 410 m Höhe 7.3 °C und bei der Hütte 6.1 °C.",
+        "lid": "Warum mischt sich das nicht? Die schwere Luft liegt schon unten. Wer sie hebt, hebt sie in Luft, die leichter ist, und sie sinkt zurück. Darum bleiben auch Rauch und Abgase unter dem Deckel.",
+        "fog": "Bis zu dieser Höhe reicht der Nebel, aber nie über den Deckel. Nebel entsteht, wo die Luft kälter wird als ihr Taupunkt: Dann kann sie nicht mehr allen Dampf halten, und er wird zu Tröpfchen. Im Oktober sind es im Modell am Ende der ersten Nacht 288 m.",
+        "sun": "Am Tag muss die Sonne die Wärme zurückgeben. Der Nebel wehrt sich: Er ist weiss und wirft hier drei Viertel des Lichts zurück. Im Modell reicht im Oktober der Rest, und 4.7 h nach Sonnenaufgang ist der Nebel weg. Im Dezember lässt er von einem klaren Tag nur 1.8 MJ auf jeden Quadratmeter durch, der Boden verliert in 24 h aber 2.1 MJ. So wächst der Nebel im Modell von Nacht zu Nacht, von 320 m auf 366 m und 408 m.",
+        "link_mountain": "Warum es sonst nach oben kälter wird:"
+      },
+      "computed": {
+        "start": "Gerechnet wird mit der Wärme, die der Luft seit dem Abend fehlt. Sie bestimmt, wie hoch die kalte Luft steht:",
+        "deficit": "Links die fehlende Wärme auf jeden Quadratmeter zwischen den Talrändern. Die erste Zeile ist die Abkühlung, Schicht für Schicht zusammengezählt; oben ist das Tal breiter, darum die zwei Teile. Die zweite Zeile kommt dazu: Dampf, der zu Tröpfchen wird, gibt Wärme ab, und um so viel mehr muss die Nacht holen.",
+        "halving": "Gesucht ist der Deckel h zu einer bekannten Wärme. Die Seite halbiert dazu die Höhe zwischen Boden und Rand immer wieder, bis die Rechnung aufgeht.",
+        "balance": "So ändert sich die fehlende Wärme an einem Tag mit Nebel. Der Boden verliert immer gleich viel, auch am Tag. Das zweite Glied zählt vom Sonnenaufgang bis zum Sonnenuntergang und ist das Licht, das der Nebel durchlässt. Gerechnet wird in Schritten von einer Zehntelstunde; ohne Nebel wirft der Boden noch 23 % zurück.",
+        "assumed": "Angenommen sind 10 °C am ersten Abend im Dorf, ein Verlust von 24 W/m² nach einem Beispiel in Stulls Lehrbuch, die Wärmezunahme unter dem Deckel innerhalb dessen, was in Tälern im Westen der USA gemessen wurde, und wolkenloser Himmel über 47° Nord. Alle Wärme des durchgelassenen Lichts kommt der Luft zugute; in Wirklichkeit geht ein Teil in den Boden und ins Trocknen.",
+        "left_out": "Nicht gerechnet: Wind, vor allem die Bise, warme Luft, die über das Tal zieht oder in einem Hoch absinkt, der Schatten der Berge, Schnee, und dass sich dicker Nebel von oben her abkühlt, durchmischt und als Hochnebel abheben kann. Wie dicht der Nebel ist, sagt das Modell nicht.",
+        "link_cloudform": "Wo Luft ihren Taupunkt erreicht, wenn sie aufsteigt statt liegen bleibt:"
+      },
+      "sweet": {
+        "trick": "Der Trick ist die Form. Auf einer Ebene verteilt sich dieselbe Kälte auf viel Luft. Im Tal fliesst sie dort zusammen, wo wenig Platz ist. Dieselbe Oktobernacht, die das Dorf auf 1.1 °C kühlt, brächte eine Ebene im Modell nur auf 3.9 °C.",
+        "shape": "Wie knapp der Kampf zwischen Sonne und Nebel ist, sehen Sie im Dezember: Wirft der Nebel statt 75 nur 70 % des Lichts zurück, ist er im Modell am ersten Nachmittag weg. Kleine Unterschiede entscheiden hier über einen ganzen Tag.",
+        "real": "Echter Nebel gehorcht noch mehr als diesem Modell. Liegt ein Hoch über den Alpen, pendelt sich seine Obergrenze laut MeteoSchweiz bei 800 bis 900 m über Meer ein, und Bise hebt sie höher. In einem grossen Becken in den USA bauten im Winter vor allem warme Luftmassen darüber den Deckel auf, nicht einzelne klare Nächte. Am 28. Dezember 2025 mass ein Ballon über Payerne −6 °C an der kältesten Stelle und wenige hundert Meter höher +8 °C.",
+        "link_foehn": "Wie Wind über die Berge das Tal erwärmt:"
+      },
+      "symbols": {
+        "Tz": "Temperatur in der Höhe z",
+        "z": "Höhe über dem Talboden",
+        "T0": "Temperatur am Abend am Talboden, 10",
+        "a": "Abnahme der Temperatur am Abend, 0.0065",
+        "h": "Höhe des Deckels über dem Talboden",
+        "k": "wie viel kälter als am Abend es mit jedem Meter unter dem Deckel ist, 0.0217",
+        "zN": "Obergrenze des Nebels über dem Talboden",
+        "dT": "Abstand der Abendluft von ihrem Taupunkt",
+        "b": "Abnahme des Taupunkts mit der Höhe, 0.0018",
+        "Q": "Wärme, die der Luft fehlt, auf den Quadratmeter",
+        "rho": "Dichte der Luft, 1.2",
+        "cp": "Wärmekapazität der Luft, 1003.5",
+        "f": "Breite des Talbodens gegen die Breite zwischen den Rändern",
+        "H": "Höhe der Ränder über dem Talboden, 1000",
+        "L": "Wärme, die Dampf beim Kondensieren abgibt, 2 501 000",
+        "W": "Wasser, das kondensiert ist, auf den Quadratmeter",
+        "Qt": "fehlende Wärme zur Zeit t",
+        "t": "Zeit nach Sonnenuntergang",
+        "q": "Wärme, die der Boden verliert, 24",
+        "A": "Anteil des Lichts, den der Nebel zurückwirft",
+        "S": "Sonnenwärme eines klaren Tages",
+        "ta": "Zeit des Sonnenaufgangs",
+        "D": "Länge des Tages"
+      }
+    },
+    "checks": {
+      "cases": {
+        "valleyfog": {
+          "sunlight": {
+            "title": "Sonne über der Luft: 32.2 MJ/m²",
+            "setting": "Das Beispiel der FAO: 3. September, 20° Süd. Die Seite selbst rechnet mit 47° Nord.",
+            "reads": "Auf der Seite steht der Wert für den Monat, nach dem Weg durch klare Luft: die Sonne eines klaren Tages.",
+            "why": "Prüft, wie viel Wärme die Sonne an einem Tag bringen kann. Die FAO, die Landwirtschaftsorganisation der UNO, rechnet es vor."
+          },
+          "daylight": {
+            "title": "Länge des Tages: 11.7 h",
+            "setting": "Dasselbe Beispiel: 3. September, 20° Süd.",
+            "reads": "Auf der Seite steht die Länge der Nacht; Tag und Nacht geben zusammen 24 h.",
+            "why": "Prüft, wie lang Tag und Nacht sind. Davon hängt ab, wer gewinnt, die Sonne oder der Nebel."
+          },
+          "clears": {
+            "title": "Der Nebel ist weg nach 17.9 h",
+            "setting": "Stulls Beispiel: 12 h Tag, Nebel ab 3 h nach Sonnenuntergang, 60 % zurückgeworfen. Die Seite stellt nur die 60 % ein.",
+            "reads": "Wann der erste Nebel weg ist. Auf der Seite kommt eine andere Zeit heraus, denn Tag, Sonne und Beginn sind andere.",
+            "why": "Prüft das Hin und Her von Verlust und Sonne: Nach 17.9 h hat die Sonne gleich viel gegeben, wie der Boden verloren hat."
+          },
+          "rises": {
+            "title": "Unter dem Deckel wird es alle 100 m um 1.52 K wärmer",
+            "setting": "Oktober, beim ersten Sonnenaufgang.",
+            "reads": "Die Steigung der Temperatur unter dem Deckel.",
+            "why": "Prüft, dass es im See kalter Luft nach oben wirklich wärmer wird, nicht nur weniger kalt, als es sein müsste.",
+            "step": "Gemessen wurde die Temperatur, die Luft hätte, wenn man sie auf dieselbe Höhe brächte: Sie steigt um 0.020 bis 0.035 K je Meter, hier 0.025. Luft kühlt beim Heben um 9.80665/1003.5 = 0.00977 K je Meter. Bleiben 0.01523 K je Meter."
+          },
+          "plain": {
+            "title": "Kalte Luft auf einer trockenen Ebene: 322 m hoch",
+            "setting": "Dezember, Talboden 100 %, Taupunkt 10 K tiefer, beim ersten Sonnenaufgang.",
+            "reads": "Der Deckel beim ersten Sonnenaufgang.",
+            "why": "Prüft das Halbieren: Ohne Hänge und ohne Nebel lässt sich die Höhe von Hand auflösen.",
+            "step": "Die Nacht dauert 15.67 h. Mit 24.08 W/m² fehlen am Ende 1.359 MJ/m². Zweimal so viel, geteilt durch 1.2 · 1003.5 · 0.02173, und daraus die Wurzel: 322.3 m."
+          },
+          "pool": {
+            "title": "Einem 400 m tiefen See kalter Luft fehlen 1.093 MJ/m²",
+            "setting": "Oktober, 4 K über dem Taupunkt, Talboden 30 %, 12.6 h nach Sonnenuntergang.",
+            "reads": "Der Deckel in der Zeichnung steht dann bei 400 m.",
+            "why": "Prüft die Summe mit Hang und Nebel auf einem anderen Weg.",
+            "step": "Zentimeter für Zentimeter zusammengezählt: was jeder Schicht an Wärme fehlt, dazu die Wärme des Dampfs, der in ihr kondensiert ist, mal ihre Breite. Die Seite rechnet das erste mit einer Formel und das zweite in 20 Abschnitten."
+          }
+        }
+      },
+      "symbols": {
+        "valleyfog_phi": "geografische Breite, im Süden negativ",
+        "valleyfog_delta": "Höhe der Sonne über dem Himmelsäquator, im Winkelmass",
+        "valleyfog_omega": "halber Tagesbogen der Sonne, im Winkelmass",
+        "valleyfog_Q": "Wärme, die der Luft fehlt, auf den Quadratmeter",
+        "valleyfog_h": "Höhe des Deckels über dem Boden",
+        "valleyfog_k": "wie viel kälter als am Abend es mit jedem Meter unter dem Deckel ist, 0.0217",
+        "valleyfog_rho": "Dichte der Luft, 1.2",
+        "valleyfog_cp": "Wärmekapazität der Luft, 1003.5",
+        "valleyfog_Ra": "Sonnenwärme eines Tages über der Luft",
+        "valleyfog_G": "Sonnenwärme in einer Minute, 0.0820",
+        "valleyfog_d": "Einfluss des Abstands zur Sonne, nahe bei 1",
+        "valleyfog_D": "Länge des Tages",
+        "valleyfog_t": "gesuchte Zeit nach Sonnenuntergang",
+        "valleyfog_t0": "Zeit, zu der der Nebel entsteht",
+        "valleyfog_ta": "Zeit des Sonnenaufgangs",
+        "valleyfog_q": "Verlust des Bodens als Abkühlung mal Höhe, 0.02",
+        "valleyfog_A": "Anteil des Lichts, den der Nebel zurückwirft",
+        "valleyfog_S": "Sonnenwärme des Tages, gleich ausgedrückt",
+        "valleyfog_rise": "Zunahme der Temperatur mit der Höhe",
+        "valleyfog_gamma": "Zunahme der Temperatur, auf gleiche Höhe umgerechnet, 0.025",
+        "valleyfog_g": "Fallbeschleunigung, 9.80665",
+        "valleyfog_z": "Höhe über dem Talboden",
+        "valleyfog_L": "Wärme, die Dampf beim Kondensieren abgibt, 2 501 000",
+        "valleyfog_w": "Wasser, das im Kubikmeter kondensiert ist",
+        "valleyfog_b": "Breite des Tals in der Höhe z gegen die Breite zwischen den Rändern"
+      }
+    }
+  }
+}

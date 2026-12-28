@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "standbypower": {
+      "at": {
+        "light": "Le téléviseur est éteint, mais un voyant brille : il attend la télécommande, et pour cela il lui faut du courant. C’est peu, environ un watt pour certains appareils. Seulement, cela ne s’arrête jamais.",
+        "set": "Chaque point rouge est un appareil qui attend ainsi. Réglez leur nombre et faites avancer le jour de l’année : trois barres se remplissent, pour les appareils, la bouilloire et la douche."
+      },
+      "view_year": "Trois barres qui se remplissent au cours d’une année : veille, bouilloire et douche",
+      "view_chart": "Puissance et durée de marche par jour pour la veille, la bouilloire et la douche, avec des lignes d’énergie égale",
+      "scene": {
+        "day": "Jour {{day}} sur 365",
+        "standby": "Veille, {{devices}} × {{power}} W",
+        "kettle": "Bouillir, {{litres}} L par jour",
+        "shower": "Douche, {{minutes}} min par jour"
+      },
+      "chart": {
+        "up": "Puissance",
+        "along": "Durée par jour",
+        "energy": "kWh par an",
+        "minutes": "{{value}} min",
+        "hours": "{{value}} h",
+        "standby": "Veille",
+        "kettle": "Bouilloire",
+        "shower": "Douche"
+      },
+      "play": {
+        "title": "Une année de veille",
+        "hint": "Déplacez le jour de l’année en avant et en arrière. Changez ensuite le nombre d’appareils qui attendent et ce que chacun consomme.",
+        "caption": "Chaque point rouge est un appareil en veille. En couleur vive : consommé jusqu’à ce jour. En pâle : ce qui s’ajoutera d’ici la fin de l’année. Les trois barres ont la même échelle. Pour la douche, il s’agit de chaleur, pas forcément d’électricité.",
+        "days": "Jour de l’année",
+        "devices": "Appareils en veille",
+        "devices_hint": "Pour la Californie, des chercheurs ont estimé en 2006 à environ 44 par foyer, en moyenne, les appareils qui consomment du courant même quand ils ne font rien.",
+        "power": "Puissance par appareil",
+        "power_hint": "Dans l’UE, beaucoup d’appareils neufs, ménagers et de bureau, peuvent consommer en veille 0,5 W au plus, 0,8 W avec un affichage. Une encyclopédie donne 4 W pour un magnétoscope.",
+        "off": "Débranchés, heures par jour",
+        "kettle": "Eau bouillie, par jour",
+        "kettle_hint": "Chauffée de 20 à 100 °C. Ce que la bouilloire elle-même absorbe n’est pas compté.",
+        "shower": "Douche, par jour",
+        "shower_hint": "45 litres en quatre minutes, chauffés de 10 à 37 °C.",
+        "single": "Un seul watt",
+        "unplug": "Débrancher 8 h",
+        "together": "Veille, au total",
+        "home": "Part de la consommation d’un ménage typique",
+        "seconds": "Douche quotidienne possible",
+        "status": {
+          "some": "Veille jusqu’au jour {{day}} : {{standby}}. L’électricité d’une journée pourrait porter à ébullition cette quantité d’eau : {{water}}.",
+          "none": "Rien n’attend : la veille ne consomme pas d’électricité jusqu’au jour {{day}}."
+        }
+      },
+      "model": {
+        "intro": "Les watts disent à quelle vitesse l’énergie est consommée, pas combien. Pour cela, il faut la durée.",
+        "energy": "L’énergie est la puissance multipliée par la durée. Une petite puissance qui ne s’arrête jamais peut compter autant qu’une grande qui dure peu.",
+        "unit": "Sur la facture d’électricité, l’énergie est donnée en kilowattheures : un kilowatt pendant une heure, soit 3,6 millions de joules. Une année compte 8760 heures. Un watt donne donc en un an 8760 wattheures, soit 8,76 kWh.",
+        "water": "Voilà la chaleur qu’il faut pour chauffer de l’eau. Pour un litre de 20 à 100 °C, c’est 0,093 kWh ; pour une douche de quatre minutes, 1,4 kWh.",
+        "homes": "Dans les vrais foyers, cela varie beaucoup. Pour la Californie, des chercheurs ont estimé en 2006 environ 44 appareils et 112 W par foyer, soit quelque 980 kWh par an ou 13 % de l’électricité. On y compte aussi des appareils qui font plus qu’attendre. Le canton suisse d’Argovie donne 10 % pour un ménage moyen, en citant l’Agence suisse pour l’efficacité énergétique.",
+        "limits": "Depuis le 9 mai 2025, un nouveau règlement s’applique dans l’UE à beaucoup d’appareils ménagers et de bureau. Les appareils neufs peuvent consommer en veille 0,5 W au plus, 0,8 W avec un affichage. S’ils attendent un signal d’un réseau, c’est 2 W pour la plupart. Les téléviseurs et autres écrans ont leur propre règlement."
+      },
+      "computed": {
+        "intro": "On calcule une seule journée, et tous les jours sont pareils. On la multiplie ensuite par le nombre de jours.",
+        "standby": "Les appareils consomment leur puissance toute la journée, sauf pendant les heures où ils sont débranchés.",
+        "shower": "Voilà l’eau qui coule pendant une douche. Dans une étude de l’EPF de Zurich, c’étaient en moyenne 45 litres en quatre minutes, à 36 à 38 °C. La page suppose que l’eau arrive dans la maison à 10 °C et qu’elle est chauffée à 37 °C.",
+        "left_out": "On laisse de côté ce que la bouilloire elle-même absorbe et ce que perd le chauffe-eau. Pour la douche, on compte la chaleur, pas l’électricité : une pompe à chaleur en prend une partie dans l’environnement, et certaines maisons chauffent leur eau sans aucune électricité. Les vrais appareils ne consomment pas non plus toujours autant en veille. Ce qu’ils consomment finit en chaleur dans le logement."
+      },
+      "sweet": {
+        "answer": "Un seul watt qui ne s’arrête jamais donne 8,76 kWh en un an. Dix appareils de ce genre arrivent à 87,6 kWh. C’est 4 % des 2190 kWh que l’Office fédéral de l’énergie suisse indique pour un ménage typique de deux personnes en appartement, sans chauffage électrique ni eau chaude électrique. C’est 2,6 fois ce qu’il faut pour bouillir un litre d’eau chaque jour, et environ un sixième de la chaleur d’une douche quotidienne de quatre minutes.",
+        "caption": "Les deux axes avancent par multiples de dix. Le long d’une ligne en tirets, l’énergie est partout la même : suivez-la vers la droite et vous lisez les kilowattheures par an. Les points sont vos réglages ; ce qui ne marche pas n’y figure pas.",
+        "time": "Une bouilloire de 2000 W ne marche que 2,8 minutes pour un litre. L’appareil qui attend ne consomme qu’un watt, mais pendant les 1440 minutes de la journée. C’est pourquoi les deux finissent proches l’un de l’autre : ce watt consomme un bon quart de ce que demande le litre quotidien.",
+        "cup": "Voilà l’eau qu’un seul watt pourrait porter à ébullition chaque jour : 0,26 litre, une grande tasse.",
+        "both": "Dire si la veille, c’est beaucoup, dépend donc du nombre d’appareils qui attendent et de ce à quoi on la compare. Verena Tiefenbeck, l’autrice de l’étude sur la douche, dit que l’eau chaude compte bien plus que la veille pour économiser l’énergie.",
+        "links": "Combien d’effort il y a dans un watt, combien de lumière, et comment chauffer avec peu de courant :"
+      },
+      "symbols": {
+        "E": "l’énergie consommée ; 3,6 millions de joules font un kilowattheure",
+        "P": "la puissance d’un appareil",
+        "t": "la durée de marche",
+        "Q": "la chaleur que l’eau absorbe",
+        "m": "la masse de l’eau ; un litre pèse environ un kilogramme",
+        "c": "la chaleur qu’il faut à un kilogramme d’eau pour chaque degré, 4184",
+        "dT": "de combien l’eau se réchauffe",
+        "n": "le nombre d’appareils",
+        "td": "la durée d’une journée, 86 400 secondes",
+        "tu": "la durée par jour où les appareils sont débranchés",
+        "d": "le nombre de jours",
+        "flow": "l’eau qui passe par la pomme de douche chaque seconde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standbypower": {
+          "watt": {
+            "title": "Un watt pendant un an : 8,76 kWh",
+            "setting": "Un appareil de 1 W, jamais débranché, 365 jours.",
+            "reads": "L’énergie pour la veille.",
+            "why": "Vérifie la conversion des watts en kilowattheures par an. Les chercheurs de Californie utilisent le même nombre."
+          },
+          "recorder": {
+            "title": "Un magnétoscope en veille : 35 kWh",
+            "setting": "Un appareil de 4 W, jamais débranché, 365 jours.",
+            "reads": "L’énergie pour la veille.",
+            "why": "Compare avec l’exemple d’une encyclopédie de l’énergie. Elle arrondit ; la page donne 35,04."
+          },
+          "california": {
+            "title": "Un foyer en Californie : 982 kWh",
+            "setting": "44 appareils de 112 W au total, 2,55 W en moyenne, 365 jours.",
+            "reads": "L’énergie pour la veille.",
+            "why": "Vérifie la somme de nombreux appareils. La page arrive à 981, car les 112 W sont arrondis."
+          },
+          "litre": {
+            "title": "Un litre dans la bouilloire : 0,1 kWh",
+            "setting": "Un litre d’eau en un jour.",
+            "reads": "L’énergie pour la bouilloire.",
+            "why": "Vérifie la chaleur de l’eau. La source dit « environ » ; la page donne 0,093, sans ce que la bouilloire elle-même absorbe."
+          },
+          "shower": {
+            "title": "Dix litres de moins sous la douche : 0,35 kWh",
+            "setting": "Une douche de quatre minutes avec 45 litres, comparée à 35 litres.",
+            "reads": "La différence entre les deux douches.",
+            "why": "Compare avec l’étude de l’EPF de Zurich. La page donne 0,31. La source ne dit pas à quelle température l’eau arrivait dans la maison ; la page suppose 10 °C."
+          },
+          "cup": {
+            "title": "Ce qu’un watt fait bouillir en un jour : 0,26 litre",
+            "setting": "Un appareil de 1 W, jamais débranché.",
+            "reads": "L’eau que l’électricité d’une journée pourrait porter à ébullition.",
+            "why": "Vérifie la comparaison que la page donne à côté du dessin.",
+            "step": "En 86 400 secondes, un watt donne 86 400 J. Un kilogramme d’eau de 20 à 100 °C demande 4184 · 80 = 334 720 J. 86 400 / 334 720 = 0,258 kg, soit 0,26 litre."
+          }
+        }
+      },
+      "symbols": {
+        "standbypower_E": "l’énergie consommée ; 3,6 millions de joules font un kilowattheure",
+        "standbypower_n": "le nombre d’appareils",
+        "standbypower_P": "la puissance d’un appareil",
+        "standbypower_t": "la durée de marche",
+        "standbypower_m": "la masse de l’eau ; un litre pèse environ un kilogramme",
+        "standbypower_c": "la chaleur qu’il faut à un kilogramme d’eau pour chaque degré, 4184",
+        "standbypower_dT": "de combien l’eau se réchauffe"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "shunting": {
+      "at": {
+        "hump": "In a marshalling yard, goods trains are put together anew. A locomotive pushes the wagons up a small hill, the hump, some two metres high. At the top they are uncoupled, and each rolls by itself onto its track, where other wagons already stand.",
+        "brake": "At the foot a brake in the track grips the wheels. If it lets the wagon go too fast, it hits the next one hard. If it lets it go too slowly, it stops on the way. Here you set the brake."
+      },
+      "view_yard": "A yard track from the side: above, the whole way with hump, brake and standing wagon; below, the energy in the buffers and the rolling wagon from near",
+      "view_run": "The wagon's speed along its way from the hump to after the touch",
+      "view_hit": "The energy in the buffers by the speed of the touch, for the wagon as set and for an empty one",
+      "view_energy": "Where the hump's energy goes, as bars",
+      "scene": {
+        "hump": "hump, 2 m high",
+        "brake": "brake",
+        "standing": "standing wagon",
+        "buffers": "In the buffers: {{kj}} kJ",
+        "sure": "safe up to {{kj}} kJ",
+        "speed": "{{speed}} m/s",
+        "mass": "{{mass}} t"
+      },
+      "chart": {
+        "speed_line": "the rolling wagon",
+        "target": "touch no faster than this: {{speed}} m/s",
+        "speed": "speed, m/s",
+        "way": "way from the top, m",
+        "caption": "The shaded strip is the brake. At the touch the line drops to the speed of both together. The dot is the moment in the picture.",
+        "wagon": "rolling wagon of {{mass}} t",
+        "energy": "energy in the buffers, kJ",
+        "touch": "speed of the touch, m/s"
+      },
+      "energy": {
+        "hump": "from the hump: {{kj}} kJ",
+        "brake": "in the brake: {{kj}} kJ",
+        "rolling": "lost in rolling: {{kj}} kJ",
+        "buffers": "in the buffers: {{kj}} kJ",
+        "motion": "still in the motion: {{kj}} kJ"
+      },
+      "play": {
+        "title": "Send a wagon over the hump",
+        "hint": "“Let it roll” sends the wagon over the hump. The film runs in time lapse. Any change puts the wagon back at the top.",
+        "roll": "Let it roll",
+        "lapse": "Time lapse",
+        "lapse_of": "{{times}} times",
+        "brake_right": "Brake it right",
+        "empty": "Empty wagon",
+        "full": "Full wagon",
+        "caption": "Above, the whole way, its height much enlarged. Below, the picture travels with the wagon and shows the track always level. The filling shows how heavily a wagon is loaded.",
+        "release_m_s": "The brake lets go at",
+        "release_m_s_hint": "The wagon's speed at the brake's end",
+        "distance_m": "Way to the standing wagon",
+        "distance_m_hint": "From the brake's end to the buffers",
+        "resistance_permille": "Rolling resistance",
+        "resistance_permille_hint": "In thousandths of the weight: small for an easy runner, large for a poor one",
+        "wagon_t": "Rolling wagon",
+        "wagon_t_hint": "Some 22 t empty, 80 t and more fully loaded",
+        "standing_t": "Standing wagon",
+        "standing_t_hint": "It stands unbraked and can roll away",
+        "entry": "Arrives at the brake at",
+        "right": "Let go right would be",
+        "touch": "Touches at",
+        "together": "Both together afterwards",
+        "buffers": "In the buffers",
+        "most": "Buffers safe up to",
+        "status": {
+          "ready": "The wagon stands on top of the hump.",
+          "slope": "The wagon rolls down the hump, now at {{speed}} m/s.",
+          "level": "At the foot it rolls towards the brake at {{speed}} m/s.",
+          "brake": "The brake grips the wheels: {{speed}} m/s.",
+          "track": "Let go. It rolls on at {{speed}} m/s, {{gap}} m to go to the standing wagon.",
+          "soft": "A gentle touch at {{touch}} m/s. Then both set off at {{together}} m/s. The buffers got {{kj}} kJ.",
+          "hard": "Too fast: it touched at {{touch}} instead of at most {{target}} m/s. The buffers got {{kj}} kJ, no more than the {{sure}} kJ they are sure to take.",
+          "over": "Far too fast: it touched at {{touch}} instead of at most {{target}} m/s. That is {{kj}} kJ, more than the {{sure}} kJ the buffers are sure to take.",
+          "short": "Too slow: the wagon has stopped, {{gap}} m short of the next."
+        }
+      },
+      "model": {
+        "intro": "On top of the hump the wagon has energy of height. Rolling down turns it into motion. From then on rolling resistance takes the same amount off on every metre.",
+        "run": "The speed after a piece of the way. Height adds, the way takes off. Mass does not appear: in this model empty and full wagons roll alike as long as their rolling resistance is the same share of their weight.",
+        "runners": "In reality it is not. In Swedish tests it was 1.0 thousandth of the weight for full goods wagons and 1.4 for empty ones. In frost, yard engineers add 0.5 thousandths for every 5 degrees below zero. German railwaymen call a wagon that rolls easily a good runner, one that rolls badly a poor runner.",
+        "release": "So fast must the brake let the wagon go for it to arrive at the wanted speed: the same sum, backwards.",
+        "together": "The momentum of the one wagon is shared between both. At the moment when the buffers are pressed deepest, both roll at the same speed.",
+        "buffers": "The energy of motion missing then is in the buffers. It grows with the square of the speed.",
+        "caption": "Where the hump's energy goes, with your settings. If the wagon stops before, the buffers get nothing.",
+        "where": "With 80 t and the brake set right, the hump gives 1570 kJ. The brake takes 1166 kJ, the rolling 314. That leaves 45 kJ for the buffers, and as much again stays motion.",
+        "sure": "Common buffers of category A must be able to take at least 30 kJ each. At the touch four of them meet, together 120 kJ. If a goods wagon has had an exceptional impact, the European wagon contract GCU assumes that it ran on at more than 12 km/h and asks for a series of inspections. In the model that is more than 222 kJ for twice 80 t.",
+        "real": "The page pretends that the wagons stay together. Real buffers spring back in part, and the wagons may roll apart again. The energy at the deepest moment is the same. They are not joined yet: the screw coupling of most wagons in Europe is hooked in by a person, by hand.",
+        "to_headon": "When two drive at each other:",
+        "to_cradle": "A collision in which almost nothing is lost:",
+        "to_rollingtyre": "Why steel wheels roll so far:"
+      },
+      "computed": {
+        "pieces": "The way has four pieces: hump, level, brake, track. On each the force is even, so there are ready formulas, and the page need not reckon step by step.",
+        "time": "The time until the touch. With an even force the mean speed of a piece is halfway between its start and its end.",
+        "chosen": "Our own choices are the hump of 2 m with a slope of 40 thousandths, the 100 m to the brake's end, its length of 20 m and the start with 300 m to go. Real yards often have several brakes in a row, here one does it all. The 1.5 m/s are from a patent application on the control of such yards.",
+        "left_out": "Left out are points and bends, wind, sloping tracks, the force and the duration of the impact, and further wagons behind the standing one. Also that the wheels spin: in an exercise from TU Dresden it makes a loaded wagon 2 % slower."
+      },
+      "sweet": {
+        "answer": "If a wagon of 80 t rolls at 1.5 m/s into one just as heavy, both roll on at 0.75 m/s. Half the energy of motion is gone, into the buffers: 45 kJ.",
+        "square": "At twice the speed it is not twice as much but four times, 180 kJ. What the buffers are sure to take, 120 kJ, is reached at 2.45 m/s already. If the rolling wagon is empty, 22 t, it goes up to 3.73 m/s.",
+        "caption": "Energy in the buffers by the speed of the touch. Dotted across: 120 kJ. Dotted upright: 1.5 m/s. The dot is your wagon, as long as it fits into the picture.",
+        "brake": "That is why the brake reckons back from the goal. For 300 m and a rolling resistance of one thousandth it must let go at 2.85 m/s, for two thousandths at 3.74 m/s. So it has to know how easily the wagon rolls and how full the track already is."
+      },
+      "symbols": {
+        "m1": "mass of the rolling wagon",
+        "m2": "mass of the standing wagon",
+        "c": "speed of the touch",
+        "u": "speed of both afterwards",
+        "g": "acceleration of free fall",
+        "w": "rolling resistance as a share of the weight",
+        "v": "speed after the piece of the way",
+        "v0": "speed at its start",
+        "h": "height the wagon loses on it",
+        "s": "length of the way",
+        "b": "speed at which the brake lets go",
+        "d": "way from the brake to the standing wagon",
+        "E": "energy in the buffers",
+        "t": "time until the touch",
+        "si": "length of piece i of the way",
+        "vi": "speed at its start and at its end"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shunting": {
+          "together": {
+            "title": "After the touch: 0.75 m/s",
+            "setting": "Two wagons of 80 t, touching at 1.5 m/s.",
+            "reads": "Wikipedia: if two bodies stick together after a collision, their speed is the whole momentum over the whole mass. The patent application gives 1.5 m/s as the limit.",
+            "why": "Checks how the momentum is shared between the wagons, read off the run just after the touch."
+          },
+          "buffers": {
+            "title": "In the buffers: 45 kJ",
+            "setting": "Two wagons of 80 t, touching at 1.5 m/s.",
+            "reads": "Wikipedia: the energy of motion lost in the collision is half the reduced mass times the square of the relative speed.",
+            "why": "Checks the energy this page is about."
+          },
+          "foot": {
+            "title": "At the brake: 6.14 m/s",
+            "setting": "Hump 2 m, rolling resistance 1 thousandth, 80 m of way.",
+            "reads": "Kache, TU Dresden: on the hump, energy of height becomes energy of motion. The resistance of full goods wagons was about 0.0010 in Swedish tests.",
+            "why": "Checks the way down the hump.",
+            "step": "On 80 m the rolling resistance eats as much as 0.08 m of height. That leaves 1.92 m. The root of 2 times 9.81 times 1.92 is 6.14. The spin of the wheels, which Kache includes, is left out."
+          },
+          "release": {
+            "title": "Let go at 2.85 m/s",
+            "setting": "300 m of way, rolling resistance 1 thousandth, aim 1.5 m/s.",
+            "reads": "The patent application gives 1.5 m/s as the limit, Kache the rolling resistance of full goods wagons.",
+            "why": "Checks what the brake has to work out. The page looks for the setting at which the wagon arrives at 1.5 m/s in the model.",
+            "step": "Over 300 m the square of the speed loses 2 times 9.81 times 0.001 times 300, which is 5.886. Add the square of 1.5, together 8.136. The root is 2.85."
+          },
+          "full": {
+            "title": "120 kJ at 2.45 m/s",
+            "setting": "Two wagons of 80 t.",
+            "reads": "A paper of the OTIF: buffers of category A take at least 30 kJ, 60 kJ at each end of the wagon.",
+            "why": "Checks up to which speed the buffers are sure to cope.",
+            "step": "Two wagon ends meet, together 120 kJ. The reduced mass of two wagons of 80 t is 40 t. The root of 2 times 120 over 40 is 2.45."
+          },
+          "twelve": {
+            "title": "At 12 km/h: 222 kJ",
+            "setting": "Two wagons of 80 t, touching at 12 km/h.",
+            "reads": "After an exceptional impact the wagon contract GCU assumes more than 12 km/h.",
+            "why": "Checks what this speed means for the buffers in the model: almost twice what they are sure to take.",
+            "step": "12 km/h is 3.33 m/s, squared 11.11. Times half the reduced mass, 20 t, gives 222 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "shunting_m1": "mass of the rolling wagon",
+        "shunting_m2": "mass of the standing wagon",
+        "shunting_c": "speed of the touch",
+        "shunting_E": "energy in the buffers",
+        "shunting_g": "acceleration of free fall",
+        "shunting_w": "rolling resistance as a share of the weight",
+        "shunting_u": "speed of both afterwards",
+        "shunting_v": "speed at the brake",
+        "shunting_h": "height of the hump",
+        "shunting_s": "way from the top to the brake",
+        "shunting_b": "speed at which the brake lets go",
+        "shunting_d": "way from the brake to the standing wagon"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roundabout": {
+      "view_scene": "Le tourniquet vu d’en haut avec l’enfant qui court ou qui est à bord",
+      "view_bars": "Le moment cinétique du tourniquet et de l’enfant en barres",
+      "view_chart": "Les tours par seconde après le saut selon la vitesse de l’enfant le long du bord",
+      "at": {
+        "jump": "Dans le square se trouve un tourniquet que l’on pousse : un disque sur un axe, avec des barres pour se tenir. Un enfant prend son élan et saute dessus au bord.",
+        "ways": "Il peut courir dans le sens de la rotation, tout droit vers l’axe ou à contresens. Ensuite, il peut aller au milieu et revenir au bord."
+      },
+      "play": {
+        "title": "Prendre son élan, sauter, aller au milieu",
+        "hint": "Choisissez d’où vient l’enfant et faites-le sauter. Envoyez-le ensuite au milieu, puis de retour au bord.",
+        "caption": "Vu d’en haut, à l’échelle. Une flèche montre la vitesse du bord, l’autre celle de l’enfant ; au-delà de 10 m/s, la flèche du bord ne s’allonge plus.",
+        "jump": "Sauter",
+        "inwards": "Au milieu",
+        "outwards": "Au bord",
+        "way": "L’enfant court",
+        "ways": {
+          "with": "Dans le sens",
+          "in": "Tout droit",
+          "against": "À contresens"
+        },
+        "run_m_s": "Vitesse de l’enfant",
+        "turns_s": "Tours avant",
+        "child_kg": "Masse de l’enfant",
+        "disc_kg": "Masse du tourniquet",
+        "radius_m": "Rayon",
+        "place": "Place de l’enfant",
+        "rim": "Vitesse du bord avant",
+        "now": "Tours par seconde",
+        "total": "Moment cinétique total",
+        "lost": "Perte lors du saut",
+        "axle": "Choc sur l’axe",
+        "walked": "Travail de l’enfant en marchant",
+        "status": {
+          "before": "Le tourniquet fait {{turns}} tour par seconde ; son bord avance à {{rim}} m/s.",
+          "still": "Le tourniquet est à l’arrêt.",
+          "rest": "Le tourniquet était à l’arrêt et ne tourne toujours pas, ou à peine.",
+          "started": "Le tourniquet était à l’arrêt. Le saut l’a mis en route : {{to}} tour par seconde.",
+          "stopped": "Le saut a arrêté le tourniquet, ou presque ; avant, il faisait {{from}} tour par seconde.",
+          "reversed": "Le saut a inversé la rotation du tourniquet : avant {{from}} tour par seconde, maintenant {{to}} dans l’autre sens.",
+          "same": "Le tourniquet continue pratiquement à la même vitesse, à {{to}} tour par seconde : l’enfant courait aussi vite que le bord, ou il est trop léger pour changer grand-chose.",
+          "slowed": "Plus lent : {{to}} au lieu de {{from}} tour par seconde. Dans le sens de la rotation, l’enfant était plus lent que le bord, et le tourniquet a dû l’entraîner.",
+          "sped": "Plus rapide : {{to}} au lieu de {{from}} tour par seconde. L’enfant courait plus vite que le bord et a poussé le tourniquet.",
+          "inside": "Avec l’enfant là où il est maintenant, c’est {{now}}."
+        },
+        "run_m_s_hint": "La vitesse de course de l’enfant au moment du saut. À 0, il est debout près du bord et s’agrippe.",
+        "turns_s_hint": "Le nombre de tours du tourniquet en une seconde avant le saut.",
+        "child_kg_hint": "Plus elle est grande, plus le saut change la rotation.",
+        "disc_kg_hint": "Compté comme un disque homogène. Plus elle est grande, moins le saut change la rotation.",
+        "radius_m_hint": "De l’axe au bord, où l’enfant saute.",
+        "place_hint": "0 % est le milieu, 100 % le bord. Réglable dès que l’enfant est à bord."
+      },
+      "scene": {
+        "turns": "tours par seconde",
+        "child": "Enfant",
+        "rim": "Bord"
+      },
+      "bars": {
+        "disc": "Tourniquet avant : {{disc}} kg·m²/s",
+        "child": "L’enfant apporte : {{child}} kg·m²/s",
+        "both": "Ensemble : {{total}} kg·m²/s, dont l’enfant {{child}}",
+        "waiting": "Ensemble : après le saut",
+        "caption": "Le moment cinétique, l’élan d’une rotation. Quand l’enfant va au milieu, seul le partage change ; la somme reste."
+      },
+      "chart": {
+        "turns": "Tours par seconde après le saut",
+        "speed": "Vitesse de l’enfant le long du bord en m/s",
+        "before": "avant",
+        "rim": "bord",
+        "caption": "Le tourniquet de la page. Moins signifie à contresens. Tout droit compte comme 0."
+      },
+      "sweet": {
+        "trick": "Ce qui compte, c’est la vitesse du bord. Si, dans le sens de la rotation, l’enfant est plus lent que le bord, il freine le tourniquet ; s’il est plus rapide, il le pousse ; s’il va aussi vite, rien ne change. Rester debout, sauter tout droit et courir à contresens, c’est toujours être plus lent que le bord : voilà pourquoi sauter dessus freine le plus souvent.",
+        "numbers": "Sur le tourniquet de la page, le bord avance à 3,4 m/s, et il fait 0,30 tour par seconde. Si l’enfant saute à 2 m/s, c’est ensuite 0,27 dans le sens de la rotation, 0,22 tout droit et 0,17 à contresens. À 5 m/s dans le sens de la rotation, cela devient 0,34."
+      },
+      "model": {
+        "intro": "Lors du saut, seul l’axe pousse de l’extérieur sur le tourniquet et l’enfant. Une poussée qui passe par l’axe n’a pas de bras de levier et ne peut changer aucune rotation. Le moment cinétique reste donc le même : l’élan d’une rotation, moment d’inertie fois vitesse angulaire. Le moment d’inertie dit combien il est difficile de mettre une chose en rotation ; la masse loin de l’axe compte le plus. Ici, le tourniquet est un disque homogène et l’enfant un point.",
+        "jump": "À gauche, le moment cinétique du tourniquet et celui de l’enfant avant le saut ; à droite, celui des deux ensemble après. De l’enfant, seule compte la vitesse le long du bord.",
+        "numbers": "Le tourniquet de la page a 194,4 kg·m², l’enfant au bord 71,3 kg·m². Dans le sens de la rotation et à 2 m/s, l’enfant ajoute 79 kg·m²/s aux 366 kg·m²/s du tourniquet ; les 446 (arrondis) se partagent entre les deux, et il reste 0,27 tour par seconde.",
+        "walk_intro": "Si l’enfant va ensuite au milieu, le moment cinétique reste encore le même, car l’enfant et le tourniquet ne se poussent que l’un l’autre. Mais le moment d’inertie diminue.",
+        "walk": "Le moment cinétique divisé par le moment d’inertie, qui diminue avec la distance de l’enfant à l’axe : plus il est près de l’axe, plus cela tourne vite.",
+        "walk_numbers": "Après un saut tout droit à 2 m/s, c’est 0,22 tour par seconde. Avec l’enfant au milieu, c’est, dans le modèle, de nouveau 0,30 comme avant : le moment cinétique n’était pas perdu, l’enfant en portait une partie. Le tourniquet et l’enfant ont alors ensemble 93 J d’énergie de mouvement de plus. C’est le travail de l’enfant, qui doit se tirer vers l’intérieur.",
+        "to_platform": "La même chose avec votre propre corps :",
+        "energy_intro": "Le moment cinétique reste, l’énergie de mouvement non. Jusqu’à ce que l’enfant et le bord aillent à la même vitesse, ils frottent l’un contre l’autre.",
+        "energy": "La première partie dépend de l’écart entre la vitesse de l’enfant le long du bord et celle du bord lui-même ; elle est nulle si les deux sont égales. La seconde est l’énergie de la course vers l’axe, entièrement perdue.",
+        "energy_numbers": "À 2 m/s, 16 J sont perdus dans le sens de la rotation, 137 J tout droit et 234 J à contresens. Tout droit, l’axe reçoit un choc de 70 N·s : la quantité de mouvement de l’enfant ne reste pas dans le tourniquet, elle passe par l’axe dans le sol.",
+        "left_out": "Laissés de côté : le frottement du palier et l’air, qui arrêtent un vrai tourniquet avec le temps ; la taille de l’enfant, qui garde un peu d’inertie même au milieu ; les barres, avec lesquelles le tourniquet n’est plus un disque homogène ; et la question de savoir si un enfant pourrait se tenir à cette vitesse.",
+        "to_spinup": "Ce qui reste dans le frottement quand deux disques se rejoignent :"
+      },
+      "computed": {
+        "system": "Aucun pas de temps n’est nécessaire : le saut est une seule équation, et après chaque pas de l’enfant la même vaut de nouveau.",
+        "mean": "La nouvelle vitesse angulaire est une moyenne pondérée : celle du tourniquet et celle à laquelle l’enfant seul courrait autour de l’axe. Les poids sont les moments d’inertie. Elle se trouve donc toujours entre les deux.",
+        "solved": "Le navigateur refait ce calcul pour chaque image et tourne le disque de l’angle parcouru pendant ce temps. La vitesse à laquelle l’enfant va au milieu dans le dessin est notre choix et ne change pas la rotation qui en résulte."
+      },
+      "symbols": {
+        "I": "moment d’inertie du tourniquet",
+        "M": "masse du tourniquet",
+        "R": "rayon",
+        "omega0": "vitesse angulaire avant le saut",
+        "omega": "vitesse angulaire après le saut",
+        "m": "masse de l’enfant",
+        "u": "vitesse de l’enfant le long du bord, positive dans le sens de la rotation",
+        "L": "moment cinétique des deux ensemble",
+        "r": "distance de l’enfant à l’axe",
+        "omega_r": "vitesse angulaire avec l’enfant à la distance r",
+        "dE": "énergie de mouvement perdue",
+        "w": "vitesse de l’enfant vers l’axe",
+        "own": "vitesse angulaire à laquelle l’enfant seul courrait autour de l’axe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roundabout": {
+          "runner": {
+            "title": "Élan vers un tourniquet à l’arrêt : 0,80 rad/s",
+            "setting": "Un tourniquet à l’arrêt de 2 m de rayon et 300 kg·m², ici un disque de 150 kg ; un garçon de 50 kg court le long du bord à 4 m/s.",
+            "reads": "OpenStax, problème 61 : un garçon de 50 kg court tangentiellement au bord à 4,0 m/s et saute sur un tourniquet au repos de 300 kg·m². Solution : 0,80 rad/s.",
+            "why": "Vérifie la poussée du saut avec la solution imprimée. Cela fait 0,127 tour par seconde. Toléré : 10⁻⁹."
+          },
+          "middle": {
+            "title": "Un enfant va au milieu : 25,33 tours par minute",
+            "setting": "Trois enfants au bord, 20 tours par minute ; celui de 28 kg va au milieu. Les deux autres comptent avec le tourniquet, ensemble comme un disque de 210 kg. Le troisième saute à la vitesse du bord, 3,35 m/s, et ne change ainsi rien.",
+            "reads": "OpenStax, problème 63 : tourniquet de 100 kg et 1,60 m, enfants de 22, 28 et 33 kg. Solution : 340,48 kg·m² avant, 268,8 kg·m² après, 25,33 tours par minute.",
+            "why": "Vérifie le passage au milieu avec la solution imprimée. Toléré : 2·10⁻⁴, car elle a deux décimales."
+          },
+          "grab": {
+            "title": "S’agripper au bord : 0,366 au lieu de 0,5",
+            "setting": "Le tourniquet de la page à 0,5 tour par seconde ; l’enfant est debout près du bord et s’agrippe.",
+            "reads": "OpenStax, problème 62 : tourniquet de 120 kg et 1,80 m de rayon, 0,500 tour par seconde ; un enfant de 22,0 kg, d’abord au repos, saisit le bord extérieur. Exemple 11.9 : le moment d’inertie d’un disque avec un corps au bord est (m + M/2)·R².",
+            "why": "Vérifie combien freine un enfant sans élan. Toléré : 10⁻⁹.",
+            "step": "Le moment cinétique reste et le rayon se simplifie : 0,5 fois 60 sur (60 + 22). Le problème 62 n’a pas de solution imprimée dans le livre."
+          },
+          "straight": {
+            "title": "Tout droit : l’élan ne compte pas",
+            "setting": "Comme avant, mais l’enfant court exactement vers l’axe à 3 m/s.",
+            "reads": "OpenStax, 11.2 : si la quantité de mouvement passe par l’origine, le moment cinétique est nul parce que le bras de levier est nul. Avec cela, le tourniquet et l’enfant du problème 62.",
+            "why": "Vérifie que courir vers l’axe n’ajoute rien à la rotation : 0,366, comme en s’agrippant. Toléré : 10⁻⁹.",
+            "step": "Le moment cinétique de la course est nul. Reste celui du tourniquet, divisé par le même moment d’inertie qu’en s’agrippant."
+          },
+          "lost": {
+            "title": "Énergie perdue : 356 J",
+            "setting": "Comme dans l’exemple précédent : 0,5 tour par seconde, l’enfant court tout droit à 3 m/s.",
+            "reads": "OpenStax, College Physics, 10.6 : un disque heurte une tige qui tourne autour d’un clou et y reste collé. La force au clou, ici l’axe, n’a pas de bras de levier et le moment cinétique est conservé ; l’énergie de mouvement ne l’est pas, car le choc est inélastique.",
+            "why": "Vérifie la formule de la page avec les énergies avant et après, calculées séparément. Toléré : 10⁻⁹.",
+            "step": "Avant, 959 J dans la rotation et 99 J dans la course ; après, 702 J à 0,366 tour par seconde."
+          },
+          "axle": {
+            "title": "Le choc sur l’axe : 120 N·s",
+            "setting": "Le garçon du premier exemple : 50 kg, 4 m/s, un tourniquet à l’arrêt.",
+            "reads": "OpenStax, College Physics, 10.6 : un disque heurte une tige qui tourne autour d’un clou et y reste collé. La quantité de mouvement peut changer, car la force au clou, ici l’axe, peut avoir une composante dans la direction initiale. Solution du problème 61 : 0,80 rad/s.",
+            "why": "Vérifie quelle part de la quantité de mouvement du garçon passe dans l’axe et le sol. Toléré : 10⁻⁹.",
+            "step": "Avant, le garçon a 50 fois 4, soit 200 N·s. Ensuite, il avance avec le bord, 0,8 fois 2 font 1,6 m/s, soit 80 N·s. Le milieu du disque est au repos ; le reste est passé dans l’axe."
+          }
+        }
+      },
+      "symbols": {
+        "roundabout_omega": "vitesse angulaire après le saut",
+        "roundabout_omega0": "vitesse angulaire avant le saut",
+        "roundabout_f": "tours par seconde après le saut",
+        "roundabout_f0": "tours par seconde avant le saut",
+        "roundabout_M": "masse du tourniquet",
+        "roundabout_I": "moment d’inertie du tourniquet",
+        "roundabout_m": "masse de l’enfant",
+        "roundabout_R": "rayon",
+        "roundabout_v": "vitesse de l’enfant",
+        "roundabout_n": "tours par minute, l’enfant au milieu",
+        "roundabout_n0": "tours par minute, l’enfant au bord",
+        "roundabout_Irest": "moment d’inertie du tourniquet avec les deux enfants qui restent",
+        "roundabout_dE": "énergie de mouvement perdue",
+        "roundabout_J": "choc sur l’axe"
+      }
+    }
+  }
+}

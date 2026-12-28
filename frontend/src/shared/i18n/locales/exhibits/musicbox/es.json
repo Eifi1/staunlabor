@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "musicbox": {
+      "at": {
+        "drum": "En una caja de música gira un cilindro con pequeñas púas. Cada púa levanta la punta de una lengüeta de acero y la suelta: la lengüeta oscila y suena. Tras una vuelta, la melodía empieza de nuevo.",
+        "you": "Aquí pone usted mismo las púas. El cilindro tiene ocho pistas, una por nota, y 16 lugares alrededor. Active el sonido, gire más deprisa o más despacio y quite al peine sus lengüetas de repuesto."
+      },
+      "view_drum": "Un cilindro tumbado con púas y, debajo, un peine de lengüetas de acero, a la izquierda las largas para las notas graves, a la derecha las cortas para las agudas; una lengüeta pulsada se ilumina",
+      "notes": {
+        "n0": "do",
+        "n1": "re",
+        "n2": "mi",
+        "n3": "fa",
+        "n4": "sol",
+        "n5": "la",
+        "n6": "si",
+        "n7": "do′"
+      },
+      "play": {
+        "title": "Poner una melodía",
+        "hint": "Deje que la melodía suene una vez entera. Después ponga o quite púas en la cuadrícula, o vacíe el cilindro y empiece de nuevo.",
+        "caption": "El cilindro visto de frente: las púas bajan desde arriba y abajo cada una alcanza la punta de su lengüeta. La lengüeta está iluminada mientras oscila; la oscilación misma no se dibuja. La línea discontinua es la unión donde la melodía vuelve a empezar.",
+        "tune": "Melodía",
+        "sound_hint": "Cada púa suena al soltar su lengüeta, mientras gira el cilindro.",
+        "grid": "El cilindro desenrollado: ocho notas una al lado de otra, 16 lugares uno debajo de otro",
+        "place": "{{note}}, lugar {{place}}",
+        "grid_caption": "El cilindro desenrollado, con el comienzo de la melodía arriba. Punto: una púa. Anillo: una púa que alcanza su lengüeta cuando esta aún oscila.",
+        "clear": "Vaciar el cilindro",
+        "turn": "Una vuelta",
+        "turn_hint": "Lo que dura toda la melodía. Las notas llegan más deprisa o más despacio, su altura no cambia.",
+        "rest": "Reposo de una lengüeta",
+        "rest_hint": "Si la púa siguiente llega antes, la lengüeta aún oscila y la púa ahoga la nota.",
+        "spare": "Lengüetas de repuesto",
+        "spare_hint": "Si una nota vuelve demasiado pronto, el peine recibe para ella más lengüetas con el mismo tono.",
+        "pins": "Púas",
+        "pins_note": "en 128 lugares",
+        "teeth": "Lengüetas del peine",
+        "teeth_note": "al menos una para cada una de las ocho notas",
+        "step": "De lugar a lugar",
+        "step_note": "un dieciseisavo de la vuelta",
+        "soonest": "Regreso más corto",
+        "soonest_note": "entre dos púas de la misma nota",
+        "fly": "Freno de aire",
+        "fly_note": "retiene el cilindro con aire",
+        "tunes": {
+          "twinkle": "Estrellita",
+          "jacques": "Frère Jacques",
+          "scale": "Escala",
+          "roll": "Siempre la misma nota"
+        },
+        "status": {
+          "empty": "No hay ninguna púa en el cilindro: gira en silencio.",
+          "caught": "Púas que alcanzan su lengüeta cuando aún oscila: {{caught}} de {{pins}}. Allí se corta la nota anterior.",
+          "spare": "Lengüetas de repuesto en el peine: {{spare}}. Así ninguna púa alcanza una lengüeta que aún oscila.",
+          "clean": "Basta una lengüeta por nota: ninguna púa alcanza una que aún oscila."
+        }
+      },
+      "model": {
+        "when_intro": "El cilindro gira de manera uniforme. Así, un lugar en su contorno se convierte en un tiempo.",
+        "when": "A la púa del lugar m, contado desde el comienzo de la melodía, le toca tras m dieciseisavos de vuelta. Con 15 s hay 0,94 s entre dos lugares.",
+        "which_intro": "El lugar a lo largo del cilindro decide qué lengüeta alcanza la púa. Una lengüeta es una tira de acero sujeta por un extremo, y su longitud da la nota.",
+        "which": "La frecuencia de la oscilación más lenta de una lengüeta. La longitud está al cuadrado bajo la raya: para subir una octava basta con acortar la lengüeta un 29 %.",
+        "which_numbers": "En acero de 0,5 mm de grosor, la lengüeta del do grave (523,3 Hz) mide 27,9 mm, la del do agudo (1046,5 Hz) 19,7 mm.",
+        "weights": "En las cajas de música reales, las lengüetas graves llevan debajo un peso que baja su tono. Sin esos pesos, el peine de un mecanismo actual de 18 lengüetas tendría que ser alrededor de un 40 % más largo, dice el ingeniero Bill Hammack, que desmontó uno.",
+        "brake": "Para que el muelle no se descargue de golpe, el cilindro mueve mediante engranajes un pequeño freno de aire. En el mecanismo de Hammack da 869 vueltas mientras el cilindro da una. Cuanto más rápido va, más lo frena el aire. Con 15 s por vuelta son 3478 vueltas por minuto."
+      },
+      "computed": {
+        "pitch_intro": "El peine de la página toca una escala mayor de do a do, afinada como un piano.",
+        "pitch": "Doce pasos iguales forman una octava, es decir, el doble. El do grave está tres semitonos por encima del la de afinación, el agudo quince.",
+        "share_intro": "Dos púas solo pueden pulsar la misma lengüeta si entre ellas pasa el tiempo de reposo. Eso vale también a través de la unión.",
+        "share": "a es la distancia entre las dos púas en lugares, medida por el camino más corto alrededor del cilindro.",
+        "search": "Para cada nota, el cálculo intenta repartir todas las púas en una lengüeta, luego en dos, y así hasta que sale. El resultado es el menor número posible de lengüetas.",
+        "chosen": "Hemos elegido los 16 lugares, las ocho notas y el grosor de las lengüetas, y que todas necesiten el mismo reposo. El reposo de 1 s del comienzo es la regla práctica de un vendedor para mecanismos de 18 lengüetas.",
+        "left_out": "No se incluyen: los pesos bajo las lengüetas, los apagadores que detienen una lengüeta antes de la púa siguiente, el tiempo que una púa tarda en levantarla, el muelle que se va aflojando y la caja, que es la que da volumen al peine. En realidad, las lengüetas graves suenan más tiempo que las agudas.",
+        "sound": "Se oye para cada lengüeta un tono puro con un armónico débil y breve; lo rápido que se apaga sigue el tiempo de reposo y lo hemos elegido. Una púa real, además, rasca en una lengüeta que oscila. El sonido está apagado hasta que usted lo active; no se guarda ni se envía nada."
+      },
+      "sweet": {
+        "answer": "Como lugares. A lo largo del cilindro está qué nota suena; alrededor, cuándo suena. El cilindro es una partitura enrollada, y el peine la lee línea tras línea.",
+        "places": "Cada uno de los 128 lugares tiene una púa o ninguna. Eso da 2 elevado a 128 cilindros distintos, un número de 39 cifras.",
+        "spare": "La melodía decide también el peine. En «Estrellita», seis notas vienen dos veces seguidas. Con 15 s por vuelta solo hay 0,94 s entre ellas, y una única lengüeta aún oscilaría. Por eso cada una de esas notas recibe una segunda lengüeta. Si el cilindro tarda 16 s o más en dar una vuelta, bastan ocho. La Encyclopædia Britannica de 1911 habla de tres o cuatro lengüetas por cada tono.",
+        "speed": "Si el cilindro gira el doble de rápido, la melodía acaba en la mitad de tiempo, pero ninguna nota sube. La altura está en el peine, no en el cilindro.",
+        "shift": "En un cilindro caben varias melodías si tras cada vuelta se desplaza un poquito de lado: entonces son otras púas las que alcanzan las lengüetas. La Britannica habla de hasta 36 piezas.",
+        "vinyl": "Un disco guarda el sonido mismo en lugar de las notas. Si gira más deprisa, las notas también suben:",
+        "ruler": "Por qué lo más corto suena más agudo lo muestra una regla:",
+        "fork": "Y dos lengüetas así que oscilan una contra otra son un diapasón:"
+      },
+      "symbols": {
+        "t": "tiempo desde el comienzo de la melodía hasta la púa",
+        "m": "lugar de la púa, contado desde 0",
+        "T": "duración de una vuelta",
+        "f": "frecuencia, oscilaciones por segundo",
+        "d": "grosor de la lengüeta",
+        "L": "longitud de la lengüeta",
+        "E": "módulo de Young, la rigidez del acero",
+        "rho": "densidad del acero",
+        "k": "semitonos por encima del la de afinación",
+        "a": "distancia entre dos púas de la misma nota, en lugares",
+        "r": "tiempo de reposo de una lengüeta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "musicbox": {
+          "fly": {
+            "title": "El freno de aire: 3600 vueltas por minuto",
+            "setting": "El cilindro da una vuelta en 14,5 s.",
+            "reads": "Bill Hammack cuenta los dientes de un mecanismo: la rueda del muelle gira más o menos una vez y media por minuto, el cilindro 2,75 veces más rápido, el freno otras 5,75 · 6,3 · 24 veces más rápido.",
+            "why": "Comprueba los engranajes del cilindro al freno de aire. Hammack redondea a 3600; por eso se admite un 0,5 %."
+          },
+          "high_c": {
+            "title": "El do agudo: 1046,502 Hz",
+            "setting": "La escala; se mide su nota más alta.",
+            "reads": "Wikipedia da esta frecuencia para la tecla 64 del piano, C6.",
+            "why": "Comprueba la afinación del peine."
+          },
+          "octave": {
+            "title": "Una octava más arriba: un 29 % más corta",
+            "setting": "La escala; se comparan las lengüetas de los dos do.",
+            "reads": "Según Wikipedia, la longitud de la viga empotrada está al cuadrado bajo la raya.",
+            "why": "Comprueba las longitudes de las lengüetas.",
+            "step": "El doble de frecuencia pide la mitad del cuadrado de la longitud, es decir, la longitud dividida por √2: 0,7071 veces."
+          },
+          "slow": {
+            "title": "17 s por vuelta: basta una lengüeta",
+            "setting": "«Estrellita», el cilindro da una vuelta en 17 s.",
+            "reads": "Un vendedor aconseja preparar la melodía para 17 s y pide una segunda lengüeta cuando una nota vuelve en menos de un segundo, más o menos.",
+            "why": "Comprueba cuándo una melodía se las arregla sin lengüetas de repuesto.",
+            "step": "Seis notas vienen dos veces seguidas, a un lugar de distancia. Un lugar dura 17 s / 16 = 1,0625 s, un poco más que el reposo de 1 s."
+          },
+          "spare": {
+            "title": "15 s por vuelta: seis lengüetas de repuesto",
+            "setting": "«Estrellita», el cilindro da una vuelta en 15 s.",
+            "reads": "El mismo vendedor da de 14 a 18 s por vuelta y de 4 a 10 lengüetas duplicadas en la mayoría de los peines.",
+            "why": "Comprueba cuántas lengüetas pide la melodía.",
+            "step": "Un lugar dura 0,9375 s, dos duran 1,875 s. Solo los vecinos inmediatos están demasiado cerca. Do, re, mi, fa, sol y la tienen una pareja así cada uno, y para una pareja basta una segunda lengüeta."
+          },
+          "four": {
+            "title": "Una nota en cada lugar: cuatro lengüetas",
+            "setting": "Siempre la misma nota, el cilindro da una vuelta en 8 s, el reposo es de 1,5 s.",
+            "reads": "La Encyclopædia Britannica de 1911 da tres o cuatro lengüetas por cada tono.",
+            "why": "Comprueba el menor número de lengüetas en el caso más denso de la página.",
+            "step": "Un lugar dura 0,5 s, así que a la misma lengüeta solo puede volver a tocarle tras tres lugares. En 16 lugares atiende como mucho cinco púas. Por eso 16 púas necesitan cuatro lengüetas."
+          }
+        }
+      },
+      "symbols": {
+        "musicbox_T": "duración de una vuelta del cilindro",
+        "musicbox_r": "tiempo de reposo de una lengüeta",
+        "musicbox_s": "tiempo de lugar a lugar",
+        "musicbox_n": "vueltas del freno de aire por minuto",
+        "musicbox_f": "frecuencia, oscilaciones por segundo",
+        "musicbox_k": "número de la tecla del piano, 64 para el do agudo",
+        "musicbox_L": "longitud de la lengüeta"
+      }
+    }
+  }
+}

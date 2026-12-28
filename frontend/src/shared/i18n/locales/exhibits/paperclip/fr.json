@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "paperclip": {
+      "at": {
+        "clip": "Un trombone déplié se laisse plier dans un sens puis dans l’autre. Longtemps, il ne se passe rien. Puis il casse, sans qu’on l’ait plié plus fort qu’avant.",
+        "page": "Ici, un bout de fil est tenu dans un support et on le plie. Ses couches les plus extérieures sont en couleur à l’endroit du pli : l’une est étirée, l’autre comprimée, et si l’on plie des deux côtés, elles échangent leurs rôles à chaque pli. La barre du dessous montre quelle part de la vie du fil est consommée. Chaque pli en prend sa tranche."
+      },
+      "view_scene": "Un fil tenu dans un support est plié dans un sens puis dans l’autre ; dessous, une barre avec la vie consommée",
+      "view_chart": "Diagramme : combien de plis l’acier supporte selon la déformation, avec 31 barreaux mesurés et votre fil",
+      "view_trick": "Barres : les plis jusqu’à la rupture à 90, 60, 45, 30 et 20 degrés",
+      "scene": {
+        "bends": "Pli {{value}}",
+        "strain": "La déformation oscille de ±{{value}} %",
+        "used": "Vie consommée : {{value}} %"
+      },
+      "chart": {
+        "bends": "Plis jusqu’à la rupture",
+        "strain": "Déformation, ±",
+        "bars": "31 barreaux d’acier mesurés",
+        "formula": "Formule",
+        "wire": "Votre fil"
+      },
+      "play": {
+        "title": "Pliez jusqu’à ce que le fil casse",
+        "hint": "Lancez, ou pliez une fois à la fois. Pliez ensuite deux fois moins loin et comparez.",
+        "caption": "En pointillé : jusqu’où l’on plie. Les petites fissures ne sont pas dessinées, seulement la rupture.",
+        "batch": "Comme ce fil dure longtemps, chaque mouvement dessiné représente {{times}} plis.",
+        "chart_caption": "Plus la déformation est petite, plus l’acier dure. Chaque pas vers la droite, c’est cent fois plus ; chaque pas vers le haut, dix fois plus.",
+        "bend_once": "Plier une fois",
+        "bend_many": "Plier {{times}} fois",
+        "sides": "On plie",
+        "both": "des deux côtés",
+        "one": "d’un côté, puis retour",
+        "angle": "Angle",
+        "angle_hint": "De combien le fil est plié à partir de la ligne droite. Vous pouvez aussi changer l’angle entre deux plis.",
+        "wire": "Épaisseur du fil",
+        "wire_hint": "Pour le même arc, un fil mince est moins étiré à l’extérieur.",
+        "length": "Longueur de la zone pliée",
+        "length_hint": "Le pli se répartit sur cette longueur. Courte veut dire : une cassure nette.",
+        "tiles": {
+          "strain": "La déformation de la couche extérieure oscille de ±",
+          "plastic": "Dont il reste, sans retour élastique",
+          "share": "Un pli consomme",
+          "bends": "Casse au pli"
+        },
+        "status": {
+          "ready": "Le fil est neuf. Plié ainsi, il casse dans ce modèle au pli {{total}}.",
+          "going": "Après le pli {{bends}}, {{used}} % de sa vie est consommée. À ce rythme, plis restants jusqu’à la rupture : {{left}}.",
+          "broken": "Cassé au pli {{bends}}. À lui seul, aucun n’était de trop."
+        }
+      },
+      "model": {
+        "tired": "Le métal est fait de cristaux où des couches d’atomes peuvent glisser les unes sur les autres. C’est ce qui arrive quand on plie, et c’est pourquoi le fil reste tordu. Quand on le replie, elles glissent en sens inverse, mais tout ne revient pas à sa place. À chaque fois, les traces s’accumulent dans des bandes étroites. De minuscules fissures y naissent, et chaque nouveau pli les fait grandir un peu. C’est cela, la fatigue du métal. Le repos n’y change rien.",
+        "link_raft": "Comment des couches d’atomes glissent les unes sur les autres, un radeau de bulles de savon le montre :",
+        "outside": "Ce qu’un pli coûte au fil se lit sur sa couche la plus extérieure. À l’extérieur de l’arc, elle est étirée ; à l’intérieur, comprimée. Si l’on plie de l’autre côté, c’est l’inverse.",
+        "strain": "Plus le fil est épais, plus la rotation est ample et plus la zone pliée est courte, plus la déformation est grande. Pour le fil du début, elle alterne entre 13,1 % de plus et 13,1 % de moins en longueur.",
+        "bars": "Combien de fois un acier le supporte, il faut le mesurer. Les valeurs sont de S. Keshevan, université de Waterloo, 1967. Il a étiré et comprimé 31 barreaux d’acier doux jusqu’à la rupture. Le plus déformé a tenu 5 inversions, le moins déformé 16 millions.",
+        "life": "Cette formule de Basquin, Coffin et Manson passe par les points mesurés. La première partie est la déformation qui revient, la seconde celle qui reste. Pour le fil du début, 98 % est de celle qui reste.",
+        "adding": "Si un fil supporte 20 plis égaux, chacun consomme un vingtième de sa vie. La règle de Palmgren et Miner est aussi simple que cela, et elle additionne aussi les grands et les petits plis. Après dix plis de 90°, 46,6 % est parti. À partir de là, le fil casse au 11e pli de plus à 90°, ou au 36e à 45°.",
+        "sum": "Chaque pli apporte un divisé par le nombre de plis de son genre que le fil supporterait. Quand la somme atteint 1, il casse. Le tout premier part du fil droit : il est deux fois moins ample et consomme 1,5 % au lieu de 5,0 %.",
+        "debate": "Tous les spécialistes n’appellent pas cela de la fatigue. Deux experts en défaillances ont examiné des trombones pliés jusqu’à la rupture et ont décrit en 2024 un métal écroui et une rupture ductile par surcharge, non une rupture par fatigue. Avec des plis si peu nombreux et si forts, on est à la limite de ce que le mot veut dire."
+      },
+      "computed": {
+        "data": "Les quatre nombres de la formule ont été ajustés par l’université de Waterloo sur les barreaux de Keshevan : 0,00428 et −0,1235 pour la partie qui revient, 0,729 et −0,5814 pour celle qui reste. L’acier s’appelle SAE 1015 et contient 0,14 % de carbone.",
+        "bisect": "La formule dit à quelle déformation l’acier casse après n plis. On cherche l’inverse. Pour cela, l’ordinateur coupe sans cesse un intervalle en deux jusqu’à ce que n soit fixé. Un pli est ici le chemin d’un bout à l’autre. Un aller et retour en fait donc deux.",
+        "assumed": "On a supposé un fil de 1 mm, une zone pliée de 6 mm et 90°. Le fil d’un trombone est étiré à froid et plus dur que les barreaux, et la netteté du pli dépend des doigts. Votre trombone peut donc casser plus tôt ou plus tard que ne le dit la page.",
+        "scatter": "Des barreaux semblables ne cassent pas non plus de la même façon. 29 des 31 ont tenu entre la moitié et le double de ce que dit la formule. Deux d’entre eux, à la même déformation de 1,25 %, ont cassé après 1010 et après 3300 inversions. Le moins déformé a tenu environ sept fois plus longtemps que calculé.",
+        "left_out": "Non calculé : que le fil durcit et chauffe quand on le plie ; qu’il s’aplatit dans un pli net ; qu’en pliant d’un seul côté, chaque couche est toujours étirée ou toujours comprimée, car on le calcule comme un pli des deux côtés avec la même oscillation ; si les grands plis viennent avant les petits, ce qui compte en réalité ; où la fissure commence et à quelle vitesse elle grandit."
+      },
+      "sweet": {
+        "trick": "Dans ce modèle, rien n’annonce la rupture : le vingtième pli ressemble au deuxième et consomme exactement autant. Le vingt et unième n’est de trop que parce que vingt autres l’ont précédé.",
+        "caption": "Plis jusqu’à la rupture, dans ce modèle, selon l’angle. Le fil a 1 mm d’épaisseur et est plié des deux côtés sur une longueur de 6 mm.",
+        "small": "Si l’on plie trois fois moins loin, on obtient presque sept fois plus de plis. Les petits plis font bien moins de mal, mais ils comptent aussi. Le fil le plus mince, plié le plus doucement possible, casse dans le modèle après environ 730 000 plis. Pourtant, près des trois quarts de sa déformation reviennent à chaque fois.",
+        "axles": "August Wöhler l’a étudié méthodiquement sur des essieux de chemin de fer au XIXe siècle, car un essieu chargé plie un peu dans un sens puis dans l’autre à chaque tour. Les diagrammes comme celui de cette page s’appellent courbes de Wöhler. Pour certains aciers, on suppose une limite au-dessous de laquelle ils ne se fatiguent jamais. Son existence réelle est discutée. La formule d’ici n’en a pas.",
+        "comet": "En 1954, deux avions de ligne Comet se sont disloqués en vol. À chaque vol, une cabine est gonflée une fois, puis relâchée. Dans un réservoir d’eau, on a répété cela sur un troisième fuselage jusqu’à ce qu’il éclate après 3057 vols, 1221 réels et 1836 simulés. La fissure est partie d’un trou de boulon près d’une trappe."
+      },
+      "symbols": {
+        "eps": "moitié de l’oscillation de la déformation dans la couche extérieure",
+        "d": "épaisseur du fil",
+        "dphi": "rotation lors d’un pli, en radians",
+        "L": "longueur de la zone pliée",
+        "n": "plis jusqu’à la rupture",
+        "epsE": "déformation qui revient pour n = 1, ici 0,00428",
+        "b": "exposant de la partie qui revient, ici −0,1235",
+        "epsF": "déformation qui reste pour n = 1, ici 0,729",
+        "c": "exposant de la partie qui reste, ici −0,5814",
+        "D": "part consommée de la vie",
+        "ni": "plis jusqu’à la rupture si tous étaient comme le premier, comme le deuxième, etc."
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperclip": {
+          "twenty": {
+            "title": "À ±13,07 % de déformation, l’acier tient 20 plis",
+            "setting": "Le fil du début après 20 plis ; sa déformation est de ±13,09 %.",
+            "reads": "Les plis jusqu’à la rupture à la déformation du tableau. Le fil ci-dessus est presque à bout après 20 plis.",
+            "why": "Vérifie la formule là où se trouve le trombone, avec le tableau de l’université de Waterloo."
+          },
+          "long": {
+            "title": "À ±0,155 % de déformation, c’est 200 000",
+            "setting": "Fil de 0,5 mm, zone pliée de 20 mm, 14° d’un côté, puis retour ; cela donne ±0,153 %.",
+            "reads": "Les plis jusqu’à la rupture à la déformation du tableau. Le fil ci-dessus est un peu moins déformé, il dure donc un peu plus longtemps.",
+            "why": "Vérifie l’autre bout de la courbe, où domine la partie qui revient. Le tableau arrondit la déformation à trois chiffres, d’où la tolérance."
+          },
+          "scatter": {
+            "title": "29 barreaux sur 31 sont à un facteur deux près",
+            "setting": "Les 31 barreaux mesurés, les points du diagramme.",
+            "reads": "Combien de barreaux ont tenu au moins la moitié et au plus le double de ce que dit la formule.",
+            "why": "Vérifie jusqu’où l’on peut se fier à la formule : environ au double ou à la moitié.",
+            "step": "La source donne les mesures et la formule, non la dispersion. On compte ici pour combien de barreaux la déformation mesurée se trouve entre les valeurs de la formule pour le double et pour la moitié du nombre."
+          },
+          "strain": {
+            "title": "Déformation de la couche extérieure : ±13,09 %",
+            "setting": "Fil de 1 mm, zone pliée de 6 mm, 90° des deux côtés.",
+            "reads": "La déformation ; la page affiche 13,1 %.",
+            "why": "Vérifie la géométrie : la moitié de l’épaisseur divisée par le rayon de l’arc, ici 3,8 mm."
+          },
+          "sum": {
+            "title": "Dix plis consomment 46,6 %",
+            "setting": "Le fil du début après dix plis.",
+            "reads": "La vie consommée, dans la ligne d’état et sous la barre.",
+            "why": "Vérifie l’addition, et que le premier pli est deux fois moins ample que les autres.",
+            "step": "La règle et la formule sont dans les sources, pas l’exemple. Le premier pli couvre 90°, neuf autres 180°. Leurs nombres n₁ = 67,6 et n₂ = 19,9 sont trouvés ici par la méthode de Newton, sur la page en coupant en deux."
+          },
+          "one_side": {
+            "title": "D’un côté, puis retour : casse au pli 68",
+            "setting": "Fil de 1 mm, zone pliée de 6 mm, 90° d’un côté, puis de nouveau droit.",
+            "reads": "Le pli auquel le fil casse.",
+            "why": "Vérifie que c’est l’ampleur du mouvement qui compte, non le plus grand angle. Deux fois moins ample tient plus de trois fois plus longtemps.",
+            "step": "Chaque pli couvre 90° au lieu de 180°, la déformation est donc deux fois plus petite. De la formule, la méthode de Newton tire n = 67,6, et le fil est cassé au nombre entier suivant."
+          }
+        }
+      },
+      "symbols": {
+        "paperclip_eps": "moitié de l’oscillation de la déformation dans la couche extérieure",
+        "paperclip_n": "plis jusqu’à la rupture selon la formule",
+        "paperclip_d": "épaisseur du fil",
+        "paperclip_L": "longueur de la zone pliée",
+        "paperclip_nbar": "inversions mesurées jusqu’à la rupture",
+        "paperclip_R": "rayon de l’arc",
+        "paperclip_D": "part consommée de la vie",
+        "paperclip_n1": "plis jusqu’à la rupture si tous étaient comme le premier",
+        "paperclip_n2": "plis jusqu’à la rupture si tous étaient comme les suivants"
+      }
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "randomparking": {
+      "view_street": "Egy utca felülről, legfeljebb négy sorban, a szélén parkoló autókkal és a köztük lévő résekkel",
+      "view_gaps": "Az összes rés oszlopként, elöl a leghosszabb, mellettük egy autó hossza",
+      "view_filling": "Egy hosszú utca mekkora része foglalt, ahogy egyre több autó érkezik",
+      "at": {
+        "street": "Az út szélén nincsenek felfestett helyek. Minden autó véletlen helyre érkezik. Ha ott elfér, örökre ott marad. Ha nem, továbbhajt, és nem jön vissza.",
+        "compare": "Egyszer csak nem fér be több autó, pedig az utcából még sok szabad. Hasonlítsa össze szorosan felzárkózó autókkal és felfestett helyekkel."
+      },
+      "street": {
+        "caption": "Az utca a következő sorban folytatódik, mint a szöveg. Színes háttérrel: rések, ahová még befér egy autó. Amíg az utca nincs tele, a legutóbb érkezett autónak saját színe van."
+      },
+      "gaps": {
+        "open": "rés, ahová befér egy autó",
+        "short": "túl rövid rés",
+        "car": "egy autó hossza",
+        "axis": "rések, elöl a leghosszabb",
+        "caption": "Bal oldalt autóhosszban. A két autóhossznál nagyobb rések felül le vannak vágva. Ahol az autók összeérnek, nincsenek oszlopok."
+      },
+      "filling": {
+        "axis": "érkező autók autóhosszanként",
+        "percent": "{{value}}%",
+        "caption": "Vonástól vonásig tízszer annyi autó. Szaggatottan: átlagosan ennyire telik meg végül egy hosszú utca."
+      },
+      "play": {
+        "title": "Parkolás, amíg csak lehet",
+        "hint": "Engedje jönni az autókat, vagy sorsoljon új utcát. Megtelik-e valamelyik egészen?",
+        "again": "Új utca",
+        "way": "Hogyan parkolnak az autók",
+        "way_random": "Véletlenül",
+        "way_close": "Szorosan",
+        "way_bays": "Helyekre",
+        "street": "Utca, autóhosszban",
+        "street_hint": "Minden autó egyforma hosszú.",
+        "bay": "Parkolóhely, autóhosszban",
+        "bay_hint": "1-nél a hely pontosan olyan hosszú, mint az autó.",
+        "cars_tile": "Parkoló autók",
+        "average_tile": "Autók átlagosan, véletlen parkolással",
+        "longest_tile": "Leghosszabb rés, autóhosszban",
+        "away_tile": "Hiába keresett",
+        "status": {
+          "empty": "Az utca üres.",
+          "so": "Autók: {{cars}}. Foglalt: {{covered}}%.",
+          "looking": "Hiába keresett: {{away}}. Rések, ahová még befér egy autó: {{open}}.",
+          "full": "Hiába keresett: {{away}}. Most már egy sem fér be, mert a leghosszabb rés {{gap}} autóhossz.",
+          "close": "Minden autó szorosan felzárkózik az utolsóhoz.",
+          "close_full": "Ennél telibb nem lehet. Csakhogy középről egyik sem tudna kiállni.",
+          "bays": "Szabad helyek: {{open}}.",
+          "bays_full": "Minden hely foglalt. Véletlen parkolással átlagosan {{average}} autó lenne."
+        }
+      },
+      "sweet": {
+        "answer": "Körülbelül háromnegyede annak, ami lökhárító a lökhárítóhoz elférne. 40 autóhosszon ebben a modellben átlagosan 29,7 autó áll, tíz utcából kilencben 28–31. Az utca negyede szabad marad, de feldarabolva: minden rés rövidebb egy autónál. Egyik autó sem húzódik odébb, ezért a hely nem vonható össze.",
+        "slow": "Eleinte gyorsan megy. Amikor autóhosszanként egy autó érkezett, egy hosszú utca átlagosan már 47,1%-ban foglalt, tíz után 71,6%-ban, száz után 74,4%-ban. Az utolsó rések alig hosszabbak egy autónál, és szinte senki sem talál rájuk. Mire 40 autóhossz megtelik, az esetek felében mintegy 700 vagy még több autó keresett hiába.",
+        "bays": "Megéri helyeket felfesteni? Ebben a modellben igen, hosszú utcán, amíg egy hely legfeljebb körülbelül 1,34 autóhossz. A hosszabb helyek több teret pazarolnak, mint a véletlen. Rövid utcán azon múlik, hány egész hely fér el: 10 autóhosszon 7 darab 1,3-es hely, véletlenszerűen parkolva viszont átlagosan 7,2 autó.",
+        "london": "A valódi utcák mások. Londonban {{gaps}} rést mértek meg parkoló autók között, átlagosan {{width}} cm széleset. Az egyszerű véletlen modell nem illett rájuk: abban a legkisebb rések a leggyakoribbak, Londonban viszont a nagyon kicsik ritkák voltak. Hiszen senki sem parkol vakon, és a manőverezéshez hely kell.",
+        "molecules": "Az elképzelés jobban illik olyan részecskékre, amelyek egy felületnek ütköznek és ott megtapadnak, például fehérjékre. A legegyszerűbb modellben ők sem húzódnak odébb. Felületre hulló kerek korongoknál már {{discs}}%-nál vége."
+      },
+      "model": {
+        "intro": "A modell Rényi Alfréd magyar matematikustól származik (1958). Minden autó egyforma hosszú, és az út szélén minden hely egyformán valószínű. Aki hozzáérne egy parkoló autóhoz, továbbhajt.",
+        "average": "Átlagosan ennyi autó áll végül egy L autóhosszú utcában. Egy nagyon hosszú utca foglalt része, m, 0,7476. Rövid utcában valamivel kevesebb: 40 autóhossznál 74,1%.",
+        "late": "Ennyi hiányzik még, amikor autóhosszanként a autó érkezett. Nagy a esetén érvényes: tízszer annyi autó után a hiány tizede marad.",
+        "left_out": "Kimaradt, hogy az autók különböző hosszúak, hogy a beálláshoz az autó hosszánál több hely kell, hogy a vezetők jó helyet keresnek, és hogy az autók el is mennek.",
+        "packing_link": "Az elcsúszni képes golyók sokkal szorosabban rendeződnek:",
+        "parking_link": "Mennyi hely kell valójában a beálláshoz:",
+        "poissonrain_link": "A véletlen ott sem oszt el egyenletesen:"
+      },
+      "computed": {
+        "draws": "Az oldal nem próbál ki egyik helyet a másik után, mert a vége felé gyakran több száz próba volna hiábavaló. A helyet rögtön a még lehetségesek közül sorsolja. Azt is kisorsolja, hány autó érkezett előtte hiába. Így ugyanolyan valószínűségű utcák adódnak. Az első utca száma 1958, Rényi dolgozatának éve. 28 autójával az átlag alatt van.",
+        "filling": "Átlagosan ennyire van tele egy hosszú utca, amikor autóhosszanként a autó érkezett. Egyre nagyobb a esetén ebből m, a Rényi-állandó lesz. Az oldal 200 lépésben számolja ki.",
+        "others": "Szorosan: minden autó az utolsóig gurul. A felfestett helyeken minden autó a helye közepén áll, és a helyek véletlen sorrendben telnek meg. Mindkettő az oldal saját összehasonlítása, nem mérés.",
+        "sources": "Magát Rényi dolgozatát nem olvastuk. Képletei a MathWorldben, a Wikipédiában és Julian Talbot és mások áttekintésében (1999) állnak. A londoni adatok S. Rawaltól és G. J. Rodgerstől (2005) valók, itt A. Y. Abul-Magd és M. Girardi cikkei nyomán."
+      },
+      "symbols": {
+        "M": "autók végül, átlagosan",
+        "L": "az utca hossza autóhosszban",
+        "m": "Rényi-állandó, 0,7476: egy nagyon hosszú utca foglalt része végül",
+        "theta": "foglalt rész, miután autóhosszanként a autó érkezett",
+        "a": "autóhosszanként érkezett autók",
+        "f": "belső integrál: azt méri, milyen gyorsan rövidülnek a rések",
+        "u": "addig autóhosszanként érkezett autók",
+        "v": "a 0-tól u-ig vett összeg változója"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomparking": {
+          "limit": {
+            "title": "Hosszú utca: 74,76% foglalt",
+            "setting": "Nincs mit beállítani: a szám végtelen hosszú utcára érvényes.",
+            "reads": "Az integrál, ahogy a forrásban áll.",
+            "why": "Az oldal számítását a Rényi-állandón ellenőrzi. A forrás 0,7475979-et ad."
+          },
+          "average": {
+            "title": "40 autóhossz: átlagosan 29,65 autó",
+            "setting": "40 autóhossz, véletlen parkolás.",
+            "reads": "A Rényi-állandó szorozva 41-gyel, mínusz 1.",
+            "why": "A kisorsolt utcákat az átlaggal veti össze. 1000 utcát számol meg, ezért marad egy kis eltérés."
+          },
+          "late": {
+            "title": "Autóhosszanként 100 autó után 0,32% hiányzik",
+            "setting": "Nincs mit beállítani: a szám „A trükk” alatti görbéhez tartozik.",
+            "reads": "A késői időkre érvényes képlet, a = 100 mellett.",
+            "why": "Azt ellenőrzi, milyen lassan telnek meg az utolsó rések."
+          },
+          "three": {
+            "title": "Három autóhossz: mindig két autó",
+            "setting": "3 autóhossz, véletlen parkolás.",
+            "reads": "1 plusz 2/2-szer az átlagok integrálja 0-tól 2-ig.",
+            "why": "A kisorsolt utcákat véletlen nélküli esetben ellenőrzi. Harmadik autó csak akkor férne el, ha az első hajszálpontosan állna.",
+            "step": "Egy autóhossz alatt egy autó sem fér el, 1 és 2 között pontosan egy. Az átlagok integrálja 0-tól 2-ig tehát 1. A forrás szabálya szerint 1 + 2/2 · 1 = 2."
+          },
+          "four": {
+            "title": "Négy autóhossz: átlagosan 2,74 autó",
+            "setting": "4 autóhossz, véletlen parkolás.",
+            "reads": "1 plusz 2/3-szor az átlagok integrálja 0-tól 3-ig.",
+            "why": "A kisorsolt utcákat ott ellenőrzi, ahol a véletlen dönt két és három autó között. 1000 utcát számol meg.",
+            "step": "2 és 3 autóhossz között a forrás szabálya 3 − 2/(x − 1)-et ad. Ennek integrálja 3 − 2 ln 2, és 0-tól 2-ig még 1 adódik hozzá. Összesen: 1 + 2/3 · (4 − 1,386) = 2,742."
+          }
+        }
+      },
+      "symbols": {
+        "randomparking_m": "egy végtelen hosszú utca foglalt része végül",
+        "randomparking_f": "belső integrál",
+        "randomparking_x": "autóhosszanként érkezett autók",
+        "randomparking_y": "a 0-tól x-ig vett összeg változója",
+        "randomparking_M": "autók végül, átlagosan",
+        "randomparking_L": "az utca hossza autóhosszban",
+        "randomparking_theta": "foglalt rész, miután autóhosszanként a autó érkezett",
+        "randomparking_a": "autóhosszanként érkezett autók",
+        "randomparking_gamma": "Euler-állandó, 0,5772",
+        "randomparking_ln": "2 természetes logaritmusa, 0,693"
+      }
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "fallingapple": {
+      "at": {
+        "apple": "Egy alma lóg az ágon, és valaki labdával célba veszi. Pontosan abban a pillanatban, amikor a labda elhagyja a kezet, az alma leválik és leesik.",
+        "act": "Dobjon, egyenesen az almára célozva, majd változtassa meg a sebességet. Azután engedje el az almát túl későn vagy egyáltalán ne, és kapcsolja be a levegőt.",
+        "known": "A fizikában a feladatot többnyire „a majom és a vadász” néven ismerik. Előadótermekben egy golyó légpuskából repül egy célpont felé, amelyet elektromágnes tart, és a lövés pillanatában elenged."
+      },
+      "view_scene": "A dobás oldalról, a célvonallal, a labdával és az almával",
+      "view_apple": "Ugyanaz a dobás, ahogy a hulló alma látja",
+      "view_trick": "Mennyivel az alma fölött megy el a labda, a sebességtől függően",
+      "trick": {
+        "axis": "Ennyi méterrel megy el a labda az alma fölött",
+        "speed": "a dobás sebessége, km/h",
+        "once": "rögtön esik, levegő nélkül",
+        "air": "rögtön esik, levegővel",
+        "late": "{{late}} s késéssel esik",
+        "stays": "az ágon marad",
+        "caption": "Egyenesen az almára célozva, onnan, ahonnan az oldal indul. A nulla azt jelenti: közép a középre; nulla alatt a labda túl alacsonyan megy el."
+      },
+      "play": {
+        "title": "Dobni és eltalálni",
+        "hint": "A „Dobás” indítja a dobást. A csúszkák minden változtatása visszateszi a labdát és az almát.",
+        "launch": "Dobás",
+        "caption": "Szaggatva: a célvonal. A két függőleges vonal azt mutatja, mennyit esett a labda a célvonal alá és az alma az ág alá. A pontok 0,1 s-onként követik egymást. Minden méretarányos, csak a labda és az alma nagyobb a valóságosnál; a fa a pálya mögött áll.",
+        "caption_apple": "Így látja az alma: ő a helyén marad, a labda pedig közeledik felé. Szaggatva: a célvonal.",
+        "apple": "Az alma",
+        "apples": {
+          "falls": "leesik",
+          "stays": "az ágon marad"
+        },
+        "air": "Levegő",
+        "airs": {
+          "without": "nélkül",
+          "with": "levegővel"
+        },
+        "above_m": "Ennyivel az alma fölé célozni",
+        "above_m_hint": "0: egyenesen az almára",
+        "speed_m_s": "A dobás sebessége",
+        "speed_m_s_hint": "milyen gyorsan hagyja el a labda a kezet",
+        "late_s": "Az alma késése",
+        "late_s_hint": "az idő azóta, hogy a labda elhagyta a kezet",
+        "apart_m": "Az alma távolsága",
+        "apart_m_hint": "vízszintesen, a kéztől",
+        "up_m": "Az alma magassága",
+        "up_m_hint": "a kéz fölött; a kéz 1,5 m-rel van a talaj fölött",
+        "pass": "Az ág alatt ennyi idő után",
+        "gap": "Labda az alma fölött",
+        "least": "Leglassabb egyenes találat levegő nélkül",
+        "still": "Ha fennmaradna: fölé célozni, levegő nélkül",
+        "status": {
+          "ready_falls": "Minden kész. Az alma leválik, amint a labda elhagyja a kezet.",
+          "ready_late": "Minden kész. Az alma csak {{late}} s-mal azután válik le, hogy a labda elhagyta a kezet.",
+          "ready_stays": "Minden kész. Az alma az ágon marad.",
+          "hanging": "{{t}} s: a labda {{ball}} m-rel van a célvonal alatt, az alma még lóg.",
+          "falling": "{{t}} s: a labda {{ball}} m-rel van a célvonal alatt, az alma {{apple}} m-rel az ág alatt.",
+          "hit": "Találat {{t}} s után, {{high}} m-rel a talaj fölött.",
+          "under": "Nem talált: a labda {{gap}} m-rel az alma alatt ment el.",
+          "over": "Nem talált: a labda {{gap}} m-rel az alma fölött ment el.",
+          "short": "Nem talált: a labda {{t}} s után a földön volt, mielőtt az ág alá ért volna."
+        }
+      },
+      "model": {
+        "intro": "Nehézségi erő nélkül a labda a célvonalon repülne, az alma pedig a levegőben maradna. A nehézségi erő mindkettőt egyformán gyorsan húzza lefelé, akkor is, ha a labda közben előre is repül. Ugyanannyi idő után tehát mindkettőnek ugyanakkora magasság hiányzik.",
+        "both": "A labda és az alma magassága, levegő nélkül. A labda a célvonalhoz képest ugyanannyit veszít, mint az alma az ághoz képest. Amikor a labda az ág alatt van, x = d-nél, a két magasság egyenlő.",
+        "numbers": "Induláskor ezen az oldalon az alma 4 m-rel a kéz fölött és 9 m távolságban lóg. 54 km/h-val a labda 0,66 s után ér oda, és addig mindkettő 2,11 m-t esett. 36 km/h-val ez 4,76 m, 108 km/h-val csak 0,53 m. Minden alkalommal talál, csak lejjebb vagy feljebb.",
+        "late": "Mennyivel az alma fölött megy el a labda, ha az alma τ késéssel válik le: az érték negatív, vagyis alatta. A képlet levegő nélkül érvényes, és addig, amíg az alma a labda érkezése előtt leválik.",
+        "late_numbers": "Ha az alma 0,2 s késéssel válik le, a labda 1,09 m-rel alatta megy el. Már 0,02 s is 13 cm-t jelent, és a labda elmegy mellette. Ha az alma az ágon marad, 2,11 m hiányzik: akkor 2,76 m-rel kellene fölé célozni.",
+        "air": "Levegővel a számítás már nem jön ki pontosan. A levegő a gyors labdát jobban fékezi, mint az almát, és ezt az esésében is teszi. Ezért ebben a modellben a labda 54 km/h-nál 13 cm-rel az alma fölött megy el. 108 km/h-nál az eltérés olyan kicsi, hogy talál."
+      },
+      "computed": {
+        "motion": "A labda gyorsulása: a nehézségi erő és a levegő, amely a repülés irányával szemben fékez, a sebesség négyzetével. Levegő nélkül k nulla.",
+        "solved": "A labdát 0,01 s-os lépésekben számoljuk, Runge és Kutta módszerével; levegő nélkül ez pontos. Az almára levegővel is van kész képlet. Találatnak az számít, ha a labda és az alma összeér, mindkettő a valódi méretében.",
+        "least": "A leglassabb egyenes dobás, amely az almát levegő nélkül még a talaj fölött eltalálja. Annál a dobásnál, amellyel az oldal indul, ez 33,5 km/h.",
+        "stays": "Ilyen meredeken kell levegő nélkül dobni, ha az alma az ágon marad; a két lehetséges szög közül ez a laposabb. Ha w kisebb nullánál, a labda nem jut el az almáig.",
+        "chosen": "A labda teniszlabda: 57 g, 3,3 cm sugár, 0,55 légellenállási tényező (R. Cross). Az alma 118 g, átmérője 6,3 cm, a Delbarstival fajta átlaga a Teheráni Egyetem egyik vizsgálatában; légellenállási tényezőnek egy gömbét vesszük, ez 0,47. A távolságot, a magasságot, a sebességet és a talaj fölött 1,5 m-rel lévő kezet mi választottuk.",
+        "left_out": "Kimarad a szél és a pörgés, a szár rántása, a levelek és az ágak, és az a kérdés, ki milyen jól céloz. A modellben a légellenállási tényezők minden sebességnél ugyanazok."
+      },
+      "sweet": {
+        "answer": "Egyenesen az almára. Amint a labda elhagyja a kezet, mindkettő egyformán esik: az alma az ágtól lefelé, a labda a célvonaltól lefelé. A sebesség csak azt dönti el, milyen mélyen találkoznak.",
+        "frame": "Képzelje el, hogy az alma mellett Ön is esik. Akkor az alma nyugodtan marad Ön mellett, a labda pedig egyenesen közeledik felé, mindig ugyanolyan gyorsan. Ezt mutatja a második rajz.",
+        "condition": "Három dolognak kell teljesülnie: az alma pontosan a dobáskor válik le, a levegő nem zavar, és a labda elég gyors ahhoz, hogy a kettő a talaj fölött találkozzon.",
+        "weightless": "Aki együtt esik a többivel, nem érzi a súlyát. Így vannak ezzel az űrállomáson élők is:",
+        "freekick": "Itt szándékosan mellé céloznak, és a levegő viszi a labdát a kapuba:",
+        "rulerdrop": "És hogy mi magunk mennyit késünk, amikor valami esni kezd:"
+      },
+      "symbols": {
+        "yB": "a labda magassága a kéz fölött",
+        "yA": "az alma magassága a kéz fölött",
+        "H": "az ág magassága a kéz fölött",
+        "d": "vízszintes távolság a kéztől az ágig",
+        "x": "a labda vízszintes útja",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "t": "a dobás óta eltelt idő",
+        "a": "a labda magassága az alma fölött, amikor az ág alatt van",
+        "tau": "az alma késése",
+        "T": "az idő, amíg a labda az ág alá ér",
+        "vmin": "a leglassabb egyenes találat sebessége",
+        "L": "út a kéztől az almáig, egyenesen",
+        "h": "a kéz magassága a talaj fölött, 1,5 m",
+        "theta": "a dobás szöge a vízszintes fölött",
+        "v": "a dobás sebessége",
+        "w": "segédmennyiség a gyök alatt",
+        "vec_v": "a labda sebességvektora",
+        "vec_g": "nehézségi gyorsulás, lefelé",
+        "k": "a levegő fékező hatása a labdára",
+        "rho": "a levegő sűrűsége, 1,21 kg/m³",
+        "C": "légellenállási tényező",
+        "A": "keresztmetszet",
+        "m": "a labda tömege"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fallingapple": {
+          "time": {
+            "title": "Az ág alatt 0,66 s után",
+            "setting": "A dobás, amellyel az oldal indul: 54 km/h, távolság 9 m, magasság 4 m, levegő nélkül.",
+            "reads": "Wikipédia: a vízszintes út x = v₀·t·cos θ.",
+            "why": "Azt ellenőrzi, mikor keresztezi a labda az ág alatti függőlegest. Megengedett: 10⁻⁹."
+          },
+          "meeting": {
+            "title": "A találkozási pont: 1,89 m-rel a kéz fölött",
+            "setting": "Ugyanaz a dobás.",
+            "reads": "Wikipédia: a magasság y = v₀·t·sin θ − ½·g·t², és a célpont meg a lövedék ugyanannyi idő alatt ugyanannyit esik.",
+            "why": "Azt ellenőrzi, hogy az alma akkor ott van-e, ahová a képlet a labdát teszi. Megengedett: 10⁻⁹."
+          },
+          "angle": {
+            "title": "Egy alma, amely az ágon marad: 36,9° meredek",
+            "setting": "Az alma az ágon marad, a célzás 2,76 m-rel fölé megy.",
+            "reads": "Wikipédia: a szög, amellyel adott sebességgel egy pont eltalálható, a kettő közül a laposabb.",
+            "why": "Azt ellenőrzi, mennyivel kell az oldal szerint az alma fölé célozni, szögként. Megengedett: 10⁻⁹."
+          },
+          "fall": {
+            "title": "Az alma a levegőben: 2,54 m-t esett",
+            "setting": "Az első dobás, de levegővel; a labdának most 0,72 s kell.",
+            "reads": "Wikipédia: az esés útja levegőben, y = (v∞²/g)·ln cosh(g·t/v∞). Teheráni vizsgálat: 118,43 g, 63,38 mm.",
+            "why": "Az alma esését ellenőrzi addig a pillanatig, amikor a labda az ág alatt van. Megengedett: 10⁻⁹."
+          },
+          "late": {
+            "title": "0,2 s késés: 1,09 m-rel alatta",
+            "setting": "Az első dobás; az alma 0,2 s-mal a labda után válik le.",
+            "reads": "Wikipédia: levegő nélkül mindkettő ugyanannyi idő alatt ugyanannyit esik, mégpedig ½·g·t²-et.",
+            "why": "Azt ellenőrzi, mennyivel az alma alatt megy el a labda. Megengedett: 10⁻⁹.",
+            "step": "A labda ½·g·T²-et esett, az alma csak ½·g·(T − τ)²-et. A különbség g·τ·(T − τ/2) = 9,81 · 0,2 · 0,557 m."
+          },
+          "air": {
+            "title": "Levegővel: 13 cm-rel fölötte",
+            "setting": "Az első dobás, de a labda és az alma is levegőben.",
+            "reads": "Wikipédia: a levegő a sebesség négyzetével fékez. R. Cross: 0,55 egy teniszlabda légellenállási tényezője, 3,3 cm sugár.",
+            "why": "Az oldal pályáját ellenőrzi egy második, más módszerű számítással. Megengedett: egy milliomod.",
+            "step": "A második számítás 0,00002 s-os lépésekben halad, mindegyik a lépés közepének sebességével, amíg a labda 9 m-re nem jut. A magasságából levonjuk az almáét, a kész képlet szerint."
+          }
+        }
+      },
+      "symbols": {
+        "fallingapple_s": "az alma esésének útja",
+        "fallingapple_u": "az alma legnagyobb esési sebessége",
+        "fallingapple_y": "magasság a kéz fölött",
+        "fallingapple_m": "az alma tömege",
+        "fallingapple_d": "vízszintes távolság a kéztől az ágig",
+        "fallingapple_H": "az ág magassága a kéz fölött",
+        "fallingapple_v": "a dobás sebessége",
+        "fallingapple_theta": "a dobás szöge a vízszintes fölött",
+        "fallingapple_g": "nehézségi gyorsulás, 9,81 m/s²",
+        "fallingapple_T": "az idő, amíg a labda az ág alá ér",
+        "fallingapple_a": "a labda magassága az alma fölött, amikor az ág alatt van",
+        "fallingapple_k": "a levegő fékező hatása a labdára",
+        "fallingapple_w": "segédmennyiség a gyök alatt",
+        "fallingapple_rho": "a levegő sűrűsége, 1,21 kg/m³",
+        "fallingapple_C": "légellenállási tényező",
+        "fallingapple_A": "keresztmetszet",
+        "fallingapple_tau": "az alma késése",
+        "fallingapple_vec_v": "a labda sebességvektora",
+        "fallingapple_vec_g": "nehézségi gyorsulás, lefelé"
+      }
+    }
+  }
+}

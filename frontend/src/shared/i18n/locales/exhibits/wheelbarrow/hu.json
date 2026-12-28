@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "wheelbarrow": {
+      "view_scene": "A talicska oldalról a teherrel, a kerékkel és a fogantyúkkal, az erők nyilakként",
+      "view_chart": "A kezek ereje a teher helye szerint, sík talajon, tolva és húzva",
+      "at": {
+        "barrow": "Itt áll egy talicska: elöl a kerék, hátul a fogantyúk, közöttük egy láda. Ön megemeli a fogantyúkat, és érzi, milyen nehéz. Aztán odébb tolja a ládát, és újra emel.",
+        "kerb": "A kerék előtt szegély van, például járdaszegély. Feltolhatja rá a talicskát, vagy megfordulhat, és hátrafelé felhúzhatja."
+      },
+      "play": {
+        "title": "Teher elmozdítása, emelés, át a szegélyen",
+        "hint": "Tolja a terhet a kerékhez, majd vissza. Aztán válassza a szegélyt, tolva vagy húzva.",
+        "caption": "Oldalról, méretarányosan. A nyilak erők: a súly, a kezek ereje és a kereket tartó erő. A súly másfélszerese fölött a nyíl már nem nő tovább.",
+        "to_best": "Teher a legjobb helyre",
+        "way": "Útközben",
+        "ways": {
+          "level": "Sík talaj",
+          "push": "Tolás a szegélyre",
+          "pull": "Húzás a szegélyre"
+        },
+        "load_m": "Teher a tengely mögött",
+        "load_m_hint": "A teher és a talicska közös súlypontjának távolsága a kerék tengelyétől. 0-nál éppen fölötte van.",
+        "total_kg": "A teher és a talicska tömege",
+        "total_kg_hint": "A kettő együtt. Minden erő ugyanabban az arányban nő.",
+        "kerb_m": "A szegély magassága",
+        "kerb_m_hint": "Csak a szegélyre toláskor és húzáskor számít.",
+        "wheel_m": "A kerék sugara",
+        "wheel_m_hint": "A nagyobb kerék laposabban éri a szegélyt, és könnyebben felmegy rá.",
+        "hands_m": "A tengelytől a kezekig",
+        "hands_m_hint": "A kezek erőkarja. Minél hosszabb, annál kevesebbet kell emelniük.",
+        "handle_m": "A fogantyúk magassága",
+        "handle_m_hint": "A talaj fölött. Csak a szegélynél számít.",
+        "hand": "A kezek ereje",
+        "up": "Ebből felfelé (mínusz: lefelé)",
+        "along": "Ebből vízszintesen",
+        "wheel": "Erő a keréken",
+        "best_place": "Legjobb hely a tengely mögött",
+        "best_force": "A kezek ereje ott",
+        "status": {
+          "none": "A teher a tengely fölött van, vagy majdnem: a kerék gyakorlatilag mindent visz, a kezek szinte semmit.",
+          "level": "A kezek {{hand}} N erővel emelnek, ez a súly {{share}} %-a. A többit a kerék viszi.",
+          "push": "Ahhoz, hogy a kerék tolva feljusson {{kerb}} cm-re, a kezeknek {{hand}} N kell, a súly {{share}} %-a.",
+          "pull": "Ahhoz, hogy a kerék húzva feljusson {{kerb}} cm-re, a kezeknek {{hand}} N kell, a súly {{share}} %-a.",
+          "down": "Közben {{down}} N erővel lefelé kell tartaniuk a fogantyúkat, különben a talicska előrebillen."
+        }
+      },
+      "scene": {
+        "hands": "Kezek:",
+        "weight": "Súly:",
+        "wheel": "A keréken:"
+      },
+      "chart": {
+        "force": "A kezek ereje, N",
+        "place": "Teher a tengely mögött, cm",
+        "level": "sík talaj",
+        "push": "szegély, tolva",
+        "pull": "szegély, húzva",
+        "caption": "Az oldal 60 kg-os talicskája egy 5 cm-es szegélynél. A pontok mutatják, hol kell a legkevesebb a kezeknek."
+      },
+      "sweet": {
+        "flat": "Sík talajon a teher a lehető legközelebb való a kerékhez. Ott a talaj tartja a keréken át, és a kezeknek kevés marad. Az oldal összesen 60 kg-os talicskájánál a kezek 188 N erővel emelnek, ha a teher 40 cm-rel van a tengely mögött, és csak 47 N erővel 10 cm-nél. A SafeWork SA, Dél-Ausztrália munkavédelmi hatósága szintén azt ajánlja, hogy a teher nagy része a tengely fölött legyen.",
+        "kerb": "A szegélynél megfordul a dolog: ami a keréken nyugszik, annak a kerékkel együtt fel kell mennie. Ha a teher 10 cm-rel van a tengely mögött, az 5 cm-re való feltoláshoz ebben a modellben 685 N kell, több a teljes súlynál. Aki megfordul és húz, annak 408 N elég. A megfordulás tehát a teher elmozdítása nélkül is segít: húzáskor a legjobb hely előrébb van, 34,8 cm-nél, toláskor csak 74,5 cm-nél. A legjobb helyen mindkét esetben 389 N. Csak egészen hátul lévő teherrel könnyebb tolni: 80 cm-nél 392 N kell, húzva 448 N.",
+        "china": "A hagyományos kínai talicskáknak középen volt egy nagy kerekük, amely az egész terhet vitte. A rajzon ez a 0 hely."
+      },
+      "model": {
+        "intro": "A talicska emelő, amely a kerék tengelye körül fordul. A teher és a kezek ugyanazon az oldalon vannak, a kezek távolabb. Ami számít, az az erő szorozva a tengelytől mért távolsággal, a forgatónyomaték. A számítás a teher és a talicska közös súlypontjával dolgozik.",
+        "lever": "Fent: a kezek és a súly egyforma erősen forgatnak a tengely körül, ellentétes irányban. Lent: amit a kezek nem emelnek, azt a kerék viszi.",
+        "lever_numbers": "Az oldal talicskája 588 N súlyú. A súlypontja 40 cm-rel van a tengely mögött, a kezek 1,25 m-nél fogják. A kezek tehát 188 N erővel emelnek, ez a súly 32 %-a, és a keréken 400 N marad. Fele-fele akkor lenne, ha a súlypont pontosan félúton volna a tengely és a kezek között.",
+        "to_forearm": "Egy emelő, amelynél fordítva van, és az erő sokkal nagyobb lesz a tehernél:",
+        "to_pulleys": "Kevesebb erő hosszabb úton, kötéllel és csigákkal:",
+        "kerb_intro": "A szegélynél a kerék elválik a talajtól, és már csak a sarkot érinti. Mivel szabadon forog, a sarok ereje pontosan a tengelyen megy át. Ez az erő ferde, és a vízszintes részét a kezeknek kell adniuk.",
+        "lean": "Ennyire ferde a sarok és a tengely közötti egyenes. Minél magasabb a szegély a kerékhez képest, annál ferdébb. 5 cm-nél és 20 cm-es sugárnál 41,4°.",
+        "kerb": "Fent: az erők kiegyenlítik egymást. Lent: a forgatónyomatékok a tengely körül. Mivel a fogantyúk magasabban vannak a tengelynél, a vízszintes erő is forgat: a plusz toláskor érvényes, ez előrebillenti a talicskát; a mínusz húzáskor, ez hátrabillenti: a kéz többet tart, a kerék kevesebbet.",
+        "kerb_numbers": "Ha a teher 40 cm-nél van, a kezeknek toláshoz 493 N kell, ebből 31 N felfelé, húzáshoz 390 N, ebből 276 N felfelé. 10 cm-nél toláskor még lefelé is kell tartaniuk a fogantyúkat 166 N erővel.",
+        "left_out": "Kimaradt: a puha talaj, amelybe a kerék besüpped; az abroncs, amely a szegélynél enged; a nekifutás lendülete; az oldalirányú egyensúly; a magas teher, amelynek súlypontja billenéskor elmozdul. A modell pedig newtont számol, nem megerőltetést: hogy a húzás vagy a tolás terheli-e jobban a hátat, azt nem mondja meg."
+      },
+      "computed": {
+        "system": "Nincs szükség időlépésekre. Azt a pillanatot számoljuk, amikor a kerék éppen elhagyja a talajt: két egyenlet két ismeretlenre, a kezek felfelé ható és vízszintes erejére.",
+        "solved": "A felfelé ható erő megoldása; a felső előjel toláskor érvényes, az alsó húzáskor. Sík talajon a szög nulla, és marad az egyszerű emelő.",
+        "best_intro": "A két erő minden olyan párja, amely felviszi a kereket, egy egyenesen fekszik. A legrövidebb erő az, amely merőleges a sarok és a tengely közötti egyenesre.",
+        "best": "A legkisebb erő csak a súlytól, a keréktől és a szegélytől függ, attól nem, hogy tolunk vagy húzunk. A teher helye, amely lehetővé teszi, attól is: felső előjel toláskor, alsó húzáskor. Ha a 90 cm-es rakfelületen kívülre esne, az oldal annak a végét veszi.",
+        "browser": "A böngésző ezt minden szabályzó mozdításakor újraszámolja."
+      },
+      "symbols": {
+        "Y": "a kezek felfelé ható ereje",
+        "L": "a kezek távolsága a tengelytől",
+        "m": "a teher és a talicska tömege",
+        "g": "nehézségi gyorsulás, 9,80665",
+        "a": "a súlypont távolsága a tengelytől",
+        "N": "az erő, amellyel a talaj a kereket tartja",
+        "alpha": "a sarok és a tengely közötti egyenes dőlése a függőlegestől",
+        "r": "a kerék sugara",
+        "h": "a szegély magassága",
+        "X": "a kezek vízszintes ereje",
+        "H": "a fogantyúk magassága a tengely fölött",
+        "Fmin": "a kezek legkisebb ereje",
+        "amin": "a teher helye, ahol ez elég"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelbarrow": {
+          "book": {
+            "title": "A tankönyv példája: 32,4 N",
+            "setting": "45 kg, a súlypont 7,5 cm-rel a tengely mögött, a kezek 1,02 m-nél, sík talaj.",
+            "reads": "OpenStax, College Physics 2e, 9.3. példa: a teher erőkarja 7,50 cm, a kezeké 1,02 m, együtt 45,0 kg. A megoldás: 32,4 N.",
+            "why": "Azt ellenőrzi a nyomtatott megoldással, mennyit emelnek a kezek. Megengedett 2,3 ezrelék: a könyv 9,80665 helyett 9,80 m/s²-tel számol, és három jegyre kerekít."
+          },
+          "ground": {
+            "title": "Amit a talaj tart: 409 N",
+            "setting": "Ugyanaz a talicska: 45 kg, 7,5 cm, 1,02 m.",
+            "reads": "OpenStax, College Physics 2e, 9.3. példa, b rész: a kerék 409 N erővel nyomja a talajt.",
+            "why": "Azt ellenőrzi a nyomtatott megoldással, mennyi marad a keréken. Megengedett 2 ezrelék, ugyanezen okokból."
+          },
+          "school": {
+            "title": "Egy második talicska: 98 N",
+            "setting": "25 kg, a súlypont 50 cm-rel a tengely mögött, a kezek 1,25 m-nél, sík talaj.",
+            "reads": "schoolphysics: a talicska és a teher együtt 25 kg, a közös súlypont 0,5 m-re van a tengelytől, a fogantyúk 1,25 m-re. A megoldás: 98 N.",
+            "why": "Az emelőt ellenőrzi egy talicskán, amelynek terhe hátrébb van. Megengedett 0,7 ezrelék: a forrás 9,8 m/s²-tel számol."
+          },
+          "step": {
+            "title": "Kerék a lépcsőfokra: 519 N",
+            "setting": "60 kg pontosan a tengely fölött, a fogantyúk a tengely magasságában, 20 cm-en; 5 cm-es szegély, tolva.",
+            "reads": "Understanding Physics, 7.2.1. feladat: a legkisebb vízszintes erő a tengelyen, amely egy R sugarú kereket h magas lépcsőfokra emel, a lépcső sarka körüli forgatónyomatékokból levezetve.",
+            "why": "A szegélyt ellenőrzi a tankönyv képletével. Ha a fogantyúk a tengely magasságában vannak, az egész tolás a tengelyen megy át, mint a feladatban. Megengedett 10⁻⁹."
+          },
+          "handles": {
+            "title": "Magas fogantyúkkal tolva: 493 N",
+            "setting": "Az oldal talicskája: 60 kg, teher 40 cm-nél, kezek 1,25 m-nél és 60 cm magasan, 5 cm-es szegély, tolva.",
+            "reads": "OpenStax, 9.2: egyensúlyban a külső forgatónyomatékok összege nulla, bármely pont körül. Understanding Physics: az elválás pillanatában a sarok körüli forgatónyomaték nulla.",
+            "why": "A kezek erejét ellenőrzi egy második úton, a sarok körüli forgatónyomatékokkal. Megengedett 10⁻⁹.",
+            "step": "A tengely vízszintesen 13,2 cm-re van a saroktól, és 15 cm-rel magasabban. A sarok és a tengely körüli forgatónyomatékok két egyenletet adnak: 492 N vízszintesen, 31 N felfelé, együtt 493 N."
+          },
+          "least": {
+            "title": "A legkisebb erő: 389 N",
+            "setting": "Ugyanaz a talicska hátrafelé húzva ugyanarra a szegélyre, a teher a legjobb helyen, 34,8 cm-rel a tengely mögött.",
+            "reads": "Understanding Physics: az elválás pillanatában a sarok körüli forgatónyomaték nulla. OpenStax, 9.2: egyensúlyban a külső forgatónyomatékok összege nulla.",
+            "why": "A legjobb helyet ellenőrzi: ott az erőnek a legkisebbnek kell lennie, amelyet az egyensúly megenged. Megengedett 10⁻⁹.",
+            "step": "A sarok ereje és a súly között a kezek ereje akkor a legkisebb, ha merőleges a sarok erejére: a súly szorozva a dőlés szinuszával, 588 N szorozva 0,661-gyel."
+          }
+        }
+      },
+      "symbols": {
+        "wheelbarrow_Y": "a kezek felfelé ható ereje",
+        "wheelbarrow_X": "a kezek vízszintes ereje",
+        "wheelbarrow_m": "a teher és a talicska tömege",
+        "wheelbarrow_g": "nehézségi gyorsulás",
+        "wheelbarrow_a": "a súlypont távolsága a tengelytől",
+        "wheelbarrow_L": "a kezek távolsága a tengelytől",
+        "wheelbarrow_r": "a kerék sugara",
+        "wheelbarrow_h": "a szegély magassága",
+        "wheelbarrow_alpha": "a sarok és a tengely közötti egyenes dőlése a függőlegestől",
+        "wheelbarrow_N": "a kerék ereje a talajra",
+        "wheelbarrow_H": "a fogantyúk magassága a tengely fölött",
+        "wheelbarrow_d": "a tengely vízszintes távolsága a saroktól, √(2rh − h²)",
+        "wheelbarrow_F": "a kezek ereje együtt",
+        "wheelbarrow_Fmin": "a kezek legkisebb ereje"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "triplepoint": {
+      "view_scene": "Egy tál víz üvegbura alatt, szivattyúval, mellette egy hőmérséklet–nyomás diagram",
+      "view_halt": "A hőmérséklet az idő során három futásban, amelyek mind 0,01 °C-on állnak meg",
+      "scene": {
+        "pump": "Szivattyú",
+        "ice": "Jég",
+        "liquid": "Víz",
+        "vapour": "Gőz",
+        "share_ice": "Jég",
+        "share_liquid": "Folyékony víz",
+        "share_vapour": "Gőzként elment"
+      },
+      "at": {
+        "jar": "Üvegbura alatt egy lapos tálban víz áll. Egy szivattyú kiszívja a levegőt. A víz rövid idő múlva bugyogni kezd, pedig senki sem melegíti.",
+        "ice": "A forrásban lévő víz egyre hidegebb. Aztán jég nő rajta, alatta pedig tovább forr. Zárja el a szelepet, és figyelje, mit tesz a hőmérséklet.",
+        "model": "Itt minden számítás: a görbék mérésekből, a folyamat abból a hőből, amelyet a gőz magával visz."
+      },
+      "play": {
+        "title": "A bura kiszivattyúzása",
+        "hint": "Hagyja járni a szivattyút, amíg jég nem lesz, aztán zárja el a szelepet. A diagram pontja mutatja, hol tart a víz.",
+        "caption": "Balra a bura; a pontok levegőt, később gőzt jelentenek, amelyből sokkal kevesebb van, mint a rajzon. Az idő 30-szor gyorsabban telik. Jobbra a víz útja, a gyűrű a hármaspont. A nyomás tengelyén minden szám tízszerese az alatta lévőnek.",
+        "close": "Szelep elzárása",
+        "open": "Szelep nyitása",
+        "halfway": "Félig megfagyva",
+        "leak": "Hő a szobából",
+        "leak_hint": "Mennyi hő jut a tálba minden egyes fok különbségért a 20 °C-os szobához képest. Választott érték.",
+        "water": "Víz",
+        "water_hint": "Friss víz, és a bura újra tele van levegővel. 10 g nagyjából két teáskanálnyi.",
+        "start": "Hőmérséklet az elején",
+        "start_hint": "A meleg víz már nagyobb nyomáson forr. Utána a bura újra tele van levegővel.",
+        "pressure_tile": "Nyomás a burában",
+        "celsius_tile": "A víz hőmérséklete",
+        "boils_tile": "Ezen a nyomáson a víz forráspontja",
+        "pump_tile": "A gőz által elvitt hő",
+        "room_tile": "Hő a szobából",
+        "gone_tile": "Gőzként kiszivattyúzva",
+        "status": {
+          "air_open": "A szivattyú levegőt szív ki. A víz akkor forr fel, amikor a nyomás ide süllyed: {{at}} mbar.",
+          "air_closed": "A szelep zárva, és még levegő van a burában. Semmi sem forr.",
+          "boils": "A víz forr. A gőz hőt visz magával, ezért a víz hűl.",
+          "boils_warm": "A víz forr, de nem fagy meg: 0,01 °C-on a szoba több hőt hozna, mint amennyit a szivattyú elvisz.",
+          "liquid_closed": "A szelep zárva, a forrás abbamarad. Már csak a szoba hője változtat a hőmérsékleten.",
+          "three_freezes": "A víz egyszerre forr és fagy. A hőmérséklet 0,01 °C-on áll.",
+          "three_melts": "A víz forr, a jég pedig olvad: a szoba több hőt hoz, mint amennyit a szivattyú elvisz. A hőmérséklet 0,01 °C-on áll.",
+          "three_closed": "A szelep zárva. A jég lassan olvad, és amíg van belőle, a hőmérséklet 0,01 °C marad.",
+          "three_rest": "A szelep zárva, és nem jön be hő: jég, víz és gőz úgy marad egymás mellett, ahogy van.",
+          "ice_open": "Az összes víz megfagyott. A jég most olvadás nélkül, közvetlenül gőzzé válik.",
+          "ice_closed": "A szelep zárva, és minden jég. Már csak a szoba hője változtat a hőmérsékleten.",
+          "ice_cold": "A jég −30 °C-os. A futás itt véget ér.",
+          "gone": "Szinte az összes víz gőzként elment. A futás itt véget ér."
+        }
+      },
+      "model": {
+        "intro": "A vízből folyton molekulák lépnek ki, mások visszatérnek. Levegő nélküli edényben a kettő egy bizonyos nyomáson kiegyenlíti egymást: ez a gőznyomás. Minél hidegebb a víz, annál kisebb: 20 °C-on 23,4 mbar, 0,01 °C-on 6,1 mbar. Ha a bura nyomása idáig süllyed, a víz felforr. Innentől a szivattyú már csak gőzt szív ki, a víz pedig pótolja.",
+        "pumped": "A gőz, amelyet a szivattyú másodpercenként elvisz: mindig ugyanaz a térfogat, a víz gőznyomásán lévő gőzzel tele.",
+        "balance": "A hő, amelyet a víz elveszít: amit a gőz elvisz, mínusz amit a szoba pótol. Ha nullánál több marad, a víz hűl vagy fagy. 0,01 °C-on a gőz itt 12 W-ot visz el. Ha a szoba fokonként több mint 0,6 W-ot enged be, a víz sosem fagy meg.",
+        "share": "Ha kívülről nem jön hő, egy gramm gőz elég ahhoz, hogy 7,5 gramm víz megfagyjon. 20 °C-ról indulva így 85 % marad jégként.",
+        "freedom_intro": "Miért áll meg a hőmérséklet? Tiszta vízre Gibbs szabálya mondja meg, mennyit lehet még szabadon választani.",
+        "freedom": "Ha csak víz van, a nyomás és a hőmérséklet is szabad. Ha víz és gőz van, a hőmérséklet megszabja a nyomást. Jéggel, vízzel és gőzzel már semmi sem szabad: egyetlen pont van, 0,01 °C és 6,1 mbar.",
+        "hundredth": "Levegőn a jég 0 °C-on olvad, itt egy század fokkal feljebb. Hiányzik a levegő: a nyomása 0,0075 fokkal viszi lejjebb az olvadáspontot, a többi a vízben oldódó levegő miatt van.",
+        "real": "Ebben a modellben az első jég nagyjából egy perc után jön. A Rowan University egyik bemutatóján a vákuum elérése után körülbelül 6–7 percig tartott. A szivattyú, a bura és a hő itt választott érték; egy valódi szivattyú vékony csövön át, kis nyomáson kevesebbet szív."
+      },
+      "computed": {
+        "curves": "A diagram három vonala az IAPWS, a víz és a gőz tulajdonságaival foglalkozó nemzetközi szövetség képlete. A hármaspontban találkoznak.",
+        "over_liquid": "A gőznyomás a folyékony víz fölött. A hármasponttól fölfelé érvényes.",
+        "over_ice": "A gőznyomás a jég fölött, a hármaspont alatt.",
+        "melting": "Az a nyomás, amelyen a jég egy adott hőmérsékleten olvad. A vonal szinte függőleges: a nyomás alig tolja el az olvadáspontot.",
+        "steps": "A program a víz tömegét és hőjét tartja nyilván, negyed másodperces lépésekben. A grammonkénti hőből következik, hogy víz, jég vagy mindkettő.",
+        "left_out": "Kimaradt: a víz egy része már forrás előtt elpárolog. A tál alján nagyobb a nyomás, centiméterenként 1 mbar-ral; az igazi víz ezért felül kezd forrni. A nyugodt víz 0 °C alá is hűlhet, mielőtt az első jég megjelenik. Az első buborékok pedig gyakran csak oldott levegő."
+      },
+      "sweet": {
+        "boil": "Igen. Forrni nem ugyanaz, mint forrónak lenni. A víz akkor forr, amikor a saját gőznyomása eléri a külső nyomást. Ha elvesszük a levegőt, ehhez hideg víz is elég.",
+        "freeze": "A párolgáshoz hő kell. Ha senki sem melegít, magából a vízből jön, amely minden buborékkal hidegebb lesz. 0,01 °C-on eljön a pillanat: a hő, amelyet a gőz most elvisz, már megfagyasztja a vizet. Egyszerre forr és fagy.",
+        "both": "Ezt a pontot hármaspontnak hívják. Csak 0,01 °C-on és 6,1 mbar nyomáson, a légnyomás 166-od részén marad meg tartósan egymás mellett jég, víz és gőz. Több hő jeget olvaszt, kevesebb hagyja fagyni a vizet, de a hőmérséklet nem mozdul.",
+        "caption": "Három számított futás: szivattyúzás, amíg a fele meg nem fagy, aztán a szelep elzárása. Ha több hő jön a szobából, a megállás rövidebb, de mindig 0,01 °C-on van.",
+        "kelvin": "Egy pont, amely természeténél fogva ilyen pontosan beáll, jó viszonyítási alap. 1954 és 2019 között ehhez volt kötve a kelvin: a víz hármaspontja pontosan 273,16 K volt. Azóta egy természeti állandó rögzíti a kelvint, a hármaspontot pedig mérik. A váltáskor ugyanott volt, nagyjából egy tízezred fok pontossággal.",
+        "to_dryice": "A szén-dioxid hármaspontja jóval a légnyomás fölött van:",
+        "to_pressurecooker": "Kisebb helyett nagyobb nyomás, és a víz 100 °C-nál forróbb lesz:"
+      },
+      "symbols": {
+        "mdot": "másodpercenként távozó gőz",
+        "S": "a szivattyú szívósebessége, 1 L/s",
+        "pe": "a víz vagy a jég gőznyomása",
+        "M": "egy mól víz tömege, 0,018015 kg",
+        "R": "gázállandó",
+        "T": "hőmérséklet az abszolút nulla fok fölött",
+        "P": "a hő, amelyet a víz másodpercenként elveszít",
+        "Lv": "hő egy gramm elpárologtatásához, 2500,8 J/g 0 °C-on",
+        "k": "hő a szobából, fokonként",
+        "Tr": "a szoba hőmérséklete, 293,15 K",
+        "mi": "a megfagyó víz",
+        "mv": "az elpárolgó víz",
+        "Lf": "hő egy gramm jég megolvasztásához, 333,55 J/g",
+        "F": "hány mennyiség szabad még",
+        "N": "hány forma van jelen: jég, víz, gőz",
+        "pc": "nyomás a kritikus pontban, 220,64 bar",
+        "Tc": "hőmérséklet a kritikus pontban, 647,096 K",
+        "tau": "távolság a kritikus ponttól, arányként",
+        "ai": "illesztett számok, hat pár",
+        "pt": "nyomás a hármaspontban, 611,657 Pa",
+        "Tt": "hőmérséklet a hármaspontban, 273,16 K",
+        "theta": "hőmérséklet osztva a hármaspontéval",
+        "bi": "illesztett számok, három pár",
+        "pm": "az a nyomás, amelyen a jég olvad",
+        "ci": "illesztett számok, három pár"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triplepoint": {
+          "triple": {
+            "title": "A nyomás a hármaspontban",
+            "setting": "Az oldal kezdete 200 másodperc után: forr és fagy.",
+            "reads": "A mért érték 611,657 Pa, azaz 6,11657 mbar, 0,01 Pa pontossággal.",
+            "why": "Ellenőrzi, hogy a víz fölötti görbe pontosan ott ér véget, ahol a jég kezdődik. A mérés bizonytalansága megengedett."
+          },
+          "boils": {
+            "title": "Forrás szobahőmérsékleten",
+            "setting": "20 °C-os víz 19 másodperc szivattyúzás után.",
+            "reads": "Egy gőztáblázat 20 °C-ra 2,336 kPa-t ad, azaz 23,36 mbar-t.",
+            "why": "Ellenőrzi, milyen nyomáson kezd forrni a víz. 0,2 % a megengedett eltérés."
+          },
+          "ice": {
+            "title": "A hideg jég gőznyomása",
+            "setting": "−20 °C-os jég, hő nélkül a szobából.",
+            "reads": "Egy másik forrás képlete 253,15 K-re 103,1 Pa-t ad, azaz 1,031 mbar-t.",
+            "why": "Ellenőrzi a jég fölötti görbét, amelyen a megfagyott víz továbbhalad. 0,2 % a megengedett eltérés."
+          },
+          "vapour": {
+            "title": "Mennyi gőzt visz el a szivattyú",
+            "setting": "Az oldal kezdete 200 másodperc után.",
+            "reads": "A gőztáblázat szerint egy köbméter gőz 0 °C-on 4,855 g. Másodpercenként egy literrel ez 4,855 mg/s.",
+            "why": "Ellenőrzi az ideális gázzal való számolást. Egy ezred a megengedett eltérés."
+          },
+          "left": {
+            "title": "Ami jégként megmarad",
+            "setting": "20 °C-os víz hő nélkül a szobából, amíg minden meg nem fagy.",
+            "reads": "A források szerint a párolgás 2500,8 J/g, a fagyás 333,55 J/g. A mérleg 85,3 %-ot ad.",
+            "why": "Ellenőrzi az egész futást lépésről lépésre az egyben felírt mérleggel. 0,012 % a megengedett eltérés, mert a futást csak negyed másodpercenként olvassuk le.",
+            "step": "Hűléskor a víz dm-et veszít, és dT-vel hidegebb lesz: m·c·dT = L·dm, ahol L fokonként c − c_v értékkel csökken; összegezve ez az első tényező. Fagyáskor L_v·m_v = L_f·m_i, ez adja a másodikat."
+          },
+          "limit": {
+            "title": "Mikor nem fagy már meg",
+            "setting": "0,65 W/K a szobából, kevéssel a határ fölött, 20 perc után: forr, de nincs jég.",
+            "reads": "A hármaspontban egy liter gőz 4,852 mg, és 2500,8 J/g hőt visz el. 1 L/s mellett ez 12,13 W, osztva 19,99 fokkal 0,607 W/K.",
+            "why": "Ellenőrzi azt a határt, amelytől az oldal szerint a víz nem fagy meg.",
+            "step": "Csak akkor fagy, ha a hármaspontban a gőz több hőt visz el, mint amennyit a szoba hoz: S·ρ·L_v > k·(T_r − T_t). A határon a kettő egyenlő, k-ra megoldva."
+          }
+        }
+      },
+      "symbols": {
+        "triplepoint_pe": "gőznyomás",
+        "triplepoint_T": "hőmérséklet az abszolút nulla fok fölött",
+        "triplepoint_Lv": "hő egy gramm elpárologtatásához, 2500,8 J/g",
+        "triplepoint_rho": "egy liter gőz tömege",
+        "triplepoint_S": "a szivattyú szívósebessége",
+        "triplepoint_AE": "illesztett számok",
+        "triplepoint_mdot": "másodpercenként távozó gőz",
+        "triplepoint_m": "jég a végén, víz az elején",
+        "triplepoint_Lf": "hő egy gramm jég megolvasztásához, 333,55 J/g",
+        "triplepoint_c": "hő grammonként és fokonként: víz 4,19, gőz 1,87",
+        "triplepoint_dT": "lehűlés a hármaspontig, 19,99 K",
+        "triplepoint_b": "segédszám",
+        "triplepoint_k": "hő a szobából, fokonként",
+        "triplepoint_TrTt": "a szoba és a hármaspont hőmérséklete"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "steamlocomotive": {
+      "at": {
+        "steam": "El cilindro de una locomotora de vapor, abierto. Por la izquierda entra vapor fresco y empuja el pistón hacia la derecha. A media carrera se cierra la válvula. Aun así el pistón sigue: el vapor encerrado se expande y todavía empuja, solo que cada vez con menos fuerza. A la vuelta, el vapor empuja desde la derecha.",
+        "diagram": "Debajo, un punto registra con qué fuerza aprieta el vapor de la izquierda a lo largo del recorrido del pistón. El área que rodea es el trabajo de una vuelta en este lado. Fije cuándo se cierra la válvula y compare el vapor que cuesta un kilovatio hora."
+      },
+      "play": {
+        "title": "Corte el vapor",
+        "hint": "Elija tras qué parte de la carrera se cierra la válvula de admisión.",
+        "cuts_label": "La válvula se cierra",
+        "cutoff": "Válvula cerrada tras",
+        "cutoff_hint": "En porcentaje del recorrido del pistón. Los técnicos lo llaman grado de admisión.",
+        "pressure": "Presión del vapor fresco",
+        "pressure_hint": "Medida desde cero; el aire tiene cerca de 1 bar. Un manómetro en la caldera marca 1 bar menos.",
+        "clearance": "Espacio muerto",
+        "clearance_hint": "El hueco que queda junto al pistón y en los conductos cuando el pistón está al final del todo, en porcentaje del volumen de la carrera. También hay que llenarlo de vapor cada vez.",
+        "back": "Contrapresión",
+        "back_hint": "Con esta fuerza aprieta el vapor usado sobre el otro lado del pistón. Al aire libre es algo más de 1 bar; hacia un condensador, mucho menos.",
+        "crank": "Manivela",
+        "crank_hint": "Gírela a mano; la máquina se detiene para ello.",
+        "rate": "Vapor por kilovatio hora",
+        "stroke": "Vapor por carrera",
+        "mean": "Presión neta media sobre el pistón",
+        "force": "Fuerza media sobre el pistón",
+        "end": "Presión al final de la carrera",
+        "share": "Trabajo tras el corte",
+        "caption": "El cilindro y el diagrama tienen el mismo ancho: el punto está siempre bajo el lado izquierdo del pistón. Cuanto más intenso el color, mayor la presión. La rueda está dibujada pequeña y solo al lado; aquí la máquina va muy ralentizada.",
+        "cuts": {
+          "whole": "Nunca",
+          "start": "Tras el 85 %",
+          "run": "Tras el 30 %",
+          "early": "Tras el 10 %"
+        },
+        "status": {
+          "whole": "La válvula queda abierta toda la carrera y el vapor sale a {{end}} bar, tan fuerte como entró. Un kilovatio hora cuesta {{steam}} kg de vapor.",
+          "early": "Cerrada tras el {{cutoff}} % de la carrera. Después, el vapor encerrado aún hace el {{share}} % del trabajo. Un kilovatio hora cuesta {{steam}} kg de vapor en lugar de {{full}} kg con la válvula abierta.",
+          "over": "Cerrada tras el {{cutoff}} % de la carrera. El vapor se expande demasiado: al final aprieta con {{end}} bar, menos que los {{back}} bar del otro lado, y frena. Un kilovatio hora cuesta {{steam}} kg de vapor en lugar de {{full}} kg con la válvula abierta."
+        }
+      },
+      "scene": {
+        "in": "Izquierda: admisión abierta",
+        "shut": "Izquierda: cerrado, el vapor se expande",
+        "out": "Izquierda: escape abierto",
+        "pressure": "Presión a la izquierda del pistón, bar",
+        "way": "Recorrido del pistón, %",
+        "wheel": "Rueda"
+      },
+      "legend": {
+        "open": "trabajo con la válvula abierta",
+        "after": "trabajo tras el corte",
+        "loss": "frena al final"
+      },
+      "chart": {
+        "up": "kg de vapor por kilovatio hora",
+        "along": "Válvula cerrada tras, % de la carrera",
+        "measured": "medido en Illinois",
+        "model": "modelo"
+      },
+      "view_cylinder": "Un cilindro de vapor con su pistón; debajo, la presión a lo largo del recorrido del pistón",
+      "view_chart": "Vapor por kilovatio hora según cuándo se cierra la válvula: el modelo y siete mediciones",
+      "model": {
+        "intro": "Mientras la válvula está abierta, el vapor aprieta con toda la presión de la caldera. Después queda encerrada una cantidad fija, y su presión baja cuanto más sitio tiene: en el doble de espacio, a cerca de la mitad. Al otro lado del pistón, el escape está abierto.",
+        "expands": "Tras el corte, la presión baja en la misma medida en que crece el espacio. El espacio muerto del extremo del cilindro también cuenta.",
+        "mean": "La presión media en toda la carrera: primero entera, luego la parte con el logaritmo por el vapor que se expande, menos la contrapresión. Es la altura de un rectángulo tan grande como el área del diagrama.",
+        "rate": "El vapor para un kilovatio hora: lo que gasta una carrera, dividido por lo que rinde. 36 bar por un metro cúbico son exactamente un kilovatio hora.",
+        "valve": "Están dibujadas cuatro compuertas, dos en cada extremo. En muchas locomotoras lo hace todo una sola válvula corredera, movida por unas bielas desde la rueda. El maquinista ajusta ese mecanismo: decide el sentido de la marcha y el momento en que se corta el vapor.",
+        "history": "James Watt describió la idea en una carta de 1769 y obtuvo una patente en 1782. El diagrama se debe a su empleado John Southern: en 1796 hizo que la presión moviera un lápiz y el pistón, una tabla."
+      },
+      "computed": {
+        "intro": "Todo está en fórmulas cerradas, sin pasos de tiempo. El cilindro es tan grande como el de la locomotora medida en Illinois: 55,9 cm de diámetro y 76,2 cm de carrera. Su espacio muerto era de un 11 %, y la presión de su caldera, de 14,8 bar.",
+        "steam": "El vapor fresco por metro cúbico de volumen de la carrera: lo que hay en el cilindro en el momento del corte, menos el resto que aún quedaba en el espacio muerto.",
+        "density": "La densidad del vapor que acaba de dejar de estar húmedo. Hemos ajustado la fórmula a una tabla de vapor; en el margen de esta página se desvía como mucho cerca de un uno por ciento.",
+        "left_out": "Se omiten: el vapor que se hace agua en las paredes del cilindro, las pérdidas de presión en tubos y conductos, las válvulas que abren y cierran despacio, la compresión del vapor restante a la vuelta, las fugas y el rozamiento. Además, el vapor que trabaja se enfría y pierde algo más de presión que aquí. La biela se supone tan larga que el pistón se mueve igual a la ida y a la vuelta."
+      },
+      "sweet": {
+        "answer": "Corta el vapor pronto y deja que se expanda. Si la válvula quedara abierta toda la carrera, el vapor saldría por la chimenea a plena presión. En este modelo, un kilovatio hora cuesta entonces 21,8 kg de vapor; cortado tras el 30 % de la carrera son 11,6 kg, un 47 % menos. Y para menos vapor tiene que arder menos carbón.",
+        "price": "El precio es la fuerza. De media, el pistón empuja con 334 kN con la válvula abierta, con 228 si se corta tras el 30 % y tras el 10 % solo con 134. Por eso una locomotora arranca cortando tarde, típicamente tras el 85 % de la carrera, y corta antes cuando el tren ya rueda.",
+        "real": "En el modelo, con esta presión de vapor, compensa cortar cada vez antes, hasta el 10 %. En la realidad, no. En la Universidad de Illinois, una locomotora de mercancías marchó sobre rodillos; el informe se publicó en 1915. A 32 km/h gastó menos cuando el vapor se cortaba tras el 24 a 42 % de la carrera: de 16,5 a 16,6 kg por kilovatio hora. Tras el 17 % volvían a ser de 18,6 a 18,8 kg.",
+        "caption": "Línea y círculo: el modelo con su ajuste de arriba. Cuadrados: siete ensayos con la locomotora de Illinois; no se mueven, ajuste usted lo que ajuste.",
+        "walls": "La locomotora necesitó de 1,2 a 1,8 veces más vapor que el modelo, que se aleja más cuando se corta pronto. Una razón principal: el vapor que sale enfría el cilindro, y en las paredes más frías parte del vapor fresco se hace agua enseguida. Cuanto menos vapor se deja entrar, más pesa esto. Por eso también se hizo trabajar el vapor en dos o tres cilindros, uno tras otro: así la temperatura varía menos en cada uno.",
+        "coal": "También se pesó el carbón. A 32 km/h, la locomotora necesitó un 27 % menos de carbón para el mismo trabajo cuando el vapor se cortaba tras el 24 en lugar del 57 % de la carrera. Son dos ensayos sueltos, y solo una parte pequeña viene del cilindro: este ahorró un 7 % de vapor. El resto vino de la caldera, que con el fuego más tranquilo sacó más vapor de cada kilogramo de carbón.",
+        "links": "Cómo mantiene su velocidad una máquina de vapor y qué hacen otros motores con el calor:"
+      },
+      "symbols": {
+        "p": "la presión detrás del pistón",
+        "p1": "la presión del vapor fresco",
+        "p0": "la contrapresión al otro lado del pistón",
+        "c": "la parte de la carrera tras la que se cierra la válvula",
+        "x": "la parte de la carrera que ha recorrido el pistón, de 0 a 1",
+        "eps": "el espacio muerto, como parte del volumen de la carrera",
+        "pm": "la presión neta media sobre el pistón",
+        "D": "el vapor para un kilovatio hora",
+        "m": "el vapor fresco de una carrera, por metro cúbico de su volumen",
+        "rho": "la densidad del vapor fresco"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steamlocomotive": {
+          "quarter": {
+            "title": "Corte tras un cuarto: 2,4 veces el trabajo",
+            "setting": "Corte tras el 25 %, sin espacio muerto ni contrapresión.",
+            "reads": "El trabajo por kilogramo de vapor, comparado con la válvula abierta.",
+            "why": "Compara con el libro de Thurston sobre la máquina de vapor, de 1878. Él redondea; la página da 2,39."
+          },
+          "share": {
+            "title": "Tras el corte: 1,4 veces el trabajo anterior",
+            "setting": "Corte tras el 25 %, sin espacio muerto ni contrapresión.",
+            "reads": "El trabajo tras el corte, dividido por el trabajo anterior.",
+            "why": "Comprueba cómo se reparte el área. Thurston escribe «uno y dos quintos»; la página da 1,39."
+          },
+          "simple": {
+            "title": "Escape al aire libre: 3,96 bar de media",
+            "setting": "7,24 bar, corte tras un tercio, 3 % de espacio muerto, 1,17 bar de contrapresión.",
+            "reads": "La presión neta media sobre el pistón.",
+            "why": "Compara con un ejemplo resuelto de un manual de 1911. Toma un factor redondeado de una tabla; la página da 3,98 bar."
+          },
+          "condensing": {
+            "title": "Con condensador: 5,14 bar de media",
+            "setting": "10,69 bar, corte tras un sexto, 5 % de espacio muerto, 0,21 bar de contrapresión.",
+            "reads": "La presión neta media sobre el pistón.",
+            "why": "El segundo ejemplo del mismo manual, con mucha expansión. Su factor 0,5 está más redondeado; la página da 5,23 bar."
+          },
+          "density": {
+            "title": "Un metro cúbico de vapor a 15,5 bar: 7,87 kg",
+            "setting": "Carrera entera a 15,54 bar, sin espacio muerto ni contrapresión.",
+            "reads": "El vapor de una carrera, dividido por el volumen de la carrera.",
+            "why": "Comprueba la densidad con una tabla de vapor. La página da 7,82 kg por metro cúbico, un 0,6 % menos."
+          },
+          "mean": {
+            "title": "Loncha a loncha: 9,28 bar de media",
+            "setting": "14,8 bar, corte tras el 30 %, 11 % de espacio muerto, 1,2 bar de contrapresión.",
+            "reads": "La presión neta media sobre el pistón.",
+            "why": "Comprueba el logaritmo sin usarlo.",
+            "step": "La carrera se divide en 20 000 lonchas iguales. En cada una hay 14,8 bar o, tras el corte, 14,8 bar por 0,41 dividido por el recorrido más 0,11. Su media, menos 1,2 bar, es 9,28 bar."
+          }
+        }
+      },
+      "symbols": {
+        "steamlocomotive_c": "la parte de la carrera tras la que se cierra la válvula",
+        "steamlocomotive_p1": "la presión del vapor fresco",
+        "steamlocomotive_p0": "la contrapresión al otro lado del pistón",
+        "steamlocomotive_eps": "el espacio muerto, como parte del volumen de la carrera",
+        "steamlocomotive_pm": "la presión neta media sobre el pistón",
+        "steamlocomotive_rho": "la densidad del vapor fresco",
+        "steamlocomotive_p": "la presión detrás del pistón",
+        "steamlocomotive_x": "la parte de la carrera que ha recorrido el pistón, de 0 a 1",
+        "steamlocomotive_g": "cuántas veces más trabajo hace cada kilogramo de vapor",
+        "steamlocomotive_Wa": "el trabajo tras el corte",
+        "steamlocomotive_Wo": "el trabajo con la válvula abierta"
+      }
+    }
+  }
+}

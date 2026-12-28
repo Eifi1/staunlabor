@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "granitefountain": {
+      "at": {
+        "ball": "Une boule de granit, d’un mètre de diamètre et de 1,4 tonne, repose dans une coupe qui l’épouse exactement. Tout autour, l’eau déborde. Posez la main sur la boule et poussez : elle se met en mouvement et tourne encore longtemps après que la main est partie.",
+        "page": "Ici, vous voyez la coupe tranchée. Vous poussez la boule, arrêtez la pompe et choisissez la taille de la boule et la quantité d’eau."
+      },
+      "view_scene": "La boule dans sa coupe tranchée, avec le film d’eau et la pression en dessous",
+      "view_chart": "L’épaisseur du film selon ce que débite la pompe",
+      "view_trick": "Comment la rotation s’éteint en une demi-heure",
+      "scene": {
+        "rpm": "{{n}} tr/min",
+        "film": "film",
+        "dry": "pas d’eau",
+        "mean": "en moyenne"
+      },
+      "chart": {
+        "creeping": "sans l’inertie de l’eau",
+        "inertia": "avec l’inertie (estimation grossière)",
+        "measured": "mesuré sur une boule de 1 m",
+        "axis_flow": "pompe (L/min)",
+        "axis_film": "film (mm)"
+      },
+      "trick": {
+        "upright": "axe vertical (modèle)",
+        "level": "axe horizontal (modèle)",
+        "measured": "axe horizontal, mesuré à Patras",
+        "axis_time": "minutes après avoir lâché",
+        "axis_share": "rotation (%)",
+        "caption": "Ce qui reste de la rotation une fois la main partie, pour la boule d’un mètre : après une demi-heure, dans le modèle, 61 % autour de l’axe vertical et 7 % autour d’un axe horizontal. En tirets, la vraie boule de Patras, qui ralentit bien plus vite : on a mesuré environ 40 tours, soit quelque cinq minutes. En pointillé, la courbe continue comme le voudrait cette loi."
+      },
+      "play": {
+        "title": "Pousser et regarder",
+        "hint": "« Pousser » pousse avec votre force pendant trois secondes, en temps réel. Ensuite le temps passe aussi vite que vous le choisissez, jusqu’à ce qu’une demi-heure soit écoulée. « Arrêter la pompe » pose la boule sur la pierre.",
+        "push": "Pousser",
+        "pump_off": "Arrêter la pompe",
+        "pump_on": "Lancer la pompe",
+        "axis": "Tourner autour de l’axe",
+        "axis_level": "horizontal, comme une roue",
+        "axis_upright": "vertical, comme une toupie",
+        "diameter_m": "Diamètre de la boule",
+        "diameter_m_hint": "Une boule deux fois plus large pèse huit fois plus. Le repère : 1 m, 1,44 t.",
+        "flow_l_min": "Pompe",
+        "flow_l_min_hint": "Combien d’eau la pompe envoie dans la coupe. Le repère : 90 L/min.",
+        "push_n": "Votre force",
+        "push_n_hint": "Avec quelle force votre main pousse, pendant trois secondes. Le repère : 50 N, à peu près le poids de 5 kg.",
+        "caption": "La boule, toujours dessinée à la même taille, dans sa coupe tranchée. Ses taches tournent avec elle, sur l’image d’un demi-tour par seconde au plus. En bleu, l’eau, son film dessiné bien trop épais. Les flèches sous la boule montrent la pression qui la porte ; la flèche sur la boule, c’est votre main.",
+        "chart_caption": "L’épaisseur que prend le film selon ce que débite la pompe. Les points sont votre réglage. La bande claire n’apparaît qu’à un mètre de diamètre : on y a mesuré 0,30 ± 0,05 mm ; le débit correspondant n’est pas indiqué.",
+        "rpm_unit": "tr/min",
+        "pump_stopped": "pompe arrêtée",
+        "tiles": {
+          "mass": "Masse",
+          "buoyancy": "Porté par la poussée d’Archimède",
+          "mean": "Pression moyenne",
+          "film": "Film",
+          "estimate": "Film avec l’inertie",
+          "pushed": "Après une poussée",
+          "hold": "Freinage ensuite",
+          "tau": "Tombe à un bon tiers en"
+        },
+        "speeds": {
+          "1": "Temps réel",
+          "10": "Dix fois",
+          "60": "1 min par seconde"
+        },
+        "status": {
+          "dry": "Sans eau, pierre sur pierre. Contre jusqu’à {{friction}} kN de frottement, vos {{push}} N ne font rien.",
+          "floating": "La boule repose sur {{film}} mm d’eau, portée par {{bar}} bar en moyenne. Poussez-la.",
+          "flooded": "Par le calcul simple, la boule repose sur {{film}} mm d’eau ; en estimant l’inertie, sur {{estimate}} mm seulement. Au-delà de {{most}} L/min, selon cette estimation, davantage d’eau ne la soulève plus.",
+          "pushing": "Votre main pousse avec {{push}} N : {{rpm}} tr/min.",
+          "running": "{{min}} min sans la main : dans le modèle, la boule tourne encore à {{rpm}} tr/min."
+        }
+      },
+      "model": {
+        "float": "La boule ne peut pas flotter. Le granit est 2,75 fois plus dense que l’eau, et seule la calotte dans la coupe est immergée : la poussée d’Archimède porte 0,8 % du poids.",
+        "intro": "Une pompe envoie de l’eau par un trou au fond de la coupe. Elle doit gagner le bord entre la boule et la coupe et, comme l’interstice est si étroit, il faut pour cela de la pression. Cette pression soulève la boule. Si elle monte, l’interstice s’élargit, l’eau s’échappe plus facilement, la pression baisse, et la boule redescend. Le film se règle donc tout seul.",
+        "mean": "La pression qui dépasse celle de l’air doit être en moyenne égale au poids réparti sur l’ouverture de la coupe. La quantité d’eau qui coule n’y change rien.",
+        "mean_numbers": "La boule d’un mètre pèse 1440 kg, soit 14,1 kN. Répartis sur les 0,26 m² de l’ouverture, cela fait 0,55 bar.",
+        "pressure": "Près du trou, la pression est la plus forte ; vers le bord, elle tombe à celle de l’air. L’angle θ se compte depuis le point le plus bas. Dans le trou même, la formule ne vaut pas.",
+        "film": "Sommée sur la coupe, cette pression porte exactement le poids. Cela fixe l’épaisseur du film.",
+        "film_numbers": "À 90 L/min, c’est 0,31 mm. Sur une boule de cette taille, à Patras, on a mesuré 0,30 ± 0,05 mm. Pour un film deux fois plus épais, il faut huit fois plus d’eau.",
+        "size": "Une boule de deux mètres pèse huit fois plus, 11,5 t. Avec la même pompe, son film n’est plus mince que d’un cinquième ; la pression moyenne est deux fois plus élevée, 1,09 bar.",
+        "turning": "En tournant, la boule entraîne l’eau du film. Cela la freine, d’autant plus qu’elle tourne vite (c·ω). Votre main pousse à la distance R de l’axe.",
+        "turning_numbers": "Après trois secondes à 50 N, la boule tourne à 5,0 tr/min et sa surface défile à 26 cm/s. L’eau la retient alors avec 0,22 N.",
+        "stone": "La même chose sous un pied plat :"
+      },
+      "symbols": {
+        "W": "poids de la boule",
+        "R": "rayon de la boule",
+        "rho": "masse volumique du granit, 2750 kg/m³",
+        "g": "accélération de la pesanteur",
+        "mean": "surpression moyenne sous la boule",
+        "theta_m": "angle du point le plus bas au bord de la coupe, 35°",
+        "p": "surpression de l’eau à l’angle θ",
+        "theta": "angle depuis le point le plus bas",
+        "mu": "viscosité de l’eau, 1,00 mPa·s",
+        "Q": "débit de la pompe",
+        "h": "épaisseur du film",
+        "L": "un nombre pur, 1 au bord",
+        "I": "moment d’inertie de la boule",
+        "omega": "vitesse angulaire de la boule",
+        "t": "temps",
+        "F": "force de votre main",
+        "c": "couple de freinage du film par vitesse angulaire",
+        "M": "masse de la boule",
+        "k": "un nombre pur : ↑ pour l’axe vertical, → pour un axe horizontal",
+        "K": "abréviation, un nombre pur",
+        "A": "portance du film fois h³, par débit",
+        "B": "succion de l’inertie fois h², par débit au carré",
+        "rho_w": "masse volumique de l’eau, 1000 kg/m³",
+        "s0sm": "sinus de θ au bord du trou (0,05 rad) et au bord de la coupe"
+      },
+      "computed": {
+        "source": "La pression et le film viennent de l’article « Physics of the granite sphere fountain » de Snoeijer et van der Weele (2014), de même que la masse volumique, la viscosité et l’angle du bord. La façon dont le film freine une boule, ils n’en donnent que l’ordre de grandeur ; ici, le frottement dans l’eau est sommé sur toute la coupe.",
+        "drag": "Plus la surface mouillée est proche de l’axe, plus k est petit. Sous une boule qui tourne comme une toupie, elle entoure l’axe de près : l’eau y freine 5,4 fois moins.",
+        "inertia": "En allant vers le bord, l’eau ralentit. D’après la loi de Bernoulli, la pression est plus basse là où elle court vite, et cela tire la boule vers le bas. Les auteurs donnent pour cela un terme entre deux disques plats ; ici, il est sommé sur la boule.",
+        "inertia_numbers": "Pour la boule d’un mètre à 90 L/min, il reste ainsi 0,27 au lieu de 0,31 mm, et au-delà de 125 L/min le film s’amincit de nouveau. C’est une estimation grossière : elle dépend du rayon du trou, supposé ici de 2,5 cm, et tout près du trou elle donne une pression inférieure à celle du vide, ce qui est impossible.",
+        "solved": "Ce sont toutes des formules closes, sans pas de temps. Une fois la main partie, la rotation décroît exponentiellement.",
+        "left_out": "Laissé de côté : la rotation que l’eau emporte en s’écoulant ; un trou décentré, qui fait tourner une boule toute seule ; une cavité dans la coupe ; la rugosité, les éclaboussures et l’air. Le film montré, et utilisé pour le freinage, est celui sans inertie. Quand la pompe s’arrête, la boule est aussitôt posée sur la pierre, avec pour frottement 0,6 fois son poids."
+      },
+      "sweet": {
+        "trick": "Pierre sur pierre, la boule serait retenue avec jusqu’à 8,5 kN. Avec le film, la pierre ne frotte plus sur la pierre. Seule l’eau glisse sur l’eau, et cela freine la boule qu’on vient de pousser avec 0,22 N. Dans le modèle, la rotation autour d’un axe horizontal met 11 minutes à tomber à un bon tiers ; autour de l’axe vertical, 61.",
+        "measured": "La vraie boule ralentit bien plus vite. À Patras, Snoeijer et van der Weele l’ont suivie autour d’un axe horizontal pendant environ 40 tours et ont trouvé 220 s au lieu des 11 minutes, soit un tiers. Le film seul n’explique donc qu’une partie du freinage. Les auteurs signalent que l’eau sort avec plus de vigueur d’un côté que de l’autre ; cela manque au modèle. Ils ne donnent aucune mesure autour de l’axe vertical."
+      }
+    },
+    "checks": {
+      "cases": {
+        "granitefountain": {
+          "virginia": {
+            "title": "La boule de Virginie : 27 tonnes",
+            "setting": "Une boule de 2,65 m de diamètre.",
+            "reads": "Snoeijer et van der Weele : le Grand Kugel de Richmond, en Virginie, mesure 2,65 m et pèse environ 27 tonnes.",
+            "why": "Vérifie la masse que montre la page : 26,8 t. La source dit « environ » et donne deux chiffres ; 2 % sont admis."
+          },
+          "weight": {
+            "title": "La pression porte le poids",
+            "setting": "La boule de la page : 1 m, 90 L/min.",
+            "reads": "Snoeijer et van der Weele : la pression de l’équation 26, sommée sur la coupe, équilibre le poids.",
+            "why": "Vérifie la pression que la page dessine sous la boule : sommée anneau par anneau du bord du trou (0,05 rad) à celui de la coupe, 13 529 N. C’est le poids sans la part qui, selon la formule, se trouve au-dessus du trou. Admis : 10⁻⁹."
+          },
+          "film": {
+            "title": "Le film : 0,31 mm",
+            "setting": "La boule de la page, 90 L/min.",
+            "reads": "Snoeijer et van der Weele : à 1,5 L/s, leur équation 28 donne un film de 0,31 mm ; ils ont mesuré 0,30 ± 0,05 mm.",
+            "why": "Vérifie le film de la page, 0,307 mm, avec le chiffre de la source. Il a deux chiffres ; 2 % sont admis."
+          },
+          "thin": {
+            "title": "Moins d’eau : 0,18 mm",
+            "setting": "La boule de la page, 18 L/min.",
+            "reads": "Snoeijer et van der Weele : à 0,3 L/s, l’équation 28 donne un interstice d’environ 0,18 mm.",
+            "why": "Vérifie comment le film croît avec le débit : un cinquième de l’eau, 0,179 mm. Admis : 2 %."
+          },
+          "inertia": {
+            "title": "Avec l’inertie de l’eau : 0,2655 mm",
+            "setting": "La boule de la page, 90 L/min.",
+            "reads": "Snoeijer et van der Weele donnent, d’après Armengol et ses coauteurs, la pression entre deux disques avec un terme d’inertie qui croît comme Q² et tire vers le bas.",
+            "why": "Vérifie l’estimation de la page avec le même équilibre, sommé anneau par anneau et résolu par dichotomie. Admis : 10⁻⁶.",
+            "step": "Le terme vaut pour des disques. Avec r = R·sin θ, il est reporté sur la boule et sommé du bord du trou à celui de la coupe ; ce que porte le film selon l’équation 27, moins cette succion, est le poids."
+          },
+          "turning": {
+            "title": "Dix minutes après la poussée : 0,2149 rad/s",
+            "setting": "La boule de la page, poussée avec 50 N pendant 3 s autour d’un axe horizontal.",
+            "reads": "Snoeijer et van der Weele : la vitesse croît régulièrement à travers le film, et le couple est le frottement sommé sur la surface mouillée. Pour la boule, ils donnent T ∼ μR⁴ω/h, sans préfacteur.",
+            "why": "Vérifie la rotation de la page avec l’équation résolue à la main par petits pas (Runge-Kutta). Admis : 10⁻⁹.",
+            "step": "Le préfacteur de la boule : le frottement μ·v/h est sommé anneau par anneau sur la coupe, avec la distance moyenne à l’axe horizontal. S’y ajoute le couple F·R de la main tant qu’elle pousse."
+          }
+        }
+      },
+      "symbols": {
+        "granitefountain_rho": "masse volumique du granit, 2750 kg/m³",
+        "granitefountain_R": "rayon de la boule",
+        "granitefountain_h": "épaisseur du film",
+        "granitefountain_Q": "débit de la pompe",
+        "granitefountain_mu": "viscosité de l’eau, 1,00 mPa·s",
+        "granitefountain_theta_m": "angle du point le plus bas au bord de la coupe, 35°",
+        "granitefountain_p": "surpression de l’eau à l’angle θ",
+        "granitefountain_W": "poids de la boule",
+        "granitefountain_M": "masse de la boule",
+        "granitefountain_pi": "baisse de pression due à l’inertie de l’eau",
+        "granitefountain_rho_w": "masse volumique de l’eau, 1000 kg/m³",
+        "granitefountain_omega": "vitesse angulaire de la boule",
+        "granitefountain_t": "temps",
+        "granitefountain_F": "force de votre main",
+        "granitefountain_c": "couple de freinage du film par vitesse angulaire"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "treerings": {
+      "at": {
+        "beam": "In einem alten Haus liegt ein Balken. Seine Ringe kann man zählen, aber sie sagen nur, wie lange der Baum wuchs, nicht wann. Das Wann steckt im Muster: In guten Jahren wird ein Ring breit, in schlechten schmal, und das bei vielen Bäumen einer Gegend zugleich.",
+        "page": "Hier liegen fünf Hölzer. Holz 1 stammt von einem lebenden Baum, die Probe aus dem Winter nach 2025: Sein letzter Ring wuchs also 2025. Wann die anderen wuchsen, verrät nur ihr Muster. Schieben Sie sie eines nach dem anderen am Kalender entlang, bis die Ringe passen. Die Hölzer hat der Computer wachsen lassen, es sind keine Messungen."
+      },
+      "view_match": "Das Holz in der Hand mit seinen Ringen, darunter seine Ringbreiten über denen des Kalenders",
+      "view_calendar": "Der Wert t für jede Stelle des Kalenders, darunter die Hölzer als Balken über den Jahren",
+      "view_chain": "Vier Bretter, jedes um seine halbe Länge weiter zurück als das vorige",
+      "match": {
+        "wood": "Holz {{wood}}",
+        "last": "letzter Ring {{year}}",
+        "calendar": "Kalender bisher",
+        "hand": "Holz in der Hand"
+      },
+      "whole": {
+        "axis": "t, wenn der letzte Ring in diesem Jahr wuchs",
+        "caption": "Oben: wie gut das Holz an jeder Stelle passt; gestrichelt t = 3.5. Unten: die festgelegten Hölzer als volle Balken, gestrichelt das Holz in der Hand."
+      },
+      "trick": {
+        "today": "heute",
+        "back": "immer weiter zurück",
+        "caption": "Kein Brett muss alt sein. Wo zwei übereinanderliegen, haben beide dieselben Jahre erlebt; dort passen ihre Muster."
+      },
+      "play": {
+        "title": "Holz an Holz legen",
+        "hint": "Lassen Sie mit ▶ das Holz am Kalender entlanggleiten, oder schieben Sie es selbst. Passt es, legen Sie es fest; dann kommt das nächste, ältere.",
+        "caption": "Oben das Holz in der Hand, Ring für Ring so dick, wie er wuchs. Darunter die Ringbreiten, jede im Vergleich zu ihren Nachbarn: Laufen beide Linien miteinander auf und ab, stimmen die Jahre.",
+        "to_best": "Zur besten Stelle",
+        "fix": "Hier festlegen",
+        "undo": "Letztes Holz lösen",
+        "another": "Andere Bäume",
+        "again": "Beim lebenden Baum beginnen",
+        "lag": "Zurückgeschoben um",
+        "lag_hint": "So viele Jahre vor 2025 wuchs dann der letzte Ring dieses Holzes. Geprüft wird jede Stelle mit mindestens 30 gemeinsamen Jahren.",
+        "years": "Jahre",
+        "rings": "Ringe je Holz",
+        "rings_hint": "Je mehr Ringe, desto weiter reicht jedes Holz zurück. Eine Änderung beginnt den Kalender neu.",
+        "overlap": "Gemeinsame Jahre",
+        "overlap_hint": "So viele Jahre teilt jedes Holz in Wirklichkeit mit dem vorigen. Je weniger, desto leichter täuscht der Zufall.",
+        "share": "Anteil des Wetters",
+        "share_hint": "Wie viel vom Auf und Ab der Ringe alle Bäume gemeinsam haben. Der Rest ist jedes Baumes eigenes Schicksal.",
+        "calendar_years": "Kalender bisher, Jahre",
+        "t": "t an dieser Stelle",
+        "r": "Übereinstimmung r",
+        "chance_one": "So gut an einer falschen Stelle",
+        "chance_any": "So gut an irgendeiner von allen",
+        "status": {
+          "lies": "Holz {{wood}}, letzter Ring {{year}}: {{compared}} Jahre verglichen, t = {{t}}.",
+          "best": "Nirgends passt es besser.",
+          "weak": "Nirgends passt es besser, aber t liegt unter 3.5: Darauf ist kein Verlass.",
+          "chance": "Das ist 3.5 oder mehr, und doch passt es an einer anderen Stelle besser.",
+          "none": "Das liegt unter 3.5, und an einer anderen Stelle passt es besser.",
+          "done": "Alle fünf Hölzer liegen. Nach Ihrem Kalender wuchs der älteste Ring von Holz 5 im Jahr {{year}}.",
+          "right": "Das stimmt, und die anderen Hölzer liegen auch richtig.",
+          "wrong": "Falsch gelegte Hölzer: {{wrong}} von {{of}}. In Wirklichkeit wuchs dieser Ring im Jahr {{truth}}."
+        }
+      },
+      "model": {
+        "intro": "Ein junger Baum macht breite Ringe, ein alter schmale. Dieser langsame Gang sagt nichts über das Wetter. Darum zählt nicht die Breite selbst, sondern ob ein Ring breiter oder schmaler ist als seine Nachbarn.",
+        "index": "Jede Breite wird durch das Mittel der fünf Ringe geteilt, in deren Mitte sie steht, und als Prozentzahl logarithmiert. So beschrieben es M. G. L. Baillie und J. R. Pilcher 1973 in Belfast. Die zwei Ringe an jedem Ende fallen weg.",
+        "slide": "Dann wird das Holz Jahr um Jahr am Kalender entlanggeschoben. An jeder Stelle sagt die Zahl r, wie gut die beiden Reihen miteinander auf und ab gehen: 1 heisst genau gleich, 0 heisst kein Zusammenhang.",
+        "t": "Dasselbe r wiegt mehr, wenn mehr Jahre verglichen sind. Das macht t daraus. Ab t = 3.5 meldete das Programm von 1973 eine Stelle.",
+        "example": "Mit den Hölzern vom Anfang passt Holz 2 am besten, wenn sein letzter Ring 1965 wuchs: 56 Jahre verglichen, r = 0.61, t = 5.60. Am lebenden Baum bündig angelegt, kommt es nur auf t = 0.33.",
+        "many": "Wer an vielen Stellen sucht, findet eher einen Treffer aus Zufall. p gilt für eine falsche Stelle, P dafür, dass es irgendwo unter M falschen Stellen passiert.",
+        "chance": "In diesem Modell erreicht eine einzelne falsche Stelle mit 56 Jahren t = 3.5 in 0.26 % der Fälle, irgendeine von 91 schon in 21 %. An 12 000 Stellen mit je 100 Jahren käme sogar t = 5 mit 34 % zufällig vor, t = 6 mit 1.6 %.",
+        "forests": "Hundert Mal hat der Computer andere Bäume wachsen lassen und jedes Holz an die beste Stelle gelegt. Mit 60 gemeinsamen Jahren lag die ganze Kette 76-mal richtig, mit 30 nur 12-mal, mit 90 jedes Mal.",
+        "real": "Auch Fachleute trauen einem einzelnen t nicht. Das Labor in Oxford schreibt, Werte über 3.5 gälten als bedeutsam, falsche Treffer mit 4 und 5 seien aber häufig. Es will darum mehrere Werte von 5, 6 oder mehr aus unabhängigen Kalendern sehen und vergleicht die Kurven auch von Auge.",
+        "felled": "Bestimmt ist damit der letzte Ring, der noch da ist. Sitzt aussen die Rinde, ist es das Jahr der Fällung. Fehlt das äussere Splintholz, muss man schätzen: Für altes Bauholz aus Eiche im Norden Englands rechnet dasselbe Labor mit 12 bis 45 Splintringen (für 95 % der Hölzer)."
+      },
+      "computed": {
+        "grown": "Die fünf Hölzer wachsen aus Zufallszahlen. Für jedes Jahr zieht der Computer ein Wetter, das alle trifft, und für jeden Ring etwas, das nur dieser Baum erlebt.",
+        "width": "Die Breite eines Baumes dieses Alters, mal ein zufälliges Auf und Ab. ρ ist der Anteil des Wetters. An der richtigen Stelle ist es ungefähr auch das r zweier einzelner Hölzer.",
+        "calendar": "Der Kalender ist das Mittel aller Hölzer, die schon festliegen, Jahr für Jahr. Liegt eines falsch, trägt der Kalender den Fehler weiter.",
+        "student": "Wie oft der Zufall ein t erreicht, steht in den Tafeln der Studentschen Verteilung. Der Vergleich mit den Nachbarringen verknüpft aber aufeinanderfolgende Jahre; darum streut t hier an falschen Stellen 1.20-mal so weit wie in der Tafel, und das rechnet die Seite ein. Die Stellen nimmt sie als unabhängig, was nur ungefähr stimmt.",
+        "left_out": "Weggelassen: Wetterlagen, die mehrere Jahre dauern, Splintholz und Rinde, fehlende und doppelte Ringe, Bäume anderer Arten und Gegenden, Insektenfrass. Ein wirklicher Kalender ruht zudem in jedem Jahr auf vielen Bäumen, nicht auf einem oder zweien."
+      },
+      "sweet": {
+        "answer": "Man zählt den Balken nicht ab, man legt ihn an. Sein Muster aus breiten und schmalen Ringen passt nur in seine eigene Zeit. Beim lebenden Baum kennt man das Jahr des letzten Rings. Ein Balken, der mit ihm Jahre teilt, reicht weiter zurück, und der nächste noch weiter.",
+        "length": "So viele Jahre überdecken n Hölzer mit je R Ringen, wenn jedes O Jahre mit dem vorigen teilt.",
+        "long": "Fünf Hölzer wie am Anfang ergeben 360 Jahre. Die Eichen und Kiefern der Universität Hohenheim ergeben einen Kalender von 12 460 Jahren, der bis heute anschliesst. Mit den Hölzern dieser Seite, 120 Ringe und 60 gemeinsame Jahre, wäre das eine Kette von 207 Stück.",
+        "zurich": "Den ältesten Teil des europäischen Kalenders stützen auch Funde aus Zürich: 253 Kiefernstrünke aus dem Boden. Die Bäume wurden 41 bis 506 Jahre alt und wuchsen am Ende der letzten Eiszeit.",
+        "links": "Was derselbe Baum über den Kohlenstoff verrät, warum viele Versuche Zufallstreffer bringen und wie das Wasser in den Baum kommt:"
+      },
+      "symbols": {
+        "x": "Wert des Rings i, der verglichen wird",
+        "w": "Breite des Rings",
+        "m": "Mittel der fünf Ringe um ihn",
+        "k": "Abstand zum Ring i, in Ringen",
+        "t": "Gewicht der Übereinstimmung",
+        "r": "Übereinstimmung, −1 bis 1",
+        "N": "Anzahl verglichener Jahre",
+        "P": "Wahrscheinlichkeit für irgendeine Stelle",
+        "p": "Wahrscheinlichkeit für eine Stelle",
+        "M": "Anzahl Stellen",
+        "g": "Breite, die zum Alter des Baumes gehört",
+        "z": "das zufällige Auf und Ab",
+        "rho": "Anteil des Wetters, 0 bis 1",
+        "a": "Wetter des Jahres, für alle Bäume gleich",
+        "b": "was nur dieser Baum erlebt",
+        "L": "Länge des Kalenders",
+        "R": "Ringe je Holz",
+        "n": "Anzahl Hölzer",
+        "O": "gemeinsame Jahre",
+        "years": "Jahre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treerings": {
+          "table": {
+            "title": "Eine Zeile der Tafel: 0.05 %",
+            "setting": "t = 3.390 bei 100 Freiheitsgraden, das sind 102 verglichene Jahre. Eingestellt wird der Anfang.",
+            "reads": "Wikipedia, Tafel der Studentschen Verteilung: Bei 100 Freiheitsgraden liegt t in 99.95 % der Fälle unter 3.390, also in 0.05 % darüber.",
+            "why": "Prüft, wie die Seite aus t eine Wahrscheinlichkeit macht. Erlaubt sind 0.3 %, denn die Tafel rundet t auf drei Stellen."
+          },
+          "hundred": {
+            "title": "Hundert Versuche: 99.4 %",
+            "setting": "100 unabhängige Versuche, jeder trifft mit 5 % aus Zufall. Eingestellt wird der Anfang.",
+            "reads": "Wikipedia: Bei 100 unabhängigen Tests zu je 5 % ist die Wahrscheinlichkeit für mindestens einen falschen Treffer rund 99.4 %.",
+            "why": "Prüft den Schritt von einer Stelle zu vielen. Erlaubt sind 0.05 %, denn die Quelle rundet."
+          },
+          "slope": {
+            "title": "Dasselbe t auf anderem Weg: 5.60",
+            "setting": "Die Hölzer vom Anfang, Holz 2 an seiner richtigen Stelle, 60 Jahre zurück.",
+            "reads": "Baillie und Pilcher: Jede Breite wird zum Prozentwert des Mittels von fünf Ringen und logarithmiert; dann ist t = r · √(N − 2)/√(1 − r²).",
+            "why": "Prüft die Umrechnung der Breiten, die Zuordnung der Jahre und t zusammen. Erlaubt sind 10⁻⁹.",
+            "step": "Man trägt für jedes gemeinsame Jahr den Wert des einen Holzes gegen den des anderen auf und legt die beste Gerade hindurch. Ihre Steigung, geteilt durch deren Standardfehler, ist genau dieses t."
+          },
+          "spread": {
+            "title": "Falsche Stellen streuen 1.20-mal so weit",
+            "setting": "60 Wälder ohne gemeinsames Wetter, jede Stelle von Holz 2; eingestellt wird einer davon.",
+            "reads": "Baillie und Pilcher: Jede Breite wird mit dem Mittel der fünf Ringe verglichen, in deren Mitte sie steht.",
+            "why": "Prüft, wie stark t an falschen Stellen schwankt. Erlaubt sind 4 %: Es sind nur 60 Wälder, und auch die Studentsche Verteilung ist etwas breiter als 1.",
+            "step": "Zieht man von einer Zufallsreihe das Mittel von fünf ab, hängen Jahre im Abstand 1, 2, 3 und 4 mit −0.3, −0.35, 0.1 und 0.05 zusammen. Vergleicht man zwei solche Reihen, wächst die Streuung auf √(1 + 2 · Summe der Quadrate) = √1.45 = 1.204."
+          },
+          "right": {
+            "title": "Am richtigen Platz: im Mittel t = 5.4 gegen 5.5",
+            "setting": "60 Wälder mit 60 % Wetter, Holz 2 an seiner richtigen Stelle; eingestellt wird der vom Anfang.",
+            "reads": "Baillie und Pilcher: t = r · √(N − 2)/√(1 − r²), mit N verglichenen Jahren.",
+            "why": "Prüft, ob die Bäume so viel gemeinsam haben, wie der Regler sagt. Erlaubt sind 8 %: Ein einzelnes t schwankt um mehr als 1, gemittelt sind 60.",
+            "step": "Machen das Wetter 60 % und der eigene Zufall 40 % der Schwankung aus, gehen zwei Bäume mit r = 0.6 zusammen. Von 60 gemeinsamen Jahren bleiben 56 zum Vergleichen: 0.6 · √54/0.8 = 5.51."
+          },
+          "oldest": {
+            "title": "Der älteste Ring: 1666",
+            "setting": "Die Hölzer vom Anfang, jedes an seine beste Stelle gelegt.",
+            "reads": "Wikipedia: Passen die Muster aufeinanderfolgender Bäume, die sich überlappen, so lassen sich daraus lange Kalender aufbauen.",
+            "why": "Prüft die ganze Kette: Legte die Suche auch nur das letzte Holz um ein Jahr falsch, käme ein anderes Jahr heraus.",
+            "step": "Jedes Holz hat 120 Ringe und teilt 60 mit dem vorigen, reicht also 60 Jahre weiter zurück. Der letzte Ring des fünften wuchs 4 · 60 = 240 Jahre vor 2025, sein erster 119 Jahre davor: 1666."
+          }
+        }
+      },
+      "symbols": {
+        "treerings_t": "Gewicht der Übereinstimmung",
+        "treerings_N": "Anzahl verglichener Jahre",
+        "treerings_p": "Wahrscheinlichkeit für eine Stelle",
+        "treerings_P": "Wahrscheinlichkeit für mindestens einen Treffer",
+        "treerings_b": "Steigung der besten Geraden",
+        "treerings_sb": "Standardfehler der Steigung",
+        "treerings_e": "Abstand des Punktes i von der Geraden",
+        "treerings_x": "Wert des einen Holzes im Jahr i",
+        "treerings_xmean": "Mittel dieser Werte",
+        "treerings_sigma": "Streuung von t an falschen Stellen",
+        "treerings_rho": "Anteil des Wetters",
+        "treerings_J": "Jahr des ältesten Rings",
+        "treerings_R": "Ringe je Holz",
+        "treerings_O": "gemeinsame Jahre"
+      }
+    }
+  }
+}

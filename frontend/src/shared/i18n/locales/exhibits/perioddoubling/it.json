@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "perioddoubling": {
+      "at": {
+        "task": "In un prato vivono degli insetti, ciascuno per una sola estate. Se sono pochi, l’anno dopo ne nascono di più. Se sono troppi, si mangiano tutto il cibo e l’anno dopo sono di meno. Dove porta tutto questo alla lunga?",
+        "page": "Qui c’è una sola manopola: quanto si moltiplicano gli insetti. La giri piano. Prima tutti gli anni sono uguali, poi si alternano due numeri, poi quattro, poi otto. Poco dopo l’ordine è finito."
+      },
+      "view_tree": "Grafico: per ogni posizione della manopola, i numeri a cui gli insetti arrivano alla lunga; una linea che si biforca in due, quattro e più rami e poi diventa una nuvola",
+      "view_years": "Grafico: quanti insetti ci sono in ciascuno dei primi sessanta anni, un punto per anno",
+      "play": {
+        "title": "Girare la manopola",
+        "hint": "Trascini la linea colorata nell’immagine in alto, tocchi accanto oppure usi il cursore. Può anche lasciare che la manopola giri da sola.",
+        "part": "Sezione",
+        "parts": {
+          "whole": "Tutto",
+          "forks": "Biforcazioni",
+          "window": "Finestra",
+          "branch": "Uno dei suoi rami"
+        },
+        "growth": "Fattore di crescita r",
+        "growth_hint": "Quanti insetti nascono l’anno dopo per ognuno che vive oggi, finché spazio e cibo abbondano. In una sezione la manopola si gira con più precisione.",
+        "caption_tree": "Sopra ogni posizione della manopola stanno i numeri che compaiono ancora dopo molto tempo. Punti sulla linea: il ritmo che la manopola dà in questo momento.",
+        "caption_forks": "Qui le biforcazioni sono distanziate; ognuna segue la precedente più da vicino.",
+        "caption_window": "In pieno caos spunta un ritmo di tre, che a sua volta si biforca.",
+        "caption_branch": "Il ramo centrale dei tre, ingrandito: somiglia all’immagine intera, capovolta. Gli altri due rami restano fuori.",
+        "caption_years": "Ogni punto è un anno, dall’inizio con il 20 %. Colorato: un ritmo, se dura al massimo 30 anni. Vicino a una biforcazione ci vogliono più di sessanta anni perché si stabilisca.",
+        "status": {
+          "one": "Alla lunga gli anni sono uguali: sempre {{high}} % del massimo.",
+          "two": "Ritmo di due: a un anno con {{high}} % ne segue uno con {{low}} %, sempre alternati.",
+          "many": "Ritmo di {{beat}} anni: poi tornano gli stessi numeri, tra {{low}} % e {{high}} %.",
+          "long": "Nessun ritmo di {{beat}} anni o meno. Le piccole differenze però si riducono, il che fa pensare a uno più lungo.",
+          "none": "Nessun ritmo di {{beat}} anni o meno: i numeri saltano tra {{low}} % e {{high}} %, e le piccole differenze crescono."
+        },
+        "tiles": {
+          "beat": "Ritmo in anni",
+          "spread": "Piccola differenza, moltiplicata ogni anno per",
+          "low": "Numero più piccolo alla lunga",
+          "high": "Numero più grande alla lunga"
+        }
+      },
+      "chart": {
+        "settled": "Insetti alla lunga, in % del massimo",
+        "growth": "Fattore di crescita r",
+        "share": "Insetti, in % del massimo",
+        "years": "Anni dall’inizio"
+      },
+      "model": {
+        "intro": "Si calcola con una quota: il 100 % sono tanti insetti che divorano tutto e l’anno dopo non ne nasce nessuno. Una sola regola trasforma il numero di quest’anno in quello del prossimo. Si chiama mappa logistica.",
+        "map": "Il numero di oggi viene moltiplicato per il fattore di crescita e poi per la quota ancora libera. Un esempio con r = 2,8: dal 20 % si passa a 2,8 · 0,2 · 0,8 = 44,8 %, l’anno dopo al 69,2 %, poi al 59,6 %.",
+        "brake": "In questi tre anni il numero supera già il suo traguardo e torna indietro. Il traguardo è il numero che ridà sé stesso.",
+        "rest": "Con questa quota l’anno dopo ci sono altrettanti insetti. Per r = 2,8 è il 64,3 %.",
+        "slope": "E se ce n’è qualcuno in più? Allora lo scarto l’anno dopo è m volte più grande. Il segno meno vuol dire che a troppi ne seguono troppo pochi. Fino a r = 3 lo scarto così si riduce. Oltre cresce, e il numero non trova più pace.",
+        "pair": "Ma non può nemmeno scappare, perché con molti insetti il cibo fa da freno. Così resta preso tra due valori che si alternano. Per r = 3,2 sono il 51,3 % e il 79,9 %.",
+        "on": "A r = 3,4495 succede lo stesso a questi due valori: ciascuno si divide in due. A r = 3,5 il ritmo è 38,3, 82,7, 50,1 e 87,5 %, poi si ricomincia. Seguono otto, sedici, trentadue, a distanze sempre più brevi. A r = 3,57 tutti i raddoppi sono passati.",
+        "windows": "Oltre c’è quasi sempre il caos, ma non dappertutto. Da r = 3,8284 c’è all’improvviso un ritmo di tre, che raddoppia a sei e a dodici. Abbiamo provato 431 posizioni della manopola da 3,57 a 4: per 41 la pagina ha trovato un ritmo di 64 anni al massimo.",
+        "insects": "Succede in un prato vero? Il biologo Robert May ha fatto conoscere la regola nel 1976. Riferisce anche di un confronto con 24 popolazioni in natura, fatto con una formula affine: tendevano a stare nella zona tranquilla. Oscillazioni e caos si vedevano piuttosto in popolazioni di laboratorio. Lui stesso invita alla cautela con questo risultato.",
+        "tap": "Anche un rubinetto che gocciola conosce ritmi simili. In un esperimento un serbatoio si è svuotato in circa due giorni e mezzo e sono state contate 1,17 milioni di gocce. Ci sono stati gocciolii regolari, ritmi di due, di quattro e caos, ma non in bell’ordine come qui: il rubinetto è tornato più volte a ritmi più semplici. Se dipenda dal rubinetto o da disturbi esterni, l’esperimento lo lascia aperto.",
+        "link_yeast": "Una quantità che cresce di continuo, e non anno per anno, non supera il traguardo. Lo mostra"
+      },
+      "computed": {
+        "settle": "Per ogni posizione della manopola la pagina calcola prima 10 000 anni, perché l’inizio sia dimenticato. Poi cerca, con il metodo di Newton, un numero che torni esattamente dopo uno, due, tre anni e così via fino a 64.",
+        "cycle": "Un ritmo conta solo se non lascia crescere gli scarti: le pendenze di tutti i suoi anni, moltiplicate tra loro, devono stare tra −1 e 1. Contare soltanto quando i numeri si ripetono non funzionerebbe, perché vicino a una biforcazione non si fermano quasi mai del tutto.",
+        "spread": "Se non c’è un ritmo, la pagina calcola la media su 1000 anni del fattore per cui ogni anno viene moltiplicata una differenza minuscola. Sotto 1 sparisce, sopra 1 cresce. A r = 4 raddoppia in media ogni anno.",
+        "tree": "L’immagine in alto è fatta di 308 colonne. In ognuna ci sono i numeri di 1000 anni, più scuri dove ne cadono di più.",
+        "left_out": "Non si calcolano: il tempo atmosferico, i nemici, gli anni con più o meno cibo e più generazioni in un’estate. Ci sono anche mezzi insetti, perché la quota può essere un numero qualsiasi. Nel caos cresce perfino l’errore di arrotondamento del computer: dopo una cinquantina d’anni l’andamento disegnato è uno dei tanti possibili.",
+        "euler": "La stessa regola compare quando si calcola una crescita con limite a passi di tempo, con il metodo di Eulero. Un passo di durata h corrisponde alla manopola su r = 1 + h: se i passi sono troppo grandi, anche lì una soluzione tranquilla comincia a oscillare, e la colpa è solo del calcolo."
+      },
+      "sweet": {
+        "trick": "La regola non cambia mai, e il caso non c’entra. La manopola rende solo più forte l’eccesso. Prima si smorza, poi resta come ritmo di due. Se si guarda solo un anno sì e uno no, si rivede un unico numero tranquillo, e la storia ricomincia, più piccola e più rapida.",
+        "stages": "Così una biforcazione segue l’altra. Quanto più in fretta? La pagina ha calcolato dove comincia ogni ritmo e quanto bisogna girare finché raddoppia:",
+        "table": {
+          "caption": "Le tappe sulla via del caos",
+          "beat": "Ritmo",
+          "from": "comincia a r",
+          "length": "Lunghezza della tappa",
+          "shorter": "volte più corta"
+        },
+        "delta": "Ogni tappa è circa 4,67 volte più corta della precedente, e questo rapporto si avvicina a un numero fisso, la costante di Feigenbaum. Perciò infiniti raddoppi stanno in un breve tratto, e dopo non resta alcun ritmo di questa serie. Comincia il caos, con alcune finestre in cui un ritmo ritorna.",
+        "everywhere": "La cosa sorprendente: il numero non dipende dai nostri insetti. Esce per ogni regola di una grande famiglia la cui curva ha una sola gobba, arrotondata in cima. Mitchell Feigenbaum, da cui prende il nome, lo ha descritto negli anni Settanta.",
+        "again": "Scelga la sezione «Uno dei suoi rami»: in pieno caos si nasconde ancora una volta l’immagine intera, piccola e capovolta.",
+        "link_chaos": "Nel caos anche misurare con cura aiuta poco: a r = 4 una differenza di un milionesimo supera nel modello un decimo dopo 17 anni. Due partenze quasi uguali da osservare si trovano in"
+      },
+      "symbols": {
+        "xn": "quota di insetti nell’anno n, un numero tra 0 e 1",
+        "xnext": "quota nell’anno successivo",
+        "r": "fattore di crescita, la manopola",
+        "xstar": "quota che non cambia più",
+        "m": "fattore per cui un piccolo scarto viene moltiplicato in un anno",
+        "xpm": "le due quote che si alternano",
+        "mp": "fattore di un piccolo scarto su un ritmo intero",
+        "xs": "le quote del ritmo, in ordine",
+        "p": "durata del ritmo in anni",
+        "q": "fattore di un piccolo scarto, in media per anno",
+        "N": "numero di anni della media, qui 1000",
+        "delta": "costante di Feigenbaum",
+        "rk": "fattore di crescita alla biforcazione numero k",
+        "k": "numero della biforcazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perioddoubling": {
+          "first": {
+            "title": "Due anni a mano: 69,24 %",
+            "setting": "Fattore di crescita 2,8, inizio con il 20 %.",
+            "reads": "Il terzo punto dell’immagine in basso, due anni dopo l’inizio.",
+            "why": "Verifica la regola stessa: 2,8 · 0,2 · 0,8 = 0,448, poi 2,8 · 0,448 · 0,552 = 0,6924."
+          },
+          "pair": {
+            "title": "Il ritmo di due: 51,30 %",
+            "setting": "Fattore di crescita 3,2.",
+            "reads": "Il numero più piccolo alla lunga.",
+            "why": "Verifica dove arrivano gli anni: per due valori che si alternano esiste una formula."
+          },
+          "fork": {
+            "title": "Da due a quattro: r = 3,4495",
+            "setting": "Fattore di crescita 3,4495, appena oltre la biforcazione.",
+            "reads": "Dove comincia il ritmo di quattro, nella tabella del trucco.",
+            "why": "Verifica la ricerca delle biforcazioni: la seconda sta esattamente a 1 + √6."
+          },
+          "ratio": {
+            "title": "La costante di Feigenbaum: 4,669",
+            "setting": "Fattore di crescita 3,5698, vicino alla fine delle biforcazioni.",
+            "reads": "L’ultimo numero della tabella del trucco.",
+            "why": "Verifica il passo dei raddoppi: il rapporto delle ultime due tappe è già vicinissimo al limite noto."
+          },
+          "window": {
+            "title": "Il ritmo di tre in pieno caos: da 3,8284",
+            "setting": "Fattore di crescita 3,8285, la prima posizione nella finestra.",
+            "reads": "Il ritmo in anni.",
+            "why": "Verifica la ricerca del ritmo dove tutto intorno c’è il caos: la finestra comincia esattamente a 1 + √8."
+          },
+          "chaos": {
+            "title": "Una differenza raddoppia: fattore 2",
+            "setting": "Fattore di crescita 4, la manopola al massimo.",
+            "reads": "Per quanto viene moltiplicata ogni anno una piccola differenza.",
+            "why": "Verifica la misura del caos nell’unico punto in cui la si conosce con esattezza. La pagina fa la media su 1000 anni, perciò resta uno scarto minuscolo."
+          }
+        }
+      },
+      "symbols": {
+        "perioddoubling_r": "fattore di crescita",
+        "perioddoubling_xn": "insetti nell’anno n, quota del massimo",
+        "perioddoubling_xm": "il più piccolo dei due valori",
+        "perioddoubling_r2": "fattore di crescita alla seconda biforcazione",
+        "perioddoubling_delta": "costante di Feigenbaum",
+        "perioddoubling_rk": "fattore di crescita alla biforcazione numero k",
+        "perioddoubling_r3": "fattore di crescita all’inizio della finestra",
+        "perioddoubling_q": "fattore di una piccola differenza, in media per anno",
+        "perioddoubling_lambda": "esponente di Ljapunov, il logaritmo di questo fattore"
+      }
+    }
+  }
+}

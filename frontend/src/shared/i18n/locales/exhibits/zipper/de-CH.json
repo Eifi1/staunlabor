@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "zipper": {
+      "at": {
+        "zip": "Zwei Stoffbänder tragen je eine Reihe Zähne. Jeder Zahn hat auf einer Seite eine Noppe, auf der anderen eine Mulde. Geschlossen sitzt jede Noppe in der Mulde des nächsten Zahns. Quer ziehen hilft nicht, doch mit einem Finger am Schieber geht der Reissverschluss auf.",
+        "page": "Hier sehen Sie ihn von oben, der Schieber ist durchsichtig. Lassen Sie ihn laufen. Biegen Sie die Reihen dann immer schwächer, bis er klemmt."
+      },
+      "view_scene": "Zwei Reihen Zähne von oben: links greifen sie ineinander, im durchsichtigen Schieber biegen sie auseinander, rechts sind sie offen",
+      "view_bars": "Drei Balken im selben Massstab: die Lücke in der geraden Reihe, was ein Zahn mit Noppe braucht, die Lücke auf dem Bogen",
+      "view_chart": "Diagramm: die Lücke zwischen zwei Zähnen über dem Radius des Bogens; je flacher der Bogen, desto enger die Lücke",
+      "scene": {
+        "hooks": "Noppen in ihren Mulden: {{hooks}} von {{all}}"
+      },
+      "bars": {
+        "straight": "Lücke in der geraden Reihe: {{mm}}",
+        "needed": "Ein Zahn mit Noppe braucht: {{mm}}",
+        "opening": "Lücke auf dem Bogen: {{mm}}"
+      },
+      "chart": {
+        "up": "Lücke zwischen zwei Zähnen in mm",
+        "needed": "gestrichelt: so viel braucht ein Zahn",
+        "axis": "Radius des Bogens in mm",
+        "caption": "Der Punkt ist der Schieber beim Start der Seite. Im getönten Bereich kommt ein Zahn durch, weiter rechts klemmt der Schieber."
+      },
+      "play": {
+        "title": "Den Schieber laufen lassen",
+        "hint": "Der Schieber läuft bis ans Ende und beim nächsten Mal zurück. Machen Sie den Bogen flacher oder die Noppe höher und sehen Sie, wann er klemmt.",
+        "missing": "Zahn fehlt",
+        "missings": {
+          "none": "keiner",
+          "one": "einer"
+        },
+        "kind": "Zähne aus",
+        "kinds": {
+          "brass": "Messing",
+          "coil": "Spirale"
+        },
+        "size": "Grösse",
+        "closed": "Zugezogen",
+        "closed_hint": "So weit ist der Reissverschluss zu, vom linken Ende an. Klemmt der Schieber, lässt er sich auch hier nicht bewegen.",
+        "bend": "Radius des Bogens",
+        "bend_hint": "So eng biegt der Schieber die Bänder. Kleiner Radius heisst enger Bogen. Marke bei 8 mm: der Start der Seite, angenommen.",
+        "knob": "Höhe der Noppe",
+        "knob_hint": "So tief greift ein Zahn in den nächsten. Die Mulde ist gleich tief. Marke bei 0.5 mm: angenommen.",
+        "reach": "Noppe vor dem Band",
+        "reach_hint": "So weit steht die Noppe vom Rand des Bandes ab. Je weiter aussen am Bogen, desto mehr spreizen sich die Zähne.",
+        "angle": "Winkel des Schiebers",
+        "angle_hint": "So steil laufen die Wände des Schiebers von der geschlossenen Reihe weg. Marke bei 25°: angenommen.",
+        "side": "Querzug an jedem Band",
+        "side_hint": "So stark zieht etwa eine volle Tasche die Bänder am Schieber auseinander: die beiden Pfeile. Marke bei 20 N: so viel wiegen zwei Kilogramm.",
+        "caption": "Farbig sind die Zähne, die ineinandergreifen, andersfarbig der nächste am Schieber. Die Abstände, Noppen und der Bogen sind massstäblich, die Form der Zähne ist vereinfacht. Der dunkle Keil in der Mitte ist die Zunge des Schiebers.",
+        "bars_caption": "Die gestrichelte Linie zeigt, was ein Zahn braucht. Reicht der unterste Balken bis zu ihr, kommt er durch.",
+        "tiles": {
+          "widest": "Flachster Bogen, der reicht: Radius",
+          "tilt": "Winkel zwischen zwei Nachbarn",
+          "needed_tilt": "Nötiger Winkel",
+          "whole": "So viel länger müssten gerade 20 cm werden",
+          "holds": "Muss quer mindestens halten",
+          "runs": "Schieber darf höchstens brauchen",
+          "times": "Halten zu Schieben, wievielmal",
+          "close": "Zuziehen gegen den Querzug",
+          "drift": "Querzug treibt den Schieber auf mit"
+        },
+        "status": {
+          "stuck": "Der Schieber klemmt. Auf diesem Bogen ist die Lücke {{opening}} mm weit, ein Zahn mit Noppe braucht {{needed}} mm.",
+          "open": "Offen: Keine Noppe sitzt in einer Mulde. Am Schieber ist die Lücke {{opening}} mm weit, ein Zahn braucht {{needed}} mm.",
+          "closed": "Zu: Alle {{all}} Noppen sitzen in ihren Mulden. In der geraden Reihe kann im Modell keine heraus.",
+          "way": "{{hooks}} von {{all}} Noppen sitzen fest. Am Schieber ist die Lücke {{opening}} mm weit, ein Zahn braucht {{needed}} mm: Einer nach dem anderen kommt durch."
+        }
+      },
+      "model": {
+        "teeth": "Zwischen zwei Nachbarn der einen Reihe steckt immer ein Zahn der anderen. In der geraden Reihe bleibt ihm kaum Spiel. Um herauszukommen, bräuchte er auf beiden Seiten Platz für eine Noppe, auf der einen für seine eigene, auf der anderen für die des Nachbarn:",
+        "locked": "Das Spiel ist hier 0.14 mm, nötig wären zweimal 0.5 mm. Der Zahn sitzt fest, und jeder andere auch.",
+        "bend": "Der Schieber biegt beide Bänder nach aussen. Die Zähne stehen auf der Aussenseite des Bogens und spreizen sich wie Finger. Am Band bleibt ihr Abstand gleich, vorn an der Noppe wächst er:",
+        "opening": "Beim Start der Seite wächst die Lücke von 1.34 auf 2.29 mm. Am Schieber muss ein Zahn immer nur an einer Noppe vorbei, dafür braucht er 1.70 mm. Er kommt durch.",
+        "missing": "Fehlt ein Zahn, sitzen statt 31 noch 29 Noppen fest. Die beiden Zähne gegenüber sind nur noch auf einer Seite gehalten. Der Schieber läuft im Modell trotzdem weiter, denn er braucht immer nur einen Zahn. Wie viel schwächer die Stelle ist, rechnet das Modell nicht.",
+        "history": "Gideon Sundbäck erhielt 1917 das Patent auf gleiche Zähne mit Mulde und Noppe. Er setzte zehn oder elf auf einen Zoll statt vier. Schliesst ein Reissverschluss nicht mehr, liegt es oft am abgenutzten Schieber."
+      },
+      "computed": {
+        "closed_form": "Alles steht in geschlossenen Formeln, es läuft keine Zeit mit. Setzt man die Lücke gleich dem, was ein Zahn braucht, folgt der flachste Bogen, der noch reicht:",
+        "widest": "Hier sind das 21.2 mm. Zwei Nachbarn stehen dann in einem Winkel von 6.9° zueinander. Dieser Winkel hängt nur von der Noppe, vom Spiel und vom Abstand der Noppe zum Band ab.",
+        "slider": "Der Schieber ist auch ein Keil. Zieht etwas die Bänder quer auseinander, drücken sie auf seine schrägen Wände. Mit Reibung braucht das Zuziehen die Kraft F, und losgelassen treibt der Querzug ihn mit F′ auf:",
+        "wedge": "Bei 20 N an jedem Band und 25° sind das 29.4 N zum Zuziehen und 9.7 N zum Auflaufen. Ist der Winkel kleiner als der Reibungswinkel von 11.3°, bleibt der Schieber stehen und F′ gilt nicht mehr. Viele Schieber haben darum eine kleine Sperre, die zwischen die Zähne greift.",
+        "link_wedge": "Warum ein Keil steckt oder herausrutscht, zeigt:",
+        "assumed": "Aus einer Quelle stammt der Abstand der Zähne, zehn auf einen Zoll. Angenommen sind ihre Dicke von 1.2 mm, die Noppe, der Bogen, der Winkel und der Reibungskoeffizient 0.2. Gezählt ist eine Noppe auf einmal, weil ein Zahn am Schieber zuerst den einen und dann den anderen Nachbarn passiert. Müssten beide Noppen zugleich frei sein, dürfte der Radius nur 8.9 mm betragen.",
+        "left_out": "Weggelassen ist, dass Zähne und Band nachgeben. Echte Zähne können etwas federn und übereinander schnappen. Bei der Spirale sind es Windungen eines Kunststoffdrahts; gezeichnet sind auch dort einzelne Zähne. Die Kräfte zum Halten und Schieben sind nicht gerechnet, sondern stehen in einer Tabelle für die Ausrüstung von US-Behörden."
+      },
+      "sweet": {
+        "answer": "Er hält, weil in der geraden Reihe jeder Zahn von seinen Nachbarn festgehalten wird. Um alle auf einmal zu lösen, müssten 20 cm Reissverschluss im Modell um 68 mm länger werden, also um 34 %.",
+        "trick": "Der Trick ist der Bogen. Am Schieber muss ein Zahn immer nur an einer Noppe vorbei, dafür genügen 14 %. Der Bogen schafft sie vorn an den Noppen, ohne dass sich das Band dehnt. Zwei Nachbarn müssen sich dafür bloss um 6.9° gegeneinander drehen.",
+        "forces": "Wie gross der Unterschied sein kann, zeigt eine Tabelle von 1998 für Käufe der US-Behörden. Ein Reissverschluss aus Messing der Grösse 5 muss quer mindestens 578 N halten, so viel wie das Gewicht von 59 kg. Sein Schieber darf höchstens 11 N brauchen. Das ist 52-mal weniger.",
+        "link_sewing": "Angenäht wird er mit einer Naht, die ebenfalls Schlinge um Schlinge schliesst:"
+      },
+      "symbols": {
+        "s": "Spiel eines Zahns in der geraden Reihe",
+        "P": "Abstand von einem Zahn einer Reihe zum nächsten",
+        "t": "Dicke eines Zahns ohne Noppe",
+        "h": "Höhe der Noppe",
+        "g": "Lücke zwischen zwei Nachbarn auf dem Bogen, an den Noppen",
+        "w": "Abstand der Noppe vom Rand des Bandes",
+        "R": "Radius des Bogens",
+        "theta": "Winkel zwischen zwei Nachbarn",
+        "F": "Kraft zum Zuziehen",
+        "Fopen": "Kraft, die den Schieber auftreibt",
+        "S": "Querzug an jedem Band",
+        "alpha": "Winkel der Wände des Schiebers",
+        "mu": "Reibungskoeffizient, 0.2",
+        "phi": "Reibungswinkel"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zipper_P": "Abstand von einem Zahn einer Reihe zum nächsten",
+        "zipper_t": "Dicke eines Zahns ohne Noppe",
+        "zipper_h": "Höhe der Noppe",
+        "zipper_w": "Abstand der Noppe vom Rand des Bandes",
+        "zipper_R": "Radius des Bogens",
+        "zipper_theta": "Winkel zwischen zwei Nachbarn",
+        "zipper_F": "Kraft zum Zuziehen",
+        "zipper_Fopen": "Kraft, die den Schieber auftreibt",
+        "zipper_S": "Querzug an jedem Band",
+        "zipper_alpha": "Winkel der Wände des Schiebers",
+        "zipper_mu": "Reibungskoeffizient, 0.2",
+        "zipper_n": "Zähne auf einen Zoll",
+        "zipper_N": "Kraft senkrecht auf jede Wand",
+        "zipper_Fq": "Kraft quer, die der Reissverschluss mindestens halten muss",
+        "zipper_Fz": "Kraft, die der Schieber höchstens brauchen darf"
+      },
+      "cases": {
+        "zipper": {
+          "pitch": {
+            "title": "Abstand der Zähne: 2.54 mm",
+            "setting": "Der Start der Seite.",
+            "reads": "Der Winkel zwischen zwei Nachbarn mal der Radius des Bogens.",
+            "why": "Prüft, dass am Band der Abstand der Zähne erhalten bleibt: zehn auf einen Zoll."
+          },
+          "holds": {
+            "title": "Messing, Grösse 5: hält 578 N quer",
+            "setting": "Der Start der Seite.",
+            "reads": "Was der Reissverschluss quer mindestens halten muss.",
+            "why": "Prüft, dass die Tabelle richtig gelesen und in Newton umgerechnet ist: 130 Pfund."
+          },
+          "runs": {
+            "title": "Spirale, Grösse 5: Schieber höchstens 8.9 N",
+            "setting": "Wie beim Start, Zähne aus einer Spirale.",
+            "reads": "Was der Schieber höchstens brauchen darf.",
+            "why": "Prüft die zweite Zeile der Tabelle an der anderen Sorte Zähne: 2 Pfund."
+          },
+          "bend": {
+            "title": "Der flachste Bogen: 21.2 mm Radius",
+            "setting": "Der Start der Seite.",
+            "reads": "Der grösste Radius, bei dem ein Zahn noch durchkommt.",
+            "why": "Prüft die Bedingung, von der die ganze Seite lebt. Keine gelesene Quelle nennt sie als Formel.",
+            "step": "An den Noppen müssen zwei Zahndicken und eine Noppe Platz haben: 2·1.2 + 0.5 = 2.9 mm. Am Band sind es 2.54 mm. Der Unterschied von 0.36 mm auf 3 mm Abstand gibt den Winkel 0.12. Der Radius ist 2.54 mm / 0.12 = 21.2 mm."
+          },
+          "close": {
+            "title": "Zuziehen gegen 20 N: 29.4 N",
+            "setting": "Der Start der Seite.",
+            "reads": "Die Kraft zum Zuziehen gegen den Querzug.",
+            "why": "Prüft den Schieber als Keil mit Reibung an beiden Wänden.",
+            "step": "Quer müssen 20 N zusammenkommen: N·(cos 25° − 0.2·sin 25°) = 20 N, also N = 24.3 N. Längs wirken an beiden Wänden zusammen 2·24.3 N·(sin 25° + 0.2·cos 25°) = 29.4 N."
+          },
+          "drift": {
+            "title": "Querzug treibt den Schieber auf: 9.7 N",
+            "setting": "Der Start der Seite.",
+            "reads": "Die Kraft, mit der der Querzug den Schieber auftreibt.",
+            "why": "Prüft, dass die Reibung nun hält, statt zu bremsen. Sundbäck beschrieb schon 1913, wie Ziehen an den Enden den Schieber hinunterlaufen lässt.",
+            "step": "Die Reibung wechselt die Richtung: N·(cos 25° + 0.2·sin 25°) = 20 N, also N = 20.2 N. Längs bleiben 2·20.2 N·(sin 25° − 0.2·cos 25°) = 9.7 N."
+          }
+        }
+      }
+    }
+  }
+}

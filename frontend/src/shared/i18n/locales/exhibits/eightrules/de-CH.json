@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "eightrules": {
+      "view_pattern": "Zeilen aus schwarzen und weissen Zellen, eine unter der anderen, mit markierter Mittelspalte",
+      "view_surplus": "Schwarze minus weisse Zellen der Mittelspalte, neben dem Bereich einer geworfenen Münze",
+      "at": {
+        "row": "Hier stehen Zellen in einer Zeile, schwarz oder weiss. Darunter entsteht die nächste Zeile: Jede neue Zelle richtet sich nach den drei Zellen über ihr, links, Mitte und rechts. Für drei Zellen gibt es acht Fälle, also acht kleine Regeln.",
+        "number": "Sie legen für jeden Fall fest, ob die Zelle darunter schwarz wird. So gibt es 256 Sätze von acht Regeln, nummeriert von 0 bis 255. Am Anfang steht eine einzige schwarze Zelle."
+      },
+      "pattern": {
+        "caption": "Die oberste Zeile ist der Start, jede weitere folgt aus der Zeile darüber. Die zwei Pfeile zeigen auf die getönte Mittelspalte. Ist die erste Zeile ausgelost, zeigt das Bild nur die Mitte der Zeilen, ausser bei 128 Zeilen."
+      },
+      "surplus": {
+        "column": "Mittelspalte: schwarze minus weisse Zellen",
+        "coin": "Bereich, in dem eine Münze meistens bleibt",
+        "axis": "Zellen der Mittelspalte, von oben gezählt",
+        "caption": "Die Mittelspalte geht unter dem Bild weiter, hier bis zur Zelle 1000. Die Münze zählt Kopf als schwarz und Zahl als weiss. An jeder einzelnen Stelle liegt sie in rund 95 von 100 Versuchen im farbigen Bereich. Was über 100 oder unter −100 geht, ist abgeschnitten."
+      },
+      "rules": {
+        "title": "Die acht Regeln",
+        "case": "Oben {{left}}, {{here}}, {{right}}. Darunter {{below}}.",
+        "black": "schwarz",
+        "white": "weiss"
+      },
+      "play": {
+        "title": "Acht Regeln einstellen",
+        "hint": "Drücken Sie auf eine Regel, und ihre Antwort kehrt sich um. Welche Nummern sehen nach Zufall aus?",
+        "again": "Neue erste Zeile auslosen",
+        "known": "Bekannte Nummern",
+        "start": "Erste Zeile",
+        "start_one": "Eine schwarze Zelle",
+        "start_lot": "Ausgelost",
+        "rule": "Nummer",
+        "rule_hint": "Die Zahlen unter den schwarzen Antworten ergeben zusammen die Nummer.",
+        "rows": "Zeilen im Bild",
+        "rows_hint": "Ändert nur, wie viel vom Muster zu sehen ist.",
+        "last_tile": "Schwarze Zellen in der letzten Zeile des Bilds",
+        "all_tile": "Schwarze Zellen im ganzen Bild",
+        "middle_tile": "Schwarze unter den ersten {{cells}} Zellen der Mittelspalte",
+        "status": {
+          "so": "Nummer {{rule}}: In der Mittelspalte sind {{black}} von {{cells}} Zellen schwarz.",
+          "still": "In ihrer unteren Hälfte wechselt sie die Farbe nicht mehr.",
+          "repeats": "In ihrer unteren Hälfte wiederholt sie sich alle {{steps}} Zeilen.",
+          "never": "Eine Wiederholung findet sich darin nicht, obwohl nichts ausgelost ist.",
+          "never_lot": "Eine Wiederholung findet sich darin nicht. Hier ist aber schon die erste Zeile ausgelost."
+        }
+      },
+      "sweet": {
+        "answer": "Echten Zufall machen sie nicht: Dieselben acht Regeln und dieselbe erste Zeile geben immer dasselbe Bild. Aber die Mittelspalte von Nummer 30 lässt sich vom Zufall kaum unterscheiden. Aus einer einzigen schwarzen Zelle werden dort 481 der ersten 1000 Zellen schwarz, und diese Seite findet darin keine Wiederholung. Am linken Rand bleibt das Muster dagegen regelmässig gestreift.",
+        "tests": "Stephen Wolfram, von dem die Nummern stammen, hat weiter gezählt. In der ersten Milliarde Zellen der Mittelspalte sind {{black}} schwarz, und sie wiederholt sich dort nicht. Sein Programm Mathematica zog früher Zufallszahlen aus Nummer 30. Moshe Sipper und Marco Tomassini nahmen alle Spalten auf einmal. In einem ihrer Tests schnitt Nummer 30 dabei schlecht ab.",
+        "open": "Bewiesen ist wenig. Niemand weiss, ob sich die Mittelspalte irgendwann doch wiederholt und ob beide Farben auf Dauer gleich oft kommen. Für drei solche Fragen hat Wolfram 2019 zusammen {{prize}} Dollar ausgesetzt. Er nennt auch, was Erica Jen 1986 gezeigt hat: Zwei Spalten können sich nicht beide auf Dauer wiederholen.",
+        "few": "Die meisten Nummern sind zahm. Startet man mit einer schwarzen Zelle, findet diese Seite nur bei 13 der 256 Nummern keine Wiederholung in der Mittelspalte. Bei fünf davon ist die Spalte fast ganz einfarbig. Übrig bleiben acht: Nummer 30 und Nummer 45, dazu beide gespiegelt, mit vertauschten Farben und mit beidem. Halb schwarz zu sein genügt nicht. Bei Nummer 50 wechselt die Mittelspalte in jeder Zeile die Farbe.",
+        "shell": "Das Gehäuse der Kegelschnecke Conus textile trägt ein Muster, das Nummer 30 ähnlich sieht. Ob die Schnecke nach solchen Regeln färbt, folgt aus der Ähnlichkeit nicht."
+      },
+      "model": {
+        "intro": "Alle Zellen einer Zeile wechseln gleichzeitig, und jede sieht nur sich selbst und ihre zwei Nachbarn. Stephen Wolfram hat solche Regelsätze 1983 beschrieben und nummeriert. Sie heissen elementare zelluläre Automaten.",
+        "number": "Jeder der acht Fälle hat eine Kennzahl von 0 bis 7. Ist seine Antwort schwarz, zählt er 2 hoch diese Zahl. Alles zusammen ist die Nummer. Bei Nummer 30 sind es 16 + 8 + 4 + 2.",
+        "thirty": "Nummer 30 in einem Satz: Die neue Zelle ist schwarz, wenn entweder die linke schwarz ist oder mindestens eine der beiden anderen, aber nicht beides zugleich.",
+        "ninety": "Nummer 90 lässt die Mitte weg: Schwarz wird die Zelle, wenn genau einer der zwei Nachbarn schwarz ist. Das ergibt die Spitze. Wie viele Zellen in Zeile n schwarz sind, verrät n in Binärschrift: 2 hoch die Anzahl ihrer Einsen. Die Startzeile ist die Zeile 0.",
+        "others": "Nummer 110 wächst aus einer schwarzen Zelle nur nach links. Matthew Cook hat 2004 den Beweis veröffentlicht, dass sie alles berechnen kann, was ein Computer berechnen kann, wenn die erste Zeile dafür eingerichtet ist. Nummer 184 ist einfacher Verkehr. Losen Sie dafür die erste Zeile aus: Die schwarzen Zellen sind Autos, und jedes rückt nach rechts, wenn dort frei ist.",
+        "left_out": "Das Modell kennt nur zwei Farben, zwei Nachbarn und eine Zeile. Mit mehr davon gibt es noch viel mehr Regelsätze.",
+        "conway_link": "Regeln für eine ganze Fläche, mit acht Nachbarn statt zwei:",
+        "jam_link": "Der Verkehr von Nummer 184, mit mehr Tempo und Fahrern, die trödeln:",
+        "runs_link": "Woran man echte Münzwürfe erkennt:"
+      },
+      "computed": {
+        "starts": "Mit einer schwarzen Zelle am Anfang ist die Zeile endlos. Gerechnet wird so breit, wie das Muster gewachsen sein kann, und alles ausserhalb hat eine einzige Farbe. Eine ausgeloste Zeile hat 255 Zellen, jede mit gleicher Chance schwarz oder weiss. Sie ist ein Ring: Nach der letzten Zelle kommt wieder die erste. Gerundet wird nirgends.",
+        "coin": "Das ist der farbige Bereich im zweiten Bild. Der Überschuss von Kopf über Zahl bleibt bei n Würfen in rund 95 von 100 Versuchen unter dem Doppelten der Wurzel aus n. Bei 1000 Würfen sind das 63. Wer darin bleibt, ist damit nicht als Zufall erwiesen. Nur wer weit hinausläuft, fällt auf.",
+        "repeats": "Eine Wiederholung sucht die Seite in den Zellen 501 bis 1000 der Mittelspalte, und zwar jede, die nach höchstens 300 Zeilen wiederkommt. Eine längere oder spätere würde sie nicht bemerken.",
+        "sources": "Grundlagen: Wikipedia, «Elementary cellular automaton», «Rule 30», «Rule 90», «Rule 110» und «Rule 184»; Stephen Wolfram, «Announcing the Rule 30 Prizes» (2019). Der Bereich der Münze ist die übliche Näherung."
+      },
+      "symbols": {
+        "N": "Nummer des Regelsatzes, 0 bis 255",
+        "k": "Kennzahl des Falls, 0 bis 7",
+        "s": "Antwort im Fall k: 1 für schwarz, 0 für weiss",
+        "lmr": "linke, mittlere und rechte Zelle darüber: 1 für schwarz, 0 für weiss",
+        "below": "neue Zelle darunter",
+        "xor": "entweder das eine oder das andere, nicht beides",
+        "or": "das eine oder das andere oder beides",
+        "B": "schwarze Zellen in Zeile n bei Nummer 90",
+        "n": "Zeile, der Start ist 0",
+        "e": "Einsen in der Binärschrift von n",
+        "U": "Kopf minus Zahl nach n Würfen",
+        "tosses": "Anzahl Würfe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eightrules": {
+          "thousand": {
+            "title": "481 von 1000",
+            "setting": "Nummer 30, eine schwarze Zelle am Anfang.",
+            "reads": "Unter den ersten 1000 Zellen der Mittelspalte sind 481 schwarz.",
+            "why": "Prüft die Mittelspalte an der Zählung von Wolfram. Ein einziger Fehler in 1000 Zeilen würde sich ausbreiten."
+          },
+          "ten_thousand": {
+            "title": "5032 von 10 000",
+            "setting": "Nummer 30, zehnmal so weit wie auf der Seite.",
+            "reads": "Unter den ersten 10 000 Zellen der Mittelspalte sind 5032 schwarz.",
+            "why": "Prüft dasselbe über eine viel längere Strecke, auf der sich ein seltener Fehler zeigen würde."
+          },
+          "grown": {
+            "title": "19 schwarze Zellen in Zeile 17",
+            "setting": "Nummer 30, 18 Zeilen im Bild.",
+            "reads": "In Zeile 17 sind 19 Zellen schwarz.",
+            "why": "Prüft eine ganze Zeile statt nur der Mitte. Die Startzeile zählt als Zeile 0."
+          },
+          "powers": {
+            "title": "Spitze: 64 in Zeile 63",
+            "setting": "Nummer 90, 64 Zeilen im Bild.",
+            "reads": "63 hat in Binärschrift sechs Einsen. 2 hoch 6 ist 64.",
+            "why": "Prüft die Regel mit den Einsen dort, wo jede zweite Zelle schwarz ist."
+          },
+          "universal": {
+            "title": "Nummer 110 als Zahl gelesen",
+            "setting": "Nummer 110, 10 Zeilen im Bild.",
+            "reads": "Zeile 9, schwarz als 1 und weiss als 0, ist in Binärschrift 396 800.",
+            "why": "Prüft jede Zelle einer Zeile an ihrem Platz, nicht nur die Anzahl."
+          },
+          "lace": {
+            "title": "Spitze: 729 im ganzen Bild",
+            "setting": "Nummer 90, 64 Zeilen im Bild.",
+            "reads": "Die Summe aller Zeilen von 0 bis 63 ist 3 hoch 6, also 729.",
+            "why": "Prüft alle 64 Zeilen auf einmal.",
+            "step": "Die Zeilen 0 bis 63 sind alle Binärzahlen mit sechs Stellen. Steht an einer Stelle 0, bleibt die Anzahl gleich, steht dort 1, verdoppelt sie sich. Jede Stelle trägt darum 1 + 2 = 3 bei, sechs Stellen also 3 hoch 6 = 729."
+          }
+        }
+      },
+      "symbols": {
+        "eightrules_B": "schwarze Zellen in Zeile n",
+        "eightrules_n": "Zeile, der Start ist 0",
+        "eightrules_M": "schwarze unter den ersten c Zellen der Mittelspalte",
+        "eightrules_c": "Anzahl Zellen, von oben gezählt",
+        "eightrules_Z": "Zeile n als Binärzahl gelesen"
+      }
+    }
+  }
+}

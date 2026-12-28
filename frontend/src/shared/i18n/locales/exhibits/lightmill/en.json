@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lightmill": {
+      "at": {
+        "bulb": "A glass bulb with nearly all the air pumped out. Inside, a small wheel sits on a point: four vanes, each black on one side and a mirror on the other. When light falls in, it turns, and the black sides retreat.",
+        "page": "Beside the bulb the drawing shows a single vane from its edge, with the two forces that push on it. Below that you see its black side from the front. Let air into the bulb or pump it out, and watch for when the wheel turns."
+      },
+      "view_scene": "A glass bulb with a wheel of four vanes; beside it a vane from its edge, the gas pushing from the black side and the light from the mirror",
+      "view_chart": "Chart: the push of the gas grows with the pressure, is strongest at a few pascals and then falls again; the push of the light is the same at every pressure",
+      "view_rim": "Three black vanes: at 100 Pa the gas pushes only on a thin rim, at 3 Pa on a broad one, at 0.1 Pa on the whole face",
+      "scene": {
+        "gas": "Gas: {{n}} nN",
+        "light": "Light: {{n}} nN",
+        "rim": "It pushes here:",
+        "rpm": "turns/min"
+      },
+      "chart": {
+        "gas": "push of the gas on one vane, in nN",
+        "light": "push of the light, the other way",
+        "needed": "what the bearing holds back",
+        "axis": "pressure in the bulb in Pa"
+      },
+      "rim": {
+        "caption": "In colour: roughly where the gas pushes, and how hard, in full sun. At 100 Pa the rim is only 0.09 mm wide; it is drawn thicker here."
+      },
+      "play": {
+        "title": "Pump the bulb empty",
+        "hint": "Change the pressure and see how much air the wheel needs. Then set the friction to 0 and pump as far as you can.",
+        "pressure": "Pressure in the bulb",
+        "pressure_hint": "The air outside has about 100,000 Pa.",
+        "light": "Light",
+        "light_hint": "1000 W/m² is full sun. Here it comes from all sides alike.",
+        "gap": "Black warmer than mirror, in full sun",
+        "gap_hint": "0.1 to 0.5 K have been measured. The better the vane insulates, the more it is.",
+        "vane": "Diameter of a vane",
+        "vane_hint": "The 15 mm are our choice. Vanes of about 1 cm² are usual; as a disc that would be 11 mm.",
+        "friction": "Friction in the bearing",
+        "friction_hint": "1 nN·m is assumed. At 0 the wheel turns without any friction.",
+        "to_end": "Final speed",
+        "caption": "The arrow of the gas points at the black side, that of the light at the mirror. Ten times the force makes an arrow only one piece longer. The dots stand for the gas; they are not a count. The wheel is never drawn faster than 45 turns a minute, but the number is right.",
+        "chart_caption": "The dot is your mill. The black sides flee where the gas pushes harder than light and bearing together. Where the light pushes harder than gas and bearing together, the wheel turns the other way. Each line of the grid is ten times the one before.",
+        "tiles": {
+          "gas": "Push of the gas",
+          "light": "Push of the light",
+          "end": "Speed in the end",
+          "settle": "Time to two thirds of it",
+          "path": "Way between two hits",
+          "best": "Pressure at which the gas pushes hardest"
+        },
+        "status": {
+          "flees": "The gas pushes {{times}} times as hard as the light. The black sides flee, in the end at {{rpm}} turns a minute.",
+          "light_wins": "Here the light pushes harder than what is left of the gas. The black sides lead, in the end at {{rpm}} turns a minute.",
+          "dark": "In the dark neither side gets warmer than the other, and in the end the wheel stands still.",
+          "too_thin": "In the end the wheel stands still: there is too little gas to overcome the friction.",
+          "too_dense": "In the end the wheel stands still: in gas this dense only the outermost rim of the vanes is pushed, and that is not enough against the friction.",
+          "too_weak": "In the end the wheel stands still, and no other pressure helps. It needs more light, warmer or larger vanes, or less friction."
+        }
+      },
+      "model": {
+        "intro": "Light really does push. But it pushes the mirror harder than the black side, because it bounces off the mirror and gets stuck in the black. If light drove the mill, the black sides would have to lead:",
+        "light": "Light presses twice as hard on the mirror; what is left over is I/c once. In full sun that is 3.3 μPa, and 0.59 nN on a vane of 15 mm. It cannot be more: here the black swallows everything and the mirror throws everything back.",
+        "link_lightsail": "Where light does work as a drive:",
+        "warm": "So what pushes? The black swallows light and gets a little warmer than the mirror. Molecules that touch it fly off faster and kick it back harder. But that alone is not enough: in front of the warm side the gas is thinner, and fewer molecules hit it. In dense gas the two cancel in the middle of the vane.",
+        "rim": "At the rim this sum does not come out even. Molecules from both sides meet there, and the gas creeps round the edge from the cold side to the warm one. On a strip about as wide as a molecule’s way between two hits, some pressure on the black side is left over.",
+        "gas": "This is how hard the gas pushes a vane, from the warm side to the cold. The number f grows as the air gets thinner, from almost nothing to 1.57. At 3 Pa and 0.5 K it is 62 nN, about a hundred times what the light pushes.",
+        "between": "That is why there is a best pressure. In dense gas only the rim is pushed; in thin gas the whole face is, but hardly any molecules are left. In the model the push is strongest at about 3 Pa, some 34,000 times less than outside. The wheel is fastest at 1.5 Pa already, because thinner air also holds it back less. Below 0.2 Pa and above about 200 Pa it stands still; these limits depend on the friction we assumed.",
+        "history": "William Crookes built the mill in 1873 and believed that light drove it. In 1876 Arthur Schuster observed a force on the glass bulb in the opposite direction. So the drive had to sit inside the bulb. In 1901 Pyotr Lebedev showed that the vanes stay still in a very good vacuum. In the same year finer instruments also measured the pressure of light."
+      },
+      "computed": {
+        "source": "Researchers at Kyoto University worked out in 2025 and 2026 how hard a gas pushes and brakes a thin round disk, from dense air almost to emptiness. The model takes their tables for each of the four vanes. Everything depends on one number, which says how thin the air is for the vane:",
+        "thin": "κ is large when the molecules fly far before they collide. At 3 Pa that is 2.2 mm.",
+        "end": "The wheel speeds up until the air holds it back as hard as the gas pushes, less the light and the bearing. The number h is the drag of the air from the same tables. Written like this it holds when the black sides flee. At 3 Pa it gives 14 turns a minute.",
+        "settles": "The speed closes in on its end more and more slowly. After the time τ a good third is still missing; at 3 Pa that is after 31 s.",
+        "assumed": "Three things are assumed: the difference in warmth grows in step with the light; the bearing holds back equally at every speed; and a vane weighs as much as mica 0.1 mm thick.",
+        "real": "A measurement of 1876 fits only in part: at 200 turns a minute about 2 μN acted on all four vanes. With 0.5 K the model gets no further than 21 turns at any pressure, even without friction. With 5 K it is about 200 at 1 Pa, with 1.8 μN. So force and speed fit each other, but only if those vanes got much warmer than the ones measured later.",
+        "left_out": "Not worked out: the thickness of the vanes, the glass wall close by, the air one vane blows at the next, square vanes, and light from one side only. The Kyoto calculation has a single number for the air’s viscosity and its heat conduction. We took the viscosity; by the heat conduction all pressures would be about 1.4 times higher. And if a mill is cooled quickly it turns backwards for a while, because then the black sides are the colder ones. The page does not show that."
+      },
+      "sweet": {
+        "trick": "The trick is the almost empty bulb. Too much air, and only a wafer-thin rim is pushed. Too little, and there is hardly anyone left to push. In between, half a degree of difference is enough to turn the wheel:",
+        "light_wins": "And the light? Set the friction to 0 and pump down to 0.001 Pa. Below 0.008 Pa the light pushes harder than the gas in the model, and the wheel turns the other way. But it hardly gets going: at 0.001 Pa it takes eight hours to reach two thirds of its final speed. With the friction we assumed it would stay still, since that holds back 21 times what the light pushes.",
+        "link_gasspeeds": "How fast the molecules are that do the pushing:"
+      },
+      "symbols": {
+        "FL": "push of the light on one vane, towards the black side",
+        "I": "light on each side, at most 1000",
+        "c": "speed of light, 299,792,458",
+        "A": "area of a vane",
+        "FG": "push of the gas on one vane, away from the black side",
+        "p": "pressure in the bulb",
+        "L": "radius of a vane, 0.0075",
+        "dT": "how much warmer the black side is",
+        "T": "temperature of the gas, 293.15",
+        "f": "number from the table, by κ",
+        "kappa": "how thin the air is for the vane",
+        "mu": "viscosity of air, 0.0000182",
+        "v": "measure of the molecules’ speed, 410",
+        "Rs": "gas constant of air, 287",
+        "ne": "speed in the end",
+        "a": "arm from the axle to the middle of a vane, 0.02",
+        "FB": "what the bearing holds back per vane",
+        "h": "drag of the air, from the tables",
+        "M": "torque of the friction in the bearing",
+        "n": "speed of the wheel",
+        "t": "time",
+        "n0": "speed at the start",
+        "tau": "time until a good third is still missing"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightmill": {
+          "light": {
+            "title": "Push of the light on a vane: 0.59 nN",
+            "setting": "Full sun from all sides, vanes of 15 mm.",
+            "reads": "The push of the light.",
+            "why": "Tests how hard light can push at most, and which way.",
+            "step": "Light presses on the mirror with 2 I/c and on the black with I/c. I/c is left over: 1000 W/m² divided by the speed of light, times 1.77 cm²."
+          },
+          "push": {
+            "title": "Push of the gas at κ = 1: 45.4 nN",
+            "setting": "0.996 Pa, full sun, 0.5 K.",
+            "reads": "The push of the gas.",
+            "why": "Tests the force on one row of the Kyoto table, where f = 0.95034."
+          },
+          "thin": {
+            "title": "Almost no air: 0.075 nN",
+            "setting": "0.001 Pa, full sun, 0.5 K.",
+            "reads": "The push of the gas.",
+            "why": "Tests the limit in which molecules never hit one another. There f is exactly π/2, and the whole face is pushed. At 0.001 Pa half a thousandth of it is still missing."
+          },
+          "speed": {
+            "title": "Final speed without friction: 18.8 turns/min",
+            "setting": "1.99 Pa, full sun, 0.5 K, friction 0.",
+            "reads": "The speed in the end.",
+            "why": "Tests the drag of the air against a second paper: the model takes it from the table of speeds of 2026, the expected value from the table of forces of 2025.",
+            "step": "At κ = 0.5 the gas pushes with 58.6 nN and the light with 0.59 nN against it. The drag h = 5.3814 balances that at 3.9 cm/s, and on an arm of 2 cm this is 18.8 turns a minute."
+          },
+          "dense": {
+            "title": "Getting going in dense gas: 23.4 s",
+            "setting": "300 Pa, vanes of 15 mm.",
+            "reads": "The time to two thirds of the final speed.",
+            "why": "Tests the limit of dense air, which holds a disk back with 16 μ L U, after Stokes. The model carries on the table, which at its edge is still 1.2% below that."
+          },
+          "best": {
+            "title": "Where the gas pushes hardest: ℓ/2L ≈ 0.1",
+            "setting": "3.26 Pa, vanes of 15 mm.",
+            "reads": "The way between two hits, divided by the diameter of the vane.",
+            "why": "Tests the model against plates measured in argon and helium. It gives 0.14. The peak is flat: at 0.1 the gas still pushes 98% as hard. That is why 40% deviation is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "lightmill_FG": "push of the gas on one vane, away from the black side",
+        "lightmill_FL": "push of the light on one vane, towards the black side",
+        "lightmill_p": "pressure in the bulb",
+        "lightmill_L": "radius of a vane, 0.0075",
+        "lightmill_dT": "how much warmer the black side is",
+        "lightmill_T": "temperature of the gas, 293.15",
+        "lightmill_a": "arm from the axle to the middle of a vane, 0.02",
+        "lightmill_mu": "viscosity of air, 0.0000182",
+        "lightmill_I": "light on each side, at most 1000",
+        "lightmill_c": "speed of light, 299,792,458",
+        "lightmill_f": "number from the table, by κ",
+        "lightmill_n": "speed of the wheel",
+        "lightmill_h": "drag of the air, from the tables",
+        "lightmill_v": "measure of the molecules’ speed, 410",
+        "lightmill_tau": "time until a good third is still missing",
+        "lightmill_sigma": "mass of a vane by area, 0.28",
+        "lightmill_l": "a molecule’s way between two hits"
+      }
+    }
+  }
+}

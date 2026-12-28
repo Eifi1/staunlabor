@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "fourweights": {
+      "view_scene": "Balanza de dos platillos: a la izquierda la carga; las pesas a la izquierda, a la derecha y aparte; debajo, las cargas de 1 a 40 kg",
+      "view_stair": "Cuatro barras sobre un eje de 0 a 40 kg: las cargas que añade cada pesa nueva, sin huecos",
+      "at": {
+        "balance": "En el platillo izquierdo hay una carga, un número entero de kilogramos. Usted tiene cuatro pesas. Cada una puede ir a la derecha, a la izquierda junto a la carga, o quedar aparte.",
+        "places": "Equilibre la balanza. Para 4 kg basta poner 1 y 3 a la derecha. Para 5 kg hay que pensar de otra manera."
+      },
+      "play": {
+        "title": "Elegir la carga, colocar las pesas",
+        "hint": "Toque una pesa para cambiarla de sitio y un número de abajo para poner esa carga. La animación pesa una carga tras otra, empezando por la que está puesta.",
+        "caption": "Todos los números en kilogramos. El saco es la carga. La balanza se inclina hacia el lado más pesado; cuánto, solo está insinuado.",
+        "lay": "Colocar la solución",
+        "set": "Pesas en kg",
+        "load": "Carga",
+        "load_hint": "Lo que hay en el platillo izquierdo, en kilogramos enteros.",
+        "weight": "Pesa de {{kg}} kg",
+        "place": {
+          "left": "izquierda",
+          "aside": "fuera",
+          "right": "derecha"
+        },
+        "left": "Platillo izquierdo",
+        "right": "Platillo derecho",
+        "right_only_to": "Cada carga hasta, pesas solo a la derecha",
+        "both_to": "Cada carga hasta, pesas a ambos lados",
+        "status": {
+          "level": "En equilibrio: {{left}} = {{right}}.",
+          "left_heavy": "El platillo izquierdo pesa {{over}} kg de más: {{left}} kg contra {{right}} kg.",
+          "right_heavy": "El platillo derecho pesa {{over}} kg de más: {{right}} kg contra {{left}} kg.",
+          "can_right": "Para esta carga bastan pesas en el platillo derecho.",
+          "can_both": "Esta carga solo se puede pesar si también hay pesas junto a ella.",
+          "cannot": "Con estas cuatro pesas no se puede pesar esta carga."
+        }
+      },
+      "scene": {
+        "aside": "aparte"
+      },
+      "key": {
+        "right": "bastan pesas a la derecha",
+        "both": "solo con pesas también a la izquierda",
+        "none": "no se puede"
+      },
+      "stair": {
+        "axis": "Cargas en kg",
+        "caption": "El punto es la pesa nueva; la barra, las cargas que añade: desde la pesa menos todo lo que ya se podía hasta la pesa más todo ello."
+      },
+      "sweet": {
+        "answer": "Se ponen pesas también junto a la carga. Allí restan. Para 5 kg, la de 9 va a la derecha y las de 1 y 3 van a la izquierda con la carga: 5 + 1 + 3 = 9. Así, 1, 3, 9 y 27 kg pesan cualquier número entero de kilogramos hasta 40.",
+        "grow": "¿Por qué precisamente estas cuatro? Con 1 y 3 se puede todo hasta 4 kg. Una pesa nueva de 9 kg llega entonces 4 kg hacia abajo y 4 kg hacia arriba: de 5 a 13. Eso enlaza justo. Con 10 kg quedaría un hueco en 5; con 8 kg, los 4 kg estarían cubiertos dos veces. Por eso después de 13 viene 27, que llega de 14 a 40.",
+        "right_only": "Si las mismas cuatro pesas están solo a la derecha, se pueden pesar apenas 15 de las 40 cargas, y ya faltan los 2 kg. A quien quiera usar un solo platillo le convienen más 1, 2, 4 y 8 kg: pesan cada carga hasta 15 kg, pero no más."
+      },
+      "model": {
+        "intro": "Una balanza de dos brazos iguales compara: está en equilibrio cuando ambos platillos llevan lo mismo. Una pesa a la derecha tira contra la carga; una pesa a la izquierda la ayuda.",
+        "balance": "En equilibrio, la carga es la suma de las pesas de la derecha menos la suma de las pesas de la izquierda. Cada pesa tiene uno de tres papeles.",
+        "balance_numbers": "Para 20 kg, 27 y 3 están a la derecha, 9 y 1 a la izquierda: 20 = 27 − 9 + 3 − 1. Cada platillo lleva entonces 30 kg.",
+        "next": "Si ya se puede pesar cada carga hasta R, una pesa nueva w cubre todo de w − R a w + R. Se sigue sin huecos si w − R es como mucho R + 1.",
+        "next_numbers": "Así, de R = 0 sale w = 1, de 1 sale 3, de 4 sale 9 y de 13 sale 27. Con una quinta pesa de 81 kg se llegaría a 121 kg.",
+        "count": "Este es el máximo de cargas distintas con n pesas: arriba con un platillo, donde cada pesa está o no está; abajo con los dos. De las tres posibilidades por pesa se descarta el caso en que todo queda aparte, y la mitad del resto solo tiene izquierda y derecha cambiadas.",
+        "count_numbers": "Para cuatro pesas son 15 y 40; para cinco, 31 y 121. El tercer juego de la página, 1, 2, 5 y 10 kg, solo llega a 18 kg con ambos platillos, porque muchas cargas se pueden pesar de varias maneras.",
+        "unique": "Para 40 kg no hay otro juego de cuatro pesas, y con tres no se puede. El problema lleva el nombre de Bachet, que lo anotó a comienzos del siglo XVII; según el matemático Edwin O’Shea, ya está en Fibonacci, en 1202.",
+        "to_cards": "Las potencias de dos, 1, 2, 4, 8, están también detrás de este truco de cartas:",
+        "left_out": "Se ha omitido: los errores de una balanza y de unas pesas reales, los brazos de distinta longitud y todo lo que hay entre los kilogramos enteros."
+      },
+      "computed": {
+        "trial": "El navegador prueba las 81 maneras de colocar cuatro pesas y guarda una para cada carga. Si hay varias, toma la que tiene menos pesas junto a la carga y, después, la que tiene menos pesas en total.",
+        "division": "Para 1, 3, 9 y 27 también se puede hacer a mano: divida la carga entre 3 una y otra vez y admita como resto solo −1, 0 o 1. Aquí, para 20 kg.",
+        "digits": "Los restos, leídos desde arriba, dicen adónde van 1, 3, 9 y 27: −1 significa izquierda, 0 fuera, 1 derecha. Son las cifras de la carga en el «sistema ternario equilibrado», que tiene las cifras −1, 0, 1 en lugar de 0, 1, 2.",
+        "to_coins": "También aquí la balanza tiene tres respuestas, y de nuevo cuentan las potencias de tres:"
+      },
+      "symbols": {
+        "L": "carga",
+        "d": "papel de una pesa: 1 derecha, −1 izquierda junto a la carga, 0 fuera",
+        "wi": "cada una de las pesas",
+        "w": "pesa nueva",
+        "R": "ya se puede pesar cada carga hasta esta",
+        "N1": "cargas, pesas solo a la derecha",
+        "N2": "cargas, pesas en ambos platillos",
+        "n": "número de pesas",
+        "q": "número entero que resulta al dividir entre 3",
+        "r": "resto: −1, 0 o 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourweights": {
+          "forty": {
+            "title": "Cuatro pesas llegan a 40 kg",
+            "setting": "1, 3, 9 y 27 kg, carga de 40 kg.",
+            "reads": "O’Shea (2010): para 1 a 40 no hacen falta más que las cuatro pesas 1, 3, 9 y 27.",
+            "why": "Comprueba la respuesta a la pregunta de la página: debe poderse pesar cada carga entera de 1 a 40 kg. Se admite 10⁻⁹."
+          },
+          "twenty": {
+            "title": "20 kg: 30 kg a la derecha",
+            "setting": "1, 3, 9 y 27 kg, carga de 20 kg.",
+            "reads": "O’Shea (2010): 20 = −1 + 3 − 9 + 27.",
+            "why": "Comprueba que la página coloca las pesas como la fuente. Se admite 10⁻⁹."
+          },
+          "fifteen": {
+            "title": "Un platillo, cuatro pesas: 15 kg",
+            "setting": "1, 2, 4 y 8 kg, carga de 15 kg, pesas solo a la derecha.",
+            "reads": "O’Shea (2010): para un solo platillo y 15, la única solución es 1 + 2 + 4 + 8.",
+            "why": "Comprueba hasta dónde se llega con un platillo. Se admite 10⁻⁹."
+          },
+          "sixty": {
+            "title": "60 con cinco pesas: 90 a la derecha",
+            "setting": "1, 3, 9, 27 y 81; la página no tiene una quinta pesa, así que aquí no hay nada que ajustar.",
+            "reads": "Wikipedia: 81 y 9 en el otro platillo, 27 y 3 con la carga de 60 g, 1 aparte.",
+            "why": "Comprueba la colocación de las pesas en un caso ajeno a la página. Da igual que sean gramos o kilogramos. Se admite 10⁻⁹."
+          },
+          "five": {
+            "title": "Cinco pesas llegan a 121 kg",
+            "setting": "Cinco veces la pesa más pesada que no deja hueco; nada que ajustar en la página.",
+            "reads": "O’Shea (2010): las potencias de tres son la única solución para ½(3ⁿ⁺¹ − 1), con n + 1 pesas.",
+            "why": "Comprueba la regla «el doble de lo que ya se podía, y uno más» con la fórmula. Se admite 10⁻⁹."
+          },
+          "alone": {
+            "title": "Las mismas pesas solo a la derecha: 15 cargas",
+            "setting": "1, 3, 9 y 27 kg, carga de 13 kg.",
+            "reads": "O’Shea (2010): con 1, 3, 9 y 27 cada carga de 1 a 40 se puede pesar exactamente de una manera.",
+            "why": "Comprueba cuánto importa el platillo izquierdo: 15 cargas en lugar de 40. Se admite 10⁻⁹.",
+            "step": "Cada una de las cuatro pesas está a la derecha o no: 2⁴ = 16 posibilidades. Como cada carga tiene una sola manera, todas son distintas. Sin el platillo vacío quedan 15."
+          }
+        }
+      },
+      "symbols": {
+        "fourweights_R": "se puede pesar cada carga hasta esta",
+        "fourweights_R1": "se puede pesar cada carga hasta esta, pesas solo a la derecha",
+        "fourweights_S": "pesas en el platillo derecho",
+        "fourweights_n": "número de pesas",
+        "fourweights_N1": "cargas, pesas solo a la derecha"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lidar": {
+      "at": {
+        "robot": "Some robot vacuum cleaners carry a small round turret on top. A laser turns inside it. In every direction it sends a short flash of light and waits until the echo is back.",
+        "dots": "Each time becomes a dot: this far in this direction, something is there. After one turn the dots trace the walls, as far as the light has reached them."
+      },
+      "view_room": "The room from above with the scanner, the flash on its way and the dots it has measured",
+      "view_times": "For every direction the time until the echo was back",
+      "view_trip": "Where three flashes are as time goes on, on the way to walls at three distances and back",
+      "view_reach": "From how far away a surface can still be seen, by how much light it throws back",
+      "scene": {
+        "scanner": "The scanner in the room"
+      },
+      "chart": {
+        "time": "Time there and back (ns)",
+        "direction": "Direction (°)",
+        "caption": "This is all the scanner has: a time for each direction. 0° is to the right in the picture, 90° is down. Where no echo came there is a gap.",
+        "away": "Distance of the flash from the scanner (m)",
+        "since": "Time since the flash (ns)",
+        "reach": "Still seen from (m)",
+        "share": "Light thrown back (%)"
+      },
+      "play": {
+        "title": "Look around",
+        "hint": "“Scan” sends the laser round once. Here that takes 12 s, a real scanner needs a tenth of a second. Then put the scanner somewhere else and scan again: the dots of the last 6 places stay. Can you find places from which everything is known? Three can be enough.",
+        "scan": "Scan",
+        "wipe": "Clear the dots",
+        "caption": "The room from above, 8 m by 5 m, with two cupboards and a partition in the middle. Drag the scanner, or tap in the room. Dots: an echo came from here. Crosses: dots where nothing is. Small rings: earlier places. With a large error of the clock some dots fall outside the picture.",
+        "walls": "Show the walls",
+        "walls_hint": "Off: you see only what the scanner knows",
+        "pane": "The partition is",
+        "panes": {
+          "white": "white",
+          "black": "black",
+          "glass": "glass",
+          "mirror": "a mirror"
+        },
+        "x_m": "Distance from the left wall",
+        "x_m_hint": "Where the scanner stands",
+        "y_m": "Distance from the upper wall",
+        "y_m_hint": "At the top of the picture",
+        "error_ns": "Error of the clock",
+        "error_ns_hint": "How far off a measurement usually is (standard deviation)",
+        "reach_m": "Reach on white",
+        "reach_m_hint": "From this far the scanner still sees a white wall that it meets straight on",
+        "tiles": {
+          "known": "Walls and furniture known",
+          "dots": "Dots from one turn here",
+          "lost": "Flashes without a dot",
+          "ghosts": "Dots where nothing is",
+          "error": "Error in the distance",
+          "black": "Black still seen from"
+        },
+        "status": {
+          "ready": "No dot yet. The scanner knows nothing of the room.",
+          "wall": "Direction {{angle}}°: the echo is back after {{time}} ns, so {{m}} m.",
+          "behind": "Direction {{angle}}°, through the glass: the echo is back after {{time}} ns, so {{m}} m.",
+          "ghost": "Direction {{angle}}°, by way of the mirror: the echo is back after {{time}} ns. The scanner believes in {{m}} m straight ahead.",
+          "faint": "Direction {{angle}}°: the echo is too weak, there is no dot.",
+          "known": "Places scanned from: {{places}}. Known are {{share}}% of the walls and furniture.",
+          "all": "Last time every flash came back.",
+          "lost": "Left without a dot last time: {{lost}} of 360 flashes.",
+          "ghosts": "Dots from last time where nothing is: {{ghosts}}.",
+          "own": "Dots from last time on the glass itself: {{own}}."
+        }
+      },
+      "model": {
+        "time": "The flash runs there and back, twice the distance. So only half of the whole way counts.",
+        "time_numbers": "In a nanosecond, a billionth of a second, light gets 30 cm far. If the echo is back after 10 ns, the wall is 1.5 m away, after 100 ns it is 15 m.",
+        "error": "If the clock is wrong, the distance is wrong too, again by half the way.",
+        "error_numbers": "Off by 1 ns is off by 15 cm. A data sheet gives ±3 cm. For that the time must be right to 0.2 ns, and that is where the page starts.",
+        "reach": "A matt surface scatters the light to all sides. From twice as far away only a quarter of it comes back. From this follows how far away the scanner still sees a surface. It is compared with a white wall that throws back 90% and is met straight on.",
+        "caption": "Solid: met straight on. Dashed: at a slant of 60°. The dots are black (10%) and white (90%), with the reach you have set.",
+        "black": "Black throws back 10% here, a ninth of what white does. So it is seen only from a third of the distance: with 9 m on white, from 3 m. From the place at the start, 47 of 360 flashes stay without a dot if the partition is black. The data sheet of a real scanner shows the same ratio: white up to 30 m, black up to 10 m.",
+        "glass": "Glass lets most of the light through. It answers by itself only if the flash meets it almost straight on: in an experiment with a wall behind it, it was seen over an angle of 2°. Here that is 2 of 360 flashes. The others measure what stands behind the glass, and a robot can miss the pane.",
+        "mirror": "A mirror throws the flash on. The scanner knows nothing of that and sets the dot straight ahead, behind the mirror. If it stands on the left, the left wall appears a second time, 10.1 m from the real one and outside the room.",
+        "places": "From the place at the start, with a white partition, 69% of the walls and furniture get a dot. The rest lies in the shadow of the partition and the cupboards. With a second place in the other half, 6.5 m from the left, it is 94%.",
+        "slam": "This page knows where the scanner stands. A robot does not. From the same dots it has to draw the plan and at the same time find its place in it. The task is called SLAM, simultaneous localization and mapping.",
+        "to_bat": "The same with sound instead of light:",
+        "to_moon": "The same over the longest way:",
+        "to_cable": "And in a cable:"
+      },
+      "computed": {
+        "rays": "For each of the 360 flashes the page looks for the first surface on its way. A random error is added to the time, from a normal distribution as wide as you set it.",
+        "dot": "Distance and direction give the dot in the plan. x counts to the right, y down in the picture.",
+        "strength": "This echo is so many times stronger than the weakest the scanner notices. Below 1 there is no dot.",
+        "pane": "The glass lets 92% through, once there and once back. The mirror throws the flash on at the same angle. That it answers by itself only up to 1° from straight on, like the glass, is the page’s assumption.",
+        "known": "For the share that is known, walls, partition and cupboards are divided into pieces of about 25 cm. A piece is known as soon as a flash from there gives a dot. What was seen only in the mirror does not count.",
+        "left_out": "Left out: that the robot must find its place by itself, the width of the beam, edges that give two echoes, daylight, the length of the flash, that glass throws back more light at a slant, and everything above and below the plane in which the laser turns."
+      },
+      "sweet": {
+        "answer": "It measures times. A flash of light goes in every direction, and a clock runs until the echo is back. Time and direction together give a dot, all the dots together the floor plan. Colours and things it does not know this way, only distances.",
+        "fast": "The hard part is the clock. For 3 m there and back light needs 20 ns. If the wall is 1 cm farther away, that changes the time by 0.07 ns.",
+        "caption": "Three flashes start together. The bars are walls 1.5 m, 3 m and 4.5 m away. The farther the wall, the later the flash is back at naught.",
+        "still": "And why may the laser turn meanwhile? Because light is so fast. A scanner with 32,000 measurements a second has 31 microseconds from one flash to the next. For 10 m there and back light needs 67 ns, more than 400 times less.",
+        "other": "Not every robot vacuum cleaner measures like this. The laser scanner that Neato presented in 2008 and later put on a robot vacuum cleaner times nothing. It looks at the laser’s spot from the side and reckons the distance from the angle. Other robots use cameras."
+      },
+      "symbols": {
+        "d": "distance of the surface",
+        "c": "speed of light, 0.2998 m/ns",
+        "t": "time from the flash to the echo",
+        "dd": "error of the distance",
+        "dt": "error of the time",
+        "R": "distance from which this surface is still seen",
+        "Rw": "reach on white",
+        "rho": "share of the light that the surface throws back",
+        "theta": "how slanted the flash comes in, 0° is straight on",
+        "xy": "place of the dot",
+        "x0": "place of the scanner",
+        "phi": "direction of the flash",
+        "S": "strength of the echo, the weakest noticed is 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lidar": {
+          "time": {
+            "title": "2.5 m there and back: 16.66 ns",
+            "setting": "An object 2.5 m away.",
+            "reads": "Wikipedia: an object 2.5 m away delays the light by 16.66 ns.",
+            "why": "Checks the time that every dot is made of. The source reckons with 300,000 km/s and cuts off after two decimals, hence a margin of 0.15%."
+          },
+          "black": {
+            "title": "White up to 30 m, black up to 10 m",
+            "setting": "Black partition, reach of 30 m on white.",
+            "reads": "Data sheet of the RPLIDAR S2: a white object (90% reflection) up to 30 m, a black one (10%) up to 10 m.",
+            "why": "Checks how the reach depends on the brightness. The 30 m and the two brightnesses are put in; the 10 m follow from them."
+          },
+          "glass": {
+            "title": "Glass shows over 2°",
+            "setting": "Glass partition, the scanner at its first place.",
+            "reads": "Foster and others: with a wall at about the same distance, glass should be visible over 2°, and so it was in the experiment.",
+            "why": "Checks that of one flash in each degree exactly two come back from the glass itself. The limit of 1° to each side is from the same source."
+          },
+          "clock": {
+            "title": "For 3 cm the clock must be right to 0.2 ns",
+            "setting": "The start of the page.",
+            "reads": "Data sheet of the RPLIDAR S2: accuracy ±30 mm.",
+            "why": "Checks what an error of the clock makes in the distance.",
+            "step": "The way goes there and back. 3 cm of distance are 6 cm of way, and light at 0.2998 m/ns runs through them in 0.2001 ns."
+          },
+          "mirror": {
+            "title": "The wall in the mirror: at 10.1 m",
+            "setting": "The partition a mirror, a clock without error.",
+            "reads": "Zhao and others: the sensor knows nothing of the reflection and reports the point behind the glass.",
+            "why": "Checks the detour by way of the mirror. All dots of the left wall must lie on one line in the plan.",
+            "step": "A mirror image stands as far behind the mirror as the thing does in front of it. The mirror is 5.05 m from the left wall, so the wall’s image is at twice 5.05 m."
+          },
+          "slant": {
+            "title": "Slanted by 60°: 21.2 m instead of 30 m",
+            "setting": "Reach of 30 m on white.",
+            "reads": "Guo: by Lambert’s law the echo falls with the cosine of the angle, and with the square of the distance.",
+            "why": "Checks how the reach falls when the wall stands at a slant.",
+            "step": "The cosine of 60° is one half. Half the echo is as strong as the whole one if the distance is smaller by the square root of 2: 30 m divided by 1.414."
+          }
+        }
+      },
+      "symbols": {
+        "lidar_t": "time from the flash to the echo",
+        "lidar_d": "distance",
+        "lidar_c": "speed of light, 0.2998 m/ns",
+        "lidar_R": "distance from which the surface is still seen",
+        "lidar_Rw": "reach on white",
+        "lidar_beta": "angle over which the glass itself answers",
+        "lidar_dt": "error of the time",
+        "lidar_dd": "error of the distance",
+        "lidar_x": "place of the mirrored wall, from the left wall",
+        "lidar_xm": "place of the mirror, from the left wall"
+      }
+    }
+  }
+}

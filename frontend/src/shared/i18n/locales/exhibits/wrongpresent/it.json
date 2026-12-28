@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "wrongpresent": {
+      "at": {
+        "hat": "Dodici invitati vogliono scambiarsi regali. Ognuno scrive il proprio nome su un biglietto, tutti i biglietti finiscono in un cappello e ognuno ne pesca uno: la persona indicata riceverà il suo regalo. Il guaio è quando qualcuno pesca sé stesso. Allora il sorteggio è fallito e tutti ricominciano da capo.",
+        "try": "Invitate più persone e provate prima a indovinare: il sorteggio riuscirà più spesso o più di rado? Poi sorteggiate cento volte."
+      },
+      "view_draw": "Gli invitati con i biglietti pescati; chi ha pescato il proprio nome è messo in evidenza",
+      "view_chart": "Grafico: quanto è probabile che tanti invitati peschino il proprio nome",
+      "view_guests": "Grafico: la probabilità che nessuno peschi il proprio nome, da due a dodici invitati",
+      "chart": {
+        "axis": "Tanti invitati pescano il proprio nome",
+        "chance": "probabilità calcolata",
+        "played": "i vostri sorteggi",
+        "caption": "All’estrema sinistra i sorteggi riusciti: nessuno pesca il proprio nome. I rombi compaiono appena sorteggiate di nuovo."
+      },
+      "guests": {
+        "axis": "numero di invitati",
+        "caption": "La probabilità che nessuno peschi il proprio nome. Oscilla e già con sei invitati è quasi ferma. L’asse comincia dal 30 %, non da zero."
+      },
+      "play": {
+        "title": "Un sorteggio",
+        "hint": "Fate pescare gli invitati uno dopo l’altro, sorteggiate di nuovo oppure cento volte in un colpo.",
+        "caption_numbers": "Ogni cerchio è un invitato con il suo numero; sotto, il biglietto che ha pescato. Con la cornice: invitato e biglietto hanno lo stesso numero.",
+        "caption_dots": "Ogni punto è un invitato. Grigio: non ha ancora pescato. Grande e bordato: ha pescato il proprio nome.",
+        "guests": "Invitati",
+        "guests_hint": "Da 2 a 10.000, con tanti biglietti quanti invitati. Un altro numero cancella i sorteggi contati.",
+        "again": "Nuovo sorteggio",
+        "series": "{{rounds}} sorteggi",
+        "tally": "Sorteggi riusciti: {{worked}} su {{made}}. Nomi propri per sorteggio, in media: {{average}}.",
+        "nobody_tile": "Probabilità che nessuno peschi sé stesso",
+        "each_tile": "Probabilità di un invitato di pescare sé stesso",
+        "average_tile": "Nomi propri per sorteggio, in media",
+        "draws_tile": "Sorteggi finché riesce, in media",
+        "status": {
+          "running": "Hanno pescato {{drawn}} invitati su {{guests}}. Nomi propri finora: {{own}}.",
+          "nobody": "Riuscito: su {{guests}} invitati nessuno ha pescato il proprio nome.",
+          "one": "Fallito: su {{guests}} invitati uno ha pescato il proprio nome, il n. {{who}}.",
+          "several": "Fallito: su {{guests}} invitati {{own}} hanno pescato il proprio nome."
+        }
+      },
+      "model": {
+        "intro": "Il calcolo suppone biglietti ben mescolati: ogni possibile distribuzione dei nomi è ugualmente probabile. Si pesca finché il cappello è vuoto e nessuno rimette dentro un biglietto.",
+        "sum": "La probabilità di un sorteggio riuscito, passo dopo passo. Dal 100 % si tolgono le probabilità di tutti gli invitati di pescare sé stessi: insieme, un altro 100 %. Così i sorteggi con due nomi propri sono tolti due volte, e torna il 50 %. Per tre nomi propri è di nuovo troppo: se ne va il 16,7 %, poi si aggiunge il 4,2 %, e così via. Ogni invitato in più aggiunge un passo, ma i passi diventano presto minuscoli.",
+        "limit": "A questo valore si avvicina la probabilità. Tra dieci e diecimila invitati cambia di meno di un centomillesimo di punto percentuale.",
+        "law": "Tanto è probabile che esattamente k invitati peschino il proprio nome quando gli invitati sono molti. È la legge che seguono gli eventi rari quando in media ne accade uno: la distribuzione di Poisson.",
+        "until": "Tante volte bisogna sorteggiare, in media, finché nessuno pesca sé stesso. Dopo dieci tentativi la probabilità che almeno uno sia riuscito è del 99 %.",
+        "circle": "Si può fare anche senza ripetere: si dispongono i biglietti mescolati in cerchio e ognuno fa il regalo al successivo. Così a nessuno tocca mai sé stesso. In cambio non compaiono più tutte le distribuzioni: per esempio nessuna in cui due persone si fanno il regalo a vicenda (tranne con due soli invitati).",
+        "history": "La domanda è antica. Pierre Rémond de Montmort la pose nel 1708 in un libro sui giochi d’azzardo e la risolse nel 1713, più o meno insieme a Nicolaus Bernoulli. Spesso la si racconta con cappelli restituiti a caso dal guardaroba.",
+        "more": "Lo stesso numero 1/e, un altro gioco di fortuna per molti e la stessa distribuzione in un anno di incidenti:"
+      },
+      "computed": {
+        "draw": "Per ogni sorteggio il browser mescola i biglietti con un generatore casuale e confronta invitato per invitato. I rombi del grafico sono questi sorteggi. Le barre e i riquadri vengono invece da un calcolo su tutte le distribuzioni possibili.",
+        "exact": "La probabilità esatta di k nomi propri: k invitati trovano sé stessi e tra gli altri n − k nessuno. Con molti invitati bastano i primi 26 termini della somma; i successivi non cambiano più il numero nel computer.",
+        "left_out": "È tralasciato quel che capita alle feste vere: chi pesca sé stesso rimette subito il biglietto e ripesca, le coppie non devono farsi regali a vicenda, i biglietti si attaccano. Tutto questo cambia le probabilità."
+      },
+      "sweet": {
+        "balance": "Con diecimila invitati a qualcuno capiterà di certo, si direbbe: in così tanti possono pescare sé stessi! Ma con ogni invitato c’è anche un biglietto in più nel cappello. Con dieci invitati ognuno pesca sé stesso con probabilità 1/10, con diecimila solo con 1/10.000.",
+        "average": "Più invitati per una probabilità più piccola: le due cose si compensano esattamente. Nella media di molti sorteggi è sempre uno a pescare sé stesso, quanti che siano a partecipare.",
+        "spread": "Uno in media non vuol dire uno ogni volta. Con dodici invitati nel 36,8 % dei sorteggi non capita a nessuno, in un altro 36,8 % esattamente a uno e nel restante 26,4 % a più d’uno. Anche queste quote restano quasi uguali se arrivano più invitati.",
+        "answer": "Quanto è probabile, allora, che nessuno peschi il proprio nome? Succede nel 36,8 % dei sorteggi, poco più di un terzo, e da sei invitati in su vale per qualsiasi numero. Varia solo nei gruppi molto piccoli: con due invitati è il 50 %, con tre il 33,3 %."
+      },
+      "symbols": {
+        "p0": "probabilità che nessuno peschi il proprio nome",
+        "n": "numero di invitati e di biglietti",
+        "e": "numero di Eulero, 2,718",
+        "W": "numero di sorteggi fino al primo riuscito, in media",
+        "A": "numero di invitati che pescano sé stessi, in media",
+        "i": "numero del passo, contato da zero",
+        "pk": "probabilità che esattamente k invitati peschino il proprio nome",
+        "k": "numero di invitati che pescano il proprio nome"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wrongpresent_p0": "probabilità che nessuno peschi il proprio nome",
+        "wrongpresent_n": "numero di invitati e di biglietti",
+        "wrongpresent_e": "numero di Eulero, 2,718",
+        "wrongpresent_W": "numero di sorteggi fino al primo riuscito, in media",
+        "wrongpresent_A": "numero di invitati che pescano sé stessi, in media",
+        "wrongpresent_D": "numero di distribuzioni in cui nessuno ha il proprio nome",
+        "wrongpresent_p2": "probabilità che esattamente due peschino il proprio nome",
+        "wrongpresent_D2": "numero di distribuzioni in cui esattamente due hanno il proprio nome"
+      },
+      "cases": {
+        "wrongpresent": {
+          "four": {
+            "title": "Quattro invitati, contati a mano",
+            "setting": "4 invitati.",
+            "reads": "Wikipedia, «Derangement»: su 24 distribuzioni, in 9 nessuno resta con il proprio, cioè il 37,50 %.",
+            "why": "Verifica la probabilità con un gruppo che si può scrivere per intero su un foglio di carta."
+          },
+          "ten": {
+            "title": "Dieci invitati",
+            "setting": "10 invitati.",
+            "reads": "Wikipedia, «Derangement»: 1.334.961 distribuzioni riuscite, su 10! = 3.628.800 in tutto. È il 36,79 %.",
+            "why": "Verifica il più piccolo dei due numeri del titolo con una tabella pubblicata."
+          },
+          "two": {
+            "title": "Sette regali, due al posto giusto",
+            "setting": "7 invitati.",
+            "reads": "Wikipedia, «Rencontres numbers»: 924 distribuzioni, su 7! = 5040. È il 18,33 %, la barra del 2.",
+            "why": "Verifica una barra del grafico diversa dalla prima."
+          },
+          "crowd": {
+            "title": "Diecimila invitati",
+            "setting": "10.000 invitati.",
+            "reads": "Wikipedia, «Rencontres numbers»: con moltissimi, la probabilità si avvicina a 1/e, cioè al 36,79 %.",
+            "why": "Verifica che con diecimila invitati non sia più difficile che con dieci."
+          },
+          "average": {
+            "title": "Uno in media",
+            "setting": "100 invitati.",
+            "reads": "Wikipedia, «Rencontres numbers»: in media esattamente 1 resta al proprio posto, quanti che siano.",
+            "why": "Verifica se le barre danno insieme questa media. La pagina la calcola dalle probabilità, non dalla scorciatoia n · 1/n."
+          },
+          "until": {
+            "title": "Sorteggi finché riesce",
+            "setting": "4 invitati.",
+            "reads": "Da Wikipedia, «Derangement» e «Geometric distribution»: 24/9 sorteggi in media, cioè 2,67.",
+            "why": "Verifica quanta pazienza serve a un piccolo gruppo.",
+            "step": "Un sorteggio tra quattro invitati riesce con probabilità 9/24. I sorteggi non sanno nulla l’uno dell’altro, perciò in media ne serve uno diviso per questa probabilità: 24/9."
+          }
+        }
+      }
+    }
+  }
+}

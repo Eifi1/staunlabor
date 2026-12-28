@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "lightstring": {
+      "at": {
+        "strings": "Trois guirlandes ayant autant de petites ampoules à filament, de même puissance, sont branchées sur la même tension. Dans les trois, les mêmes ampoules ont grillé ; elles portent une croix.",
+        "gap": "La guirlande du haut s’éteint entièrement. Dans celle du milieu, un pont referme le trou, et les ampoules restantes brillent un peu plus. Dans celle du bas, il ne manque que la lumière des ampoules grillées. Faites-en griller d’autres."
+      },
+      "view_strings": "Trois guirlandes avec les mêmes ampoules grillées : en série, en série avec ponts, en parallèle",
+      "view_chart": "Lumière et durée de vie d’une ampoule à 100 à 120 % de sa tension",
+      "scene": {
+        "plain": "En série",
+        "bridged": "En série, avec ponts",
+        "parallel": "En parallèle",
+        "each": "{{volts}} V par ampoule",
+        "dark": "éteinte, sans courant"
+      },
+      "chart": {
+        "up": "Pour cent de la normale",
+        "along": "Tension aux bornes, %",
+        "light": "Lumière",
+        "life": "Durée de vie"
+      },
+      "play": {
+        "title": "Une ampoule grille",
+        "hint": "Faites griller des ampoules et comparez les trois guirlandes. Changez ensuite le nombre d’ampoules par guirlande.",
+        "caption": "À gauche la prise, à côté le fil aller et le fil retour. Jaune : l’ampoule brille, et son halo grandit avec sa lumière, au plus jusqu’au triple. Croix : grillée. Arc coloré : le pont. Fil en tirets : aucun courant ne passe.",
+        "burn": "En griller une",
+        "replace": "Toutes remplacer",
+        "failed": "Ampoules grillées",
+        "lamps": "Ampoules par guirlande",
+        "lamps_hint": "En série, chaque ampoule est faite pour sa part de la tension ; en parallèle, pour la tension entière.",
+        "bridge": "Résistance du pont",
+        "bridge_hint": "Comparée à une ampoule allumée. 0 % : un court-circuit franc. À 100 %, rien ne change pour les autres ; un brevet de 1980 décrit à peu près de tels ponts.",
+        "supply": "Tension",
+        "supply_hint": "Une prise fournit 230 V en Suisse et 120 V aux États-Unis.",
+        "power": "Puissance par ampoule",
+        "power_hint": "À sa propre tension. Le watt du début a été choisi pour cette page.",
+        "figures": "Avec ponts, et les courants comparés",
+        "life": "Durée de vie des autres",
+        "string_light": "Lumière de toute la guirlande",
+        "whole": "Courant, toutes intactes",
+        "bridged": "Courant avec ponts",
+        "parallel": "Courant en parallèle",
+        "status": {
+          "whole": "Les {{lamps}} ampoules brillent dans chaque guirlande. En série, chacune reçoit {{own}} V.",
+          "more": "En série, tout est éteint. Avec ponts, {{left}} ampoules brillent encore, chacune avec {{volts}} V au lieu de {{own}} V et {{light}} fois sa lumière. En parallèle, les autres brillent comme avant.",
+          "rough": "En série, tout est éteint. Avec ponts, {{left}} ampoules brillent encore, chacune avec {{volts}} V au lieu de {{own}} V. Si loin au-dessus de leur tension, lumière et durée de vie ne sont ici qu’une estimation grossière. En parallèle, les autres brillent comme avant.",
+          "same": "En série, tout est éteint. Avec ponts, {{left}} ampoules brillent encore, chacune avec {{own}} V comme avant : le pont prend autant de tension que l’ampoule auparavant. En parallèle, les autres brillent comme avant."
+        }
+      },
+      "model": {
+        "intro": "Le courant a besoin d’un chemin fermé : de la prise et retour. En série, cet unique chemin passe par chaque ampoule. Quand un filament grille, le chemin est coupé, et il l’est pour toutes.",
+        "row": "En série, des ampoules identiques se partagent la tension. 20 ampoules sur 230 V reçoivent 11,5 V chacune, et elles sont faites pour cela. Une seule branchée sur la prise grillerait.",
+        "power": "Le courant que consomme toute la guirlande. Il est le même quel que soit le câblage : 87 millièmes d’ampère pour 20 ampoules de 1 W. En série, tout ce courant traverse chaque ampoule ; en parallèle, un vingtième seulement passe dans chacune, 4,3 millièmes.",
+        "beside": "En parallèle, chaque ampoule est placée seule entre les deux fils, sous la tension entière. Si l’une lâche, il ne manque que son propre courant. Les autres gardent tension, courant et lumière.",
+        "real": "Pourquoi alors les mettre en série ? Parce que les petites ampoules ne supportent que quelques volts et qu’on se passe ainsi de transformateur. Aux États-Unis, sous 120 V, les séries de 50 ampoules de 2,5 V sont courantes. Les grosses ampoules, faites pour la tension entière, y sont en parallèle."
+      },
+      "computed": {
+        "intro": "On cherche la tension que reçoit chaque ampoule restante dans la guirlande avec ponts. Le courant, la lumière et la durée de vie en découlent.",
+        "current": "Une tension plus haute pousse plus de courant dans le filament, mais pas dans la même mesure : il chauffe davantage, et le tungstène chaud conduit moins bien. Une règle empirique pour les ampoules à filament donne l’exposant.",
+        "bridge": "Toutes les tensions de la série s’additionnent pour donner celle de la prise. Si le pont n’a pas de résistance, tout reste aux autres ampoules. Sinon, la solution est cherchée par dichotomie.",
+        "limits": "D’après leur source, ces règles ne valent que pour quelques pour cent de tension en plus ou en moins. La Wikipédia allemande montre lumière et durée de vie jusqu’à 20 % de plus : la lumière double, la durée de vie baisse de 95 %. Cette page y calcule 1,86 fois la lumière et 5,4 % de la durée de vie. Plus haut encore, les chiffres ne sont qu’une indication.",
+        "left_out": "Sont laissés de côté la résistance des fils, l’instant où le pont se ferme, la pointe de courant à l’allumage et les petites différences entre ampoules. Toutes sont à filament. Les diodes électroluminescentes ne suivent pas ces règles."
+      },
+      "sweet": {
+        "answer": "En série, il n’y a qu’un chemin pour le courant. Une seule ampoule grillée le coupe, et toute la guirlande s’éteint. En parallèle, chaque ampoule a son propre chemin, et seule la grillée manque.",
+        "skin": "L’astuce de beaucoup de petites ampoules pour la série : à côté du filament se trouve un fil couvert d’une fine peau isolante, par exemple en aluminium anodisé. Tant que l’ampoule brille, il n’y a là que quelques volts, et la peau tient. Si le filament casse, plus aucun courant ne passe, et les autres ampoules ne prennent plus de tension. Toute la tension de la prise se retrouve sur le trou. Elle perce la peau, et le fil referme le chemin.",
+        "volts": "Ensuite, moins d’ampoules se partagent la même tension. S’il en manque une sur 20, les autres reçoivent 12,1 V au lieu de 11,5 V. Ici, le pont n’a pas de résistance.",
+        "powers": "Un peu plus de tension compte déjà beaucoup. Selon les règles empiriques, 5,3 % de plus (20/19 fois la tension) donnent 19 % de lumière en plus, mais ne laissent que 44 % de la durée de vie.",
+        "caption": "Ce qu’une tension plus haute fait à une ampoule à filament, selon les règles empiriques. Les points sur la ligne en tirets sont votre guirlande avec ponts ; au-delà de 120 %, ils manquent.",
+        "string": "Le plus surprenant : avec une ampoule de moins, cette guirlande brille dans l’ensemble 13 % plus qu’avant et consomme 3 % de courant en plus.",
+        "next": "Mais les ampoules restantes s’usent plus vite. S’il en manque une sur 20, il reste 44 % de la durée de vie ; avec deux, 19 % ; avec trois, 7 %. Dans une guirlande de 50 ampoules, une seule compte moins : il y reste 72 %.",
+        "pulled": "Une guirlande avec ponts peut aussi s’éteindre entièrement : si un pont ne se ferme pas, ou si une ampoule est desserrée ou absente, car le pont est à l’intérieur. Certaines guirlandes ont en outre une ampoule marquée, sans pont. Elle sert de fusible quand plusieurs autres ont lâché.",
+        "links": "Pourquoi les ampoules grillent, comment une diode ponte des cellules solaires en série et ce que fait un fusible :"
+      },
+      "symbols": {
+        "U": "la tension de la prise",
+        "n": "le nombre d’ampoules de la guirlande",
+        "k": "le nombre d’ampoules grillées",
+        "U0": "la tension pour laquelle est faite une ampoule de la série",
+        "UL": "la tension aux bornes de chaque ampoule restante",
+        "I": "le courant de la guirlande quand toutes les ampoules brillent",
+        "P": "la puissance d’une ampoule à sa propre tension",
+        "L": "la lumière d’une ampoule restante, comparée à avant",
+        "D": "sa durée de vie, comparée à celle à sa propre tension",
+        "Ip": "le courant de la guirlande en parallèle",
+        "IL": "le courant dans les ampoules restantes",
+        "RB": "la résistance d’un pont"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lightstring_U": "la tension de la prise",
+        "lightstring_n": "le nombre d’ampoules de la guirlande",
+        "lightstring_k": "le nombre d’ampoules grillées",
+        "lightstring_U0": "la tension pour laquelle est faite une ampoule de la série",
+        "lightstring_UL": "la tension aux bornes de chaque ampoule restante",
+        "lightstring_I": "le courant de la guirlande quand toutes les ampoules brillent",
+        "lightstring_P": "la puissance d’une ampoule à sa propre tension",
+        "lightstring_L": "la lumière d’une ampoule restante, comparée à avant",
+        "lightstring_D": "sa durée de vie, comparée à celle à sa propre tension",
+        "lightstring_LK": "la lumière de toute la guirlande avec ponts, comparée à avant"
+      },
+      "cases": {
+        "lightstring": {
+          "four": {
+            "title": "Quatre ampoules sur 12 V : 3 V chacune",
+            "setting": "Quatre ampoules intactes, 12 V.",
+            "reads": "La tension par ampoule en série.",
+            "why": "Vérifie que des ampoules identiques se partagent la tension à parts égales."
+          },
+          "twenty": {
+            "title": "20 ampoules sur 120 V : 6 V chacune",
+            "setting": "20 ampoules intactes sur une prise des États-Unis, 120 V.",
+            "reads": "La tension par ampoule en série.",
+            "why": "C’est ce que la peau du pont supporte tant que l’ampoule brille. Le chiffre figure dans un brevet sur de tels ponts."
+          },
+          "mini": {
+            "title": "50 mini-ampoules : 0,17 A",
+            "setting": "50 ampoules de 0,425 W sur 120 V, soit 2,5 V fois 0,17 A.",
+            "reads": "Le courant de toute la guirlande.",
+            "why": "Compare avec une petite ampoule courante. La page calcule 0,177 A, car elle suppose les ampoules faites pour 2,4 V exactement, un cinquantième de 120 V."
+          },
+          "brighter": {
+            "title": "20 % de tension en plus : deux fois la lumière",
+            "setting": "Deux ampoules sur douze grillées et pontées : les dix autres reçoivent 20 % de tension en plus.",
+            "reads": "La lumière d’une ampoule restante, comparée à avant.",
+            "why": "Confronte la règle empirique, à sa limite, avec une seconde source. La page calcule 1,86 ; la source lit « double » sur un diagramme."
+          },
+          "shorter": {
+            "title": "20 % de tension en plus : 5 % de la durée de vie",
+            "setting": "Deux ampoules sur douze grillées et pontées : les dix autres reçoivent 20 % de tension en plus.",
+            "reads": "La durée de vie d’une ampoule restante, comparée à celle à sa propre tension.",
+            "why": "Vérifie la plus raide des règles empiriques. La source dit « de 95 % » en moins ; la page calcule 0,054."
+          },
+          "whole": {
+            "title": "Une ampoule de moins, et la guirlande brille plus",
+            "setting": "Une ampoule sur 20 grillée, son pont sans résistance.",
+            "reads": "La lumière de toute la guirlande, comparée à avant.",
+            "why": "Vérifie le résultat le plus surprenant de la page.",
+            "step": "Chaque ampoule restante reçoit 20/19 = 1,0526 fois la tension et donne 1,0526 à la puissance 3,4 = 1,191 fois la lumière. Il reste 19 ampoules sur 20 : 0,95 · 1,191 = 1,13."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "experiments": {
+    "liquidnitrogen": {
+      "at": {
+        "dip": "Liquid nitrogen boils at as little as −196 °C. To it, a flower at 20 °C is what a hotplate at over 300 °C is to water: the moment it goes in, everything seethes.",
+        "page": "Here a flower is dipped head first into a glass of liquid nitrogen. The bubbles are nitrogen that its warmth turns into gas. What has frozen turns white. Beside it grows the gas that comes of it, to scale with the litre of liquid."
+      },
+      "view_flower": "A flower head down in a glass of boiling nitrogen; beside it a cube for one litre of liquid and one for the gas made so far",
+      "view_chart": "Chart: temperature of petals and stem over time; both pause at 0 °C until the water is frozen, the petals far more briefly",
+      "view_volume": "Three cubes to the same scale: one litre of liquid nitrogen, its gas at −196 °C and the same gas at 20 °C; below them the heat for both steps",
+      "play": {
+        "title": "Take the plunge",
+        "hint": "Let the time run. Then make the petals thicker or the stem thinner and see which freezes through first.",
+        "flowers": "Flowers in the glass",
+        "seconds": "Time since the dip",
+        "petal_mm": "Thickness of the petals",
+        "stem_mm": "Thickness of the stem",
+        "litres": "Nitrogen in the glass",
+        "room_m3": "Size of the room",
+        "room_hint": "For the oxygen once all the nitrogen has boiled away and nobody airs the room.",
+        "caption": "On the left the flower; bubbles rise as long as it gives off heat. On the right, to one scale, a litre of liquid and the gas the flower has made so far, at 20 °C. Glass, flower and bubbles are drawn freely.",
+        "chart_caption": "Temperature in °C. At 0 °C it stands still while the water freezes: almost half of the heat lies there. The time axis is stretched at the start.",
+        "time_s": "{{n}} s",
+        "status": {
+          "start": "The flower has just gone in and is still at {{warm}} °C. Which freezes through first, the petals or the stem?",
+          "wet": "After {{time}}: {{petals}} % of the petals’ water is frozen, and {{stem}} % of the stem’s. All around, the nitrogen boils.",
+          "petals": "After {{time}}: the petals are frozen through, at {{petals_c}} °C. In the stem only {{stem}} % of the water is frozen yet.",
+          "stem": "After {{time}}: the stem is frozen through, at {{stem_c}} °C. In the petals only {{petals}} % of the water is frozen yet.",
+          "frozen": "After {{time}}: both are frozen through, the petals at {{petals_c}} °C, the stem at {{stem_c}} °C. It goes on boiling until both are as cold as the nitrogen.",
+          "done": "After {{time}}: everything is as cold as the nitrogen, {{cold}} °C, and the seething stops. {{boiled}} ml have boiled away, {{gas}} l as gas at 20 °C."
+        },
+        "tiles": {
+          "petals": "Petals frozen through after",
+          "stem": "Stem frozen through after",
+          "boiled": "Nitrogen boiled away so far",
+          "gas": "Gas made of it, at 20 °C",
+          "all": "All the nitrogen as gas, at 20 °C",
+          "oxygen": "Oxygen in the room if all of it boils away"
+        },
+        "low": "below 19.5 %: hazardous air"
+      },
+      "scene": {
+        "petals": "Petals",
+        "stem": "Stem",
+        "liquid": "1 l liquid",
+        "gas": "Gas: {{n}} l"
+      },
+      "chart": {
+        "axis_x": "Time in seconds"
+      },
+      "volume": {
+        "liquid": "liquid",
+        "gas": "gas",
+        "litres": "{{n}} l",
+        "boiling": "Heat to boil it",
+        "warming": "Heat from −196 to 20 °C",
+        "caption": "A litre of nitrogen as a cube 10 cm along the edge, its gas just boiled off, and at 20 °C. The bar shares out the heat the nitrogen takes up on the way."
+      },
+      "model": {
+        "intro": "What happens to the flower? It is mostly water, and that turns to ice, right through and far colder than in a freezer. The soft petals go stiff and brittle; strike a flower frozen like this on the table and it shatters like glass. Its heat goes into the nitrogen and makes it boil.",
+        "heat": "On the left the heat taken up by the nitrogen that boils away, on the right what the flower gives off: cooling to 0 °C, freezing, and cooling as ice. Per kilogram that is 84, 334 and 274 kJ. So each gram of flower costs 3.5 g of nitrogen.",
+        "film": "Even so, the nitrogen hardly touches the flower at first. Whatever comes near boils at once and wraps it in a layer of gas. All the heat has to cross that layer. For the same reason nitrogen poured on a table runs off in drops instead of wetting it.",
+        "thin": "Why are the petals so much faster? They are thin and give off heat on both sides. At a thickness of 0.3 mm, only 0.15 mm of water lies behind each square centimetre of surface; in the stem, 5 mm thick, it is 1.25 mm.",
+        "link_leidenfrost": "How water floats on its own vapour above a hot plate is shown by"
+      },
+      "computed": {
+        "flower": "The flower is reckoned as water: 8 g of petals and 10 cm of dipped stem, 10 g in all. These measures are assumed, and so is the petals’ thickness of 0.3 mm. It is also assumed that the bubbles give their extra warmth back to the liquid as they rise and escape at −196 °C. If they come up warmer, less boils away.",
+        "film": "This is how much heat the layer of gas lets through per square metre and degree; Z and N stand for the two lines below. For the petals C = 0.425, and X is the length by which the layer breaks up into bubbles, 1.1 mm. For the stem C = 0.62, and X is its thickness.",
+        "step": "This is how fast the flower cools. V/A is half the thickness for a petal and a quarter of the thickness for the round stem. The heat Q gives the temperature; the way from 20 to −196 °C is added up in 81 steps.",
+        "oxygen": "In this reckoning the gas mixes with the room’s air at once and drives as much of it out through the gaps. If a litre boils away in 30 m³, 20.5 % oxygen is left; in a closet of 5 m³ only 18.2 %.",
+        "danger": "Nitrogen has no smell, and nobody notices that it is displacing the oxygen. The American safety authority OSHA counts air in confined spaces with less than 19.5 % oxygen as hazardous. Cold gas is heavy, too, and gathers on the floor; there may be far less oxygen there than this reckoning says.",
+        "measured": "A report from the University of Michigan, 1970, measured 126 W/(m²·K) on an upright wall in liquid nitrogen, the mean of three heights; for the petals the formula gives 127 at the same difference. Instructions for the show with a flower allow ten seconds at most until the seething stops. In the model the petals are as cold as the nitrogen after 8.2 s at the assumed 0.3 mm, and after 11 at 0.4 mm; the thick stem takes 69.",
+        "left_out": "Not reckoned: that the layer of gas tears towards the end and the nitrogen then touches the flower, so that the finish is quicker in reality. That the inside of a thick stem stays warmer than its skin. That sap freezes a little below 0 °C. And that nitrogen in the glass boils away without a flower too, as heat comes in through the wall."
+      },
+      "sweet": {
+        "trick": "In this reckoning one flower boils away only 43 ml of nitrogen, and yet that becomes 30 l of gas. The whole litre becomes 692 l: a cube 88 cm along the edge instead of 10.",
+        "ratio": "The same mass takes up more room as gas by as much as it is less dense: 806 kg/m³ as a liquid, only 1.16 as gas at 20 °C.",
+        "halves": "This happens in two steps. Boiling makes 175 litres of the one, but that gas is still at −196 °C. Only as it warms to 20 °C does it swell almost fourfold again. And for that it takes up more heat than in boiling: 227 instead of 199 kJ per kilogram.",
+        "wasted": "In this reckoning, then, dipping a flower as it is done here leaves more than half of the cold unused: the gas escapes icy cold before it can take up much heat.",
+        "closed": "In a tightly closed vessel the gas has no room, and the pressure rises until something gives way. At a university in Texas the safety devices of a nitrogen tank had been sealed off. In 2006 it burst and pushed the walls of the laboratory 10 to 20 cm off their foundations.",
+        "link_dryice": "Another cold substance, one that turns to gas without ever being liquid:",
+        "link_thermos": "Why nitrogen keeps for a long time in a double-walled flask:"
+      },
+      "symbols": {
+        "mN": "mass of the nitrogen that boils away",
+        "L": "heat to boil nitrogen: 199 178",
+        "m": "mass of the flower",
+        "cW": "heat capacity of water: 4184",
+        "cE": "heat capacity of ice, 866 at 100 K, 2097 at 0 °C",
+        "S": "heat set free by freezing: 333 550",
+        "T0": "temperature of the flower at the start",
+        "TS": "freezing point of water",
+        "TN": "boiling point of nitrogen",
+        "VG": "volume of the gas at 20 °C",
+        "VF": "volume of the liquid",
+        "rhoF": "density of the liquid: 806",
+        "rhoG": "density of the gas at 20 °C: 1.165",
+        "h": "heat transfer through the layer of gas",
+        "C": "number for the shape: 0.425 or 0.62",
+        "Z": "numerator, the middle line",
+        "N": "denominator, the bottom line",
+        "k": "thermal conductivity of the gas in the layer",
+        "rhoD": "density of the gas in the layer",
+        "g": "acceleration of free fall: 9.81",
+        "cD": "heat capacity of the gas in the layer",
+        "dT": "how much warmer the flower is than the nitrogen",
+        "X": "length: of the bubbles, or the stem’s thickness",
+        "mu": "viscosity of the gas in the layer",
+        "rhoW": "density of water: 1000",
+        "VA": "volume divided by surface",
+        "Q": "heat given off per kilogram of flower",
+        "t": "time since the dip",
+        "o": "share of oxygen in the room",
+        "VR": "volume of the room",
+        "T": "temperature of the flower"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liquidnitrogen": {
+          "ratio": {
+            "title": "From one litre: 694 litres of gas",
+            "setting": "One litre of nitrogen, one flower, 30 m³.",
+            "reads": "How many litres of gas at 20 °C all the nitrogen makes.",
+            "why": "Checks the ratio of the two densities. The page uses NIST’s and comes to 692; Wikipedia gives 694. Half a per cent is allowed."
+          },
+          "film": {
+            "title": "Layer of gas: 126 W/(m²·K)",
+            "setting": "Petals of 0.3 mm after 2.9 s, 175 K warmer than the nitrogen.",
+            "reads": "How fast the petals cool at that point, per square metre and degree.",
+            "why": "Checks the formula for the layer of gas against a measurement: in 1970 Suryanarayana and Merte found 133, 119 and 124 at three heights of an upright wall. 10 % is allowed, since the formula is for a level surface."
+          },
+          "ice": {
+            "title": "From water to ice at 100 K: 673 kJ/kg",
+            "setting": "Petals of 0.3 mm after 6.8 s.",
+            "reads": "The heat a kilogram of flower gives off from 20 °C to 100 K, that is −173 °C.",
+            "why": "Checks the heat of freezing and ice’s heat capacity against the IAPWS’s enthalpy of ice. Half a per cent is allowed, as the page takes the heat capacity as a straight line.",
+            "step": "At 100 K and 100 MPa it is −483.5 kJ/kg. The pressure accounts for 105.8 of it: −589.3. With 4.184 · 20 = 83.7 for the water: 673 kJ/kg."
+          },
+          "petal": {
+            "title": "Petals frozen through: after 2.5 s",
+            "setting": "Petals of 0.3 mm.",
+            "reads": "When all the water in the petals is frozen.",
+            "why": "Checks the page’s timing with a second reckoning. 1 % is allowed. This time has not been measured.",
+            "step": "Every 0.2 ms the flow of heat is worked out anew and taken off the heat still missing until ice: 83.7 + 333.6 = 417 kJ/kg."
+          },
+          "flower": {
+            "title": "One flower boils away 43 ml",
+            "setting": "One flower, stem 5 mm thick, after 90 s.",
+            "reads": "How much nitrogen has boiled away once the flower is as cold as it is.",
+            "why": "Checks the heat balance of the whole flower. The 8 g of petals and 10 cm of stem are assumed. 1 % is allowed.",
+            "step": "9.96 g · (83.7 + 589.3 + 17.9) kJ/kg = 6.88 kJ. At 200 kJ/kg that is 34.4 g of nitrogen, divided by 0.806 g/ml: 42.7 ml."
+          },
+          "oxygen": {
+            "title": "One litre in 10 m³: 19.5 % oxygen left",
+            "setting": "One litre of nitrogen, a room of 10 m³.",
+            "reads": "The oxygen in the room once all of it has boiled away.",
+            "why": "Checks the thinning in the room. One part in a thousand is allowed, to cover the difference between 692 and 694 l.",
+            "step": "694 l come in a thousand portions, each driving out as much of the mixture: 20.95 % · (1 − 0.0000694)¹⁰⁰⁰ = 19.55 %."
+          }
+        }
+      },
+      "symbols": {
+        "liquidnitrogen_VG": "volume of the gas at 20 °C",
+        "liquidnitrogen_VF": "volume of the liquid",
+        "liquidnitrogen_rhoF": "density of the liquid: 806",
+        "liquidnitrogen_rhoG": "density of the gas at 20 °C: 1.165",
+        "liquidnitrogen_h": "heat transfer through the layer of gas",
+        "liquidnitrogen_C": "number for the shape: 0.425 or 0.62",
+        "liquidnitrogen_Z": "numerator, the middle line",
+        "liquidnitrogen_N": "denominator, the bottom line",
+        "liquidnitrogen_k": "thermal conductivity of the gas in the layer",
+        "liquidnitrogen_rhoD": "density of the gas in the layer",
+        "liquidnitrogen_g": "acceleration of free fall: 9.81",
+        "liquidnitrogen_L": "heat to boil nitrogen: 199 178",
+        "liquidnitrogen_cD": "heat capacity of the gas in the layer",
+        "liquidnitrogen_dT": "how much warmer the flower is than the nitrogen",
+        "liquidnitrogen_X": "length: of the bubbles, or the stem’s thickness",
+        "liquidnitrogen_mu": "viscosity of the gas in the layer",
+        "liquidnitrogen_Q": "heat given off per kilogram of flower",
+        "liquidnitrogen_cW": "heat capacity of water: 4184",
+        "liquidnitrogen_T0": "temperature of the flower at the start",
+        "liquidnitrogen_TS": "freezing point of water",
+        "liquidnitrogen_S": "heat set free by freezing: 333 550",
+        "liquidnitrogen_cE": "heat capacity of ice, 866 at 100 K, 2097 at 0 °C",
+        "liquidnitrogen_T": "temperature of the flower",
+        "liquidnitrogen_rhoW": "density of water: 1000",
+        "liquidnitrogen_VA": "volume divided by surface",
+        "liquidnitrogen_t": "time since the dip",
+        "liquidnitrogen_mN": "mass of the nitrogen that boils away",
+        "liquidnitrogen_m": "mass of the flower",
+        "liquidnitrogen_TN": "boiling point of nitrogen",
+        "liquidnitrogen_o": "share of oxygen in the room",
+        "liquidnitrogen_VR": "volume of the room"
+      }
+    }
+  }
+}

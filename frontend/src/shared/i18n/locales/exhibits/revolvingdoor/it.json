@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "revolvingdoor": {
+      "at": {
+        "doors": "Due porte conducono nella stessa casa calda: a sinistra una porta a battente, vista di lato, a destra una porta girevole, vista dall’alto. Da ciascuna entra una persona.",
+        "page": "Le barre in basso contano quanta aria fredda entra nel frattempo. Altrettanta aria calda lascia la casa, e quella fredda va riscaldata. Sposti i cursori: cambia molto soprattutto la finestra aperta in cima alle scale."
+      },
+      "view_doors": "A sinistra una casa in sezione con una porta a battente e l’aria che passa dalla sua apertura; a destra una porta girevole vista dall’alto con quattro scomparti; sotto ciascuna una barra per l’aria fredda entrata",
+      "view_chart": "Grafico: potenza di riscaldamento per l’aria delle due porte; più fa freddo fuori, più è alta",
+      "view_measured": "Grafico: aria che passa per una porta girevole secondo la differenza di temperatura; il calcolo come linea, le misure come punti",
+      "play": {
+        "title": "Due porte, una persona",
+        "hint": "Confronti le due barre. Poi chiuda la finestra delle scale (0 m) e lasci aperta più a lungo la porta a battente.",
+        "shaft_m": "Finestra aperta nelle scale, altezza",
+        "shaft_hint": "0 m: in alto è tutto chiuso. Altrimenti lassù è aperta un’apertura di 0,5 m², da 3 m di altezza in su.",
+        "outside_c": "Temperatura esterna",
+        "people_min": "Persone al minuto",
+        "hold_s": "Porta a battente tutta aperta",
+        "hold_hint": "Per ogni persona. Si aggiungono 3,7 s per aprirsi e 3,7 s per chiudersi.",
+        "rpm": "Velocità della porta girevole",
+        "rpm_hint": "Giri al minuto. Ogni persona richiede mezzo giro.",
+        "caption": "Frecce blu: entra aria fredda; arancioni: esce aria calda; più sono lunghe, più è veloce. Sopra la linea tratteggiata l’aria esce, sotto entra. A destra il colore di ogni scomparto mostra quanto è calda la sua aria; il punto è la persona. Le cifre: l’aria fredda entrata finora.",
+        "chart_caption": "Potenza di riscaldamento in kW per portare a 20 °C l’aria entrata, con le persone, le porte e la finestra impostate sopra.",
+        "status": {
+          "saves": "Persone al minuto: {{people}}. L’aria che passa dalla porta a battente costa {{swing}} kW di riscaldamento, dalla girevole {{revolving}} kW. La porta girevole fa risparmiare {{difference}} kW.",
+          "alike": "Persone al minuto: {{people}}. L’aria che passa dalla porta a battente costa {{swing}} kW di riscaldamento, dalla girevole {{revolving}} kW. Qui le due si equivalgono più o meno.",
+          "costs": "Persone al minuto: {{people}}. L’aria che passa dalla porta a battente costa {{swing}} kW di riscaldamento, dalla girevole {{revolving}} kW. Qui la porta girevole richiede {{difference}} kW in più.",
+          "queue": "Non passano tutti: ogni minuto vogliono entrare {{people}} persone, ma a questa velocità la porta girevole ne accoglie al massimo {{capacity}}, una per scomparto. Gli altri aspettano."
+        },
+        "tiles": {
+          "swing_m3": "Aria fredda per una persona, a battente",
+          "revolving_m3": "Aria fredda per una persona sola, girevole",
+          "swing_kw": "Riscaldamento, a battente",
+          "revolving_kw": "Riscaldamento, girevole",
+          "swing_min": "Tutte le persone, a battente",
+          "revolving_min": "Tutte le persone, girevole",
+          "open": "Aria fredda dalla porta a battente tutta aperta",
+          "neutral": "Dove cambia il verso: altezza dal pavimento",
+          "share": "Quota dell’aria degli scomparti che la girevole trasporta",
+          "capacity": "Il massimo che la girevole accoglie"
+        }
+      },
+      "scene": {
+        "swing": "Porta a battente",
+        "revolving": "Porta girevole",
+        "outside": "fuori",
+        "inside": "dentro"
+      },
+      "chart": {
+        "swing": "dalla porta a battente",
+        "revolving": "dalla porta girevole",
+        "axis_x": "temperatura esterna in °C"
+      },
+      "measured": {
+        "model": "calcolato, il nostro modello",
+        "points": "misurato, Schutrum 1961",
+        "axis_x": "differenza di temperatura in gradi",
+        "caption": "Aria in litri al secondo che una porta girevole di 2,1 m di diametro trasporta a 5 giri al minuto. I punti sono stati letti da un grafico."
+      },
+      "model": {
+        "intro": "L’aria calda è più leggera di quella fredda. Con una porta aperta, l’aria fredda e pesante entra in basso e quella calda esce in alto. In una casa a tenuta deve uscirne tanta quanta ne entra; allora il verso cambia a metà altezza della porta.",
+        "open": "Ecco quanta aria fredda passa per una porta aperta. Con 0 °C fuori e 20 °C dentro sono 0,42 m³ al secondo, cioè 25 m³ in un minuto: una stanza di 10 m² alta 2,5 m.",
+        "stairwell": "Se anche in cima alle scale c’è una finestra aperta, la casa diventa un camino: l’aria calda scappa in alto e dalla porta entra quasi solo aria fredda. Con la finestra a 20 m di altezza entra da tutta la porta, 1,48 m³ al secondo, tre volte e mezzo quanto nella casa a tenuta.",
+        "drum": "La porta girevole non unisce mai direttamente dentro e fuori: c’è sempre un’anta in mezzo, e il camino non tira. Ma ciascuno dei suoi quattro scomparti trasporta aria, come un secchio trasporta acqua. Fuori l’aria calda esce dallo scomparto ed entra quella fredda; dentro il contrario.",
+        "half_turn": "Ecco quanta aria fredda entra con mezzo giro, quello di una sola persona. Tutta la porta contiene 6,9 m³. A 5 giri al minuto e 0 °C ne trasporta nel modello il 59 %, cioè 2,0 m³ per mezzo giro.",
+        "speed": "Se gira piano, gli scomparti hanno il tempo di riempirsi: a 2 giri al minuto entrano 3,2 m³ a persona. A 10 sono solo 1,1 m³, perché l’aria tiene appena il passo.",
+        "link_draft": "Perché una casa alta tira lo mostra"
+      },
+      "computed": {
+        "level": "A ogni altezza la differenza di peso spinge l’aria con forza diversa. A una certa altezza dal pavimento, il livello neutro, è ferma. Sotto entra, sopra esce.",
+        "speed": "Ecco quanto è veloce l’aria all’altezza y. Si cerca il livello neutro finché da porta e finestra insieme esce tanto quanto entra. Con la finestra a 20 m sta a 2,4 m dal pavimento, cioè sopra la porta.",
+        "passage": "L’anta si apre in 3,7 s, resta aperta e si richiude in 3,7 s. In ogni momento si calcola l’aria che passa dall’apertura e si somma. Se arrivano molte persone, la porta resta aperta; non entra mai più che da una porta aperta.",
+        "bay": "Questa parte dell’aria dello scomparto viene ricambiata su ogni lato. All’inizio l’aria passa come da una porta aperta grande quanto la bocca dello scomparto, poi sempre più lentamente man mano che si ricambia. Questo approccio è nostro.",
+        "heat": "La potenza di riscaldamento per portare a 20 °C l’aria che entra. Con 0 °C, 5 persone al minuto e la finestra a 20 m sono 26,8 kW per la porta a battente e 4,4 kW per la girevole; a −10 °C già 51,5 e 7,9 kW.",
+        "measured": "Schutrum e altri fecero misure nel 1961 su una porta girevole di queste dimensioni, con un vento leggero fuori (0,9 m/s) e aria in movimento dentro (0,18 m/s); il modello tralascia entrambi. Oltre 5 gradi di differenza esso dà tra il 5 % in meno e il 26 % in più. Con la stessa temperatura dai due lati la porta vera trasportava ancora 70 L/s, nel modello nulla: le ante e il vento rimescolano l’aria anche senza differenza di temperatura. Un lavoro del 2009 su un modello in scala 1:10 giunse a un’altra conclusione: ciò che la rotazione trasporta non dipende affatto dalla differenza di temperatura.",
+        "ours": "Si suppongono: 20 °C in tutta la casa, un’anta di 0,9 m per 2 m, un’apertura di 0,5 m² in alto, una porta girevole che gira solo quando arriva qualcuno, e che le persone condividano mezzo giro solo quando la porta gira di continuo.",
+        "left_out": "Non calcolati: il vento; l’aria trascinata dall’anta e dalla persona (secondo Kiel e Wilson l’anta non conta più da 3 a 5 gradi di differenza in su); il fatto che gli scomparti continuano a scambiare aria mentre la girevole è ferma; il raffreddarsi della stanza. Nemmeno le porte chiuse sono del tutto a tenuta: su una porta girevole moderna si sono misurati da 20 a 23 L/s, con una pressione di 75 Pa."
+      },
+      "sweet": {
+        "trick": "Una porta girevole è sempre aperta e sempre chiusa. Nel modello aiuta soprattutto dove la casa tira come un camino, perché interrompe questo tiraggio. Con una finestra aperta a 20 m di altezza nelle scale, una persona lascia entrare 12,4 m³ di aria fredda dalla porta a battente e 2,0 m³ dalla girevole, un sesto.",
+        "tight": "Se la casa è per il resto a tenuta, il vantaggio si riduce: 2,8 m³ contro 2,0 m³. E una porta a battente che si richiude subito nel modello vale quanto la girevole. Diventa cattiva quando resta aperta.",
+        "crowd": "L’affollamento giova alla porta girevole: se a 5 giri al minuto tutti e quattro gli scomparti sono occupati, 20 persone al minuto, nel modello a ciascuna spetta solo 1,0 m³ di aria fredda.",
+        "mit": "Il MIT pubblicizzava con manifesti le sue porte girevoli: dalle porte a battente si scambierebbe otto volte più aria. Secondo questo modello una cifra fissa così non c’è. Dipende da quanto è alta e a tenuta la casa, da quanto resta aperta la porta e da quante persone arrivano.",
+        "history": "Già gli inventori pensavano alla corrente d’aria. H. Bockhacker, di Berlino, ottenne nel 1881 un brevetto per una «porta senza corrente d’aria», Theophilus Van Kannel, di Filadelfia, nel 1888 uno per una «struttura di porta antitempesta» a tre ante.",
+        "link_bridge": "Dove altro una casa perde calore lo mostra"
+      },
+      "symbols": {
+        "Q": "Aria fredda che entra al secondo",
+        "C": "Riduzione per l’attrito e il restringersi della corrente, 0,6",
+        "W": "Larghezza della porta, 0,9",
+        "H": "Altezza della porta, 2",
+        "gp": "Gravità, ridotta alla differenza di peso",
+        "g": "Accelerazione di gravità, 9,81",
+        "dT": "Differenza di temperatura tra dentro e fuori",
+        "T": "Temperatura media tra dentro e fuori, assoluta",
+        "V": "Aria fredda che entra con mezzo giro",
+        "VD": "Aria in tutta la porta girevole",
+        "eps": "Parte dell’aria dello scomparto ricambiata su un lato",
+        "v": "Velocità dell’aria all’altezza y",
+        "z": "Altezza del livello neutro dal pavimento",
+        "y": "Altezza dal pavimento",
+        "QK": "Aria che all’inizio passa dalla bocca dello scomparto al secondo",
+        "t": "Tempo in cui lo scomparto è aperto su un lato",
+        "VK": "Aria in uno scomparto, un quarto della porta girevole",
+        "P": "Potenza di riscaldamento",
+        "rho": "Densità dell’aria esterna",
+        "cp": "Calore che serve a un chilogrammo d’aria per grado, 1003,5",
+        "Vdot": "Aria fredda che entra in media al secondo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "revolvingdoor": {
+          "open": {
+            "title": "Porta aperta: 0,42 m³ al secondo",
+            "setting": "Casa a tenuta, 0 °C fuori, porta a battente tutta aperta.",
+            "reads": "L’aria fredda che entra al secondo dalla porta a battente tutta aperta.",
+            "why": "Verifica se il calcolo con il livello neutro dà, in una casa a tenuta, lo stesso della formula per le porte aperte in letteratura."
+          },
+          "passage": {
+            "title": "Aprire e chiudere una volta: 2,2 m³",
+            "setting": "Casa a tenuta, 0 °C fuori, la porta resta tutta aperta 0,5 s.",
+            "reads": "L’aria fredda per una persona dalla porta a battente.",
+            "why": "Verifica la somma su apertura, attesa e chiusura con la formula di Kiel e Wilson, che per questo fecero misure su una casa."
+          },
+          "stairwell": {
+            "title": "Una finestra a 20 m di altezza: 1,48 m³ al secondo",
+            "setting": "0 °C fuori, finestra delle scale a 20 m, porta a battente tutta aperta.",
+            "reads": "L’aria fredda che entra al secondo dalla porta a battente tutta aperta.",
+            "why": "Verifica la ricerca del livello neutro con un secondo metodo. Questo valore non è stato misurato.",
+            "step": "La porta è divisa in 20 000 strisce orizzontali, ciascuna con la sua velocità. Con z = 2,42 m da tutte insieme entra tanta aria quanta ne esce in alto da 0,5 m²."
+          },
+          "measured": {
+            "title": "Schutrum 1961: 306 L/s con 22 gradi di differenza",
+            "setting": "−2,2 °C fuori, 5 giri al minuto, 20 persone al minuto, perché la porta girevole giri di continuo.",
+            "reads": "L’aria fredda di tutte le persone insieme dalla porta girevole in un minuto.",
+            "why": "Verifica il nostro modello degli scomparti su una vera porta girevole di queste dimensioni. Qui dà il 15 % in più; è ammesso il 20 %. Il valore misurato è stato letto da un grafico."
+          },
+          "capacity": {
+            "title": "1200 persone all’ora",
+            "setting": "5 giri al minuto, quattro scomparti, 20 persone al minuto.",
+            "reads": "Quante persone la porta girevole accoglie al massimo al minuto.",
+            "why": "Verifica da quando la porta girevole non accoglie più tutti: una persona per scomparto, come in una tesi dell’Università tecnica Chalmers."
+          },
+          "heat": {
+            "title": "Riscaldare per la porta a battente: 6,1 kW",
+            "setting": "Casa a tenuta, 0 °C fuori, 5 persone al minuto, la porta resta ogni volta tutta aperta 2 s.",
+            "reads": "La potenza di riscaldamento per l’aria che passa dalla porta a battente.",
+            "why": "Verifica il passaggio dai metri cubi ai kilowatt: massa dell’aria per calore per chilogrammo e grado per differenza.",
+            "step": "5 · 2,844 m³ in 60 s sono 0,2370 m³/s. L’aria pesa 101 325 / (287,05 · 273,15) = 1,2923 kg/m³. Per 1003,5 per 20 fa 6147 W."
+          }
+        }
+      },
+      "symbols": {
+        "revolvingdoor_q": "Aria fredda che entra dalla porta aperta al secondo",
+        "revolvingdoor_Cd": "Riduzione per l’attrito e il restringersi della corrente, 0,6",
+        "revolvingdoor_A": "Superficie della porta",
+        "revolvingdoor_gp": "Gravità, ridotta alla differenza di peso, 0,693",
+        "revolvingdoor_H": "Altezza della porta, 2",
+        "revolvingdoor_V": "Aria fredda per una persona",
+        "revolvingdoor_th": "Tempo in cui la porta è tutta aperta",
+        "revolvingdoor_to": "Tempo di apertura",
+        "revolvingdoor_tc": "Tempo di chiusura",
+        "revolvingdoor_W": "Larghezza della porta, 0,9",
+        "revolvingdoor_v": "Velocità all’altezza y, negativa verso l’esterno",
+        "revolvingdoor_At": "Apertura in cima alle scale, 0,5",
+        "revolvingdoor_Z": "Altezza di questa apertura",
+        "revolvingdoor_z": "Altezza del livello neutro",
+        "revolvingdoor_Vdot": "Aria che la porta girevole trasporta al minuto",
+        "revolvingdoor_dT": "Differenza di temperatura tra dentro e fuori",
+        "revolvingdoor_N": "Persone al minuto",
+        "revolvingdoor_P": "Potenza di riscaldamento",
+        "revolvingdoor_p": "Pressione dell’aria, 101 325",
+        "revolvingdoor_R": "Costante dell’aria secca, 287,05",
+        "revolvingdoor_Ta": "Temperatura esterna, assoluta, 273,15",
+        "revolvingdoor_cp": "Calore che serve a un chilogrammo d’aria per grado",
+        "revolvingdoor_Vsec": "Aria al secondo, in media"
+      }
+    }
+  }
+}

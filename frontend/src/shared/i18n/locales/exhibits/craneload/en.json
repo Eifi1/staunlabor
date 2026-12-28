@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "craneload": {
+      "at": {
+        "crane": "High up, a crane's trolley runs along its rail: the small carriage from which the rope hangs. At the lower end of the rope hangs the load. When the trolley sets off, the load first stays behind, then swings forward, and goes on swinging to and fro.",
+        "wait": "Now the trolley sets off differently: at first at only half the speed. It waits until the load has swung forward once, and then adds the second half. In the model the load now hangs quite still, although the crane is moving; on real cranes it still swings a little."
+      },
+      "view_scene": "A crane from the side: the trolley on its rail at the top, the load on the rope below it, each with an arrow for its speed",
+      "view_swing": "How far the load is ahead of the trolley or behind it, over time",
+      "view_parts": "The swing from the first push, from the second push, and both together",
+      "view_wait": "What is left of the swing, by the wait, for two and for three pushes",
+      "scene": {
+        "trolley": "Trolley: {{speed}} m/s",
+        "load": "Load: {{speed}} m/s"
+      },
+      "chart": {
+        "now": "the load with your pushes",
+        "one": "the load after one single push",
+        "ahead": "Load ahead (+) of the trolley or behind (−), in cm",
+        "time": "Time (s)",
+        "caption": "How far the load is ahead of the trolley or behind it. Dotted, the pushes; the solid upright line is the moment in the picture.",
+        "first": "the first push alone",
+        "second": "the second push alone",
+        "both": "both together",
+        "axes": "Load ahead (+) or behind (−) (cm), time (s)",
+        "two": "two pushes",
+        "three": "three pushes",
+        "left": "What is left of the swing, in %",
+        "wait": "Wait, in half swings"
+      },
+      "play": {
+        "title": "Setting off",
+        "hint": "“Set off” starts the trolley. With “By hand” you decide yourself when the second push comes; after 5 s it comes by itself. Any change puts the crane back to the start.",
+        "drive": "Set off",
+        "by_hand": "By hand",
+        "push_now": "Second push, now",
+        "ways": {
+          "one": "In one push",
+          "half": "Two, half a swing apart",
+          "three": "Three pushes"
+        },
+        "caption": "The picture travels with the trolley; rail and floor slide past. The marks on the floor are 1 m apart. Rope and swing are to scale, trolley and load drawn larger. Dashed: where the rope hangs at rest.",
+        "pushes": "Number of pushes",
+        "pushes_hint": "Two pushes give half the speed each; three give a quarter, a half and a quarter",
+        "wait_s": "Wait between the pushes",
+        "wait_s_hint": "Counts only from two pushes on",
+        "rope_m": "Length of the rope",
+        "rope_m_hint": "From the trolley to the middle of the load",
+        "speed_m_s": "Speed in the end",
+        "speed_m_s_hint": "How fast the trolley runs after the last push",
+        "half_swing": "Half a swing takes",
+        "one_go": "Swing to each side after one single push",
+        "left": "Swing to each side after all the pushes",
+        "share": "As a share of the single push",
+        "lean": "Lean of the rope then",
+        "later": "The trolley arrives later by",
+        "status": {
+          "ready": "Trolley and load stand still.",
+          "behind": "Push {{made}} of {{all}} is made. The trolley runs at {{speed}} m/s, the load is {{cm}} cm behind it.",
+          "ahead": "Push {{made}} of {{all}} is made. The trolley runs at {{speed}} m/s, the load is {{cm}} cm ahead of it.",
+          "one": "Full speed in one push. The load swings {{cm}} cm to each side.",
+          "still": "Full speed, and the load hangs still: it swings by less than 1 cm.",
+          "swings": "Full speed. The load swings {{cm}} cm to each side. After one single push it would be {{one}} cm."
+        }
+      },
+      "model": {
+        "intro": "The load on its rope is a pendulum whose support is moving. When the trolley's speed suddenly rises, the load is still slow. It stays behind, and the slanting rope pulls it forward: seen from the moving trolley, it swings like any pendulum.",
+        "half": "For half a swing, back behind the trolley and under it again, a pendulum takes a time that depends on the rope alone. How heavy the load is does not matter in this model.",
+        "half_numbers": "With 5.5 m of rope it is 2.35 s, with 12 m already 3.47 s. A rope four times as long takes twice the time.",
+        "push": "After a push the load swings about the place under the trolley. The minus sign says: backwards first.",
+        "left": "Every push brings a swing of its own, and they add up. After two equal pushes this much swing is left. If one waits exactly half a swing, it is nothing.",
+        "caption": "With a wait of half a swing (1.0), two pushes and three pushes both give nothing. Beside it, three pushes stay close to nothing for longer. The dot is your setting, provided it has more than one push and waits no longer than a whole swing.",
+        "exact": "How exactly must one hit it? With a wait 10 % off, two pushes leave 16 % of the swing. It is less than 5 % only for someone who is within 3 %.",
+        "three": "With three pushes, a quarter, a half and a quarter, it is easier: 10 % off leaves only 2 %, and up to 14 % off it stays below 5 %. In return, setting off takes twice as long.",
+        "brake": "Braking is the same thing backwards. To the load riding along quietly, a push on the brake is a push to the rear, and two half ones, half a swing apart, leave it quiet when the crane stops, too.",
+        "real": "On real cranes something is left. Researchers in Atlanta had an industrial crane time its pushes by this idea: the load swung less than 20 % as far as without. In a later trial twelve novices drove a load round obstacles, on about 5.5 m of rope. By hand they took 140 s on average; with a control that split every command into two pushes, 32 s.",
+        "to_resonance": "Pushes in rhythm can also build a swing up:",
+        "to_damper": "A weight that itself slows a swing:",
+        "to_crane": "Why the crane does not fall over meanwhile:"
+      },
+      "computed": {
+        "pendulum": "The page computes the pendulum for small swings. Two dots over q mean: acceleration. A push is an acceleration a so short that the trolley's speed jumps.",
+        "sum": "In between, the trolley runs steadily and a is zero. So there is a ready formula for every moment: the swings of all the pushes so far, added up.",
+        "arrows": "What is left in the end is a sum of arrows. Each push is an arrow, as long as its share and turned as far as the swing has come since the first push. Two half arrows in opposite directions cancel.",
+        "tested": "As a test, the full pendulum was computed step by step without the simplification. With two pushes half a swing apart, less than 1 % of the swing is then left, even with the shortest rope and the highest speed.",
+        "left_out": "Left out: friction and air (a real load comes to rest by itself in time), the time the motor needs for a push, the load's pull on the trolley, the hook as a second pendulum below the rope, hoisting and lowering on the way, and the wind."
+      },
+      "sweet": {
+        "answer": "By setting off at half the speed and waiting until the load has swung forward once and is under the trolley again. That is the moment to add the other half.",
+        "speeds": "Watch the two arrows. The trolley runs at 0.75 m/s, and the load is too slow at first. Then it swings through under the trolley at 1.5 m/s, for that is where a pendulum is fastest: as much too fast as it was too slow at the start. That is exactly how fast the trolley runs after the second push. Both are equally fast, the load hangs straight under the trolley, and nothing makes it swing any more.",
+        "caption": "The second push (second dotted line) makes the same swing as the first, half a swing later. Where the one goes forward, the other goes back.",
+        "price": "The price is a little time: with 5.5 m of rope the trolley arrives 1.18 s later than if it had set off in one push. Experienced crane drivers can sometimes keep the swing small by hand, pressing the button several times at the right moments."
+      },
+      "symbols": {
+        "q": "how far the load is ahead of the trolley (minus: behind)",
+        "dv": "how much faster the push makes the trolley",
+        "omega": "rhythm of the pendulum, square root of g/L",
+        "t": "time since the push",
+        "T": "time of a whole swing",
+        "L": "length of the rope",
+        "g": "acceleration of free fall",
+        "tau": "wait between the pushes",
+        "A": "swing of the load to each side after the two pushes",
+        "v": "speed of the trolley in the end",
+        "a": "acceleration of the trolley",
+        "V": "what is left of one single push's swing, as a share",
+        "CS": "the two sides of the summed arrow",
+        "Ai": "share of push number i",
+        "ti": "moment of push number i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "craneload": {
+          "half": {
+            "title": "Half a swing: 2.35 s",
+            "setting": "Rope 5.5 m, one single push.",
+            "reads": "Wikipedia: a small swing takes 2π times the square root of length over the acceleration of free fall, Huygens's law.",
+            "why": "Checks the rhythm on the motion itself: it looks for the moment at which the load is under the trolley again."
+          },
+          "still": {
+            "title": "Two halves cancel",
+            "setting": "Rope 5.5 m, two pushes, half a swing between them.",
+            "reads": "Singh and Singhose: the second impulse cancels the vibration soonest if it comes half a period after the first. Wikipedia: two half steps, half a period apart, cancel entirely.",
+            "why": "Checks the page's trick. Nothing may be left."
+          },
+          "two": {
+            "title": "Two pushes: a margin of 0.06",
+            "setting": "Rope 5.5 m, two pushes, half a swing between them.",
+            "reads": "Manning: less than 5 % of the swing is left if the rhythm is at most 3 % off, a band of 0.06.",
+            "why": "Checks how fast the swing comes back when the rope does not suit the wait. The source gives two decimals, hence a tolerance of 8.4 %."
+          },
+          "three": {
+            "title": "Three pushes: a margin of 0.29",
+            "setting": "Rope 5.5 m, three pushes, half a swing between each two.",
+            "reads": "Manning: for the sequence that forgives errors better it is 14.5 % to either side, a band of 0.29.",
+            "why": "Checks the shares a quarter, a half, a quarter. The source gives two decimals, hence a tolerance of 1.8 %."
+          },
+          "swing": {
+            "title": "One single push: a swing of 1.12 m",
+            "setting": "Rope 5.5 m, 1.5 m/s in one push.",
+            "reads": "Sorensen, Singhose and Dickerson compute the crane as a pendulum, by the load's horizontal distance from its support.",
+            "why": "Checks the size of the swing, on which all the page's other figures rest.",
+            "step": "Right after the push the load is too slow by v beside the trolley, and that is its highest speed in the swing. That speed is swing times rhythm, and the rhythm is the square root of g/L. So the swing is v times the square root of L/g, 1.5 times 0.7488. The page looks for the greatest distance in the whole run."
+          },
+          "later": {
+            "title": "Two pushes cost 1.18 s",
+            "setting": "Rope 5.5 m, two pushes, half a swing between them.",
+            "reads": "Manning: the command gets longer by the duration of the sequence of pushes.",
+            "why": "Checks the trolley's way.",
+            "step": "During the wait the trolley runs only half as fast and loses half the way. To make up for it at full speed takes half the wait: 2.352 s over 2. The page compares the ways after 10 s."
+          }
+        }
+      },
+      "symbols": {
+        "craneload_half": "half a swing",
+        "craneload_L": "length of the rope",
+        "craneload_g": "acceleration of free fall",
+        "craneload_A": "swing of the load to each side after the pushes",
+        "craneload_I": "width of the band around the right rhythm in which less than 5 % is left, as a share",
+        "craneload_v": "speed of the trolley in the end",
+        "craneload_d": "delay of the trolley"
+      }
+    }
+  }
+}

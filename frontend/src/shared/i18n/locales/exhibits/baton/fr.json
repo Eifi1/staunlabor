@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "baton": {
+      "at": {
+        "throw": "Quelqu’un lance en l’air un bâton qui porte à un bout un pommeau lourd et à l’autre une pointe légère. Il culbute, et ses bouts tracent des courbes folles dans l’air.",
+        "mark": "Sur le bâton se trouve un repère de couleur que l’on peut déplacer. Une petite balle vole avec le bâton. Déplacez le repère jusqu’à ce qu’il reste avec la balle pendant tout le vol.",
+        "twirl": "Le bâton de twirling a lui aussi un grand et un petit embout de caoutchouc, mais il doit être en équilibre exactement en son milieu. Le nôtre est inégal exprès."
+      },
+      "view_scene": "Le vol vu de côté : le bâton qui tournoie avec son repère, le chemin de celui-ci et l’arc de la balle lancée en même temps",
+      "view_riding": "Le même bâton, vu par quelqu’un qui vole avec la balle",
+      "view_trick": "Ce qu’il faut à chaque point du bâton en plus de la pesanteur, du pommeau à la pointe",
+      "scene": {
+        "mark": "repère et son chemin",
+        "ball": "balle lancée avec"
+      },
+      "riding": {
+        "caption": "Vu de la balle, au même instant : elle est immobile, et le bâton tourne régulièrement autour d’elle. En couleur le cercle du repère, en tirets ceux des deux bouts."
+      },
+      "trick": {
+        "caption": "En trait plein le bâton de la page, en tirets un bâton de même masse à deux bouts égaux. Chacun a un seul point auquel la pesanteur suffit.",
+        "axis": "nécessaire en plus de la pesanteur (m/s²)",
+        "ball_end": "au pommeau",
+        "tip_end": "à la pointe"
+      },
+      "play": {
+        "title": "Lancer et déplacer le repère",
+        "hint": "« Lancer » fait voler le bâton et la balle. Déplacez le repère, même pendant le vol ou après : son chemin est aussitôt redessiné.",
+        "throw": "Lancer",
+        "caption": "Vu de côté, à l’échelle. L’anneau est le repère, la ligne derrière lui son chemin ; en tirets, l’arc de la balle. En pâle, le bâton tel qu’il était après chaque huitième du vol.",
+        "mark_m": "Place du repère",
+        "mark_m_hint": "mesurée depuis le bout au pommeau",
+        "ball_kg": "Pommeau",
+        "ball_kg_hint": "0 g : pas de pommeau",
+        "tip_kg": "Pointe",
+        "tip_kg_hint": "0 g : pas de pointe",
+        "rod_kg": "Tige",
+        "rod_kg_hint": "partout de même épaisseur ; 0 g : presque sans masse",
+        "length_m": "Longueur",
+        "length_m_hint": "d’un bout à l’autre",
+        "turns_s": "Tours",
+        "turns_s_hint": "par seconde",
+        "up_m_s": "Lancer vers le haut",
+        "up_m_s_hint": "vitesse du centre de masse au lâcher",
+        "along_m_s": "Lancer de côté",
+        "along_m_s_hint": "0 m/s : tout droit vers le haut",
+        "places": {
+          "ball": "Sur le pommeau",
+          "middle": "Au milieu",
+          "balance": "Sur le centre de masse",
+          "tip": "Sur la pointe"
+        },
+        "balance": "Centre de masse, depuis le pommeau",
+        "off": "Repère à côté de",
+        "extra": "Il faut en plus au repère",
+        "peak": "Sommet de la balle",
+        "flight": "Durée du vol",
+        "inertia": "Moment d’inertie",
+        "momentum": "Moment cinétique",
+        "status": {
+          "ready": "Pas encore lancé. Le repère est à {{off}} cm de la balle.",
+          "ready_on": "Pas encore lancé. Le repère est exactement sur la balle, au centre de masse.",
+          "flying": "{{t}} s, {{turns}} tours : le repère tourne autour de la balle, à {{off}} cm d’elle.",
+          "flying_on": "{{t}} s, {{turns}} tours : le repère reste avec la balle et suit son arc.",
+          "flying_still": "{{t}} s : le bâton ne tourne pas, tous ses points suivent des arcs égaux côte à côte.",
+          "done": "Revenu à la hauteur du lancer après {{t}} s, {{turns}} tours : le repère a tourné autour de la balle, à {{off}} cm d’elle.",
+          "done_on": "Revenu à la hauteur du lancer après {{t}} s, {{turns}} tours : le repère a suivi exactement l’arc de la balle.",
+          "done_still": "Revenu à la hauteur du lancer après {{t}} s : sans tourner, tous les points du bâton ont suivi des arcs égaux côte à côte."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, le bâton est une tige rigide et droite dont la masse est répartie également, avec un pommeau et une pointe, tous deux comptés comme des points. Il tourne dans un seul plan.",
+        "balance": "Le centre de masse est la moyenne de tous les lieux, pondérée par la masse. La tige compte comme si elle se trouvait en son milieu. Là où est ce point, le bâton tient en équilibre sur un doigt.",
+        "forces": "En vol, la pesanteur tire sur chaque partie. Les parties se retiennent aussi entre elles, mais chacune de ces forces a dans le bâton sa force contraire, aussi grande. Dans la somme il ne reste que la pesanteur, et le centre de masse vole comme une balle lancée.",
+        "arc": "L’arc du centre de masse : de côté régulièrement, vers le haut de plus en plus lentement puis vers le bas, une parabole.",
+        "point": "Tout autre point parcourt en plus un cercle autour du centre de masse. Plus il en est loin, plus le cercle est grand ; au centre de masse même, s = a, et il ne reste que l’arc.",
+        "numbers": "Dans le lancer de la page, le pommeau pèse 120 g, la tige 100 g, la pointe 30 g. Le centre de masse est à 22,4 cm du pommeau et à 12,6 cm du milieu. Il monte de 1,27 m et revient à la hauteur du lancer après 1,02 s ; le bâton a alors fait 2,04 tours. Ces valeurs, nous les avons choisies, non mesurées.",
+        "extra": "Pour rester sur son cercle, un point a besoin, en plus de la pesanteur, d’une traction vers le centre du cercle. Au milieu du bâton elle est ici de 19,9 m/s², à la pointe de 75,2 m/s², plus de sept fois la pesanteur. C’est le bâton qui l’exerce. Au centre de masse elle est nulle.",
+        "bat": "Le physicien David Kagan l’a dessiné pour une batte de baseball que le professionnel Hanley Ramirez avait fait tournoyer en l’air après sa frappe : image par image, d’après une vidéo. Les positions ont l’air embrouillées ; le centre de masse, à lui seul, avance comme une balle lancée. C’est un croquis, certaines positions se voyaient mal."
+      },
+      "computed": {
+        "closed": "Pas de pas de temps : le lieu de chaque point est donné à tout instant sous forme close, arc plus cercle. C’est pourquoi le repère se déplace même en plein vol.",
+        "flight": "La hauteur du sommet et la durée du vol ne dépendent que de la vitesse à laquelle le centre de masse monte au lâcher. La rotation et les masses n’y entrent pas.",
+        "spin": "La pesanteur n’a pas de bras de levier par rapport au centre de masse. Le moment cinétique, ici 0,232 kg·m²/s, reste donc le même pendant tout le vol, et la rotation avec lui. Le moment d’inertie compte chaque masse avec le carré de sa distance au centre de masse.",
+        "left_out": "Laissés de côté : l’air ; la taille du pommeau et de la pointe ; la flexion de la tige ; toute rotation hors du plan de l’image. La main n’y est pas non plus : le lancer commence avec le bâton horizontal et à la vitesse réglée."
+      },
+      "sweet": {
+        "answer": "C’est le centre de masse : le point où le bâton tient en équilibre sur un doigt. Sur ce bâton il est à 22,4 cm du pommeau, pas au milieu, à 35,0 cm.",
+        "why": "Aucune partie du bâton ne peut détourner le bâton entier de sa route : ce que l’une tire sur l’autre, l’autre le tire en retour. La moyenne de toutes les masses vole donc comme une balle. Tout autre point doit en plus tourner en rond, et pour cela le bâton tire sur lui, d’autant plus fort qu’il est loin du centre de masse.",
+        "middle": "Le point n’est au milieu que si les deux bouts pèsent autant. Alourdissez le pommeau, et il se rapproche de lui. Lancer plus haut, plus loin ou en tournant plus vite ne le déplace pas. C’est seulement si le bâton ne tourne pas du tout qu’il ne se trahit pas : tous les points suivent alors des arcs égaux.",
+        "racket": "Ici le bâton tourne sagement dans un plan. Une raquette lancée peut faire davantage :",
+        "highjump": "Un corps qui se courbe en vol autour de son centre de masse :",
+        "sweetspot": "Un autre point particulier d’un bâton, celui où un coup laisse le manche au repos :"
+      },
+      "symbols": {
+        "a": "centre de masse, mesuré depuis le pommeau",
+        "L": "longueur du bâton",
+        "m0": "masse de la tige",
+        "m1": "masse du pommeau",
+        "m2": "masse de la pointe",
+        "XY": "lieu du centre de masse, de côté et vers le haut",
+        "xy": "lieu du point, de côté et vers le haut",
+        "u": "vitesse du centre de masse de côté",
+        "w": "vitesse du centre de masse vers le haut au lâcher",
+        "t": "temps depuis le lâcher",
+        "g": "accélération de la chute libre, 9,81 m/s²",
+        "s": "lieu du point, mesuré depuis le pommeau",
+        "omega": "vitesse angulaire, 2π fois le nombre de tours par seconde",
+        "z": "accélération nécessaire au point en plus de la pesanteur",
+        "h": "hauteur du sommet au-dessus du lancer",
+        "T": "durée du vol jusqu’au retour à la hauteur du lancer",
+        "D": "moment cinétique par rapport au centre de masse",
+        "I": "moment d’inertie par rapport au centre de masse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "baton": {
+          "peak": {
+            "title": "Le sommet de l’arc : 1,27 m",
+            "setting": "Le lancer de la page : 5 m/s vers le haut.",
+            "reads": "OpenStax : la hauteur maximale est le carré de la vitesse vers le haut divisé par 2g. Wikipédia : la pesanteur normale est de 9,80665 m/s².",
+            "why": "Vérifie la hauteur du centre de masse à mi-chemin avec la formule du projectile : 1,2746 m. Toléré : 10⁻⁹."
+          },
+          "balance": {
+            "title": "Deux poids, trois contre un : un quart de la longueur",
+            "setting": "Une tige sans masse de 80 cm avec 150 g à un bout et 50 g à l’autre.",
+            "reads": "Wikipédia : pour deux particules seulement, le centre de masse est en (m₁r₁ + m₂r₂)/(m₁ + m₂).",
+            "why": "Vérifie le lieu du centre de masse : à 20 cm du bout lourd. Toléré : 10⁻⁹."
+          },
+          "bare": {
+            "title": "La tige nue : 0,009 kg·m²",
+            "setting": "Une tige de 60 cm et 300 g sans pommeau ni pointe.",
+            "reads": "OpenStax : le moment d’inertie d’une tige mince par rapport à son centre de masse est un douzième de mL².",
+            "why": "Vérifie le moment d’inertie de la tige seule. Toléré : 10⁻⁹."
+          },
+          "pair": {
+            "title": "Deux poids seuls : 0,024 kg·m²",
+            "setting": "La même tige sans masse de 80 cm avec 150 g et 50 g.",
+            "reads": "Wikipédia : deux masses ponctuelles à la distance x ont par rapport à leur centre de masse le moment d’inertie m₁m₂/(m₁ + m₂) · x².",
+            "why": "Vérifie la part des deux bouts dans le moment d’inertie. Toléré : 10⁻⁹."
+          },
+          "circle": {
+            "title": "La traction à la pointe : 75,2 m/s²",
+            "setting": "Le lancer de la page, le repère sur la pointe, à 47,6 cm du centre de masse ; deux tours par seconde.",
+            "reads": "Wikipédia : la force vers le centre du cercle est m·r·ω².",
+            "why": "Vérifie ce qu’il faut à la pointe en plus de la pesanteur : ω² fois 0,476 m. Toléré : 10⁻⁹."
+          },
+          "mean": {
+            "title": "La moyenne du bâton tombe comme une balle : 1,215 m",
+            "setting": "Le lancer de la page, 0,4 s après le lâcher.",
+            "reads": "OpenStax : le centre de masse d’une fusée de feu d’artifice éclatée est un projectile, son chemin une parabole. Kagan : le centre de masse de la batte se déplace exactement comme une balle lancée à la même vitesse et dans la même direction.",
+            "why": "Vérifie que pommeau, tige et pointe sont dessinés là où leur moyenne tombe sur l’arc de la balle. Toléré : 10⁻⁹.",
+            "step": "Le pommeau, le milieu de la tige et la pointe sont à trois hauteurs différentes. Pondérées par 120, 100 et 30 g et divisées par 250 g, elles donnent une seule hauteur. Une balle lancée vers le haut à 5 m/s est après 0,4 s à 5 · 0,4 − 9,80665 · 0,4²/2 = 1,215 m."
+          }
+        }
+      },
+      "symbols": {
+        "baton_I": "moment d’inertie par rapport au centre de masse",
+        "baton_L": "longueur du bâton",
+        "baton_m1": "masse du pommeau",
+        "baton_m2": "masse de la pointe",
+        "baton_w": "vitesse vers le haut au lâcher",
+        "baton_g": "accélération de la chute libre",
+        "baton_h": "hauteur du sommet au-dessus du lancer",
+        "baton_a": "centre de masse, depuis le pommeau",
+        "baton_m": "masse de la tige",
+        "baton_z": "accélération en plus de la pesanteur",
+        "baton_omega": "vitesse angulaire",
+        "baton_r": "distance de la pointe au centre de masse",
+        "baton_mi": "masse du pommeau, de la tige ou de la pointe",
+        "baton_yi": "hauteur de cette partie",
+        "baton_t": "temps depuis le lâcher"
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "carpet": {
+      "at": {
+        "nudge": "A rolled carpet lies on the floor, 5 m long and 1 cm thick. You give the roll a gentle nudge. It sets off, and the carpet stays lying behind it.",
+        "look": "Watch the speed: the roll gets smaller and smaller, and the smaller it is, the faster it runs. This is computed, and without losses; you can switch on a resistance."
+      },
+      "view_scene": "The carpet roll from near, beside it its speed and how much is still rolled up, below it the whole floor and a bar: where the energy is",
+      "view_speed": "The speed of the roll over the length that already lies flat",
+      "view_shares": "The share of the carpet still rolled up and the share of the energy that is motion, over the length that already lies flat",
+      "scene": {
+        "speed": "Speed",
+        "rolled": "Still rolled up:",
+        "height": "Height",
+        "motion": "Motion",
+        "lost": "Lost"
+      },
+      "chart": {
+        "speed": "speed of the roll (m/s)",
+        "laid": "length already flat (m)",
+        "rolled": "still rolled up",
+        "motion": "energy as motion",
+        "caption": "The speed of the roll as it runs over the floor. The dot is the moment in the picture."
+      },
+      "play": {
+        "title": "Unrolling",
+        "hint": "“Nudge” sets the roll going. Set how hard the nudge is, how strongly the floor brakes and how long and thick the carpet is; after that it lies rolled up again.",
+        "nudge": "Nudge",
+        "caption": "Top left, the roll from near: the picture travels with it, and the light and dark stripes show it turning. On the right its speed, as an arrow compared with the greatest of this run, and how much of the carpet it still is. Below, the whole floor; the flat carpet is drawn thicker there than it is. The bar shows where the energy of the start is: in the height of the roll, in its motion, or lost to the resistance.",
+        "tries": {
+          "free": "No resistance",
+          "braked": "With resistance",
+          "harder": "Nudged harder"
+        },
+        "nudge_m_s": "Speed after the nudge",
+        "nudge_m_s_hint": "how fast the whole roll sets off",
+        "resist": "Rolling resistance",
+        "resist_hint": "force against the motion, as a share of the roll’s weight; 0 means nothing brakes",
+        "length_m": "Length of the carpet",
+        "length_m_hint": "fully unrolled",
+        "thick_mm": "Thickness of the carpet",
+        "thick_mm_hint": "a thicker carpet makes a bigger roll",
+        "radius": "Radius of the roll at the start",
+        "layers": "Layers from the core to the outside",
+        "half": "Speed at half the radius",
+        "end": "Speed where the model ends",
+        "time": "The roll runs for",
+        "least": "The least nudge it needs",
+        "status": {
+          "ready": "The carpet is rolled up: {{length}} m, and the roll has a radius of {{r}} cm. It is waiting for the nudge.",
+          "stays": "The roll stays where it is: the resistance is stronger than its drive. With a nudge of {{least}} m/s it gets through.",
+          "running": "{{laid}} m lie flat already. The roll still has a radius of {{r}} cm and runs at {{v}} m/s.",
+          "stopped": "After {{time}} s the roll stops, with {{laid}} m lying flat. With a nudge of {{least}} m/s it would get through.",
+          "done": "After {{time}} s almost all of it lies flat. The roll’s radius is now only the carpet’s thickness; at {{v}} m/s the model ends here."
+        }
+      },
+      "model": {
+        "intro": "In the model the roll is a full cylinder that rolls over the floor without slipping. What lies flat is at rest. The carpet’s width and weight cancel out.",
+        "radius": "The radius of the roll: seen from the side, it has the same area as the unrolled carpet.",
+        "rolling": "The roll’s energy of motion: two thirds are in running forward, one third in turning.",
+        "balance": "The energy without resistance, for each kilogram of the whole carpet. On the left the motion now, on the right the motion after the nudge and what the height has given. s is the radius compared with the start; s² is the share that still rolls.",
+        "speed": "Solved for the speed: the root only grows up to a fixed value, but it is divided by s, and s keeps getting smaller.",
+        "numbers": "The page’s carpet makes a roll of 12.6 cm radius. Nudged to 0.3 m/s, it runs at 2.48 m/s at half the radius. That takes 3.8 s; the last quarter of the carpet needs only another 0.3 s.",
+        "end": "If s went to nought, the speed in this formula would become infinite. That cannot be right: at the end the roll is no longer a cylinder. So the page stops when the radius is as small as the carpet is thick, here at 16.6 m/s. That figure too is the model’s, not a real carpet’s.",
+        "resistance": "A real carpet loses energy on the way, for instance because it is deformed. The page sums this up in a rolling resistance, as it is used for wheels.",
+        "force": "The resistance: a fixed share of the roll’s weight.",
+        "gains": "Below this radius the height gives more than the resistance takes. So a big roll may slow down, while a small one always speeds up.",
+        "braked": "With a resistance of 0.05 this holds here below a radius of 9.5 cm. The nudge of 0.3 m/s does not reach that far: after 4.7 s the roll stops, with 0.7 m lying flat. From 0.41 m/s it gets through. With 0.5 m/s it is at the end after 9.3 s, still doing 6.5 m/s there.",
+        "momentum": "Momentum is not conserved here. The floor holds the flat carpet in place, and through it drives or brakes the roll."
+      },
+      "computed": {
+        "closed": "The speed is there in closed form for every radius. The time is a sum along the way, computed in 240 pieces.",
+        "way": "The flat carpet grows as fast as the roll runs.",
+        "time": "Without resistance the time has a closed form too: s times v grows evenly. The sum is checked against it.",
+        "left_out": "Left out: how stiff the carpet is and that it wants to curl up again; slipping; the air; a hollow core; that the flat carpet lifts the roll by half its thickness and that the centre of a spiral is not exactly in its middle.",
+        "unmeasured": "We found no measurement on a real carpet. The resistance of 0.05 is therefore assumed, and whether a fixed share of the weight suits carpets well is open."
+      },
+      "sweet": {
+        "answer": "Because less and less carpet carries all the motion. At the start the middle of the roll is high up. As it unrolls it sinks, and height becomes motion. What has come to lie flat is at rest and keeps none of it. Without losses all the energy stays in the roll, and the roll gets lighter and lighter. With resistance a part is lost on the way.",
+        "caption": "The page’s carpet, without resistance: the part that still rolls falls evenly. The part of the energy that is motion rises.",
+        "half": "At half the radius only a quarter of the carpet still rolls, and 88% of the energy is motion already. Sharing does the rest: the same energy in a quarter of the mass means twice the speed.",
+        "whip": "In a whip, too, the motion runs into less and less mass:",
+        "chain": "And another thing that keeps going by itself after a small start:"
+      },
+      "symbols": {
+        "L": "length of the carpet",
+        "R": "radius of the roll at the start",
+        "s": "radius now, divided by the radius at the start",
+        "v": "speed of the roll",
+        "v0": "speed right after the nudge",
+        "g": "acceleration of free fall",
+        "m": "mass that is still rolled up",
+        "C": "rolling resistance, as a share of the weight",
+        "d": "thickness of the carpet",
+        "E": "energy of motion of the roll",
+        "F": "force against the motion",
+        "x": "length that already lies flat",
+        "t": "time since the nudge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "carpet": {
+          "half": {
+            "title": "At half the radius: 2.40 m/s",
+            "setting": "5 m of carpet, 1 cm thick, barely nudged, without resistance, down to half the radius.",
+            "reads": "A well-known examination question: after a tiny push a carpet unrolls without sliding. At half the radius its axis moves at √(14gR/3).",
+            "why": "Checks the speed against the question’s answer."
+          },
+          "quarter": {
+            "title": "Half the radius: a quarter of the carpet",
+            "setting": "The same carpet at half the radius.",
+            "reads": "In the same discussion: when the radius halves, the mass does not fall to a half but to a quarter.",
+            "why": "Checks how much still rolls."
+          },
+          "radius": {
+            "title": "Radius of the roll: 12.6 cm",
+            "setting": "5 m of carpet, 1 cm thick, fully rolled up.",
+            "reads": "The Math Doctors: unrolled, the carpet seen from the side is a rectangle of length times thickness; rolled up, it has the same area.",
+            "why": "Checks the size of the roll."
+          },
+          "time": {
+            "title": "Time to half the radius: 4.86 s",
+            "setting": "5 m of carpet, 1 cm thick, barely nudged, without resistance.",
+            "reads": "The same question gives the speed; Wikipedia: the energy of a rolling body is that of moving along and that of turning together.",
+            "why": "Checks the time, which the page adds up in 240 pieces.",
+            "step": "From the energy, (s·v)² = 4/3·g·R·(1 − s³). So s·v grows evenly, by g·R/L a second. At half the radius s·v is √(7/6·g·R), so the time is L/(g·R) times this root."
+          },
+          "nudge": {
+            "title": "Nudge needed at a resistance of 0.05: 0.405 m/s",
+            "setting": "5 m of carpet, 1 cm thick, rolling resistance 0.05.",
+            "reads": "Wikipedia: the rolling resistance is the rolling resistance coefficient times the normal force.",
+            "why": "Checks the smallest nudge with which the roll gets through.",
+            "step": "Over the way x the resistance costs C·g·(x − x²/2L) for each kilogram of carpet, and the height gives g·R·(1 − (1 − x/L)^(3/2)). The resistance is furthest ahead where √(1 − x/L) = 3R/(2CL). That much the nudge has to bring along, as ¾·v₀²."
+          }
+        }
+      },
+      "symbols": {
+        "carpet_v": "speed of the roll",
+        "carpet_g": "acceleration of free fall",
+        "carpet_R": "radius of the roll at the start",
+        "carpet_L": "length of the carpet",
+        "carpet_m": "mass that is still rolled up",
+        "carpet_d": "thickness of the carpet",
+        "carpet_t": "time since the nudge",
+        "carpet_v0": "speed right after the nudge",
+        "carpet_C": "rolling resistance, as a share of the weight",
+        "carpet_x": "length that already lies flat",
+        "carpet_M": "mass of the whole carpet"
+      }
+    }
+  }
+}

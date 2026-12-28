@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "exitcrowd": {
+      "view_room": "Der Raum von oben: 120 Leute als Kreise, rechts die Tür",
+      "view_out": "Wie viele draussen sind, über der Zeit",
+      "view_paces": "Wie lange 120 Leute brauchen, je nachdem, wie schnell jeder gehen will",
+      "view_pillars": "Wie lange 120 Leute mit einer Säule vor der Tür brauchen, je nach ihrem Abstand",
+      "at": {
+        "crowd": "Sie sehen einen Raum von oben. Jeder Kreis ist ein Mensch, so breit wie seine Schultern. Alle wollen durch die Tür rechts, und je kräftiger die Farbe, desto stärker wird jemand gedrückt.",
+        "try": "Lassen Sie alle zuerst gemütlich gehen, dann rasch, dann rennen. Wann ist der Raum am schnellsten leer? Stellen Sie danach eine Säule vor die Tür."
+      },
+      "room": {
+        "caption": "Wer durch die Tür ist, wird grau. Neben der Tür steht ihre Breite."
+      },
+      "out": {
+        "axis_time": "Sekunden",
+        "axis_out": "Leute draussen",
+        "caption": "Jede Stufe ist jemand, der hinauskommt. Wo die Linie flach bleibt, steckt alles fest. Dünn dahinter: der letzte Lauf, der zu Ende ging."
+      },
+      "paces": {
+        "axis_pace": "gewünschtes Tempo, m/s",
+        "axis_time": "Sekunden, bis alle draussen sind"
+      },
+      "pillars": {
+        "axis_gap": "Abstand der Säule von der Tür, m",
+        "middle": "Säule vor der Mitte",
+        "aside": "Säule seitlich"
+      },
+      "play": {
+        "title": "Alle hinaus",
+        "hint": "Ändern Sie das Tempo und vergleichen Sie mit dem Lauf davor. Neu mischen stellt andere Leute auf.",
+        "again": "Neu mischen",
+        "pace": "So schnell will jeder gehen",
+        "pace_hint": "1 m/s ist gemütliches Gehen, 5 m/s ist Rennen.",
+        "pillar": "Säule vor der Tür",
+        "pillars": {
+          "none": "Keine",
+          "middle": "Vor der Mitte",
+          "aside": "40 cm seitlich"
+        },
+        "gap": "Freier Raum zwischen Säule und Tür",
+        "gap_hint": "Die Säule ist 60 cm dick.",
+        "status": {
+          "ready": "{{people}} Leute stehen bereit. Jeder will mit {{pace}} m/s zur Tür.",
+          "going": "Draussen: {{out}}, nach {{time}} s.",
+          "stuck": "Seit {{idle}} s kommt niemand durch.",
+          "out": "Alle {{people}} sind draussen, nach {{time}} s.",
+          "shut": "Draussen: {{out}}. Dann kam eine Minute lang niemand mehr durch: Die Tür ist verstopft, der Lauf endet hier."
+        },
+        "out_tile": "Draussen",
+        "longest_tile": "Längste Pause an der Tür",
+        "drive_tile": "So stark drängt jeder, der nicht weiterkommt",
+        "row_tile": "So viele Drängende hintereinander, bis sich zwei berühren"
+      },
+      "sweet": {
+        "answer": "Weil sich die Leute vor der Tür verkeilen. Wer ruhig geht, hält Abstand und kommt durch. Wer drängt, wird an die anderen gepresst, und wo Körper aneinander reiben, kommt keiner mehr leicht am anderen vorbei. Dann steht vor der Tür kurz ein Bogen aus Menschen still, bis jemand hindurchrutscht.",
+        "paces": "In diesem Modell brauchen 120 Leute im Mittel {{slow}} s, wenn jeder mit 1 m/s gehen will, und nur {{best}} s bei 2 m/s. Wollen alle mit 5 m/s hinaus, dauert es wieder {{fast}} s.",
+        "paces_caption": "Je zehn Gruppen bei jedem Tempo: Der Punkt ist ihr Mittel, der Strich zeigt, wie stark sie streuen.",
+        "drill": "Mit Menschen wurde es auch versucht. Forschende aus Pamplona schickten 85 Studierende durch eine 75 cm breite Tür. Auf alle umgerechnet dauerte es {{calm}} ± {{calm_half}} s, wenn sie nicht stossen durften, und {{pushing}} ± {{pushing_half}} s, wenn sie es mit Mass durften. Die beiden Bereiche überlappen sich, doch weitere Versuche derselben Gruppe zeigten dasselbe. Wer dort stossen durfte, ging allerdings auch schneller auf die Tür zu: Eile und Stossen trennen die Versuche nicht.",
+        "pillar": "Und eine Säule vor der Tür? In diesem Modell kommt es auf jede Handbreite an. Bei 4 m/s brauchen die 120 ohne Säule im Mittel {{free}} s. Steht sie 80 cm vor der Mitte der Tür, sind es {{near}} s. Bei 1 m Abstand kommen nur {{through}} von zehn Gruppen ganz hinaus, und diese brauchen {{far}} s. Die drei Forscher, von denen das Modell stammt, schreiben, dass seitlich versetzte Säulen helfen. Hier brachte eine Säule 40 cm neben der Mitte keinen klaren Gewinn, und bei 80 cm Abstand blieb eine von zehn Gruppen stecken.",
+        "pillars_caption": "Je zehn Gruppen bei 4 m/s. Gestrichelt: das Mittel ohne Säule. Wo die Tür verstopfte, zählen nur die Gruppen, die hinauskamen.",
+        "soldiers": "Mit Menschen blieb davon wenig übrig. In mehreren Versuchsreihen aus Pamplona, eine davon mit 180 Soldaten, änderte eine Säule nichts Merkliches an der Zeit. Andere fanden einen kleinen Vorteil. Was hier zu sehen ist, ist ein Modell und kein Rat für den Notfall."
+      },
+      "model": {
+        "intro": "Das Modell stammt von Dirk Helbing, Illés Farkas und Tamás Vicsek aus dem Jahr 2000. Jeder Mensch ist darin eine Scheibe, die zur Tür will und zu den anderen Abstand hält.",
+        "motion": "Jeder passt seine Geschwindigkeit in etwa einer halben Sekunde dem Tempo an, das er gehen möchte. Dazu kommen die Kräfte der anderen, der Wände und der Säule.",
+        "two": "Zwischen zweien wirkt eine Kraft, die sie auseinanderhält, und eine, die sie aneinander reiben lässt. Nicht alles daran ist Mechanik: Auf Abstand steht die Kraft für den Wunsch nach Platz.",
+        "pair": "Oben: das Abstandhalten, das mit der Nähe rasch wächst, und der Druck der Körper. Unten: die Reibung. Druck und Reibung wirken erst, wenn sich zwei berühren, wenn also d kleiner als r ist.",
+        "touch": "Wer steht und weiter will, drängt umso stärker, je schneller er gehen möchte: 240 N bei 1.5 m/s, 640 N bei 4 m/s. Stehen mehrere hintereinander, addiert sich das.",
+        "row": "So viele müssen hintereinander drängen, bis der Vorderste, der stillsteht, berührt wird. Bei 1 m/s sind es 13, bei 4 m/s nur noch 4. Darum reiben die Eiligen viel eher aneinander.",
+        "wedge": "Vor der Tür drängen alle auf einen Punkt zu. Dort stützen sie sich wie die Steine eines Bogens gegeneinander ab, und die Reibung hält sie fest. Die drei Forscher fanden den Effekt nur bei genügend starker Reibung.",
+        "silo_link": "Auch Körner stützen sich aneinander und an der Wand ab:",
+        "queue_link": "Warten ohne Gedränge, wenn einer nach dem anderen drankommt:",
+        "jam_link": "Auch auf der Strasse kommt man nicht weiter, obwohl nichts im Weg ist:"
+      },
+      "computed": {
+        "steps": "Die Seite rechnet in Schritten von zwei Tausendstelsekunden. In jedem Schritt bestimmt sie alle Kräfte auf jeden der 120, dann ihre Geschwindigkeiten, dann ihre Orte.",
+        "euler": "Zuerst die neue Geschwindigkeit aus der Beschleunigung, dann der neue Ort aus der neuen Geschwindigkeit.",
+        "own": "Gewicht, Kräfte und Schulterbreiten sind die der drei Forscher. Sie hatten 200 Leute in einem Raum von 15 m Länge und Breite, und bei ihnen kehrt sich die Kurve schon bei etwa 1.5 m/s um. Wie sich die Leute am Anfang aufstellen und wie sie auf Tür und Säule zielen, steht dort nicht: Das ist hier selbst gewählt, ebenso der 10 m breite Raum.",
+        "chaos": "Ein solches Gedränge ist chaotisch: Wer am Anfang einen Millimeter anders steht, ändert, wer wann hinauskommt. Eine einzelne Gruppe sagt darum wenig. Die Kurven unter «Der Trick» fassen je zehn zusammen. Ob die Tür hinter der Säule ganz verstopft, hängt sogar davon ab, wie fein gerechnet wird.",
+        "left_out": "Weggelassen ist vieles: Hier fällt niemand, niemand wird verletzt, niemand spricht oder lässt jemandem den Vortritt, und alle sind gleich schwer und gleich eilig. Wie stark die Leute gedrückt werden, zeigt die Farbe nur als mehr oder weniger. Für echte Kräfte ist das Modell nicht geprüft."
+      },
+      "symbols": {
+        "m": "Masse eines Menschen, 80 kg",
+        "v": "Geschwindigkeit",
+        "dv": "Beschleunigung",
+        "v0": "Tempo, das jeder gehen möchte",
+        "e": "Richtung zur Tür",
+        "tau": "Zeit, in der sich jemand dem Tempo anpasst, 0.5 s",
+        "f": "Kräfte der anderen, der Wände und der Säule",
+        "fn": "Kraft, die zwei auseinanderhält",
+        "ft": "Reibung, quer dazu",
+        "r": "Summe der beiden Radien",
+        "d": "Abstand ihrer Mitten",
+        "A": "Kraft im Augenblick der Berührung, 2000 N",
+        "B": "Abstand, auf dem sie auf gut ein Drittel fällt, 0.08 m",
+        "k": "wie sehr Körper dem Druck widerstehen",
+        "kappa": "wie stark Körper aneinander reiben",
+        "slip": "Tempo, mit dem sie aneinander vorbeigleiten",
+        "n": "Drängende hintereinander, aufgerundet",
+        "x": "Ort",
+        "dt": "ein Schritt, 0.002 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "exitcrowd": {
+          "drive": {
+            "title": "240 N bei 1.5 m/s",
+            "setting": "Jeder will mit 1.5 m/s gehen.",
+            "reads": "Masse mal gewünschtes Tempo, geteilt durch die Anpassungszeit.",
+            "why": "Prüft, wie stark jemand drängt, der nicht weiterkommt.",
+            "step": "Die Quelle gibt die Bewegungsgleichung und die Werte. Wer stillsteht, hat die Geschwindigkeit null, und übrig bleibt 80 · 1.5 / 0.5."
+          },
+          "space": {
+            "title": "Bei 2 m/s bleiben 15 cm Platz",
+            "setting": "Jeder will mit 2 m/s gehen.",
+            "reads": "Der Abstand, bei dem Drängen und Abstandhalten gleich stark sind.",
+            "why": "Prüft, dass einer allein den vor ihm noch nicht berührt.",
+            "step": "Einer drängt mit 80 · 2 / 0.5 = 320 N. Das Abstandhalten beginnt bei 2000 N und fällt alle 8 cm auf gut ein Drittel: 0.08 · ln(2000/320) = 0.147 m."
+          },
+          "row": {
+            "title": "Bei 4 m/s genügen vier, damit sich zwei berühren",
+            "setting": "Jeder will mit 4 m/s gehen.",
+            "reads": "Die Kraft bei der Berührung, geteilt durch die Kraft eines Einzelnen.",
+            "why": "Prüft, warum sich Eilige eher aneinander reiben.",
+            "step": "Jeder drängt mit 80 · 4 / 0.5 = 640 N, und die Kräfte hintereinander addieren sich. 2000 / 640 = 3.125: Drei genügen nicht, vier schon."
+          },
+          "push": {
+            "title": "Einen Zentimeter ineinander: 3466 N",
+            "setting": "Nichts einzustellen: Es ist die Kraft zwischen zweien, die sich berühren.",
+            "reads": "Das Abstandhalten und der Druck der Körper zusammen.",
+            "why": "Prüft die Kraft, mit der die Seite in jedem Schritt rechnet, gegen die Formel der Quelle."
+          },
+          "pushing": {
+            "title": "Versuch mit Stossen: 32 s für 85",
+            "setting": "Nichts einzustellen: Es ist der Versuch mit Studierenden unter «Der Trick».",
+            "reads": "Zahl der Leute mal Zeit pro Person.",
+            "why": "Prüft die Zeit, die die Seite aus dem Versuch nennt.",
+            "step": "Die Quelle gibt 0.38 s pro Person und 85 Studierende. Mal genommen sind das 32.3 s."
+          },
+          "more": {
+            "title": "Stossen kostete im Versuch rund 19 % mehr Zeit",
+            "setting": "Nichts einzustellen: Es sind die Mittelwerte der beiden Versuche.",
+            "reads": "Zeit pro Person mit Stossen, geteilt durch die ohne, minus eins.",
+            "why": "Prüft, dass Stossen auch mit Menschen länger dauerte. Beide Zeiten haben einen Fehlerbereich, darum ist der Unterschied nur grob bekannt.",
+            "step": "Die Quelle gibt 0.38 und 0.32 s pro Person: 0.38 / 0.32 = 1.1875."
+          }
+        }
+      },
+      "symbols": {
+        "exitcrowd_F": "Kraft, mit der einer drängt",
+        "exitcrowd_m": "Masse eines Menschen, 80 kg",
+        "exitcrowd_v0": "Tempo, das jeder gehen möchte",
+        "exitcrowd_tau": "Zeit, in der sich jemand dem Tempo anpasst, 0.5 s",
+        "exitcrowd_A": "Kraft im Augenblick der Berührung, 2000 N",
+        "exitcrowd_B": "Abstand, auf dem sie auf gut ein Drittel fällt, 0.08 m",
+        "exitcrowd_fn": "Kraft, die zwei auseinanderhält",
+        "exitcrowd_n": "Drängende hintereinander, aufgerundet",
+        "exitcrowd_k": "wie sehr Körper dem Druck widerstehen",
+        "exitcrowd_s": "Raum, der zwischen zweien bleibt",
+        "exitcrowd_u": "so weit sind sie ineinandergedrückt, 0.01 m",
+        "exitcrowd_T": "Zeit, bis alle draussen sind",
+        "exitcrowd_N": "Zahl der Leute",
+        "exitcrowd_tp": "Zeit pro Person mit Stossen",
+        "exitcrowd_tc": "Zeit pro Person ohne Stossen"
+      }
+    }
+  }
+}

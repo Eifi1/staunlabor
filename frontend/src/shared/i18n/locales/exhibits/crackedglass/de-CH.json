@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "crackedglass": {
+      "at": {
+        "glass": "Man giesst kochendes Wasser in ein dickes, kaltes Glas. Einen Moment lang geschieht nichts, dann knackt es, und ein Riss läuft durch die Wand. Ein dünnes Glas übersteht denselben Guss oft.",
+        "page": "Hier sehen Sie ein Stück der Glaswand im Schnitt: links das Wasser, rechts die Luft. Die obere Hälfte zeigt, wie die Wärme nach aussen wandert, die untere, wo das Glas zusammengedrückt (blau) und wo es auseinandergezogen (orange) ist. Wird der Zug zu stark, springt die Wand."
+      },
+      "view_wall": "Schnitt durch eine Glaswand zwischen Wasser und Luft: oben die Temperatur, unten Druck und Zug",
+      "view_chart": "Diagramm: der stärkste Zug nach der Dicke der Wand für zwei Glassorten, dazu der Zug, den das Glas aushält",
+      "play": {
+        "title": "Eingiessen",
+        "hint": "Lassen Sie das Wasser einlaufen. Machen Sie danach die Wand dünner, wärmen Sie das Glas vor oder nehmen Sie das andere Glas.",
+        "kinds": {
+          "soda": "Kalk-Natron-Glas",
+          "boro": "Borosilikatglas"
+        },
+        "spoon": "Löffel im Glas",
+        "wall_mm": "Dicke der Wand",
+        "water_c": "Temperatur des Wassers",
+        "glass_c": "Temperatur des Glases",
+        "strength_mpa": "Zug, den das Glas aushält",
+        "strength_mpa_hint": "Er hängt vom tiefsten Kratzer ab, darum hält jedes Glas anders viel aus. Der Wert zu Beginn ist angenommen.",
+        "transfer": "Wärmeübergang vom Wasser",
+        "transfer_hint": "So viel Wärme gibt das Wasser je Quadratmeter und Grad an die Wand ab. Typisch sind für Wasser 500 bis 10 000: wenig, wenn es steht, viel, wenn es strömt. Der Wert zu Beginn ist angenommen.",
+        "caption": "Die Dicke der Wand ist massstäblich vergrössert. Orange ist ab 18 MPa Zug am kräftigsten, Blau ab 36 MPa Druck. Jeder Guss dauert hier 8 s, wie lang er auch in Wirklichkeit ist; der Verlauf des Risses ist frei gezeichnet.",
+        "chart_caption": "Je dicker die Wand, desto stärker der Zug. Der Punkt ist die eingestellte Wand. Liegt er über der gestrichelten Linie, springt sie.",
+        "status": {
+          "ready": "Wasser von {{water}} °C steht bereit, das Glas hat überall {{glass}} °C. Noch spannt nichts.",
+          "same": "Wasser und Glas haben beide {{water}} °C. Es geschieht nichts.",
+          "hot": "Nach {{seconds}} s: innen {{inner}} °C, aussen {{outer}} °C. Aussen zieht es mit {{pull}} MPa; dieses Glas hält {{bears}} MPa aus.",
+          "cold": "Nach {{seconds}} s: innen {{inner}} °C, aussen {{outer}} °C. Innen zieht es mit {{pull}} MPa; dieses Glas hält {{bears}} MPa aus.",
+          "cracked_hot": "Das Glas springt nach {{seconds}} s. Der Zug an der Aussenseite hat {{bears}} MPa erreicht, mehr hält es nicht aus.",
+          "cracked_cold": "Das Glas springt nach {{seconds}} s. Der Zug an der Innenseite hat {{bears}} MPa erreicht, mehr hält es nicht aus.",
+          "at_once": "Das Glas springt schon in der ersten Zehntelsekunde. Der Zug an der Innenseite hat {{bears}} MPa erreicht, mehr hält es nicht aus.",
+          "held_hot": "Das Glas hält. Am stärksten zog es nach {{when}} s, aussen mit {{most}} MPa; ausgehalten hätte es {{bears}} MPa.",
+          "held_cold": "Das Glas hält. Am stärksten zog es nach {{when}} s, innen mit {{most}} MPa; ausgehalten hätte es {{bears}} MPa."
+        },
+        "tiles": {
+          "peak": "Stärkster Zug, ohne Riss",
+          "when": "Stärkster Zug nach",
+          "bears": "Sprung, den die Wand aushält",
+          "biot": "Biot-Zahl",
+          "spoon": "Ein Löffel kühlt das Wasser um"
+        }
+      },
+      "scene": {
+        "above": "Oben: innen {{inner}} °C, aussen {{outer}} °C",
+        "below": "Unten: innen {{inner}} MPa, aussen {{outer}} MPa",
+        "water": "Wasser",
+        "air": "Luft",
+        "squeezed": "gedrückt",
+        "pulled": "gezogen"
+      },
+      "chart": {
+        "soda": "Kalk-Natron-Glas: stärkster Zug in MPa",
+        "boro": "Borosilikatglas: stärkster Zug in MPa",
+        "bears": "Zug, den das Glas aushält",
+        "axis": "Dicke der Wand in mm"
+      },
+      "model": {
+        "lag": "Glas leitet die Wärme schlecht. Kommt heisses Wasser hinein, ist die Innenseite rasch warm, während die Aussenseite noch nichts davon weiss. Warmes Glas braucht mehr Platz.",
+        "held": "Innen und aussen sind aber ein Stück. Die warme Innenseite möchte sich dehnen und wird von der kalten Aussenseite gehalten: Sie wird zusammengedrückt. Die Aussenseite wird dafür auseinandergezogen. Druck erträgt Glas gut, Zug schlecht, denn er öffnet jeden feinen Kratzer.",
+        "stress": "Jede Schicht wird so stark gezogen, wie sie kälter ist als die Wand im Mittel. Im Kalk-Natron-Glas, dem gewöhnlichen Glas, macht jedes Grad 0.79 MPa aus.",
+        "thick": "In einer dünnen Wand ist die Wärme fast sofort aussen, und die Unterschiede bleiben klein. Eine dicke hinkt lange hinterher. Kochendes Wasser in einem Glas von 20 °C zieht im Modell an einer 2 mm dicken Wand mit höchstens 9.6 MPa, an einer 8 mm dicken mit bis zu 15.5 MPa. Angenommen ist, dass das Glas 13 MPa aushält: Dann übersteht eine 4 mm dicke Wand den Guss, eine 5 mm dicke springt.",
+        "biot": "Die Biot-Zahl vergleicht, wie leicht die Wärme ins Glas kommt und wie schwer sie hindurchkommt. Ist sie viel kleiner als 1, wird die Wand überall fast gleich warm. Bei 2 mm ist sie hier 2, bei 8 mm ist sie 8.",
+        "kinds": "Borosilikatglas, das Glas der Laborgefässe, dehnt sich je Grad nur gut ein Drittel so stark. Dieselbe 8 mm dicke Wand wird daraus mit höchstens 4.9 MPa gezogen und hält im Modell.",
+        "cold": "Umgekehrt ist es schlimmer. Kommt Wasser von 20 °C in ein Glas von 100 °C, schrumpft die Innenseite sofort, und der Zug sitzt dort, wo das Wasser ist. Er wird mit 35 MPa mehr als doppelt so stark. Auch die 2 mm dicke Wand springt dann.",
+        "link_tear": "Wie eingefrorene Spannung ein Glas sogar stärker macht, zeigt"
+      },
+      "computed": {
+        "wall": "Gerechnet wird ein ebenes Stück Wand. Innen steht vom ersten Moment an Wasser einer festen Temperatur, aussen geht keine Wärme an die Luft verloren. Weil das Glas ringsum geschlossen ist, kann sich die Wand dehnen, aber nicht krümmen.",
+        "series": "So warm ist die Wand an jeder Stelle zu jeder Zeit. Jedes Glied der Summe klingt für sich ab, die feinen zuerst. Die Seite rechnet mit 120 Gliedern.",
+        "formula": "Für heisses Wasser gibt es eine Faustformel von Lu und Fleck, die hier auf 1 % stimmt. σ₀ wäre der Zug, wenn eine Seite schon ganz warm und der Rest noch kalt wäre: 63 MPa für einen Sprung um 80 K. Auch in der dicksten Wand kommt davon höchstens 31 % an der Aussenseite an.",
+        "assumed": "Angenommen sind der Wärmeübergang von 1000 W/(m²·K) und die 13 MPa, die das Glas aushält. Beide entscheiden mit, ob es springt: Bei 500 W/(m²·K) hielte auch die 8 mm dicke Wand, mit 12.8 MPa ganz knapp.",
+        "measured": "Die Forscher Bradt und Martens haben berechnet, welchen raschen Temperatursprung Kochgeschirr übersteht: aus Kalk-Natron-Glas rund 56 K, aus Borosilikatglas rund 183 K, also 3.3-mal so viel. Die 8 mm dicke Wand hier hält 67 und 212 K aus, das 3.2-Fache. Das Verhältnis hängt nicht an den angenommenen 13 MPa, die beiden Werte schon.",
+        "left_out": "Nicht gerechnet: Boden und Rand, wo die Wand dicker oder gebogen ist und viele Gläser zuerst springen; dass sich das Wasser am Glas abkühlt; dass Kratzer unter Zug langsam wachsen; Spannungen, die vom Herstellen im Glas geblieben sind; wohin der Riss läuft."
+      },
+      "sweet": {
+        "answer": "Das Glas springt an der kalten Seite, nicht dort, wo das heisse Wasser steht. Die Innenseite dehnt sich und reisst die Aussenseite auf.",
+        "sooner": "Dick heisst leichter, nicht früher. Hielte das Glas nur 8 MPa aus, spränge im Modell auch die 2 mm dicke Wand, und zwar schon nach 0.8 s; die 8 mm dicke erst nach 4.1 s. Der dünnen bleibt der starke Zug aber meist erspart.",
+        "spoon": "Und der Löffel im Glas? Ein Nachschlagewerk für Schüler schrieb schon vor rund hundert Jahren, ein Silberlöffel nehme die erste Hitze auf. Nachgerechnet kühlt ein 30 g schwerer Stahllöffel 200 g kochendes Wasser um 1.3 K. Der Zug sinkt von 15.5 auf 15.2 MPa, und das Glas springt trotzdem.",
+        "splash": "Selbst wenn der Löffel nur den ersten Schluck von 20 g kühlte, und das augenblicklich, wären es 11.5 K. Bliebe das Wasser so, zöge es mit 13.2 MPa immer noch zu stark. Ob er hilft, weil er den Strahl bricht, rechnet die Seite nicht; eine Messung dazu haben wir nicht gefunden.",
+        "warm": "Mehr macht die Temperatur des Glases aus. Hat es 40 statt 20 °C, zieht es mit höchstens 11.6 MPa, und die 8 mm dicke Wand hält im Modell.",
+        "link_steam": "Wie viel Wärme in heissem Wasser und in Dampf steckt, zeigt"
+      },
+      "symbols": {
+        "s": "Spannung in einer Schicht, Zug positiv",
+        "E": "Elastizitätsmodul, 70 000",
+        "alpha": "Ausdehnung je Grad, 9 · 10⁻⁶",
+        "nu": "Querdehnungszahl, 0.2",
+        "mean": "mittlere Temperatur der Wand",
+        "T": "Temperatur der Schicht",
+        "Bi": "Biot-Zahl",
+        "h": "Wärmeübergang vom Wasser zur Wand",
+        "H": "Dicke der Wand",
+        "k": "Wärmeleitfähigkeit des Glases, 1",
+        "TW": "Temperatur des Wassers",
+        "T0": "Temperatur des Glases zu Beginn",
+        "beta": "Lösungen der zweiten Zeile, eine je Glied",
+        "Cn": "Gewicht jedes Glieds",
+        "x": "Abstand von der Aussenseite",
+        "kappa": "Temperaturleitfähigkeit des Glases, 5.6 · 10⁻⁷",
+        "t": "Zeit seit dem Eingiessen",
+        "smax": "stärkster Zug an der Aussenseite",
+        "s0": "Zug, wenn eine Seite ganz warm und der Rest kalt wäre",
+        "dT": "Unterschied zwischen Wasser und Glas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crackedglass": {
+          "hot": {
+            "title": "Heisses Wasser: 15.5 MPa an der Aussenseite",
+            "setting": "Wand 8 mm, Glas 20 °C, Wasser 100 °C, Kalk-Natron-Glas.",
+            "reads": "Der stärkste Zug, ohne Riss.",
+            "why": "Prüft die ganze Rechnung gegen die Formel, die Lu und Fleck an ihre exakte Lösung angepasst haben. Sie trifft hier auf 6 Promille; erlaubt ist 1 %."
+          },
+          "cold": {
+            "title": "Kaltes Wasser: 34 MPa an der Innenseite",
+            "setting": "Wand 8 mm, Glas 100 °C, Wasser 20 °C, Kalk-Natron-Glas.",
+            "reads": "Der stärkste Zug, ohne Riss.",
+            "why": "Prüft den umgekehrten Fall gegen die Formel für kalte Güsse. Sie ist eine Näherung; das Modell gibt 35 MPa, erlaubt sind 3 %."
+          },
+          "when": {
+            "title": "Am stärksten nach 16 s",
+            "setting": "Wand 8 mm, Glas 20 °C, Wasser 100 °C, Kalk-Natron-Glas.",
+            "reads": "Die Zeit bis zum stärksten Zug, ohne Riss.",
+            "why": "Prüft, wie rasch die Wärme durch die Wand wandert. Das Modell gibt 17.5 s, ein Zehntel später als die Näherung; erlaubt sind 12 %. Der Zug ändert sich um diese Zeit kaum."
+          },
+          "ratio": {
+            "title": "Borosilikatglas hält das 3.3-Fache aus",
+            "setting": "Wand 8 mm, Borosilikatglas, verglichen mit Kalk-Natron-Glas.",
+            "reads": "Der Sprung, den die Wand aushält, geteilt durch den Sprung bei Kalk-Natron-Glas.",
+            "why": "Prüft den Vergleich der beiden Gläser gegen die Rechnung von Bradt und Martens für Kochgeschirr. Das Modell gibt 3.2; erlaubt sind 10 %."
+          },
+          "spoon": {
+            "title": "Der Löffel nimmt 1.3 K",
+            "setting": "Löffel 30 g mit 20 °C, Wasser 200 g mit 100 °C.",
+            "reads": "Um wie viel der Löffel das Wasser kühlt.",
+            "why": "Prüft, wie viel Wärme der Löffel höchstens aufnehmen kann. Die beiden Massen sind angenommen.",
+            "step": "Je Grad speichert der Löffel 30 · 0.466 = 14.0 J, das Wasser 200 · 4.181 = 836 J. Von den 80 K Unterschied verliert das Wasser den Anteil 14.0/850: 1.3 K."
+          }
+        }
+      },
+      "symbols": {
+        "crackedglass_s": "stärkster Zug",
+        "crackedglass_S0": "Zug, wenn eine Seite schon ganz angeglichen und der Rest noch unverändert wäre",
+        "crackedglass_E": "Elastizitätsmodul, 70 000",
+        "crackedglass_alpha": "Ausdehnung je Grad, 9 · 10⁻⁶",
+        "crackedglass_nu": "Querdehnungszahl, 0.2",
+        "crackedglass_dT": "Unterschied zwischen Wasser und Glas, 80",
+        "crackedglass_Bi": "Biot-Zahl, 8",
+        "crackedglass_t": "Zeit bis zum stärksten Zug",
+        "crackedglass_H": "Dicke der Wand, 0.008",
+        "crackedglass_kappa": "Temperaturleitfähigkeit des Glases, 5.6 · 10⁻⁷",
+        "crackedglass_r": "Verhältnis der beiden Sprünge",
+        "crackedglass_dTB": "Sprung, den Borosilikatglas aushält, 330",
+        "crackedglass_dTK": "Sprung, den Kalk-Natron-Glas aushält, 100",
+        "crackedglass_delta": "Abkühlung des Wassers",
+        "crackedglass_dTS": "Unterschied zwischen Wasser und Löffel, 80",
+        "crackedglass_m": "Masse des Löffels, 30",
+        "crackedglass_c": "spezifische Wärme von Stahl, 0.466",
+        "crackedglass_M": "Masse des Wassers, 200",
+        "crackedglass_cW": "spezifische Wärme von Wasser, 4.181"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "winterrange": {
+      "view_road": "Two equal cars, one in summer, one in the cold, and how far their batteries take them",
+      "view_chart": "Chart: energy for 100 km by the length of a trip",
+      "at": {
+        "cars": "Two equal cars set off with equally full batteries of 60 kWh, the upper one on a summer's day, the lower one in the cold. Each drives until its battery is empty. The lower one stops sooner.",
+        "set": "You choose how cold it is, how fast the cars go and how long a single trip is. Between two trips the car cools down completely. The bars below show where the energy for 100 km goes."
+      },
+      "play": {
+        "title": "How far the battery goes",
+        "hint": "Make the trips short first, then long. After that, turn the speed down: the car then heats for longer over every kilometre.",
+        "caption": "The coloured bar in the car is what is left in the battery. The marks under the road are the ends of the single trips; where they would be too close, they are left out.",
+        "outside_c": "Outside",
+        "outside_c_hint": "The comparison is always a summer's day of 20 °C without heating or cooling.",
+        "trip_km": "Length of a trip",
+        "trip_km_hint": "After every trip the car is as cold again as the air outside.",
+        "speed_km_h": "Speed",
+        "speed_km_h_hint": "The car drives evenly on a level road, equally fast in summer and winter.",
+        "cabin_c": "Warmth in the car",
+        "cabin_c_hint": "What the heating aims for. The summer's day stays unheated.",
+        "heating": "Heating",
+        "plain": "Plain heater",
+        "pump": "Heat pump",
+        "preheated": "Warmed up at the socket",
+        "preheated_hint": "The car is already warm as it sets off, with electricity from the grid.",
+        "warming": "Warming up, each trip",
+        "holding": "Keeping warm",
+        "minutes": "Warm after",
+        "end": "In the car on arrival",
+        "status": {
+          "less": "At {{temperature}} °C the battery lasts for {{range}} km instead of {{summer}} km, {{percent}} % less.",
+          "same": "The battery lasts for {{range}} km, as on the summer's day.",
+          "heating": "100 km take {{more}} kWh more than in summer; the heating uses {{heating}} kWh.",
+          "unheated": "There is no heating.",
+          "one_go": "One trip is longer than the battery lasts.",
+          "cold": "On arrival the car has only reached {{cabin}} °C inside."
+        }
+      },
+      "scene": {
+        "outside": "Outside {{temperature}} °C",
+        "summer": "Summer, {{temperature}} °C",
+        "per_100": "Energy for 100 km",
+        "tyres": "Tyres",
+        "air": "Air",
+        "aux": "Light, electronics",
+        "holding": "Keeping warm",
+        "warming": "Warming up"
+      },
+      "chart": {
+        "up": "kWh for 100 km",
+        "along": "Length of a trip in km",
+        "caption": "What 100 km take with your setting if every trip is this long. Only warming up depends on the length. Dashed: the summer's day. Upright: your trip. The kilometres go up in steps that multiply."
+      },
+      "model": {
+        "intro": "In this model the cold costs in three ways: tyres and air hold the car back more, the warm cabin loses heat, and before that it has to be warmed up.",
+        "tyres": "Cold rubber springs back less well and rolls harder. The formula is the correction with which tyre testers relate their measurements to 25 °C. There it holds only from 20 to 30 °C; that it goes on into the frost is assumed here. At −10 °C the tyre then rolls a third harder than at 20 °C.",
+        "air": "Cold air is denser: at −10 °C a cubic metre has 11 % more mass than at 20 °C, and it holds the car back by as much more.",
+        "cabin": "The cabin is a single store of heat here. What the heater supplies warms it up or is lost to the outside, the more so the greater the difference to the air outside.",
+        "numbers": "The loss is from measurements by the German automobile club ADAC: seven standing cars needed 1.5 to 2 kW at −10 °C to hold 20 °C; here it is 1.75 kW. The heater gives 4.5 kW, the middle of what a Canadian measurement found in cold starts. The store of heat is chosen so that warming up takes 1.8 kWh, the middle of the ADAC's four cars that became warm throughout. Only what goes beyond holding the warmth, 1.1 kWh at most, counts as warming up on this page. The store holds as much heat as 41 litres of water.",
+        "pump": "A heat pump takes part of the heat from the air outside. From comparing two cars the Canadians estimated, depending on the trip, 1.5 to 3.3 times the electricity as heat at 0 °C, and 0.8 to 1.9 times at −10 °C. The page takes the middles. The ADAC saw no clear advantage at −10 °C.",
+        "measured": "Real cars need more than this one, in summer already. 15 cars drove 23 km in 30 minutes in the laboratory, at 23 and at −7 °C, charging losses included: 18.3 and 30.9 kWh for 100 km on average, and the range fell by some 40 %. The page gets 9.3 and 20.0 kWh. The difference is similar; the share is larger here, 54 %, because this car needs so little in summer."
+      },
+      "computed": {
+        "intro": "The cabin's equation is a differential equation of the first order. As long as the heater runs at full power, its solution can be written down; nothing has to be worked out step by step.",
+        "warm": "The heater runs at full power for this long until the cabin is warm: 24 minutes at −10 °C outside and 20 °C in the car. After that it only makes up for the loss.",
+        "trip": "The energy for every metre of a trip has three parts. The first depends on the distance only, the second on the time, the third comes once a trip. If the trip is over before the cabin is warm, the time until then counts.",
+        "range": "60 kWh divided by this energy give the range. If the battery does not even last for one trip, only the distance the car manages counts.",
+        "left_out": "Left out are speeding up and braking, warming the battery, what a cold battery holds back, waste heat, sunshine, snow, winter tyres and charging. A cold battery also takes back less energy in braking; on trips around Munich that cost up to 21.7 % of the range. Over 100 km the ADAC's testers measured 5.5 to 7.6 kWh more at 0 °C than at 20 °C; this page gets 4.1."
+      },
+      "sweet": {
+        "answer": "Because in winter the battery has to heat as well, while the car is harder to move. A petrol engine has waste heat to spare for heating; an electric motor is too thrifty for that.",
+        "km": "By the kilometre: denser air and stiffer tyres hold the car back alike on every kilometre, whether the trip is short or long.",
+        "hour": "By the hour: keeping the cabin warm takes 1.75 kW at −10 °C. At 80 km/h that is spread over many kilometres, at 40 km/h over half as many. Driving slowly saves air resistance and costs heating.",
+        "trip": "By the trip: getting the car warm in the first place costs anew every time. At −10 °C and 80 km/h this car's battery lasts for 276 km instead of 450 on trips of 30 km, and for 318 on trips of 200 km. Below 32 km the car is not quite warm on arrival and the heater runs at full power all the time: shorter trips cost no more per kilometre.",
+        "levers": "Each of the three parts has a lever of its own in this model. Warming up at the socket strikes out the part by the trip: 328 instead of 276 km. A heat pump makes both parts of the heating smaller: 296 km. Neither changes anything about air and tyres.",
+        "links": "More on this:"
+      },
+      "symbols": {
+        "FR": "the force with which the tyres hold the car back",
+        "cR": "the rolling resistance at 25 °C as a share of the weight, here 0.010",
+        "m": "the car's mass, 1800 kg",
+        "g": "the acceleration of gravity",
+        "K": "how much the temperature changes the tyre, 0.008 per degree",
+        "T": "the temperature outside",
+        "T0": "the temperature the rolling resistance is stated for, 25 °C",
+        "FL": "the force with which the air holds the car back",
+        "rho": "the density of the air",
+        "cwA": "how large the car is for the air, 0.65 m²",
+        "v": "the speed",
+        "p": "the air pressure at sea level",
+        "Rs": "the gas constant of dry air, 287.05",
+        "C": "the heat the cabin takes up for every degree",
+        "Ti": "the temperature in the car",
+        "t": "the time",
+        "P": "the heat the heater supplies at full power",
+        "k": "what the cabin loses per degree of difference",
+        "tw": "the time until the cabin is warm",
+        "Ph": "what the warm cabin loses",
+        "Tz": "the temperature wanted in the car",
+        "E": "the energy for one trip",
+        "L": "the length of a trip",
+        "eta": "what arrives at the wheels of the battery's energy, 0.825",
+        "Pn": "the power for light and electronics, 500 W",
+        "eps": "the heat per electricity: 1 for the plain heater, more for the heat pump"
+      }
+    },
+    "checks": {
+      "cases": {
+        "winterrange": {
+          "minutes": {
+            "title": "Warm in 25 minutes",
+            "setting": "−10 °C outside, 20 °C wanted, heater at full power.",
+            "reads": "The time until the cabin is warm.",
+            "why": "Compares with two cars in the ADAC's cold chamber that took about 25 minutes. The page gets 23.9. Of the other cars, one was warm after 12.5 minutes, one after just over 30, and three never became so throughout."
+          },
+          "heat": {
+            "title": "The heat for warming up: 1.8 kWh",
+            "setting": "−10 °C outside, 20 °C wanted, a trip of 100 km.",
+            "reads": "What the heater supplies until the cabin is warm.",
+            "why": "Checks the equation's solution with a calculation in small steps.",
+            "step": "The cabin is worked out in steps of a tenth of a second: 4500 W in, 58.3 W per degree out, 170 000 J for every degree warmer. After 23.9 minutes 20 °C are reached; 4.5 kW times that time is 1.79 kWh."
+          },
+          "night": {
+            "title": "A frosty night in a standing car: 2.5 kW",
+            "setting": "−11.5 °C outside, 22 °C in the car.",
+            "reads": "Keeping warm and electronics together.",
+            "why": "Compares with two cars the ADAC left standing, heated, for twelve hours at −9 to −14 °C. They needed about 2 and 3 kW; the check is against the middle. The page gets 2.45."
+          },
+          "short": {
+            "title": "Short and cold: 12.5 kWh more for 100 km",
+            "setting": "−7 °C outside, 23 km at 46 km/h, 23 °C in the car.",
+            "reads": "The energy for 100 km at −7 °C, less that at 23 °C.",
+            "why": "Compares with the average of 15 measured cars. The page gets 10.8. The measurement also contains the charging losses and mostly the warming of the battery."
+          },
+          "air": {
+            "title": "Denser air holds back 11 % more",
+            "setting": "−10 °C outside, compared with 20 °C.",
+            "reads": "The energy for the air, divided by that in summer.",
+            "why": "Checks the density of the air against a table."
+          },
+          "tyres": {
+            "title": "Cold tyres roll a third harder",
+            "setting": "−10 °C outside, compared with 20 °C.",
+            "reads": "The energy for the tyres, divided by that in summer.",
+            "why": "Checks the tyre testers' correction, far below the 20 °C down to which it holds there.",
+            "step": "At 20 °C the denominator is 1 − 0.008 · 5 = 0.96, at −10 °C it is 1 − 0.008 · 35 = 0.72. The tyre holds back 0.96 / 0.72 = 1.33 times as hard."
+          }
+        }
+      },
+      "symbols": {
+        "winterrange_C": "the heat the cabin takes up for every degree",
+        "winterrange_k": "what the cabin loses per degree of difference",
+        "winterrange_P": "the heat the heater supplies at full power",
+        "winterrange_T": "the temperature outside",
+        "winterrange_Tz": "the temperature wanted in the car",
+        "winterrange_tw": "the time until the cabin is warm",
+        "winterrange_Ph": "what the warm cabin loses",
+        "winterrange_Ti": "the temperature in the car",
+        "winterrange_Pn": "the power for light and electronics, 500 W",
+        "winterrange_K": "how much the temperature changes the tyre, 0.008 per degree",
+        "winterrange_dE": "what the cold costs in addition",
+        "winterrange_ET": "the energy for 100 km at this temperature outside",
+        "winterrange_FL": "the air's force at this temperature",
+        "winterrange_rho": "the density of the air at this temperature",
+        "winterrange_FR": "the tyres' force at this temperature"
+      }
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "shortestnet": {
+      "at": {
+        "task": "Four towns lie at the corners of a rectangle. One should be able to drive from each to every other, with as little road built as possible. Roads may also cross in the open country.",
+        "page": "Here you move two crossings and read off how much road the network takes. Or you let a soap film do it: between two glass plates with four pins it draws itself together."
+      },
+      "view_map": "Map: four towns A to D at the corners of a rectangle, joined through two crossings in the middle; dashed, three sides of the rectangle",
+      "view_chart": "Chart: the length of the network for every distance between the two crossings, one above the other on the left, side by side on the right; a ball shows the network on the map",
+      "play": {
+        "title": "Move the crossings",
+        "hint": "Pull the crossings apart and watch the length. Then start the soap film. Try it with a rectangle that is not quite square, too.",
+        "way": "The two crossings lie",
+        "ways": {
+          "across": "side by side",
+          "up": "one above the other"
+        },
+        "gap": "Distance between the crossings",
+        "gap_hint": "At 0 km it is one single crossing in the middle; at the greatest distance the crossings lie on two sides of the rectangle.",
+        "width": "Width of the rectangle",
+        "height": "Height of the rectangle",
+        "caption": "Thick: the network. Dashed: the three shortest sides of the rectangle, which join the towns as well. The arrows show where the soap film pulls the crossings; at rest they vanish.",
+        "chart_caption": "The ball stands for the network on the map. In the middle it is one single crossing. The soap film always rolls downhill, into the nearest valley.",
+        "status": {
+          "cross": "All roads meet at one single crossing, which makes {{length}} km. Along the three dashed sides it would be {{sides}} km. Can it be shorter?",
+          "close": "The network is {{length}} km long. Between the two roads that lead from a crossing to the towns there are {{angle}}°, less than 120°: the crossings are too close together.",
+          "wide": "The network is {{length}} km long. Between the two roads that lead from a crossing to the towns there are {{angle}}°, more than 120°: the crossings are too far apart.",
+          "slope": "The network is {{length}} km long. With this rectangle and in this direction it gets shorter the closer the crossings move together. The soap film pulls them right together and then apart the other way.",
+          "best": "It cannot be shorter: {{length}} km, which is {{saved}} km less than along the three sides. At both crossings the roads stand 120° apart all round.",
+          "trap": "Here too it is 120° all round, and every small shift makes the network longer. Even so, at {{length}} km it is {{more}} km too long: the other way round it would be {{shortest}} km."
+        },
+        "tiles": {
+          "length": "Length of the network",
+          "sides": "Three sides",
+          "cross": "With one single crossing",
+          "angle": "Angle between the roads to the towns"
+        }
+      },
+      "scene": {
+        "angle": "Angle at the crossings: {{angle}}°"
+      },
+      "chart": {
+        "axis_y": "Length of the network in km",
+        "sides": "three sides",
+        "up": "one above the other",
+        "across": "side by side",
+        "axis_x": "Distance between the crossings in km"
+      },
+      "table": {
+        "towns": "Towns",
+        "ways": "possible networks",
+        "caption": "This is how many networks there are if one builds as many crossings as can be of use at most: two fewer than towns."
+      },
+      "model": {
+        "intro": "We are looking for the network with the smallest total length. The country is flat and empty, the roads are straight. The two crossings lie on the centre line of the rectangle, equally far from the middle.",
+        "length": "This is how much road the network takes: the piece between the crossings and four roads of equal length to the towns.",
+        "pull": "If the crossings move apart, the piece between them gets longer and the roads to the towns get shorter. One can imagine every road pulling equally hard at its crossing, like a stretched band whose pull does not depend on its length.",
+        "balance": "The crossing rests when the two roads to the towns together pull outwards as hard as the one road pulls inwards. That is so at θ = 60°, so at 120° between the two roads. Then all three angles at the crossing are equal.",
+        "film": "That is just what a soap film does. Between two glass plates with pins it draws every wall together equally hard, and the less wall, the less energy is in it. Seen from above, the walls are the roads.",
+        "two": "But the soap film does not search, it only slides downhill. If the long side is less than 1.73 times as long as the short one, there are two valleys, and the nearest is not always the deeper. In real trials with three or four pins the film usually found the shortest network, but not always, and less often with more pins.",
+        "link_film": "What a soap film does between two rings is shown by"
+      },
+      "computed": {
+        "rest": "At this distance the pulls balance. If a is less than c/√3, there is no place of rest in this direction: the crossings meet in the middle and part the other way.",
+        "shortest": "This is how long the shortest network is. Its crossings lie along the longer side. In a square both directions are equally good.",
+        "numbers": "For the square with 100 km sides, three sides take 300 km, one single crossing 282.8 km and the shortest network 273.2 km, 8.9 % less than the three sides. For 100 by 75 km the shortest is 229.9 km; if the crossings lie along the shorter side, the soap film stops at 248.2 km.",
+        "pace": "This is how fast the page lets the soap film pull, worked out step by step: the stronger the pull, the faster. The pace v of 100 km/s is chosen freely. In a trial with real films the creeping sometimes took about ten seconds.",
+        "many": "With four towns there are only a few networks to compare. With n towns, at most n − 2 extra crossings can help, and three roads meet at each. The question is who is joined with whom.",
+        "count": "This is how many ways there are to join n towns through n − 2 crossings.",
+        "hard": "Many of them can be ruled out quickly, and for any single one the best place of the crossings can be worked out. But nobody knows a method that is sure to find the shortest network for any number of towns with an effort that grows only moderately. One that is nearly as short is much easier to find.",
+        "link_salesman": "The question of the shortest round trip is just as hard:",
+        "left_out": "Not included: other positions of the towns, hills and rivers, roads that already exist, and how many people want to go where. Real soap films also catch on thick pins or enclose bubbles; that does not happen here."
+      },
+      "sweet": {
+        "trick": "One makes the network shorter by adding something: crossings that nobody asked for. There two towns use the same piece of road instead of each needing one of its own.",
+        "nudge": "How much shared road is good is told by the angle. At less than 120°, two roads run so close beside each other that a shared piece pays. At more than 120°, the shared piece has become too long. That is why every crossing ends up with the same angle, however large the rectangle is.",
+        "price": "Little road does not mean short trips. In the square it is 157.7 km from A to C on the shortest network, but only 141.4 km through one single crossing.",
+        "most": "How much can be saved like this at all? With three towns in an equilateral triangle it is 13.4 %. That no positions of towns give more was conjectured by Edgar Gilbert and Henry Pollak in 1968. A proof of 1990 had a gap, and the question is open.",
+        "link_honeycomb": "In the honeycomb, too, three walls meet at 120° each time:"
+      },
+      "symbols": {
+        "L": "length of the whole network",
+        "d": "distance between the two crossings",
+        "a": "side of the rectangle along which the crossings lie",
+        "c": "the other side",
+        "theta": "half the angle between the two roads to the towns",
+        "d0": "distance between the crossings at rest",
+        "L0": "length of the shortest network",
+        "l": "longer side of the rectangle",
+        "k": "shorter side",
+        "t": "time",
+        "v": "pace of the soap film on this page, 100",
+        "Z": "number of networks",
+        "n": "number of towns, at least 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shortestnet": {
+          "square": {
+            "title": "Four towns in a square: 273.2 km",
+            "setting": "100 by 100 km, crossings side by side, 42.3 km apart.",
+            "reads": "The length of the network.",
+            "why": "Checks the answer to the page's question. For a square of side 1 the source gives the length 1 + √3."
+          },
+          "sides": {
+            "title": "Three sides of the square: 300 km",
+            "setting": "100 by 100 km, one single crossing.",
+            "reads": "The length of the three sides.",
+            "why": "Checks what the page compares with: the network with no extra crossing, 3 in the source for side 1."
+          },
+          "angle": {
+            "title": "At the crossing it is 120°",
+            "setting": "140 by 80 km, crossings side by side, 93.8 km apart.",
+            "reads": "The angle between the two roads to the towns.",
+            "why": "Checks that in a rectangle that is no square, too, the place of rest has the angle the sources name for every extra crossing."
+          },
+          "trap": {
+            "title": "The soap film stops at 248.2 km",
+            "setting": "100 by 75 km, crossings one above the other, in the middle at first. Start the soap film.",
+            "reads": "The length at which it comes to rest.",
+            "why": "Checks that the soap film can stop in a valley that is not the deepest. The shortest network has 229.9 km.",
+            "step": "Each town lies 50 km off the centre line on which the crossings are: four roads of 50/sin 60° = 57.74 km, between them 75 − 2 · 50/tan 60° = 17.26 km. 230.94 + 17.26 = 248.2 km."
+          },
+          "turn": {
+            "title": "The soap film changes direction: 236.6 km",
+            "setting": "150 by 50 km, crossings one above the other, 50 km apart. Start the soap film.",
+            "reads": "The length at which it comes to rest.",
+            "why": "Checks the long, narrow rectangle: one above the other there is no place of rest, the crossings meet and part side by side.",
+            "step": "Each town lies 25 km off the centre line on which the crossings are: four roads of 25/sin 60° = 28.87 km, between them 150 − 2 · 25/tan 60° = 121.13 km. 115.47 + 121.13 = 236.6 km."
+          },
+          "count": {
+            "title": "Ten towns: 2,027,025 possible networks",
+            "setting": "As at the start; the number is in the table further down.",
+            "reads": "The number of networks with eight crossings.",
+            "why": "Checks how fast the number of possible networks grows. The source counts family trees with ten ends, which is the same task."
+          }
+        }
+      },
+      "symbols": {
+        "shortestnet_L": "length of the network",
+        "shortestnet_l": "longer side of the rectangle",
+        "shortestnet_k": "shorter side",
+        "shortestnet_a": "side along which the crossings lie",
+        "shortestnet_c": "the other side",
+        "shortestnet_theta": "half the angle between the two roads to the towns",
+        "shortestnet_Z": "number of networks",
+        "shortestnet_n": "number of towns"
+      }
+    }
+  }
+}

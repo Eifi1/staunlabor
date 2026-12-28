@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dambreak": {
+      "at": {
+        "lake": "Behind a wall lies a lake, in front of it flat, dry ground. All at once the wall is gone. What does the water do?",
+        "page": "Here you see the lake and the ground from the side. Two small arrowheads show what is moving: one runs forwards with the water, the other backwards into the lake with a dip. A red and white pole measures when the water arrives there and how deep it gets."
+      },
+      "view_scene": "A lake from the side after its wall has vanished: in front the water runs over the ground towards a pole, behind it the lake is sinking",
+      "view_chart": "Chart: the depth of the water since the break, where the wall stood and at the pole",
+      "view_trick": "The water without friction at three moments, one over the other: all three curves pass through the same point, where the wall stood",
+      "scene": {
+        "dip": "Dip: {{value}} m/s",
+        "front": "Front: {{value}} m/s",
+        "wall": "Former wall: {{value}} m",
+        "pole": "Pole: {{value}} m deep",
+        "axis": "Distance from the wall in m"
+      },
+      "chart": {
+        "axis": "Seconds since the break",
+        "wall": "Depth where the wall stood, in m",
+        "pole": "Depth at the pole, in m"
+      },
+      "trick": {
+        "after": "{{value}} s",
+        "depth": "{{value}} m deep",
+        "wall": "The wall stood here",
+        "caption": "The lake from the start, 3, 6 and 9 s after the break, without friction. Heights are greatly enlarged. The dip moves to the left, the front to the right, the dot stays."
+      },
+      "play": {
+        "title": "Take the wall away",
+        "hint": "Start it. Then watch nothing but the dot where the wall stood.",
+        "caption": "Heights are drawn four times as large as widths. Each field on the pole is 5 m high. Thin dashes: the lake and the wall before the break and, in front, the water as it would run without friction.",
+        "chart_caption": "This is what two gauges write down. One jumps to its value in the first instant and stays there. The other rises only once the front is at the pole.",
+        "time": "Time since the break",
+        "time_hint": "A run ends when the front without friction would be 400 m away. With a deeper lake that is sooner.",
+        "depth": "Depth of the lake",
+        "depth_hint": "This is how deep the water stands behind the wall. Four times as deep means twice as fast.",
+        "drag": "Drag coefficient of the ground",
+        "drag_hint": "How strongly the ground slows the water. Usual values are 0.002 to 0.01. At 0 nothing slows it.",
+        "place": "Distance of the pole",
+        "place_hint": "This is how far in front of the wall the pole stands.",
+        "without_drag": "No friction",
+        "with_drag": "With friction",
+        "tiles": {
+          "arrival": "The water reaches the pole after",
+          "ideal_arrival": "Without friction it would be",
+          "ideal_front": "Speed of the front without friction",
+          "place_speed": "Speed of the water at the pole",
+          "wall_speed": "Speed where the wall stood",
+          "flow": "Outflow per metre of width",
+          "front": "Front now at"
+        },
+        "status": {
+          "ready": "The wall is still standing. Behind it the water is {{depth}} m deep.",
+          "coming": "{{time}} s after the break: the front has come {{front}} m, the dip has run {{dip}} m into the lake. The water reaches the pole after {{arrival}} s.",
+          "there": "{{time}} s after the break: at the pole the water is {{depth}} m deep, it arrived after {{arrival}} s. Where the wall stood it is still {{wall}} m deep."
+        }
+      },
+      "model": {
+        "intro": "The water at the wall loses its hold and runs off. Now the water behind it misses its support and runs off too, and so it goes on. This news travels back into the lake as a dip, as fast as any long wave there. At a depth of 20 m that is 14 m/s. Further back the lake has noticed nothing yet.",
+        "sum": "Without friction the water has the same sum everywhere between dip and front: its own speed plus twice the speed of small waves on it. So where it is shallower it has to be faster. On the right is the value in the lake at rest.",
+        "front": "At the tip the depth is nought, so the water there is twice as fast as the dip: 28 m/s, about 100 km/h. A stone falling from the height of the lake’s surface lands at only 20 m/s. The front is faster because the water behind pushes it.",
+        "ritter": "Between dip and front the surface is a piece of a parabola that grows wider and wider. A. Ritter published this solution in 1892. Where the wall stood, x is nought, which leaves four ninths of the old depth and two thirds of c.",
+        "flow": "This is the two multiplied: with the lake from the start, 83 m³ a second run through every metre of width. In the model it stays that way, for its lake has no far end.",
+        "friction": "The tip is thin, and thin water is easily held back by the ground. It piles up into a blunt nose. With the friction we chose for the start, the water reaches the pole 150 m away after 8.2 s instead of 5.4 s. On average the front then does 18 m/s.",
+        "measured": "Experiments show that Ritter’s front is too fast. In tanks it ran at 1.14 to 1.74 times c on average, not twice. Older experiments found it as low as 40% of Ritter’s value. For the lake from the start the average is 1.3 times c. With another drag coefficient it would be another value.",
+        "link_dam": "How the lake pressed on the wall before:"
+      },
+      "computed": {
+        "shallow": "The reckoning uses the equations for shallow water. They assume that the water reaches much further than it is deep and flows equally fast from the ground to the surface at every place.",
+        "equations": "The first line says that no water is lost. The second says that a sloping surface drives the water and the ground slows it, the more so the thinner it is.",
+        "chanson": "Without friction, Ritter’s formula solves these equations exactly. With friction the page follows an approximation by Hubert Chanson from 2009. Behind the tip everything stays as with Ritter. Within the tip the water flows equally fast everywhere, and the slope of the surface balances the friction.",
+        "tip": "This is how round the tip is: a parabola lying on its side.",
+        "speed": "The round tip must hold as much water as Ritter’s sharp one. From that follows v, which the computer finds by halving the range again and again. At first v equals 2, then it falls. The second line says where the front is.",
+        "assumed": "Assumed are the lake 20 m deep, the drag coefficient of 0.005 from the usual range, and that the wall vanishes in an instant.",
+        "left_out": "Not reckoned: the very first instant, in which the water falls more than it flows; a wall that breaks slowly or only in part; a valley with a slope, bends and banks; earth, trees and houses that the water carries along; the far end of the lake. The page predicts nothing for a real dam.",
+        "link_jump": "If there is already water in front of the wall, a step runs ahead instead of a tip. Such a step is also found in the kitchen sink:",
+        "link_tsunami": "A very long wave on the sea has the same speed √(g·h):"
+      },
+      "sweet": {
+        "trick": "The front runs away, the dip runs away, the lake runs out. Only where the wall stood does nothing change. From the first instant on, the water there is four ninths as deep as before, here 8.9 of 20 m.",
+        "why": "Without friction the picture of the water keeps its shape and only grows wider: after twice the time everything is twice as far away. Only the place at distance nought stays where it is. Friction changes nothing about that here, for in the model it slows only the tip.",
+        "critical": "Something else is special there. The water flows at 9.3 m/s, exactly as fast as small waves on it. So no wave from below gets back into the lake against the water. What happens in front of the wall does not change the outflow in this model.",
+        "johnstown": "How different a real valley is shows in the failure of the South Fork Dam in Pennsylvania in 1889, three years before Ritter’s paper. More than 2000 people died. At the dam the water was about 18 m deep. On flat ground without friction that would give 96 km/h. To Johnstown, 22.5 km further down, the flood took 57 minutes, an average of 24 km/h. On its way it swept up trees and houses and was held up for a time at a viaduct."
+      },
+      "symbols": {
+        "u": "speed of the water",
+        "h": "depth of the water",
+        "g": "acceleration of gravity, 9.81",
+        "c": "speed of the dip, √(g·h₀)",
+        "h0": "depth of the lake before the break",
+        "x": "distance from the wall, positive forwards",
+        "t": "time since the break",
+        "q": "outflow a second per metre of width",
+        "cD": "drag coefficient of the ground",
+        "xs": "place of the front",
+        "v": "speed of the water in the tip, divided by c",
+        "us": "speed of the water in the tip"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dambreak": {
+          "front": {
+            "title": "Speed of the front without friction: 28.0 m/s",
+            "setting": "Lake 20 m deep, drag coefficient 0, 10 s after the break.",
+            "reads": "The speed of the front on the drawing.",
+            "why": "Checks twice √(g·h₀). That is what Robert Dressler and the Coastal Wiki give for Ritter’s solution."
+          },
+          "dip": {
+            "title": "The dip after 5 s: 70 m into the lake",
+            "setting": "Lake 20 m deep, drag coefficient 0, 5 s after the break.",
+            "reads": "The place of the dip; the status line shows 70 m. The minus means: behind the wall.",
+            "why": "Checks how much of the lake knows of the break by then. The dip runs at √(g·h₀)."
+          },
+          "wall": {
+            "title": "Depth where the wall stood: 8.89 m",
+            "setting": "Lake 20 m deep, drag coefficient 0, 10 s after the break.",
+            "reads": "The depth at the former wall; the page shows 8.9 m.",
+            "why": "Checks the four ninths on which the trick rests. They hold at any time after the break."
+          },
+          "flow": {
+            "title": "Outflow per metre of width: 83.0 m²/s",
+            "setting": "Lake 20 m deep, drag coefficient 0, 10 s after the break.",
+            "reads": "The outflow per metre of width; the page shows 83 m²/s.",
+            "why": "Checks how much water runs out: 83 m³ a second on every metre of width."
+          },
+          "pole": {
+            "title": "Depth 100 m in front of the wall after 5 s: 0.73 m",
+            "setting": "Lake 20 m deep, drag coefficient 0, pole at 100 m, 5 s after the break.",
+            "reads": "The depth at the pole; the page shows 0.7 m.",
+            "why": "Checks the shape of the surface at a place between the wall and the front."
+          },
+          "friction": {
+            "title": "The front with friction after 11.9 s: 208 m away",
+            "setting": "Lake 20 m deep, drag coefficient 0.005, 11.9 s after the break.",
+            "reads": "The place of the front; the page shows 208 m.",
+            "why": "Checks the slowed tip at a moment that can be worked out by hand: the water in the tip is then exactly as fast as the dip, so v = 1."
+          }
+        }
+      },
+      "symbols": {
+        "dambreak_uF": "speed of the front",
+        "dambreak_xD": "place of the dip, negative behind the wall",
+        "dambreak_hW": "depth where the wall stood",
+        "dambreak_g": "acceleration of gravity, 9.81",
+        "dambreak_h0": "depth of the lake before the break",
+        "dambreak_t": "time since the break",
+        "dambreak_q": "outflow a second per metre of width",
+        "dambreak_h": "depth of the water at the pole",
+        "dambreak_x": "distance of the pole from the wall",
+        "dambreak_c": "speed of the dip",
+        "dambreak_v": "speed of the water in the tip, divided by c",
+        "dambreak_cD": "drag coefficient of the ground",
+        "dambreak_xs": "place of the front",
+        "dambreak_T": "time in units of √(h₀/g)"
+      }
+    }
+  }
+}

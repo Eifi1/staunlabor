@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "inkthread": {
+      "at": {
+        "pipe": "Water flows from a tank through a trumpet into a level glass pipe. A thin tube adds ink, right in the middle. As long as the water runs slowly, the ink draws a straight thread through the whole pipe.",
+        "tap": "Open the tap at the end a little further. At first single patches of eddies pass by, then the thread tears for good and the colour fills the pipe.",
+        "reynolds": "This is how Osborne Reynolds described it in 1883. The number that runs along at the foot of the picture is named after him."
+      },
+      "view_pipe": "A tank, a glass pipe and a tap; in the middle of the pipe a thread of ink; below it the scale of the Reynolds number",
+      "view_loss": "The pressure lost per metre of pipe over the speed, with the thread straight and torn",
+      "view_edge": "The speed at which the thread tears, over the width of the pipe",
+      "scene": {
+        "straight": "straight thread",
+        "patches": "patches of eddies pass by",
+        "torn": "torn thread",
+        "scale": "Reynolds number Re"
+      },
+      "chart": {
+        "up": "Pressure lost per metre of pipe (Pa)",
+        "along": "Speed of the water (m/s)",
+        "straight": "straight",
+        "torn": "torn",
+        "caption": "Dot: your water. Full lines are what happens with this inflow, dashed ones what it would cost with the other. In the coloured band the loss changes with every patch of eddies, so a line stands there instead of the dot."
+      },
+      "edge": {
+        "up": "Speed of the water (m/s)",
+        "along": "Width of the pipe (mm)",
+        "straight": "straight",
+        "torn": "torn",
+        "calm": "with a calm inflow"
+      },
+      "play": {
+        "title": "Open the tap",
+        "hint": "Let the water run faster until the thread tears. Then make the pipe narrower, the water colder or the inflow calmer: does the thread straighten again?",
+        "caption": "What moves: the water with fine grains in it, from left to right, and in the eddies the ink. Faster water is drawn faster, but not to scale. Whether the thread tears is computed; where it tears and how it curls is drawn.",
+        "inflow": "Inflow",
+        "inflows": {
+          "ordinary": "ordinary",
+          "calm": "very calm"
+        },
+        "speeds": {
+          "slow": "Slow",
+          "faster": "A little faster",
+          "fast": "Fast"
+        },
+        "speed": "Speed of the water",
+        "speed_hint": "The mean speed in the pipe. The mark shows up to where the thread stays straight, if it fits on the scale.",
+        "width": "Width of the pipe",
+        "water": "Temperature of the water",
+        "water_hint": "Warm water is thinner: at 50 °C a good half as viscous as at 20 °C.",
+        "reynolds": "Reynolds number",
+        "edge": "Straight up to",
+        "litres": "Flow",
+        "viscosity": "Viscosity",
+        "loss_straight": "Loss, thread straight",
+        "loss_torn": "Loss, thread torn",
+        "loss_torn_note": "computed from Re = 4000 on",
+        "status": {
+          "straight": "The thread stays straight: Reynolds number {{re}}. In this pipe that holds up to {{edge}} m/s.",
+          "calm": "Reynolds number {{re}}, and still the thread stays straight, because the water comes in so calmly. Here that holds up to {{edge}} m/s.",
+          "patches": "Patches of eddies pass by, and between them the thread is straight: Reynolds number {{re}}. So it is here from {{edge}} to {{high}} m/s.",
+          "torn": "The thread is torn: Reynolds number {{re}}. Every metre of pipe costs {{times}} times as much pressure as with a straight thread."
+        }
+      },
+      "symbols": {
+        "Re": "Reynolds number",
+        "rho": "density of the water",
+        "v": "mean speed of the water",
+        "D": "width of the pipe",
+        "eta": "viscosity of the water",
+        "vk": "speed up to which the thread stays straight",
+        "f": "friction factor",
+        "dp": "pressure lost per metre of pipe"
+      },
+      "model": {
+        "intro": "Two things compete in the pipe. Inertia can carry a disturbance on and make it grow, if it is large enough; viscosity, the water’s inner friction, smooths it out. Osborne Reynolds found that their ratio is what counts:",
+        "reynolds": "Inertia against viscosity: faster water, a wider pipe and a thinner liquid all raise the number. It has no unit.",
+        "edge": "Turned round: the speed at which the Reynolds number reaches 2300. In the page’s pipe, 20 mm wide with water of 20 °C, that is 0.116 m/s.",
+        "borders": "The page reckons with fixed borders, as textbooks give them: straight (laminar) below 2300, eddies everywhere (turbulent) above 4000, patches of eddies between. That is for water that flows in the ordinary way. With the very calm inflow the thread stays straight in the model up to 13,000 and then tears at once.",
+        "measured": "In reality the border is not so sharp. In lead pipes with troubled water Reynolds found a lower border near 2000. Vasudevan Mukund and Björn Hof measured from where on the patches of eddies no longer die out, however long the pipe: between 2020 and 2060.",
+        "loss": "Friction costs pressure: without a push from behind the water would stop. How much a metre of pipe costs lies in the friction factor.",
+        "friction": "Above for the straight thread, after Hagen and Poiseuille; below for eddies in a smooth pipe, after measurements that Blasius summed up, good up to Re = 100,000.",
+        "f_straight": "friction factor with a straight thread",
+        "f_torn": "friction factor with a torn thread",
+        "numbers": "In the page’s pipe 2.2 litres a minute flow at the lower border; a 10-litre bucket then takes 4.6 minutes. Fill it faster with an ordinary inflow, and in the model there are eddies in the pipe. With a straight thread twice the speed costs twice the pressure, in the eddies 3.4 times as much: 80.8 Pa per metre at 0.3 m/s, 271.9 Pa at 0.6 m/s.",
+        "energy": "The pressure lost is energy too: 1 Pa means 1 joule for every cubic metre of water. With a straight thread the layers of water rub against one another; otherwise eddies take up the energy and break into ever smaller ones. In the end it is heat in both cases."
+      },
+      "computed": {
+        "closed": "There are no time steps. Width, speed and temperature give the Reynolds number; that and the inflow give the state of the thread; and the pressure lost is a closed formula. The water’s viscosity comes from a fitted formula, its density stays at 998 kg/m³.",
+        "explicit": "The same two losses with the Reynolds number put in, above (I) with the thread straight, below (II) with it torn. Above only the viscosity counts and not the density; below almost only inertia counts.",
+        "drawn": "The eddies are drawn, not computed. The place where the thread tears follows what Reynolds saw: it moves towards the inlet with the speed, but never came nearer to it than about 30 pipe widths.",
+        "left_out": "Left out: the first stretch behind the inlet, where the flow is still finding its shape and the loss is greater; rough walls, bends and valves; and how strong a push must be to tear the thread. Only the two inflows stand for that."
+      },
+      "sweet": {
+        "answer": "When speed times width is large enough, measured against the viscosity: in the model, with an ordinary inflow, from a Reynolds number of 2300 on. That is why in a pipe half as wide the thread tears only at twice the speed, at 10 mm from 0.23 m/s, at 20 mm from 0.12 m/s. And warm water tears it sooner: at 0.1 m/s it stays straight at 20 °C (Re = 1,989), but no longer at 50 °C (Re = 3,658).",
+        "caption": "The borders for water of 20 °C, both axes in powers of ten. Lower line: straight up to here. Upper line: torn from here on. Between them patches of eddies pass by. Dashed: as far as the thread stays straight with a very calm inflow.",
+        "push": "But the number alone does not decide. It was Reynolds’s impression that it takes a disturbance to tear the thread. When he let the water flow in very calmly, it stayed straight up to about 13,000. So the same water in the same pipe at the same speed can do both: at 0.3 m/s a metre costs 24.1 Pa with a straight thread and 80.8 Pa with a torn one.",
+        "vessels": "What smooth flow costs in narrow tubes is also shown by",
+        "unstir": "At a Reynolds number far below 1, ink can even be stirred back:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inkthread": {
+          "number": {
+            "title": "Reynolds number in the page’s pipe: 996",
+            "setting": "Pipe of 20 mm, water of 20 °C, 0.05 m/s.",
+            "reads": "University of Warwick: the Reynolds number is the ratio of inertial to viscous forces. Wikipedia: water of 20 °C has 1.0016 mPa·s.",
+            "why": "Checks the number everything hangs on. The page takes a fitted formula for the viscosity, hence the 0.2 % difference."
+          },
+          "edge": {
+            "title": "Pipe of 17 mm: straight up to 0.136 m/s",
+            "setting": "Pipe of 17 mm, water of 20 °C, ordinary inflow, 0.13 m/s: just under the border.",
+            "reads": "University of Warwick, example 1: at what velocity does water of 20 °C in a pipe of 17 mm reach the accepted border of 2300?",
+            "why": "Checks the speed at the border against a university laboratory’s worked example."
+          },
+          "calm": {
+            "title": "Reynolds’s glass pipe, calm water: 0.627 m/s",
+            "setting": "Pipe of 26.8 mm, water of 10 °C, very calm inflow, 0.6 m/s.",
+            "reads": "Reynolds 1883: glass pipes with approximately steady water have this critical value, with widths in metres and temperatures in °C.",
+            "why": "Checks the border with a calm inflow against Reynolds’s own formula. The page rounds to 13,000, hence up to 2 % difference."
+          },
+          "straight": {
+            "title": "Pressure lost, thread straight: 4.01 Pa/m",
+            "setting": "Pipe of 20 mm, water of 20 °C, 0.05 m/s.",
+            "reads": "Wikipedia: for smooth flow the friction factor 64/Re is a consequence of Poiseuille’s law, which stems from an exact solution.",
+            "why": "Checks the loss with a straight thread, with the viscosity from the table."
+          },
+          "torn": {
+            "title": "Pressure lost, thread torn: 80.8 Pa/m",
+            "setting": "Pipe of 20 mm, water of 20 °C, ordinary inflow, 0.3 m/s.",
+            "reads": "Wikipedia: Blasius’s formula for smooth pipes is valid up to a Reynolds number of 100,000.",
+            "why": "Checks the loss in the eddies, with the viscosity from the table."
+          },
+          "slope": {
+            "title": "Reynolds’s measurement: exponent 1.722",
+            "setting": "Pipe of 20 mm, water of 20 °C, the speed doubled from 0.3 to 0.6 m/s.",
+            "reads": "Reynolds 1883: above the border, the loss in both his lead pipes rose with the speed to the power 1.722.",
+            "why": "Checks how steeply the loss rises in the eddies, against a measurement. Blasius’s formula has 1.75, hence the 1.6 % difference."
+          }
+        }
+      },
+      "symbols": {
+        "inkthread_Re": "Reynolds number",
+        "inkthread_rho": "density of the water",
+        "inkthread_v": "mean speed of the water",
+        "inkthread_D": "width of the pipe",
+        "inkthread_eta": "viscosity of the water",
+        "inkthread_vk": "speed up to which the thread stays straight",
+        "inkthread_P": "Reynolds’s measure of the viscosity, 1 at 0 °C",
+        "inkthread_T": "temperature of the water",
+        "inkthread_dp": "pressure lost per metre of pipe",
+        "inkthread_dpv": "pressure lost at the speed v",
+        "inkthread_n": "exponent: how steeply the loss rises with the speed"
+      }
+    }
+  }
+}

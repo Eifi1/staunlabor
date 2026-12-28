@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "squidjet": {
+      "at": {
+        "squid": "Un calamaro sta sospeso nell’acqua. Il suo corpo è dentro un sacco muscoloso, il mantello, pieno d’acqua di mare. Davanti a un pericolo il mantello si contrae: l’acqua schizza fuori da un tubo corto, l’imbuto, e il calamaro scatta nel verso opposto, con la parte posteriore in avanti.",
+        "act": "Fatelo spremere una volta e guardate fin dove arriva. Dategli poi più acqua, un getto più veloce o più spinte di seguito. Tra una spinta e l’altra deve prendere acqua nuova, e questo lo frena."
+      },
+      "view_scene": "Il calamaro di lato e, sotto, il cammino in lunghezze del corpo",
+      "view_speed": "La velocità del calamaro in tre secondi",
+      "view_trick": "La velocità dopo una spinta di uguale lavoro, secondo la quantità d’acqua",
+      "ruler": "lunghezze del corpo dalla partenza",
+      "speed": {
+        "axis": "Velocità (m/s)",
+        "time": "tempo (s)",
+        "caption": "Zona colorata: il mantello spreme. Poi aspira acqua e rallenta. Se non segue un’altra spinta, scivola soltanto."
+      },
+      "trick": {
+        "axis": "Velocità dopo la spinta (m/s)",
+        "water": "acqua, in % della massa del corpo",
+        "little": "poca, veloce",
+        "much": "molta, lenta",
+        "caption": "Ogni punto della curva costa lo stesso lavoro. Più acqua lancia il calamaro, più lento è il getto e più veloce va lui. Il punto: il calamaro dell’inizio della pagina."
+      },
+      "play": {
+        "title": "Spremere e schizzare via",
+        "hint": "Il calamaro parte da fermo e pieno d’acqua. Ogni spinta dura 0,2 s, ogni riempimento 0,3 s. Si vedono tre secondi, rallentati.",
+        "go": "Spremi",
+        "caption": "L’immagine nuota con lui: il calamaro resta al suo posto, acqua e righello scorrono. Colorata nel corpo: l’acqua nel mantello. La freccia mostra la velocità, rispetto alla più alta di questa corsa. Il calamaro è uno schizzo, il getto è solo accennato.",
+        "water": "Acqua nel mantello",
+        "water_hint": "in percentuale della massa del corpo",
+        "jet_m_s": "Velocità del getto",
+        "jet_m_s_hint": "vista dal calamaro",
+        "jets": "Spinte",
+        "jets_hint": "di seguito, con un riempimento in mezzo",
+        "drag": "Coefficiente di resistenza",
+        "drag_hint": "0: senza resistenza; 0,05: forma affusolata; 0,5: forma tozza",
+        "top": "Velocità massima",
+        "lengths": "Velocità massima, in lunghezze del corpo al secondo",
+        "second": "Cammino dopo 1 s, in lunghezze del corpo",
+        "end": "Cammino dopo 3 s, in lunghezze del corpo",
+        "thrust": "Forza di spinta",
+        "weights": "Forza di spinta, rispetto al peso del corpo",
+        "work": "Lavoro di una spinta",
+        "kept": "Di cui nel corpo dopo la prima spinta",
+        "efficiency": "Rendimento da razzo alla velocità massima",
+        "status": {
+          "ready": "Il calamaro è fermo, con {{water}} g d’acqua nel mantello per {{body}} g di corpo.",
+          "squeeze": "{{t}} s: {{v}} m/s, a {{way}} lunghezze del corpo dalla partenza. Il mantello spinge acqua all’indietro.",
+          "refill": "{{t}} s: {{v}} m/s, a {{way}} lunghezze del corpo dalla partenza. Aspira acqua e rallenta.",
+          "glide": "{{t}} s: {{v}} m/s, a {{way}} lunghezze del corpo dalla partenza. Pieno d’acqua, continua a scivolare.",
+          "done": "Dopo {{t}} s: a {{way}} lunghezze del corpo dalla partenza, ancora a {{v}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Chi lancia via qualcosa riceve una spinta nel verso opposto. Un razzo lancia gas, il calamaro acqua. Più acqua esce ogni secondo e più è veloce, più forte è la spinta.",
+        "push": "La forza di spinta è la massa d’acqua al secondo per la velocità del getto.",
+        "refill": "Il riempimento: l’acqua nuova era ferma nel mare e d’ora in poi deve nuotare con lui. La quantità di moto si divide su più massa, quindi la velocità cala, qui senza contare la resistenza dell’acqua.",
+        "numbers": "Il calamaro della pagina pesa 350 g ed è lungo 25 cm. Lancia all’indietro 175 g d’acqua in 0,2 s a 7 m/s. Ne viene una forza di 6,1 N, 1,8 volte il suo peso a terra. In questo modello raggiunge così 2,6 m/s, 10,1 lunghezze del corpo al secondo. Durante il riempimento scende a 1,6 m/s. Dopo un secondo è a 6,4 lunghezze del corpo, dopo tre secondi a 16,1.",
+        "again": "Con ogni spinta in più va più veloce, ma guadagna sempre meno: 4,0 m/s dopo due spinte, 5,2 m/s dopo sei. Più è veloce, più la resistenza e il riempimento si riprendono di quel guadagno: dopo la prima spinta un buon terzo, dopo la sesta quasi tutto. Se i muscoli di un vero calamaro reggano sei spinte complete in tre secondi, il modello non lo dice.",
+        "measured": "Nel calamaro Loligo opalescens sono state misurate circa 10 lunghezze del mantello al secondo (Zhu e Xiao, 2022). Non è la stessa unità della nostra: là conta solo il mantello, qui l’animale intero con le braccia. Misurato sul mantello, il calamaro del modello è quindi più veloce di quello vero. La velocità del getto l’abbiamo scelta noi. Per i calamari si stimano punte da 6,7 a 11 m/s, e con queste il modello dà da 9,7 a 15,7 lunghezze del corpo al secondo.",
+        "chosen": "I 350 g, gli 0,2 s e i 7 m/s sono una nostra scelta. La quantità d’acqua segue una frase degli studiosi O’Dor e Webber (1991): un animale così non può respirare senza muovere quasi metà della massa del proprio corpo."
+      },
+      "computed": {
+        "motion": "Sopra, la spinta: il getto spinge, l’acqua trattiene. Sotto, il riempimento: l’acqua ferma frena, perché va portata alla velocità del calamaro. Quando è pieno resta solo D.",
+        "drag": "La resistenza cresce con il quadrato della velocità. Qui il corpo è un ellissoide, da vuoto cinque volte più lungo che spesso; l’acqua nel mantello lo ingrossa, e con essa cresce A.",
+        "steps": "Si calcola in 600 passi di 5 ms. Si muove con lui anche un po’ dell’acqua attorno al corpo, un decimo della massa del corpo. Questo valore e il coefficiente 0,05 vengono da un lavoro su un robot ispirato al polpo (Weymouth e altri, 2014).",
+        "left_out": "Tralasciato: un vero getto cresce e si spegne, qui è uniforme. Un corpo pieno trascina più acqua attorno a sé e restringendosi recupera una parte di quel moto; nel robot la forza superava così del 30 %, nel momento migliore, la spinta del getto. Mancano anche le braccia, le pinne, un getto obliquo e le perdite nel muscolo."
+      },
+      "sweet": {
+        "answer": "Qui in 0,2 s lancia all’indietro acqua pari a metà del peso del suo corpo senza quest’acqua, ha una forma snella e può rifarlo subito. Un razzo deve portarsi tutto il propellente fin dalla partenza. Il calamaro nuota nel suo.",
+        "price": "Il getto veloce però costa caro. Qui una spinta richiede 4,3 J, e solo il 27 % si ritrova poi come moto nel corpo. Il resto se ne va con l’acqua lanciata e con l’acqua attorno al calamaro.",
+        "work": "Per la stessa quantità di moto p, il doppio dell’acqua richiede solo metà del lavoro: la velocità conta al quadrato, la massa una volta sola.",
+        "same": "Con lo stesso lavoro potrebbe lanciare tanta acqua quanto pesa, a soli 4,9 m/s: raggiungerebbe 3,1 invece di 2,6 m/s. Con il 20 % d’acqua a 11,1 m/s sarebbero 1,8 m/s. Molta acqua però non lo porta più lontano: dopo tre secondi sono 15,5 lunghezze del corpo invece di 16,1, perché l’acqua nuova lo rende pesante.",
+        "fish": "Un pesce sposta molta acqua lentamente con la coda. Secondo Webber e O’Dor anche il calamaro migliore può consumare il doppio dell’energia per raggiungere metà della velocità di un pesce medio. Il getto di fuga in sé è migliore della sua fama: in calamari adulti che già nuotavano, in media l’88 % del lavoro del getto andava nell’avanzamento (York e altri, 2020). Per i pesci lo stesso lavoro indica dal 74 al 97 %. Il riempimento non è compreso.",
+        "rocket": "Un razzo che lancia anch’esso acqua:",
+        "rocketequation": "Perché costa caro portarsi il propellente:",
+        "propeller": "Spingere molto e piano fa risparmiare anche un’elica:"
+      },
+      "symbols": {
+        "F": "forza di spinta",
+        "q": "acqua che lascia o riempie il mantello al secondo",
+        "u": "velocità del getto, vista dal calamaro",
+        "v1": "velocità prima del riempimento",
+        "v2": "velocità dopo",
+        "m": "massa del corpo",
+        "w": "massa dell’acqua nel mantello pieno",
+        "a": "acqua attorno che nuota con lui",
+        "M": "tutto ciò che si muove con lui: corpo, acqua nel mantello e attorno",
+        "v": "velocità del calamaro",
+        "t": "tempo",
+        "D": "resistenza dell’acqua",
+        "rho": "densità dell’acqua di mare",
+        "C": "coefficiente di resistenza",
+        "A": "sezione del corpo",
+        "E": "lavoro di una spinta",
+        "p": "quantità di moto dell’acqua, vista dal calamaro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squidjet": {
+          "thrust": {
+            "title": "La forza di spinta: 6,1 N",
+            "setting": "Il calamaro della pagina: 175 g d’acqua in 0,2 s, getto a 7 m/s.",
+            "reads": "Wikipedia: la spinta è la massa al secondo per la velocità del getto. York e altri: punte da 6,7 a 11 m/s nei calamari.",
+            "why": "Verifica la forza che la pagina mostra. Ammesso: 10⁻⁹."
+          },
+          "efficiency": {
+            "title": "Il rendimento di un razzo: 65 %",
+            "setting": "Lo stesso calamaro alla velocità massima.",
+            "reads": "Zhu e Xiao: 2·V·Vⱼ/(V² + Vⱼ²), come per un razzo.",
+            "why": "Verifica la formula alla velocità che la pagina stessa calcola. Ammesso: 10⁻⁹."
+          },
+          "rocket": {
+            "title": "Una spinta senza resistenza: 2,62 m/s",
+            "setting": "Lo stesso calamaro, coefficiente di resistenza 0.",
+            "reads": "Wikipedia: l’equazione del razzo. Weymouth e altri: attorno si muove con il corpo un decimo della massa.",
+            "why": "Verifica i passi di tempo della spinta. Ammesso: 10⁻⁶.",
+            "step": "L’acqua che si muove con lui conta come massa prima e dopo la spinta: 350 + 175 + 35 = 560 g all’inizio, 385 g alla fine. 7 m/s per il logaritmo naturale di 560/385 dà 2,62 m/s."
+          },
+          "refill": {
+            "title": "Di nuovo pieno: 1,80 m/s",
+            "setting": "Lo stesso calamaro senza resistenza, dopo 0,5 s.",
+            "reads": "Wikipedia: l’equazione del moto di un corpo che acquista massa.",
+            "why": "Verifica i passi di tempo del riempimento. Ammesso: 10⁻⁶.",
+            "step": "L’acqua nuova è ferma e non porta moto, quindi massa per velocità non cambia. 2,62 m/s per 385/560 dà 1,80 m/s."
+          },
+          "steps": {
+            "title": "Tre secondi a piccoli passi: 16,1 lunghezze del corpo",
+            "setting": "Il calamaro della pagina con resistenza.",
+            "reads": "Wikipedia: l’equazione del moto con massa variabile e la densità dell’acqua di mare. Weymouth e altri: coefficiente 0,05 per un ellissoide snello.",
+            "why": "Verifica l’intera corsa con un secondo calcolo, più semplice. Ammesso: 10⁻⁴.",
+            "step": "300 000 passi di un centomillesimo di secondo: in ognuno la forza del getto, dell’acqua nuova e della resistenza cambia un poco la velocità, e la velocità il cammino."
+          }
+        }
+      },
+      "symbols": {
+        "squidjet_u": "velocità del getto, vista dal calamaro",
+        "squidjet_v": "velocità del calamaro",
+        "squidjet_m": "massa del corpo",
+        "squidjet_w": "massa dell’acqua nel mantello pieno",
+        "squidjet_a": "acqua attorno che nuota con lui",
+        "squidjet_v1": "velocità dopo la spinta",
+        "squidjet_M": "tutto ciò che si muove con lui",
+        "squidjet_F": "forza di spinta",
+        "squidjet_tau": "durata di una spinta",
+        "squidjet_eta": "rendimento del getto",
+        "squidjet_v2": "velocità dopo il riempimento",
+        "squidjet_t": "tempo",
+        "squidjet_q": "acqua al secondo, in uscita o in entrata",
+        "squidjet_D": "resistenza dell’acqua"
+      }
+    }
+  }
+}

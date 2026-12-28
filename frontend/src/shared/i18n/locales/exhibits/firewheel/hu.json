@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "firewheel": {
+      "at": {
+        "wheel": "Egy farúd forog a közepén átmenő csapon. Mindkét végén egy kis rakéta ül, amely a rúdra keresztben fúj, mindkettő ugyanabba a forgásirányba hajt. Ilyen egy egyszerű tűzkerék, itt számítási modellként, nem építési útmutatóként.",
+        "watch": "A rakéták végig egyforma erővel tolnak. A kerék mégis csak az első másodpercekben gyorsul észrevehetően. Mi tartja vissza?"
+      },
+      "view_wheel": "A tűzkerék elölről: rúd két rakétával, a szikráikkal és a fénycsíkjaikkal",
+      "view_run": "A másodpercenkénti fordulatok a gyújtástól kezdve",
+      "view_balance": "Egy és két rakéta nyomatéka a levegőével és a súrlódáséval szemben, minden fordulatszámnál",
+      "scene": {
+        "turns": "{{turns}} fordulat/s",
+        "rim": "perem {{speed}} km/h"
+      },
+      "chart": {
+        "time": "a gyújtás óta eltelt idő, s",
+        "turns": "fordulat másodpercenként",
+        "caption": "Az egész futam; a pont a mostani pillanat. Az árnyékolt rész az az idő, amíg a rakéták égnek. Szaggatva, ha a kerék a közelébe jut: az a sebesség, amelynél a levegő és a súrlódás megtartja."
+      },
+      "balance": {
+        "torque": "nyomaték, mN·m",
+        "one": "egy rakéta",
+        "two": "két rakéta",
+        "against": "levegő és súrlódás",
+        "caption": "Vízszintesen a rakéták nyomatéka, amely minden sebességnél ugyanakkora. Emelkedve a levegőé és a súrlódásé. Ahol a vonalak találkoznak, a kerék már nem gyorsul."
+      },
+      "play": {
+        "title": "Gyújtás, és figyelje",
+        "hint": "Hagyja, hogy az egyik rakéta ne gyulladjon be, vagy vegye el a levegőt. Minden beállítás az egész futamra érvényes, a gyújtástól kezdve.",
+        "caption": "Sárgával az a fénycsík, amelyet egy rakéta egy huszad másodperc alatt húz: másodpercenként 10 fordulatnál két csík gyűrűvé zárul. A rajz a keréknél {{slower}}-szor lassabban forog, és legfeljebb egyszer másodpercenként. A méret és a szikrák nem méretarányosak.",
+        "second": "A második rakéta ég",
+        "second_hint": "Kikapcsolva égés nélkül forog a kerékkel",
+        "air": "Levegő",
+        "air_hint": "Kikapcsolva a kerék légüres térben forog",
+        "thrust_n": "Egy rakéta tolóereje",
+        "thrust_n_hint": "A nagyobb tolóerőhöz itt több lőpor is kell",
+        "burn_s": "Égési idő",
+        "burn_s_hint": "Ennyi ideig tolnak a rakéták, mindig egyformán",
+        "radius_m": "Egy rakéta távolsága a csaptól",
+        "radius_m_hint": "A rúd hosszának a fele",
+        "bar_mm": "A rúd vastagsága",
+        "bar_mm_hint": "0-nál a rúdnak nincs se súlya, se légellenállása",
+        "friction_mnm": "Súrlódás a csapon",
+        "friction_mnm_hint": "Minden sebességnél ugyanakkora",
+        "push": "A rakéták hajtanak",
+        "drag": "A levegő fékez",
+        "pin": "A súrlódás fékez",
+        "top": "Ennél nem gyorsabb",
+        "out": "Amikor a rakéták kialszanak",
+        "work": "A rakéták teljesítménye ekkor",
+        "powder": "Lőpor egy rakétában",
+        "status": {
+          "ready": "A rakéták épp begyulladnak, a kerék még áll.",
+          "stuck": "{{time}} s után: a kerék áll. A tolóerő nem győzi le a csap súrlódását.",
+          "stuck_out": "A rakéták kialudtak, és a kerék meg sem mozdult: túl nagy volt a súrlódás a csapon.",
+          "faster": "{{time}} s után: {{turns}} fordulat másodpercenként, a peremen {{speed}} km/h. A kerék gyorsul.",
+          "held": "{{time}} s után: {{turns}} fordulat másodpercenként, a peremen {{speed}} km/h. A levegő és a súrlódás most már majdnem olyan erősen fékez, ahogyan a rakéták tolnak.",
+          "held_air": "{{time}} s után: {{turns}} fordulat másodpercenként, a peremen {{speed}} km/h. A levegő most már majdnem olyan erősen fékez, ahogyan a rakéták tolnak.",
+          "airless": "{{time}} s után: {{turns}} fordulat másodpercenként, a peremen {{speed}} km/h. Nincs levegő, amely fékezné; a kerék addig gyorsul, amíg a rakéták égnek.",
+          "slower": "{{time}} s után: {{turns}} fordulat másodpercenként, a peremen {{speed}} km/h. A rakéták kialudtak, a kerék lassul.",
+          "free": "{{time}} s után: {{turns}} fordulat másodpercenként, a peremen {{speed}} km/h. A rakéták kialudtak, és semmi sem fékezi a kereket.",
+          "stands": "{{time}} s után a kerék újra áll."
+        }
+      },
+      "model": {
+        "push": "A rakéta hátrafelé gázt lövell ki, és ezért előrefelé tolódik. A rúd végén ez a tolóerő nyomatékként hat: tolóerő szorozva a csaptól mért távolsággal. Két, egyenként 0,3 N-os rakéta 30 cm távolságban együtt 0,18 N·m-t ad, vagyis 180 mN·m-t.",
+        "balance": "Ami a rakéták nyomatékából a súrlódás és a levegő után megmarad, az gyorsítja a kereket. Az I tehetetlenségi nyomaték csökken, ahogy a lőpor elég.",
+        "air": "A légellenállás a sebesség négyzetével nő. A két rakéta egészen kint van; a rúd minden darabja más sebességgel mozog. A darabok összege adja a második tagot, benne a negyeddel.",
+        "bar": "Itt a levegő nyomatékának mintegy háromnegyede a 10 mm vastag rúdra jut. Ha a rúdnak se légellenállása, se súlya nem volna, a kerék másodpercenként 21,6 fordulatig jutna.",
+        "gas": "A gáz olyan rakétából lép ki, amely már a peremmel együtt repül, és annak a lendületét is magával viszi. Ezért az egyenletben csak a tolóerő szerepel, és az minden sebességnél ugyanakkora.",
+        "vacuum": "Levegő és súrlódás nélkül, súlytalan rúddal a perem olyan gyors lesz, mint egy egyenesen repülő rakéta. Ez a rakétaegyenlet."
+      },
+      "computed": {
+        "solved": "Mivel a tolóerő és a súrlódás állandó, az egyenlet pontosan megoldható, időlépések nélkül. Az idő helyett s-et számoljuk: minden kis időt elosztunk az akkori tehetetlenségi nyomatékkal.",
+        "course": "Így gyorsul a kerék, amíg a rakéták égnek és van levegő. Utána már csak a levegő és a súrlódás fékez; erre is van képlet, az árkusz tangenssel.",
+        "figures": "Tűzkerék rakétáira nem találtunk mérést. Ezért egy bevizsgált, feketelőporos modellrakéta-hajtómű értékeivel számolunk: 8,82 N·s erőlökés 10,8 g lőporból, tehát 817 m/s gázsebesség; 9,4 g-os hüvely, 18 mm átmérő. A mi választásunk a 0,3 N tolóerő, a 8 s égési idő, a farúd, a súrlódás, valamint a rúd és a rakéták 1,15-os alaki tényezője. Két ilyen hajtóművel (4,74 N, 1,86 s) ez a kerék a modellben másodpercenként 44 fordulatig jutna.",
+        "left_out": "Nem számoltunk azzal, hogy a valódi tolóerő ingadozik, hogy a rakéták olyan levegőben repülnek, amelyet már magukkal sodortak, hogy a légellenállás a hangsebesség közelében erősen megnő, és hogy egyetlen rakéta hogyan rángatja a csapot. Azt sem mondja meg a modell, hogy a rúd és a rakéták kibírják-e."
+      },
+      "sweet": {
+        "answer": "Addig gyorsul, amíg a levegő ugyanolyan erősen nem fékez, ahogyan a rakéták tolnak. A tolóerejük minden sebességnél ugyanakkora, a légellenállás viszont a sebesség négyzetével nő. Ez a kerék így másodpercenként 10,9 fordulatig jut, a peremen 74 km/h-ig. Már 2 s után megvan ennek több mint kilenctizede. Ebben a modellben egy nehezebb keréknek csak tovább tartana odáig jutni, feltéve, hogy a rakéták elég sokáig égnek.",
+        "top": "A legnagyobb sebességnél a két oldal egyenlő. A kerék tömege nem szerepel benne. A csap súrlódása azonban itt rögzített érték; nehezebb keréknél a valóságban nagyobb lenne, a sebesség pedig valamivel kisebb.",
+        "half": "Ha csak egy rakéta ég, a nyomaték feleakkora, a sebesség viszont nem: marad másodpercenként 7,6 fordulat, jó kétharmada. Megfordítva, kétszeres sebességhez nagyjából négyszeres tolóerő kell.",
+        "size": "Egy kétszer akkora kerék ugyanezekkel a rakétákkal és ugyanilyen vastag rúddal csak másodpercenként 4,1 fordulatig és a peremen 56 km/h-ig jut, mert több rúd áll a szélben. A legnagyobb tűzkerék a Guinness szerint 32 m-es volt; 2011-ben Máltán négyszer fordult körbe.",
+        "work": "A legnagyobb sebesség elérése után minden teljesítmény, amelyet a rakéták a keréknek adnak, itt 12 W, a levegőbe és a súrlódásba megy. Levegő nélkül a kerék a rakéták kialvásakor másodpercenként 84 fordulatnál tartana, a peremen 570 km/h-nál.",
+        "to_sprinkler": "A locsolóban a víz középről jön, és a hajtása annál gyengébb, minél gyorsabban forog. A tűzkerék a peremén viszi magával a lőport:",
+        "to_rocketequation": "Ugyanez a számítás egy egyenesen repülő rakétára:",
+        "to_fireworks": "Egy másik tűzijáték, amelyet a levegő formál:"
+      },
+      "symbols": {
+        "I": "a kerék tehetetlenségi nyomatéka ebben a pillanatban",
+        "omega": "a kerék szögsebessége",
+        "t": "a gyújtás óta eltelt idő",
+        "n": "az égő rakéták száma",
+        "F": "egy rakéta tolóereje",
+        "R": "a rakéták távolsága a csaptól",
+        "MZ": "a csap súrlódásának nyomatéka",
+        "k": "a levegő fékező hatása: a nyomatéka osztva ω²-tel",
+        "rho": "a levegő sűrűsége",
+        "C": "a rúd és a rakéták alaki tényezője",
+        "A": "egy rakéta homlokfelülete",
+        "d": "a rúd vastagsága",
+        "v": "a perem sebessége",
+        "u": "a gáz sebessége, a rakétáról nézve",
+        "m0": "egy rakéta tömege a lőporral",
+        "m1": "egy kiégett rakéta tömege",
+        "omegamax": "a legnagyobb szögsebesség",
+        "s": "idő osztva a tehetetlenségi nyomatékkal",
+        "q": "egy rakéta által másodpercenként kilövellt gáz",
+        "I0": "tehetetlenségi nyomaték a gyújtáskor"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firewheel_n": "az égő rakéták száma",
+        "firewheel_F": "egy rakéta tolóereje",
+        "firewheel_R": "a rakéták távolsága a csaptól",
+        "firewheel_C": "a rúd és a rakéták alaki tényezője",
+        "firewheel_A": "egy rakéta homlokfelülete",
+        "firewheel_rho": "a levegő sűrűsége",
+        "firewheel_u": "a gáz sebessége, a rakétáról nézve",
+        "firewheel_m0": "egy rakéta tömege a lőporral",
+        "firewheel_m1": "egy kiégett rakéta tömege",
+        "firewheel_d": "a rúd vastagsága",
+        "firewheel_v": "a perem sebessége",
+        "firewheel_MZ": "a csap súrlódásának nyomatéka",
+        "firewheel_M": "a rakéták nyomatéka",
+        "firewheel_q": "a legnagyobb fordulatszámok aránya",
+        "firewheel_omega1": "a legnagyobb szögsebesség egy rakétával",
+        "firewheel_omega2": "a legnagyobb szögsebesség két rakétával",
+        "firewheel_omega": "szögsebesség a rakéták kialvásakor",
+        "firewheel_t": "idő a gyújtástól a megállásig",
+        "firewheel_tB": "égési idő"
+      },
+      "cases": {
+        "firewheel": {
+          "torque": {
+            "title": "Két rakétahajtómű nyomatéka",
+            "setting": "Két, egyenként 4,74 N-os hajtómű 30 cm-re a csaptól; súly és légellenállás nélküli rúd, súrlódás nélkül.",
+            "reads": "A nyomaték a tolóerő szorozva a távolsággal, minden rakétára egyszer.",
+            "why": "A kerék hajtását ellenőrzi. A tolóerő egy bevizsgált modellrakéta-hajtóműé."
+          },
+          "air": {
+            "title": "A levegő tartja: 164 m/s",
+            "setting": "Ugyanaz a két hajtómű ugyanazon a rúdon, 1,2 kg/m³ sűrűségű levegőben.",
+            "reads": "A legnagyobb sebességnél minden rakéta légellenállása akkora, mint a tolóereje.",
+            "why": "Az oldal válaszát ellenőrzi a légellenállás ismert képletével. A csaptól mért távolság kiesik."
+          },
+          "vacuum": {
+            "title": "Levegő nélkül: a rakétaegyenlet",
+            "setting": "Ugyanaz a két hajtómű, levegő és súrlódás nélkül; a perem sebességét hasonlítjuk össze a kialváskor.",
+            "reads": "A perem olyan gyors lesz, mint a szabadon repülő rakéta: a gázsebesség szorozva a tömegarány logaritmusával.",
+            "why": "Azt ellenőrzi, hogy a kerék könnyebb lesz, ahogy a lőpor elég. A tolóerő és az égési idő szorzata a vizsgálati lapon kissé kerekített, ezért 0,1 % megengedett."
+          },
+          "one": {
+            "title": "Egy rakéta kettő helyett: a sebesség 71 %-a",
+            "setting": "Az oldal kereke súrlódás nélkül; csak egy rakéta ég.",
+            "reads": "A legnagyobb fordulatszámok aránya a nyomatékok arányának gyöke.",
+            "why": "Azt ellenőrzi, hogy fele hajtás nem fele sebességet jelent.",
+            "step": "A levegő nyomatéka k·ω². A kerék ott áll be, ahol ez egyenlő a rakétákéval; ha az megfeleződik, ω² is, és ω 1/√2-szeresére csökken."
+          },
+          "bar": {
+            "title": "A rúd is fékez: fele sebesség",
+            "setting": "Súrlódás nélküli kerék 10 mm vastag rúddal, 30,5 cm távolsággal; ugyanezzel a kerékkel összevetve, a rúd légellenállása nélkül.",
+            "reads": "A fél rúd felületének negyede úgy számít, mintha egészen kint volna.",
+            "why": "Azt ellenőrzi, hogyan adódik össze a légellenállás a rúd mentén.",
+            "step": "Az r távolságban levő darab r²-tel fékez, az erőkarja r: együtt r³. 0-tól R-ig összegezve ez R⁴/4. A távolságot úgy választottuk, hogy ez a rész egy rakétáénak a háromszorosa legyen: négyszeres fékezés, fele sebesség."
+          },
+          "coast": {
+            "title": "A megállásig: 71 s",
+            "setting": "Két 4,74 N-os, 1,86 s-os hajtómű, levegő nélkül, 50 mN·m súrlódás; súlytalan rúd.",
+            "reads": "Az égési időhöz hozzáadódik az az idő, amely alatt a súrlódás az egész perdületet elveszi.",
+            "why": "A lefutást ellenőrzi: a nyomaték megadja, milyen gyorsan változik a perdület.",
+            "step": "Égés közben a súrlódás a hajtás állandó részét veszi el, 0,05-öt a 2,844 N·m-ből; ennyivel kisebb a rakétaegyenlet sebessége. Utána a perdület másodpercenként 0,05 N·m·s-mal csökken."
+          }
+        }
+      }
+    }
+  }
+}

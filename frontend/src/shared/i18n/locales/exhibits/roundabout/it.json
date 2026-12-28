@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roundabout": {
+      "view_scene": "La giostra dall’alto con il bambino che corre o è a bordo",
+      "view_bars": "Il momento angolare della giostra e del bambino in barre",
+      "view_chart": "I giri al secondo dopo il salto secondo la velocità del bambino lungo il bordo",
+      "at": {
+        "jump": "Nel parco giochi c’è una giostra da spingere: un disco su un asse, con maniglie per tenersi. Un bambino prende la rincorsa e salta su dal bordo.",
+        "ways": "Può correre nel verso della rotazione, dritto verso l’asse o in senso contrario. Poi può andare al centro e tornare al bordo."
+      },
+      "play": {
+        "title": "Rincorsa, salto, verso il centro",
+        "hint": "Scelga da dove arriva il bambino e lo faccia saltare su. Poi lo mandi al centro e di nuovo al bordo.",
+        "caption": "Dall’alto, in scala. Una freccia mostra la velocità del bordo, l’altra quella del bambino; oltre 10 m/s la freccia del bordo non cresce più.",
+        "jump": "Salta su",
+        "inwards": "Al centro",
+        "outwards": "Al bordo",
+        "way": "Il bambino corre",
+        "ways": {
+          "with": "Nel verso",
+          "in": "Dritto",
+          "against": "In senso contrario"
+        },
+        "run_m_s": "Velocità del bambino",
+        "turns_s": "Giri prima",
+        "child_kg": "Massa del bambino",
+        "disc_kg": "Massa della giostra",
+        "radius_m": "Raggio",
+        "place": "Posto del bambino",
+        "rim": "Velocità del bordo prima",
+        "now": "Giri al secondo",
+        "total": "Momento angolare totale",
+        "lost": "Perdita nel salto",
+        "axle": "Urto sull’asse",
+        "walked": "Lavoro del bambino camminando",
+        "status": {
+          "before": "La giostra fa {{turns}} giri al secondo; il suo bordo va a {{rim}} m/s.",
+          "still": "La giostra è ferma.",
+          "rest": "La giostra era ferma e anche adesso non gira, o quasi.",
+          "started": "La giostra era ferma. Il salto l’ha messa in moto: {{to}} giri al secondo.",
+          "stopped": "Il salto ha fermato la giostra, o quasi; prima faceva {{from}} giri al secondo.",
+          "reversed": "Il salto ha invertito la giostra: prima {{from}} giri al secondo, ora {{to}} nel verso opposto.",
+          "same": "La giostra continua praticamente alla stessa velocità, a {{to}} giri al secondo: il bambino correva veloce come il bordo, oppure è troppo leggero per cambiare molto.",
+          "slowed": "Più lenta: {{to}} invece di {{from}} giri al secondo. Nel verso della rotazione il bambino era più lento del bordo, e la giostra ha dovuto trascinarlo con sé.",
+          "sped": "Più veloce: {{to}} invece di {{from}} giri al secondo. Il bambino correva più veloce del bordo e ha spinto la giostra.",
+          "inside": "Con il bambino dove si trova ora, sono {{now}}."
+        },
+        "run_m_s_hint": "Quanto corre il bambino al momento del salto. Con 0 sta fermo accanto al bordo e si aggrappa.",
+        "turns_s_hint": "Quanti giri fa la giostra in un secondo prima del salto.",
+        "child_kg_hint": "Più è grande, più il salto cambia la rotazione.",
+        "disc_kg_hint": "Calcolata come un disco omogeneo. Più è grande, meno il salto cambia la rotazione.",
+        "radius_m_hint": "Dall’asse al bordo, dove il bambino salta su.",
+        "place_hint": "0 % è il centro, 100 % il bordo. Si può regolare quando il bambino è a bordo."
+      },
+      "scene": {
+        "turns": "giri al secondo",
+        "child": "Bambino",
+        "rim": "Bordo"
+      },
+      "bars": {
+        "disc": "Giostra prima: {{disc}} kg·m²/s",
+        "child": "Il bambino porta: {{child}} kg·m²/s",
+        "both": "Insieme: {{total}} kg·m²/s, la parte del bambino {{child}}",
+        "waiting": "Insieme: dopo il salto",
+        "caption": "Il momento angolare, lo slancio di una rotazione. Se il bambino va al centro cambiano solo le parti; la somma resta."
+      },
+      "chart": {
+        "turns": "Giri al secondo dopo il salto",
+        "speed": "Velocità del bambino lungo il bordo in m/s",
+        "before": "prima",
+        "rim": "bordo",
+        "caption": "La giostra della pagina. Meno significa in senso contrario. Dritto verso il centro conta come 0."
+      },
+      "sweet": {
+        "trick": "Conta la velocità del bordo. Se nel verso della rotazione il bambino è più lento del bordo, frena la giostra; se è più veloce, la spinge; se va alla stessa velocità, non cambia nulla. Stare fermi, saltare dritto verso il centro e correre in senso contrario sono tutti casi più lenti del bordo: per questo saltare su di solito frena.",
+        "numbers": "Nella giostra della pagina il bordo va a 3,4 m/s e i giri sono 0,30 al secondo. Se il bambino salta su a 2 m/s, dopo sono 0,27 nel verso della rotazione, 0,22 dritto verso il centro e 0,17 in senso contrario. A 5 m/s nel verso della rotazione diventano 0,34."
+      },
+      "model": {
+        "intro": "Nel salto, dall’esterno solo l’asse spinge su giostra e bambino. Una spinta che passa per l’asse non ha braccio di leva e non può cambiare alcuna rotazione. Perciò il momento angolare resta uguale: lo slancio di una rotazione, momento d’inerzia per velocità angolare. Il momento d’inerzia dice quanto è difficile mettere in rotazione una cosa; la massa lontana dall’asse conta di più. Qui la giostra è un disco omogeneo e il bambino un punto.",
+        "jump": "A sinistra il momento angolare della giostra e quello del bambino prima del salto, a destra quello dei due insieme dopo. Del bambino conta solo la velocità lungo il bordo.",
+        "numbers": "La giostra della pagina ha 194,4 kg·m², il bambino al bordo 71,3 kg·m². Nel verso della rotazione e a 2 m/s il bambino porta 79 kg·m²/s ai 366 kg·m²/s della giostra; i 446 (arrotondati) si dividono tra i due e restano 0,27 giri al secondo.",
+        "walk_intro": "Se poi il bambino va al centro, il momento angolare resta di nuovo uguale, perché bambino e giostra si spingono solo a vicenda. Ma il momento d’inerzia diminuisce.",
+        "walk": "Il momento angolare diviso per il momento d’inerzia, che diminuisce con la distanza del bambino dall’asse: più è vicino all’asse, più si gira veloci.",
+        "walk_numbers": "Dopo un salto dritto verso il centro a 2 m/s i giri sono 0,22 al secondo. Con il bambino al centro, nel modello, sono di nuovo 0,30 come prima: il momento angolare non era perso, il bambino ne portava una parte. La giostra e il bambino insieme hanno allora 93 J di energia di movimento in più. È lavoro del bambino, che deve tirarsi verso l’interno.",
+        "to_platform": "Lo stesso con il proprio corpo:",
+        "energy_intro": "Il momento angolare resta, l’energia di movimento no. Finché bambino e bordo non vanno alla stessa velocità, strisciano l’uno sull’altro.",
+        "energy": "La prima parte dipende dalla differenza tra la velocità del bambino lungo il bordo e quella del bordo stesso; è zero se le due sono uguali. La seconda è l’energia della corsa verso l’asse, che si perde tutta.",
+        "energy_numbers": "A 2 m/s si perdono 16 J nel verso della rotazione, 137 J dritto verso il centro e 234 J in senso contrario. Dritto verso il centro l’asse riceve un urto di 70 N·s: la quantità di moto del bambino non resta nella giostra, passa per l’asse nel terreno.",
+        "left_out": "Tralasciati: l’attrito del cuscinetto e l’aria, che col tempo fermano una giostra vera; la grandezza del bambino, che anche al centro conserva un po’ d’inerzia; le maniglie, con cui la giostra non è più un disco omogeneo; e se un bambino riuscirebbe a tenersi a questa velocità.",
+        "to_spinup": "Quanto resta nell’attrito quando due dischi si toccano:"
+      },
+      "computed": {
+        "system": "Non servono passi di tempo: il salto è una sola equazione, e dopo ogni passo del bambino vale di nuovo la stessa.",
+        "mean": "La nuova velocità angolare è una media ponderata: quella della giostra e quella con cui il bambino da solo correrebbe attorno all’asse. I pesi sono i momenti d’inerzia. Perciò sta sempre tra le due.",
+        "solved": "Il browser rifà il calcolo per ogni immagine e gira il disco dell’angolo che si accumula in quel tempo. Quanto in fretta il bambino va al centro nel disegno è una nostra scelta e non cambia la rotazione che ne risulta."
+      },
+      "symbols": {
+        "I": "momento d’inerzia della giostra",
+        "M": "massa della giostra",
+        "R": "raggio",
+        "omega0": "velocità angolare prima del salto",
+        "omega": "velocità angolare dopo il salto",
+        "m": "massa del bambino",
+        "u": "velocità del bambino lungo il bordo, positiva nel verso della rotazione",
+        "L": "momento angolare dei due insieme",
+        "r": "distanza del bambino dall’asse",
+        "omega_r": "velocità angolare con il bambino alla distanza r",
+        "dE": "energia di movimento persa",
+        "w": "velocità del bambino verso l’asse",
+        "own": "velocità angolare con cui il bambino da solo correrebbe attorno all’asse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roundabout": {
+          "runner": {
+            "title": "Rincorsa verso una giostra ferma: 0,80 rad/s",
+            "setting": "Una giostra ferma di 2 m di raggio e 300 kg·m², qui un disco di 150 kg; un ragazzo di 50 kg corre lungo il bordo a 4 m/s.",
+            "reads": "OpenStax, problema 61: un ragazzo di 50 kg corre tangente al bordo a 4,0 m/s e salta su una giostra ferma di 300 kg·m². Soluzione: 0,80 rad/s.",
+            "why": "Verifica la spinta del salto con la soluzione stampata. Sono 0,127 giri al secondo. Ammesso: 10⁻⁹."
+          },
+          "middle": {
+            "title": "Un bambino va al centro: 25,33 giri al minuto",
+            "setting": "Tre bambini al bordo, 20 giri al minuto; quello di 28 kg va al centro. Gli altri due contano come parte della giostra, insieme come un disco di 210 kg. Il terzo salta su alla velocità del bordo, 3,35 m/s, e così non cambia nulla.",
+            "reads": "OpenStax, problema 63: giostra di 100 kg e 1,60 m, bambini di 22, 28 e 33 kg. Soluzione: 340,48 kg·m² prima, 268,8 kg·m² dopo, 25,33 giri al minuto.",
+            "why": "Verifica il passaggio al centro con la soluzione stampata. Ammesso: 2·10⁻⁴, perché ha due decimali."
+          },
+          "grab": {
+            "title": "Aggrapparsi al bordo: 0,366 invece di 0,5",
+            "setting": "La giostra della pagina a 0,5 giri al secondo; il bambino sta fermo accanto al bordo e si aggrappa.",
+            "reads": "OpenStax, problema 62: giostra di 120 kg e 1,80 m di raggio, 0,500 giri al secondo; un bambino di 22,0 kg, all’inizio fermo, afferra il bordo esterno. Esempio 11.9: il momento d’inerzia di un disco con un corpo al bordo è (m + M/2)·R².",
+            "why": "Verifica quanto frena un bambino senza rincorsa. Ammesso: 10⁻⁹.",
+            "step": "Il momento angolare resta e il raggio si semplifica: 0,5 per 60 diviso (60 + 22). Il problema 62 non ha una soluzione stampata nel libro."
+          },
+          "straight": {
+            "title": "Dritto verso il centro: la rincorsa non conta",
+            "setting": "Come prima, ma il bambino corre esattamente verso l’asse a 3 m/s.",
+            "reads": "OpenStax, 11.2: se la quantità di moto passa per l’origine, il momento angolare è zero perché il braccio di leva è zero. In più la giostra e il bambino del problema 62.",
+            "why": "Verifica che correre verso l’asse non aggiunge nulla alla rotazione: 0,366, come aggrappandosi. Ammesso: 10⁻⁹.",
+            "step": "Il momento angolare della corsa è zero. Resta quello della giostra, diviso per lo stesso momento d’inerzia di quando ci si aggrappa."
+          },
+          "lost": {
+            "title": "Energia persa: 356 J",
+            "setting": "Come nell’esempio precedente: 0,5 giri al secondo, il bambino corre dritto verso il centro a 3 m/s.",
+            "reads": "OpenStax, College Physics, 10.6: un disco urta un’asta che gira attorno a un chiodo e vi resta attaccato. La forza sul chiodo, qui l’asse, non ha braccio di leva e il momento angolare si conserva; l’energia di movimento no, perché l’urto è anelastico.",
+            "why": "Verifica la formula della pagina con le energie prima e dopo, calcolate una per una. Ammesso: 10⁻⁹.",
+            "step": "Prima 959 J nella rotazione e 99 J nella corsa; dopo 702 J a 0,366 giri al secondo."
+          },
+          "axle": {
+            "title": "L’urto sull’asse: 120 N·s",
+            "setting": "Il ragazzo del primo esempio: 50 kg, 4 m/s, una giostra ferma.",
+            "reads": "OpenStax, College Physics, 10.6: un disco urta un’asta che gira attorno a un chiodo e vi resta attaccato. La quantità di moto può cambiare, perché la forza sul chiodo, qui l’asse, può avere una componente nella direzione iniziale. Soluzione del problema 61: 0,80 rad/s.",
+            "why": "Verifica quanta quantità di moto del ragazzo passa nell’asse e nel terreno. Ammesso: 10⁻⁹.",
+            "step": "Prima il ragazzo ha 50 per 4, cioè 200 N·s. Dopo si muove con il bordo, 0,8 per 2 fa 1,6 m/s, cioè 80 N·s. Il centro del disco è fermo; il resto è passato nell’asse."
+          }
+        }
+      },
+      "symbols": {
+        "roundabout_omega": "velocità angolare dopo il salto",
+        "roundabout_omega0": "velocità angolare prima del salto",
+        "roundabout_f": "giri al secondo dopo il salto",
+        "roundabout_f0": "giri al secondo prima del salto",
+        "roundabout_M": "massa della giostra",
+        "roundabout_I": "momento d’inerzia della giostra",
+        "roundabout_m": "massa del bambino",
+        "roundabout_R": "raggio",
+        "roundabout_v": "velocità del bambino",
+        "roundabout_n": "giri al minuto, il bambino al centro",
+        "roundabout_n0": "giri al minuto, il bambino al bordo",
+        "roundabout_Irest": "momento d’inerzia della giostra con i due bambini che restano",
+        "roundabout_dE": "energia di movimento persa",
+        "roundabout_J": "urto sull’asse"
+      }
+    }
+  }
+}

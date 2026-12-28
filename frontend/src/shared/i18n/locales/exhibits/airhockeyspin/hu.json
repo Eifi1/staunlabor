@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "airhockeyspin": {
+      "at": {
+        "table": "Két egyforma korong fekszik egy asztalon, amelyből levegő áramlik. Lebegnek rajta, és szinte súrlódás nélkül csúsznak. Mindegyik 50 g tömegű, 90 mm széles, és a közepén keresztben egyenes léc fut át. Erre a lécre üt egy kalapács: az egyik korongnál pontosan középen, a másiknál mellette.",
+        "guess": "A második korong egyszerre repül és forog. Lassabb emiatt? Tippeljen, mielőtt elengedi a kalapácsokat."
+      },
+      "view_scene": "Két egyforma test felülről, két pályán; a felsőt középen éri az ütés, az alsót mellette",
+      "view_energy": "A két kalapács energiája oszlopokban, repülésre, forgásra, a kalapácsban maradó részre és hőre osztva",
+      "view_chart": "A repülés sebessége az ütés helye szerint, azonos lökésnél és azonos ütésnél, három kalapáccsal",
+      "scene": {
+        "middle": "középen megütve",
+        "beside": "{{offset}} a középtől"
+      },
+      "play": {
+        "title": "Egyszer középre, egyszer mellé",
+        "hint": "Indítsa el a kalapácsokat. Utána váltson az „azonos lökésről” az „azonos ütésre”: most az alsó test lemarad.",
+        "caption": "Lassított felvétel: a képen a felső test mindig {{seconds}} másodpercig repül; a valódi idő balra lent áll. A kalapácsok ütés előtti sebessége csak jelzésszerű. A nagy pont a megütött hely, a kicsi a közép.",
+        "way": "Mindkettőnél azonos",
+        "ways": {
+          "push": "azonos lökés",
+          "swing": "azonos ütés"
+        },
+        "shape": "Test",
+        "shapes": {
+          "disc": "korong",
+          "bar": "rúd"
+        },
+        "offset_mm": "Távolság a középtől",
+        "offset_mm_hint": "Ennyivel a közép mellett éri a kalapács az alsó testet. A legszélén ez 45 mm.",
+        "hammer_g": "A kalapács tömege",
+        "hammer_g_hint": "A testek tömege 50 g. Egy nagyon könnyű kalapács szinte mindenütt ugyanakkora lökést ad.",
+        "speed_cm_s": "A kalapács sebessége",
+        "speed_cm_s_hint": "Ilyen gyorsan jön a felső kalapács. „Azonos lökésnél” az alsó gyorsabban jön, „azonos ütésnél” ugyanilyen gyorsan.",
+        "bounce": "Ütközési szám",
+        "bounce_hint": "Mennyire rugózik vissza a kalapács: 1 veszteség nélkül, 0 egyáltalán nem.",
+        "tiles": {
+          "push_middle": "Lökés középen",
+          "push_beside": "Lökés mellette",
+          "hammer": "Alsó kalapács",
+          "spot": "Megütött hely, lent",
+          "turns": "Fordulatok 60 cm-en",
+          "answers": "Az alsó ennyinek érződik"
+        },
+        "status": {
+          "ready_push": "Mindkét test ugyanakkora lökést kap, az alsó {{offset}} távolságra a középtől. Melyik tesz meg előbb {{way}} utat?",
+          "ready_swing": "A két kalapács egyformán gyors, az alsó {{offset}} távolságra üt a középtől. Melyik test tesz meg előbb {{way}} utat?",
+          "centre": "Az alsó testet is középen érte az ütés. Mindkettő sebessége {{speed}}, és egyik sem forog.",
+          "push": "Egyformán gyorsan repülnek, sebességük {{speed}}. Az alsó {{way}} úton még {{turns}} fordulatot is tesz. Ehhez a kalapácsának {{swing}} helyett {{faster}} sebességgel kellett jönnie.",
+          "push_alike": "Egyformán gyorsan repülnek, sebességük {{speed}}. Az alsó {{way}} úton még {{turns}} fordulatot is tesz. Ehhez a kalapácsának alig kellett gyorsabbnak lennie.",
+          "swing": "Azonos ütés, de kisebb lökés: az alsó test sebessége {{slower}}, a felsőé {{speed}}. Cserébe az alsó {{way}} úton {{turns}} fordulatot tesz.",
+          "swing_alike": "Az alsó test szinte pontosan olyan gyors, mint a felső: sebessége {{slower}}, és {{way}} úton {{turns}} fordulatot tesz."
+        }
+      },
+      "energy": {
+        "middle": "Felső kalapács: {{energy}}",
+        "beside": "Alsó kalapács: {{energy}}",
+        "flight": "a test repülése",
+        "spin": "a test forgása",
+        "kept": "a kalapácsban marad",
+        "heat": "hő és hang",
+        "caption": "Hová jut az egyes kalapácsok energiája. A hosszabb oszlop azt jelenti, hogy a kalapács többet hozott."
+      },
+      "chart": {
+        "push": "azonos lökés",
+        "swing": "kalapács, {{mass}}",
+        "axis": "távolság a középtől, mm",
+        "caption": "A repülés sebessége a középre mért ütéshez képest, a korongnál. Azonos lökésnél a hely nem számít. A másik három vonal az azonos ütést mutatja. Azonos ütésnél a széleken a nehéz kalapács veszít a legtöbbet."
+      },
+      "sweet": {
+        "answer": "Nem, azonos lökésnél nem. Hogy egy test közepe milyen gyorsan repül el, az csak attól függ, mekkora lökést kap, attól nem, hogy hol. Ha a lökés a közép mellé esik, a forgás egyszerűen hozzáadódik.",
+        "source": "Nincs ingyen. A kezdő beállításnál a forgásban 14,2 mJ energia van, a repülés 16 mJ energiáján felül. A kalapácstól származik. A közép mellett a megütött hely gyorsabban tér ki, 80 helyett 151 cm/s sebességgel. Hogy mégis ugyanakkora lökést adjon, a kalapácsnak gyorsabban kell jönnie: 75 helyett 119 cm/s sebességgel.",
+        "swing": "Aki viszont mindkétszer egyformán üt, valóban látja, hogy a második korong lemarad. Mivel kint könnyebben kitér a kalapács elől, kisebb lökést vesz át tőle. A 100 g tömegű kalapáccsal, 30 mm távolságra a középtől még a sebesség 63 %-át éri el, 500 g tömegűvel 55 %-át.",
+        "bullet": "Innen ered egy ismert rejtvény: egy puskagolyó alulról egy fatömbbe fúródik. A kísérletben a tömb ugyanolyan magasra emelkedik, akár középen, akár mellette találja el, noha a második esetben forog. Ebben a modellben a golyó egy nagyon könnyű kalapács, amely nem rugózik vissza. A 2 g tömegű golyó 30 mm távolságra a középtől is szinte a teljes lendületét átadja: a korong a sebesség 97 %-át éri el, a korong és a golyó közös tömegközéppontja pedig pontosan ugyanolyan gyorsan repül. A forgás energiája a hőből hiányzik: a golyó energiájának 96 helyett 93 %-a.",
+        "to_sweetspot": "Hol kell ütni egy ütővel, hogy a nyele nyugton maradjon:",
+        "to_baton": "Egy bot, amely forog, miközben a közepe nyugodtan követi a pályáját:",
+        "to_deadball": "Miért lök nagyobbat egy labda, amely visszapattan:"
+      },
+      "model": {
+        "push_intro": "Egy lökést az erőlökés mér: erő szorozva az idejével. Két dolgot tesz, és ezek nem zavarják egymást.",
+        "push": "Balra a közép repülése: a b távolság nem szerepel benne. Jobbra a forgás: a távolsággal nő, és nulla, ha az ütés középre esik.",
+        "energy_intro": "A lökés mindkét esetben azonos, az energia nem. A kalapács maga előtt tolja a megütött helyet, és az a közép mellett gyorsabb.",
+        "energy": "A test energiája a fél lökés szorozva a megütött hely sebességével. Repülésre és forgásra oszlik. A korong szélén megütve a forgásban 2-szer annyi van, mint a repülésben, a rúd végén 3-szor annyi.",
+        "hammer_intro": "Mekkora lökést ad egy kalapács? A megütött helyen nem az egész testet érzi, hanem kisebb tömeget.",
+        "hammer": "Fent ez a kisebb tömeg: a kezdő beállításnál 50 helyett 26,5 g. Alatta a lökés. Minél kijjebb, annál kisebb a kalapács azonos sebességénél.",
+        "light": "Ha a kalapács sokkal könnyebb a testnél, szinte csak 1/M számít, és az ütés helye alig játszik szerepet.",
+        "left_out": "A modellből hiányzik a súrlódás és a légellenállás, az ütés nem tart ideig, és semmi sem hajlik meg. Az első ütés után a kalapácsot elvesszük; egy nehéz különben a test után menne. A lécet súlytalannak számoljuk. Azért kell, mert egy kerek korong szélére mért sima lökés mindig a közepe felé mutat: léc nélkül csak a súrlódás forgathatná meg."
+      },
+      "computed": {
+        "closed": "Itt nincs szükség kis időlépésekre: az ütés után a sebesség és a forgás nem változik, és minden képletekből adódik.",
+        "inertia": "Milyen nehéz egy testet megforgatni: (a) a korong, (b) a rúd. A rúdban a tömeg átlagosan közelebb van a középhez.",
+        "heat": "Ami hőként és hangként elvész. Ha az ütközési szám 1, ez nulla.",
+        "turns": "Hogy a test 60 cm úton hányat fordul, csak az alakjától és a megütött helytől függ. Az erősebb ütés a repülést és a forgást egyforma arányban gyorsítja."
+      },
+      "symbols": {
+        "v": "a közép sebessége a lökés után",
+        "J": "a test által kapott lökés (erőlökés)",
+        "m": "a test tömege",
+        "omega": "a forgás sebessége a lökés után",
+        "b": "a megütött hely távolsága a középtől",
+        "I": "a test tehetetlenségi nyomatéka a közepe körül",
+        "E": "a test energiája a lökés után",
+        "mb": "a tömeg, amelyet a kalapács ezen a helyen érez",
+        "e": "ütközési szám: a szétválás sebessége osztva a kalapács korábbi sebességével",
+        "u": "a kalapács sebessége az ütés előtt",
+        "M": "a kalapács tömege",
+        "B": "a korong szélessége vagy a rúd hossza",
+        "W": "a hőként és hangként elvesző energia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airhockeyspin": {
+          "same": {
+            "title": "A végén megütve is ugyanolyan gyors",
+            "setting": "Rúd, azonos lökés, 45 mm a középtől.",
+            "reads": "A középre ütő kalapács 40 mN·s lökést ad. Ez 50 g tömeggel osztva 80 cm/s, és a b távolság nem szerepel benne.",
+            "why": "Az oldal lényegét ellenőrzi: a közép ugyanolyan gyorsan repül akkor is, ha a lökés a rúd legvégét éri."
+          },
+          "three": {
+            "title": "Háromszor annyi energia a forgásban",
+            "setting": "Rúd, azonos lökés, 45 mm a középtől.",
+            "reads": "A forgás energiája osztva a repülés energiájával, a rúd végét érő lökésnél.",
+            "why": "Azt ellenőrzi, hogy a forgás energiája hozzáadódik, és nem a repülésből hiányzik."
+          },
+          "disc": {
+            "title": "Mennyit fordul a korong",
+            "setting": "Korong, azonos lökés, 45 mm a középtől; 60 cm út.",
+            "reads": "A szög radiánban az út 2-szerese osztva a 45 mm sugárral, itt fokra átszámítva.",
+            "why": "Az úton megtett fordulatot egy légpárnás asztalon végzett kísérlettel ellenőrzi. Ott fonal húzza a szélét kalapácsütés helyett; az arány ugyanaz."
+          },
+          "lump": {
+            "title": "A végén a rúd négyszer könnyebbnek érződik",
+            "setting": "Rúd, 45 mm a középtől.",
+            "reads": "A rúdnál m·b² a végén 3-szor akkora, mint I. Az 50 g tömegből 12,5 g marad.",
+            "why": "A kalapács által érzett tömeget egy kardokról szóló oldallal ellenőrzi."
+          },
+          "still": {
+            "title": "A másik vége helyben marad",
+            "setting": "Rúd, azonos lökés, 15 mm a középtől, a hossz hatoda.",
+            "reads": "A távoli végen a repülés és a forgás az első pillanatban éppen kioltja egymást.",
+            "why": "A repülést és a forgást együtt ellenőrzi a rúd ütési középpontjánál."
+          },
+          "ball": {
+            "title": "Egy golyó megüt egy rudat",
+            "setting": "Rúd, azonos ütés, 15 mm a középtől; kalapács 10 g, 120 cm/s, ütközési szám 0,6.",
+            "reads": "A rúd sebessége a lendületből, a perdületből és az ütközési számból.",
+            "why": "Az azonos ütést egy gyakorlófeladattal ellenőrzi. Ott a rúd és a golyó százszor nehezebb, a golyó tízszer gyorsabb; az arányok ugyanazok.",
+            "step": "A forrás három egyenletét a rúd sebességére oldottuk meg: a feladatban 3,03 m/s, itt ennek tizede. A forrás megoldólapja 3,09 m/s értéket ad; háromszor is elszámolja magát (6 helyett 0,6, egy hibás előjel és egy fordított tört), ezért itt az egyenletek eredménye érvényes."
+          }
+        }
+      },
+      "symbols": {
+        "airhockeyspin_v": "a közép sebessége a lökés után",
+        "airhockeyspin_m": "a test tömege",
+        "airhockeyspin_B": "a rúd hossza",
+        "airhockeyspin_b": "a megütött hely távolsága a középtől",
+        "airhockeyspin_M": "a kalapács tömege",
+        "airhockeyspin_u": "a kalapács sebessége a középre mért ütés előtt",
+        "airhockeyspin_e": "ütközési szám",
+        "airhockeyspin_J": "a test által kapott lökés (erőlökés)",
+        "airhockeyspin_Er": "a forgás energiája",
+        "airhockeyspin_Ev": "a repülés energiája",
+        "airhockeyspin_phi": "a szög, amellyel a korong elfordul",
+        "airhockeyspin_s": "a közép útja",
+        "airhockeyspin_R": "a korong sugara",
+        "airhockeyspin_mb": "a tömeg, amelyet a kalapács ezen a helyen érez",
+        "airhockeyspin_I": "a test tehetetlenségi nyomatéka a közepe körül",
+        "airhockeyspin_omega": "a forgás sebessége a lökés után"
+      }
+    }
+  }
+}

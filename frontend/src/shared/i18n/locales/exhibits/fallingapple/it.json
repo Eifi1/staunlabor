@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "fallingapple": {
+      "at": {
+        "apple": "Una mela pende da un ramo e qualcuno la mira con una palla. Nell’istante esatto in cui la palla lascia la mano, la mela si stacca e cade.",
+        "act": "Lanci mirando dritto alla mela, poi cambi la velocità. Dopo, faccia staccare la mela troppo tardi o per niente, e aggiunga l’aria.",
+        "known": "In fisica il problema si chiama di solito «la scimmia e il cacciatore». Nelle aule una sferetta parte da un fucile ad aria verso un bersaglio tenuto da un elettromagnete, che lo lascia andare nell’istante dello sparo."
+      },
+      "view_scene": "Il lancio visto di lato, con la linea di mira, la palla e la mela",
+      "view_apple": "Lo stesso lancio visto dalla mela che cade",
+      "view_trick": "Quanto sopra la mela passa la palla, secondo la velocità",
+      "trick": {
+        "axis": "La palla passa a tanti metri sopra la mela",
+        "speed": "velocità del lancio in km/h",
+        "once": "cade subito, senza aria",
+        "air": "cade subito, con aria",
+        "late": "cade {{late}} s in ritardo",
+        "stays": "resta appesa",
+        "caption": "Mirando dritto alla mela, dal punto con cui comincia la pagina. Zero vuol dire centro su centro; sotto lo zero la palla passa troppo bassa."
+      },
+      "play": {
+        "title": "Lanciare e colpire",
+        "hint": "«Lancia» fa partire la palla. Ogni modifica ai cursori rimette a posto palla e mela.",
+        "launch": "Lancia",
+        "caption": "Tratteggiata: la linea di mira. I due tratti verticali mostrano di quanto la palla è caduta sotto la linea e la mela sotto il ramo. I punti si susseguono ogni 0,1 s. Tutto è in scala, solo palla e mela sono disegnate più grandi; l’albero sta dietro la traiettoria.",
+        "caption_apple": "Così lo vede la mela: lei resta al suo posto e la palla le viene incontro. Tratteggiata: la linea di mira.",
+        "apple": "La mela",
+        "apples": {
+          "falls": "cade",
+          "stays": "resta appesa"
+        },
+        "air": "Aria",
+        "airs": {
+          "without": "senza",
+          "with": "con"
+        },
+        "above_m": "Mirare sopra la mela di",
+        "above_m_hint": "0: dritto alla mela",
+        "speed_m_s": "Velocità del lancio",
+        "speed_m_s_hint": "quanto veloce la palla lascia la mano",
+        "late_s": "Ritardo della mela",
+        "late_s_hint": "tempo da quando la palla ha lasciato la mano",
+        "apart_m": "Distanza dalla mela",
+        "apart_m_hint": "in orizzontale, dalla mano",
+        "up_m": "Altezza della mela",
+        "up_m_hint": "sopra la mano; la mano è a 1,5 m da terra",
+        "pass": "Sotto il ramo dopo",
+        "gap": "Palla sopra la mela",
+        "least": "Tiro diretto più lento, senza aria",
+        "still": "Se restasse appesa: mirare sopra, senza aria",
+        "status": {
+          "ready_falls": "Pronti. La mela si stacca appena la palla lascia la mano.",
+          "ready_late": "Pronti. La mela si stacca solo {{late}} s dopo che la palla ha lasciato la mano.",
+          "ready_stays": "Pronti. La mela resta sul ramo.",
+          "hanging": "{{t}} s: la palla è {{ball}} m sotto la linea di mira, la mela è appesa.",
+          "falling": "{{t}} s: la palla è {{ball}} m sotto la linea di mira, la mela {{apple}} m sotto il ramo.",
+          "hit": "Colpita dopo {{t}} s, a {{high}} m da terra.",
+          "under": "Mancata: la palla è passata {{gap}} m sotto la mela.",
+          "over": "Mancata: la palla è passata {{gap}} m sopra la mela.",
+          "short": "Mancata: la palla era a terra dopo {{t}} s, prima di essere sotto il ramo."
+        }
+      },
+      "model": {
+        "intro": "Senza gravità la palla volerebbe lungo la linea di mira e la mela resterebbe a mezz’aria. La gravità tira giù entrambe con la stessa rapidità, anche se la palla vola in più in avanti. Dopo lo stesso tempo, quindi, a entrambe manca la stessa altezza.",
+        "both": "L’altezza della palla e quella della mela, senza aria. La palla perde rispetto alla linea di mira quanto la mela rispetto al ramo. Quando la palla è sotto il ramo, in x = d, le due altezze sono uguali.",
+        "numbers": "All’inizio la mela di questa pagina pende 4 m sopra la mano e a 9 m di distanza. A 54 km/h la palla è lì dopo 0,66 s, e fino ad allora entrambe sono cadute di 2,11 m. A 36 km/h sono 4,76 m, a 108 km/h solo 0,53 m. Colpisce ogni volta, solo più in basso o più in alto.",
+        "late": "Quanto sopra la mela passa la palla se la mela si stacca con un ritardo τ: il valore è negativo, quindi sotto. La formula vale senza aria e finché la mela si stacca prima che arrivi la palla.",
+        "late_numbers": "Se la mela si stacca con 0,2 s di ritardo, la palla passa 1,09 m più sotto. Già con 0,02 s sono 13 cm, e la palla passa oltre. Se la mela resta appesa, mancano 2,11 m: bisognerebbe allora mirare 2,76 m sopra di essa.",
+        "air": "Con l’aria il conto non torna più esattamente. L’aria frena la palla veloce più della mela, e anche nella caduta. Perciò in questo modello, a 54 km/h, la palla passa 13 cm sopra la mela. A 108 km/h la differenza è così piccola che la colpisce."
+      },
+      "computed": {
+        "motion": "L’accelerazione della palla: la gravità e l’aria, che frena contro la direzione del volo, con il quadrato della velocità. Senza aria k è zero.",
+        "solved": "La palla è calcolata a passi di 0,01 s, secondo Runge e Kutta; senza aria è esatto. Per la mela c’è una formula pronta anche con l’aria. Vale come colpita quando palla e mela si toccano, entrambe nella loro grandezza reale.",
+        "least": "Il lancio diretto più lento che raggiunge ancora la mela sopra il suolo, senza aria. Per il lancio con cui comincia la pagina sono 33,5 km/h.",
+        "stays": "Quanto ripido bisogna lanciare senza aria se la mela resta appesa; è il più piatto di due angoli possibili. Se w è minore di zero, la palla non arriva fino alla mela.",
+        "chosen": "La palla è da tennis: 57 g, raggio di 3,3 cm, coefficiente di resistenza 0,55 (R. Cross). La mela pesa 118 g e misura 6,3 cm, la media della varietà Delbarstival in uno studio dell’Università di Teheran; come coefficiente di resistenza prendiamo quello di una sfera, 0,47. Distanza, altezza, velocità e la mano a 1,5 m da terra sono una nostra scelta.",
+        "left_out": "Sono lasciati fuori il vento e l’effetto, lo strappo del picciolo, foglie e rami, e la questione di quanto bene si mira. Nel modello i coefficienti di resistenza restano uguali a ogni velocità."
+      },
+      "sweet": {
+        "answer": "Dritto alla mela. Appena la palla lascia la mano, entrambe cadono allo stesso modo: la mela via dal ramo, la palla via dalla linea di mira. La velocità decide solo quanto in basso si incontrano.",
+        "frame": "Immagini di cadere accanto alla mela. Allora lei resta ferma al Suo fianco, e la palla le viene incontro dritta, sempre con la stessa velocità. È ciò che mostra il secondo disegno.",
+        "condition": "Tre cose devono essere a posto: la mela si stacca proprio al momento del lancio, l’aria non disturba e la palla è abbastanza veloce perché le due si incontrino sopra il suolo.",
+        "weightless": "Chi cade insieme al resto non sente peso. Così è anche per le persone nella stazione spaziale:",
+        "freekick": "Qui si mira apposta fuori, e l’aria porta il pallone in porta:",
+        "rulerdrop": "E quanto si è in ritardo noi stessi quando qualcosa comincia a cadere:"
+      },
+      "symbols": {
+        "yB": "altezza della palla sopra la mano",
+        "yA": "altezza della mela sopra la mano",
+        "H": "altezza del ramo sopra la mano",
+        "d": "distanza orizzontale dalla mano al ramo",
+        "x": "cammino orizzontale della palla",
+        "g": "accelerazione di caduta libera, 9,81 m/s²",
+        "t": "tempo dal lancio",
+        "a": "altezza della palla sopra la mela quando è sotto il ramo",
+        "tau": "ritardo della mela",
+        "T": "tempo finché la palla è sotto il ramo",
+        "vmin": "velocità del tiro diretto più lento",
+        "L": "cammino dalla mano alla mela, in linea retta",
+        "h": "altezza della mano da terra, 1,5 m",
+        "theta": "angolo del lancio sopra l’orizzontale",
+        "v": "velocità del lancio",
+        "w": "grandezza ausiliaria sotto la radice",
+        "vec_v": "velocità della palla",
+        "vec_g": "accelerazione di caduta libera, verso il basso",
+        "k": "effetto frenante dell’aria sulla palla",
+        "rho": "densità dell’aria, 1,21 kg/m³",
+        "C": "coefficiente di resistenza",
+        "A": "sezione trasversale",
+        "m": "massa della palla"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fallingapple": {
+          "time": {
+            "title": "Sotto il ramo dopo 0,66 s",
+            "setting": "Il lancio con cui comincia la pagina: 54 km/h, distanza 9 m, altezza 4 m, senza aria.",
+            "reads": "Wikipedia: il cammino orizzontale è x = v₀·t·cos θ.",
+            "why": "Verifica quando la palla incrocia la verticale sotto il ramo. Permesso: 10⁻⁹."
+          },
+          "meeting": {
+            "title": "Il punto d’incontro: 1,89 m sopra la mano",
+            "setting": "Lo stesso lancio.",
+            "reads": "Wikipedia: l’altezza è y = v₀·t·sin θ − ½·g·t², e bersaglio e proiettile cadono altrettanto nello stesso tempo.",
+            "why": "Verifica se la mela è allora dove la formula mette la palla. Permesso: 10⁻⁹."
+          },
+          "angle": {
+            "title": "Una mela che resta appesa: 36,9° di pendenza",
+            "setting": "La mela resta appesa; si mira 2,76 m sopra di essa.",
+            "reads": "Wikipedia: l’angolo per colpire un punto con una velocità data, il più piatto dei due.",
+            "why": "Verifica di quanto bisogna mirare sopra la mela secondo la pagina, come angolo. Permesso: 10⁻⁹."
+          },
+          "fall": {
+            "title": "La mela nell’aria: caduta di 2,54 m",
+            "setting": "Il primo lancio, ma con l’aria; la palla impiega ora 0,72 s.",
+            "reads": "Wikipedia: il cammino di caduta con l’aria, y = (v∞²/g)·ln cosh(g·t/v∞). Studio di Teheran: 118,43 g, 63,38 mm.",
+            "why": "Verifica la caduta della mela fino all’istante in cui la palla è sotto il ramo. Permesso: 10⁻⁹."
+          },
+          "late": {
+            "title": "0,2 s in ritardo: 1,09 m sotto",
+            "setting": "Il primo lancio; la mela si stacca 0,2 s dopo la palla.",
+            "reads": "Wikipedia: senza aria entrambe cadono altrettanto nello stesso tempo, cioè ½·g·t².",
+            "why": "Verifica quanto sotto la mela passa la palla. Permesso: 10⁻⁹.",
+            "step": "La palla è caduta di ½·g·T², la mela solo di ½·g·(T − τ)². La differenza è g·τ·(T − τ/2) = 9,81 · 0,2 · 0,557 m."
+          },
+          "air": {
+            "title": "Con l’aria: 13 cm sopra",
+            "setting": "Il primo lancio, ma con l’aria per palla e mela.",
+            "reads": "Wikipedia: l’aria frena con il quadrato della velocità. R. Cross: 0,55 come coefficiente di resistenza di una palla da tennis, raggio di 3,3 cm.",
+            "why": "Verifica la traiettoria della pagina con un secondo calcolo, con un altro metodo. Permesso: un milionesimo.",
+            "step": "Il secondo calcolo procede a passi di 0,00002 s, ciascuno con la velocità a metà passo, finché la palla è a 9 m. Dalla sua altezza si toglie quella della mela secondo la formula pronta."
+          }
+        }
+      },
+      "symbols": {
+        "fallingapple_s": "cammino di caduta della mela",
+        "fallingapple_u": "velocità massima di caduta della mela",
+        "fallingapple_y": "altezza sopra la mano",
+        "fallingapple_m": "massa della mela",
+        "fallingapple_d": "distanza orizzontale dalla mano al ramo",
+        "fallingapple_H": "altezza del ramo sopra la mano",
+        "fallingapple_v": "velocità del lancio",
+        "fallingapple_theta": "angolo del lancio sopra l’orizzontale",
+        "fallingapple_g": "accelerazione di caduta libera, 9,81 m/s²",
+        "fallingapple_T": "tempo finché la palla è sotto il ramo",
+        "fallingapple_a": "altezza della palla sopra la mela quando è sotto il ramo",
+        "fallingapple_k": "effetto frenante dell’aria sulla palla",
+        "fallingapple_w": "grandezza ausiliaria sotto la radice",
+        "fallingapple_rho": "densità dell’aria, 1,21 kg/m³",
+        "fallingapple_C": "coefficiente di resistenza",
+        "fallingapple_A": "sezione trasversale",
+        "fallingapple_tau": "ritardo della mela",
+        "fallingapple_vec_v": "velocità della palla",
+        "fallingapple_vec_g": "accelerazione di caduta libera, verso il basso"
+      }
+    }
+  }
+}

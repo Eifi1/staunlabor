@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "spinningplate": {
+      "view_scene": "L’assiette sur la pointe de la baguette, de côté et un peu d’en haut",
+      "view_axis": "L’axe de l’assiette vu d’en haut, avec son trajet des dernières secondes",
+      "view_chart": "La rotation nécessaire selon la hauteur du centre de gravité, pour un disque et pour un cerceau",
+      "at": {
+        "plate": "Une baguette est dressée, et une assiette tourne sur sa pointe. Tant qu’elle tourne vite, elle reste calme. Elle ralentit, se met à vaciller et glisse.",
+        "row": "Dans le numéro de cirque, beaucoup d’assiettes tournent ainsi côte à côte. Quand l’une vacille, l’artiste accourt et la relance. Ici, il n’y a qu’une assiette, et la baguette ne bouge pas."
+      },
+      "play": {
+        "title": "Lancer, regarder, relancer",
+        "hint": "Lancez l’assiette. Quand elle ralentit, relancez-la avant qu’elle ne glisse. Chaque curseur la repose sur la baguette.",
+        "caption": "À l’échelle, vue un peu d’en haut. Le point coloré est peint et montre la rotation ; au-dessus de 6 tours par seconde il est omis, car il ne ferait que scintiller. L’autre point est le centre de gravité.",
+        "spin": "Lancer",
+        "shape": "Le poids se trouve",
+        "shapes": {
+          "disc": "Partout (disque)",
+          "hoop": "Au bord (cerceau)"
+        },
+        "height_m": "Centre de gravité au-dessus de la pointe",
+        "turns_s": "Rotation au lancement",
+        "radius_m": "Rayon de l’assiette",
+        "point_m": "Rayon de la pointe de la baguette",
+        "lean_deg": "Inclinaison au début",
+        "needed": "Rotation nécessaire",
+        "now": "Rotation actuelle",
+        "loss": "Perte à chaque seconde",
+        "left": "Rotation nécessaire atteinte dans",
+        "round": "Un tour du vacillement",
+        "seconds": "Temps depuis la pose",
+        "status": {
+          "enough": "{{turns}} tours par seconde ; peu inclinée, l’assiette en demande {{needed}}. La rotation passera en dessous dans {{left}} s.",
+          "free": "{{turns}} tours par seconde ; peu inclinée, l’assiette en demande {{needed}}. Sans frottement, elle ne ralentit pas.",
+          "slow": "Trop lente : il faut {{needed}} tours par seconde. L’assiette est inclinée de {{tilt}}°.",
+          "hangs": "Le centre de gravité pend sous la pointe : cette assiette reste sur la baguette même sans tourner.",
+          "level": "Le centre de gravité est exactement sur la pointe : le poids ne fait pas basculer l’assiette et ne la redresse pas.",
+          "off": "Tombée après {{t}} s, à {{turns}} tours par seconde. Il en fallait {{needed}}.",
+          "tilted": "Tombée après {{t}} s, à {{turns}} tours par seconde. {{needed}} ne suffisent que si l’assiette est peu inclinée ; aussi penchée, il lui en fallait plus."
+        },
+        "height_m_hint": "En dessous de zéro, le centre de gravité pend sous la pointe, comme avec un creux profond.",
+        "turns_s_hint": "Tours par seconde. Lancer amène l’assiette à cette valeur.",
+        "radius_m_hint": "Du centre au bord.",
+        "point_m_hint": "L’assiette frotte sur cette surface. Les 3 mm du début sont supposés. À 0, rien ne frotte.",
+        "lean_deg_hint": "Personne ne pose l’assiette parfaitement à l’horizontale."
+      },
+      "scene": {
+        "turns": "tours par seconde",
+        "tilt": "inclinée de"
+      },
+      "axis": {
+        "upright": "vertical",
+        "now": "maintenant",
+        "limit": "glisse à {{limit}}°",
+        "caption": "Où pointe l’axe de l’assiette, vu d’en haut. Avec assez de rotation, il tourne près du centre ; sinon, il part vers l’extérieur."
+      },
+      "chart": {
+        "turns": "Tours par seconde nécessaires",
+        "height": "Centre de gravité au-dessus de la pointe en cm",
+        "hangs": "pend : aucun",
+        "disc": "disque",
+        "hoop": "cerceau",
+        "caption": "Pour une assiette de 12 cm de rayon. À gauche de la ligne pointillée, le centre de gravité est sous la pointe."
+      },
+      "sweet": {
+        "trick": "La rotation change la bascule en pas de côté : le poids tire l’assiette inclinée vers le bas, mais son axe part sur le côté et tourne autour de la verticale. Pour une assiette donnée, la rotation qu’il faut dépend de la hauteur du centre de gravité au-dessus de la pointe. Un creux au milieu l’abaisse. S’il est sous la pointe, l’assiette pend comme un chapeau et n’a pas besoin de tourner.",
+        "numbers": "L’assiette de cette page a 12 cm de rayon, et son centre de gravité est à 1 cm au-dessus de la pointe. Dans le modèle, il lui faut 0,84 tour par seconde. À 2 cm, il en faut 1,24, à 4 cm 2,00. Si tout le poids est au bord, 0,59 suffit à 1 cm. Une assiette plus large en demande moins : un disque de 20 cm de rayon, 0,50 à 1 cm. Le poids de l’assiette ne joue aucun rôle."
+      },
+      "model": {
+        "intro": "L’assiette est ici un corps rigide et rond qui peut tourner dans toutes les directions autour de la pointe de la baguette. Son poids veut la faire basculer. En tournant, elle a un moment cinétique, l’élan d’une rotation, et une force ne peut en changer la direction que peu à peu. Que cela suffise ou non dépend de la vitesse de rotation.",
+        "least": "Si l’assiette tourne plus vite que ne le demande cette formule, une petite inclinaison reste petite. En dessous, elle grandit. Une assiette posée déjà penchée en demande un peu plus, à 10° environ 6 % de plus. Sous la racine se trouve ce qui fait basculer, sous la barre de fraction ce qui retient. Si h est nulle ou négative, aucune rotation n’est nécessaire.",
+        "inertia_intro": "A et C disent combien il est difficile de mettre l’assiette en rotation : ce sont ses moments d’inertie, ici par kilogramme. La masse disparaît, car elle tire dans la même mesure qu’elle résiste.",
+        "inertia": "Autour de son axe compte la distance du poids au centre. En travers, une assiette plate en a la moitié ; s’y ajoute la distance du centre de gravité à la pointe.",
+        "numbers": "Pour l’assiette de cette page, C = 0,0072 m² et A = 0,0037 m². Cela donne 5,3 rad/s, soit 0,84 tour par seconde. Avec le centre de gravité à seulement 2,5 mm au-dessus de la pointe, c’est 0,42 : environ la moitié pour un quart de la hauteur.",
+        "rub_intro": "La pointe est une petite surface, et l’assiette y frotte.",
+        "rub": "Voilà la vitesse de rotation que le frottement enlève à chaque seconde si l’assiette appuie de la même façon sur toute la surface. Elle ne dépend pas de la vitesse de l’assiette.",
+        "rub_numbers": "Avec μ = 0,3 pour bois sur bois et une pointe supposée de 3 mm de rayon, l’assiette perd à chaque seconde 0,13 tour par seconde. Lancée à 3, elle tourne trop lentement après 16,6 s et glisse après 17,8 s. Avec 6 mm, la rotation est trop faible dès 8,3 s. Personne ne l’a mesuré ici.",
+        "end": "Ici, l’assiette compte comme tombée à 27° d’inclinaison : c’est la pente d’une planche où du bois commence à glisser sur du bois. Cette limite est notre hypothèse ; un creux retient plus longtemps une vraie assiette. Sans rotation, il faut 0,64 s pour y arriver.",
+        "to_fingerball": "Un ballon roule en plus sur le bout du doigt :",
+        "to_gyroscope": "Le même pas de côté avec une roue pendue à un fil :",
+        "left_out": "Laissés de côté : la main qui mène la baguette en rond pour relancer l’assiette ou la glisse sous elle ; la flexion de la baguette ; l’air ; le fait que le frottement amortit aussi le vacillement ; et la vraie forme d’une assiette, avec son pied et son creux. Pour beaucoup de numéros, il existe aussi des assiettes à roulement à billes où se loge la baguette. Celles-là ne peuvent pas tomber."
+      },
+      "computed": {
+        "system": "L’état, ce sont deux flèches : l’axe de l’assiette et son moment cinétique autour de la pointe. Les deux changent selon ces équations, même à forte inclinaison.",
+        "steps": "En haut : le moment cinétique entraîne l’axe. En bas : le poids change le moment cinétique en travers de l’inclinaison, et le frottement lui en prend une part le long de l’axe. Le point signifie variation dans le temps, × le produit vectoriel. α est la perte donnée plus haut.",
+        "small_intro": "Pour une petite inclinaison, on peut résoudre cela à la main. Vu d’en haut, l’axe se trouve à l’endroit u, à côté de la verticale.",
+        "small": "Le dernier terme pousse u vers l’extérieur, celui du milieu dévie tout mouvement sur le côté. Si ω est assez grand, l’équation n’a que des solutions qui tournent en rond ; la rotation nécessaire en découle.",
+        "solved": "Le navigateur calcule les équations par pas d’une milliseconde avec la méthode classique de Runge et Kutta, les mêmes pas que le serveur. En dessous de 0,5 rad/s, le modèle réduit peu à peu le frottement, pour qu’une assiette immobile ne tremble pas."
+      },
+      "symbols": {
+        "least": "vitesse de rotation nécessaire (2π fois les tours par seconde)",
+        "A": "moment d’inertie en travers de l’axe autour de la pointe, par kilogramme",
+        "C": "moment d’inertie autour de l’axe de l’assiette, par kilogramme",
+        "g": "accélération de la chute libre, 9,80665 m/s²",
+        "h": "hauteur du centre de gravité au-dessus de la pointe",
+        "c": "nombre selon la répartition du poids : 1/2 disque, 1 cerceau",
+        "R": "rayon de l’assiette",
+        "alpha": "vitesse de rotation que le frottement prend à chaque seconde",
+        "mu": "coefficient de frottement, ici 0,3",
+        "a": "rayon de la pointe de la baguette",
+        "e": "axe de l’assiette, une flèche de longueur 1",
+        "L": "moment cinétique autour de la pointe, par kilogramme",
+        "z": "flèche de longueur 1 vers le haut",
+        "u": "position de l’axe à côté de la verticale, vue d’en haut, en nombre complexe",
+        "i": "unité imaginaire : un quart de tour",
+        "omega": "vitesse de rotation de l’assiette autour de son axe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinningplate": {
+          "needed": {
+            "title": "La rotation nécessaire : 0,84 par seconde",
+            "setting": "L’assiette de cette page : un disque de 12 cm de rayon, le centre de gravité à 1 cm au-dessus de la pointe.",
+            "reads": "Fowler, d’après Landau : une toupie verticale est stable si le carré de sa vitesse de rotation dépasse 4·I₁′·M·g·ℓ divisé par I₃².",
+            "why": "Vérifie le seuil dont parle la page. Écart admis : 10⁻⁹.",
+            "step": "Par kilogramme, un disque a C = 0,12²/2 = 0,0072 m². En travers, c’est la moitié, décalée de 0,01 m : A = 0,0036 + 0,0001 = 0,0037 m². On obtient 5,29 rad/s."
+          },
+          "hoop": {
+            "title": "Le poids au bord : 0,59 par seconde",
+            "setting": "La même assiette en cerceau : tout le poids au bord.",
+            "reads": "La même condition de Fowler ; Wikipedia : un anneau mince a m·r² autour de son axe et la moitié en travers.",
+            "why": "Vérifie que le poids au bord réduit la rotation nécessaire. Écart admis : 10⁻⁹.",
+            "step": "C = 0,12² = 0,0144 m², A = 0,0072 + 0,0001 = 0,0073 m². On obtient 3,72 rad/s."
+          },
+          "lasts": {
+            "title": "Combien de temps la rotation suffit : 16,6 s",
+            "setting": "L’assiette de cette page, lâchée à 3 tours par seconde sur une pointe de 3 mm de rayon.",
+            "reads": "Mechanics Map : sur une surface circulaire à pression uniforme, le couple de frottement vaut 2/3·μ·F·R. OpenStax : le bois glisse sur le bois avec 0,3.",
+            "why": "Vérifie la simulation avec ses pas de temps : quand la rotation passe sous la valeur nécessaire. Écart admis : 10⁻⁶.",
+            "step": "Le couple divisé par le moment d’inertie donne 0,817 rad/s à chaque seconde, soit 0,130 tour par seconde. De 3 à 0,842, il faut 16,59 s."
+          },
+          "nod": {
+            "title": "Un peu trop lente : elle hoche jusqu’à 23°",
+            "setting": "98 % de la rotation nécessaire, sans frottement, lâchée à 0,1° de la verticale.",
+            "reads": "Exercice de Fowler : une toupie verticale trop lente s’écarte, revient, et ainsi de suite. Le plus grand angle est donné par cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Vérifie la simulation à forte inclinaison : juste sous le seuil, une assiette sans frottement ne tombe pas, elle ne fait que hocher. Écart admis : 1 ‰, car elle part ici de 0,1°."
+          },
+          "round": {
+            "title": "Un tour de l’axe : environ 2 s",
+            "setting": "Un gyroscope de 5 cm de rayon, son centre de gravité à 5 cm au-dessus de la pointe, 20 tours par seconde, sans frottement.",
+            "reads": "OpenStax, exemple 11.10 : le disque de 5,0 cm de rayon à 20 tours par seconde met 2,0 s pour un tour.",
+            "why": "Vérifie à quelle vitesse l’axe tourne en rond. La formule du livre vaut si ce mouvement est bien plus lent que la rotation ; pour un gyroscope presque vertical, la page donne 1,88 s. D’où l’écart admis de 7 %."
+          },
+          "hangs": {
+            "title": "Une assiette suspendue oscille : 0,90 s",
+            "setting": "L’assiette de cette page sans rotation, le centre de gravité à 2 cm sous la pointe.",
+            "reads": "OpenStax, 15.4 : un corps dont le centre de gravité pend à la distance l sous le pivot oscille avec T = 2π√(I/(m·g·l)).",
+            "why": "Vérifie l’autre côté du seuil : si le centre de gravité pend, l’assiette revient au lieu de basculer. Écart admis : 10⁻⁹.",
+            "step": "Par kilogramme, le moment d’inertie est 0,0036 + 0,02² = 0,0040 m². D’où T = 0,897 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinningplate_least": "vitesse de rotation nécessaire",
+        "spinningplate_C": "moment d’inertie autour de l’axe, par kilogramme",
+        "spinningplate_A": "moment d’inertie en travers de l’axe autour de la pointe, par kilogramme",
+        "spinningplate_g": "accélération de la chute libre",
+        "spinningplate_h": "hauteur du centre de gravité au-dessus de la pointe",
+        "spinningplate_omega": "vitesse de rotation",
+        "spinningplate_f": "tours par seconde nécessaires",
+        "spinningplate_t": "temps jusqu’à la rotation nécessaire",
+        "spinningplate_alpha": "vitesse de rotation que le frottement prend à chaque seconde",
+        "spinningplate_mu": "coefficient de frottement",
+        "spinningplate_a": "rayon de la pointe de la baguette",
+        "spinningplate_theta": "plus grande inclinaison",
+        "spinningplate_T": "durée d’un tour de l’axe",
+        "spinningplate_swing": "durée d’une oscillation",
+        "spinningplate_l": "profondeur du centre de gravité sous la pointe"
+      }
+    }
+  }
+}

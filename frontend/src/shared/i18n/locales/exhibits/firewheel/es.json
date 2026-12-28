@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "firewheel": {
+      "at": {
+        "wheel": "Una vara de madera gira sobre un perno en su centro. En cada extremo hay un pequeño cohete que sopla de través, los dos en el mismo sentido de giro. Así es una rueda de fuego sencilla, aquí como modelo de cálculo y no como instrucciones de construcción.",
+        "watch": "Los cohetes empujan todo el tiempo con la misma fuerza. Sin embargo, la rueda solo se acelera de forma apreciable en los primeros segundos. ¿Qué la detiene?"
+      },
+      "view_wheel": "La rueda de fuego de frente: una vara con dos cohetes, sus chispas y estelas de luz",
+      "view_run": "Las vueltas por segundo desde el encendido",
+      "view_balance": "El momento de uno y de dos cohetes frente al del aire y el rozamiento, para cada velocidad de giro",
+      "scene": {
+        "turns": "{{turns}} vueltas/s",
+        "rim": "borde {{speed}} km/h"
+      },
+      "chart": {
+        "time": "tiempo tras el encendido, s",
+        "turns": "vueltas por segundo",
+        "caption": "Todo el recorrido; el punto es este instante. Sombreado, el tiempo en que arden los cohetes. A trazos, si la rueda se acerca: la velocidad a la que el aire y el rozamiento la retienen."
+      },
+      "balance": {
+        "torque": "momento, mN·m",
+        "one": "un cohete",
+        "two": "dos cohetes",
+        "against": "aire y rozamiento",
+        "caption": "Horizontal, el momento de los cohetes, igual a cualquier velocidad. Creciente, el del aire y el rozamiento. Donde se cruzan las líneas, la rueda ya no se acelera."
+      },
+      "play": {
+        "title": "Encender y mirar",
+        "hint": "Haga que falle un cohete o quite el aire. Cada ajuste vale para todo el recorrido desde el encendido.",
+        "caption": "En amarillo, la estela de luz que un cohete traza en una vigésima de segundo: a 10 vueltas por segundo, dos estelas se cierran en un anillo. El dibujo gira {{slower}} veces más despacio que la rueda, y como mucho una vez por segundo. El tamaño y las chispas no están a escala.",
+        "second": "El segundo cohete arde",
+        "second_hint": "Apagado, va a bordo sin encender",
+        "air": "Aire",
+        "air_hint": "Apagado, la rueda gira en el vacío",
+        "thrust_n": "Empuje de un cohete",
+        "thrust_n_hint": "Más empuje requiere aquí también más pólvora",
+        "burn_s": "Tiempo de combustión",
+        "burn_s_hint": "Tanto tiempo empujan los cohetes, siempre igual",
+        "radius_m": "Distancia del perno a un cohete",
+        "radius_m_hint": "La mitad de la longitud de la vara",
+        "bar_mm": "Grosor de la vara",
+        "bar_mm_hint": "Con 0, la vara no tiene ni peso ni resistencia al aire",
+        "friction_mnm": "Rozamiento en el perno",
+        "friction_mnm_hint": "Igual a cualquier velocidad",
+        "push": "Impulso de los cohetes",
+        "drag": "Freno del aire",
+        "pin": "Freno del rozamiento",
+        "top": "Velocidad máxima",
+        "out": "Al apagarse los cohetes",
+        "work": "Potencia de los cohetes entonces",
+        "powder": "Pólvora en un cohete",
+        "status": {
+          "ready": "Los cohetes acaban de encenderse; la rueda aún está parada.",
+          "stuck": "A los {{time}} s: la rueda está parada. El empuje no vence el rozamiento en el perno.",
+          "stuck_out": "Los cohetes se han apagado y la rueda no llegó a girar: el rozamiento en el perno era demasiado grande.",
+          "faster": "A los {{time}} s: {{turns}} vueltas por segundo, {{speed}} km/h en el borde. La rueda se acelera.",
+          "held": "A los {{time}} s: {{turns}} vueltas por segundo, {{speed}} km/h en el borde. El aire y el rozamiento frenan ya casi tanto como empujan los cohetes.",
+          "held_air": "A los {{time}} s: {{turns}} vueltas por segundo, {{speed}} km/h en el borde. El aire frena ya casi tanto como empujan los cohetes.",
+          "airless": "A los {{time}} s: {{turns}} vueltas por segundo, {{speed}} km/h en el borde. No hay aire que la frene; la rueda se acelera mientras arden los cohetes.",
+          "slower": "A los {{time}} s: {{turns}} vueltas por segundo, {{speed}} km/h en el borde. Los cohetes se han apagado y la rueda se frena.",
+          "free": "A los {{time}} s: {{turns}} vueltas por segundo, {{speed}} km/h en el borde. Los cohetes se han apagado y nada frena la rueda.",
+          "stands": "A los {{time}} s, la rueda vuelve a estar parada."
+        }
+      },
+      "model": {
+        "push": "Un cohete expulsa gas hacia atrás y por eso es empujado hacia delante. En el extremo de la vara, ese empuje actúa como un momento: empuje por distancia al perno. Dos cohetes de 0,3 N cada uno a 30 cm dan juntos 0,18 N·m, es decir, 180 mN·m.",
+        "balance": "Lo que el rozamiento y el aire dejan del momento de los cohetes acelera la rueda. El momento de inercia I disminuye mientras arde la pólvora.",
+        "air": "La resistencia del aire crece con el cuadrado de la velocidad. Los dos cohetes están en el borde; en la vara, cada trozo va a una velocidad distinta. La suma de todos los trozos da la segunda parte, con el cuarto.",
+        "bar": "Aquí, unas tres cuartas partes del momento del aire corresponden a la vara de 10 mm de grosor. Si no tuviera ni resistencia al aire ni peso, la rueda llegaría a 21,6 vueltas por segundo.",
+        "gas": "El gas sale de un cohete que ya se mueve con el borde, y se lleva consigo ese impulso. Por eso en la ecuación solo figura el empuje, igual a cualquier velocidad.",
+        "vacuum": "Sin aire ni rozamiento, y con una vara sin peso, el borde alcanza la velocidad de un cohete que vuela en línea recta. Es la ecuación del cohete."
+      },
+      "computed": {
+        "solved": "Como el empuje y el rozamiento no cambian, la ecuación se resuelve exactamente, sin pasos de tiempo. En lugar del tiempo se cuenta s: cada trocito de tiempo dividido por el momento de inercia en ese instante.",
+        "course": "Así se acelera la rueda mientras arden los cohetes y hay aire. Después frenan solo el aire y el rozamiento; también para eso hay una fórmula, con el arcotangente.",
+        "figures": "No se encontró ninguna medición de los cohetes de una rueda de fuego. Por eso se usan los valores de un motor de cohete de modelismo probado, de pólvora negra: un impulso de 8,82 N·s con 10,8 g de pólvora, es decir, gas a 817 m/s; un casquillo de 9,4 g y 18 mm de diámetro. Son elección nuestra el empuje de 0,3 N, los 8 s de combustión, la vara de madera, el rozamiento y el coeficiente de resistencia 1,15 para la vara y los cohetes. Con dos motores así (4,74 N, 1,86 s), esta rueda llegaría en el modelo a 44 vueltas por segundo.",
+        "left_out": "No se tiene en cuenta que un empuje real varía, que los cohetes vuelan por un aire que ya han arrastrado, que la resistencia aumenta mucho cerca de la velocidad del sonido ni cómo tira del perno un solo cohete. El modelo tampoco dice si la vara y los cohetes aguantan."
+      },
+      "sweet": {
+        "answer": "Tan rápido como haga falta para que el aire frene tanto como empujan los cohetes. Su empuje es igual a cualquier velocidad, pero la resistencia del aire crece con el cuadrado de la velocidad. Así, esta rueda llega a 10,9 vueltas por segundo, 74 km/h en el borde. Ya a los 2 s tiene más de nueve décimas partes de esa velocidad. En este modelo, una rueda más pesada solo tardaría más en llegar, siempre que los cohetes ardan lo suficiente.",
+        "top": "A la velocidad máxima, ambos lados son iguales. La masa de la rueda no aparece. Pero el rozamiento del perno es aquí un valor fijo; con una rueda más pesada sería en realidad mayor, y la velocidad algo menor.",
+        "half": "Si solo arde un cohete, el momento es la mitad, pero la velocidad no: quedan 7,6 vueltas por segundo, algo más de dos tercios. A la inversa, el doble de velocidad requiere unas cuatro veces más empuje.",
+        "size": "Una rueda el doble de grande, con los mismos cohetes y una vara igual de gruesa, solo llega a 4,1 vueltas por segundo y a 56 km/h en el borde, porque hay más vara expuesta al viento. La mayor rueda de fuego medía 32 m, según Guinness; en 2011 dio cuatro vueltas en Malta.",
+        "work": "Una vez alcanzada la velocidad máxima, toda la potencia que los cohetes dan a la rueda, aquí 12 W, va al aire y al rozamiento. Sin aire, al apagarse los cohetes la rueda iría a 84 vueltas por segundo, 570 km/h en el borde.",
+        "to_sprinkler": "En un aspersor, el agua viene del centro, y su impulso se debilita cuanto más rápido gira. La rueda de fuego lleva su pólvora en el borde:",
+        "to_rocketequation": "El mismo cálculo para un cohete que vuela en línea recta:",
+        "to_fireworks": "Otro fuego artificial al que da forma el aire:"
+      },
+      "symbols": {
+        "I": "momento de inercia de la rueda en este instante",
+        "omega": "velocidad angular de la rueda",
+        "t": "tiempo tras el encendido",
+        "n": "número de cohetes encendidos",
+        "F": "empuje de un cohete",
+        "R": "distancia de los cohetes al perno",
+        "MZ": "momento del rozamiento en el perno",
+        "k": "freno del aire: su momento dividido por ω²",
+        "rho": "densidad del aire",
+        "C": "coeficiente de resistencia de la vara y los cohetes",
+        "A": "área frontal de un cohete",
+        "d": "grosor de la vara",
+        "v": "velocidad del borde",
+        "u": "velocidad del gas, vista desde el cohete",
+        "m0": "masa de un cohete con la pólvora",
+        "m1": "masa de un cohete ya quemado",
+        "omegamax": "velocidad angular máxima",
+        "s": "tiempo dividido por el momento de inercia",
+        "q": "gas que expulsa un cohete por segundo",
+        "I0": "momento de inercia en el encendido"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firewheel_n": "número de cohetes encendidos",
+        "firewheel_F": "empuje de un cohete",
+        "firewheel_R": "distancia de los cohetes al perno",
+        "firewheel_C": "coeficiente de resistencia de la vara y los cohetes",
+        "firewheel_A": "área frontal de un cohete",
+        "firewheel_rho": "densidad del aire",
+        "firewheel_u": "velocidad del gas, vista desde el cohete",
+        "firewheel_m0": "masa de un cohete con la pólvora",
+        "firewheel_m1": "masa de un cohete ya quemado",
+        "firewheel_d": "grosor de la vara",
+        "firewheel_v": "velocidad del borde",
+        "firewheel_MZ": "momento del rozamiento en el perno",
+        "firewheel_M": "momento de los cohetes",
+        "firewheel_q": "relación entre las velocidades de giro máximas",
+        "firewheel_omega1": "velocidad angular máxima con un cohete",
+        "firewheel_omega2": "velocidad angular máxima con dos cohetes",
+        "firewheel_omega": "velocidad angular al apagarse los cohetes",
+        "firewheel_t": "tiempo desde el encendido hasta la parada",
+        "firewheel_tB": "tiempo de combustión"
+      },
+      "cases": {
+        "firewheel": {
+          "torque": {
+            "title": "El momento de dos motores de cohete",
+            "setting": "Dos motores de 4,74 N cada uno, a 30 cm del perno; vara sin peso ni resistencia al aire, sin rozamiento.",
+            "reads": "El momento es el empuje por la distancia, una vez por cada cohete.",
+            "why": "Comprueba el impulso de la rueda. El empuje es el de un motor de cohete de modelismo probado."
+          },
+          "air": {
+            "title": "Retenido por el aire: 164 m/s",
+            "setting": "Los mismos dos motores en la misma vara, en aire de 1,2 kg/m³.",
+            "reads": "A la velocidad máxima, la resistencia de cada cohete es igual a su empuje.",
+            "why": "Comprueba la respuesta de esta página con la fórmula conocida de la resistencia del aire. La distancia al perno desaparece."
+          },
+          "vacuum": {
+            "title": "Sin aire: la ecuación del cohete",
+            "setting": "Los mismos dos motores, sin aire ni rozamiento; se compara la velocidad del borde al apagarse.",
+            "reads": "El borde alcanza la velocidad del cohete en vuelo libre: velocidad del gas por el logaritmo de la relación de masas.",
+            "why": "Comprueba que la rueda se aligera mientras arde la pólvora. El empuje por el tiempo está algo redondeado en la hoja de ensayo; por eso se admite un 0,1 %."
+          },
+          "one": {
+            "title": "Un cohete en vez de dos: el 71 % de la velocidad",
+            "setting": "La rueda de la página, sin rozamiento; solo arde un cohete.",
+            "reads": "La relación entre las velocidades máximas es la raíz de la relación entre los momentos.",
+            "why": "Comprueba que la mitad de impulso no significa la mitad de velocidad.",
+            "step": "El momento del aire es k·ω². La rueda queda retenida donde iguala al de los cohetes; si este se reduce a la mitad, también ω², y ω baja a 1/√2."
+          },
+          "bar": {
+            "title": "La vara también frena: la mitad de velocidad",
+            "setting": "Una rueda sin rozamiento, con vara de 10 mm de grosor y 30,5 cm de distancia; comparada con la misma rueda sin la resistencia de la vara.",
+            "reads": "Un cuarto del área de media vara cuenta como si estuviera en el borde.",
+            "why": "Comprueba cómo se suma la resistencia del aire a lo largo de la vara.",
+            "step": "Un trozo a la distancia r frena con r² y su brazo de palanca es r: en total r³. Sumado de 0 a R da R⁴/4. La distancia está elegida para que esta parte sea tres veces la de un cohete: cuatro veces más freno, la mitad de velocidad."
+          },
+          "coast": {
+            "title": "Hasta la parada: 71 s",
+            "setting": "Dos motores de 4,74 N y 1,86 s, sin aire, 50 mN·m de rozamiento; vara sin peso.",
+            "reads": "Al tiempo de combustión se suma el tiempo en que el rozamiento quita todo el momento angular.",
+            "why": "Comprueba la fase final: el momento de fuerza indica lo rápido que cambia el momento angular.",
+            "step": "Durante la combustión, el rozamiento quita una parte fija del impulso, 0,05 de 2,844 N·m; en esa parte se reduce la velocidad de la ecuación del cohete. Después, el momento angular baja 0,05 N·m·s cada segundo."
+          }
+        }
+      }
+    }
+  }
+}

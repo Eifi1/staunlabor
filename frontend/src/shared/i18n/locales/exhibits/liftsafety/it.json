@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "liftsafety": {
+      "at": {
+        "rope": "Una cabina d’ascensore è appesa in un vano aperto. Lei taglia la fune e la cabina cade. In alto gira con lei una piccola ruota, il limitatore di velocità. Se va troppo veloce, blocca la sua fune sottile.",
+        "wedge": "Alla fune sottile sono appesi due cunei, accanto alle guide. Restano indietro mentre la cabina continua a cadere, e si incastrano tra cabina e guida. L’immagine grande ne mostra uno da vicino. Lo renda più ripido finché non tiene più.",
+        "real": "Un vero ascensore è appeso a più funi; secondo Wikipedia ognuna regge da sola il carico pieno e un quarto in più. Qui si rompono tutte insieme, e nemmeno il contrappeso conta più."
+      },
+      "view_scene": "Vano d’ascensore aperto con la cabina alla fune o in caduta; accanto, da vicino, un cuneo tra guida e cabina",
+      "view_chart": "Velocità della cabina secondo il tratto caduto",
+      "view_trick": "Quanto più forte preme un cuneo di quanto è trattenuto, secondo il suo angolo",
+      "chart": {
+        "up": "velocità (m/s)",
+        "across": "tratto caduto (cm)",
+        "caption": "Tutta la caduta, il punto è la cabina. Nella fascia colorata deve fermarsi, secondo la norma della California, una cabina a pieno carico; per una più leggera non vale."
+      },
+      "trick": {
+        "up": "preme tante volte più di quanto è trattenuto",
+        "across": "angolo del cuneo",
+        "holds": "si tiene da solo",
+        "caption": "Per un attrito di 0,2. A destra del limite il cuneo preme solo finché lo trattiene la fune del limitatore; più è vicino al limite, più preme. A sinistra non ha più bisogno della fune."
+      },
+      "play": {
+        "title": "Tagliare la fune",
+        "hint": "«Taglia» fa cadere la cabina, al rallentatore. Poi renda il cuneo più ripido o l’attrito più piccolo, e tagli di nuovo.",
+        "cut": "Taglia",
+        "caption": "A sinistra il vano, in scala in altezza; tratteggiato il pavimento della cabina all’inizio. A destra, da vicino, un cuneo (colorato) tra guida e cabina: il suo angolo è vero, i segni sulla guida scorrono più lenti che in realtà. A destra della guida il pattino opposto.",
+        "places": {
+          "start": "Come all’inizio",
+          "steep": "Cuneo ripido",
+          "oily": "Guida unta",
+          "empty": "Cabina vuota"
+        },
+        "angle_deg": "Angolo del cuneo",
+        "angle_deg_hint": "più è piccolo, più il cuneo è sottile",
+        "mu": "Attrito sulla guida",
+        "mu_hint": "coefficiente d’attrito; su un banco di prova si è misurato 0,198 per un materiale da freno",
+        "spring_kn": "Forza della molla",
+        "spring_kn_hint": "al massimo preme così un cuneo contro la guida",
+        "load_kg": "Carico",
+        "load_kg_hint": "persone e bagagli; la cabina vuota pesa 1000 kg",
+        "trip_m_s": "Il limitatore scatta a",
+        "trip_m_s_hint": "in California al massimo 1,42 m/s per un ascensore che viaggia a 1 m/s",
+        "grip": "Il cuneo si tiene da solo fino a",
+        "press": "Forza per cuneo",
+        "brake": "Forza frenante",
+        "weight": "Peso della cabina",
+        "felt": "Spinta del pavimento, volte il Suo peso",
+        "drop": "Caduta fino allo scatto del limitatore",
+        "slide": "Tratto dalla presa in poi",
+        "least": "Norma, almeno",
+        "most": "Norma, al massimo",
+        "status": {
+          "ready": "La fune tiene. Se si rompe, il limitatore scatta dopo {{drop}} cm di caduta.",
+          "falling": "{{cm}} cm, {{v}} m/s: la cabina cade libera.",
+          "tripped": "{{cm}} cm, {{v}} m/s: il limitatore ha bloccato la sua fune. I cunei restano indietro e si avvicinano alla guida.",
+          "biting": "{{cm}} cm, {{v}} m/s: i cunei toccano la guida e caricano la molla.",
+          "braking": "{{cm}} cm, {{v}} m/s: il freno agisce al massimo. Il pavimento spinge con {{felt}} volte il peso.",
+          "failing": "{{cm}} cm, {{v}} m/s: i cunei sfregano, ma non abbastanza forte.",
+          "stopped": "Dopo {{cm}} cm e {{s}} s la cabina è ferma. Il cuneo si tiene da solo.",
+          "stopped_helped": "Dopo {{cm}} cm e {{s}} s la cabina è ferma. Da solo il cuneo non terrebbe, è troppo ripido: lo trattiene la fune del limitatore.",
+          "bottom_slip": "In fondo, all’ammortizzatore, a {{v}} m/s. Il cuneo è troppo ripido per questo attrito: il piano inclinato lo respinge, e preme troppo poco.",
+          "bottom_weak": "In fondo, all’ammortizzatore, a {{v}} m/s. I cunei premono quanto la molla permette, e qui non basta."
+        }
+      },
+      "model": {
+        "intro": "Nel modello tutte le funi si rompono nello stesso istante e la cabina, ferma, cade libera. Il limitatore scatta appena va troppo veloce. Non bada alla fune, solo alla velocità.",
+        "drop": "Di tanto è caduta la cabina quando raggiunge la velocità v. A 1,42 m/s sono 10,3 cm.",
+        "wedge": "Ora il limitatore trattiene la sua fune, e con essa i cunei. La cabina cade accanto a loro e il suo piano inclinato li spinge contro la guida. Lì sul cuneo agiscono due forze: l’attrito della guida lo tira più dentro, il piano inclinato lo respinge. Entrambe crescono con la pressione. Perciò non decide la forza, ma l’angolo.",
+        "bind": "Se il cuneo è abbastanza sottile, vince l’attrito: si infila da solo e resta lì. Con un coefficiente di 0,2 vale fino a 11,3°.",
+        "steep": "Se è più ripido, preme solo quanto la fune del limitatore riesce a trattenerlo. A 15°, da 250 N di trazione si ottengono 3,7 kN di pressione, circa un decimo della forza della molla.",
+        "spring": "Un cuneo che si infila da solo premerebbe sempre di più e fermerebbe la cabina di colpo. Perciò poggia su una molla: questa limita la pressione, e i cunei strisciano lungo la guida finché la cabina è ferma.",
+        "brake": "Sfregano quattro facce: i due cunei e i due pattini opposti.",
+        "slowing": "Tanta velocità perde la cabina ogni secondo. Se la forza frenante è minore del peso, accelera nonostante il freno.",
+        "numbers": "Con i valori dell’inizio: dopo 12,7 cm i cunei toccano la guida, dopo 36,6 cm e 0,45 s la cabina è ferma. Contro il suo peso di 17,7 kN agiscono 28 kN di forza frenante; il pavimento spinge con 1,6 volte il peso. Lo stesso freno è più duro con una cabina vuota: lì sono 2,9 volte.",
+        "rule": "Dal contatto in poi la cabina striscia per 23,9 cm. La norma della California chiede, per questa velocità e a pieno carico, tra 10,3 e 55,0 cm. Meno sarebbe troppo brusco: il tratto più corto corrisponde a una frenata pari all’accelerazione di gravità.",
+        "otis": "Elisha Otis mostrò il suo ascensore di sicurezza a New York nel 1854. Nel suo brevetto del 1861 delle molle spingono due nottolini nelle cremagliere appena la fune non tira più. Questo risponde alla fune rotta, non alla velocità, e trattiene su un dente, senza strisciare."
+      },
+      "computed": {
+        "closed": "Nessun passo di tempo: la caduta ha tre tratti, e per ognuno la posizione è nota in forma chiusa. Prima la caduta libera, poi l’ingresso dei cunei, infine una frenata uniforme.",
+        "going_in": "Mentre il cuneo carica la molla, la forza frenante cresce uniformemente con il tratto percorso. È l’equazione di un’oscillazione; ne serve solo il primo pezzo.",
+        "chosen": "Sono scelti, non misurati: 3 mm d’aria tra cuneo e guida, 2 mm di corsa della molla, 250 N di trazione della fune del limitatore su ogni cuneo e la forza della molla. La cabina è quella della pagina sul contrappeso: 1000 kg vuota, 800 kg di carico. Il vano finisce dopo 3 m.",
+        "left_out": "Trascurati: le funi che ancora tengono e il contrappeso; il fatto che l’attrito cambi con velocità, calore e olio e che per staccarsi serva più forza che per strisciare; i rulli dietro il cuneo, che sfregano un po’ anch’essi e abbassano l’angolo limite; ciò che l’ammortizzatore in fondo ancora assorbe."
+      },
+      "sweet": {
+        "answer": "Se si rompono tutte le funi, la cabina di questa pagina cade di 10,3 cm finché scatta il limitatore, ed è ferma dopo 36,6 cm. La trattengono due cunei che la sua stessa caduta tira tra cabina e guida.",
+        "why": "Il trucco è l’angolo piccolo. Più il cuneo preme, più l’attrito lo tira dentro, e più preme. Nessuno deve spingerlo, né motore né corrente. La fune sottile del limitatore lo porta solo fino alla guida.",
+        "limit": "Perché non ancora più sottile? Un cuneo di 3° tocca la guida solo 5,7 cm dopo lo scatto del limitatore, uno di 7° già dopo 2,4 cm. Ma più ripido è delicato: se l’attrito scende a 0,1, il limite è a 5,7°, e il cuneo di 7° non si tiene più da solo.",
+        "governor": "Come un regolatore sente la velocità lo mostra il suo antenato sulla macchina a vapore:",
+        "liftweight": "Lo stesso ascensore, finché le funi tengono:",
+        "climbingrope": "Anche qui qualcosa che cede arresta una caduta:"
+      },
+      "symbols": {
+        "alpha": "angolo del cuneo",
+        "mu": "coefficiente d’attrito tra cuneo e guida",
+        "N": "forza con cui un cuneo preme sulla guida",
+        "Z": "trazione della fune del limitatore su un cuneo",
+        "F": "forza frenante a molla del tutto carica",
+        "a": "decelerazione della cabina",
+        "m": "massa della cabina con il carico",
+        "g": "accelerazione di gravità, 9,81",
+        "h": "caduta fino allo scatto del limitatore",
+        "v": "velocità a cui scatta il limitatore",
+        "x": "tratto percorso dalla cabina dal contatto",
+        "s": "tratto in cui il cuneo carica la molla"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liftsafety_v": "velocità a cui scatta il limitatore",
+        "liftsafety_g": "accelerazione di gravità, 9,81",
+        "liftsafety_mu": "coefficiente d’attrito tra cuneo e guida",
+        "liftsafety_N": "forza con cui un cuneo preme sulla guida",
+        "liftsafety_h": "caduta fino allo scatto del limitatore",
+        "liftsafety_Z": "trazione della fune del limitatore su un cuneo",
+        "liftsafety_alpha": "angolo del cuneo",
+        "liftsafety_m": "massa della cabina con il carico",
+        "liftsafety_F": "forza frenante a molla del tutto carica",
+        "liftsafety_s": "tratto in cui il cuneo carica la molla",
+        "liftsafety_alpha0": "angolo massimo a cui il cuneo si tiene da solo",
+        "liftsafety_V": "velocità di scatto del limitatore in piedi al minuto",
+        "liftsafety_S": "spazio di arresto massimo ammesso, in piedi",
+        "liftsafety_S1": "spazio di arresto minimo ammesso, in piedi",
+        "liftsafety_H": "tratto intero dalla rottura all’arresto",
+        "liftsafety_r": "tratto a piena forza frenante"
+      },
+      "cases": {
+        "liftsafety": {
+          "drop": {
+            "title": "La caduta fino allo scatto del limitatore: 10,3 cm",
+            "setting": "I valori dell’inizio: il limitatore scatta a 1,42 m/s.",
+            "reads": "OpenStax: in caduta libera il quadrato della velocità cresce di 2g per il tratto. Norma della California: per un ascensore da 200 piedi al minuto il limitatore scatta al più tardi a 280.",
+            "why": "Verifica la prima parte della caduta. Ammessi 10⁻⁹."
+          },
+          "bind": {
+            "title": "Fino a 11,3° il cuneo si tiene da solo",
+            "setting": "Il coefficiente d’attrito dell’inizio, 0,2.",
+            "reads": "Wikipedia: un cuneo si blocca quando il suo angolo è minore dell’arcotangente del coefficiente d’attrito. Un brevetto per un freno d’ascensore descrive come l’attrito tiri il cuneo più dentro.",
+            "why": "Verifica l’angolo limite. Ammessi 10⁻⁹."
+          },
+          "steep": {
+            "title": "Il cuneo ripido preme solo con 3,7 kN",
+            "setting": "Un cuneo di 15° con un coefficiente di 0,2; la fune del limitatore lo tira con 0,25 kN.",
+            "reads": "Wikipedia: un cuneo si blocca solo sotto l’arcotangente del coefficiente d’attrito; 15° è sopra.",
+            "why": "Verifica che cosa resta della pressione senza autobloccaggio. Ammessi 10⁻⁹.",
+            "step": "Lungo la guida tre forze sul cuneo si equilibrano: trazione Z e attrito μN verso l’interno, il piano inclinato con N·tan α verso l’esterno. Quindi N·tan α = μN + Z, e N = 0,25/(tan 15° − 0,2) = 3,68 kN."
+          },
+          "longest": {
+            "title": "Lo spazio di arresto massimo ammesso: 1,72 m",
+            "setting": "Il limitatore scatta a 3,175 m/s, cioè 625 piedi al minuto.",
+            "reads": "Tabella della norma della California: al massimo 5 piedi e 8 pollici, cioè 1,727 m. Riporta anche la formula.",
+            "why": "Verifica il limite superiore del grafico con la tabella stampata. È arrotondata a pollici interi; ammesso il 2%."
+          },
+          "shortest": {
+            "title": "Lo spazio di arresto minimo ammesso: 0,51 m",
+            "setting": "Il limitatore scatta a 3,175 m/s, cioè 625 piedi al minuto.",
+            "reads": "La stessa tabella: almeno 1 piede e 8 pollici, cioè 0,508 m.",
+            "why": "Verifica il limite inferiore del grafico. La tabella è arrotondata a pollici interi; ammesso il 2%."
+          },
+          "energy": {
+            "title": "L’intero tratto dall’energia: 36,6 cm",
+            "setting": "I valori dell’inizio: 1800 kg, un cuneo di 7°, 28 kN di forza frenante.",
+            "reads": "Norma della California: a freno del tutto azionato la forza è abbastanza uniforme. OpenStax: la caduta libera precedente.",
+            "why": "Verifica insieme i tre tratti della caduta, senza usare il tempo. Ammessi 10⁻⁹.",
+            "step": "Ciò che la gravità fornisce su tutto il tratto H lo dissipa il freno: mentre la molla si carica agisce in media metà della forza, poi tutta. Fino a molla carica sono 14,35 cm; a piena forza ne seguono 22,28 cm, in tutto 36,63 cm."
+          }
+        }
+      }
+    }
+  }
+}

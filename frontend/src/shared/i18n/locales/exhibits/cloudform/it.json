@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cloudform": {
+      "at": {
+        "see": "Sopra dei campi e un lago salgono bolle d’aria calda, che si raffreddano salendo. All’inizio sono invisibili, nel disegno arancioni. Dove compare il bianco, il loro vapore acqueo è diventato una nuvola di goccioline.",
+        "set": "Impostate quanto è calda l’aria al suolo e dove sta il suo punto di rugiada, poi fate salire le bolle. Il punto di rugiada è la temperatura alla quale l’aria riesce appena a trattenere il suo vapore: più l’aria è umida, più è alto. Poi rendete più umida l’aria sopra il lago."
+      },
+      "view_sky": "Campi e un lago, con bolle d’aria che salgono e diventano nuvole all’altezza della loro base",
+      "view_chart": "Grafico: temperatura e punto di rugiada della bolla secondo l’altezza; dove le linee si incontrano comincia la nuvola",
+      "scene": {
+        "fields": "Campi",
+        "lake": "Lago",
+        "base": "Base {{height}}"
+      },
+      "chart": {
+        "temp": "Temperatura",
+        "dew": "Punto di rugiada",
+        "lake": "Lago",
+        "axis": "°C, verso l’alto l’altezza"
+      },
+      "play": {
+        "title": "Fate crescere le nuvole",
+        "hint": "Avviate la salita e guardate dove cominciano le nuvole. Poi cambiate l’aria al suolo.",
+        "caption": "Le linee tratteggiate mostrano dove cominciano le nuvole. Le altezze sono in scala, la larghezza e la forma delle nuvole no. Tutto scorre accelerato.",
+        "chart_caption": "Una bolla dai campi: la sua temperatura scende più in fretta del suo punto di rugiada. Dove i due si incontrano comincia la nuvola, e più in alto la bolla si raffredda più lentamente. Se l’aria sopra il lago è più umida, si aggiungono le sue linee.",
+        "humid": "Aria afosa",
+        "dry": "Aria secca",
+        "temp": "Temperatura al suolo",
+        "dew": "Punto di rugiada al suolo",
+        "dew_hint": "Non sta mai sopra la temperatura. Se sono uguali, l’aria è satura.",
+        "lake": "Punto di rugiada sopra il lago, più alto di",
+        "lake_hint": "L’aria sopra il lago è calda come sopra i campi, ma più umida. Non va oltre la saturazione.",
+        "height": "Altezza delle bolle",
+        "height_hint": "Fin qui sono salite le bolle; nella nuvola è la sua cima. Fin dove arrivano le bolle vere, il modello non lo dice.",
+        "status": {
+          "fog": "L’aria sopra i campi è satura già al suolo: la nuvola vi poggia, come nebbia.",
+          "clear": "A {{height}} m di altezza la bolla dai campi è a {{temp}} °C, il suo punto di rugiada a {{dew}} °C. È ancora invisibile.",
+          "cloud": "A {{height}} m di altezza la bolla dai campi è a {{temp}} °C. La sua nuvola comincia a {{base}} m di altezza."
+        },
+        "tiles": {
+          "base": "Base sopra i campi",
+          "rule": "Secondo la regola pratica",
+          "base_c": "Temperatura alla base",
+          "lower": "Più bassa sopra il lago di",
+          "spread": "Temperatura meno punto di rugiada",
+          "humidity": "Umidità al suolo"
+        }
+      },
+      "model": {
+        "intro": "Salendo, l’aria si trova a pressione minore. Si espande e si raffredda, anche se nessuno le toglie calore.",
+        "lapse": "Sono 9,8 °C per ogni chilometro, finché l’aria resta limpida. Una bolla che parte a 25 °C, a 1000 m di altezza ne ha 15,2 °C.",
+        "dew": "La bolla porta con sé il suo vapore acqueo. Anche questo si distribuisce in più spazio, perciò scende pure il punto di rugiada, ma solo di circa 1,8 °C al chilometro. La temperatura lo raggiunge.",
+        "meet": "La nuvola comincia dove l’aria riesce appena a trattenere il vapore che porta. A sinistra c’è la pressione massima che il vapore può avere alla temperatura della base, a destra quella che gli resta dopo la salita. Con 25 °C e un punto di rugiada di 15 °C succede a 1255 m di altezza, a 12,7 °C.",
+        "above": "Nella nuvola il vapore diventa goccioline e cede calore. Perciò lì la bolla si raffredda più lentamente; nel grafico si vede la piega. Come si calcola sta qui:"
+      },
+      "computed": {
+        "intro": "Il modello conosce solo l’aria al suolo: la sua temperatura e il suo punto di rugiada. Da questi trova la base dimezzando più volte il tratto tra 0 e 5000 m. Si conta dal suolo, a qualunque altitudine si trovi.",
+        "magnus": "È la pressione massima che il vapore acqueo può avere a una temperatura, secondo la formula di Magnus: 1702 Pa a 15 °C, 3162 Pa a 25 °C. L’aria calda trattiene molto più vapore di quella fredda.",
+        "cloud": "Sopra la base la temperatura si calcola a passi di al massimo 50 m, con il metodo di Runge e Kutta e con la pressione dell’aria sopra un suolo a livello del mare.",
+        "top": "Dove finisce in alto una nuvola, il modello non lo dice. Dovrebbe sapere quanto è calda l’aria intorno. Perciò in questa pagina decidete voi fin dove salgono le bolle. Le nuvole vere finiscono ad altezze molto diverse.",
+        "left_out": "È tralasciato anche che le bolle si mescolano con l’aria intorno. L’aria vera diventa leggermente sovrasatura prima della nuvola, il che fa circa 10 m. E l’aria umida richiede un po’ più calore di quella secca: così la base iniziale di questa pagina starebbe più in alto di circa l’1 %."
+      },
+      "sweet": {
+        "answer": "Una nuvola è piatta sotto perché le sue bolle partono quasi uguali. Aria ugualmente calda e ugualmente umida raggiunge ovunque il suo punto di rugiada alla stessa altezza, e più in basso resta invisibile. Le piccole differenze si vedono subito: se il punto di rugiada al suolo è 16 invece di 15 °C, nel modello, a 25 °C, la base sta 124 m più in basso.",
+        "rule": "Ecco come calcolare l’altezza a mente: temperatura meno punto di rugiada, per 125 m. Infatti a ogni chilometro la temperatura si avvicina di circa 8 °C al punto di rugiada. Una differenza di 10 °C dà 1250 m. Nel campo dei cursori la regola si scosta dal modello al massimo del 2,2 %.",
+        "measured": "E le nuvole vere? Alcuni ricercatori hanno confrontato circa 400 altezze di nuvole misurate negli USA con questi calcoli. Calcolata con l’aria proprio al suolo, la base risultava sempre troppo bassa, con un errore medio di circa 260 m. Con l’aria media dei 100 hPa più bassi, circa un chilometro, era di circa 45 m. Questo fa pensare che le bolle portino aria di uno strato spesso.",
+        "edge": "La base non è un confine netto: chi la attraversa in aereo lo vede da vicino. E la regola vale per i cumuli, nati da queste bolle, non per le nuvole a strati.",
+        "links": "Che cosa succede all’aria quando deve superare una montagna, e dove sta il punto di rugiada in bagno:"
+      },
+      "symbols": {
+        "T": "la temperatura della bolla all’altezza z",
+        "T0": "la temperatura dell’aria al suolo",
+        "Gd": "quanto si raffredda l’aria limpida salendo; 9,8 al chilometro",
+        "z": "l’altezza sopra il suolo",
+        "g": "l’accelerazione di gravità, 9,81",
+        "cp": "il calore che serve a 1 kg d’aria secca per un grado a pressione costante; 1003,5",
+        "es": "la pressione massima che il vapore acqueo può avere a una temperatura",
+        "Tb": "la temperatura alla base della nuvola",
+        "Td": "il punto di rugiada dell’aria al suolo",
+        "R": "la costante dei gas per l’aria secca, 287",
+        "x": "l’esponente, un’abbreviazione",
+        "theta": "la temperatura del vapore",
+        "h": "l’altezza della base sopra il suolo",
+        "Gt": "quanto scende il punto di rugiada dell’aria che sale; circa 1,8 al chilometro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudform_W": "il ramo inferiore della funzione W di Lambert: il numero w sotto −1 per cui w per e alla w dà il valore tra parentesi",
+        "cloudform_phi": "l’umidità relativa al suolo, come frazione",
+        "cloudform_ac": "due numeri ricavati dalle capacità termiche di aria, vapore e acqua e dal calore di vaporizzazione, secondo Romps",
+        "cloudform_dh": "quanto sta più in basso la base sopra il lago",
+        "cloudform_TbS": "la temperatura alla base sopra il lago",
+        "cloudform_h": "l’altezza della base sopra il suolo",
+        "cloudform_T0": "la temperatura dell’aria al suolo",
+        "cloudform_Td": "il punto di rugiada dell’aria al suolo",
+        "cloudform_Tb": "la temperatura alla base della nuvola",
+        "cloudform_es": "la pressione massima che il vapore acqueo può avere a una temperatura",
+        "cloudform_g": "l’accelerazione di gravità, 9,81",
+        "cloudform_cp": "il calore che serve a 1 kg d’aria secca per un grado a pressione costante; 1003,5",
+        "cloudform_R": "la costante dei gas per l’aria secca, 287",
+        "cloudform_Gt": "quanto scende il punto di rugiada dell’aria che sale; circa 1,8 al chilometro"
+      },
+      "cases": {
+        "cloudform": {
+          "ten": {
+            "title": "Dieci gradi di differenza: 1250 m",
+            "setting": "Aria al suolo: 20 °C, punto di rugiada 10 °C.",
+            "reads": "L’altezza della base sopra i campi.",
+            "why": "Verifica l’altezza con un esempio svolto di un manuale di meteorologia. Usa la regola, esatta a circa 1 %; la pagina trova 1248,7 m."
+          },
+          "six": {
+            "title": "Sei gradi di differenza: 750 m",
+            "setting": "Aria al suolo: 20 °C, punto di rugiada 14 °C.",
+            "reads": "L’altezza della base sopra i campi.",
+            "why": "Verifica aria più umida con un esercizio di un corso di meteorologia per il volo. Usa anch’esso la regola; la pagina trova 753,6 m."
+          },
+          "dewfall": {
+            "title": "Scende anche il punto di rugiada: circa 1,8 K al chilometro",
+            "setting": "Aria al suolo: 25 °C, punto di rugiada 15 °C.",
+            "reads": "Quanto scende il punto di rugiada dal suolo alla base, diviso per l’altezza.",
+            "why": "Verifica che il vapore si diradi salendo. Se il punto di rugiada restasse uguale, ogni nuvola starebbe troppo in basso. La fonte dà da 1,6 a 1,9 K; la pagina trova 1,803 K."
+          },
+          "exact": {
+            "title": "La base secondo Romps: 1270 m",
+            "setting": "Aria al suolo: 25 °C, punto di rugiada 15 °C.",
+            "reads": "L’altezza della base sopra i campi.",
+            "why": "Confronta con la formula esatta trovata da David Romps nel 2017, con i suoi numeri per vapore e acqua. Lui conta che l’aria umida richiede un po’ più calore; la pagina lo tralascia. Questo fa circa l’1 %. Si aggiungono i suoi numeri, un po’ diversi: in tutto la pagina sta più in basso dell’1,2 %."
+          },
+          "warmth": {
+            "title": "Alla base ci sono 12,74 °C",
+            "setting": "Aria al suolo: 25 °C, punto di rugiada 15 °C.",
+            "reads": "La temperatura alla base.",
+            "why": "Verifica i dimezzamenti della pagina per un’altra via: inserire, calcolare, inserire di nuovo.",
+            "step": "Il punto di rugiada al suolo è la prima stima per la base. Con 15 °C a destra l’equazione dà a sinistra 13,16 °C, con 13,16 °C poi 12,82 °C, poi 12,75 °C, e alla fine resta a 12,737 °C."
+          },
+          "lake": {
+            "title": "Due gradi più umida sopra il lago: 248 m più in basso",
+            "setting": "Aria al suolo: 25 °C, punto di rugiada 15 °C sopra i campi, 17 °C sopra il lago.",
+            "reads": "Di quanto la base sta più in basso sopra il lago.",
+            "why": "Verifica che le nuvole comincino alla stessa altezza solo dove l’aria al suolo è uguale.",
+            "step": "Inserendo come nel caso precedente finché nulla cambia più: 15,161 °C sopra il lago, 12,737 °C sopra i campi. La differenza di 2,4235 K per 102,33 m al kelvin dà 248,0 m."
+          }
+        }
+      }
+    }
+  }
+}

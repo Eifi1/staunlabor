@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "fourweights": {
+      "view_scene": "Balance with two pans: the load on the left, the weights on the left, on the right and aside; below, the loads from 1 to 40 kg",
+      "view_stair": "Four bars above an axis from 0 to 40 kg: the loads that each new weight adds, without a gap",
+      "at": {
+        "balance": "On the left pan lies a load, a whole number of kilograms. You have four weights. Each may stand on the right, on the left beside the load, or aside.",
+        "places": "Bring the balance level. For 4 kg it is enough to put 1 and 3 on the right. For 5 kg you have to think differently."
+      },
+      "play": {
+        "title": "Choose a load, place the weights",
+        "hint": "Tap a weight to move it, and a number below to put on that load. The animation weighs one load after another, beginning with the one that is set.",
+        "caption": "All numbers in kilograms. The sack is the load. The balance leans to the heavier side; how far is only hinted at.",
+        "lay": "Lay the solution",
+        "set": "Weights in kg",
+        "load": "Load",
+        "load_hint": "What lies on the left pan, in whole kilograms.",
+        "weight": "Weight of {{kg}} kg",
+        "place": {
+          "left": "left",
+          "aside": "off",
+          "right": "right"
+        },
+        "left": "Left pan",
+        "right": "Right pan",
+        "right_only_to": "Every load up to, weights on the right only",
+        "both_to": "Every load up to, weights left and right",
+        "status": {
+          "level": "Level: {{left}} = {{right}}.",
+          "left_heavy": "The left pan is {{over}} kg too heavy: {{left}} kg against {{right}} kg.",
+          "right_heavy": "The right pan is {{over}} kg too heavy: {{right}} kg against {{left}} kg.",
+          "can_right": "For this load, weights on the right pan are enough.",
+          "can_both": "This load only works if weights stand beside it as well.",
+          "cannot": "These four weights cannot weigh this load."
+        }
+      },
+      "scene": {
+        "aside": "aside"
+      },
+      "key": {
+        "right": "weights on the right are enough",
+        "both": "only with weights on the left too",
+        "none": "not possible"
+      },
+      "stair": {
+        "axis": "Loads in kg",
+        "caption": "The dot is the new weight, the bar the loads it adds: from the weight less everything that worked before to the weight with all of it."
+      },
+      "sweet": {
+        "answer": "You put weights beside the load as well. There they count as minus. For 5 kg the 9 goes on the right, the 1 and the 3 go on the left with the load: 5 + 1 + 3 = 9. In this way 1, 3, 9 and 27 kg weigh every whole number of kilograms up to 40.",
+        "grow": "Why these four? With 1 and 3 everything up to 4 kg works. A new weight of 9 kg then reaches 4 kg down and 4 kg up: from 5 to 13. That joins on exactly. With 10 kg there would be a gap at 5, with 8 kg the 4 kg would be covered twice. So after 13 comes 27, and that reaches from 14 to 40.",
+        "right_only": "If the same four weights stand on the right only, just 15 of the 40 loads work, and even 2 kg is missing. Whoever wants to use one pan only does better with 1, 2, 4 and 8 kg: they weigh every load up to 15 kg, but no more."
+      },
+      "model": {
+        "intro": "A balance with two arms of equal length compares: it is level when both pans carry the same. A weight on the right pulls against the load, a weight on the left helps it.",
+        "balance": "When the balance is level, the load is the sum of the weights on the right less the sum of the weights on the left. Each weight has one of three roles.",
+        "balance_numbers": "For 20 kg, 27 and 3 stand on the right, 9 and 1 on the left: 20 = 27 − 9 + 3 − 1. Both pans then carry 30 kg.",
+        "next": "If every load up to R works already, a new weight w covers everything from w − R to w + R. It goes on without a gap if w − R is at most R + 1.",
+        "next_numbers": "So R = 0 gives w = 1, 1 gives 3, 4 gives 9, and 13 gives 27. A fifth weight of 81 kg would take you up to 121 kg.",
+        "count": "This is the most different loads that n weights can weigh: above with one pan, where each weight is there or not, below with both. Of the three choices for each weight, the case with everything aside drops out, and half of the rest is only left and right swapped.",
+        "count_numbers": "For four weights that is 15 and 40, for five 31 and 121. This page’s third set, 1, 2, 5 and 10 kg, only gets to 18 kg with both pans, because many loads work in more than one way.",
+        "unique": "For 40 kg there is no other set of four weights, and three are not enough. The puzzle is named after Bachet, who wrote it down in the early 17th century; according to the mathematician Edwin O’Shea it is already in Fibonacci, in 1202.",
+        "to_cards": "The powers of two, 1, 2, 4, 8, are also behind this card trick:",
+        "left_out": "Left out: the errors of a real balance and of real weights, arms of unequal length, and everything between the whole kilograms."
+      },
+      "computed": {
+        "trial": "The browser tries all 81 ways of placing four weights and keeps one for each load. Where there are several, it takes the one with the fewest weights beside the load, then the one with the fewest weights at all.",
+        "division": "For 1, 3, 9 and 27 it can be done by hand as well: divide the load by 3 again and again, and allow only −1, 0 or 1 as the remainder. Here for 20 kg.",
+        "digits": "The remainders, read from the top, say where 1, 3, 9 and 27 belong: −1 means left, 0 off, 1 right. They are the load’s digits in the “balanced ternary system”, which has the digits −1, 0, 1 instead of 0, 1, 2.",
+        "to_coins": "Here too the balance has three answers, and again powers of three count:"
+      },
+      "symbols": {
+        "L": "load",
+        "d": "role of a weight: 1 right, −1 left beside the load, 0 off",
+        "wi": "the single weights",
+        "w": "new weight",
+        "R": "every load up to this one works already",
+        "N1": "loads, weights on the right only",
+        "N2": "loads, weights on both pans",
+        "n": "number of weights",
+        "q": "whole number that comes out when dividing by 3",
+        "r": "remainder: −1, 0 or 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourweights": {
+          "forty": {
+            "title": "Four weights reach 40 kg",
+            "setting": "1, 3, 9 and 27 kg, load 40 kg.",
+            "reads": "O’Shea (2010): for 1 to 40 no more than the four weights 1, 3, 9 and 27 are needed.",
+            "why": "Checks the answer to the page’s question: every whole load from 1 to 40 kg must work. Allowed: 10⁻⁹."
+          },
+          "twenty": {
+            "title": "20 kg: 30 kg on the right",
+            "setting": "1, 3, 9 and 27 kg, load 20 kg.",
+            "reads": "O’Shea (2010): 20 = −1 + 3 − 9 + 27.",
+            "why": "Checks that the page places the weights as the source does. Allowed: 10⁻⁹."
+          },
+          "fifteen": {
+            "title": "One pan, four weights: 15 kg",
+            "setting": "1, 2, 4 and 8 kg, load 15 kg, weights on the right only.",
+            "reads": "O’Shea (2010): for a single pan and 15, the only solution is 1 + 2 + 4 + 8.",
+            "why": "Checks how far one pan gets you. Allowed: 10⁻⁹."
+          },
+          "sixty": {
+            "title": "60 with five weights: 90 on the right",
+            "setting": "1, 3, 9, 27 and 81; the page itself has no fifth weight, so there is nothing to set here.",
+            "reads": "Wikipedia: 81 and 9 in the other pan, 27 and 3 with the load of 60 g, 1 aside.",
+            "why": "Checks the placing of the weights on a case outside the page. Grams or kilograms make no difference. Allowed: 10⁻⁹."
+          },
+          "five": {
+            "title": "Five weights reach 121 kg",
+            "setting": "Five times over the heaviest weight that leaves no gap; nothing to set on the page.",
+            "reads": "O’Shea (2010): the powers of three are the only solution for ½(3ⁿ⁺¹ − 1), with n + 1 weights.",
+            "why": "Checks the rule “twice as much as so far, and one more” against the formula. Allowed: 10⁻⁹."
+          },
+          "alone": {
+            "title": "The same weights on the right only: 15 loads",
+            "setting": "1, 3, 9 and 27 kg, load 13 kg.",
+            "reads": "O’Shea (2010): with 1, 3, 9 and 27 every load from 1 to 40 works in exactly one way.",
+            "why": "Checks how much the left pan matters: 15 loads instead of 40. Allowed: 10⁻⁹.",
+            "step": "Each of the four weights stands on the right or does not: 2⁴ = 16 choices. Since every load has only one way, all of them differ. Without the empty pan, 15 are left."
+          }
+        }
+      },
+      "symbols": {
+        "fourweights_R": "every load up to this one works",
+        "fourweights_R1": "every load up to this one works, weights on the right only",
+        "fourweights_S": "weights on the right pan",
+        "fourweights_n": "number of weights",
+        "fourweights_N1": "loads, weights on the right only"
+      }
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "experiments": {
+    "wholewords": {
+      "view_trial": "A dark card with four places, and below it the share of right answers for three kinds",
+      "view_net": "The model: the screen at the foot, the letters above it, the active words at the top",
+      "view_curve": "How active the letter E is over the cycles, in the text shown and alone",
+      "view_push": "How strongly five strings of letters excite or inhibit the word READ",
+      "push_title": "Push on READ, per cycle",
+      "net": {
+        "words": "Words that are active now",
+        "no_word": "no word",
+        "letters": "Letters, each in its place",
+        "screen": "On the screen",
+        "mask": "On the screen: the mask",
+        "up": "excite words",
+        "back": "words help back",
+        "no_back": "way back shut",
+        "not_reached": "does not reach the words"
+      },
+      "chart": {
+        "active": "How active {{letter}} is (1 = fully)",
+        "in_text": "in {{text}}",
+        "alone": "alone among signs",
+        "cycles": "cycles since the flash began"
+      },
+      "at": {
+        "flash": "Four letters or signs flash up, and at once a pattern of strokes, the mask, covers them. Then one place is framed, and you choose which of two letters stood there. Sometimes it is a word, sometimes a jumble of its letters, sometimes one letter alone among signs.",
+        "private": "Your answers stay on this page: nothing is stored, nothing is sent. It is an experiment, not a test of you. Nothing flashes until you start, then at most about every two seconds, and you can stop at any time.",
+        "model": "Below, you see a model of reading at work. It knows English words. The bars show how strongly it is “thinking” of each letter and each word at that moment."
+      },
+      "run": {
+        "title": "Which letter was there?",
+        "hint": "Look at the cross. After the flash, choose the letter that stood in the framed place. Guess if you saw nothing.",
+        "start": "Go",
+        "stop": "Stop",
+        "wipe": "Wipe the answers",
+        "offer": "The two letters to choose from",
+        "offer_first": "First letter, coming soon",
+        "offer_second": "Second letter, coming soon",
+        "progress": "{{n}} of {{all}}",
+        "length": "The next flash lasts about {{ms}} ms.",
+        "caption": "Bars: how often you were right. Blind guessing gives half. The line below shows where your true share may lie.",
+        "kinds": {
+          "word": "In a word",
+          "jumble": "In a jumble",
+          "alone": "Alone among signs"
+        },
+        "status": {
+          "idle": "Ready. A run has 24 flashes and takes a little over a minute.",
+          "look": "Look at the card.",
+          "ask": "Which letter stood in the frame?",
+          "right": "Right, {{letter}}. It was {{text}}.",
+          "wrong": "It was {{letter}}, in {{text}}.",
+          "late": "The screen showed the flash for too long. It does not count.",
+          "few": "Too few flashes count so far to say anything. Do another run.",
+          "found": "In a word you got {{word}} of {{word_all}} right, alone among signs {{alone}} of {{alone_all}}.",
+          "clear": "That is clear: the word helps you.",
+          "reversed": "With you it is the other way round from the studies.",
+          "open": "This may still be chance. Further runs are added to it."
+        }
+      },
+      "play": {
+        "title": "A model that reads",
+        "hint": "Strokes excite letters, letters excite words, and active words prop up their letters. Then the mask comes and wipes everything. Let it run.",
+        "kind": "What flashes up",
+        "kinds": {
+          "word": "Word: READ",
+          "near": "Almost a word: YEAD",
+          "jumble": "Jumble: AEDR",
+          "alone": "Alone: #E##"
+        },
+        "mask_at": "Mask after so many cycles",
+        "mask_hint": "A cycle is a step of the model’s reckoning, not a measured time.",
+        "feedback": "How strongly words help their letters",
+        "feedback_hint": "0.30 is the authors’ value. At 0 no letter hears anything from the words.",
+        "right_tile": "Chosen right",
+        "alone_tile": "Right when alone",
+        "cycle_tile": "Cycle",
+        "active_tile": "{{letter}} active",
+        "asked": "The question is the second place: {{letter}} or {{other}}? Whoever knows nothing is right in 50% of cases.",
+        "caption_net": "Bars: how active each letter and each word is. At most four words are shown. The way back is as wide as the words help.",
+        "caption_curve": "In the grey field the mask is on the screen. The dot is the moment the drawing above shows.",
+        "status": {
+          "helps": "The model chooses the {{letter}} in {{text}} correctly in {{here}}% of cases, the {{letter}} alone in only {{alone}}%.",
+          "hardly": "Here there is no visible difference: the model gets the {{letter}} in {{text}} and the {{letter}} alone right equally often, in {{alone}}% of cases.",
+          "no_back": "The words no longer help back. The advantage is gone: the {{letter}} in {{text}} is chosen correctly in {{here}}% of cases, exactly as alone.",
+          "alone": "Among signs the {{letter}} is on its own. No word helps it, and the model chooses it correctly in {{alone}}% of cases."
+        }
+      },
+      "model": {
+        "intro": "James McClelland and David Rumelhart presented this model in 1981. There is a cell for every letter in every place and for every known word. It is more or less active, and in every cycle all act on one another at once. Only active cells act. The numbers are the authors’.",
+        "words": "A word is excited by letters in the fitting place, inhibited by others, and held back by all other active words.",
+        "letters": "A letter is excited by strokes that fit it, strongly inhibited by wrong ones, and propped up by active words that have it in this place. This last part is the way back. Every place has 14 possible strokes. One fits if it is there both on the screen and in the letter, or missing from both.",
+        "change": "This is how every cell changes in a cycle: the push works the less, the closer the cell is to its limit, and a small part is lost. The limits are 1 and −0.2.",
+        "average": "What is reported is not the moment but a sluggish average. That is why lighting up briefly is not enough.",
+        "choice": "The higher the average, the more likely the letter is named. If it is neither of the two offered, chance decides. The model reads out at the best moment.",
+        "numbers": "If the mask comes after 15 cycles, the E in READ has risen to 0.76 by then, the E alone to 0.45. It is chosen correctly in 80% of cases, alone in 68%. Without the way back it is 68% in the word too. In this model, then, the whole advantage comes back from the words.",
+        "near": "YEAD is not a word, and yet it helps the E almost as much: 80% as well. Seven known words share three letters with it, HEAD and YEAR for example, and prop it up together. With the jumble AEDR it is still 73%."
+      },
+      "computed": {
+        "measured": "James Johnston and James McClelland measured it in 1973: with bright print and a mask, their participants chose correctly in 80% of cases in a word and in 65% among signs. When the print was dim and only a blank field followed, 5 of the 15 points of advantage were left. The published model came to 81 and 66%.",
+        "ours": "The model here is a rebuild. The authors’ 1179 words are not printed in their paper; here there are 766 common English words, all equally familiar. Averaged over 48 words it chooses correctly in 79% of cases in the word and in 68% alone. At 11 points the advantage is thus smaller than the authors’. The mask here wipes in one cycle, theirs takes several.",
+        "yours": "Your test adapts the length: after a right answer the next flash is 17 ms shorter, after a wrong one 51 ms longer. So it settles where you are right in about 75% of cases, over all three kinds together. In three runs every pair of words comes once in each kind. An advantage of 15 points only becomes clear after some 130 flashes of each kind; a run has 8.",
+        "left_out": "Left out are: how common a word is, its sound and sense, longer words, strokes only half seen, and where the eye is looking. The measurements have their limits too. Randi Starrfelt and her colleagues found in 2013 that single words are processed faster than single letters; when several appeared at once, it was the other way round."
+      },
+      "sweet": {
+        "answer": "This model explains it so: together the letters wake a word, and the word keeps its letters awake. They are stronger when the mask comes, and so more of them sticks. A letter alone has nobody to help it.",
+        "guess": "It is not mere guessing. In 1969 Gerald Reicher offered two letters that both make a word, as READ and ROAD do here. Knowing English alone does not tell you which one was there. This page asks in the same way.",
+        "shape": "So do we read whole words instead of letters? Not in this model: all four letters are read, only all at once, and the word arises from them.",
+        "caption": "To the right the word READ is excited, to the left inhibited. Only letters in their place count.",
+        "limit": "Here the model ends. RAED, with two letters swapped, is as strange to it as ROUD, with two wrong ones: both push READ by 0.06, the word itself by 0.28. People are different. To them a word with swapped letters stays closer to the right one: they are slower to reject it as a non-word than one with replaced letters.",
+        "cambridge": "That is also why the text can be read that has gone round the net since September 2003: according to a study from Cambridge, it said, the order of the letters does not matter as long as the first and the last are right. The language researcher Matt Davis works in Cambridge and knew of no such study there. And the order does matter: with letters swapped inside the words, participants read 11% more slowly.",
+        "crowding": "Neighbours can also do harm, at the edge of the field of view:",
+        "attentionblink": "What gets covered is also lost in a fast row:"
+      },
+      "symbols": {
+        "nw": "push on a word",
+        "fits": "sum of the active letters that fit the word in their place",
+        "misses": "sum of the other active letters",
+        "others": "sum of all other active words",
+        "nb": "push on a letter",
+        "strokes_with": "number of fitting strokes (there in both or missing from both), of 14",
+        "strokes_against": "number of wrong strokes",
+        "rho": "strength of the way back, the slider",
+        "own": "sum of the active words with this letter in this place",
+        "a": "how active a cell is, from −0.2 to 1",
+        "next": "the same cell one cycle later",
+        "n": "push, on a word or a letter",
+        "r": "resting value: 0 for letters, −0.025 for words",
+        "mean": "sluggish average of a letter",
+        "mean_next": "the same average one cycle later",
+        "Pk": "share of cases in which letter k is named; the sum runs over all 26",
+        "Pr": "the same for the right letter",
+        "Pf": "the same for the wrong one of the two offered",
+        "C": "share of right choices"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wholewords": {
+          "in_words": {
+            "title": "In a word: 81% in the paper",
+            "setting": "Mask after 15 cycles, way back 0.30, average over 48 words. One of them, READ, is set up.",
+            "reads": "The published model chose correctly in 81% of cases, people in 80%.",
+            "why": "Checks the whole build against the authors’ run. The rebuild is 2% lower; it knows fewer and other words, and 3% are allowed."
+          },
+          "by_itself": {
+            "title": "Alone among signs: 66% in the paper",
+            "setting": "The same 48 letters alone, mask after 15 cycles. The E is set up.",
+            "reads": "The published model came to 66%, people to 65%.",
+            "why": "Checks strokes, mask and readout without the words. The rebuild is 3% higher, 4% are allowed: the letters are others, and the mask wipes faster."
+          },
+          "near": {
+            "title": "Almost a word: 78% in the paper",
+            "setting": "YEAD, mask after 15 cycles, way back 0.30.",
+            "reads": "Pronounceable non-words help almost as well as words: 78% in the authors’ model and with people.",
+            "why": "Checks that similar words help together. Here a single non-word stands against the average of many; it is 3% higher, 4% are allowed."
+          },
+          "settles": {
+            "title": "Without haste: the E rises towards 0.8",
+            "setting": "READ, 40 cycles without a mask, way back 0.30.",
+            "reads": "In the authors’ example the K of WORK rises towards 0.8.",
+            "why": "Checks where letter and word come to rest together. The source gives one decimal and another word; 2% are allowed."
+          },
+          "by_hand": {
+            "title": "By hand: a letter alone",
+            "setting": "E among signs, 15 cycles until the mask.",
+            "reads": "All 14 strokes fit: six are there, eight are rightly missing. No word helps. It never gets above 0.5; after 15 cycles it is 0.448.",
+            "why": "Checks the model’s cycle, exact to rounding.",
+            "step": "The strokes give 14 times 0.005, that is 0.07. According to the source this acts on what is missing to 1, and 0.07 of what is there is lost. Together: 0.07 plus 0.86 times the old value. Starting from 0, after n cycles that is 0.5 times (1 − 0.86 to the power n)."
+          },
+          "no_way_back": {
+            "title": "Way back shut: the word no longer helps",
+            "setting": "READ, 15 cycles until the mask, way back 0.",
+            "reads": "The E in the word rises exactly like the E alone, to 0.448.",
+            "why": "Checks that the advantage runs through the way back alone and nothing else gets from the word to the letter.",
+            "step": "According to the source the advantage rests on the feedback from the words. If it is 0, the letter is left with its strokes only, and the same reckoning holds as for the letter alone: 0.5 times (1 − 0.86 to the power 15)."
+          }
+        }
+      },
+      "symbols": {
+        "wholewords_mean": "share of right choices, average over 48 words",
+        "wholewords_C": "share of right choices",
+        "wholewords_x": "value from the paper",
+        "wholewords_a": "how active the letter asked for is",
+        "wholewords_an": "the same after n cycles",
+        "wholewords_n": "number of cycles",
+        "wholewords_rho": "strength of the way back"
+      }
+    }
+  }
+}

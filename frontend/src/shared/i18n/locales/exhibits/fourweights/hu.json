@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "fourweights": {
+      "view_scene": "Kétserpenyős mérleg: balra a teher, a súlyok balra, jobbra és félretéve; alatta a terhek 1-től 40 kg-ig",
+      "view_stair": "Négy sáv egy 0-tól 40 kg-ig tartó tengely fölött: a terhek, amelyeket minden új súly hozzátesz, hézag nélkül",
+      "at": {
+        "balance": "A bal serpenyőn egy teher van, egész számú kilogramm. Önnek négy súlya van. Mindegyik állhat jobbra, balra a teher mellett, vagy félretéve.",
+        "places": "Hozza egyensúlyba a mérleget. 4 kg-hoz elég az 1-est és a 3-ast jobbra tenni. 5 kg-nál másképp kell gondolkodni."
+      },
+      "play": {
+        "title": "Teher választása, súlyok elhelyezése",
+        "hint": "Érintsen meg egy súlyt, hogy áthelyezze, vagy alul egy számot, hogy azt a terhet tegye fel. Az animáció a beállított tehertől kezdve egyiket a másik után méri meg.",
+        "caption": "Minden szám kilogrammban. A zsák a teher. A mérleg a nehezebb oldal felé billen; hogy mennyire, az csak jelzés.",
+        "lay": "Megoldás felrakása",
+        "set": "Súlyok kg-ban",
+        "load": "Teher",
+        "load_hint": "Ami a bal serpenyőn van, egész kilogrammban.",
+        "weight": "{{kg}} kg-os súly",
+        "place": {
+          "left": "bal",
+          "aside": "el",
+          "right": "jobb"
+        },
+        "left": "Bal serpenyő",
+        "right": "Jobb serpenyő",
+        "right_only_to": "Minden teher eddig, súlyok csak jobbra",
+        "both_to": "Minden teher eddig, súlyok mindkét oldalon",
+        "status": {
+          "level": "Egyensúlyban: {{left}} = {{right}}.",
+          "left_heavy": "A bal serpenyő {{over}} kg-mal nehezebb: {{left}} kg áll szemben {{right}} kg-mal.",
+          "right_heavy": "A jobb serpenyő {{over}} kg-mal nehezebb: {{right}} kg áll szemben {{left}} kg-mal.",
+          "can_right": "Ehhez a teherhez elég, ha a jobb serpenyőn vannak súlyok.",
+          "can_both": "Ez a teher csak úgy mérhető, ha mellette is állnak súlyok.",
+          "cannot": "Ezzel a négy súllyal ez a teher nem mérhető meg."
+        }
+      },
+      "scene": {
+        "aside": "félretéve"
+      },
+      "key": {
+        "right": "elég, ha jobbra állnak súlyok",
+        "both": "csak ha balra is állnak súlyok",
+        "none": "nem megy"
+      },
+      "stair": {
+        "axis": "Terhek kg-ban",
+        "caption": "A pont az új súly, a sáv azok a terhek, amelyeket hozzátesz: a súlytól levonva mindazt, ami addig ment, egészen a súlyig, hozzáadva ugyanazt."
+      },
+      "sweet": {
+        "answer": "A teher mellé is kerülnek súlyok. Ott levonódnak. 5 kg-nál a 9-es jobbra kerül, az 1-es és a 3-as balra, a teherhez: 5 + 1 + 3 = 9. Így mér meg 1, 3, 9 és 27 kg minden egész számú kilogrammot 40-ig.",
+        "grow": "Miért éppen ez a négy? Az 1-essel és a 3-assal minden megy 4 kg-ig. Egy új, 9 kg-os súly ezekkel 4 kg-mal lejjebb és 4 kg-mal feljebb ér: 5-től 13-ig. Ez pontosan csatlakozik. 10 kg-mal hézag maradna 5-nél, 8 kg-mal a 4 kg kétszer lenne lefedve. A 13 után ezért 27 jön, és az 14-től 40-ig ér.",
+        "right_only": "Ha ugyanez a négy súly csak jobbra állhat, a 40 teherből mindössze 15 megy, és már a 2 kg is hiányzik. Aki csak egy serpenyőt akar használni, annak jobb az 1, 2, 4 és 8 kg: ezekkel minden teher megy 15 kg-ig, de több nem."
+      },
+      "model": {
+        "intro": "Az egyenlő karú mérleg összehasonlít: akkor van egyensúlyban, ha a két serpenyő ugyanannyit hordoz. A jobb oldali súly a teher ellen húz, a bal oldali a terhet segíti.",
+        "balance": "Egyensúlyban a teher a jobb oldali súlyok összege, levonva a bal oldali súlyok összegét. Minden súlynak három szerepe közül van egy.",
+        "balance_numbers": "20 kg-nál 27 és 3 áll jobbra, 9 és 1 balra: 20 = 27 − 9 + 3 − 1. Ekkor mindkét serpenyőn 30 kg van.",
+        "next": "Ha R-ig már minden teher megy, egy új w súly mindent lefed w − R-től w + R-ig. Hézag nélkül folytatódik, ha w − R legfeljebb R + 1.",
+        "next_numbers": "Így lesz R = 0-ból w = 1, 1-ből 3, 4-ből 9, 13-ból 27. Egy ötödik, 81 kg-os súllyal 121 kg-ig lehetne eljutni.",
+        "count": "Ennyi különböző teher mérhető legfeljebb n súllyal: fent egy serpenyővel, ahol minden súly vagy ott van, vagy nincs, lent mindkettővel. A súlyonkénti három lehetőségből kiesik az az eset, amikor minden félre van téve, a maradék fele pedig csak a bal és a jobb oldal cseréje.",
+        "count_numbers": "Négy súlynál ez 15 és 40, ötnél 31 és 121. Az oldal harmadik készlete, az 1, 2, 5 és 10 kg, két serpenyővel is csak 18 kg-ig ér, mert sok teher többféleképpen is megmérhető.",
+        "unique": "40 kg-hoz nincs másik négyes készlet, és három súly nem elég. A feladvány Bachet nevét viseli, aki a 17. század elején írta le; Edwin O’Shea matematikus szerint már Fibonaccinál is szerepel, 1202-ben.",
+        "to_cards": "A kettőhatványok, 1, 2, 4, 8, e kártyatrükk mögött is ott vannak:",
+        "left_out": "Kimaradt: a valódi mérleg és a valódi súlyok hibája, az eltérő hosszúságú karok és minden, ami az egész kilogrammok közé esik."
+      },
+      "computed": {
+        "trial": "A böngésző végigpróbálja a négy súly mind a 81 elhelyezését, és minden teherhez megtart egyet. Ha több is van, azt veszi, amelyikben a legkevesebb súly áll a teher mellett, azután azt, amelyikben összesen a legkevesebb súly van.",
+        "division": "Az 1, 3, 9 és 27 esetében kézzel is megy: ossza el a terhet újra meg újra 3-mal, és maradékként csak −1-et, 0-t vagy 1-et engedjen meg. Itt 20 kg-ra.",
+        "digits": "A maradékok fentről olvasva megmondják, hová kerül az 1, a 3, a 9 és a 27: a −1 balra, a 0 el, az 1 jobbra. Ezek a teher számjegyei a „kiegyensúlyozott hármas számrendszerben”, amelynek a 0, 1, 2 helyett −1, 0, 1 a számjegyei.",
+        "to_coins": "A mérlegnek itt is három válasza van, és megint a háromhatványok számítanak:"
+      },
+      "symbols": {
+        "L": "teher",
+        "d": "egy súly szerepe: 1 jobbra, −1 balra a teher mellett, 0 el",
+        "wi": "az egyes súlyok",
+        "w": "új súly",
+        "R": "eddig már minden teher megy",
+        "N1": "terhek, súlyok csak jobbra",
+        "N2": "terhek, súlyok mindkét serpenyőn",
+        "n": "a súlyok száma",
+        "q": "egész szám, amely a 3-mal való osztásból adódik",
+        "r": "maradék: −1, 0 vagy 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourweights": {
+          "forty": {
+            "title": "Négy súly 40 kg-ig ér",
+            "setting": "1, 3, 9 és 27 kg, a teher 40 kg.",
+            "reads": "O’Shea (2010): 1-től 40-ig nem kell több, mint a négy súly: 1, 3, 9 és 27.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi: 1-től 40 kg-ig minden egész tehernek mennie kell. Megengedett: 10⁻⁹."
+          },
+          "twenty": {
+            "title": "20 kg: jobbra 30 kg",
+            "setting": "1, 3, 9 és 27 kg, a teher 20 kg.",
+            "reads": "O’Shea (2010): 20 = −1 + 3 − 9 + 27.",
+            "why": "Azt ellenőrzi, hogy az oldal ugyanúgy helyezi-e el a súlyokat, mint a forrás. Megengedett: 10⁻⁹."
+          },
+          "fifteen": {
+            "title": "Egy serpenyő, négy súly: 15 kg",
+            "setting": "1, 2, 4 és 8 kg, a teher 15 kg, súlyok csak jobbra.",
+            "reads": "O’Shea (2010): egyetlen serpenyőre és 15-re az 1 + 2 + 4 + 8 az egyetlen megoldás.",
+            "why": "Azt ellenőrzi, meddig lehet jutni egy serpenyővel. Megengedett: 10⁻⁹."
+          },
+          "sixty": {
+            "title": "60 öt súllyal: jobbra 90",
+            "setting": "1, 3, 9, 27 és 81; az oldalon nincs ötödik súly, ezért itt nincs mit beállítani.",
+            "reads": "Wikipédia: 81 és 9 a másik serpenyőben, 27 és 3 a 60 g-os teherrel, az 1 félretéve.",
+            "why": "A súlyok elhelyezését ellenőrzi egy, az oldalon kívüli eseten. Gramm vagy kilogramm, nem számít. Megengedett: 10⁻⁹."
+          },
+          "five": {
+            "title": "Öt súly 121 kg-ig ér",
+            "setting": "Ötször egymás után a legnehezebb súly, amely nem hagy hézagot; az oldalon nincs mit beállítani.",
+            "reads": "O’Shea (2010): a háromhatványok az egyetlen megoldás ½(3ⁿ⁺¹ − 1)-re, n + 1 súllyal.",
+            "why": "A „kétszer annyi, mint eddig, és még egy” szabályt veti össze a képlettel. Megengedett: 10⁻⁹."
+          },
+          "alone": {
+            "title": "Ugyanezek a súlyok csak jobbra: 15 teher",
+            "setting": "1, 3, 9 és 27 kg, a teher 13 kg.",
+            "reads": "O’Shea (2010): az 1, 3, 9 és 27 súllyal 1-től 40-ig minden teher pontosan egyféleképpen mérhető.",
+            "why": "Azt ellenőrzi, mennyit számít a bal serpenyő: 15 teher 40 helyett. Megengedett: 10⁻⁹.",
+            "step": "A négy súly mindegyike vagy jobbra áll, vagy nem: ez 2⁴ = 16 lehetőség. Mivel minden teher csak egyféleképpen megy, mind különböző. Az üres serpenyő nélkül 15 marad."
+          }
+        }
+      },
+      "symbols": {
+        "fourweights_R": "eddig minden teher megy",
+        "fourweights_R1": "eddig minden teher megy, súlyok csak jobbra",
+        "fourweights_S": "súlyok a jobb serpenyőn",
+        "fourweights_n": "a súlyok száma",
+        "fourweights_N1": "terhek, súlyok csak jobbra"
+      }
+    }
+  }
+}

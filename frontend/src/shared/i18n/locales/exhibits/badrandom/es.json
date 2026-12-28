@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "badrandom": {
+      "view_cloud": "Un cubo lleno de puntos, visto en oblicuo desde arriba; sus tres aristas llevan los números 1, 2 y 3",
+      "view_slice": "Dos cuadrados con puntos: con RANDU en rayas inclinadas, con MINSTD repartidos por todas partes",
+      "at": {
+        "cube": "Un ordenador calcula números entre 0 y 1 que deben parecer aleatorios. Cada tres números seguidos dan un punto: el primero dice cuánto a la derecha, el segundo cuánto hacia atrás, el tercero cuánto hacia arriba. Así se llena de puntos un cubo.",
+        "turn": "Gire el cubo. Desde casi cualquier dirección está lleno de niebla. Solo desde unas pocas los puntos se ordenan en rayas: todos están en unos pocos planos, y usted los ve de canto."
+      },
+      "cloud": {
+        "caption": "Cada punto representa tres números seguidos; las cifras 1, 2 y 3 indican sus aristas. El dibujo no tiene perspectiva: lo que está detrás se ve igual de grande."
+      },
+      "play": {
+        "title": "Girar la nube de puntos",
+        "hint": "Deje que el cubo gire, arrástrelo usted mismo o póngalo de canto a los planos. Después elija otra máquina.",
+        "again": "Nuevo inicio",
+        "to_edge": "De canto",
+        "machine": "Máquina de azar",
+        "machine_randu": "RANDU",
+        "machine_minstd": "MINSTD",
+        "machine_tiny": "Mini",
+        "about_randu": "RANDU se usó sobre todo en los años sesenta y setenta. Toma el último número por 65539 y se queda con el resto de dividir entre 2147483648.",
+        "about_minstd": "MINSTD se propuso en 1988 como estándar mínimo. La receta es la misma, solo con otros números: por 16807, resto de dividir entre 2147483647.",
+        "about_tiny": "Mini multiplica por 37, suma 1 y se queda con el resto de dividir entre 128. Tras 128 números vuelve a empezar, y cada punto nuevo cae sobre uno antiguo.",
+        "yaw": "Giro",
+        "tilt": "Inclinación",
+        "tilt_hint": "A 90° se mira justo desde arriba.",
+        "points": "Puntos",
+        "planes_tile": "Planos con puntos",
+        "gap_tile": "Distancia entre planos, parte de la arista",
+        "most_tile": "Máximo de planos posibles",
+        "sixes_tile": "Porcentaje de seises, lo justo sería 16,7 %",
+        "different_tile": "Puntos distintos",
+        "period_tile": "Números hasta volver a empezar",
+        "status": {
+          "striped": "Visto de canto: {{points}} puntos distintos en {{planes}} planos.",
+          "off": "La mirada se desvía {{off}}° de los planos. Siga girando.",
+          "steep": "La mirada se desvía {{off}}° de los planos. Desde tan arriba no sirve girar, solo inclinar menos.",
+          "fine": "También estos puntos están en planos, como máximo en {{planes}}. La distancia entre ellos es el {{gap}} % de la arista: demasiado poca para verla."
+        }
+      },
+      "sweet": {
+        "answer": "Solo calculando, no. Mismo inicio, mismos números: quien conoce la receta y el último número conoce todos los siguientes. Una buena receta esconde ese orden; una mala lo muestra en cuanto se mira desde la dirección correcta.",
+        "third": "En RANDU el orden está en tres números seguidos: el tercero es seis veces el segundo menos nueve veces el primero, y de eso solo la parte tras la coma. En la imagen de abajo solo hay puntos cuyo segundo número es casi exactamente un medio. Si se conoce también el primero, al tercero apenas le queda elección.",
+        "caption": "Una rodaja fina de la nube: a la derecha el primer número, hacia arriba el tercero. De 30 000 puntos se muestran aquellos cuyo segundo número está entre 0,49 y 0,51.",
+        "why_hidden": "¿Por qué no se nota? Contados uno a uno, los números no llaman la atención: cerca de un sexto serían seises. Y las rayas solo aparecen en un margen estrecho: si se mira unos 5° al lado, cada plano ya se difumina hasta el siguiente.",
+        "good": "MINSTD también tiene planos, como toda máquina de este tipo. Pero están 59 veces más juntos. En el cubo ya no se ven, y aun así los números se pueden predecir."
+      },
+      "model": {
+        "intro": "Las tres máquinas siguen una misma receta, el generador lineal congruencial: multiplicar, sumar, quedarse con el resto. No ocurre nada más, y nada de ello es azar.",
+        "recipe": "Así sale de un número el siguiente. Dividido entre m está entre 0 y 1.",
+        "three": "El factor de RANDU es 65539, es decir, 2¹⁶ + 3. Para un ordenador es cómodo. El precio se ve al aplicarlo dos veces seguidas:",
+        "square": "Dos pasos son una multiplicación por a². En él 2³² es un múltiplo de 2³¹ y desaparece del resto. Queda una regla corta para tres números seguidos.",
+        "planes": "Dividida entre m, la regla dice: para cada punto esta suma es un número entero. Cada entero da un plano. En el cubo solo caben los quince de −5 a 9.",
+        "gap": "Esta es la distancia de un plano al siguiente, medida en aristas del cubo: algo más de un onceavo.",
+        "bound": "Los puntos de toda máquina de este tipo caben, como máximo, en este número de planos. El límite es de George Marsaglia. Para RANDU serían 2344 en lugar de 15.",
+        "left_out": "No se incluye: hay muchas otras recetas, y aparatos que miden su azar en lugar de calcularlo. Una receta supera o no muchas otras pruebas; aquí solo se trata de los planos en el espacio.",
+        "quantumdice_link": "Un azar que nadie puede calcular, ni siquiera conociendo la receta:",
+        "runs_link": "Cómo se reconoce una serie aleatoria inventada:",
+        "poissonrain_link": "Por qué el azar de verdad forma grumos:"
+      },
+      "computed": {
+        "exact": "La página calcula con números enteros y, por tanto, sin errores de redondeo. Para los planos cuenta cuántos enteros k distintos aparecen entre los puntos mostrados.",
+        "edge": "Con este giro y esta inclinación la mirada está justo en los planos de RANDU. Sin inclinación son 56,3°. El botón resuelve la misma ecuación para cada máquina.",
+        "others": "Cada máquina tiene una regla propia con enteros pequeños: 9, −6, 1 en RANDU; 90, −44, 631 en MINSTD; 2, 1, 1 en Mini. Es aquella cuyos planos están más separados. La página habla de rayas cuando un plano se difumina, a lo largo del fondo del cubo, menos de la mitad de la distancia; ese umbral es elección nuestra.",
+        "sources": "La base son Wikipedia, la sucesión A096555 de la OEIS y un artículo de Guy Steele y Sebastiano Vigna (2020), del que procede también Mini. El 1 que se le suma es elección nuestra. El artículo de Marsaglia de 1968, «Random Numbers Fall Mainly in the Planes», no se leyó en el original."
+      },
+      "symbols": {
+        "x": "n-ésimo número de la máquina, un entero",
+        "u": "el mismo número dividido entre m, entre 0 y 1",
+        "a": "factor de la máquina",
+        "c": "lo que se suma: 1 en Mini, si no 0",
+        "m": "número entre el que se divide",
+        "mod": "resto de la división",
+        "a_randu": "factor de RANDU, 65539",
+        "k": "número del plano, un entero",
+        "d": "distancia de plano a plano, en aristas del cubo",
+        "N": "cantidad de planos en el cubo",
+        "phi": "giro en grados",
+        "theta": "inclinación en grados"
+      }
+    },
+    "checks": {
+      "cases": {
+        "badrandom": {
+          "sequence": {
+            "title": "El número 25 de RANDU",
+            "setting": "RANDU con el inicio 1.",
+            "reads": "Multiplicar 24 veces y quedarse con el resto.",
+            "why": "Comprueba el cálculo número a número con la sucesión publicada."
+          },
+          "planes": {
+            "title": "RANDU: 15 planos",
+            "setting": "RANDU, 2000 puntos.",
+            "reads": "Los enteros que caben en el cubo.",
+            "why": "Comprueba en cuántos planos están de verdad los puntos mostrados."
+          },
+          "bound": {
+            "title": "Como máximo 2344 planos posibles",
+            "setting": "RANDU, m = 2³¹.",
+            "reads": "La raíz cúbica de 6 por m, redondeada hacia abajo.",
+            "why": "Comprueba el límite de Marsaglia con el valor de la fuente."
+          },
+          "round": {
+            "title": "Mini se repite tras 128 números",
+            "setting": "Mini, 2000 puntos.",
+            "reads": "La vuelta es tan larga como m.",
+            "why": "Comprueba que entre 2000 puntos solo hay 128 distintos. 37 y 1 cumplen las tres condiciones de la fuente."
+          },
+          "gap": {
+            "title": "De plano a plano, 9,2 % de la arista",
+            "setting": "RANDU.",
+            "reads": "Uno entre la longitud de la flecha (9, −6, 1).",
+            "why": "Comprueba la distancia entre los planos.",
+            "step": "La regla de la fuente, 9 veces el primer número menos 6 veces el segundo más el tercero, da la flecha (9, −6, 1), perpendicular a los planos. Su longitud es la raíz de 81 + 36 + 1 = 118; la distancia, uno entre esa longitud."
+          },
+          "edge": {
+            "title": "Sin inclinación, de canto a 56,31°",
+            "setting": "RANDU, giro 56,31°, inclinación 0°.",
+            "reads": "La tangente del giro es 9 entre 6.",
+            "why": "Comprueba la dirección desde la que aparecen las rayas.",
+            "step": "La mirada está en los planos cuando es perpendicular a la flecha (9, −6, 1). En horizontal su dirección es (cos φ, sen φ, 0). Por tanto, 9 cos φ − 6 sen φ = 0."
+          }
+        }
+      },
+      "symbols": {
+        "badrandom_x": "n-ésimo número de la máquina, un entero",
+        "badrandom_u": "el mismo número dividido entre m, entre 0 y 1",
+        "badrandom_m": "número entre el que se divide",
+        "badrandom_k": "número del plano, un entero",
+        "badrandom_d": "distancia de plano a plano, en aristas del cubo",
+        "badrandom_N": "cantidad de planos en el cubo",
+        "badrandom_phi": "giro en grados",
+        "badrandom_P": "números hasta que la máquina vuelve a empezar"
+      }
+    }
+  }
+}

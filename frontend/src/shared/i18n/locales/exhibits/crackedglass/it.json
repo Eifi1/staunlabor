@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "crackedglass": {
+      "at": {
+        "glass": "Si versa acqua bollente in un bicchiere spesso e freddo. Per un momento non succede nulla, poi si sente uno schiocco e una crepa attraversa la parete. Un bicchiere sottile spesso resiste alla stessa acqua.",
+        "page": "Qui vede un pezzo della parete in sezione: a sinistra l’acqua, a destra l’aria. La metà superiore mostra come il calore avanza verso l’esterno, quella inferiore dove il vetro è compresso (blu) e dove è tirato (arancione). Se la trazione diventa troppo forte, la parete si crepa."
+      },
+      "view_wall": "Sezione di una parete di vetro tra acqua e aria: sopra la temperatura, sotto compressione e trazione",
+      "view_chart": "Grafico: la trazione massima secondo lo spessore della parete per due tipi di vetro, e la trazione che il vetro regge",
+      "play": {
+        "title": "Versare l’acqua",
+        "hint": "Lasci scorrere l’acqua. Poi renda più sottile la parete, scaldi prima il bicchiere o prenda l’altro vetro.",
+        "kinds": {
+          "soda": "Sodico-calcico",
+          "boro": "Borosilicato"
+        },
+        "spoon": "Con cucchiaio",
+        "wall_mm": "Spessore della parete",
+        "water_c": "Temperatura dell’acqua",
+        "glass_c": "Temperatura del bicchiere",
+        "strength_mpa": "Trazione che il vetro regge",
+        "strength_mpa_hint": "Dipende dal graffio più profondo, perciò ogni bicchiere regge una trazione diversa. Il valore iniziale è ipotizzato.",
+        "transfer": "Scambio di calore con l’acqua",
+        "transfer_hint": "È il calore che l’acqua dà alla parete per metro quadrato e grado. Valori tipici per l’acqua sono da 500 a 10 000: poco se è ferma, molto se scorre. Il valore iniziale è ipotizzato.",
+        "caption": "Lo spessore della parete è ingrandito in scala. L’arancione è più intenso da 18 MPa di trazione, il blu da 36 MPa di compressione. Qui ogni riempimento dura 8 s, qualunque sia la durata reale; il percorso della crepa è disegnato liberamente.",
+        "chart_caption": "Più la parete è spessa, più forte è la trazione. Il punto è la parete scelta. Se sta sopra la linea tratteggiata, si crepa.",
+        "status": {
+          "ready": "L’acqua è pronta a {{water}} °C, il bicchiere è ovunque a {{glass}} °C. Non c’è ancora tensione.",
+          "same": "Acqua e bicchiere sono entrambi a {{water}} °C. Non succede nulla.",
+          "hot": "Dopo {{seconds}} s: {{inner}} °C dentro, {{outer}} °C fuori. La faccia esterna è tirata con {{pull}} MPa; questo vetro regge {{bears}} MPa.",
+          "cold": "Dopo {{seconds}} s: {{inner}} °C dentro, {{outer}} °C fuori. La faccia interna è tirata con {{pull}} MPa; questo vetro regge {{bears}} MPa.",
+          "cracked_hot": "Il bicchiere si crepa dopo {{seconds}} s. La trazione sulla faccia esterna ha raggiunto {{bears}} MPa, di più non regge.",
+          "cracked_cold": "Il bicchiere si crepa dopo {{seconds}} s. La trazione sulla faccia interna ha raggiunto {{bears}} MPa, di più non regge.",
+          "at_once": "Il bicchiere si crepa già nel primo decimo di secondo. La trazione sulla faccia interna ha raggiunto {{bears}} MPa, di più non regge.",
+          "held_hot": "Il bicchiere regge. La trazione è stata massima dopo {{when}} s, con {{most}} MPa sulla faccia esterna; ne avrebbe retti {{bears}} MPa.",
+          "held_cold": "Il bicchiere regge. La trazione è stata massima dopo {{when}} s, con {{most}} MPa sulla faccia interna; ne avrebbe retti {{bears}} MPa."
+        },
+        "tiles": {
+          "peak": "Trazione massima, senza crepa",
+          "when": "Trazione massima dopo",
+          "bears": "Salto che la parete regge",
+          "biot": "Numero di Biot",
+          "spoon": "Un cucchiaio raffredda l’acqua di"
+        }
+      },
+      "scene": {
+        "above": "Sopra: dentro {{inner}} °C, fuori {{outer}} °C",
+        "below": "Sotto: dentro {{inner}} MPa, fuori {{outer}} MPa",
+        "water": "Acqua",
+        "air": "Aria",
+        "squeezed": "compresso",
+        "pulled": "tirato"
+      },
+      "chart": {
+        "soda": "Sodico-calcico: trazione massima in MPa",
+        "boro": "Borosilicato: trazione massima in MPa",
+        "bears": "Trazione che il vetro regge",
+        "axis": "Spessore della parete in mm"
+      },
+      "model": {
+        "lag": "Il vetro conduce male il calore. Quando arriva l’acqua calda, la faccia interna è presto calda, mentre quella esterna non ne sa ancora nulla. Il vetro caldo ha bisogno di più spazio.",
+        "held": "Ma interno ed esterno sono un pezzo solo. La faccia interna calda vorrebbe dilatarsi e quella esterna fredda la trattiene: viene compressa. In cambio la faccia esterna viene tirata. Il vetro sopporta bene la compressione e male la trazione, perché questa apre ogni graffio sottile.",
+        "stress": "Ogni strato è tirato tanto più quanto più è freddo rispetto alla media della parete. Nel vetro sodico-calcico, quello comune, ogni grado vale 0,79 MPa.",
+        "thick": "In una parete sottile il calore è fuori quasi subito e le differenze restano piccole. Una spessa resta indietro a lungo. Nel modello l’acqua bollente in un bicchiere a 20 °C tira una parete di 2 mm con 9,6 MPa al massimo, una di 8 mm fino a 15,5 MPa. Si ipotizza che il vetro regga 13 MPa: allora una parete di 4 mm resiste e una di 5 mm si crepa.",
+        "biot": "Il numero di Biot confronta quanto facilmente il calore entra nel vetro con quanto fatica ad attraversarlo. Se è molto minore di 1, la parete si scalda quasi in modo uniforme. Qui vale 2 per 2 mm e 8 per 8 mm.",
+        "kinds": "Il vetro borosilicato, quello dei recipienti da laboratorio, si dilata per grado solo poco più di un terzo. La stessa parete di 8 mm fatta di questo vetro è tirata con 4,9 MPa al massimo e nel modello regge.",
+        "cold": "Al contrario è peggio. Se acqua a 20 °C entra in un bicchiere a 100 °C, la faccia interna si restringe subito e la trazione è lì dove c’è l’acqua. Con 35 MPa diventa più del doppio. Allora si crepa anche la parete di 2 mm.",
+        "link_tear": "Come una tensione congelata possa perfino rinforzare un vetro lo mostra"
+      },
+      "computed": {
+        "wall": "Si calcola un pezzo di parete piana. Fin dal primo momento all’interno c’è acqua a temperatura fissa, e fuori nessun calore si perde nell’aria. Poiché il bicchiere è chiuso tutt’intorno, la parete può dilatarsi ma non curvarsi.",
+        "series": "Ecco quanto è calda la parete in ogni punto e in ogni momento. Ogni termine della somma si spegne per conto suo, prima quelli fini. La pagina ne usa 120.",
+        "formula": "Per l’acqua calda c’è una regola pratica di Lu e Fleck, che qui è giusta entro l’1 %. σ₀ sarebbe la trazione se una faccia fosse già tutta calda e il resto ancora freddo: 63 MPa per un salto di 80 K. Anche nella parete più spessa ne arriva alla faccia esterna al massimo il 31 %.",
+        "assumed": "Lo scambio di calore di 1000 W/(m²·K) e i 13 MPa che il vetro regge sono ipotizzati. Entrambi decidono se si crepa: con 500 W/(m²·K) reggerebbe anche la parete di 8 mm, con 12,8 MPa e per un pelo.",
+        "measured": "I ricercatori Bradt e Martens hanno calcolato quale salto rapido di temperatura sopportano le stoviglie da cucina: circa 56 K in vetro sodico-calcico e circa 183 K in borosilicato, cioè 3,3 volte tanto. La parete di 8 mm qui regge 67 e 212 K, 3,2 volte tanto. Il rapporto non dipende dai 13 MPa ipotizzati, i due valori sì.",
+        "left_out": "Non calcolati: il fondo e il bordo, dove la parete è più spessa o curva e molti bicchieri si crepano per primi; il raffreddarsi dell’acqua contro il vetro; i graffi che crescono lentamente sotto trazione; le tensioni rimaste dalla fabbricazione; il percorso della crepa."
+      },
+      "sweet": {
+        "answer": "Il bicchiere si crepa dalla sua faccia fredda, non dove sta l’acqua calda. L’interno si dilata e strappa l’esterno.",
+        "sooner": "Spesso vuol dire più facilmente, non prima. Se il vetro reggesse solo 8 MPa, nel modello si creperebbe anche la parete di 2 mm, e già dopo 0,8 s; quella di 8 mm solo dopo 4,1 s. Ma a quella sottile la trazione forte è per lo più risparmiata.",
+        "spoon": "E il cucchiaio nel bicchiere? Già un centinaio di anni fa un’opera di consultazione per studenti scriveva che un cucchiaio d’argento prende il primo calore. A conti fatti, un cucchiaio d’acciaio di 30 g raffredda 200 g di acqua bollente di 1,3 K. La trazione scende da 15,5 a 15,2 MPa, e il bicchiere si crepa lo stesso.",
+        "splash": "Anche se il cucchiaio raffreddasse solo il primo sorso di 20 g, e all’istante, sarebbero 11,5 K. Se l’acqua restasse così, tirerebbe ancora troppo, con 13,2 MPa. Se aiuti perché rompe il getto, la pagina non lo calcola; non abbiamo trovato alcuna misura.",
+        "warm": "Conta di più la temperatura del bicchiere. Se è a 40 invece che a 20 °C, è tirato con 11,6 MPa al massimo, e nel modello la parete di 8 mm regge.",
+        "link_steam": "Quanto calore c’è nell’acqua calda e nel vapore lo mostra"
+      },
+      "symbols": {
+        "s": "tensione in uno strato, trazione positiva",
+        "E": "modulo di Young, 70 000",
+        "alpha": "dilatazione per grado, 9 · 10⁻⁶",
+        "nu": "coefficiente di Poisson, 0,2",
+        "mean": "temperatura media della parete",
+        "T": "temperatura dello strato",
+        "Bi": "numero di Biot",
+        "h": "scambio di calore dall’acqua alla parete",
+        "H": "spessore della parete",
+        "k": "conducibilità termica del vetro, 1",
+        "TW": "temperatura dell’acqua",
+        "T0": "temperatura del bicchiere all’inizio",
+        "beta": "soluzioni della seconda riga, una per termine",
+        "Cn": "peso di ogni termine",
+        "x": "distanza dalla faccia esterna",
+        "kappa": "diffusività termica del vetro, 5,6 · 10⁻⁷",
+        "t": "tempo da quando si versa l’acqua",
+        "smax": "trazione massima sulla faccia esterna",
+        "s0": "trazione se una faccia fosse tutta calda e il resto freddo",
+        "dT": "differenza tra acqua e bicchiere"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crackedglass": {
+          "hot": {
+            "title": "Acqua calda: 15,5 MPa sulla faccia esterna",
+            "setting": "Parete 8 mm, bicchiere 20 °C, acqua 100 °C, vetro sodico-calcico.",
+            "reads": "La trazione massima, senza crepa.",
+            "why": "Verifica tutto il calcolo con la formula che Lu e Fleck hanno adattato alla loro soluzione esatta. Qui è giusta entro il 6 per mille; è ammesso l’1 %."
+          },
+          "cold": {
+            "title": "Acqua fredda: 34 MPa sulla faccia interna",
+            "setting": "Parete 8 mm, bicchiere 100 °C, acqua 20 °C, vetro sodico-calcico.",
+            "reads": "La trazione massima, senza crepa.",
+            "why": "Verifica il caso inverso con la formula per l’acqua fredda. È un’approssimazione; il modello dà 35 MPa, è ammesso il 3 %."
+          },
+          "when": {
+            "title": "Massima dopo 16 s",
+            "setting": "Parete 8 mm, bicchiere 20 °C, acqua 100 °C, vetro sodico-calcico.",
+            "reads": "Il tempo fino alla trazione massima, senza crepa.",
+            "why": "Verifica quanto in fretta il calore attraversa la parete. Il modello dà 17,5 s, un decimo più tardi dell’approssimazione; è ammesso il 12 %. In quel momento la trazione cambia appena."
+          },
+          "ratio": {
+            "title": "Il borosilicato regge 3,3 volte tanto",
+            "setting": "Parete 8 mm, vetro borosilicato, confrontato con quello sodico-calcico.",
+            "reads": "Il salto che la parete regge, diviso per quello del vetro sodico-calcico.",
+            "why": "Verifica il confronto dei due vetri con il calcolo di Bradt e Martens per le stoviglie da cucina. Il modello dà 3,2; è ammesso il 10 %."
+          },
+          "spoon": {
+            "title": "Il cucchiaio toglie 1,3 K",
+            "setting": "Cucchiaio di 30 g a 20 °C, acqua di 200 g a 100 °C.",
+            "reads": "Di quanto il cucchiaio raffredda l’acqua.",
+            "why": "Verifica quanto calore il cucchiaio può prendere al massimo. Le due masse sono ipotizzate.",
+            "step": "Per grado il cucchiaio immagazzina 30 · 0,466 = 14,0 J, l’acqua 200 · 4,181 = 836 J. Degli 80 K di differenza l’acqua perde la parte 14,0/850: 1,3 K."
+          }
+        }
+      },
+      "symbols": {
+        "crackedglass_s": "trazione massima",
+        "crackedglass_S0": "trazione se una faccia fosse già cambiata del tutto e il resto per nulla",
+        "crackedglass_E": "modulo di Young, 70 000",
+        "crackedglass_alpha": "dilatazione per grado, 9 · 10⁻⁶",
+        "crackedglass_nu": "coefficiente di Poisson, 0,2",
+        "crackedglass_dT": "differenza tra acqua e bicchiere, 80",
+        "crackedglass_Bi": "numero di Biot, 8",
+        "crackedglass_t": "tempo fino alla trazione massima",
+        "crackedglass_H": "spessore della parete, 0,008",
+        "crackedglass_kappa": "diffusività termica del vetro, 5,6 · 10⁻⁷",
+        "crackedglass_r": "rapporto dei due salti",
+        "crackedglass_dTB": "salto che regge il borosilicato, 330",
+        "crackedglass_dTK": "salto che regge il vetro sodico-calcico, 100",
+        "crackedglass_delta": "raffreddamento dell’acqua",
+        "crackedglass_dTS": "differenza tra acqua e cucchiaio, 80",
+        "crackedglass_m": "massa del cucchiaio, 30",
+        "crackedglass_c": "calore specifico dell’acciaio, 0,466",
+        "crackedglass_M": "massa dell’acqua, 200",
+        "crackedglass_cW": "calore specifico dell’acqua, 4,181"
+      }
+    }
+  }
+}

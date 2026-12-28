@@ -1,0 +1,127 @@
+{
+  "experiments": {
+    "percolate": {
+      "view_layer": "Eine Schicht aus Körnern und Poren im Schnitt, darüber Wasser, das in die Poren dringt",
+      "view_chart": "Anteil der durchlässigen Schichten, der nassen Poren und Ausfluss, aufgetragen gegen den Anteil der Poren",
+      "at": {
+        "layer": "Eine Schicht aus kleinen Zellen, aufgeschnitten: Bei jeder entscheidet der Zufall, ob sie ein Korn ist oder eine Pore. Darüber steht Wasser und drückt hinein. Es geht nur von Pore zu Pore, über eine gemeinsame Seite, auch seitwärts und wieder hinauf.",
+        "try": "Bei 59 % Poren bleibt das Wasser in dieser Schicht stecken. Geben Sie ein wenig mehr Poren dazu und schauen Sie, was unten ankommt."
+      },
+      "key": {
+        "grain": "Korn",
+        "dry": "trockene Pore",
+        "still": "Wasser, das steht",
+        "flow": "Wasser, das fliesst",
+        "caption": "Je kräftiger das Blau, desto mehr fliesst durch die Pore, verglichen mit der stärksten Stelle der Schicht. Solange das Wasser noch vordringt, haben alle nassen Poren die Farbe des stehenden Wassers."
+      },
+      "chart": {
+        "percent": "{{value}} %",
+        "axis": "Anteil der Poren",
+        "through": "Schichten, die Wasser durchlassen",
+        "wet": "nasse Poren, von allen Poren",
+        "outflow": "Ausfluss, verglichen mit einer Schicht ohne Körner",
+        "caption": "Mittel aus je 40 ausgelosten Schichten von 24 × 24 Zellen. Senkrechte Linie: die Schwelle einer endlosen Schicht, 59.3 %."
+      },
+      "play": {
+        "title": "Wasser auf die Schicht geben",
+        "hint": "Verändern Sie den Anteil der Poren, lassen Sie das Wasser neu eindringen oder losen Sie eine andere Schicht aus. Wie viele Poren braucht es, bis unten etwas ankommt?",
+        "again": "Neue Schicht",
+        "open": "Anteil der Poren",
+        "open_hint": "Mehr Poren lassen jede bisherige Pore stehen.",
+        "side": "Zellen pro Seite",
+        "side_hint": "Kleine Schichten lassen Wasser öfter durch oder halten es öfter auf, als der Anteil der Poren erwarten lässt.",
+        "pores_tile": "Poren, von allen Zellen",
+        "wet_tile": "Nass, von allen Poren",
+        "flowing_tile": "Mit fliessendem Wasser, von allen Poren",
+        "outflow_tile": "Ausfluss, verglichen mit einer Schicht ohne Körner",
+        "status": {
+          "dry": "Das Wasser steht auf der Schicht.",
+          "soaking": "Schritt {{step}}. Nasse Poren: {{wet}}.",
+          "shut": "In der obersten Reihe ist keine Pore. Es kommt kein Wasser hinein.",
+          "stuck": "Das Wasser bleibt stecken. Nasse Poren: {{wet}} von {{pores}}. Tiefste nasse Reihe: {{depth}} von {{side}}.",
+          "through": "Das Wasser kommt durch. Nasse Poren: {{wet}} von {{pores}}. Wasser fliesst durch: {{flowing}}. Der Ausfluss beträgt {{outflow}} % dessen, was ohne Körner käme."
+        }
+      },
+      "sweet": {
+        "answer": "In einer kleinen Schicht entscheidet bei 59 % der Zufall. Erst in einer endlosen Schicht wird die Grenze scharf: Unter 59.3 % Poren endet in diesem Modell jeder Weg an Körnern, darüber führt einer hindurch. Die Schicht vom Anfang ist so ausgesucht, dass sie bei 59 % hält und bei 60 % leckt.",
+        "trickle": "Und dann rauscht es nicht, es rinnt. Bei 60 % sind in dieser Schicht 656 von 960 Poren nass, aber nur durch 351 fliesst Wasser. In den anderen 305 steht es, denn sie liegen in Sackgassen. Unten kommen 2.3 % dessen heraus, was ohne Körner käme.",
+        "average": "Im Mittel über die 40 Schichten der Grafik ist es ähnlich. Bei 60 % Poren lassen 23 davon Wasser durch, der Ausfluss beträgt aber erst 4.0 %. Bei 70 % lassen es alle durch, und der Ausfluss steigt auf 20.3 %, bei 80 % auf 43.5 %.",
+        "mesh": "Gemessen wurde das mit Strom statt Wasser. B. P. Watson und P. L. Leath berichteten 1974, wie gut ein Drahtgitter mit 137 × 137 Kreuzungen noch leitet, wenn Kreuzungen entfernt werden. Ihre Schwelle lag bei 41.3 ± 0.5 % entfernten, also bei 58.7 % übrigen Kreuzungen, knapp unter den 59.3 % des Modells.",
+        "space": "Boden und Gestein sind räumlich, und dort hat das Wasser mehr Wege um ein Korn herum. In einem Modell aus Würfeln statt Quadraten liegt die Schwelle schon bei 31.2 % Poren."
+      },
+      "model": {
+        "intro": "Jede Zelle ist mit der Wahrscheinlichkeit p eine Pore, was immer ihre Nachbarn sind. Eine Pore wird nass, wenn eine Kette von Poren sie mit dem Wasser oben verbindet. Reicht eine Kette bis zur untersten Reihe, fliesst Wasser hindurch. Der Druck treibt es an: Er ist 1 über der Schicht und 0 darunter.",
+        "balance": "Zwei benachbarte Poren verbindet ein Kanal. Durch ihn fliesst umso mehr, je verschiedener die beiden Drücke sind. In einer Pore sammelt sich nichts: Was hineinfliesst, fliesst auch hinaus. Summiert wird über alle Nachbarporen; am oberen und unteren Rand zählt das Wasser draussen mit.",
+        "outflow": "Der Ausfluss, verglichen mit derselben Schicht ohne ein einziges Korn. Dort stehen L Säulen nebeneinander, jede mit L + 1 Kanälen hintereinander.",
+        "rise": "So wächst der Ausfluss einer sehr grossen Schicht knapp über der Schwelle. Aus Grassbergers Rechnungen folgt t ≈ 1.31, am Drahtgitter gemessen wurden 1.38 ± 0.12. Weil t grösser als 1 ist, beginnt die Kurve flach.",
+        "left_out": "Weggelassen sind die dritte Raumrichtung, Kapillarkräfte, eingeschlossene Luft, das Gewicht des Wassers, verschieden weite Poren und Körner, die quellen oder mitgeschwemmt werden.",
+        "forest_link": "Dieselbe Schwelle, nur brennt es dort:"
+      },
+      "symbols": {
+        "Pi": "Druck in der Pore i, von 0 bis 1",
+        "Pj": "Druck in einer Nachbarpore j, von 0 bis 1",
+        "A": "Ausfluss, als Anteil der Schicht ohne Körner",
+        "Q": "Ausfluss der Schicht, wenn ein Kanal bei Druckunterschied 1 gerade 1 durchlässt",
+        "Q0": "derselbe Ausfluss ohne Körner",
+        "L": "Zellen pro Seite",
+        "p": "Anteil der Poren: Wahrscheinlichkeit, dass eine Zelle eine Pore ist",
+        "pc": "Schwelle der endlosen Schicht, 0.592746",
+        "t": "Exponent des Ausflusses"
+      },
+      "computed": {
+        "draws": "Die Schicht kommt aus einem Zufallsgenerator mit Startzahl (Mulberry32): Eine Zelle ist eine Pore, wenn ihre Zufallszahl unter p liegt. Pro Schritt rückt das Wasser von jeder nassen Pore zu deren Nachbarn vor. Die Schritte sind keine Zeit in Sekunden.",
+        "solve": "Für die Strömung gibt es eine lineare Gleichung pro Pore, bei 60 × 60 Zellen bis zu 3600, gelöst durch Elimination. Eine Differentialgleichung ist nicht dabei: Gezeigt wird der Zustand, der sich am Ende einstellt.",
+        "sources": "Die Schwellen stehen in den Wikipedia-Artikeln «Percolation theory» und «Percolation threshold». Dasselbe Gitter mit Strom statt Wasser rechnete P. Grassberger 1998 bis zu 4096 Zellen pro Seite durch."
+      }
+    },
+    "checks": {
+      "cases": {
+        "percolate": {
+          "mesh": {
+            "title": "Ein Korn auf zehn Zellen",
+            "setting": "20 Schichten von 40 × 40 Zellen mit 90 % Poren, ab der Schicht vom Anfang. Der Knopf stellt die erste ein.",
+            "reads": "Watson und Leath geben für die Leitfähigkeit ihres Gitters eine Näherung an, die ausserhalb der Umgebung der Schwelle zur Messung passt.",
+            "why": "Prüft die Strömung an einer Formel, die zu einem echten Drahtgitter passte: 0.6978 statt 0.7015. Das Mittel aus 20 Schichten schwankt um rund 1 %, erlaubt sind 3 %."
+          },
+          "span": {
+            "title": "Wie oft kommt es an der Schwelle durch?",
+            "setting": "1000 Schichten von 16 × 16 Zellen mit 59.2746 % Poren, ab der Schicht vom Anfang. Der Knopf stellt die erste ein.",
+            "reads": "Grassberger loste 152.9 Millionen solcher Schichten aus. Durchlässig war ein Anteil von 0.518070.",
+            "why": "Prüft den Zufall und die Wege: 541 der 1000 Schichten lassen Wasser durch. Ein solcher Anteil schwankt um rund 3 %, erlaubt sind 9 %."
+          },
+          "carrying": {
+            "title": "Durch wie viele Poren fliesst es?",
+            "setting": "Dieselben 1000 Schichten; gezählt werden nur die durchlässigen. Der Knopf stellt die erste ein.",
+            "reads": "Grassberger zählte in den durchlässigen Schichten im Mittel 82.7607 Zellen, die Strom führen, wenn man zwischen oben und unten eine Spannung anlegt.",
+            "why": "Prüft, welche Poren in Sackgassen liegen: im Mittel fliesst durch 81.9 von 256 Zellen Wasser. Das Mittel schwankt um rund 1.3 %, erlaubt sind 4 %."
+          },
+          "ring": {
+            "title": "Rund um ein Korn",
+            "setting": "Eine Schicht von 3 × 3 Zellen, nur die mittlere ist ein Korn.",
+            "reads": "Oben und unten liegt das Gitter an je einer Schiene, links und rechts ist es offen.",
+            "why": "Prüft die Gleichungen von Hand: 16/21, also 76.2 % des Ausflusses ohne Korn.",
+            "step": "Links und rechts ist gleich, die Mitte hat den Druck 1/2. Aus den Bilanzen folgt 11/14 in den oberen Ecken und 6/7 dazwischen. Oben fliessen also 2 · 3/14 + 1/7 = 4/7 hinein, ohne Korn wären es 3/4."
+          },
+          "cross": {
+            "title": "Ein gerader Weg mit zwei Sackgassen",
+            "setting": "Eine Schicht von 3 × 3 Zellen: Poren sind nur die mittlere Spalte und die mittlere Reihe.",
+            "reads": "Oben und unten liegt das Gitter an je einer Schiene. Strom führen nur Zellen, die auf zwei getrennten Wegen mit beiden verbunden sind.",
+            "why": "Prüft, dass Sackgassen nichts beitragen: Fünf Poren sind nass, durch drei fliesst Wasser, der Ausfluss ist ein Drittel.",
+            "step": "Der Weg hat vier Kanäle hintereinander und lässt 1/4 durch. Ohne Körner sind es drei solche Wege, also 3/4."
+          }
+        }
+      },
+      "symbols": {
+        "percolate_A": "Ausfluss, als Anteil der Schicht ohne Körner",
+        "percolate_L": "Zellen pro Seite",
+        "percolate_p": "Anteil der Poren: Wahrscheinlichkeit, dass eine Zelle eine Pore ist",
+        "percolate_Q": "Ausfluss der Schicht, wenn ein Kanal bei Druckunterschied 1 gerade 1 durchlässt",
+        "percolate_Q0": "derselbe Ausfluss ohne Körner",
+        "percolate_pc": "Schwelle der endlosen Schicht, 0.592746",
+        "percolate_x": "Anteil der Körner, 1 − p",
+        "percolate_R": "Anteil der Schichten, die Wasser durchlassen",
+        "percolate_N": "Zellen, durch die etwas fliesst, im Mittel der durchlässigen Schichten"
+      }
+    }
+  }
+}

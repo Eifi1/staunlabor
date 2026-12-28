@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pianoanswers": {
+      "at": {
+        "piano": "Treten Sie auf das rechte Pedal eines Klaviers, so heben sich die Dämpfer von den Saiten. Singen Sie nun einen Ton kräftig in den Kasten und hören Sie auf: Das Klavier klingt nach, ohne dass jemand eine Taste angeschlagen hat.",
+        "sing": "Hier sehen Sie oben die Teiltöne der Stimme, unten die 88 Tasten und über jeder Taste einen Balken: wie stark ihre Saite mitschwingt. Drücken Sie auf «Singen», dann wachsen die Balken, solange die Stimme klingt, und sinken danach langsam ab.",
+        "helmholtz": "Hermann von Helmholtz beschreibt den Versuch in seiner «Lehre von den Tonempfindungen» gleich zweimal: mit einer einzigen, stumm gedrückten Taste und mit allen Dämpfern oben. Beides können Sie hier einstellen. Beim zweiten kam sogar der gesungene Vokal zurück."
+      },
+      "play": {
+        "title": "Singen Sie ins Klavier",
+        "hint": "Wechseln Sie den Vokal und achten Sie darauf, welche Saite am stärksten antwortet. Singen Sie dann ein paar Cent neben der Taste.",
+        "sing": "Singen",
+        "stop": "Anhalten",
+        "voice": "Stimme",
+        "voice_whistle": "Pfiff",
+        "voice_a": "«a»",
+        "voice_i": "«i»",
+        "voice_u": "«u»",
+        "free": "Freie Saiten",
+        "free_pedal": "alle (Pedal)",
+        "free_one": "nur eine Taste",
+        "key": "Gesungener Ton",
+        "key_hint": "Als Taste gezählt, von links. A4 ist Taste 49 mit 440 Hz, C4 das mittlere C. Die Namen sind international: B ist das deutsche H.",
+        "cents": "Daneben gesungen",
+        "cents_hint": "In Cent (ct), Hundertsteln eines Halbtons. Bei ±50 liegt die Stimme genau zwischen zwei Tasten.",
+        "held": "Gedrückte Taste",
+        "held_hint": "Langsam und ohne Anschlag gedrückt: Nur diese Saite ist frei.",
+        "sing_s": "Gesungen während",
+        "sing_hint": "So lange hält die Stimme den Ton, hier völlig ruhig.",
+        "ring_s": "Saite klingt nach",
+        "ring_hint": "Bis ihr Ausschlag auf ein Zehntel gefallen ist, 20 dB. 3.4 s hat Klaus Wogram beim Ton D3 eines kleinen Klaviers gemessen; hier gilt eine Zeit für alle Saiten.",
+        "sound_hint": "Stellen Sie die Lautstärke zuerst niedrig ein und drücken Sie dann auf «Singen». Zu hören sind reine Sinustöne: erst die Stimme, danach die Saiten. Wie laut das Klavier im Verhältnis zur Stimme antwortet, ist frei gewählt.",
+        "caption": "Ohne Lauf zeigt das Bild den Moment, in dem die Stimme aufhört. 0 dB: So stark schwingt eine Saite, die genau auf den gesungenen Ton gestimmt ist, vom stärksten Teilton der Stimme angetrieben. Ab der gestrichelten Linie zählt eine Saite hier als Antwort; unter −40 dB ist nichts gezeichnet.",
+        "tuning_caption": "Die Saite der gesungenen Taste, angetrieben von einem reinen Ton neben ihr: wie viele Dezibel ihr zum genauen Treffer fehlen. Gestrichelt: wo Ihre Stimme gerade liegt.",
+        "sung_tile": "Gesungener Ton",
+        "meets_tile": "Teilton der Stimme, der am stärksten weckt",
+        "gap_tile": "Teilton der Saite daneben um",
+        "tenth_tile": "Daneben bis ein Zehntel der Energie bleibt",
+        "status": {
+          "own": "Saiten, die antworten: {{number}}. Am stärksten schwingt {{loudest}}, die Saite des gesungenen Tons, mit {{db}} dB.",
+          "other": "Saiten, die antworten: {{number}}. Am stärksten schwingt {{loudest}} mit {{db}} dB: Teilton {{string_partial}} der Saite trifft Teilton {{voice_partial}} der Stimme. Die Saite des gesungenen Tons, {{own}}, kommt auf {{own_db}} dB.",
+          "none": "Keine Saite kommt auf {{least}} dB. Am nächsten kommt {{loudest}} mit {{db}} dB: Kein kräftiges Paar von Teiltönen trifft sich genau genug.",
+          "one_answers": "{{loudest}} antwortet mit {{db}} dB: Teilton {{string_partial}} der Saite trifft Teilton {{voice_partial}} der Stimme.",
+          "one_silent": "{{loudest}} bleibt fast still, {{db}} dB: Am meisten bewirkt Teilton {{voice_partial}} der Stimme an Teilton {{string_partial}} der Saite; die beiden liegen {{gap}} Cent auseinander.",
+          "one_weak": "{{loudest}} bleibt fast still, {{db}} dB: Am meisten bewirkt Teilton {{voice_partial}} der Stimme an Teilton {{string_partial}} der Saite. Doch selbst bei genauem Treffer ist er zu schwach, um diese Saite zu wecken."
+        }
+      },
+      "view": {
+        "piano": "Teiltöne der Stimme, Tastatur und über jeder Taste, wie stark ihre Saite mitschwingt",
+        "tuning": "Wie stark eine Saite schwingt, wenn der Ton neben ihr liegt",
+        "voice": "Stimme",
+        "stops": "die Stimme hört auf",
+        "sings": "singt seit {{seconds}} s",
+        "silent": "still seit {{seconds}} s",
+        "whole": "schwingt als Ganzes",
+        "parts": "schwingt in Teilen",
+        "beside": "Ton neben der Saite, Cent"
+      },
+      "model": {
+        "intro": "Eine gesungene Note ist nicht ein Ton, sondern eine Reihe: der Grundton f und seine Vielfachen, die Teiltöne. Auch eine Saite schwingt in einer Reihe von Weisen, als Ganzes, in zwei Hälften, in drei Teilen. Sie antwortet, wo eine Frequenz der einen Reihe auf eine der anderen fällt.",
+        "partials": "Die Teiltöne der Saite liegen fast bei den Vielfachen. Weil der Stahl etwas steif ist, liegen sie ein wenig darüber.",
+        "pushes": "Die Stimme rüttelt am Resonanzboden, und der Boden am Ende jeder Saite. Jeder dieser Stösse ist winzig. Kommt er im Takt der Saite, legt sich einer auf den andern. Kommt er daneben, heben sich spätere und frühere Stösse auf.",
+        "gathered": "So viel hat sich nach der Singzeit S angesammelt, gemessen in Sekunden voller Stösse. Bei einem genauen Treffer ist der Abstand δ null und G am grössten.",
+        "fading": "Wie schnell eine Saite ausklingt, folgt aus der Zeit T, in der ihr Ausschlag auf ein Zehntel fällt.",
+        "level": "Der Balken einer Saite: alle Paare von Teiltönen zusammen, verglichen mit einer Saite, die genau auf dem gesungenen Ton liegt. Hohe Saiten gewinnen mehr, weil die Stösse auf ihnen öfter hin und her laufen.",
+        "voice": "Die Stärken der Teiltöne nimmt die Seite aus dem Modell der sprechenden Rohre: Der Mund formt aus demselben Summen ein a, ein i oder ein u, indem er andere Teiltöne hervorhebt. Der Pfiff hat hier nur einen einzigen.",
+        "left_out": "Weggelassen: Keine Stimme hält so ruhig wie diese; eine echte schwankt und streift dabei mehr Saiten, jede kürzer. Der Resonanzboden nimmt hier alle Töne gleich auf. Hohe Teiltöne klingen in Wirklichkeit rascher aus, viele Tasten haben zwei oder drei Saiten, die obersten gar keinen Dämpfer, und die Saiten wecken sich auch gegenseitig. Wie laut jede im Raum zu hören ist, rechnet die Seite nicht."
+      },
+      "computed": {
+        "system": "Statt der Schwingung selbst rechnet die Seite, was sich in ihr ansammelt. Ein Stoss läuft zum andern Ende der Saite, kommt nach der Dauer einer Schwingung zurück, ein wenig schwächer, und trifft auf den nächsten.",
+        "trips": "Die Summe über alle Umläufe während des Singens. Bei A3 sind das in zwei Sekunden 440 Umläufe; in guter Näherung ergibt die Summe die Formel G von oben.",
+        "solved": "Für jede der 88 Saiten und jeden Teilton der Stimme bis 5000 Hz sucht die Seite die beiden nächsten Teiltöne der Saite und zählt sie zusammen, als Summe der Quadrate. Verstummt die Stimme, fällt jeder Balken gleich schnell: 20 dB in der Zeit T."
+      },
+      "sweet": {
+        "answer": "Das Klavier singt zurück, weil jede Saite aus Ihrer Stimme genau das herausnimmt, was sie selbst schwingen kann, und es nach dem Singen weiterklingen lässt.",
+        "vowels": "Darum antwortet nicht immer die Saite, deren Ton Sie singen. In diesem Modell weckt dasselbe A3 beim «i» am stärksten die Saite A3, beim «u» A4 und beim «a» E4, deren Ton Sie gar nicht gesungen haben. Jeder Vokal hinterlässt eine andere Auswahl von Saiten, und so kommt mit dem Ton auch der Vokal zurück.",
+        "patience": "Und je länger eine Saite nachklingt, desto genauer will sie getroffen sein. Bei A3 und zehn Sekunden Singen bleibt ein Zehntel der Energie, wenn der Ton 28.6 Cent danebenliegt und die Saite 0.3 s nachklingt. Bei 3.4 s genügen dafür 2.5 Cent, bei 10 s sogar 0.9 Cent. Wer lange sammelt, bei dem heben sich auch kleine Fehler auf die Dauer auf.",
+        "caption": "Dieselbe Saite A3 mit drei Nachklangzeiten, je zehn Sekunden lang von einem reinen Ton angetrieben. In Dezibel unter dem genauen Treffer.",
+        "sharp": "Bei langem Singen gilt für jeden Körper, der mitschwingt: Je mehr Schwingungen N er allein macht, bis ein Zehntel seiner Energie bleibt, desto schmaler ist das Fenster Δf nach jeder Seite. Helmholtz druckt dazu eine Tabelle.",
+        "third": "Deshalb hört man auch die Stimmung des Klaviers. Der fünfte Teilton der Stimme bildet mit den Oktaven des Grundtons eine reine grosse Terz, die Terz der Tasten ist aber 13.7 Cent grösser. Singen Sie A3 auf «a», so bleibt C♯6 mit −38 dB fast still, obwohl es auf dem Papier der fünfte Teilton wäre.",
+        "links": "Mehr dazu:"
+      },
+      "symbols": {
+        "fkn": "Frequenz des Teiltons n der Saite k",
+        "n": "Nummer des Teiltons der Saite",
+        "fk": "tiefster Ton der Saite k",
+        "k": "Taste, von links gezählt",
+        "B": "Steifigkeit der Saite, ohne Einheit",
+        "G": "angesammelte Stösse",
+        "delta": "Abstand der beiden Teiltöne, als Winkel je Sekunde",
+        "alpha": "wie rasch die Saite ausklingt",
+        "S": "Dauer des Singens",
+        "i": "imaginäre Einheit",
+        "m": "Nummer des Teiltons der Stimme",
+        "f": "gesungener Ton",
+        "T": "Nachklang bis auf ein Zehntel des Ausschlags",
+        "Lk": "Balken der Saite k",
+        "Ak": "alle Paare von Teiltönen zusammen",
+        "am": "Stärke des Teiltons m, der stärkste ist 1",
+        "u": "wie schnell die Saite schwingt",
+        "v": "wie schnell der Steg sie bewegt",
+        "j": "Nummer des Umlaufs",
+        "Df": "Fehler, bei dem ein Zehntel der Energie bleibt",
+        "N": "Schwingungen, bis ein Zehntel der Energie bleibt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pianoanswers": {
+          "shared": {
+            "title": "Der gemeinsame Oberton",
+            "setting": "«a» auf A4, nur E4 gedrückt, Nachklang 0.3 s.",
+            "reads": "Der dritte Teilton der Stimme und der vierte der Saite liegen beide bei 1320 Hz.",
+            "why": "Prüft, dass die Seite das richtige Paar findet. Auf der Seite liegen die beiden 3.8 Cent auseinander, weil die Saite temperiert gestimmt und etwas steif ist: Mit 3.4 s Nachklang bliebe E4 bei −34 dB, darum steht hier ein kurzer."
+          },
+          "undertone": {
+            "title": "Singen, was eine Duodezime tiefer liegt",
+            "setting": "«i» auf F2, nur C4 gedrückt.",
+            "reads": "Der Teilton der Stimme, der C4 weckt: der dritte.",
+            "why": "Prüft Helmholtz’ Versuch mit dem Holzspan auf der Saite: Der Span zuckt am stärksten, wenn ein Ton angeschlagen wird, von dem die Saite ein Teilton ist. F gehört zu den Tönen, die er nennt."
+          },
+          "window": {
+            "title": "Helmholtz’ Tabelle: ein Achtelton",
+            "setting": "Pfiff auf A2, zehn Sekunden, Nachklang 0.691 s (angezeigt 0.7).",
+            "reads": "Klingt ein Körper nach 38 Schwingungen auf ein Zehntel der Energie ab, so bleibt ihm auch dann ein Zehntel, wenn der Ton einen Achtelton danebenliegt: 25 Cent.",
+            "why": "Prüft, wie Nachklang und Treffgenauigkeit zusammenhängen. Die Tabelle ist gerundet, darum ist 1 % erlaubt."
+          },
+          "third": {
+            "title": "Die Terz, die danebenliegt",
+            "setting": "«a» auf A3, nur C♯6 gedrückt.",
+            "reads": "Die Terz der Tasten ist 13.69 Cent grösser als die reine, in der der fünfte Teilton liegt.",
+            "why": "Prüft die Lage der Saiten: gleichmässig temperiert, die Stimme dagegen aus reinen Vielfachen."
+          },
+          "trips": {
+            "title": "Stoss für Stoss gezählt",
+            "setting": "Pfiff 10 Cent über A3, nur A3 gedrückt, zwei Sekunden, Nachklang 3.4 s.",
+            "reads": "Der Balken von A3: 17.0 dB unter einer Saite, die genau getroffen wird.",
+            "why": "Prüft die Formel für die angesammelten Stösse auf einem zweiten Weg.",
+            "step": "Helmholtz sagt nur, dass sich sehr viele kleine Stösse ansammeln müssen. Hier läuft jeder einzeln hin und zurück, verliert dabei ein wenig und zählt mit seiner Phase; dieselbe Summe für eine Saite auf dem gepfiffenen Ton ist die Null. Die Seite nimmt die Stösse als gleichmässigen Strom, darum ist 0.1 % erlaubt."
+          }
+        }
+      },
+      "symbols": {
+        "pianoanswers_m": "Nummer des Teiltons der Stimme",
+        "pianoanswers_f": "gesungener Ton",
+        "pianoanswers_T": "Nachklang bis auf ein Zehntel des Ausschlags",
+        "pianoanswers_N": "Schwingungen, bis ein Zehntel der Energie bleibt",
+        "pianoanswers_S": "Dauer des Singens",
+        "pianoanswers_j": "Nummer des Umlaufs",
+        "pianoanswers_fs": "gemeinsame Frequenz",
+        "pianoanswers_fC": "Ton der Saite C4",
+        "pianoanswers_Delta": "Terz der Tasten über der reinen",
+        "pianoanswers_L": "Balken von A3",
+        "pianoanswers_P": "Summe der Stösse",
+        "pianoanswers_s": "Ton der Saite",
+        "pianoanswers_q": "was ein Umlauf von einem Stoss übrig lässt"
+      }
+    }
+  }
+}

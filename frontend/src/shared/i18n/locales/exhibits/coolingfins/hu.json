@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "coolingfins": {
+      "at": {
+        "chip": "Egy processzor chipje nagyjából akkora, mint egy hüvelykujj körme. A felvett áram teljesen hővé alakul, itt ez 65 W. Ezért a chipen egy 5-ször 5 cm-es alumíniumlemez fekszik, rajta vékony bordák állnak, és egy kis ventilátor levegőt fúj közéjük.",
+        "page": "Ön dönti el, hány borda legyen, milyen magas és milyen vastag. Alattuk azt olvashatja, mennyire melegszik fel a lemez, és mennyi levegő jut még át."
+      },
+      "view_comb": "A hűtő: balra elölről a bordákkal, a lemezzel és a chippel, jobbra felülről a résekben áramló levegővel",
+      "view_chart": "Diagram: a lemez melegedése a bordák számától függően. A ventilátorral egy legjobb számig csökken, majd újra nő, állandó szélben szinte mindenhol csökken.",
+      "play": {
+        "title": "A fésű a chipen",
+        "hint": "Tegyen egyre több bordát a chipre, amíg a lemez már nem lesz hűvösebb. Aztán hasonlítsa össze az állandó széllel.",
+        "winds": {
+          "fan": "Kis ventilátor",
+          "steady": "Állandó szél, 2 m/s"
+        },
+        "fins": "Bordák száma",
+        "height_mm": "Bordák magassága",
+        "thick_mm": "Egy borda vastagsága",
+        "power_w": "A chip hője",
+        "power_w_hint": "A modellben kétszer annyi hő kétszer annyival melegíti a lemezt a levegő fölé.",
+        "caption": "Méretarányos; minél vörösebb, annál forróbb. Balra lent a lemez hőmérséklete, jobbra az átjutó levegő. A vonalkák a levegőt mutatják, kétszázszor lassítva. Az igazi processzorok lelassulnak, ha túlmelegszenek, a modell nem.",
+        "chart_caption": "Hány fokkal melegebb a lemez a levegőnél. A pont az Ön hűtője; a felső szélen álló háromszög azt jelenti: melegebb, mint ameddig a diagram ér.",
+        "status": {
+          "few": "{{fins}} borda: a lemez hőmérséklete {{plate}} °C. Másodpercenként {{flow}} L levegő jut át, de túl kevés felületet talál. Több borda jobban hűtene.",
+          "good": "{{fins}} borda: a lemez hőmérséklete {{plate}} °C. Ezzel a ventilátorral, ilyen magas és ilyen vastag bordákkal ennél sokkal hűvösebb nem lehet.",
+          "many": "{{fins}} borda: a lemez hőmérséklete {{plate}} °C. A rések már csak {{gap}} mm szélesek, a ventilátor másodpercenként {{flow}} L levegőt juttat át. Kevesebb borda jobban hűtene.",
+          "steady": "{{fins}} borda állandó szélben: a lemez hőmérséklete {{plate}} °C. A levegő átnyomásához {{drop}} Pa kell, a kis ventilátor legfeljebb {{most}} Pa nyomást adna.",
+          "steady_strong": "{{fins}} borda állandó szélben: a lemez hőmérséklete {{plate}} °C. Ehhez {{drop}} Pa nyomás kell. A kis ventilátor erre sosem képes, legfeljebb {{most}} Pa nyomást ad."
+        },
+        "tiles": {
+          "plates": "A bordák felülete a lemezéhez képest",
+          "bare": "Ennyit adna le az ugyanilyen forró lemez bordák nélkül",
+          "gap": "Rés két borda között",
+          "drop": "A levegőhöz szükséges nyomás",
+          "tip": "A bordák csúcsa",
+          "efficiency": "A bordák hatásfoka"
+        }
+      },
+      "scene": {
+        "front": "elölről",
+        "above": "felülről",
+        "chip": "chip: {{value}} W",
+        "speed": "a résben {{value}} m/s"
+      },
+      "chart": {
+        "fan": "a kis ventilátorral",
+        "steady": "2 m/s-os állandó szélben",
+        "axis": "bordák száma (függőleges: °C a levegő fölött)"
+      },
+      "model": {
+        "intro": "A levegő rosszul veszi fel a hőt. Húsz bordánál a hűtő minden négyzetmétere fokonként csak mintegy 23 W-ot ad át a levegőnek. Ahhoz, hogy kis különbség is elég legyen, sok felület kell.",
+        "warming": "Ennyivel lesz melegebb a hűtő a levegőnél a bordák tövében. A sok felület addig segít, amíg h is nagy marad.",
+        "surface": "Húsz darab 5 cm magas borda felülete a lemezének negyvenszerese.",
+        "choke": "De minden borda szűkíti a réseket. A levegő súrlódik a falakon, és a ventilátor alig bír ezzel az ellenállással. A nagyon szűk résekben a kevés levegő hamar olyan meleg lesz, mint a bordák, és többet nem vesz fel.",
+        "fin": "A hatásfok azt mondja meg, mennyit ad le egy borda ahhoz képest, amelyik a csúcsán is olyan forró lenne, mint a tövében.",
+        "thin": "A vékony bordák több helyet hagynak a levegőnek, de rosszabbul vezetik felfelé a hőt. Húsz 0,2 mm-es borda hatásfoka 55 %: a csúcsuk csak 43 °C-os, a lemez pedig 75 °C-os lesz. 1 mm-nél ez 84 % és 58 °C. Jó középút a modellben 26 darab 0,5 mm-es borda: 59 °C, harmadával kevesebb fémmel a bordákban."
+      },
+      "computed": {
+        "intro": "Minden egyensúlyban van: a hűtő annyit ad le, amennyit a chip termel. Hogy mennyi hő jut a levegőbe, azt egy képlet adja meg, amelyet Teertstra és munkatársai 1999-ben állítottak fel a két lemez közötti levegőre:",
+        "nusselt": "A képlet két határesetet köt össze: a szűk réseket, ahol a levegő olyan meleg lesz, mint a bordák, és a tágasakat, ahol csak egy vékony réteg melegszik fel a fal mentén.",
+        "fan": "A többit Culham és Muzychka állította össze 2001-ben: mennyi nyomást veszít a levegő a fésűben, és mire képes még egy 4 cm-es ventilátor. Minél több levegőt mozgat, annál kevesebb nyomása marad. A levegő ott áll be, ahol a két nyomás egyenlő; az oldal ezt a pontot felezéssel keresi meg.",
+        "pressure": "Ennyi nyomásába kerül a levegőnek a fésű: súrlódás a falakon, ehhez a beszorulás és mögötte a szétterülés.",
+        "measured": "Teertstra és munkatársai egy 15 bordás hűtőt mértek meg. A képletük a hatásfokkal együtt átlagosan 2,1 %-ra, legrosszabb esetben 6 %-ra találta el. Ugyanannak a labornak egy későbbi kísérletében a forrás a lemeznek csak 5 %-át fűtötte. Az középen sokkal forróbb lett, mint a szélén, és a képlet akár 19 %-ot is tévedett.",
+        "assumed": "A feltevések: 25 °C-os levegő az ehhez tartozó táblázati értékekkel, és alumínium, amely méterenként és fokonként 200 W-ot vezet. 5 cm magas és 1 mm vastag bordáknál Teertstra képlete a ventilátorral 7 és 39 borda között érvényes; kevesebbnél az oldal a tartományán túl használja.",
+        "left_out": "Nincs benne: hogy a chip sokkal kisebb a lemeznél, és a köztük lévő paszta, ezért maga a chip forróbb a lemeznél; a hősugárzás; az örvények; a fésű mellett elszökő levegő."
+      },
+      "sweet": {
+        "answer": "A sok borda sok felületet ad. Hússzal a lemez 58 °C-os lesz; bordák nélkül ezen a hőmérsékleten 65 helyett csak 1,5 W-ot adna le. De lehet túl sok is: negyvennél a rések 0,26 mm szélesek, másodpercenként 2,1 helyett csak 0,5 L levegő jut át, és a lemez 144 °C-os lesz. Ehhez a ventilátorhoz és 1 mm-es bordákhoz a modellben húsz a legjobb. És miért vékonyak? A vékony bordák több helyet hagynak a levegőnek, és kevesebb fém kell hozzájuk. A túl vékonyak viszont rosszul vezetik a hőt a csúcsukig.",
+        "steady": "Ha állandóan 2 m/s-mal fújna, negyven volna a legjobb, 38 °C-kal. Ehhez nagyjából 420 Pa kellene, a kis ventilátor pedig legfeljebb 44-re képes.",
+        "hob": "Hogy ez mennyi: ha a chipet 1,5 cm²-nek vesszük, minden négyzetcentimétere 43 W-ot ad le. Egy 18 cm-es, 1500 W-os főzőlapnál ez 6 W, a chip tehát felületre vetítve nagyjából hétszer olyan erősen fűt.",
+        "link_pipe": "Ahol nincs hely a bordáknak, ott előbb egy cső viszi el a hőt:",
+        "link_lung": "A testnek is sok felületre van szüksége kis helyen:"
+      },
+      "symbols": {
+        "dT": "Melegedés a levegő fölé",
+        "P": "A chip hője másodpercenként",
+        "h": "A levegőnek felületenként és fokonként átadott hő",
+        "eta": "A bordák hatásfoka",
+        "AR": "Az összes borda felülete",
+        "AG": "A lemez felülete a bordák között",
+        "m": "Milyen gyorsan hűl a borda felfelé",
+        "lambda": "Az alumínium hővezetési tényezője, 200",
+        "L": "A bordák hossza a levegő irányában",
+        "nu": "A levegő kinematikai viszkozitása",
+        "Pr": "A levegő Prandtl-száma, 0,73",
+        "v": "A levegő sebessége a résben",
+        "lambdaL": "A levegő hővezetési tényezője",
+        "pV": "A levegő nyomásvesztesége a fésűben",
+        "Q": "Levegő másodpercenként",
+        "rho": "A levegő sűrűsége",
+        "f": "Súrlódási tényező, szűk résekben nagyobb",
+        "AW": "A falak felülete, amelyen a levegő súrlódik",
+        "F": "A fésű előtti keresztmetszet",
+        "K": "Veszteség a be- és kiáramlásnál",
+        "H": "A bordák magassága",
+        "t": "Egy borda vastagsága",
+        "b": "A rés szélessége",
+        "N1": "A szűk rések határesete",
+        "N2": "A tág rések határesete",
+        "R": "A rés Reynolds-száma, szorozva a szélesség és hossz arányával"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingfins_dT": "Melegedés a levegő fölé",
+        "coolingfins_P": "A chip hője másodpercenként",
+        "coolingfins_h": "A levegőnek felületenként és fokonként átadott hő",
+        "coolingfins_eta": "A bordák hatásfoka",
+        "coolingfins_AR": "Az összes borda felülete",
+        "coolingfins_AG": "A lemez felülete a bordák között",
+        "coolingfins_m": "Milyen gyorsan hűl a borda felfelé",
+        "coolingfins_lambda": "Az alumínium hővezetési tényezője, 200",
+        "coolingfins_L": "A bordák hossza a levegő irányában",
+        "coolingfins_nu": "A levegő kinematikai viszkozitása",
+        "coolingfins_Pr": "A levegő Prandtl-száma, 0,73",
+        "coolingfins_v": "A levegő sebessége a résben",
+        "coolingfins_lambdaL": "A levegő hővezetési tényezője",
+        "coolingfins_pV": "A levegő nyomásvesztesége a fésűben",
+        "coolingfins_Q": "Levegő másodpercenként",
+        "coolingfins_rho": "A levegő sűrűsége",
+        "coolingfins_f": "Súrlódási tényező, szűk résekben nagyobb",
+        "coolingfins_AW": "A falak felülete, amelyen a levegő súrlódik",
+        "coolingfins_F": "A fésű előtti keresztmetszet",
+        "coolingfins_K": "Veszteség a be- és kiáramlásnál",
+        "coolingfins_d": "A lemez vastagsága",
+        "coolingfins_A": "A lemez felülete",
+        "coolingfins_pL": "A ventilátor által még adott nyomás",
+        "coolingfins_Theta": "A borda melegedése a levegő fölé, y magasságban",
+        "coolingfins_y": "Magasság a borda töve fölött",
+        "coolingfins_P0": "A lemez által bordák nélkül leadott hő",
+        "coolingfins_h0": "A sima lemez felületenként és fokonként átadott hője",
+        "coolingfins_V": "A szél sebessége a hűtő előtt"
+      },
+      "cases": {
+        "coolingfins": {
+          "ten_fins": {
+            "title": "Tíz borda állandó szélben: 36,2 K",
+            "setting": "10 borda, 25 mm magas és 1 mm vastag, 30 W, 2 m/s-os állandó szél.",
+            "reads": "Mennyivel lesz melegebb a lemez a levegőnél.",
+            "why": "A hőátadást és a hatásfokot ellenőrzi Culham és Muzychka kiszámolt példáján. A levegőre használt értékeiket nem adják meg; a modell 35,8 K-t ad, 2 % megengedett."
+          },
+          "pressure": {
+            "title": "25 borda állandó szélben: 33,4 Pa",
+            "setting": "25 borda, 25 mm magas és 1 mm vastag, 30 W, 2 m/s-os állandó szél.",
+            "reads": "A levegőhöz szükséges nyomás.",
+            "why": "A fésű ellenállását ellenőrzi ugyanazon a munkán, amely 3,41 mm vízoszlopot ad meg. A modell 32,7 Pa-t ad, 3 % megengedett."
+          },
+          "fan_flow": {
+            "title": "Ventilátor és 20 borda: 2,09 L levegő másodpercenként",
+            "setting": "20 borda, 50 mm magas és 1 mm vastag, 30 W, kis ventilátor.",
+            "reads": "A fésűn átjutó levegő.",
+            "why": "Azt ellenőrzi, hol áll egyensúlyba a ventilátor és a fésű. A munka erre a pontjaira illesztett görbét ad: 0,835 m/s 25 cm²-en. A modell 2,11 L/s-ot ad, 2 % megengedett."
+          },
+          "fan_warm": {
+            "title": "Ventilátor és 15 borda: 17,96 K",
+            "setting": "15 borda, 50 mm magas és 1 mm vastag, 30 W, kis ventilátor.",
+            "reads": "Mennyivel lesz melegebb a lemez a levegőnél.",
+            "why": "Mindent együtt ellenőriz: ventilátort, ellenállást és hőt. A modell 17,75 K-t ad, 2 % megengedett."
+          },
+          "tip": {
+            "title": "A borda csúcsa: 57,3 °C",
+            "setting": "10 borda, 25 mm magas és 1 mm vastag, 30 W, 2 m/s-os állandó szél.",
+            "reads": "A bordák csúcsának hőmérséklete.",
+            "why": "A borda zárt képletét ellenőrzi szeletenkénti számítással.",
+            "step": "A bordát 2000 szeletre vágjuk, és a csúcsától számoljuk végig, ahol nem lép ki hő. Aztán úgy skálázunk, hogy tíz tő és a köztük lévő lemez együtt 30 W-ot vigyen."
+          },
+          "bare": {
+            "title": "Ugyanaz a lemez bordák nélkül: 2,18 W",
+            "setting": "10 borda, 25 mm magas és 1 mm vastag, 30 W, 2 m/s-os állandó szél.",
+            "reads": "Az a hő, amelyet az ugyanilyen forró lemez bordák nélkül leadna.",
+            "why": "A sima lemezzel való összehasonlítást ellenőrzi, kézzel számolva.",
+            "step": "2 m/s-nál 5 cm hosszon h₀ = 24,4 W/(m²·K). Szorozva 25 cm²-rel és 35,7 K-nel ez 2,18 W."
+          }
+        }
+      }
+    }
+  }
+}

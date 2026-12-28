@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "lightstring": {
+      "at": {
+        "strings": "Tre catene con lo stesso numero di lampadine a filamento, della stessa potenza, sono collegate alla stessa tensione. In tutte e tre si sono bruciate le stesse lampadine; portano una croce.",
+        "gap": "La catena in alto resta tutta al buio. In quella di mezzo un ponte chiude il vuoto, e le lampadine rimaste brillano un po’ di più. In quella in basso manca solo la luce di quelle bruciate. Ne faccia bruciare altre."
+      },
+      "view_strings": "Tre catene con le stesse lampadine bruciate: in serie, in serie con ponti, in parallelo",
+      "view_chart": "Luce e durata di una lampadina dal 100 al 120 % della sua tensione",
+      "scene": {
+        "plain": "In serie",
+        "bridged": "In serie, con ponti",
+        "parallel": "In parallelo",
+        "each": "{{volts}} V a lampadina",
+        "dark": "al buio, senza corrente"
+      },
+      "chart": {
+        "up": "Percento del normale",
+        "along": "Tensione sulla lampadina, %",
+        "light": "Luce",
+        "life": "Durata"
+      },
+      "play": {
+        "title": "Si brucia una lampadina",
+        "hint": "Faccia bruciare delle lampadine e confronti le tre catene. Cambi poi il numero di lampadine per catena.",
+        "caption": "A sinistra la spina, accanto il filo di andata e quello di ritorno. Giallo: la lampadina è accesa, e l’alone cresce con la sua luce, al massimo fino al triplo. Croce: bruciata. Arco colorato: il ponte. Filo tratteggiato: non passa corrente.",
+        "burn": "Bruciane una",
+        "replace": "Sostituisci tutte",
+        "failed": "Lampadine bruciate",
+        "lamps": "Lampadine per catena",
+        "lamps_hint": "In serie ogni lampadina è fatta per la sua parte di tensione, in parallelo per quella intera.",
+        "bridge": "Resistenza del ponte",
+        "bridge_hint": "Rispetto a una lampadina accesa. 0 %: un cortocircuito netto. Al 100 % per le altre non cambia nulla; un brevetto del 1980 descrive all’incirca ponti così.",
+        "supply": "Tensione",
+        "supply_hint": "Una presa ha 230 V in Svizzera e 120 V negli Stati Uniti.",
+        "power": "Potenza per lampadina",
+        "power_hint": "Alla sua tensione. Il watt iniziale è scelto per questa pagina.",
+        "figures": "Con ponti, e le correnti a confronto",
+        "life": "Durata delle rimaste",
+        "string_light": "Luce di tutta la catena",
+        "whole": "Corrente, tutte sane",
+        "bridged": "Corrente con ponti",
+        "parallel": "Corrente in parallelo",
+        "status": {
+          "whole": "In ogni catena sono accese tutte le {{lamps}} lampadine. In serie ognuna riceve {{own}} V.",
+          "more": "In serie è tutto buio. Con i ponti restano accese {{left}} lampadine, ognuna con {{volts}} V invece di {{own}} V e {{light}} volte la sua luce. In parallelo le altre brillano come prima.",
+          "rough": "In serie è tutto buio. Con i ponti restano accese {{left}} lampadine, ognuna con {{volts}} V invece di {{own}} V. Così al di sopra della loro tensione, luce e durata sono qui solo una stima grossolana. In parallelo le altre brillano come prima.",
+          "same": "In serie è tutto buio. Con i ponti restano accese {{left}} lampadine, ognuna con {{own}} V come prima: il ponte prende tanta tensione quanta ne prendeva la lampadina. In parallelo le altre brillano come prima."
+        }
+      },
+      "model": {
+        "intro": "La corrente ha bisogno di un percorso chiuso: dalla presa e ritorno. In serie quest’unico percorso passa per ogni lampadina. Se un filamento si brucia, il percorso è interrotto, e lo è per tutte.",
+        "row": "In serie, lampadine uguali si dividono la tensione. 20 lampadine a 230 V ricevono 11,5 V ciascuna, e sono fatte proprio per questo. Una sola collegata alla presa si brucerebbe.",
+        "power": "La corrente che assorbe tutta la catena. È la stessa comunque siano collegate le lampadine: 87 millesimi di ampere per 20 lampadine da 1 W. In serie tutta questa corrente passa per ogni lampadina, in parallelo in ognuna solo un ventesimo, 4,3 millesimi.",
+        "beside": "In parallelo ogni lampadina sta per conto suo tra i due fili, a tutta la tensione. Se una si guasta, manca solo la sua corrente. Le altre mantengono tensione, corrente e luce.",
+        "real": "Perché allora metterle in serie? Perché le lampadine piccole reggono solo pochi volt, e così si fa a meno del trasformatore. Negli Stati Uniti, a 120 V, sono comuni le serie di 50 lampadine da 2,5 V. Le lampadine grandi, per la tensione intera, lì sono in parallelo."
+      },
+      "computed": {
+        "intro": "Si cerca la tensione che riceve ogni lampadina rimasta nella catena con ponti. Da essa seguono corrente, luce e durata.",
+        "current": "Più tensione spinge più corrente nel filamento, ma non nella stessa misura: si scalda di più, e il tungsteno caldo conduce peggio. Una regola pratica per le lampadine a filamento dà l’esponente.",
+        "bridge": "Tutte le tensioni della serie sommate danno quella della presa. Se il ponte non ha resistenza, resta tutto alle altre lampadine. Altrimenti la soluzione si cerca per bisezione.",
+        "limits": "Secondo la loro fonte, le regole pratiche valgono solo per pochi punti percentuali di tensione in più o in meno. La Wikipedia tedesca mostra luce e durata fino al 20 % in più: la luce raddoppia, la durata cala del 95 %. Qui la pagina calcola 1,86 volte la luce e il 5,4 % della durata. Ancora più su, i numeri sono solo un’indicazione.",
+        "left_out": "Sono tralasciati la resistenza dei fili, l’istante in cui il ponte si chiude, il picco di corrente all’accensione e le piccole differenze tra lampadine. Tutte sono a filamento. I diodi luminosi non seguono queste regole."
+      },
+      "sweet": {
+        "answer": "In serie c’è un solo percorso per la corrente. Una sola lampadina bruciata lo interrompe, e perciò tutta la catena si spegne. In parallelo ogni lampadina ha il suo percorso, e manca solo quella bruciata.",
+        "skin": "Il trucco di molte lampadine per la serie: accanto al filamento c’è un filo con una sottile pelle isolante, per esempio di alluminio anodizzato. Finché la lampadina è accesa, lì ci sono solo pochi volt, e la pelle regge. Se il filamento si rompe, non passa più corrente e le altre lampadine non prendono più tensione. Tutta la tensione della presa sta ora sul vuoto. Perfora la pelle, e il filo richiude il percorso.",
+        "volts": "Dopo, meno lampadine si dividono la stessa tensione. Se ne manca una su 20, le altre ricevono 12,1 V invece di 11,5 V. Qui il ponte non ha resistenza.",
+        "powers": "Già un po’ di tensione in più conta molto. Secondo le regole pratiche, il 5,3 % in più (20/19 della tensione) dà il 19 % di luce in più, ma lascia solo il 44 % della durata.",
+        "caption": "Che cosa fa più tensione a una lampadina a filamento, secondo le regole pratiche. I punti sulla linea tratteggiata sono la Sua catena con ponti; oltre il 120 % mancano.",
+        "string": "La sorpresa: con una lampadina in meno, questa catena nel suo insieme brilla il 13 % più di prima e assorbe il 3 % di corrente in più.",
+        "next": "Le lampadine rimaste però invecchiano prima. Se ne manca una su 20, resta il 44 % della durata; con due il 19 %, con tre il 7 %. In una catena di 50 lampadine una sola conta meno: lì resta il 72 %.",
+        "pulled": "Anche una catena con ponti può spegnersi del tutto: se un ponte non si chiude, o se una lampadina è allentata o manca, perché il ponte è al suo interno. Alcune catene hanno inoltre una lampadina contrassegnata senza ponte. Fa da fusibile quando ne sono saltate parecchie altre.",
+        "links": "Perché le lampadine si bruciano, come un diodo scavalca celle solari in serie e che cosa fa un fusibile:"
+      },
+      "symbols": {
+        "U": "la tensione della presa",
+        "n": "il numero di lampadine della catena",
+        "k": "il numero di lampadine bruciate",
+        "U0": "la tensione per cui è fatta una lampadina della serie",
+        "UL": "la tensione su ogni lampadina rimasta",
+        "I": "la corrente della catena quando tutte sono accese",
+        "P": "la potenza di una lampadina alla sua tensione",
+        "L": "la luce di una lampadina rimasta, rispetto a prima",
+        "D": "la sua durata, rispetto a quella alla sua tensione",
+        "Ip": "la corrente della catena in parallelo",
+        "IL": "la corrente nelle lampadine rimaste",
+        "RB": "la resistenza di un ponte"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lightstring_U": "la tensione della presa",
+        "lightstring_n": "il numero di lampadine della catena",
+        "lightstring_k": "il numero di lampadine bruciate",
+        "lightstring_U0": "la tensione per cui è fatta una lampadina della serie",
+        "lightstring_UL": "la tensione su ogni lampadina rimasta",
+        "lightstring_I": "la corrente della catena quando tutte sono accese",
+        "lightstring_P": "la potenza di una lampadina alla sua tensione",
+        "lightstring_L": "la luce di una lampadina rimasta, rispetto a prima",
+        "lightstring_D": "la sua durata, rispetto a quella alla sua tensione",
+        "lightstring_LK": "la luce di tutta la catena con ponti, rispetto a prima"
+      },
+      "cases": {
+        "lightstring": {
+          "four": {
+            "title": "Quattro lampadine a 12 V: 3 V ciascuna",
+            "setting": "Quattro lampadine sane, 12 V.",
+            "reads": "La tensione per lampadina in serie.",
+            "why": "Verifica che lampadine uguali si dividano la tensione in parti uguali."
+          },
+          "twenty": {
+            "title": "20 lampadine a 120 V: 6 V ciascuna",
+            "setting": "20 lampadine sane a una presa degli Stati Uniti, 120 V.",
+            "reads": "La tensione per lampadina in serie.",
+            "why": "È quanto regge la pelle del ponte finché la lampadina è accesa. Il numero sta in un brevetto su questi ponti."
+          },
+          "mini": {
+            "title": "50 minilampadine: 0,17 A",
+            "setting": "50 lampadine da 0,425 W a 120 V, cioè 2,5 V per 0,17 A.",
+            "reads": "La corrente di tutta la catena.",
+            "why": "Confronta con una lampadina comune. La pagina calcola 0,177 A, perché suppone le lampadine fatte per 2,4 V esatti, un cinquantesimo di 120 V."
+          },
+          "brighter": {
+            "title": "20 % di tensione in più: il doppio della luce",
+            "setting": "Due lampadine su dodici bruciate e scavalcate: le dieci rimaste ricevono il 20 % di tensione in più.",
+            "reads": "La luce di una lampadina rimasta, rispetto a prima.",
+            "why": "Confronta la regola pratica al suo limite con una seconda fonte. La pagina calcola 1,86; la fonte legge «raddoppia» da un diagramma."
+          },
+          "shorter": {
+            "title": "20 % di tensione in più: il 5 % della durata",
+            "setting": "Due lampadine su dodici bruciate e scavalcate: le dieci rimaste ricevono il 20 % di tensione in più.",
+            "reads": "La durata di una lampadina rimasta, rispetto a quella alla sua tensione.",
+            "why": "Verifica la più ripida delle regole pratiche. La fonte dice «del 95 %» in meno; la pagina calcola 0,054."
+          },
+          "whole": {
+            "title": "Una lampadina in meno, e la catena brilla di più",
+            "setting": "Una lampadina su 20 bruciata, il suo ponte senza resistenza.",
+            "reads": "La luce di tutta la catena, rispetto a prima.",
+            "why": "Verifica il risultato più sorprendente della pagina.",
+            "step": "Ogni lampadina rimasta riceve 20/19 = 1,0526 volte la tensione e dà 1,0526 elevato a 3,4 = 1,191 volte la luce. Restano 19 lampadine su 20: 0,95 · 1,191 = 1,13."
+          }
+        }
+      }
+    }
+  }
+}

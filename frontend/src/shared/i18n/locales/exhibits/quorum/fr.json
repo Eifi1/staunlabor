@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "quorum": {
+      "at": {
+        "see": "Devant vous, un minuscule cube d’eau de 0,1 mm de large, avec des bactéries lumineuses. Les bâtonnets sont les bactéries, les points orange une substance signal que chacune libère. Au début, l’eau est changée une fois par heure, et une bactérie seule reste sombre. Quand elles sont assez nombreuses, toutes s’allument en quelques heures.",
+        "set": "Laissez passer le temps : une seconde vaut une heure, et les bactéries se multiplient. Chassez-en ensuite neuf sur dix, ou réglez combien de fois l’eau change."
+      },
+      "view_cube": "Un cube d’eau avec des bactéries et des points pour leur signal, à côté une colonne pour la lumière",
+      "view_chart": "Graphique : la lumière finale selon le nombre de bactéries, un S couché, et un point pour le cube en ce moment",
+      "view_trick": "Trois cubes : une bactérie seule reste sombre, treize brillent, et une seule dans une eau presque immobile brille aussi",
+      "scene": {
+        "light": "Lumière"
+      },
+      "chart": {
+        "light": "Lumière, %",
+        "cells": "Bactéries dans le cube"
+      },
+      "play": {
+        "title": "Faites venir la lumière",
+        "hint": "Lancez le temps et regardez quand les lumières s’allument. Une seconde est une heure.",
+        "caption": "Les bactéries sont dessinées un peu trop grandes et réparties régulièrement, leur nombre est arrondi à l’entier. À partir de 40 nmol/l, il n’y a plus de points en plus.",
+        "chart_caption": "Voici la lumière finale si le nombre reste le même. Sur la partie en tirets, rien ne tient : au-dessous tout s’éteint, au-dessus tout s’allume. Le point est le cube en ce moment.",
+        "out": "9 sur 10 dehors",
+        "number": "Nombre de bactéries",
+        "grow": "augmente",
+        "stay": "reste le même",
+        "settle": "Attendre",
+        "cells": "Bactéries dans le cube",
+        "cells_hint": "C’est une moyenne, d’où les fractions possibles. Une dans le cube veut dire un million par millilitre. Le curseur arrête le temps.",
+        "loss": "Combien de fois l’eau change",
+        "loss_hint": "L’eau emporte le signal, mais dans ce modèle pas les bactéries.",
+        "feedback": "Amplification",
+        "feedback_hint": "Une bactérie allumée libère en plus autant de fois la quantité de base. À 0, toutes libèrent toujours la même chose.",
+        "status": {
+          "dark": "Bactéries dans le cube : {{cells}}. Signal : {{signal}} nmol/l. Il fait sombre, à {{light}} % de la pleine lumière.",
+          "dim": "Bactéries dans le cube : {{cells}}. Signal : {{signal}} nmol/l. Il y a une lueur, à {{light}} % de la pleine lumière.",
+          "bright": "Bactéries dans le cube : {{cells}}. Signal : {{signal}} nmol/l. Tout brille, à {{light}} % de la pleine lumière.",
+          "closed": "L’eau ne change jamais : le signal continue de s’accumuler.",
+          "will_light": "Si leur nombre reste le même, les lumières vont encore s’allumer.",
+          "will_dark": "Si leur nombre reste le même, les lumières vont s’éteindre.",
+          "either": "À ce nombre, les deux sont possibles : les sombres restent sombres, les allumées restent allumées."
+        },
+        "tiles": {
+          "on": "S’allument à partir de",
+          "off": "S’éteignent au-dessous de",
+          "making": "Signal par bactérie, en fois la quantité de base",
+          "rest": "Lumière finale à ce nombre",
+          "room": "Cube pour chacune à l’allumage",
+          "alone": "Une seule brille si l’eau change moins de"
+        }
+      },
+      "model": {
+        "intro": "Chaque bactérie libère une substance que les autres sentent aussi. Les biologistes parlent de quorum sensing, ou détection du quorum, d’après le nombre minimal pour qu’un vote soit valable. Dans ce modèle, le cube est bien mélangé : toutes sentent la même chose.",
+        "balance": "Voici à quelle vitesse le signal change : ce que toutes libèrent ensemble, moins ce que l’eau emporte. Une bactérie sombre ajoute 0,178 nmol/l par heure, une bactérie pleinement allumée dix fois plus.",
+        "switch": "Voici la part de la pleine lumière qui est allumée : 9 % à 4 nmol/l, la moitié à 10 nmol/l, 91 % à 25 nmol/l.",
+        "loop": "La lumière et le fabricant du signal se trouvent sur le même morceau de gènes. Celle qui brille libère donc aussi plus de signal, et toutes en brillent davantage. Une montée lente devient presque un saut : dans le déroulement de cette page, 4 % seulement de la lumière est allumée au bout de 9 heures, et 92 % deux heures plus tard.",
+        "memory": "Le retour est différent. Si l’eau change une fois par heure, les lumières s’allument à partir de 12,3 bactéries, mais ne s’éteignent qu’au-dessous de 10,2. Entre les deux, c’est le passé qui compte. Une telle mémoire a été mesurée, chez des bactéries intestinales dotées de gènes des lumineuses : jusqu’à 50 nmol/l, elles se comportaient différemment selon qu’elles étaient déjà allumées ou non. Mais là, elle naît par une autre voie, que ce modèle laisse de côté.",
+        "source": "Les nombres viennent de Burkhard Hense et de ses collègues, pour la bactérie marine Vibrio fischeri. Ils ne sont pas exacts : le seuil est d’environ 10 nmol/l, et le facteur dix, ils l’ont repris d’une autre espèce. L’idée du cube est de cette page."
+      },
+      "computed": {
+        "steps": "Le temps avance par pas de 0,01 h au plus, avec la méthode de Runge et Kutta. Les bactéries doublent toutes les 2,2 h, comme dans la culture d’où viennent les nombres. À 1000 dans le cube, le modèle les arrête.",
+        "folds": "À chaque quantité de signal correspond un nombre de bactéries qui la maintient tout juste. Avec plus de signal, ce nombre monte d’abord, descend, puis remonte. Là où il fait demi-tour, la lumière saute. Ce sont les deux solutions de cette équation.",
+        "jump": "Il n’y a de saut que si l’amplification dépasse 4,4. Au-dessous, la lumière augmente régulièrement avec le nombre.",
+        "left_out": "Beaucoup de choses manquent. Les vraies bactéries diffèrent : avec autant de signal, certaines brillent fort et d’autres à peine. Elles ont aussi un second signal, et il faut du temps pour passer du signal à la lumière. Et hors d’un cube bien mélangé, la substance doit d’abord se répandre."
+      },
+      "sweet": {
+        "answer": "Elles ne le savent pas, et aucune ne compte. Chacune sent seulement combien de signal l’entoure. De nombreuses bactéries en libèrent beaucoup. Mais il peut aussi s’en accumuler assez autour d’une seule, si l’eau n’en emporte presque pas.",
+        "rule": "Avec une amplification de 9, le nombre à partir duquel toutes brillent croît dans la même mesure que le changement d’eau. Avec un changement par heure, il faut 12,3 bactéries ; chacune a alors un cube de 43 µm pour elle. Si l’eau change moins souvent que toutes les 12 heures environ, une seule suffit.",
+        "single": "Des chercheurs l’ont essayé avec une autre espèce, Pseudomonas aeruginosa. Ils ont enfermé les cellules dans des gouttelettes d’environ 100 µm³, la taille d’un cube de 4,6 µm. Au bout de 10 h, 20 % des groupes partis d’une seule cellule s’étaient allumés. Dès 2002, la biologiste Rosemary Redfield a proposé que les bactéries ne vérifient pas ainsi leur nombre, mais si ce qu’elles libèrent disparaît aussitôt.",
+        "squid": "En pleine mer, les bactéries lumineuses sont si clairsemées qu’elles restent sombres. Dans l’organe lumineux d’un petit calmar, Euprymna scolopes, il peut y en avoir de 1000 à 10 000 pour un tel cube. Chaque matin il en rejette environ 90 %, et la nuit venue elles ont repoussé. Leur lumière le camoufle : vu d’en bas, il fait moins d’ombre.",
+        "links": "D’autres qui s’allument ensemble, et une autre lumière avec un seuil :"
+      },
+      "trick": {
+        "alone": "1 bactérie",
+        "company": "13 bactéries",
+        "still": "1 bactérie",
+        "water": "Eau {{rate}}/h",
+        "light": "Lumière {{light}} %",
+        "caption": "Voici la lumière finale dans le modèle si le nombre reste le même. À droite, l’eau ne change que toutes les 20 heures."
+      },
+      "symbols": {
+        "x": "la concentration du signal dans le cube",
+        "t": "le temps",
+        "a": "ce qu’une bactérie sombre libère dans le cube ; 0,178",
+        "N": "le nombre de bactéries dans le cube",
+        "b": "l’amplification ; 9 au début de la page",
+        "h": "la part de la pleine lumière, de 0 à 1",
+        "g": "combien de fois l’eau change",
+        "K": "le seuil : à cette quantité de signal, la moitié de la lumière est allumée ; 10",
+        "n": "la raideur de l’interrupteur ; 2,5",
+        "u": "une abréviation pour le signal, mesuré au seuil",
+        "Non": "le nombre de bactéries dans le cube qu’il faut pour que toutes s’allument"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quorum": {
+          "culture": {
+            "title": "Au seuil après 12 heures : 10 nmol/l",
+            "setting": "0,39 bactérie dans le cube, qui se multiplie. Pas de changement d’eau, amplification 0, 12 h.",
+            "reads": "Le signal après 12 h.",
+            "why": "Teste la croissance et la libération sur la culture d’où vient la quantité de base : après 12 h, il y avait 18 bactéries par nanolitre. La source néglige celles du début ; la page les compte et trouve 9,79 nmol/l."
+          },
+          "tenfold": {
+            "title": "Allumées : dix fois plus",
+            "setting": "1000 bactéries dans le cube, leur nombre reste le même. L’eau change une fois par heure, amplification 9.",
+            "reads": "Le signal final, divisé par le signal final sans amplification.",
+            "why": "Teste que des bactéries pleinement allumées libèrent dix fois plus de signal que des sombres. Les auteurs du modèle l’ont fixé ainsi."
+          },
+          "on": {
+            "title": "À partir de 12,32 bactéries, les lumières s’allument",
+            "setting": "L’eau change une fois par heure, amplification 9. Réglage : 13 bactéries parties du noir, après 24 h.",
+            "reads": "Le nombre à partir duquel on ne peut pas rester dans le noir.",
+            "why": "Teste le point de retour par une autre voie : on cherche le plus grand nombre qui tient dans le noir, sans l’équation de la page.",
+            "step": "À 3,90 nmol/l, 8,66 % de la lumière est allumée, et chaque bactérie libère 1,779 fois la quantité de base. 3,90 divisé par 0,1778 fois 1,779 donne 12,32. Avec un peu plus ou un peu moins de signal, le nombre est plus petit."
+          },
+          "off": {
+            "title": "Elles ne s’éteignent qu’au-dessous de 10,22",
+            "setting": "L’eau change une fois par heure, amplification 9. Réglage : 11 bactéries qui brillaient déjà, après 24 h.",
+            "reads": "Le nombre au-dessous duquel on ne peut pas rester allumé.",
+            "why": "Teste la mémoire : à 11 bactéries, seules continuent de briller celles qui brillaient déjà.",
+            "step": "À 10,22 nmol/l, 51,3 % de la lumière est allumée, et chaque bactérie libère 5,621 fois la quantité de base. 10,22 divisé par 0,1778 fois 5,621 donne 10,22. Avec un peu plus ou un peu moins de signal, le nombre est plus grand."
+          },
+          "room": {
+            "title": "De la place pour chacune : un cube de 43,3 µm",
+            "setting": "Le début de la page : l’eau change une fois par heure, amplification 9.",
+            "reads": "L’arête du cube que chaque bactérie a pour elle quand les lumières s’allument.",
+            "why": "Teste le passage du nombre à la distance. Une bactérie ne mesure que quelques micromètres : il ne faut pas de cohue.",
+            "step": "La racine cubique de 12,32 est 2,310. 100 µm divisés par 2,310 donnent 43,3 µm."
+          },
+          "fill": {
+            "title": "Une heure sans amplification : 1,124 nmol/l",
+            "setting": "10 bactéries, leur nombre reste le même. L’eau change une fois par heure, amplification 0, 1 h.",
+            "reads": "Le signal après 1 h.",
+            "why": "Teste les pas de temps sur un cas qui se résout à la main : un récipient qui se remplit régulièrement pendant qu’il fuit.",
+            "step": "À la fin, ce serait 10 fois 0,1778, soit 1,778 nmol/l. Après la durée d’un changement, 63,2 % en sont là : 1,124 nmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "quorum_x": "la concentration du signal dans le cube",
+        "quorum_a": "ce qu’une bactérie sombre libère dans le cube ; 0,178",
+        "quorum_N": "le nombre de bactéries dans le cube",
+        "quorum_g": "combien de fois l’eau change",
+        "quorum_b": "l’amplification ; 9 au début de la page",
+        "quorum_h": "la part de la pleine lumière, de 0 à 1",
+        "quorum_t": "le temps",
+        "quorum_Non": "le nombre de bactéries dans le cube qu’il faut pour que toutes s’allument",
+        "quorum_r": "la vitesse à laquelle les bactéries se multiplient ; 0,32",
+        "quorum_Noff": "au-dessous de ce nombre de bactéries dans le cube, les lumières s’éteignent",
+        "quorum_Nx": "le nombre de bactéries qui maintient tout juste le signal x",
+        "quorum_d": "l’arête du cube que chacune a pour elle"
+      }
+    }
+  }
+}

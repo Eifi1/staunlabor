@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "liquefaction": {
+      "at": {
+        "niigata": "Le 16 juin 1964, la terre a tremblé au large de Niigata, au Japon. Dans le quartier de Kawagishi-cho, des immeubles entiers se sont fortement inclinés tout en restant étonnamment intacts. Ce ne sont pas les bâtiments qui avaient cédé, mais le sable sous eux.",
+        "page": "Voici une coupe des 12 premiers mètres du sol : une maison dessus, un regard vide dans le sable, la nappe d’eau en dessous. Plus le sable est bleu, plus l’eau porte de charge. Sous le trait épais, les grains ne portent plus rien : là, le sable est une soupe. Si la soupe ne descend pas jusqu’en bas, un second trait marque sa limite inférieure."
+      },
+      "view_scene": "Coupe du sol : une maison sur du sable mouillé et un regard vide enfoui ; quand le sable devient soupe, la maison penche et le regard monte",
+      "view_chart": "Diagramme : la charge à chaque profondeur, partagée entre l’eau et les grains ; pendant le séisme, la part de l’eau grandit",
+      "view_grains": "Deux boîtes de sable dans l’eau : à gauche les grains reposent les uns sur les autres, à droite ils flottent séparés",
+      "scene": {
+        "water": "nappe d’eau",
+        "soup": "soupe",
+        "shaft": "regard vide",
+        "cycle": "Cycle {{n}} sur {{whole}}"
+      },
+      "chart": {
+        "grains": "portée par les grains",
+        "water": "portée par l’eau",
+        "before": "eau avant le séisme",
+        "depth": "Profondeur en m",
+        "pressure": "Pression en kPa"
+      },
+      "grains": {
+        "before": "Avant : grain sur grain",
+        "soup": "Soupe : l’eau porte",
+        "caption": "Schéma. Les traits noirs montrent la charge qui descend de grain en grain. Dans la soupe, les grains n’appuient plus les uns sur les autres."
+      },
+      "play": {
+        "title": "Faites trembler la terre",
+        "hint": "Lancez le séisme sur le lieu de 1964. Comparez ensuite avec la vieille ville, ou abaissez la nappe d’eau.",
+        "places": {
+          "kawagishi": "Kawagishi-cho, 1964",
+          "old_town": "Vieille ville, 1964"
+        },
+        "blows": "Densité du sable, en coups",
+        "blows_hint": "Le nombre de coups qu’il faut à une sonde normalisée pour 30 cm : 6,8 à Kawagishi-cho, 22,7 au point de la vieille ville.",
+        "water_m": "Profondeur de la nappe",
+        "water_m_hint": "Ce qui est au-dessus ne devient pas soupe.",
+        "magnitude": "Magnitude",
+        "magnitude_hint": "Ici, elle fixe surtout la durée des secousses.",
+        "accel_g": "Secousse la plus forte",
+        "accel_g_hint": "Accélération en surface ; 1 g est celle de la pesanteur.",
+        "depth_m": "Profondeur observée",
+        "depth_m_hint": "Les chiffres valent pour elle ; elle est en tirets sur les dessins.",
+        "caption": "Le regard et les profondeurs sont à l’échelle, la maison est dessinée plus petite. Son inclinaison n’est pas calculée : elle grandit avec la part de soupe dans les 8 premiers mètres. Le balancement est exagéré.",
+        "chart_caption": "En bleu, la charge portée par l’eau ; couleur sable, celle des grains. Là où le bleu atteint le bord, le sable est une soupe à cette profondeur.",
+        "tiles": {
+          "grains": "Portée par les grains",
+          "water": "Portée par l’eau",
+          "cycles_to": "Cycles jusqu’à la soupe",
+          "cycles": "Cycles du séisme",
+          "safety": "Sécurité (sous 1 : soupe)",
+          "rise": "Le regard dépasse de",
+          "dry": "au-dessus de la nappe"
+        },
+        "status": {
+          "rest": "Avant le séisme : à {{depth}} m de profondeur, les grains portent {{grains}} kPa et l’eau {{water}} kPa.",
+          "shaking": "Cycle {{n}} sur {{whole}} : à {{depth}} m de profondeur, l’eau a pris aux grains {{share}} % de leur charge.",
+          "soup": "Cycle {{n}} sur {{whole}} : à partir de {{top}} m de profondeur, le sable est une soupe.",
+          "band": "Cycle {{n}} sur {{whole}} : entre {{top}} et {{foot}} m de profondeur, le sable est une soupe.",
+          "shaft": "Le regard vide dépasse du sol de {{rise}} m.",
+          "dry": "Une profondeur de {{depth}} m se trouve au-dessus de la nappe. Il y manque l’eau qui pourrait prendre la charge aux grains.",
+          "held": "Le séisme est fini et le sol a tenu. À {{depth}} m de profondeur, l’eau a pris aux grains {{share}} % de leur charge."
+        }
+      },
+      "model": {
+        "intro": "Le sable soutient parce que ses grains appuient les uns sur les autres et frottent donc entre eux. S’il y a de l’eau entre eux, elle porte une partie de la charge. Les grains ne portent que le reste, et seul ce reste donne de la tenue :",
+        "effective": "En haut la charge des grains, en bas la charge totale due au poids du sol au-dessus. À Kawagishi-cho, elle est de 71 kPa à 3,8 m de profondeur. Avant le séisme, les grains en portent 54 et l’eau 18 kPa ; les trois chiffres sont arrondis.",
+        "shaken": "Secoué, un sable lâche tend à se tasser. Il faudrait pour cela que l’eau entre les grains s’en aille, mais elle ne peut pas sortir si vite. Les grains appuient donc sur l’eau au lieu d’appuyer les uns sur les autres. À chaque cycle, l’eau reprend plus de charge :",
+        "share": "r est la part que l’eau a prise aux grains. La première moitié demande 62 % des cycles, la seconde 38 % seulement. La courbe vient d’essais en laboratoire sur du sable ; pour d’autres sols, elle est différente.",
+        "after": "À r = 1, les grains n’appuient plus les uns sur les autres. Le sable se comporte alors comme un liquide épais : c’est ainsi qu’un sol ferme devient liquide sans que rien ne fonde. Plus tard, la pression pousse eau et sable vers le haut et laisse de petits volcans de sable en surface. Le modèle ne le calcule pas.",
+        "floats": "Dans la soupe, c’est comme dans l’eau : ce qui est lourd s’enfonce, ce qui est léger flotte. Lors du séisme de Chūetsu de 2004, au Japon, un regard d’égout est monté à travers la chaussée. Le regard d’ici a 3 m de profondeur et pèse en moyenne 12 kN par mètre cube. C’est une hypothèse : plus que l’eau, à 9,8, moins que le sable mouillé, à 19,6.",
+        "shaft": "Sous le pied du regard, la soupe pousse aussi fort que la charge totale à cette profondeur. Il monte jusqu’à ce que cette pression porte juste son poids. Avec une nappe à 0,5 m, il finit par dépasser de 1,1 m dans ce modèle. Son pied ne monte jamais plus haut que la soupe ; à Kawagishi-cho, cela fait donc 0,9 m.",
+        "link_archimedes": "Pourquoi ce qui est léger flotte :",
+        "link_quicksand": "Le même état sans séisme :"
+      },
+      "computed": {
+        "intro": "Combien de cycles le sable supporte, les spécialistes l’estiment avec des formules tirées d’observations en 230 lieux après de vrais séismes et d’essais en laboratoire. D’abord la sollicitation :",
+        "shear": "S compare la contrainte de cisaillement d’un cycle à la charge des grains. À Kawagishi-cho, S vaut 0,136 à 3,8 m de profondeur. Si la nappe est haute, les grains portent peu et S est grand. r_d a sa propre formule : là-bas, il vaut 0,98 à 3,8 m et 0,88 à 12 m.",
+        "strength": "R est la sollicitation que le sable supporte pendant 15 cycles. Elle découle des coups de la sonde : 0,097 pour 6,8 coups et deux fois et demie autant pour 22,7. La courbe est tracée prudemment entre les lieux où le sol s’est liquéfié et ceux où il a tenu.",
+        "length": "Un séisme plus fort dure plus longtemps. Convertie en cycles réguliers, la magnitude 5,5 compte ici pour 3, la magnitude 7,5 pour 15 et la magnitude 9 pour 49 cycles. Pour de vrais séismes de magnitude proche de 7,5, ce nombre varie d’un facteur deux à trois.",
+        "cycles": "Si la sollicitation est plus faible, le sable tient bien plus longtemps. K corrige selon la charge au-dessus et vaut au plus 1,1. Cela donne 6,4 cycles à 3,8 m de profondeur à Kawagishi-cho et 42 à 7 m au point de la vieille ville.",
+        "safety": "La même chose en un seul nombre, comme l’emploient les spécialistes : sous 1, le sable se liquéfie avant la fin du séisme. Kawagishi-cho donne 0,73, le point de la vieille ville 1,4.",
+        "assumed": "On suppose le sable aussi dense à toute profondeur. À Kawagishi-cho, il était plus dense à partir de 7 m environ ; la soupe du modèle y descend donc sans doute trop bas. Le sol est calculé sans la charge de la maison.",
+        "left_out": "Non calculés : l’eau qui circule entre les couches, le tassement ensuite, le frottement sur le regard et le fait qu’un sol liquide transmet moins bien les secousses. Cette page ne juge aucun terrain réel.",
+        "link_quake": "Ce que le séisme fait aux maisons elles-mêmes :"
+      },
+      "sweet": {
+        "trick": "Le sol ne devient pas plus mouillé. Pas une goutte d’eau ne s’ajoute. La même eau porte soudain ce que portaient les grains, et l’eau se laisse déplacer.",
+        "loose": "C’est pourquoi la densité du sable compte. Un point de la vieille ville de Niigata est classé sans liquéfaction pour le même séisme : on n’en connaît aucune trace en surface. Le sable y était plus dense : 22,7 coups au lieu de 6,8. Dans le modèle, il aurait supporté 42 cycles à 7 m de profondeur, et le séisme ne compte que pour 16.",
+        "long": "La durée compte aussi. À Kawagishi-cho, réglez la magnitude sur 5,5 sans changer la secousse la plus forte : après 3 cycles, c’est fini. À 3,8 m de profondeur, l’eau n’a pris aux grains que 38 % de leur charge, et dans le modèle le sol tient."
+      },
+      "symbols": {
+        "grains": "charge portée par les grains",
+        "grains0": "charge des grains avant le séisme",
+        "load": "charge totale du sol au-dessus",
+        "u": "pression de l’eau entre les grains",
+        "g1": "poids du sable au-dessus de la nappe, 18,1",
+        "g2": "poids du sable mouillé en dessous, 19,6",
+        "d": "profondeur de la nappe",
+        "z": "profondeur observée",
+        "r": "part de la charge des grains reprise par l’eau",
+        "q": "grandeur auxiliaire",
+        "N": "cycles jusqu’ici",
+        "NL": "cycles jusqu’à ce que le sable soit soupe",
+        "zs": "profondeur où s’arrête le pied du regard",
+        "gs": "poids moyen du regard, 12",
+        "h": "hauteur du regard, 3",
+        "e": "dépassement du regard",
+        "S": "sollicitation d’un cycle",
+        "a": "secousse la plus forte, en part de la pesanteur",
+        "rd": "part de la secousse qui arrive à cette profondeur",
+        "R": "sollicitation que le sable supporte 15 cycles",
+        "B": "coups de la sonde pour 30 cm",
+        "k": "facteur pour la durée du séisme",
+        "M": "magnitude",
+        "n": "cycles réguliers du séisme",
+        "K": "facteur pour la charge au-dessus, au plus 1,1",
+        "p0": "pression de l’air, 101,3",
+        "F": "sécurité ; sous 1, le sable se liquéfie"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liquefaction_grains0": "charge des grains avant le séisme",
+        "liquefaction_load": "charge totale du sol au-dessus",
+        "liquefaction_u": "pression de l’eau entre les grains",
+        "liquefaction_g1": "poids du sable au-dessus de la nappe, 18,1",
+        "liquefaction_g2": "poids du sable mouillé en dessous, 19,6",
+        "liquefaction_d": "profondeur de la nappe",
+        "liquefaction_z": "profondeur observée",
+        "liquefaction_r": "part de la charge des grains reprise par l’eau",
+        "liquefaction_q": "grandeur auxiliaire",
+        "liquefaction_N": "cycles jusqu’ici",
+        "liquefaction_NL": "cycles jusqu’à ce que le sable soit soupe",
+        "liquefaction_zs": "profondeur où s’arrête le pied du regard",
+        "liquefaction_gs": "poids moyen du regard, 12",
+        "liquefaction_h": "hauteur du regard, 3",
+        "liquefaction_e": "dépassement du regard",
+        "liquefaction_S": "sollicitation d’un cycle",
+        "liquefaction_a": "secousse la plus forte, en part de la pesanteur",
+        "liquefaction_rd": "part de la secousse qui arrive à cette profondeur",
+        "liquefaction_R": "sollicitation que le sable supporte 15 cycles",
+        "liquefaction_k": "facteur pour la durée du séisme",
+        "liquefaction_K": "facteur pour la charge au-dessus, au plus 1,1",
+        "liquefaction_F": "sécurité ; sous 1, le sable se liquéfie"
+      },
+      "cases": {
+        "liquefaction": {
+          "grains": {
+            "title": "Charge des grains : 53 kPa",
+            "setting": "Kawagishi-cho, 3,8 m de profondeur, avant le séisme.",
+            "reads": "Ce que portent les grains.",
+            "why": "Vérifie le poids du sol et la pression de l’eau. La table arrondit au kPa et à 0,1 m ; un écart de 2 % est donc admis."
+          },
+          "shear": {
+            "title": "Sollicitation à Kawagishi-cho : 0,136",
+            "setting": "Kawagishi-cho, 3,8 m de profondeur, avant le séisme.",
+            "reads": "Le nombre S ; sur la page, il entre dans la sécurité.",
+            "why": "Vérifie combien un cycle sollicite le sable. La table donne la valeur pour ce lieu."
+          },
+          "old_town": {
+            "title": "Sollicitation dans la vieille ville : 0,179",
+            "setting": "Vieille ville, 7 m de profondeur, avant le séisme.",
+            "reads": "Le nombre S ; sur la page, il entre dans la sécurité.",
+            "why": "Vérifie la même formule plus bas dans le sol et avec une nappe plus haute. Le sol de la table y est un peu plus léger que celui du modèle ; un écart de 2 % est donc admis. Lancez ensuite le séisme : le sable tient."
+          },
+          "safety": {
+            "title": "Sécurité à Kawagishi-cho : 0,73",
+            "setting": "Kawagishi-cho, 3,8 m de profondeur, avant le séisme.",
+            "reads": "La sécurité ; sous 1, le sable se liquéfie.",
+            "why": "Vérifie toute la chaîne jusqu’au nombre de cycles. Les trois facteurs de la table sont arrondis ; un écart de 1 % est donc admis.",
+            "step": "Pour 6,8 coups, la courbe donne R = 0,097. Fois 0,97 pour la durée et 1,05 pour la charge, tous deux tirés de la table, divisé par 0,136 : cela fait 0,73."
+          },
+          "half": {
+            "title": "La moitié de la charge après 62 % des cycles",
+            "setting": "Kawagishi-cho, 3,8 m de profondeur, après 3,9 cycles sur 6,4.",
+            "reads": "La part r : les grains portent 27 au lieu de 54 kPa.",
+            "why": "Vérifie la courbe en son milieu. Là, q vaut exactement un demi, l’arc sinus est nul et r vaut exactement un demi."
+          },
+          "shaft": {
+            "title": "De combien monte le regard vide : 1,125 m",
+            "setting": "Kawagishi-cho, mais avec une nappe à 0,5 m, à la fin du séisme.",
+            "reads": "De combien le regard dépasse du sol.",
+            "why": "Vérifie la poussée dans la soupe. Ce regard n’a pas été mesuré ; son poids est supposé.",
+            "step": "Le regard appuie avec 12 · 3 = 36 kPa. Le demi-mètre au-dessus de la nappe donne 9,05 kPa, et le sable mouillé donne les 26,95 kPa restants après 1,375 m de plus. Le pied se trouve donc à 1,875 m de profondeur, et 1,125 m dépassent."
+          }
+        }
+      }
+    }
+  }
+}

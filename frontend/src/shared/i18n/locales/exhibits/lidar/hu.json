@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lidar": {
+      "at": {
+        "robot": "Némelyik robotporszívó tetején kis kerek torony ül. Ebben egy lézer forog. Minden irányba rövid fényvillanást küld, és megvárja, míg a visszhang megérkezik.",
+        "dots": "Minden időből egy pont lesz: ilyen messze, ebben az irányban van valami. Egy fordulat után a pontok kirajzolják a falakat, ameddig a fény elérte őket."
+      },
+      "view_room": "A szoba felülről a szkennerrel, az úton lévő villanással és a megmért pontokkal",
+      "view_times": "Minden irányhoz az idő, amíg a visszhang visszaért",
+      "view_trip": "Hol jár három villanás az idő múlásával, három különböző távolságú fal felé és vissza",
+      "view_reach": "Milyen messziről látszik még egy felület, aszerint, hogy mennyi fényt ver vissza",
+      "scene": {
+        "scanner": "A szkenner a szobában"
+      },
+      "chart": {
+        "time": "Idő oda-vissza (ns)",
+        "direction": "Irány (°)",
+        "caption": "A szkennernek csak ennyije van: minden irányhoz egy idő. A 0° a képen jobbra van, a 90° lent. Ahonnan nem jött visszhang, ott hézag van.",
+        "away": "A villanás távolsága a szkennertől (m)",
+        "since": "A villanás óta eltelt idő (ns)",
+        "reach": "Ennyiről látszik még (m)",
+        "share": "Visszavert fény (%)"
+      },
+      "play": {
+        "title": "Körülnézni",
+        "hint": "A „Letapogatás” egyszer körbeküldi a lézert. Itt ez 12 s, egy valódi szkennernek egy tizedmásodperc kell. Utána tegye máshová a szkennert, és tapogasson le újra: az utolsó 6 hely pontjai megmaradnak. Talál olyan helyeket, ahonnan minden ismert? Három elég lehet.",
+        "scan": "Letapogatás",
+        "wipe": "Pontok törlése",
+        "caption": "A szoba felülről, 8 m-szer 5 m, két szekrénnyel és középen egy válaszfallal. Húzza a szkennert, vagy koppintson a szobába. Pontok: innen jött visszhang. Keresztek: pontok, ahol nincs semmi. Kis gyűrűk: korábbi helyek. Ha az óra hibája nagy, egyes pontok kiesnek a képből.",
+        "walls": "Falak mutatása",
+        "walls_hint": "Kikapcsolva csak azt látja, amit a szkenner tud",
+        "pane": "A válaszfal",
+        "panes": {
+          "white": "fehér",
+          "black": "fekete",
+          "glass": "üveg",
+          "mirror": "tükör"
+        },
+        "x_m": "Távolság a bal oldali faltól",
+        "x_m_hint": "Hol áll a szkenner",
+        "y_m": "Távolság a felső faltól",
+        "y_m_hint": "Fent a képen",
+        "error_ns": "Az óra hibája",
+        "error_ns_hint": "Ennyit téved általában egy mérés (szórás)",
+        "reach_m": "Hatótávolság fehéren",
+        "reach_m_hint": "Ilyen messziről látja még a szkenner a merőlegesen eltalált fehér falat",
+        "tiles": {
+          "known": "Ismert falak és bútorok",
+          "dots": "Pontok egy innen tett körből",
+          "lost": "Villanások pont nélkül",
+          "ghosts": "Pontok, ahol nincs semmi",
+          "error": "Hiba a távolságban",
+          "black": "A fekete még látszik innen"
+        },
+        "status": {
+          "ready": "Még nincs pont. A szkenner semmit sem tud a szobáról.",
+          "wall": "Irány: {{angle}}°. A visszhang {{time}} ns múlva ér vissza, ez {{m}} m.",
+          "behind": "Irány: {{angle}}°, az üvegen át. A visszhang {{time}} ns múlva ér vissza, ez {{m}} m.",
+          "ghost": "Irány: {{angle}}°, a tükrön át. A visszhang {{time}} ns múlva ér vissza. A szkenner azt hiszi, ez {{m}} m egyenesen előre.",
+          "faint": "Irány: {{angle}}°. A visszhang túl gyenge, nem lesz pont.",
+          "known": "Letapogatott helyek: {{places}}. A falak és bútorok ismert része: {{share}} %.",
+          "all": "Legutóbb minden villanás visszajött.",
+          "lost": "Legutóbb pont nélkül maradt: {{lost}} a 360 villanásból.",
+          "ghosts": "Legutóbbi pontok, ahol nincs semmi: {{ghosts}}.",
+          "own": "Legutóbbi pontok magán az üvegen: {{own}}."
+        }
+      },
+      "model": {
+        "time": "A villanás oda is, vissza is megteszi az utat, vagyis a távolság kétszeresét. Ezért a teljes útnak csak a fele számít.",
+        "time_numbers": "A fény egy nanomásodperc, a másodperc milliárdodrésze alatt 30 cm-re jut. Ha a visszhang 10 ns múlva ér vissza, a fal 1,5 m-re van, 100 ns után 15 m-re.",
+        "error": "Ha az óra téved, a távolság is téves lesz, megint az út felével.",
+        "error_numbers": "1 ns tévedés 15 cm tévedés. Egy adatlap ±3 cm-t ad meg. Ehhez az időnek 0,2 ns-ra kell pontosnak lennie, és az oldal innen indul.",
+        "reach": "A matt felület minden irányba szórja a fényt. Kétszer olyan messziről csak a negyede jön vissza. Ebből következik, milyen messziről látja még a szkenner a felületet. Az összehasonlítás alapja egy merőlegesen eltalált fehér fal, amely 90 %-ot ver vissza.",
+        "caption": "Folytonos vonal: merőlegesen eltalálva. Szaggatott: 60°-kal ferdén. A pontok a fekete (10 %) és a fehér (90 %), az Ön által beállított hatótávolsággal.",
+        "black": "A fekete itt 10 %-ot ver vissza, a fehér kilencedét. Ezért csak harmadakkora távolságból látszik: ha fehéren 9 m, akkor 3 m-ről. A kezdő helyről fekete válaszfalnál 360 villanásból 47 marad pont nélkül. Egy valódi szkenner adatlapja ugyanezt az arányt mutatja: a fehér 30 m-ig, a fekete 10 m-ig.",
+        "glass": "Az üveg a fény nagy részét átengedi. Maga csak akkor válaszol, ha a villanás majdnem merőlegesen éri: egy kísérletben, ahol fal volt mögötte, 2° szögben volt látható. Itt ez 360 villanásból 2. A többi azt méri, ami az üveg mögött áll, és egy robot nem mindig veszi észre a táblát.",
+        "mirror": "A tükör továbbdobja a villanást. A szkenner erről nem tud, és a pontot egyenesen előre, a tükör mögé teszi. Ha bal oldalt áll, a bal oldali fal másodszor is megjelenik, 10,1 m-re az igazitól, a szobán kívül.",
+        "places": "A kezdő helyről, fehér válaszfallal, a falak és bútorok 69 %-a kap pontot. A többi a válaszfal és a szekrények árnyékában van. Egy második hellyel a másik félben, balról 6,5 m-re, már 94 %.",
+        "slam": "Ez az oldal tudja, hol áll a szkenner. A robot nem tudja. Ugyanazokból a pontokból kell megrajzolnia az alaprajzot, és közben megtalálnia benne a saját helyét. A feladat neve SLAM, az egyidejű helymeghatározás és térképezés angol rövidítése.",
+        "to_bat": "Ugyanez hanggal fény helyett:",
+        "to_moon": "Ugyanez a leghosszabb úton:",
+        "to_cable": "És egy kábelben:"
+      },
+      "computed": {
+        "rays": "A 360 villanás mindegyikéhez az oldal megkeresi az első felületet az útján. Az időhöz véletlen hiba adódik, olyan széles normális eloszlásból, amilyet Ön beállít.",
+        "dot": "A távolság és az irány adja a pontot az alaprajzon. Az x jobbra számol, az y a képen lefelé.",
+        "strength": "Ennyiszer erősebb ez a visszhang annál a leggyengébbnél, amelyet a szkenner észrevesz. 1 alatt nincs pont.",
+        "pane": "Az üveg 92 %-ot enged át, egyszer oda és egyszer vissza. A tükör ugyanabban a szögben dobja tovább a villanást. Hogy maga csak a merőlegestől 1°-ig válaszol, mint az üveg, az oldal feltevése.",
+        "known": "Az ismert részhez a falak, a válaszfal és a szekrények nagyjából 25 cm-es darabokra vannak osztva. Egy darab ismert, amint egy onnan visszatért villanás pontot ad. Ami csak a tükörben látszott, nem számít.",
+        "left_out": "Kimaradt: hogy a robotnak magának kell megtalálnia a helyét, a sugár szélessége, a két visszhangot adó élek, a nappali fény, a villanás hossza, hogy az üveg ferdén több fényt ver vissza, és minden, ami a lézer forgási síkja fölött és alatt van."
+      },
+      "sweet": {
+        "answer": "Időket mér. Minden irányba elindul egy fényvillanás, és egy óra jár, amíg a visszhang visszaér. Az idő és az irány együtt egy pontot ad, az összes pont együtt az alaprajzot. Színeket és tárgyakat így nem ismer, csak távolságokat.",
+        "fast": "A nehéz rész az óra. A fénynek 3 m oda-vissza 20 ns. Ha a fal 1 cm-rel messzebb van, az idő 0,07 ns-mal változik.",
+        "caption": "Három villanás indul egyszerre. A sávok falak 1,5 m, 3 m és 4,5 m távolságban. Minél messzebb a fal, annál később ér vissza a villanás a nullához.",
+        "still": "És miért foroghat közben a lézer? Mert a fény nagyon gyors. Egy másodpercenként 32 000 mérést végző szkennernek 31 mikroszekunduma van két villanás között. A fénynek 10 m oda-vissza 67 ns, több mint 400-szor kevesebb.",
+        "other": "Nem minden robotporszívó mér így. Az a lézerszkenner, amelyet a Neato 2008-ban mutatott be, és később robotporszívóra tett, nem mér időt. Oldalról nézi a lézer foltját, és a szögből számolja ki a távolságot. Más robotok kamerát használnak."
+      },
+      "symbols": {
+        "d": "a felület távolsága",
+        "c": "fénysebesség, 0,2998 m/ns",
+        "t": "idő a villanástól a visszhangig",
+        "dd": "a távolság hibája",
+        "dt": "az idő hibája",
+        "R": "távolság, ahonnan ez a felület még látszik",
+        "Rw": "hatótávolság fehéren",
+        "rho": "a felület által visszavert fény aránya",
+        "theta": "milyen ferdén érkezik a villanás, 0° a merőleges",
+        "xy": "a pont helye",
+        "x0": "a szkenner helye",
+        "phi": "a villanás iránya",
+        "S": "a visszhang erőssége, a leggyengébb észrevett 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lidar": {
+          "time": {
+            "title": "2,5 m oda-vissza: 16,66 ns",
+            "setting": "Egy tárgy 2,5 m-re.",
+            "reads": "Wikipédia: egy 2,5 m-re lévő tárgy 16,66 ns-mal késlelteti a fényt.",
+            "why": "Azt az időt ellenőrzi, amelyből minden pont lesz. A forrás 300 000 km/s-mal számol, és két tizedes után levág, ezért a tűrés 0,15 %."
+          },
+          "black": {
+            "title": "Fehér 30 m-ig, fekete 10 m-ig",
+            "setting": "Fekete válaszfal, 30 m hatótávolság fehéren.",
+            "reads": "Az RPLIDAR S2 adatlapja: fehér tárgy (90 % visszaverés) 30 m-ig, fekete (10 %) 10 m-ig.",
+            "why": "Azt ellenőrzi, hogyan függ a hatótávolság a világosságtól. Meg van adva a 30 m és a két világosság; a 10 m ezekből következik."
+          },
+          "glass": {
+            "title": "Az üveg 2°-on át látszik",
+            "setting": "Üveg válaszfal, a szkenner a kezdő helyén.",
+            "reads": "Foster és társai: hasonló távolságú fallal az üvegnek 2°-on át kell látszania, és a kísérletben így is volt.",
+            "why": "Azt ellenőrzi, hogy fokonként egy villanásból pontosan kettő jön vissza magáról az üvegről. Az 1°-os határ mindkét oldalon ugyanebből a forrásból való."
+          },
+          "clock": {
+            "title": "3 cm-hez az órának 0,2 ns-ra kell pontosnak lennie",
+            "setting": "Az oldal kezdete.",
+            "reads": "Az RPLIDAR S2 adatlapja: pontosság ±30 mm.",
+            "why": "Azt ellenőrzi, mit jelent az óra hibája a távolságban.",
+            "step": "Az út oda-vissza vezet. 3 cm távolság 6 cm út, és ezt a fény 0,2998 m/ns sebességgel 0,2001 ns alatt teszi meg."
+          },
+          "mirror": {
+            "title": "A fal a tükörben: 10,1 m-nél",
+            "setting": "A válaszfal tükör, az óra hibátlan.",
+            "reads": "Zhao és társai: az érzékelő nem tud a tükröződésről, és a pontot az üveg mögött jelzi.",
+            "why": "A tükrön át vezető kerülőt ellenőrzi. A bal oldali fal minden pontjának egy vonalra kell esnie az alaprajzon.",
+            "step": "A tükörkép olyan messze van a tükör mögött, mint a tárgy előtte. A tükör 5,05 m-re van a bal oldali faltól, a fal képe tehát kétszer 5,05 m-nél."
+          },
+          "slant": {
+            "title": "60°-kal ferdén: 21,2 m 30 m helyett",
+            "setting": "30 m hatótávolság fehéren.",
+            "reads": "Guo: Lambert törvénye szerint a visszhang a szög koszinuszával csökken, és a távolság négyzetével.",
+            "why": "Azt ellenőrzi, hogyan csökken a hatótávolság, ha a fal ferdén áll.",
+            "step": "60° koszinusza egy fél. A fél visszhang akkor olyan erős, mint az egész, ha a távolság gyök kettőször kisebb: 30 m osztva 1,414-gyel."
+          }
+        }
+      },
+      "symbols": {
+        "lidar_t": "idő a villanástól a visszhangig",
+        "lidar_d": "távolság",
+        "lidar_c": "fénysebesség, 0,2998 m/ns",
+        "lidar_R": "távolság, ahonnan a felület még látszik",
+        "lidar_Rw": "hatótávolság fehéren",
+        "lidar_beta": "szög, amelyen át maga az üveg válaszol",
+        "lidar_dt": "az idő hibája",
+        "lidar_dd": "a távolság hibája",
+        "lidar_x": "a tükrözött fal helye a bal oldali faltól",
+        "lidar_xm": "a tükör helye a bal oldali faltól"
+      }
+    }
+  }
+}

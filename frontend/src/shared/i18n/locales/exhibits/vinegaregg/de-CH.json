@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "vinegaregg": {
+      "at": {
+        "egg": "Ein rohes Ei liegt in einem Glas mit Essig. Sofort steigen von der Schale Bläschen auf. Nach ein bis drei Tagen ist die Schale weg, und nur noch eine dünne, weiche Haut hält das Ei zusammen.",
+        "page": "Hier läuft die Zeit schneller, und ein Ballon über dem Glas fängt das Gas auf. Sie bestimmen, wie viel Essig im Glas ist und wie stark er ist."
+      },
+      "view_egg": "Ein Ei in einem Glas Essig unter einem Ballon; daneben ein Stück der Schale, stark vergrössert",
+      "view_chart": "Der Kalk, der noch an der Schale ist, über die Stunden",
+      "view_split": "Der Kalk der Schale, nach Masse in Kalzium, Kohlendioxid und Sauerstoff aufgeteilt",
+      "scene": {
+        "gas": "Gas: {{gas}} L",
+        "vinegar": "Essig: {{acid}} g/100 mL",
+        "shell": "Schale: noch {{left}} %",
+        "skin": "Haut",
+        "white": "Eiweiss"
+      },
+      "chart": {
+        "none": "immer derselbe Essig",
+        "day": "nach 24 h neuer Essig",
+        "axis_y": "Kalk der Schale, %",
+        "axis_x": "Stunden im Essig"
+      },
+      "split": {
+        "calcium": "Kalzium: bleibt gelöst im Essig",
+        "gas": "Kohlendioxid: steigt als Gas auf",
+        "oxygen": "Sauerstoff: wird Teil von Wasser",
+        "caption": "Der Kalk der Schale, nach Masse aufgeteilt."
+      },
+      "play": {
+        "title": "Säure gegen Schale",
+        "hint": "Lassen Sie die Stunden laufen und achten Sie auf Schale und Ballon. Nehmen Sie dann nur 100 mL Essig, oder wechseln Sie ihn nach einem Tag. Fünf Tage dauern hier fünfzehn Sekunden.",
+        "change": "Essig wechseln",
+        "changes": {
+          "none": "Nie",
+          "day": "Nach 24 h"
+        },
+        "hours": "Zeit im Essig",
+        "vinegar": "Menge Essig",
+        "vinegar_hint": "Das Ei ist bei jeder Menge ganz bedeckt: Das Glas ist schmal.",
+        "strength": "Säure im Essig",
+        "strength_hint": "Gramm Essigsäure in 100 mL. Essig aus dem Handel hat meistens 5 bis 6 g.",
+        "shell": "Masse der Schale",
+        "shell_hint": "Eine Eierschale wiegt rund 6 g. Etwa 95 % davon sind Kalk.",
+        "caption": "Links Glas, Ei und Ballon im gleichen Massstab, rechts ein Stück der Schale von der Seite, stark vergrössert. Die Bläschen sind Kohlendioxid; ihre Zahl und Grösse sind frei gezeichnet.",
+        "chart_caption": "So viel vom Kalk der Schale ist noch da. Die dicke Linie gehört zu Ihrem Glas, der senkrechte Strich zur Zeit, die das Glas gerade zeigt.",
+        "never": "nie: zu wenig Säure",
+        "status": {
+          "start": "Das Ei liegt frisch im Essig. Was wird aus der Schale?",
+          "start_short": "Das Ei liegt frisch im Essig. Für diese Schale ist im Modell zu wenig Säure da.",
+          "works": "Nach {{hours}} h sind noch {{left}} % vom Kalk der Schale da. {{gas}} L Kohlendioxid sind schon aufgestiegen.",
+          "short": "Nach {{hours}} h sind noch {{left}} % vom Kalk der Schale da. Die Säure reicht im Modell nicht: {{stays}} % werden bleiben.",
+          "spent": "Die Säure ist so gut wie verbraucht. {{left}} % vom Kalk der Schale bleiben übrig.",
+          "gone": "Die Schale ist weg, im Modell nach {{done}} h. {{gas}} L Kohlendioxid sind aufgestiegen, {{salt}} g Kalziumacetat haben sich im Essig gelöst. Nur die Haut hält das Ei noch."
+        },
+        "tiles": {
+          "need": "Essig, mindestens nötig",
+          "takes": "Kalk, den eine Füllung löst",
+          "done": "Schale weg nach",
+          "chalk": "Kalk noch an der Schale",
+          "gas": "Kohlendioxid bisher",
+          "salt": "Kalziumacetat bisher",
+          "calcium": "Davon Kalzium"
+        }
+      },
+      "model": {
+        "intro": "Die Schale besteht zu rund 95 % aus Kalk, chemisch Kalziumkarbonat. Säure zerlegt ihn. Dabei entsteht Kohlendioxid, das in Bläschen aufsteigt, und Kalziumacetat, ein Salz, das sich im Essig löst wie Zucker im Tee. Die Schale geht also zwei Wege: ein Teil in die Luft, ein Teil in den Essig.",
+        "reaction": "Auf jedes Kalziumkarbonat kommen zwei Moleküle Essigsäure. Daraus werden ein Kalziumacetat, ein Molekül Wasser und ein Molekül Kohlendioxid.",
+        "skin": "Unter dem Kalk liegen zwei dünne Häute aus Eiweissfasern. Sie bestehen nicht aus Kalk, und der Essig löst sie nicht auf. Darum bleibt das Ei ganz.",
+        "need": "Aus der Masse des Kalks folgt, wie viel Essig mindestens nötig ist. Eine Schale von 6 g enthält 5.7 g Kalk. Mit 5 g Säure in 100 mL braucht sie 137 mL Essig.",
+        "least": "Das ist die unterste Grenze. Das Modell verbraucht die Säure ganz, doch in Wirklichkeit wirkt der letzte Rest einer schwachen Säure kaum noch. In einem Labor wurden Stücke von Eierschalen mit 1.2-mal so viel Säure gerührt, wie nötig gewesen wäre. Nach vier Stunden waren noch etwa 4 % vom Kalk da, abgelesen an einem Diagramm.",
+        "fresh": "Das Auflösen braucht Zeit, und je weniger Säure noch da ist, desto langsamer geht es. Mehrere Anleitungen wechseln den Essig nach einem Tag. Im Modell mit 200 mL ist die Schale dann nach 51 h weg statt nach 70.5 h.",
+        "link_osmosis": "Das Ei wird im Essig auch grösser, weil Wasser durch die Haut dringt. Das ist hier nicht gerechnet, aber dort:",
+        "link_limescale": "Auch Wasser mit Kohlendioxid löst Kalk, und dort kommt er sogar zurück:"
+      },
+      "symbols": {
+        "chalk": "Kalk: Kalziumkarbonat",
+        "acid": "Essigsäure",
+        "salt": "Kalziumacetat, das gelöste Salz",
+        "water": "Wasser",
+        "gas": "Kohlendioxid, das Gas",
+        "Vmin": "Essig, der mindestens nötig ist",
+        "m": "Kalk der Schale",
+        "MK": "Masse von einem Mol Kalk, 100.09",
+        "MS": "Masse von einem Mol Essigsäure, 60.05",
+        "beta": "Säure in einem Milliliter Essig",
+        "n": "Säure, die noch da ist",
+        "n0": "Säure am Anfang",
+        "K": "Tempo: Essig, dem die Schale in einer Stunde die Säure nimmt",
+        "t": "Zeit im Essig",
+        "V": "Menge Essig im Glas",
+        "T": "Zeit, bis die Schale weg ist",
+        "VG": "Kohlendioxid",
+        "R": "Gaskonstante, 8.314",
+        "Tk": "Temperatur, 293.15",
+        "p": "Luftdruck, 101.325"
+      },
+      "computed": {
+        "pace": "Im Modell ist die Schale überall gleich dick, und der Kalk löst sich umso schneller, je stärker der Essig gerade noch ist. So verliert der Essig in jeder Stunde denselben Anteil seiner Säure.",
+        "decay": "Die Säure nimmt exponentiell ab, solange noch Kalk da ist. Je zwei verbrauchte Moleküle Säure bedeuten ein Kalziumkarbonat weniger.",
+        "time": "Daraus folgt die Zeit, bis die Schale weg ist. Ist weniger Essig da als nötig, gibt es keine solche Zeit. Mit neuem Essig beginnt die Rechnung nach 24 h mit dem Rest der Schale von vorn.",
+        "barely": "Knapp genug heisst sehr langsam: Am Schluss ist kaum noch Säure da. Mit 137 mL dauert es im Modell elf Tage, mit 400 mL 51 h.",
+        "fitted": "Das Tempo folgt nicht aus dem Modell, es ist an einen Versuch angepasst. Studierende der Universität von British Columbia legten ganze Eier in 200 mL weissen Essig; im Mittel waren die Schalen nach 70.5 h weg. Wie stark der Essig war und wie schwer die Schalen, steht nicht in ihrem Bericht. Hier sind 5 g Säure in 100 mL und 6 g angenommen.",
+        "misses": "Die Studierenden verdünnten den Essig auch. Bei drei Vierteln Essig dauerte es 83.75 h, im Modell 149 h. Bei der Hälfte dauerte es 132.75 h, und im Modell reicht die Säure gar nicht. Ihr Essig war also wohl stärker oder ihre Schalen waren leichter als hier angenommen. Bei einem Viertel wurde die Schale in ihrer Zeit nicht fertig aufgelöst, im Modell nie.",
+        "left_out": "Nicht gerechnet sind das Kohlendioxid, das im Essig gelöst bleibt, die Bläschen, die die Schale abschirmen, die Poren und dünnen Stellen der Schale, die Wärme und der Druck des Gummis im Ballon."
+      },
+      "sweet": {
+        "trick": "Fast die Hälfte des Kalks geht in die Luft. Von 100 g Kalk steigen 44 g als Kohlendioxid auf. 40 g sind Kalzium und bleiben im Essig gelöst. Die übrigen 16 g sind Sauerstoff, der mit dem Wasserstoff der Säure zu Wasser wird.",
+        "gas": "Das Gas braucht viel Platz. Aus den 5.7 g Kalk einer Schale von 6 g werden bei 20 °C und Luftdruck 1.37 L Kohlendioxid.",
+        "link_soda": "Dasselbe Gas, in Wasser gepresst:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vinegaregg_m": "Kalk der Schale",
+        "vinegaregg_MK": "Masse von einem Mol Kalk, 100.09",
+        "vinegaregg_MS": "Masse von einem Mol Essigsäure, 60.05",
+        "vinegaregg_beta": "Säure in einem Milliliter Essig",
+        "vinegaregg_n": "Säure, die noch da ist",
+        "vinegaregg_n0": "Säure am Anfang",
+        "vinegaregg_V": "Menge Essig im Glas",
+        "vinegaregg_Vmin": "Essig, der mindestens nötig ist",
+        "vinegaregg_VG": "Kohlendioxid",
+        "vinegaregg_R": "Gaskonstante, 8.314",
+        "vinegaregg_p": "Luftdruck, 101.325",
+        "vinegaregg_t": "Zeit im Essig",
+        "vinegaregg_T": "Temperatur, 293.15",
+        "vinegaregg_a": "Anteil der Säure, der je Stunde verloren geht, 0.01634",
+        "vinegaregg_mCa": "Kalzium der Schale",
+        "vinegaregg_MCa": "Masse von einem Mol Kalzium, 40.08",
+        "vinegaregg_mtakes": "Kalk, den der Essig löst",
+        "vinegaregg_tdone": "Zeit, bis die Schale weg ist",
+        "vinegaregg_r": "Kalk, der nach dem ersten Tag noch da ist"
+      },
+      "cases": {
+        "vinegaregg": {
+          "calcium": {
+            "title": "Eine Schale von 6 g enthält 2.28 g Kalzium",
+            "setting": "Schale 6 g, 200 mL Essig mit 5 g Säure in 100 mL, nach 120 h.",
+            "reads": "Das gelöste Kalzium, wenn die Schale weg ist.",
+            "why": "Prüft, wie viel vom Kalk im Essig bleibt. Die Quelle rundet den Anteil des Kalziums auf 0.4; erlaubt sind 0.2 % Abweichung."
+          },
+          "litre": {
+            "title": "Ein Mol Essigsäure im Liter löst 49.5 g Kalk, 100 mL also 4.95 g",
+            "setting": "100 mL Essig mit 6.0052 g Säure in 100 mL: ein Mol im Liter.",
+            "reads": "Der Kalk, den eine Füllung löst.",
+            "why": "Prüft, ob die Säure richtig gezählt ist. In der Tabelle der Quelle bleibt ein kleiner Rest Säure übrig, im Modell nicht: Es liegt 1.1 % höher; erlaubt sind 1.5 %."
+          },
+          "need": {
+            "title": "Mindestens 136.8 mL Essig für eine Schale",
+            "setting": "Schale 6 g, 200 mL Essig mit 5 g Säure in 100 mL, am Anfang.",
+            "reads": "Der Essig, der mindestens nötig ist.",
+            "why": "Prüft die Zahl, um die es auf dieser Seite geht.",
+            "step": "5.7 / 100.0869 = 0.05695 mol Kalk brauchen 0.1139 mol Säure. Das sind 0.1139 · 60.052 = 6.84 g. Bei 0.05 g in jedem Milliliter: 136.8 mL."
+          },
+          "gas": {
+            "title": "Eine Schale ergibt 1.37 L Kohlendioxid",
+            "setting": "Schale 6 g, 200 mL Essig mit 5 g Säure in 100 mL, nach 120 h.",
+            "reads": "Das Kohlendioxid, wenn die Schale weg ist.",
+            "why": "Prüft die Grösse des Ballons, bei 20 °C und Luftdruck.",
+            "step": "0.05695 mol Kalk geben gleich viele Mol Gas. Ein Mol füllt bei 0 °C 22.414 L, bei 20 °C 22.414 · 293.15 / 273.15 = 24.055 L. 0.05695 · 24.055 = 1.37 L."
+          },
+          "day": {
+            "title": "Nach einem Tag sind noch 3.00 g Kalk da",
+            "setting": "Schale 6 g, 200 mL Essig mit 5 g Säure in 100 mL, nach 24 h.",
+            "reads": "Der Kalk, der noch an der Schale ist.",
+            "why": "Prüft die Rechnung über die Stunden mit kleinen Schritten von Hand. Das Tempo selbst prüft sie nicht: Es ist an die 70.5 h des Versuchs angepasst.",
+            "step": "Damit nach 70.5 h 68.4 % der Säure verbraucht sind, gehen je Stunde 0.01634 davon weg. In kleinen Schritten fällt sie in 24 h von 0.1665 auf 0.1125 mol. Halb so viel Kalk ist gelöst, 0.0270 von 0.05695 mol. Es bleiben 0.02994 mol oder 3.00 g."
+          },
+          "changed": {
+            "title": "Mit neuem Essig nach einem Tag: Schale weg nach 51.3 h",
+            "setting": "Schale 6 g, 200 mL Essig mit 5 g Säure in 100 mL, nach 24 h gewechselt.",
+            "reads": "Die Zeit, bis die Schale weg ist.",
+            "why": "Prüft, was der Wechsel des Essigs bringt, wieder in kleinen Schritten. Eine Anleitung des Exploratoriums sieht für beide Essige zusammen 48 h vor.",
+            "step": "Nach 24 h sind noch 0.02994 mol Kalk da. Neuer Essig hat wieder 0.1665 mol Säure; davon braucht der Rest 0.0599. ln(0.1665 / 0.1066) / 0.01634 = 27.3 h. 24 + 27.3 = 51.3 h."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "leaningcoin": {
+      "view_scene": "Az érme hátulról és a nyoma az asztalon felülről",
+      "view_lean": "Az érme dőlése az idő függvényében, mellette egy sínen guruló érme",
+      "view_bends": "Az ív sugara a sebesség függvényében, három dőlésnél",
+      "at": {
+        "coin": "Egy érme az élén gurul végig az asztalon. Kissé megdöntve engedjük el, egyenesen előre célozva.",
+        "bend": "Nem borul fel, és nem is gurul egyenesen: arra kanyarodik, amerre dől. Idővel lassul, az ívek szűkülnek, a végén pedig szinte fekve, egy helyben köröz."
+      },
+      "play": {
+        "title": "Engedje el megdöntve, és figyelje",
+        "hint": "Állítsa be a sebességet és a dőlést, majd engedje el az érmét. Balra hátulról látja, jobbra a nyomát felülről.",
+        "caption": "Balra: az érme hátulról, szaggatva a függőleges. Jobbra: az asztal felülről a talppont nyomával. Itt az érme a méretaránynál nagyobb, ha különben túl kicsi lenne.",
+        "roll": "Elengedés",
+        "time": "Idő",
+        "time_hint": "Az elengedés óta eltelt másodpercek. Húzza el, ha a pálya egy pontját szeretné megnézni.",
+        "speed_m_s": "Sebesség az elengedéskor",
+        "speed_m_s_hint": "Milyen gyorsan indul az érme egyenesen előre.",
+        "lean_deg": "Dőlés az elengedéskor",
+        "lean_deg_hint": "Mennyire dől az érme; a 0° a függőleges lenne.",
+        "slowing_1_s": "Fékeződés",
+        "slowing_1_s_hint": "A saját tengely körüli forgás mekkora részét veszti el az érme másodpercenként. 0-nál megtartja az energiáját. Feltevés, nem mérés.",
+        "diameter_mm": "Átmérő",
+        "diameter_mm_hint": "A svájci ötfrankos 31,45 mm-es.",
+        "bend": "Az ív sugara most",
+        "speed": "Az érme közepének sebessége",
+        "grip": "Szükséges tapadási együttható",
+        "circle": "Egyenletes kör",
+        "upright": "Függőlegesen stabil ettől",
+        "rail": "Sínen ennyi idő alatt dől el",
+        "status": {
+          "ready": "Az érme dőlése {{lean}}°, és egyenesen előre indul majd, {{speed}} m/s sebességgel.",
+          "ready_slow": "Az érme dőlése {{lean}}°, és egyenesen előre indul majd, {{speed}} m/s sebességgel. Ez kevesebb, mint {{upright}} m/s: ilyen lassan függőlegesen sem gurulna stabilan.",
+          "straight": "Dőlése {{lean}}°, és szinte egyenesen gurul.",
+          "bend": "Dőlése {{lean}}°, és ívben gurul, az ív sugara {{radius}} cm. Körök eddig: {{turns}}.",
+          "over": "A számítás véget ért, eltelt idő: {{time}} s. Az érme dőlése {{lean}}°, körök: {{turns}}.",
+          "down": "Szinte laposan fekszik, eltelt idő: {{time}} s. Dőlése {{lean}}°, körök: {{turns}}."
+        }
+      },
+      "scene": {
+        "behind": "Hátulról",
+        "above": "Felülről"
+      },
+      "lean": {
+        "lean": "Dőlés (°)",
+        "time": "Idő (s)",
+        "rail": "sínen",
+        "caption": "A folytonos vonal a guruló érme, a szaggatott ugyanaz az érme, ha egy sín nem engedi kanyarodni."
+      },
+      "bends": {
+        "speed": "Sebesség (m/s)",
+        "radius": "Sugár (cm)",
+        "caption": "Az egyenletes kör 5, 10 és 20° dőlésnél. Szaggatva: itt már egy kis lökés is letérítené az érmét a körről. A függőleges vonal az a sebesség, amelytől függőlegesen stabilan gurul."
+      },
+      "symbols": {
+        "theta": "dőlés a függőlegeshez képest",
+        "tilt": "milyen gyorsan billen az érme",
+        "Omega": "az érme elfordulása a függőleges körül, vagyis milyen gyorsan kanyarodik",
+        "dOmega": "milyen gyorsan erősödik a kanyarodás",
+        "omega": "az érme forgása a saját tengelye körül",
+        "ddtheta": "milyen gyorsan erősödik a billenés",
+        "g": "nehézségi gyorsulás",
+        "a": "az érme sugara",
+        "v": "az érme közepének sebessége",
+        "b": "az érme közepe által befutott kör sugara",
+        "domega": "milyen gyorsan változik a saját tengely körüli forgás",
+        "s": "fékeződés, hányad másodpercenként"
+      },
+      "model": {
+        "intro": "A guruló érme pörgettyű. Ha a súlya oldalra billentené, nem egyszerűen enged: billenés közben kanyarodni kezd, mégpedig arra, amerre dől.",
+        "turn": "Amíg az érme billen, a kanyarodása erősödik, annál jobban, minél gyorsabban gurul.",
+        "hold": "Az első tag a súly, amely billenti az érmét. A második a gurulás közbeni kanyarodás: ez felegyenesíti. Ha az érme elég gyorsan gurul, egyensúlyt tart a súllyal.",
+        "rail": "Az ív tehát nem kerülő az esés előtt, hanem megakadályozza az esést. Ha ugyanezt az érmét egyenes sínre kényszerítjük, semmilyen sebesség nem segít rajta: 5° dőlésből a modellben 0,16 s alatt eldől.",
+        "to_gyroscope": "Hogy a pörgettyű oldalra tér ki, azt kézben is érezni:",
+        "to_countersteer": "A motoros is bedől a kanyarhoz:",
+        "circle_intro": "Összeillő sebességnél és dőlésnél az érme olyan körön gurul, amelyen már semmi sem változik.",
+        "circle": "Minél gyorsabb és szűkebb a kör, annál jobban kell dőlnie az érmének. A pörgettyűhatás nagy része a 3/2-ben van: az érme forgása nélkül 1 állna ott. Az utolsó tört csak egészen szűk körökön számít.",
+        "circle_numbers": "0,5 m/s-nál és 5°-nál a kör sugara 44 cm. Egy forgó tömeg nélküli test ugyanekkora dőléssel szűkebb, 29 cm sugarú körön menne. Egyenesen elengedve az érme előbb egy kissé nagyobb dőlés körül leng, ennél a sebességnél másodpercenként körülbelül hétszer.",
+        "upright_intro": "A szinte függőleges érmének is kell sebesség.",
+        "upright": "Csak ennél gyorsabban gurul az érme függőlegesen stabilan: egy kis lökéstől ekkor csupán leng. Egy négyszer akkora korongnak kétszeres sebesség kell.",
+        "upright_numbers": "Az ötfrankosnál ez 0,23 m/s, egy 70 cm átmérőjű tömör korongnál 1,07 m/s. Az oldal kezdő beállításaival az érme 3 s után 0,22 m/s-ra lassul. Dőlése, amely 2 s után még csak 13°, ekkor 24°, 4 s után pedig 36°.",
+        "to_disk": "Ami ezután jön, amikor a korong szinte laposan köröz a peremén:",
+        "left_out": "Kimaradt a csúszás, az érme vastagsága, recézett pereme, a levegő és az asztal engedése. Az igazi érme bonyolultabban veszti el a sebességét, mint itt, és ahol az asztal sima, kicsúszik. A mi fékeződésünk csak a saját tengely körüli forgást érinti. Ha az oldal 6 s-án túl is számolunk, az érme ezért nem fekszik le, mint egy igazi: 25 s után szinte egy helyben köröz, valamivel 60° alatti dőléssel."
+      },
+      "computed": {
+        "loop": "A számítógép egy vékony, tömör korongot gurít csúszás nélkül, fél ezredmásodperces lépésekben, amíg 6 s el nem telik, vagy az érme dőlése el nem éri a 80°-ot. Ekkor elesettnek számít.",
+        "spin": "A fenti két egyenlethez egy harmadik társul a saját tengely körüli forgásra. Utolsó tagja, a fékeződés, a mi feltevésünk; nélküle az energia megmaradna.",
+        "grip": "Az érme közepének gyorsulásából adódik, mekkora tapadási együttható kell a perem és az asztal között. A kezdő beállítások egyenletes körén ez 0,06, a 6 s során legfeljebb 0,46."
+      },
+      "sweet": {
+        "trick": "Fele sebesség, negyed sugár: azonos dőlésnél a kör szinte a sebesség négyzetével zsugorodik. Ezért látjuk, hogy az érme előbb tág íveken gurul, aztán hirtelen felcsavarodik, pedig csak lassan veszít a sebességéből.",
+        "numbers": "5° dőlésnél a kör sugara 44 cm, ha a sebesség 0,5 m/s, és 11 cm, ha 0,25 m/s. Kétszeres dőlésnél, 10°-nál és 0,5 m/s-nál 22 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leaningcoin": {
+          "upright": {
+            "title": "Függőlegesen stabil 0,23 m/s-tól",
+            "setting": "Az ötfrankos, 31,45 mm átmérővel.",
+            "reads": "McDonald és McDonald, (52) egyenlet: egyenesen haladva a korong csak akkor gurul stabilan, ha forgásának négyzete nagyobb, mint g/(2(2k + 1)a); tömör korongnál k értéke 1/4.",
+            "why": "Azt a sebességet ellenőrzi, amelytől az oldal stabilnak mondja az érmét. Megengedett: 10⁻⁹."
+          },
+          "swing": {
+            "title": "A dőlés 0,143 s alatt leng oda-vissza",
+            "setting": "Fél fok dőlés, 0,5 m/s, fékeződés nélkül.",
+            "reads": "McDonald és McDonald, (51) egyenlet: az egyenesen guruló, kis lökést kapó korong lengése.",
+            "why": "Az időbeli számítást ellenőrzi: az első fordulópontig eltelt időt méri, kétszer véve. Megengedett: 10⁻³, mert a képlet szigorúan csak elenyésző dőlésre érvényes."
+          },
+          "circle": {
+            "title": "Egy 20 cm-es kör",
+            "setting": "10° dőlés és a 20 cm-hez szükséges sebesség, 0,48 m/s.",
+            "reads": "McDonald és McDonald, (29) egyenlet: a függőleges körüli elfordulás b sugarú körön, adott dőlésnél.",
+            "why": "Az oldal körét ellenőrzi. Az oldal fordítva számol: a sebességből és a dőlésből a sugarat. Megengedett: 10⁻⁹.",
+            "step": "A sebesség az elfordulás szorozva a sugárral. A (29) egyenlet b = 20 cm mellett 0,48 m/s-ot ad; ebből az oldalnak újra 20 cm-t kell kapnia. Az ő sugara a nyomé, és a·sin θ-val nagyobb."
+          },
+          "limit": {
+            "title": "71,4°-ig az asztalhoz képest minden kör megmarad",
+            "setting": "18,6° dőlés, vagyis 71,4° az asztalhoz képest, és 0,13 m/s.",
+            "reads": "Batista, (5) egyenlet: a korong és az asztal közötti 71,4°-ig az egyenletes kör minden sugárnál stabil. A forrás szövegében a korong és a karika k értéke fel van cserélve; a képlete k = 1/4-re, a tömör korongra ad 71,4°-ot.",
+            "why": "Azt ellenőrzi, hol rajzol az oldal szaggatott köröket. Megengedett: 7·10⁻⁴, mert a forrás egy tizedesjegyet ad."
+          },
+          "rail": {
+            "title": "A sínen 0,157 s alatt eldől",
+            "setting": "5° dőlés; az érme nem tud kanyarodni.",
+            "reads": "McDonald és McDonald, (24) egyenlet: a dőlés mozgásegyenlete.",
+            "why": "Az időbeli számítást ellenőrzi a nagy, 80°-os dőlésig. Megengedett: 2·10⁻⁶, a két számítás pontossága.",
+            "step": "Kanyarodás nélkül a (24) egyenletből csak a súly marad. Az energia minden dőlésnél megadja a billenés sebességét, és az idők 5°-tól 80°-ig összesen 0,157 s-ot adnak."
+          }
+        }
+      },
+      "symbols": {
+        "leaningcoin_g": "nehézségi gyorsulás",
+        "leaningcoin_a": "az érme sugara",
+        "leaningcoin_k": "a korong alakja: 1/4 tömör, vékony korongnál",
+        "leaningcoin_omega": "az érme forgása a saját tengelye körül",
+        "leaningcoin_theta": "dőlés a függőlegeshez képest",
+        "leaningcoin_b": "az érme közepe által befutott kör sugara",
+        "leaningcoin_v0": "a legkisebb stabil sebesség, függőlegesen",
+        "leaningcoin_T": "a dőlés egy lengésének ideje",
+        "leaningcoin_v": "az érme közepének sebessége",
+        "leaningcoin_alpha": "az érme és az asztal szöge"
+      }
+    }
+  }
+}

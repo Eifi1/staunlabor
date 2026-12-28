@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "movingtrain": {
+      "at": {
+        "car": "Dans un wagon, une pince sous le plafond tient une balle. Le train roule, la pince s’ouvre, la balle tombe. Ici, tout est calculé ; dans un vrai train, une petite balle molle lâchée de la main suffit.",
+        "watch": "Pendant que la balle tombe, le train avance de bien des mètres. La balle reste-t-elle en arrière ? L’image du haut montre la chute vue du wagon, celle du bas la même chute vue du quai."
+      },
+      "view_car": "La balle qui tombe, vue dans le wagon : pince, verticale et sol gradué, des arbres derrière les fenêtres",
+      "view_platform": "La même chute vue du quai : le wagon va vers la droite, la balle tombe le long d’une parabole",
+      "scene": {
+        "inside": "Dans le train",
+        "outside": "Depuis le quai",
+        "direction": "sens de la marche →",
+        "time": "{{time}} s",
+        "foot": "juste dessous",
+        "ahead": "{{way}} cm plus en avant",
+        "behind": "{{way}} cm plus en arrière",
+        "axis": "chemin depuis le lâcher, m"
+      },
+      "play": {
+        "title": "Lâcher la balle",
+        "hint": "Laissez tomber la balle à toute vitesse, même dans un train qui freine. Chaque réglage vaut pour toute la chute.",
+        "caption": "Dans le wagon, tout est immobile ; seule la balle tombe, et dehors défile le paysage. Ralenti {{slower}} fois ; balles pâles toutes les 0,1 s, repères au sol tous les 10 cm. Les arbres ne sont qu’une image.",
+        "caption_platform": "Depuis le quai : le morceau de wagon en mouvement avec la pince. En tirets, la verticale sous la pince, à l’instant et toutes les 0,1 s ; sur elle ou à côté, la balle. Plus le chemin est long, plus l’image est comprimée dans le sens de la marche.",
+        "ride": "Le train, à partir du lâcher",
+        "rides": {
+          "steady": "roule régulièrement",
+          "brakes": "freine",
+          "gains": "accélère"
+        },
+        "speed_km_h": "Vitesse du train",
+        "speed_km_h_hint": "Au moment où la balle est lâchée",
+        "change_m_s2": "Force du freinage ou de l’accélération",
+        "change_m_s2_hint": "La vitesse change d’autant chaque seconde ; sans effet en marche régulière",
+        "height_m": "Hauteur au-dessus du sol",
+        "height_m_hint": "La hauteur dont tombe la balle",
+        "fall": "Durée de la chute",
+        "train": "Chemin du train",
+        "ball": "Chemin de la balle vers l’avant",
+        "ahead": "Tombe plus en avant de",
+        "end": "Vitesse du train à l’arrivée",
+        "status": {
+          "ready": "La pince tient encore la balle.",
+          "below": "Après {{time}} s : la balle est juste sous la pince.",
+          "ahead": "Après {{time}} s : la balle est {{way}} cm en avant de la pince.",
+          "behind": "Après {{time}} s : la balle est {{way}} cm en arrière de la pince.",
+          "landed_below": "Au sol après {{time}} s, juste sous la pince.",
+          "landed_ahead": "Au sol après {{time}} s, {{way}} cm en avant de la pince : le train a freiné, la balle non.",
+          "landed_behind": "Au sol après {{time}} s, {{way}} cm en arrière de la pince : le train a accéléré, la balle non."
+        }
+      },
+      "model": {
+        "keeps": "Tant que la pince tient la balle, celle-ci voyage avec le train. Quand on la lâche, elle ne perd pas cette vitesse : rien ne la freine, la pesanteur ne la tire que vers le bas. Elle tombe donc et avance en même temps.",
+        "fall": "Depuis le quai : régulièrement vers l’avant, de plus en plus vite vers le bas. Ensemble, cela fait une demi-parabole.",
+        "inside": "Dans le train qui roule régulièrement : le train parcourt le même chemin que la balle. Si on le retranche, il ne reste que la chute, à la verticale.",
+        "both": "Verticale ou parabole : les deux images sont justes, elles montrent la même chute de deux points de vue. Dans ce modèle, aucune expérience avec des balles qui tombent ne dit si un wagon fermé est arrêté ou roule régulièrement.",
+        "brake": "Si le train freine à partir du lâcher, il prend du retard sur sa marche régulière ; la balle, non. C’est l’avance de la balle. Si le train accélère, la balle est en retard d’autant.",
+        "line": "L’avance et la hauteur de chute croissent toutes deux avec le carré du temps. Dans le train qui freine, on ne voit donc pas une courbe mais une trajectoire droite et oblique, tant que le train n’est pas arrêté."
+      },
+      "computed": {
+        "closed": "Tout est ici en formules exactes, sans pas de temps : le chemin du train, celui de la balle et leur différence à chaque instant.",
+        "time": "C’est la durée de la chute, que le train roule ou soit arrêté. D’une hauteur de 1,5 m, elle est de 0,55 s.",
+        "stands": "Si un train lent freine si fort qu’il s’arrête avant que la balle touche le sol, il reste là, et la balle continue à son ancienne vitesse. Cela aussi est calculé.",
+        "figures": "La pesanteur est la pesanteur normale, 9,80665 m/s². Le freinage de départ, 1,15 m/s², est selon Wikipédia le freinage ordinaire des rames S Stock du métro de Londres ; en urgence, c’est 1,4 m/s². La vitesse, la hauteur et le wagon sont notre choix.",
+        "left_out": "Laissés de côté : l’air, qui freine un peu la balle, les virages et les secousses, le rebond au sol et la rotation de la Terre. Avec le réglage initial de la page, 100 km/h et 1,5 m, celle-ci déplace la balle de moins d’un millimètre."
+      },
+      "sweet": {
+        "answer": "Non, tant que le train roule régulièrement. À 100 km/h, il parcourt certes 15,4 m pendant que la balle tombe durant 0,55 s. Mais dans la main, la balle avait déjà la vitesse du train, et elle la garde : elle avance aussi de 15,4 m et tombe juste sous la main. À 300 km/h, rien ne change.",
+        "ship": "Galilée l’expliquait avec un voilier : une pierre lâchée en haut du mât tombe au pied du mât. Il répondait ainsi à l’objection selon laquelle, sur une Terre en mouvement, ce qui tombe devrait rester en arrière. Dans une lettre de 1624, il écrit avoir fait l’expérience ; dans le « Dialogue » de 1632, il la décrit sans l’affirmer. Plus tard, Pierre Gassendi fit bel et bien lâcher des poids du mât d’un navire en marche.",
+        "brake": "Le train ne se trahit que lorsqu’il change de vitesse. S’il freine à 1,15 m/s² à partir du lâcher, la balle tombe de 1,5 m de haut 17,6 cm plus en avant ; à 1,4 m/s², c’est 21,4 cm. Ici non plus, la vitesse ne joue aucun rôle, tant que le train ne s’arrête pas avant. Et peu importe qu’il ait déjà freiné auparavant : au lâcher, la balle et le train ont encore la même vitesse.",
+        "landing": "L’avance à l’arrivée est à la hauteur ce que le freinage est à la pesanteur. La vitesse n’y figure pas.",
+        "tilt": "Dans le train qui freine, le « bas » est comme incliné : à 1,15 m/s², de 6,7° vers l’avant. C’est dans cette direction que tombe la balle, et du même angle que pencherait, dans le modèle, une lampe suspendue à un fil, une fois immobile.",
+        "air": "Dans un wagon fermé, l’air voyage avec le train. Sur un wagon ouvert, ce serait différent : le vent de la course y repousse la balle vers l’arrière. C’est l’effet de l’air ; la balle ne perd pas sa vitesse quand on la lâche.",
+        "to_fallingapple": "Ici non plus, tomber et voler ne se gênent pas :",
+        "to_spinhabitat": "Dans un anneau qui tourne, la balle lâchée tombe à côté, bien que l’anneau tourne régulièrement :",
+        "to_coriolis": "Deux points de vue, deux trajectoires, cette fois sur un manège :"
+      },
+      "symbols": {
+        "v": "vitesse du train au lâcher",
+        "g": "accélération de la pesanteur",
+        "h": "hauteur d’où tombe la balle",
+        "a": "changement de vitesse par seconde au freinage ou à l’accélération",
+        "d": "distance de la balle au point situé sous la pince",
+        "T": "durée de la chute jusqu’au sol",
+        "x": "chemin de la balle vers l’avant, vu du quai",
+        "y": "hauteur de la balle au-dessus du sol",
+        "t": "temps depuis le lâcher",
+        "xin": "position de la balle dans le sens de la marche, mesurée dans le wagon depuis la pince"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "movingtrain_v": "vitesse du train au lâcher",
+        "movingtrain_g": "accélération de la pesanteur",
+        "movingtrain_h": "hauteur d’où tombe la balle",
+        "movingtrain_a": "changement de vitesse par seconde au freinage ou à l’accélération",
+        "movingtrain_d": "distance de la balle au point situé sous la pince",
+        "movingtrain_T": "durée de la chute jusqu’au sol",
+        "movingtrain_x": "chemin de la balle vers l’avant, vu du quai",
+        "movingtrain_y": "hauteur de la balle au-dessus du sol"
+      },
+      "cases": {
+        "movingtrain": {
+          "fall": {
+            "title": "Durée de la chute de 1,5 m : 0,55 s",
+            "setting": "1,5 m de hauteur, 100 km/h, marche régulière.",
+            "reads": "La durée ne dépend que de la hauteur et de la pesanteur.",
+            "why": "Vérifie l’horloge dont dépendent tous les chemins de cette page."
+          },
+          "foot": {
+            "title": "Le mât de Galilée : juste au pied",
+            "setting": "300 km/h, 2 m de hauteur, marche régulière.",
+            "reads": "Le train et la balle parcourent le même chemin pendant la chute ; l’écart est nul.",
+            "why": "Vérifie la réponse de cette page à la plus grande vitesse : Galilée prédit le pied du mât."
+          },
+          "way": {
+            "title": "Le chemin vers l’avant : 15,4 m",
+            "setting": "100 km/h, 1,5 m de hauteur, marche régulière.",
+            "reads": "Vue du quai, la balle avance à la vitesse du train pendant sa chute.",
+            "why": "Vérifie que la chute ne change rien au chemin vers l’avant."
+          },
+          "quarter": {
+            "title": "La moitié du chemin, un quart de la chute",
+            "setting": "100 km/h, 1,5 m de hauteur ; on compare la hauteur après la moitié de la durée de chute.",
+            "reads": "Après la moitié du temps, seul un quart de la hauteur est perdu.",
+            "why": "Vérifie la forme de la parabole entre ses extrémités.",
+            "step": "La hauteur de chute croît avec le carré du temps : la moitié du temps donne un quart, il reste trois quarts de 1,5 m."
+          },
+          "brake": {
+            "title": "Dans le train qui freine : 17,6 cm en avant",
+            "setting": "100 km/h, 1,5 m de hauteur ; à partir du lâcher, le train freine à 1,15 m/s².",
+            "reads": "L’avance est la hauteur multipliée par le rapport du freinage à la pesanteur.",
+            "why": "Vérifie ce qui trahit le train, avec le freinage d’un vrai métro.",
+            "step": "Par rapport à la marche régulière, le train perd pendant le temps T le chemin a·T²/2 ; la balle ne perd rien. Avec T² = 2h/g, cela donne a·h/g."
+          },
+          "stands": {
+            "title": "Le train s’arrête avant l’arrivée",
+            "setting": "3,6 km/h, soit 1 m/s, 1,5 m de hauteur ; freinage à 2,5 m/s².",
+            "reads": "La balle avance pendant toute la chute ; le train ne va que jusqu’à son arrêt.",
+            "why": "Vérifie le cas où la formule simple ne vaut plus, car un train arrêté ne freine plus.",
+            "step": "La distance de freinage est v²/(2a) = 0,2 m, la balle avance de 0,553 m. La différence est de 0,353 m."
+          }
+        }
+      }
+    }
+  }
+}

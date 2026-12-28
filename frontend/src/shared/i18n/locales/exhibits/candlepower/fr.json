@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "candlepower": {
+      "at": {
+        "see": "À gauche, une personne ; à droite, de vieilles ampoules de 100 W. Il s’en allume autant qu’il en faut pour consommer ensemble la même puissance qu’elle à cet instant. Une ampoule faible représente une partie de 100 W.",
+        "set": "Laissez passer la journée, ou déplacez l’heure vous-même. Dessous, vous voyez la journée entière et, tout en bas, une salle pleine de gens qui sert de chauffage."
+      },
+      "view_day": "Une personne et autant d’ampoules qu’il en faut pour la même puissance ; dessous, sa puissance au fil de la journée",
+      "view_hall": "Une salle pleine de gens et autant de radiateurs soufflants qu’il en faut pour la même chaleur",
+      "activities": {
+        "sleep": "sommeil",
+        "still": "repos assis",
+        "desk": "bureau",
+        "house": "travaux ménagers",
+        "walk": "marche",
+        "run": "course"
+      },
+      "scene": {
+        "hours": "heure de la journée",
+        "people": "Personnes dans la salle : {{people}}",
+        "heaters": "Radiateurs soufflants de 2 kW : {{heaters}}"
+      },
+      "play": {
+        "title": "Une journée en watts",
+        "hint": "Laissez passer la journée et observez les ampoules. Choisissez ensuite qui c’est et ce que fait cette personne.",
+        "caption": "En bas, la puissance au fil de la journée : soutenue jusqu’à l’heure choisie, pâle ensuite. La ligne en tirets est la moyenne de toute la journée.",
+        "hall_caption": "Chaque point est une personne comme celle choisie plus haut, assise au calme.",
+        "sit": "Repos",
+        "jog": "Courir",
+        "sex": "Équation pour",
+        "sexes": {
+          "female": "Femmes",
+          "male": "Hommes"
+        },
+        "age": "Âge en années",
+        "ages": {
+          "18": "18–30",
+          "30": "30–60",
+          "60": "dès 60"
+        },
+        "mass": "Masse",
+        "hour": "Heure de la journée",
+        "hour_hint": "L’ordre est fixe : sommeil de 23 h à 7 h, calme dès 21 h. Les heures restantes entre les deux se passent au bureau.",
+        "house_h": "Travaux ménagers par jour",
+        "walk_h": "Marche par jour",
+        "run_h": "Course par jour",
+        "run_hint": "Avec la moyenne du rapport pour la course de fond. Qui court plus vite consomme davantage.",
+        "people": "Personnes dans la salle",
+        "people_hint": "Toutes sont comme la personne choisie plus haut et restent assises au calme.",
+        "status": "{{time}}, {{what}} : {{watts}} W. Ampoules de 100 W : {{bulbs}}.",
+        "tiles": {
+          "rest": "Au repos complet",
+          "mean": "Moyenne du jour",
+          "so_far": "Depuis minuit",
+          "day": "Journée entière",
+          "kcal": "Journée entière, kilocalories",
+          "bread": "Journée entière, en pain"
+        }
+      },
+      "model": {
+        "intro": "Le watt mesure la vitesse à laquelle l’énergie est consommée : un joule par seconde. Même une personne qui ne fait rien a sans cesse besoin d’énergie, pour le cœur, le cerveau, le foie et une température d’environ 37 °C. Elle vient de la nourriture.",
+        "rest": "Voilà ce dont le corps a besoin en moyenne au repos complet, éveillé, à jeun et au chaud. Cela croît avec la masse ; les deux nombres dépendent du sexe et de l’âge. Pour un homme de 70 kg entre 30 et 60 ans, c’est 81 W, pour une femme de 60 kg 65 W.",
+        "spread": "L’équation vient de mesures sur beaucoup de personnes et vaut pour des groupes. Pour un homme donné de cet âge, elle s’écarte typiquement de 8 W. Elle ne dit pas combien quelqu’un doit manger.",
+        "activity": "Qui fait quelque chose a besoin d’un multiple de cette valeur. Le rapport de la FAO, de l’OMS et de l’Université des Nations unies donne 1,2 fois pour rester assis au calme, 1,5 pour le travail de bureau, 2,8 pour les travaux ménagers et 3,2 pour la marche. Pour la course de fond, il donne 6,34 pour les hommes et 6,55 pour les femmes.",
+        "heat": "Presque tout finit en chaleur, comme pour l’ampoule, qui transforme moins de 5 % en lumière visible. Le travail fourni à autre chose fait exception : à vélo, sur un long trajet, en moyenne environ 25 % de l’énergie consommée par les muscles va dans les pédales."
+      },
+      "computed": {
+        "intro": "La journée compte huit heures de sommeil et deux heures calmes le soir. Vous réglez les travaux ménagers, la marche et la course ; le reste se passe au bureau. Cette répartition est un choix de la page.",
+        "day": "L’énergie de la journée est la somme de ses tranches, chacune avec sa puissance et sa durée. Avec les valeurs de départ, c’est 11,5 MJ ou 2753 kilocalories. En pain, cela fait 1038 g, en comptant 1110 kJ pour 100 g.",
+        "hall": "Dans une salle, les puissances s’additionnent. 200 personnes comme celle du départ, assises au calme, dégagent 19,5 kW. C’est presque dix radiateurs soufflants de 2 kW.",
+        "air": "Tout ne chauffe pas l’air aussitôt : une partie s’en va avec la vapeur d’eau de la peau et du souffle. Un tableau assez ancien pour la climatisation compte 100 W pour un homme assis ; dans une pièce à 22 °C, 72 W en chaleur sensible et 28 W dans la vapeur.",
+        "left_out": "On laisse de côté ce que changent le froid, la chaleur, la maladie et la grossesse, ce que coûte la digestion, et le fait que le corps consomme davantage encore un moment après la course. Les enfants ont leurs propres équations. Les sauts du dessin n’existent pas en réalité : le corps met des minutes à s’adapter."
+      },
+      "sweet": {
+        "answer": "Dans ce modèle, un homme de 70 kg entre 30 et 60 ans consomme 97 W assis au calme, presque exactement une vieille ampoule de 100 watts. Une femme de 60 kg arrive à 77 W. Endormi, il consomme 81 W ; en courant, 515 W, un peu plus de cinq ampoules. En moyenne sur toute la journée de la page, c’est 133 W.",
+        "label": "Ainsi, toute indication sur la nourriture devient une puissance : l’énergie d’une journée divisée par 86 400 secondes. 2000 kilocalories par jour font 97 W, encore à peu près une ampoule.",
+        "skin": "Pourquoi l’ampoule devient-elle brûlante et pas la personne ? Celle-ci cède sa chaleur par une surface bien plus grande. 97 W sur 1,8 m² de peau font 54 W par mètre carré. Pour une boule de 6 cm de diamètre, de la taille d’une ampoule, 100 W donnent environ 160 fois plus par mètre carré.",
+        "station": "On s’en sert aussi : à Stockholm, la chaleur corporelle des gens de la gare centrale aide à chauffer un bâtiment de l’autre côté de la rue.",
+        "links": "Combien en arrive aux pédales, ce que contient la nourriture et pourquoi les petits animaux ont besoin de tant :"
+      },
+      "symbols": {
+        "P0": "la puissance au repos complet, le métabolisme de base",
+        "a": "ce qu’ajoute chaque kilogramme par jour ; 48 000 pour les hommes de 30 à 60 ans",
+        "m": "la masse de la personne",
+        "b": "la part par jour qui ne dépend pas de la masse ; 3,653 millions pour les mêmes hommes",
+        "td": "la durée d’une journée, 86 400 secondes",
+        "P": "la puissance pour ce que la personne est en train de faire",
+        "f": "le multiple du métabolisme de base que demande une activité",
+        "E": "l’énergie d’une journée entière",
+        "Pi": "la puissance dans une tranche de la journée",
+        "ti": "la durée de cette tranche",
+        "PH": "la puissance thermique de toutes les personnes de la salle",
+        "N": "le nombre de personnes",
+        "mean": "la puissance moyenne sur toute la journée",
+        "q": "la puissance sur chaque mètre carré de surface",
+        "A": "la surface ; la peau d’une personne moyenne mesure 1,8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "candlepower_P0": "la puissance au repos complet, le métabolisme de base",
+        "candlepower_a": "ce qu’ajoute chaque kilogramme par jour ; 48 000 pour les hommes de 30 à 60 ans",
+        "candlepower_m": "la masse de la personne",
+        "candlepower_b": "la part par jour qui ne dépend pas de la masse ; 3,653 millions pour les mêmes hommes",
+        "candlepower_td": "la durée d’une journée, 86 400 secondes",
+        "candlepower_P": "la puissance pour ce que la personne est en train de faire",
+        "candlepower_f": "le multiple du métabolisme de base que demande une activité",
+        "candlepower_ti": "la durée de cette tranche",
+        "candlepower_PH": "la puissance thermique de toutes les personnes de la salle",
+        "candlepower_N": "le nombre de personnes",
+        "candlepower_mean": "la puissance moyenne sur toute la journée",
+        "candlepower_E0": "l’énergie d’une journée au repos complet",
+        "candlepower_fi": "le multiple du métabolisme de base dans une tranche de la journée"
+      },
+      "cases": {
+        "candlepower": {
+          "women": {
+            "title": "Femmes de 55 kg au repos : 5,40 MJ par jour",
+            "setting": "Équation pour les femmes de 30 à 60 ans, 55 kg.",
+            "reads": "L’énergie dont le corps a besoin en une journée au repos complet.",
+            "why": "Vérifie l’équation sur un exemple du rapport lui-même. Il arrondit ; la page calcule 5,408."
+          },
+          "men": {
+            "title": "Jeunes hommes de 70 kg au repos : 7,30 MJ par jour",
+            "setting": "Équation pour les hommes de 18 à 30 ans, 70 kg.",
+            "reads": "L’énergie dont le corps a besoin en une journée au repos complet.",
+            "why": "Vérifie une autre ligne du tableau, pour un autre sexe et un autre âge. La page calcule 7,306."
+          },
+          "eighty": {
+            "title": "Une personne au repos : environ 80 W",
+            "setting": "Un homme de 70 kg, de 30 à 60 ans.",
+            "reads": "La puissance au repos complet.",
+            "why": "Vérifie la conversion de mégajoules par jour en watts. La source donne un nombre rond sans dire pour qui ; la page calcule 81,2 W."
+          },
+          "seated": {
+            "title": "Un homme au cinéma : 100 W",
+            "setting": "Le même homme à 22 h, assis au calme.",
+            "reads": "Sa puissance à cette heure.",
+            "why": "Compare avec un nombre d’un autre métier : c’est ainsi que compte la climatisation selon d’anciennes normes. Le tableau ne dit pas pour quelle masse ; la page calcule 97,4 W."
+          },
+          "day": {
+            "title": "La journée entière en moyenne : 133,3 W",
+            "setting": "La journée de départ : 3 h de travaux ménagers, 1 h de marche, une demi-heure de course.",
+            "reads": "La puissance moyenne de la journée.",
+            "why": "Vérifie qu’aucune tranche de la journée ne manque ou ne compte double.",
+            "step": "Heures fois multiple : 8 · 1 + 2 · 1,2 + 9,5 · 1,5 + 3 · 2,8 + 1 · 3,2 + 0,5 · 6,34 = 39,42. Divisé par 24, cela fait 1,6425. Fois 81,17 W au repos, on obtient 133,3 W."
+          },
+          "hall": {
+            "title": "200 personnes dans la salle : 19,5 kW",
+            "setting": "200 hommes de 70 kg, de 30 à 60 ans, assis au calme.",
+            "reads": "La puissance thermique de tous ensemble.",
+            "why": "Vérifie que tous restent assis au calme dans la salle, même si la personne du haut fait autre chose.",
+            "step": "Au repos 0,048 · 70 + 3,653 = 7,013 MJ par jour ; divisé par 86 400 s, cela fait 81,17 W. Fois 1,2 pour la position assise et fois 200, on obtient 19 481 W."
+          }
+        }
+      }
+    }
+  }
+}

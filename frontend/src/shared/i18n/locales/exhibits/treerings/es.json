@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "treerings": {
+      "at": {
+        "beam": "En una casa antigua hay una viga. Sus anillos se pueden contar, pero solo dicen cuánto tiempo creció el árbol, no cuándo. El cuándo está en el dibujo: un año bueno deja un anillo ancho, uno malo un anillo estrecho, y eso en muchos árboles de una región a la vez.",
+        "page": "Aquí hay cinco maderas. La madera 1 es de un árbol vivo y la muestra se tomó en el invierno siguiente a 2025: su último anillo creció, pues, en 2025. Cuándo crecieron las otras solo lo revela su dibujo. Deslícelas una tras otra a lo largo del calendario hasta que los anillos coincidan. Estas maderas las ha hecho crecer el ordenador; no son mediciones."
+      },
+      "view_match": "La madera en la mano con sus anillos y, debajo, las anchuras de sus anillos sobre las del calendario",
+      "view_calendar": "El valor t en cada lugar del calendario y, debajo, las maderas como barras sobre los años",
+      "view_chain": "Cuatro tablas, cada una llega media longitud más atrás que la anterior",
+      "match": {
+        "wood": "Madera {{wood}}",
+        "last": "último anillo {{year}}",
+        "calendar": "calendario hasta ahora",
+        "hand": "madera en la mano"
+      },
+      "whole": {
+        "axis": "t, si el último anillo creció en este año",
+        "caption": "Arriba: lo bien que encaja la madera en cada lugar; a trazos, t = 3,5. Abajo: las maderas fijadas como barras llenas y, a trazos, la madera en la mano."
+      },
+      "trick": {
+        "today": "hoy",
+        "back": "cada vez más atrás",
+        "caption": "Ninguna tabla tiene que ser vieja. Donde dos quedan una sobre otra, ambas vivieron los mismos años; ahí sus dibujos coinciden."
+      },
+      "play": {
+        "title": "Poner madera junto a madera",
+        "hint": "Deje que la madera se deslice por el calendario con ▶, o muévala usted. Cuando encaje, fíjela; después viene la siguiente, más antigua.",
+        "caption": "Arriba, la madera en la mano, cada anillo tan grueso como creció. Debajo, las anchuras de los anillos, cada una comparada con sus vecinas: si las dos líneas suben y bajan juntas, los años son los correctos.",
+        "to_best": "Al mejor lugar",
+        "fix": "Fijar aquí",
+        "undo": "Quitar la última madera",
+        "another": "Otros árboles",
+        "again": "Empezar por el árbol vivo",
+        "lag": "Desplazada hacia atrás",
+        "lag_hint": "Tantos años antes de 2025 habría crecido el último anillo de esta madera. Se prueba cada lugar con al menos 30 años en común.",
+        "years": "años",
+        "rings": "Anillos por madera",
+        "rings_hint": "Cuantos más anillos, más atrás llega cada madera. Un cambio empieza el calendario de nuevo.",
+        "overlap": "Años en común",
+        "overlap_hint": "Tantos años comparte en realidad cada madera con la anterior. Cuantos menos, más fácil es que engañe el azar.",
+        "share": "Parte del tiempo",
+        "share_hint": "Cuánto de las subidas y bajadas de los anillos tienen en común todos los árboles. El resto es la suerte de cada árbol.",
+        "calendar_years": "Calendario hasta ahora, años",
+        "t": "t en este lugar",
+        "r": "Coincidencia r",
+        "chance_one": "Igual de bien en un lugar falso",
+        "chance_any": "Igual de bien en alguno de todos",
+        "status": {
+          "lies": "Madera {{wood}}, último anillo {{year}}: {{compared}} años comparados, t = {{t}}.",
+          "best": "En ningún lugar encaja mejor.",
+          "weak": "En ningún lugar encaja mejor, pero t está por debajo de 3,5: no es de fiar.",
+          "chance": "Es 3,5 o más y, sin embargo, encaja mejor en otro lugar.",
+          "none": "Está por debajo de 3,5, y en otro lugar encaja mejor.",
+          "done": "Las cinco maderas están puestas. Según su calendario, el anillo más antiguo de la madera 5 creció en {{year}}.",
+          "right": "Es correcto, y las otras maderas también están en su lugar.",
+          "wrong": "Maderas mal puestas: {{wrong}} de {{of}}. En realidad este anillo creció en {{truth}}."
+        }
+      },
+      "model": {
+        "intro": "Un árbol joven hace anillos anchos; uno viejo, estrechos. Esta tendencia lenta no dice nada del tiempo que hizo. Por eso no cuenta la anchura misma, sino si un anillo es más ancho o más estrecho que sus vecinos.",
+        "index": "Cada anchura se divide por la media de los cinco anillos en cuyo centro está, y se toma el logaritmo del porcentaje. Así lo describieron M. G. L. Baillie y J. R. Pilcher en Belfast en 1973. Los dos anillos de cada extremo se pierden.",
+        "slide": "Después se desplaza la madera año a año a lo largo del calendario. En cada lugar, el número r dice lo bien que suben y bajan juntas las dos series: 1 es exactamente igual, 0 es ninguna relación.",
+        "t": "El mismo r pesa más si se comparan más años. Eso lo convierte en t. A partir de t = 3,5 el programa de 1973 señalaba un lugar.",
+        "example": "Con las maderas del principio, la madera 2 encaja mejor si su último anillo creció en 1965: 56 años comparados, r = 0,61, t = 5,60. Puesta a ras del árbol vivo, solo llega a t = 0,33.",
+        "many": "Quien busca en muchos lugares encuentra más fácilmente una coincidencia por azar. p vale para un lugar falso; P, para que ocurra en alguno de M lugares falsos.",
+        "chance": "En este modelo, un solo lugar falso con 56 años alcanza t = 3,5 en el 0,26 % de los casos; alguno de 91, ya en el 21 %. En 12 000 lugares con 100 años cada uno, incluso t = 5 aparecería por azar con un 34 %, y t = 6 con un 1,6 %.",
+        "forests": "Cien veces el ordenador hizo crecer otros árboles y puso cada madera en su mejor lugar. Con 60 años en común, la cadena entera quedó bien 76 veces; con 30, solo 12; con 90, siempre.",
+        "real": "Tampoco los especialistas se fían de un solo t. El laboratorio de Oxford escribe que los valores superiores a 3,5 se consideran significativos, pero que son frecuentes las coincidencias falsas con 4 y 5. Por eso quiere ver varios valores de 5, 6 o más de calendarios independientes, y compara las curvas también a ojo.",
+        "felled": "Lo que se fecha así es el último anillo que queda. Si por fuera está la corteza, es el año de la tala. Si falta la albura exterior, hay que estimar: para maderas de construcción antiguas de roble del norte de Inglaterra, el mismo laboratorio cuenta con 12 a 45 anillos de albura (para el 95 % de las maderas)."
+      },
+      "computed": {
+        "grown": "Las cinco maderas crecen a partir de números aleatorios. Para cada año el ordenador saca un tiempo que afecta a todas, y para cada anillo algo que solo vive ese árbol.",
+        "width": "La anchura de un árbol de esa edad, por una subida o bajada al azar. ρ es la parte del tiempo. En el lugar correcto es también, más o menos, el r de dos maderas sueltas.",
+        "calendar": "El calendario es la media de todas las maderas ya fijadas, año por año. Si una está mal puesta, el calendario arrastra el error.",
+        "student": "Con qué frecuencia el azar alcanza un t figura en las tablas de la distribución de Student. Pero comparar con los anillos vecinos enlaza años sucesivos; por eso, en lugares falsos, t se dispersa aquí 1,20 veces más que en la tabla, y la página lo tiene en cuenta. Toma los lugares como independientes, lo que solo es cierto de forma aproximada.",
+        "left_out": "Se omite: tiempo que dura varios años, albura y corteza, anillos que faltan o dobles, árboles de otras especies y regiones, daños de insectos. Además, un calendario real se apoya cada año en muchos árboles, no en uno o dos."
+      },
+      "sweet": {
+        "answer": "La viga no se cuenta, se pone al lado. Su dibujo de anillos anchos y estrechos solo encaja en su propia época. En un árbol vivo se conoce el año del último anillo. Una viga que comparte años con él llega más atrás, y la siguiente, más aún.",
+        "length": "Tantos años cubren n maderas de R anillos cada una, si cada una comparte O años con la anterior.",
+        "long": "Cinco maderas como al principio dan 360 años. Los robles y pinos de la Universidad de Hohenheim dan un calendario de 12 460 años que enlaza con el presente. Con las maderas de esta página, 120 anillos y 60 años en común, sería una cadena de 207.",
+        "zurich": "La parte más antigua del calendario europeo se apoya también en hallazgos de Zúrich: 253 tocones de pino sacados del suelo. Los árboles vivieron de 41 a 506 años y crecieron al final de la última glaciación.",
+        "links": "Lo que el mismo árbol revela por su carbono, por qué muchos intentos traen aciertos por azar y cómo sube el agua al árbol:"
+      },
+      "symbols": {
+        "x": "valor del anillo i que se compara",
+        "w": "anchura del anillo",
+        "m": "media de los cinco anillos a su alrededor",
+        "k": "distancia al anillo i, en anillos",
+        "t": "peso de la coincidencia",
+        "r": "coincidencia, de −1 a 1",
+        "N": "número de años comparados",
+        "P": "probabilidad para algún lugar",
+        "p": "probabilidad para un lugar",
+        "M": "número de lugares",
+        "g": "anchura propia de la edad del árbol",
+        "z": "la subida o bajada al azar",
+        "rho": "parte del tiempo, de 0 a 1",
+        "a": "tiempo del año, igual para todos los árboles",
+        "b": "lo que solo vive este árbol",
+        "L": "longitud del calendario",
+        "R": "anillos por madera",
+        "n": "número de maderas",
+        "O": "años en común",
+        "years": "años"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treerings": {
+          "table": {
+            "title": "Una línea de la tabla: 0,05 %",
+            "setting": "t = 3,390 con 100 grados de libertad, es decir, 102 años comparados. Se pone el principio.",
+            "reads": "Wikipedia, tabla de la distribución de Student: con 100 grados de libertad, t queda por debajo de 3,390 en el 99,95 % de los casos; por encima, pues, en el 0,05 %.",
+            "why": "Comprueba cómo la página saca de t una probabilidad. Se admite un 0,3 %, porque la tabla redondea t a tres decimales."
+          },
+          "hundred": {
+            "title": "Cien intentos: 99,4 %",
+            "setting": "100 intentos independientes, cada uno acierta por azar con un 5 %. Se pone el principio.",
+            "reads": "Wikipedia: con 100 pruebas independientes al 5 % cada una, la probabilidad de al menos un acierto falso es de alrededor del 99,4 %.",
+            "why": "Comprueba el paso de un lugar a muchos. Se admite un 0,05 %, porque la fuente redondea."
+          },
+          "slope": {
+            "title": "El mismo t por otro camino: 5,60",
+            "setting": "Las maderas del principio, la madera 2 en su lugar correcto, 60 años atrás.",
+            "reads": "Baillie y Pilcher: cada anchura se convierte en porcentaje de la media de cinco anillos y se toma su logaritmo; entonces t = r · √(N − 2)/√(1 − r²).",
+            "why": "Comprueba a la vez la conversión de las anchuras, la correspondencia de los años y t. Se admite 10⁻⁹.",
+            "step": "Para cada año común se representa el valor de una madera frente al de la otra y se traza la mejor recta. Su pendiente, dividida por el error estándar de esta, es exactamente este t."
+          },
+          "spread": {
+            "title": "Los lugares falsos se dispersan 1,20 veces más",
+            "setting": "60 bosques sin tiempo en común, cada lugar de la madera 2; se pone uno de ellos.",
+            "reads": "Baillie y Pilcher: cada anchura se compara con la media de los cinco anillos en cuyo centro está.",
+            "why": "Comprueba cuánto varía t en lugares falsos. Se admite un 4 %: son solo 60 bosques, y también la distribución de Student es algo más ancha que 1.",
+            "step": "Si a una serie al azar se le quita la media de cinco, los años a distancia 1, 2, 3 y 4 quedan enlazados con −0,3, −0,35, 0,1 y 0,05. Al comparar dos series así, la dispersión crece a √(1 + 2 · suma de los cuadrados) = √1,45 = 1,204."
+          },
+          "right": {
+            "title": "En el lugar correcto: t = 5,4 de media frente a 5,5",
+            "setting": "60 bosques con un 60 % de tiempo, la madera 2 en su lugar correcto; se pone el del principio.",
+            "reads": "Baillie y Pilcher: t = r · √(N − 2)/√(1 − r²), con N años comparados.",
+            "why": "Comprueba si los árboles tienen en común tanto como dice el control. Se admite un 8 %: un solo t varía en más de 1, y se promedian 60.",
+            "step": "Si el tiempo hace el 60 % de la variación y el azar propio el 40 %, dos árboles van juntos con r = 0,6. De 60 años comunes quedan 56 para comparar: 0,6 · √54/0,8 = 5,51."
+          },
+          "oldest": {
+            "title": "El anillo más antiguo: 1666",
+            "setting": "Las maderas del principio, cada una puesta en su mejor lugar.",
+            "reads": "Wikipedia: si coinciden los dibujos de árboles sucesivos que se solapan, se pueden construir con ellos calendarios largos.",
+            "why": "Comprueba toda la cadena: si la búsqueda pusiera mal por un año aunque fuera la última madera, saldría otro año.",
+            "step": "Cada madera tiene 120 anillos y comparte 60 con la anterior, así que llega 60 años más atrás. El último anillo de la quinta creció 4 · 60 = 240 años antes de 2025; el primero, 119 años antes: 1666."
+          }
+        }
+      },
+      "symbols": {
+        "treerings_t": "peso de la coincidencia",
+        "treerings_N": "número de años comparados",
+        "treerings_p": "probabilidad para un lugar",
+        "treerings_P": "probabilidad de al menos un acierto",
+        "treerings_b": "pendiente de la mejor recta",
+        "treerings_sb": "error estándar de la pendiente",
+        "treerings_e": "distancia del punto i a la recta",
+        "treerings_x": "valor de una de las maderas en el año i",
+        "treerings_xmean": "media de estos valores",
+        "treerings_sigma": "dispersión de t en lugares falsos",
+        "treerings_rho": "parte del tiempo",
+        "treerings_J": "año del anillo más antiguo",
+        "treerings_R": "anillos por madera",
+        "treerings_O": "años en común"
+      }
+    }
+  }
+}

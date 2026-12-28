@@ -1,0 +1,210 @@
+[
+ {
+  "key": "flight",
+  "unit": "s",
+  "expected": 1.29285208019,
+  "measured": 1.29285208019,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "speed_m_s": 15.0,
+   "ramp_deg": 25.0,
+   "rate_deg_s": -45.0,
+   "action": "none",
+   "at_s": 0.3,
+   "top_m_s": 30.0,
+   "torque_nm": 300.0,
+   "wheel_kg_m2": 0.638,
+   "body_kg_m2": 60.0,
+   "slope_deg": 20.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Projectile motion”, Time of flight or total time of the whole journey",
+    "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+    "quote": "Assuming the projectile starts from 0 (y₀ = 0) and using v₀ᵧ = v₀ sin(θ), this gives: t = 2v₀ sin(θ)/g. Note that we have neglected air resistance on the projectile."
+   },
+   {
+    "cite": "Wikipedia, “Standard gravity”",
+    "url": "https://en.wikipedia.org/wiki/Standard_gravity",
+    "quote": "It is a constant defined by ISO standard 80000 as 9.80665 m/s²"
+   }
+  ]
+ },
+ {
+  "key": "rolling",
+  "unit": "1/s",
+  "expected": 8.03812843898,
+  "measured": 8.03812843898,
+  "deviation": 2.20991348034e-16,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "speed_m_s": 15.0,
+   "ramp_deg": 25.0,
+   "rate_deg_s": -45.0,
+   "action": "none",
+   "at_s": 0.3,
+   "top_m_s": 30.0,
+   "torque_nm": 300.0,
+   "wheel_kg_m2": 0.638,
+   "body_kg_m2": 60.0,
+   "slope_deg": 20.0
+  },
+  "sources": [
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, assumption A5",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "the wheels leave the lip without longitudinal slip, so ω_{i,0} = v₀/r."
+   },
+   {
+    "cite": "Passigato, Eisele, Wisselmann, Gordner, Diermeyer, motorcycle model of TU Munich, Data/Group_Rear_wheel.xml (the model of Applied Sciences 10, 6826, 2020)",
+    "url": "https://github.com/TUMFTM/motorcycle_model",
+    "quote": "r_RW … 0.297000 … T_RW … 0.638000"
+   }
+  ]
+ },
+ {
+  "key": "budget",
+  "unit": "°/s",
+  "expected": 9.423094428,
+  "measured": 9.40100689344,
+  "deviation": 0.00234397890419,
+  "tolerance": 0.003,
+  "derived": false,
+  "setting": {
+   "speed_m_s": 15.0,
+   "ramp_deg": 25.0,
+   "rate_deg_s": 0.0,
+   "action": "throttle",
+   "at_s": 0.0,
+   "top_m_s": 35.79,
+   "torque_nm": 4800.0,
+   "wheel_kg_m2": 4.8,
+   "body_kg_m2": 2043.0,
+   "slope_deg": 20.0
+  },
+  "sources": [
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, equation (3) and the text after it",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "With the in-flight spin-up margin Δω_max ≈ 70–95 rad/s at typical takeoff wheel speeds, this caps the recoverable nose-up body pitch-rate change at about 0.16–0.23 rad/s (≈ 9–13°/s)"
+   },
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, section III",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "These are m ≈ 1383 kg and I_yy ≈ 2043 kg m², with four wheels of I_w = 1.2 kg m²"
+   }
+  ]
+ },
+ {
+  "key": "reaction",
+  "unit": "°/s²",
+  "expected": 134.615634686,
+  "measured": 134.615634686,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "speed_m_s": 15.0,
+   "ramp_deg": 25.0,
+   "rate_deg_s": 0.0,
+   "action": "throttle",
+   "at_s": 0.0,
+   "top_m_s": 35.79,
+   "torque_nm": 4800.0,
+   "wheel_kg_m2": 4.8,
+   "body_kg_m2": 2043.0,
+   "slope_deg": 20.0
+  },
+  "sources": [
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, section III-C",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "In flight, the chassis reaction to each motor torque is the torque itself, so ω̇_body ≤ Σ τ_i/I_yy ≈ 2.35 rad/s²"
+   },
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, section III",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "These are m ≈ 1383 kg and I_yy ≈ 2043 kg m², with four wheels of I_w = 1.2 kg m²"
+   }
+  ]
+ },
+ {
+  "key": "kept",
+  "unit": "kg·m²/s",
+  "expected": 79.3461120261,
+  "measured": 79.3461120261,
+  "deviation": 1.79099572145e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "speed_m_s": 15.0,
+   "ramp_deg": 25.0,
+   "rate_deg_s": -45.0,
+   "action": "brake",
+   "at_s": 0.3,
+   "top_m_s": 30.0,
+   "torque_nm": 300.0,
+   "wheel_kg_m2": 0.638,
+   "body_kg_m2": 60.0,
+   "slope_deg": 20.0
+  },
+  "sources": [
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, section III-B",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "In flight the only external force is gravity, which acts at the center of mass and exerts no torque about it. Total angular momentum of the chassis-plus-wheels system is conserved; any change in body angular momentum is drawn from the wheels"
+   },
+   {
+    "cite": "Passigato, Eisele, Wisselmann, Gordner, Diermeyer, motorcycle model of TU Munich, Data/Group_Rear_wheel.xml (the model of Applied Sciences 10, 6826, 2020)",
+    "url": "https://github.com/TUMFTM/motorcycle_model",
+    "quote": "r_RW … 0.297000 … T_RW … 0.638000"
+   },
+   {
+    "cite": "T. Fork, F. Borrelli, arXiv:2406.01726, table I",
+    "url": "https://arxiv.org/abs/2406.01726",
+    "quote": "I22: 60 kg m²"
+   }
+  ]
+ },
+ {
+  "key": "landing",
+  "unit": "°",
+  "expected": -4.14808365108,
+  "measured": -4.14825936399,
+  "deviation": 4.23600211207e-05,
+  "tolerance": 0.001,
+  "derived": true,
+  "setting": {
+   "speed_m_s": 15.0,
+   "ramp_deg": 25.0,
+   "rate_deg_s": -45.0,
+   "action": "throttle",
+   "at_s": 0.3,
+   "top_m_s": 30.0,
+   "torque_nm": 300.0,
+   "wheel_kg_m2": 0.638,
+   "body_kg_m2": 60.0,
+   "slope_deg": 20.0
+  },
+  "sources": [
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, section III-C",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "In flight, the chassis reaction to each motor torque is the torque itself, so ω̇_body ≤ Σ τ_i/I_yy ≈ 2.35 rad/s²"
+   },
+   {
+    "cite": "DART: Dual-Axis Airborne Reachability-Gated Torque-Reaction for Off-Road Vehicle Jumps, arXiv:2607.29011v2, section III-B",
+    "url": "https://arxiv.org/abs/2607.29011",
+    "quote": "In flight the only external force is gravity, which acts at the center of mass and exerts no torque about it. Total angular momentum of the chassis-plus-wheels system is conserved; any change in body angular momentum is drawn from the wheels"
+   },
+   {
+    "cite": "Wikipedia, “Projectile motion”, Time of flight or total time of the whole journey",
+    "url": "https://en.wikipedia.org/wiki/Projectile_motion",
+    "quote": "Assuming the projectile starts from 0 (y₀ = 0) and using v₀ᵧ = v₀ sin(θ), this gives: t = 2v₀ sin(θ)/g. Note that we have neglected air resistance on the projectile."
+   }
+  ]
+ }
+]

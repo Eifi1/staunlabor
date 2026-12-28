@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "camouflage": {
+      "at": {
+        "skin": "À gauche se trouve un millimètre carré de peau de seiche, très agrandi. Les points sont de petits sacs pleins de pigment, jaune, rouge ou brun, appelés chromatophores. À droite, l’animal entier repose sur son fond : d’aussi loin, on ne voit plus les points, seulement leur mélange.",
+        "play": "Ouvrez vous-même les points jusqu’à ce que l’animal disparaisse, ou laissez la page trouver la couleur du fond. Alors tous les points bougent à la fois : les uns s’ouvrent, les autres se rétractent d’un coup. Essayez aussi l’algue verte.",
+        "real": "Une seiche vivante change de couleur et de motif en moins d’une seconde. Il ne lui faut pas de nouveau pigment pour cela : autour de chaque sac se trouvent des muscles, et le cerveau les commande par des nerfs."
+      },
+      "play": {
+        "title": "Peau et fond",
+        "hint": "Choisissez un fond et déplacez les trois curseurs, ou laissez la peau s’accorder au fond.",
+        "match": "Accorder",
+        "slack": "Relâcher",
+        "ground": "Fond",
+        "grounds": {
+          "sand": "Sable",
+          "gravel": "Gravier",
+          "rock": "Roche",
+          "weed": "Algue"
+        },
+        "caption": "À gauche, les points grandissent et rétrécissent ; là où ils se superposent, c’est plus sombre. À droite, l’animal a partout la couleur mélangée calculée. Cette page ne dessine pas les motifs que montrent les vrais animaux.",
+        "yellow": "Points jaunes ouverts",
+        "yellow_hint": "0 % veut dire que les muscles sont relâchés et que le point est petit. 100 % veut dire qu’il est grand ouvert. Entre les deux, c’est la surface qui compte.",
+        "red": "Points rouges ouverts",
+        "red_hint": "Comme pour les jaunes. Le rouge laisse peu de vert et presque pas de bleu.",
+        "brown": "Points bruns ouverts",
+        "brown_hint": "Comme pour les jaunes. Le brun absorbe presque toute la lumière et assombrit la peau.",
+        "status": {
+          "same": "Écart {{d}} : la peau se distingue à peine du fond.",
+          "lighter": "Écart {{d}} : la peau est surtout plus claire que le fond.",
+          "darker": "Écart {{d}} : la peau est surtout plus sombre que le fond.",
+          "tint": "Écart {{d}} : la peau a surtout une autre couleur que le fond.",
+          "nearest": "Dans ce modèle, elle ne s’en approche pas davantage."
+        },
+        "tiles": {
+          "covered": "Peau couverte de points",
+          "light": "Lumière renvoyée",
+          "best": "Plus petit écart sur ce fond",
+          "time": "Temps jusqu’au meilleur accord"
+        }
+      },
+      "scene": {
+        "near": "1 mm de peau, de tout près",
+        "far": "L’animal de loin",
+        "slack": "Muscles relâchés",
+        "pulled": "Muscles qui tirent"
+      },
+      "view_skin": "À gauche, un millimètre carré de peau avec des points de couleur ; à droite, l’animal entier sur son fond",
+      "view_sac": "Le même point deux fois : petit, muscles relâchés, et grand ouvert",
+      "model": {
+        "intro": "Un point de couleur est un petit sac élastique plein de grains de pigment. Quand les muscles tout autour tirent, il devient un disque large et mince. Quand ils lâchent, il se rétracte d’un coup. La seiche a de 35 à 50 points par millimètre carré ; cette page en compte 42, dont 11 jaunes, 11 rouges et 20 bruns. Cette répartition est notre choix.",
+        "area": "La surface d’un point, de la plus petite à la plus grande. Grand ouvert, il mesure 300 µm de large. Sa surface croît de 500 %, donc jusqu’à six fois ; lu ainsi, il mesure 122 µm de large au repos.",
+        "cover": "Quelle part de la peau couvrent les points d’une couleur, s’ils sont dispersés au hasard et peuvent se superposer.",
+        "cover_numbers": "Dans ce modèle, les trois couleurs ensemble couvrent 39 % de la peau quand les muscles sont relâchés et 95 % quand les points sont grands ouverts. Chez le vrai animal, les points ne sont pas disposés au hasard : clairs et sombres ont tendance à alterner.",
+        "mix": "Ce que la peau renvoie de la lumière, calculé séparément pour le rouge, le vert et le bleu. Sous les points se trouve une couche claire qui renvoie toutes les couleurs de la même façon. Chaque pigment ne retire quelque chose à la lumière que là où sont ses points.",
+        "grounds": "Ainsi, dans ce modèle, la peau va de 56 % de la lumière, claire et presque grise, à 11 %, brun foncé. Elle s’accorde au sable, au gravier et à la roche avec un écart de 1,0 au plus. Elle échoue sur l’algue verte, avec 24,2 : les trois pigments laissent passer plus de rouge que de vert. Les vrais animaux ont aussi, sous les points, des cellules aux reflets bleus ou bleu-vert, les iridophores. Elles manquent ici.",
+        "blind": "D’après les expériences de Lydia Mäthger et d’autres, les seiches ne distinguent pas les couleurs. Pourtant, les couleurs de la plupart des animaux camouflés que Chuan-Chin Chiao et d’autres ont mesurés ressemblaient à celles de leur fond. Comment elles y parviennent sans voir les couleurs n’est pas élucidé. Cette page cherche en voyant les couleurs : elle montre ce que peut la peau, pas comment l’animal décide.",
+        "to_morpho": "Une couleur sans aucun pigment, née de couches minces :",
+        "to_moth": "Un camouflage que change non pas un animal, mais une espèce, au fil des générations :"
+      },
+      "symbols": {
+        "a": "surface d’un point",
+        "a0": "surface au repos",
+        "a1": "surface grand ouvert",
+        "x": "ouverture du point, de 0 à 1",
+        "c": "part couverte de la peau",
+        "n": "points par millimètre carré",
+        "R": "part de la lumière que la peau renvoie",
+        "R0": "part que renvoie la couche claire, 0,8",
+        "ci": "part de la peau couverte par les points de la couleur i",
+        "Ti": "part de la lumière que laisse passer un point de la couleur i",
+        "dE": "écart entre deux couleurs",
+        "dL": "écart de clarté, qui va de 0 pour le noir à 100 pour le blanc",
+        "dab": "écarts entre vert et rouge et entre bleu et jaune",
+        "xt": "ouverture du point après le temps t",
+        "xab": "ouverture avant et après",
+        "t": "temps depuis l’ordre donné aux muscles",
+        "tau": "durée : 0,22 pour ouvrir, 0,30 pour fermer"
+      },
+      "computed": {
+        "difference": "La distance entre deux couleurs dans l’espace colorimétrique CIELAB, calqué sur la vision humaine. À partir d’environ 2,3, un écart se remarque tout juste. Cela vaut pour nos yeux ; les poissons voient autrement.",
+        "match": "Pour accorder la peau, la page essaie les trois ouvertures, d’abord de dix en dix, puis, autour de la meilleure, de trois en trois et de un en un, et retient celles qui donnent le plus petit écart.",
+        "change": "La surface change régulièrement jusqu’à son but. Dans des films d’une seiche sous sédatif, une ouverture durait en moyenne 4,41 images de 0,05 s, une fermeture 5,90 ; les durées variaient beaucoup d’une fois à l’autre. Ici, chaque point met exactement ce temps, aussi loin qu’il aille. On a mesuré des portions de dix points bien plus petits, dans des mouvements d’ampleur variée ; qu’un grand point entier mette autant de temps est notre hypothèse. Les muscles ouvrent ; c’est sa propre tension qui rétracte le sac.",
+        "chosen": "La taille, le nombre et les durées des points viennent de sources. Les couleurs des trois pigments, de la couche claire et des quatre fonds, nous les avons choisies, elles ne sont pas mesurées. Les écarts et les pourcentages de cette page sont donc eux aussi ceux du modèle.",
+        "left_out": "Sont laissés de côté les cellules aux reflets, le relief de la peau, les motifs et le fait qu’un point peut aussi pâlir en s’ouvrant. Chez le vrai animal, un point change de couleur avec l’âge, du jaune au sombre en passant par l’orange et le rouge."
+      },
+      "sweet": {
+        "trick": "Il y a toujours la même quantité de pigment. Seule change la surface sur laquelle il se trouve. Resserré, le sac est un petit point qui laisse libre presque toute la peau claire. Ouvert, il se place comme un filtre de couleur devant six fois plus.",
+        "caption": "Le même point au repos et grand ouvert, à la même échelle, avec les mêmes 70 grains de pigment. En réalité, il y en a beaucoup plus. Autour de chaque sac se trouvent de 10 à 25 muscles, selon la source ; 15 sont dessinés.",
+        "print": "Une image imprimée fait à peu près la même chose : avec quelques couleurs et des points de différentes tailles, l’œil mélange toutes les autres. Seulement, sur le papier, les points ne bougent pas. Sur la peau, dans ce modèle, chacun est redessiné en moins d’un tiers de seconde."
+      }
+    },
+    "checks": {
+      "cases": {
+        "camouflage": {
+          "small": {
+            "title": "Un point au repos mesure 122 µm de large",
+            "setting": "Tous les muscles relâchés.",
+            "reads": "Largeur d’un point sur lequel rien ne tire.",
+            "why": "Vérifie que les deux données des sources, la plus grande largeur et la croissance, sont bien combinées.",
+            "step": "La surface croît de 500 %, donc jusqu’à six fois. La largeur croît comme la racine carrée : 300 µm divisés par 2,449."
+          },
+          "crowded": {
+            "title": "Grands ouverts, les points couvrent 95 % de la peau",
+            "setting": "Les trois couleurs grandes ouvertes.",
+            "reads": "Part de la peau où se trouve au moins un point.",
+            "why": "Vérifie la superposition : côte à côte, les 42 disques feraient 2,97 fois la peau.",
+            "step": "Sur un millimètre carré, 42 disques de 0,3 mm de large ont ensemble une surface de 2,97 mm². Dispersés au hasard, ils laissent libre la part e puissance −2,97, environ 5 %."
+          },
+          "eight": {
+            "title": "Huit cas donnent la même couleur",
+            "setting": "Jaune grand ouvert, rouge à 21 %, brun à 71 % : le meilleur accord avec le gravier.",
+            "reads": "Lumière rouge que la peau renvoie.",
+            "why": "Vérifie la formule du mélange par un second chemin, celui des imprimeurs.",
+            "step": "Chaque endroit de la peau a ou n’a pas un point jaune, un rouge, un brun : huit cas. Leurs surfaces sont des produits de celles de chaque couleur, et chaque cas renvoie sa part de lumière. Additionné, cela donne la même chose que le produit."
+          },
+          "opening": {
+            "title": "Un point s’ouvre en 0,22 s",
+            "setting": "De tout à fait relâché à grand ouvert.",
+            "reads": "Temps jusqu’à ce que le dernier point soit ouvert.",
+            "why": "Vérifie qu’une ouverture dure ici ce qui a été mesuré en moyenne sur des portions de petits points dans le film d’une seiche.",
+            "step": "En moyenne 4,41 images du film, chacune 0,050 s après la précédente : 0,2205 s."
+          },
+          "grey": {
+            "title": "Le gris moyen a la clarté 50",
+            "setting": "La peau sur le gravier ; le calcul est fait pour un gris qui renvoie 18,4 % de la lumière.",
+            "reads": "Clarté dans l’espace colorimétrique CIELAB.",
+            "why": "Vérifie le passage de la lumière à la clarté telle que l’œil la ressent. La source arrondit, d’où la tolérance d’un millième."
+          },
+          "black_white": {
+            "title": "Du noir au blanc, il y a 100",
+            "setting": "Tous les points ouverts ; on compare le blanc pur et le noir pur.",
+            "reads": "Écart entre les deux couleurs.",
+            "why": "Vérifie à ses deux bouts la mesure avec laquelle cette page compare la peau et le fond."
+          }
+        }
+      },
+      "symbols": {
+        "camouflage_d0": "largeur d’un point au repos",
+        "camouflage_d1": "largeur grand ouvert",
+        "camouflage_c": "part couverte de la peau",
+        "camouflage_n": "points par millimètre carré",
+        "camouflage_R": "part de la lumière rouge que la peau renvoie",
+        "camouflage_R0": "part que renvoie la couche claire, 0,8",
+        "camouflage_j": "numéro du cas",
+        "camouflage_w": "en haut : point présent ; en bas : pas de point",
+        "camouflage_ci": "part couverte par les points de la couleur i",
+        "camouflage_T": "part de la lumière rouge que laisse passer un point",
+        "camouflage_tau": "durée de l’ouverture",
+        "camouflage_L": "clarté, de 0 à 100",
+        "camouflage_Y": "part de la lumière qui revient",
+        "camouflage_dE": "écart entre deux couleurs",
+        "camouflage_dL": "écart de clarté",
+        "camouflage_dab": "écarts de couleur"
+      }
+    }
+  }
+}

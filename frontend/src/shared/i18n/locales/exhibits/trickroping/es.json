@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "trickroping": {
+      "at": {
+        "rope": "Una cuerda pasa por un pequeño ojal que tiene en un extremo y forma así un lazo. El trozo que sube del ojal a la mano lo llamamos aquí el tramo.",
+        "spin": "La mano traza un círculo pequeño. Si gira lo bastante deprisa, el lazo flota debajo de ella, redondo y casi horizontal. Si gira demasiado despacio, el lazo se cierra."
+      },
+      "view_scene": "El lazo visto desde arriba en oblicuo: arriba la mano en su pequeño círculo, desde ella el tramo que baja al ojal, debajo el lazo que gira",
+      "view_map": "Cuánta cuerda hay en el lazo, según la velocidad de la mano",
+      "view_pull": "La tensión en el lazo que gira y la tensión que necesita el tramo, según el tamaño del lazo",
+      "scene": {
+        "hand": "Mano"
+      },
+      "chart": {
+        "share": "Cuerda en el lazo (%)",
+        "speed": "vueltas por segundo",
+        "grows": "crece",
+        "shuts": "se cierra",
+        "pull": "Tensión (N)",
+        "spin": "lo que tira el giro",
+        "carry": "lo que necesita la carga",
+        "caption": "El punto es el lazo ahora. En la línea continua se queda; en el campo coloreado crece hacia ella. Por debajo de la línea discontinua y a la izquierda del campo se cierra."
+      },
+      "play": {
+        "title": "Hacer girar el lazo",
+        "hint": "«Girar» empieza con el lazo elegido. La velocidad de la mano se puede cambiar mientras el lazo gira.",
+        "begin": "Girar",
+        "caption": "El punto oscuro de arriba es la mano; el de color en el tramo, el ojal; la marca de enfrente muestra cómo gira la cuerda. La mano va un cuarto de vuelta por delante del ojal. Si el lazo cuelga más abajo de lo que alcanza la imagen, el tramo tiene un hueco.",
+        "per_second": "/s",
+        "starts": {
+          "large": "Lazo grande (75 %)",
+          "small": "Lazo pequeño (45 %)"
+        },
+        "hand_hz": "Velocidad de la mano",
+        "hand_hz_hint": "vueltas por segundo",
+        "start_share": "Cuerda en el lazo al empezar",
+        "start_share_hint": "el resto es el tramo",
+        "rope_m": "Longitud de la cuerda",
+        "rope_m_hint": "lazo y tramo juntos",
+        "gram_per_m": "Peso de la cuerda",
+        "gram_per_m_hint": "solo cambia cuánto tira de la mano",
+        "least": "Velocidad mínima para esta cuerda",
+        "open": "Queda abierto con",
+        "edge": "Se cierra por debajo de",
+        "angle": "Inclinación del tramo",
+        "spin_n": "Tensión que da el giro",
+        "carry_n": "Tensión que necesita la carga",
+        "rope_speed": "Velocidad de la cuerda",
+        "status": {
+          "ready": "En el lazo está el {{share}} % de la cuerda. La mano aún no gira.",
+          "grows": "El giro tira más de lo que necesita la carga: el lazo crece y contiene el {{share}} % de la cuerda.",
+          "shrinks": "La carga necesita más tensión de la que da el giro: el lazo se achica y contiene el {{share}} % de la cuerda.",
+          "open": "El lazo está abierto: {{share}} % de la cuerda, {{across}} m de diámetro, el tramo inclinado {{angle}}°.",
+          "shut_slow": "Se ha cerrado: la mano gira demasiado despacio. Esta cuerda necesita al menos {{least}} vueltas por segundo.",
+          "shut_small": "Se ha cerrado: el lazo era demasiado pequeño. A esta velocidad debe contener más del {{edge}} % de la cuerda."
+        }
+      },
+      "model": {
+        "intro": "En el modelo el lazo es un círculo horizontal y la mano está justo encima de su centro. La cuerda se desliza sin rozamiento por el ojal. Así lo calculan Chris Tully y Kirk McDonald, de la Universidad de Princeton.",
+        "spin": "Cada trozo del lazo que gira quiere seguir recto y la cuerda lo obliga a ir en círculo. Para eso hace falta esta tensión en la cuerda.",
+        "carry": "La misma tensión actúa en el tramo. Su parte hacia arriba sostiene el lazo y el ojal.",
+        "size": "Las dos cosas juntas dan el tamaño de un lazo que queda abierto.",
+        "mass": "El peso de la cuerda se cancela: una cuerda pesada forma el mismo lazo que una ligera, solo que tira más de la mano.",
+        "rope": "Toda la cuerda está en el contorno del lazo y en el tramo. Así, el tamaño y la inclinación se deducen de la velocidad de la mano.",
+        "least": "La mano debe dar al menos este número de vueltas por segundo. El 8,0 es el valor más pequeño que da el cálculo entre todas las inclinaciones del tramo.",
+        "numbers": "Para 4,6 m de cuerda son 1,86 vueltas por segundo; para 8 m bastan 1,41. A 2 vueltas por segundo, el lazo de 4,6 m de cuerda queda abierto con el 81 % de la cuerda: 1,19 m de diámetro y el tramo inclinado 43°. A 2,5 son el 85 % y 63°.",
+        "tilt": "No queda del todo horizontal. Para un tramo inclinado 45°, Tully y McDonald calculan una inclinación del lazo de unos 7°.",
+        "hand": "El pequeño círculo de la mano no aparece en el modelo. En realidad es lo que impulsa el lazo, porque el aire lo frena: la mano va un cuarto de vuelta por delante del ojal y así lo arrastra. Carey Bunks describe este cuarto de vuelta en su libro sobre el lazo.",
+        "dent": "Una abolladura en el lazo que gira retrocede por la cuerda exactamente tan deprisa como gira la cuerda. Vista desde fuera se queda quieta, como en una cadena en marcha:"
+      },
+      "computed": {
+        "balance": "Dónde queda abierto el lazo y dónde se cierra lo busca el ordenador dividiendo por la mitad: va acotando el tamaño en que las dos tensiones son iguales.",
+        "way": "Entre medias, el lazo crece o se achica. El sentido lo da la diferencia entre las dos tensiones. La rapidez es un supuesto: τ vale 0,5 s.",
+        "steps": "El ordenador resuelve esta ecuación en pasos de 5 ms como máximo, con el método de Runge y Kutta. Un lazo con menos del 10 % de la cuerda cuenta como cerrado.",
+        "left_out": "No se tienen en cuenta: el aire ni, con él, el impulso de la mano; el rozamiento en el ojal, que puede sujetar un lazo también fuera del equilibrio; el peso del tramo; la rigidez de la cuerda y que se retuerce. El ojal pesa justo lo necesario para que el lazo siga redondo. También falta el suelo: un lazo con un tramo largo estaría en realidad pronto sobre él."
+      },
+      "sweet": {
+        "answer": "Lo mantiene abierto el giro. Cada trozo del lazo empuja hacia fuera y tensa la cuerda. El peso actúa en contra: hace pasar cuerda por el ojal hacia el tramo y así cierra el lazo.",
+        "twice": "Las dos cosas aumentan con el tamaño del lazo, pero no por igual. A 2 vueltas por segundo y con 4,6 m de cuerda, las dos tensiones son iguales dos veces:",
+        "caption": "La tensión según el tamaño del lazo. Por debajo del 56 % de la cuerda gana la carga y el lazo se cierra. Entre el 56 % y el 81 % gana el giro y el lazo crece. En el 81 % se queda, porque más allá el tramo está tan plano que apenas sostiene ya la carga.",
+        "large": "Por eso, en el modelo es mejor empezar con un lazo grande que con uno pequeño. Si la mano gira más despacio, los dos puntos se acercan. A 1,86 vueltas por segundo se juntan, con el 72 % de la cuerda en el lazo. Más despacio aún, no se mantiene ninguno.",
+        "ropers": "Los artistas del lazo conocen números parecidos: una cuerda de unos 4,6 m, el tramo inclinado unos 45° y tan largo como entre un cuarto y un quinto del contorno. El físico Pierre-Thomas Brun, que estudió el lazo con un modelo más exacto y un robot, aconseja unas dos vueltas por segundo y del 70 al 75 % de la cuerda en el lazo. Son reglas prácticas; la comparación no debe tomarse al pie de la letra.",
+        "whirl": "Una cuerda sin lazo también se abre al girar, pero solo en ciertas formas:"
+      },
+      "symbols": {
+        "T": "tensión de la cuerda",
+        "mu": "masa de la cuerda por metro",
+        "omega": "velocidad angular del lazo",
+        "r": "radio del lazo",
+        "theta": "ángulo del tramo con la vertical",
+        "g": "aceleración de la gravedad",
+        "S": "longitud de toda la cuerda",
+        "n0": "menor número de vueltas de la mano por segundo",
+        "q": "parte de la cuerda que está en el lazo",
+        "t": "tiempo",
+        "tau": "tiempo supuesto que fija la rapidez del cambio",
+        "T1": "tensión que da el giro",
+        "T2": "tensión que necesita la carga"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trickroping": {
+          "radius": {
+            "title": "Tramo inclinado 45°: radio de 0,614 m",
+            "setting": "4,73 m de cuerda, 2 vueltas por segundo.",
+            "reads": "Tully y McDonald: el tamaño del lazo depende de la velocidad angular y del ángulo del tramo, según su ecuación (4).",
+            "why": "Comprueba el tamaño del lazo abierto con la fórmula. La longitud de la cuerda se ha elegido para que el tramo quede inclinado 45°."
+          },
+          "pull": {
+            "title": "Tensión de la cuerda: 3,57 N",
+            "setting": "4,73 m de cuerda de 60 g por metro, 2 vueltas por segundo.",
+            "reads": "Tully y McDonald: la tensión en el lazo es la masa por metro por el cuadrado de la velocidad de la cuerda, y en el tramo es igual de grande.",
+            "why": "Comprueba la tensión que necesita el tramo para la carga con la que da el giro."
+          },
+          "tilt": {
+            "title": "Casi horizontal: unos 7° de inclinación",
+            "setting": "4,73 m de cuerda, 2 vueltas por segundo, el tramo inclinado 45°.",
+            "reads": "Tully y McDonald dan como ejemplo unos 7° para 45°.",
+            "why": "Comprueba la inclinación del lazo con el ejemplo de la fuente. Esta redondea a grados enteros; de ahí la tolerancia de medio grado."
+          },
+          "spoke": {
+            "title": "El tramo: entre un cuarto y un quinto del contorno",
+            "setting": "4,6 m de cuerda, 2 vueltas por segundo.",
+            "reads": "Bunks: un lazo para empezar mide unos 4,6 m, y el tramo, entre un cuarto y un quinto del contorno del lazo. Brun: unas dos vueltas por segundo.",
+            "why": "Comprueba la proporción entre tramo y lazo con la regla práctica de un artista del lazo. La tolerancia va del quinto al cuarto."
+          },
+          "share": {
+            "title": "Del 70 al 75 % de la cuerda en el lazo",
+            "setting": "4,6 m de cuerda, 1,9 vueltas por segundo, justo por encima de la velocidad mínima; al empezar, el 75 % de la cuerda en el lazo.",
+            "reads": "Live Science sobre el trabajo de Brun, Audoly y Ribe: el lazo ideal tiene un lazo grande con entre el 70 y el 75 % de toda la cuerda.",
+            "why": "Compara la proporción a la velocidad mínima con el consejo de los investigadores. Ellos usan un modelo más exacto, y su consejo no se refiere expresamente a la velocidad mínima; la tolerancia va del 70 al 75 %."
+          },
+          "slowest": {
+            "title": "Velocidad mínima: 1,86 vueltas por segundo",
+            "setting": "4,6 m de cuerda.",
+            "reads": "Tully y McDonald dan el radio del lazo para cada ángulo del tramo; Bunks indica 4,6 m para un lazo.",
+            "why": "Comprueba la velocidad más baja a la que un lazo queda abierto.",
+            "step": "El contorno y el tramo suman toda la cuerda. Con la ecuación (4) para el radio, cada ángulo pide su propia velocidad. La menor entre 10 000 ángulos de 20° a 30° está en unos 25°."
+          }
+        }
+      },
+      "symbols": {
+        "trickroping_T": "tensión de la cuerda",
+        "trickroping_mu": "masa de la cuerda por metro",
+        "trickroping_omega": "velocidad angular del lazo",
+        "trickroping_r": "radio del lazo",
+        "trickroping_theta": "ángulo del tramo con la vertical",
+        "trickroping_g": "aceleración de la gravedad",
+        "trickroping_S": "longitud de toda la cuerda",
+        "trickroping_n0": "menor número de vueltas de la mano por segundo",
+        "trickroping_q": "parte de la cuerda que está en el lazo",
+        "trickroping_L": "longitud del tramo",
+        "trickroping_alpha": "inclinación del lazo",
+        "trickroping_e": "masa del ojal dividida por la del lazo",
+        "trickroping_l": "masa del tramo dividida por la del lazo"
+      }
+    }
+  }
+}

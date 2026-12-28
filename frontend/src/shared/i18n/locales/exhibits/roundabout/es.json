@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roundabout": {
+      "view_scene": "El tiovivo desde arriba con el niño que corre o va montado",
+      "view_bars": "El momento angular del tiovivo y del niño en barras",
+      "view_chart": "Las vueltas por segundo tras el salto según la velocidad del niño a lo largo del borde",
+      "at": {
+        "jump": "En el parque hay un tiovivo de empujar: un disco sobre un eje, con barras para agarrarse. Un niño coge carrerilla y salta encima por el borde.",
+        "ways": "Puede correr a favor del giro, recto hacia el eje o en contra del giro. Después puede ir al centro y volver al borde."
+      },
+      "play": {
+        "title": "Correr, saltar, ir al centro",
+        "hint": "Elija por dónde llega el niño y hágalo saltar. Después envíelo al centro y de vuelta.",
+        "caption": "Desde arriba, a escala. Una flecha muestra la velocidad del borde y la otra la del niño; por encima de 10 m/s la flecha del borde ya no crece.",
+        "jump": "Saltar",
+        "inwards": "Al centro",
+        "outwards": "Al borde",
+        "way": "El niño corre",
+        "ways": {
+          "with": "A favor del giro",
+          "in": "Recto hacia dentro",
+          "against": "En contra"
+        },
+        "run_m_s": "Velocidad del niño",
+        "turns_s": "Vueltas antes",
+        "child_kg": "Masa del niño",
+        "disc_kg": "Masa del tiovivo",
+        "radius_m": "Radio",
+        "place": "Lugar del niño",
+        "rim": "Velocidad del borde antes",
+        "now": "Vueltas por segundo",
+        "total": "Momento angular en total",
+        "lost": "Pérdida en el salto",
+        "axle": "Empujón al eje",
+        "walked": "Trabajo del niño al andar",
+        "status": {
+          "before": "El tiovivo da {{turns}} vueltas por segundo; su borde va a {{rim}} m/s.",
+          "still": "El tiovivo está parado.",
+          "rest": "El tiovivo estaba parado y tampoco ahora gira, o apenas.",
+          "started": "El tiovivo estaba parado. El salto lo ha puesto en marcha: {{to}} vueltas por segundo.",
+          "stopped": "El salto ha parado el tiovivo, o casi; antes daba {{from}} vueltas por segundo.",
+          "reversed": "El salto ha invertido el giro del tiovivo: antes {{from}} vueltas por segundo, ahora {{to}} en sentido contrario.",
+          "same": "El tiovivo sigue prácticamente igual de rápido, a {{to}} vueltas por segundo: el niño corría tan rápido como el borde, o pesa demasiado poco para cambiar mucho.",
+          "slowed": "Más lento: {{to}} en vez de {{from}} vueltas por segundo. En el sentido del giro el niño iba más lento que el borde, y el tiovivo tuvo que arrastrarlo.",
+          "sped": "Más rápido: {{to}} en vez de {{from}} vueltas por segundo. El niño corría más rápido que el borde y ha empujado el tiovivo.",
+          "inside": "Con el niño donde está ahora, son {{now}}."
+        },
+        "run_m_s_hint": "A qué velocidad corre el niño al saltar. Con 0 está de pie junto al borde y se agarra.",
+        "turns_s_hint": "Cuántas vueltas da el tiovivo en un segundo antes del salto.",
+        "child_kg_hint": "Cuanto mayor, más cambia el salto.",
+        "disc_kg_hint": "Se toma como un disco uniforme. Cuanto mayor, menos cambia el salto.",
+        "radius_m_hint": "Del eje al borde, donde salta el niño.",
+        "place_hint": "0 % es el centro, 100 % el borde. Se puede ajustar cuando el niño va montado."
+      },
+      "scene": {
+        "turns": "vueltas por segundo",
+        "child": "Niño",
+        "rim": "Borde"
+      },
+      "bars": {
+        "disc": "Tiovivo antes: {{disc}} kg·m²/s",
+        "child": "El niño aporta: {{child}} kg·m²/s",
+        "both": "Juntos: {{total}} kg·m²/s, la parte del niño {{child}}",
+        "waiting": "Juntos: después del salto",
+        "caption": "Momento angular, el ímpetu de un giro. Si el niño va al centro solo cambia el reparto; la suma se mantiene."
+      },
+      "chart": {
+        "turns": "Vueltas por segundo tras el salto",
+        "speed": "Velocidad del niño a lo largo del borde en m/s",
+        "before": "antes",
+        "rim": "borde",
+        "caption": "El tiovivo de la página. Menos significa en contra del giro. Recto hacia dentro cuenta como 0."
+      },
+      "sweet": {
+        "trick": "Lo decisivo es la velocidad del borde. Si en el sentido del giro el niño va más lento que el borde, frena el tiovivo; si va más rápido, lo empuja; si va igual, no cambia nada. Estar parado, saltar recto hacia dentro y correr en contra son todos más lentos que el borde; por eso subir de un salto casi siempre frena.",
+        "numbers": "En el tiovivo de la página el borde va a 3,4 m/s y da 0,30 vueltas por segundo. Si el niño salta a 2 m/s, después son 0,27 a favor del giro, 0,22 recto hacia dentro y 0,17 en contra. A 5 m/s a favor del giro pasan a 0,34."
+      },
+      "model": {
+        "intro": "En el salto, desde fuera solo el eje empuja al tiovivo y al niño. Un empujón que pasa por el eje no tiene brazo de palanca y no puede cambiar ningún giro. Por eso se conserva el momento angular: el ímpetu de un giro, momento de inercia por velocidad angular. El momento de inercia dice cuánto cuesta poner algo a girar; la masa lejos del eje es la que más cuenta. Aquí el tiovivo es un disco uniforme y el niño un punto.",
+        "jump": "A la izquierda, el momento angular del tiovivo y el del niño antes del salto; a la derecha, el de ambos juntos después. Del niño solo cuenta la velocidad a lo largo del borde.",
+        "numbers": "El tiovivo de la página tiene 194,4 kg·m², el niño en el borde 71,3 kg·m². A favor del giro y a 2 m/s el niño aporta 79 kg·m²/s a los 366 kg·m²/s del tiovivo; los 446 (redondeados) se reparten entre ambos y quedan 0,27 vueltas por segundo.",
+        "walk_intro": "Si después el niño va al centro, el momento angular vuelve a conservarse, pues niño y tiovivo solo se empujan entre sí. Pero el momento de inercia baja.",
+        "walk": "El momento angular dividido por el momento de inercia, que disminuye con la distancia del niño al eje: cuanto más cerca del eje, más rápido.",
+        "walk_numbers": "Tras un salto recto hacia dentro a 2 m/s son 0,22 vueltas por segundo. Con el niño en el centro, en el modelo, vuelven a ser 0,30 como antes: el momento angular no se había perdido, el niño llevaba una parte. El tiovivo y el niño juntos tienen entonces 93 J más de energía de movimiento. Es trabajo del niño, que tiene que tirar de sí mismo hacia dentro.",
+        "to_platform": "Lo mismo con su propio cuerpo:",
+        "energy_intro": "El momento angular se conserva, la energía de movimiento no. Hasta que el niño y el borde van igual de rápido, rozan entre sí.",
+        "energy": "La primera parte depende de la diferencia entre la velocidad del niño a lo largo del borde y la del propio borde; es cero si ambos van igual. La segunda es la energía de correr hacia el eje, que se pierde entera.",
+        "energy_numbers": "A 2 m/s se pierden 16 J a favor del giro, 137 J recto hacia dentro y 234 J en contra. Recto hacia dentro el eje recibe un empujón de 70 N·s: la cantidad de movimiento del niño no se queda en el tiovivo, pasa por el eje al suelo.",
+        "left_out": "No se incluye: el rozamiento del cojinete y el aire, que con el tiempo paran un tiovivo de verdad; el tamaño del niño, que también en el centro conserva algo de inercia; las barras, con las que el tiovivo ya no es un disco uniforme; ni si un niño podría sujetarse a esa velocidad.",
+        "to_spinup": "Cuánto se queda en el rozamiento cuando se juntan dos discos:"
+      },
+      "computed": {
+        "system": "No hacen falta pasos de tiempo: el salto es una sola ecuación, y tras cada paso del niño vuelve a valer la misma.",
+        "mean": "La nueva velocidad angular es una media ponderada: la del tiovivo y la que tendría el niño solo corriendo alrededor del eje. Los pesos son los momentos de inercia. Por eso queda siempre entre las dos.",
+        "solved": "El navegador lo calcula de nuevo para cada imagen y gira el disco el ángulo que se acumula en ese tiempo. La rapidez con que el niño va al centro en el dibujo la hemos elegido nosotros y no cambia el giro allí."
+      },
+      "symbols": {
+        "I": "momento de inercia del tiovivo",
+        "M": "masa del tiovivo",
+        "R": "radio",
+        "omega0": "velocidad angular antes del salto",
+        "omega": "velocidad angular después del salto",
+        "m": "masa del niño",
+        "u": "velocidad del niño a lo largo del borde, positiva a favor del giro",
+        "L": "momento angular de ambos juntos",
+        "r": "distancia del niño al eje",
+        "omega_r": "velocidad angular con el niño a la distancia r",
+        "dE": "energía de movimiento perdida",
+        "w": "velocidad del niño hacia el eje",
+        "own": "velocidad angular con la que el niño solo correría alrededor del eje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roundabout": {
+          "runner": {
+            "title": "Carrera hacia un tiovivo parado: 0,80 rad/s",
+            "setting": "Un tiovivo parado de 2 m de radio y 300 kg·m², aquí un disco de 150 kg; un chico de 50 kg corre a lo largo del borde a 4 m/s.",
+            "reads": "OpenStax, problema 61: un chico de 50 kg corre tangente al borde a 4,0 m/s y salta a un tiovivo en reposo de 300 kg·m². Solución: 0,80 rad/s.",
+            "why": "Comprueba el empuje del salto con la solución impresa. Son 0,127 vueltas por segundo. Se permite 10⁻⁹."
+          },
+          "middle": {
+            "title": "Un niño va al centro: 25,33 vueltas por minuto",
+            "setting": "Tres niños en el borde, 20 vueltas por minuto; el de 28 kg va al centro. Los otros dos cuentan como parte del tiovivo, juntos como un disco de 210 kg. El tercero salta a la velocidad del borde, 3,35 m/s, y así no cambia nada.",
+            "reads": "OpenStax, problema 63: tiovivo de 100 kg y 1,60 m, niños de 22, 28 y 33 kg. Solución: 340,48 kg·m² antes, 268,8 kg·m² después, 25,33 vueltas por minuto.",
+            "why": "Comprueba el paso al centro con la solución impresa. Se permite 2·10⁻⁴, pues tiene dos decimales."
+          },
+          "grab": {
+            "title": "Agarrarse al borde: 0,366 en vez de 0,5",
+            "setting": "El tiovivo de la página a 0,5 vueltas por segundo; el niño está de pie junto al borde y se agarra.",
+            "reads": "OpenStax, problema 62: tiovivo de 120 kg y 1,80 m de radio, 0,500 vueltas por segundo; un niño de 22,0 kg, al principio en reposo, agarra el borde exterior. Ejemplo 11.9: el momento de inercia de un disco con un cuerpo en el borde es (m + M/2)·R².",
+            "why": "Comprueba cuánto frena un niño sin carrerilla. Se permite 10⁻⁹.",
+            "step": "El momento angular se conserva y el radio se cancela: 0,5 por 60 entre (60 + 22). El problema 62 no tiene solución impresa en el libro."
+          },
+          "straight": {
+            "title": "Recto hacia dentro: la carrerilla no cuenta",
+            "setting": "Como antes, pero el niño corre justo hacia el eje a 3 m/s.",
+            "reads": "OpenStax, 11.2: si la cantidad de movimiento pasa por el origen, el momento angular es cero porque el brazo de palanca es cero. Además, el tiovivo y el niño del problema 62.",
+            "why": "Comprueba que correr hacia el eje no aporta nada al giro: 0,366, como al agarrarse. Se permite 10⁻⁹.",
+            "step": "El momento angular de la carrera es cero. Queda el del tiovivo, dividido por el mismo momento de inercia que al agarrarse."
+          },
+          "lost": {
+            "title": "Energía perdida: 356 J",
+            "setting": "Como en el ejemplo anterior: 0,5 vueltas por segundo, el niño corre recto hacia dentro a 3 m/s.",
+            "reads": "OpenStax, College Physics, 10.6: un disco choca con una varilla que gira en torno a un clavo y se queda pegado. La fuerza en el clavo, aquí el eje, no tiene brazo de palanca y el momento angular se conserva; la energía de movimiento no, porque el choque es inelástico.",
+            "why": "Comprueba la fórmula de la página con las energías de antes y de después, calculadas por separado. Se permite 10⁻⁹.",
+            "step": "Antes, 959 J en el giro y 99 J en la carrera; después, 702 J a 0,366 vueltas por segundo."
+          },
+          "axle": {
+            "title": "El empujón al eje: 120 N·s",
+            "setting": "El chico del primer ejemplo: 50 kg, 4 m/s, un tiovivo parado.",
+            "reads": "OpenStax, College Physics, 10.6: un disco choca con una varilla que gira en torno a un clavo y se queda pegado. La cantidad de movimiento puede cambiar, pues la fuerza en el clavo, aquí el eje, puede tener una componente en la dirección inicial. Solución del problema 61: 0,80 rad/s.",
+            "why": "Comprueba cuánta cantidad de movimiento del chico pasa al eje y al suelo. Se permite 10⁻⁹.",
+            "step": "Antes el chico tiene 50 por 4, es decir 200 N·s. Después va con el borde, 0,8 por 2 son 1,6 m/s, es decir 80 N·s. El centro del disco está en reposo; el resto pasó al eje."
+          }
+        }
+      },
+      "symbols": {
+        "roundabout_omega": "velocidad angular después del salto",
+        "roundabout_omega0": "velocidad angular antes del salto",
+        "roundabout_f": "vueltas por segundo después del salto",
+        "roundabout_f0": "vueltas por segundo antes del salto",
+        "roundabout_M": "masa del tiovivo",
+        "roundabout_I": "momento de inercia del tiovivo",
+        "roundabout_m": "masa del niño",
+        "roundabout_R": "radio",
+        "roundabout_v": "velocidad del niño",
+        "roundabout_n": "vueltas por minuto, el niño en el centro",
+        "roundabout_n0": "vueltas por minuto, el niño en el borde",
+        "roundabout_Irest": "momento de inercia del tiovivo con los dos niños que se quedan",
+        "roundabout_dE": "energía de movimiento perdida",
+        "roundabout_J": "empujón al eje"
+      }
+    }
+  }
+}

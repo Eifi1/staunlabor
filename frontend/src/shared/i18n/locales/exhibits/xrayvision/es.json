@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "xrayvision": {
+      "at": {
+        "film": "Los rayos X llegan desde arriba, atraviesan una parte del cuerpo y caen debajo sobre una película. Cada rayo que llega oscurece la película. Usted ve la película desde arriba: negro es el aire de los bordes, gris oscuro la carne, más claros los huesos.",
+        "bones": "A la izquierda hay un hueso en la carne, de 1 cm de grosor. A la derecha está el mismo hueso, solo que cada gramo de calcio se ha cambiado por un gramo de oxígeno. Un hueso así no existe. Muestra lo que hace el calcio.",
+        "you": "Usted ajusta cuánta energía tiene cada rayo, qué grosor tiene la parte del cuerpo y cuántos rayos se envían a cada píxel. Nada corre por sí solo: cada ajuste da una imagen nueva."
+      },
+      "view_film": "La película desde arriba: carne oscura con dos huesos más claros, a la izquierda con calcio y a la derecha sin él, con el grano de los rayos contados",
+      "view_atoms": "Barras para el calcio, el fósforo, el oxígeno y los demás elementos del hueso: su parte del peso y de los rayos detenidos",
+      "view_trick": "Cuántos rayos faltan detrás del hueso, con y sin calcio, según su energía. Las dos curvas se acercan con los rayos duros",
+      "percent": "{{share}} %",
+      "film": {
+        "bone": "Hueso",
+        "swapped": "sin calcio",
+        "fewer": "{{share}} % menos",
+        "caption": "Cada cuadradito es un píxel: cuantos más rayos cuenta, más oscuro. La película se expone de modo que la carne quede siempre igual de oscura, mientras llegue allí en promedio al menos un rayo por píxel. Debajo de la imagen se lee cuántos menos llegan en promedio que junto a los huesos."
+      },
+      "atoms": {
+        "weight": "Parte del peso del hueso",
+        "stopped": "Parte de los rayos que detiene",
+        "Ca": "Calcio",
+        "P": "Fósforo",
+        "O": "Oxígeno",
+        "rest": "Los demás",
+        "caption": "Qué átomos del hueso de la izquierda detienen los rayos, con la energía ajustada. Los demás son sobre todo carbono, nitrógeno e hidrógeno."
+      },
+      "play": {
+        "title": "Radiografíe un hueso",
+        "hint": "Suba la energía de 40 a 100 keV. ¿Cuál de los dos huesos se desvanece más?",
+        "best": "Energía más clara",
+        "again": "Exponer de nuevo",
+        "energy": "Energía de un rayo",
+        "energy_hint": "Aquí todos los rayos tienen la misma energía. Los rayos blandos tienen poca, los duros mucha.",
+        "limb": "Grosor de la parte del cuerpo",
+        "limb_hint": "Con el hueso dentro, que siempre mide 1 cm de grosor. Están marcados 5 y 20 cm.",
+        "rays": "Rayos por píxel",
+        "rays_hint": "Tantos se envían en promedio a cada píxel. Con cuatro veces más, el grano es en proporción la mitad de fuerte. También al cuerpo le llegan entonces cuatro veces más.",
+        "status": {
+          "missing": "Detrás del hueso llega en promedio un {{bone}} % menos de rayos que a su lado; detrás del que no tiene calcio, un {{swapped}} % menos.",
+          "clear": "Entre un píxel detrás del hueso y uno a su lado, la diferencia es {{times}} veces el grano, el ruido del azar.",
+          "grainy": "Entre un píxel detrás del hueso y uno a su lado, la diferencia es menor que el grano, el ruido del azar. Solo muchos píxeles juntos la muestran.",
+          "empty": "Junto a los huesos llega en promedio menos de un rayo por píxel. Dentro del cuerpo la película solo muestra puntos sueltos o nada."
+        },
+        "tiles": {
+          "atoms": "Átomo de calcio frente a uno de oxígeno, rayos tragados",
+          "power": "Exponente n del número de protones",
+          "bone_stops": "1 cm de hueso detiene",
+          "flesh_stops": "1 cm de carne detiene",
+          "bone_swallowed": "De ellos tragados, en el hueso",
+          "flesh_swallowed": "De ellos tragados, en la carne",
+          "beside": "Rayos por píxel junto a los huesos",
+          "behind": "Rayos por píxel detrás del hueso",
+          "behind_swapped": "Rayos por píxel detrás del que no tiene calcio",
+          "clarity": "Diferencia frente al grano, hueso",
+          "clarity_swapped": "Diferencia frente al grano, sin calcio",
+          "best": "Energía más clara con este grosor"
+        }
+      },
+      "model": {
+        "intro": "Un rayo X pasa entre los átomos hasta que uno lo saca de su camino. Eso ocurre de dos maneras: el átomo se traga el rayo y da su energía a un electrón, o lo desvía. En este modelo, ambos faltan en la película.",
+        "power": "La facilidad con que un átomo se traga un rayo crece muy deprisa con su número de protones y cae con el cubo de la energía. Es una aproximación burda: n está entre 4 y 5.",
+        "power_numbers": "El calcio tiene 20 protones y otros tantos electrones, el oxígeno 8. Según las tablas del instituto estadounidense NIST, a 30 keV un átomo de calcio se traga 57 veces más rayos que uno de oxígeno. Eso corresponde a n = 4,4. Al desviarlos, la razón es de solo 4,1.",
+        "mixture": "Un material detiene lo que detienen juntos sus átomos: cada elemento según su parte del peso, y todo por la densidad.",
+        "mixture_numbers": "El calcio es el 22,5 % del peso del hueso. Pero a 40 keV le corresponde el 62 % de los rayos que el hueso detiene. Además, el hueso es más denso: un centímetro cúbico pesa 1,92 g, y en la carne 1,06 g.",
+        "through": "En cada tramo del camino desaparece la misma parte. Junto al hueso solo hay carne en el camino; si no, un centímetro de él es hueso.",
+        "missing": "Lo que falta detrás del hueso depende solo del hueso y de la energía. El grosor de la parte del cuerpo se cancela.",
+        "missing_numbers": "A 40 keV falta el 63 %. Si el hueso tuviera otro tanto de oxígeno en lugar de calcio, sería el 27 %. Ese resto viene de la densidad y del fósforo.",
+        "grain": "Los rayos llegan al azar. Si llegan N en promedio, el número varía más o menos en la raíz de N. En la diferencia de dos píxeles varían los dos.",
+        "grain_numbers": "Al principio, de 300 rayos llegan en promedio 72 junto a los huesos y 27 detrás del izquierdo. La diferencia es 4,6 veces su variación; en el hueso sin calcio, solo 1,7 veces.",
+        "real": "En la realidad la imagen tiene menos contraste: muchos rayos desviados llegan de todos modos a la película, en el sitio equivocado. Y un hueso real suele ser hueco o esponjoso por dentro. Detiene menos que uno igual de grueso y del todo macizo."
+      },
+      "computed": {
+        "system": "Aquí nada transcurre en el tiempo. Detrás del cálculo hay una ecuación diferencial de primer orden: en cada tramo del camino desaparece la misma parte. Su solución es una función exponencial. Para once elementos, la base de datos XCOM del NIST dice cuánto se traga un gramo y cuánto desvía.",
+        "between": "Entre dos energías de la tabla, la página lee sobre una recta, con ambas escalas logarítmicas. Para el desvío vale lo mismo.",
+        "film": "Para cada píxel se sortea cuántos rayos cuenta, con las probabilidades de Poisson. El símbolo de las flechas cruzadas sortea una imagen nueva.",
+        "left_out": "Quedan fuera la mezcla de energías que da un tubo, los rayos desviados que aun así llegan a la película, la estructura de un hueso real y las particularidades de una película real. No se calcula ninguna dosis. Por eso la energía más clara no es un consejo para hacer una radiografía."
+      },
+      "sweet": {
+        "answer": "El hueso detiene más que la carne por dos razones. En cada centímetro cúbico hay más materia. Y buena parte de ella es calcio, que se traga los rayos blandos con mucha más fuerza que los átomos ligeros de la carne.",
+        "hard": "A 30 keV falta detrás del hueso el 88 % de los rayos, sin calcio el 43 %. A 100 keV son el 16 y el 12 %. Los rayos duros casi siempre solo se desvían, y para eso cuenta sobre todo cuánta materia hay en el camino. A 150 keV, un gramo de carne detiene incluso una pizca más que un gramo de hueso.",
+        "between": "Entonces, ¿por qué no usar rayos muy blandos? Porque tampoco atraviesa la carne casi nada. En este modelo, con 5 cm de grosor el hueso destaca mejor del grano a 32 keV, con 20 cm a 45 keV. Se compara siempre con el mismo número de rayos enviados al cuerpo.",
+        "xraytube": "De dónde vienen los rayos y qué energías mezcla un tubo:",
+        "shielding": "Qué detiene otras radiaciones:",
+        "poissonrain": "Por qué el azar no reparte por igual:"
+      },
+      "trick": {
+        "bone": "detrás del hueso",
+        "swapped": "detrás del hueso sin calcio",
+        "axis": "Energía de un rayo, keV",
+        "caption": "Cuántos rayos menos llegan que junto al hueso. La superficie entre ambas es lo que el calcio hace de más que el mismo peso de oxígeno."
+      },
+      "symbols": {
+        "sigma": "con qué facilidad un átomo se traga un rayo, como la superficie que le opone",
+        "Z": "número de protones del núcleo",
+        "n": "exponente, entre 4 y 5",
+        "E": "energía de un rayo",
+        "mu": "con qué rapidez el material detiene los rayos",
+        "rho": "densidad",
+        "w": "parte del elemento i en el peso",
+        "a": "lo que un gramo de él se traga",
+        "s": "lo que un gramo de él desvía",
+        "N": "rayos por píxel junto al hueso, en promedio",
+        "NK": "rayos por píxel detrás del hueso, en promedio",
+        "N0": "rayos enviados a un píxel",
+        "mus": "con qué rapidez la carne y el hueso detienen los rayos",
+        "D": "grosor de la parte del cuerpo con el hueso",
+        "d": "grosor del hueso, 1 cm",
+        "C": "parte que falta detrás del hueso",
+        "k": "cuántas veces mayor es la diferencia que su ruido",
+        "between": "lo que un gramo de un elemento se traga a la energía intermedia",
+        "rows": "lo mismo a las dos energías vecinas de la tabla",
+        "energies": "esas dos energías",
+        "q": "pendiente entre las dos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "xrayvision": {
+          "bone": {
+            "title": "1 cm de hueso a 60 keV: 45,4 % detenido",
+            "setting": "Rayos de 60 keV, con el grosor y el número de rayos del principio.",
+            "reads": "NIST: el hueso atenúa los rayos de 60 keV con 0,3148 cm² por gramo, su densidad es 1,92 g/cm³. Un haz estrecho decae de forma exponencial.",
+            "why": "Comprueba el hueso que la página suma a partir de nueve elementos con la tabla del hueso entero. Se admite una milésima, que es el redondeo de las tablas."
+          },
+          "power": {
+            "title": "Lo rápido que crece con los protones: n = 4,4",
+            "setting": "Rayos de 30 keV.",
+            "reads": "Wikipedia: n es un número que varía entre 4 y 5.",
+            "why": "Comprueba el exponente entre el oxígeno y el calcio con el centro de ese intervalo, 4,5. Se admite la mitad de su anchura, es decir 0,5."
+          },
+          "crossing": {
+            "title": "La carne a 26 keV: mitad tragados, mitad desviados",
+            "setting": "Rayos de 26 keV.",
+            "reads": "Wikipedia: en el tejido blando predomina la absorción hasta unos 26 keV, y por encima la dispersión Compton, un desvío con pérdida de energía.",
+            "why": "Comprueba que allí los dos se equilibran: una parte de un medio. Se admite un 3 %, más o menos medio keV arriba o abajo. La página cuenta también el desvío sin pérdida de energía; frente a la dispersión Compton sola, el equilibrio estaría entre 28 y 29 keV."
+          },
+          "missing": {
+            "title": "Detrás del hueso a 30 keV: 88,4 % menos",
+            "setting": "Rayos de 30 keV.",
+            "reads": "NIST: 1,331 cm² por gramo para el hueso y 0,379 para el tejido blando, con densidades de 1,92 y 1,06 g/cm³.",
+            "why": "Comprueba cuánto falta detrás del hueso. Se admite una milésima, que es el redondeo de las tablas.",
+            "step": "Los dos caminos pasan por la misma carne, salvo un centímetro. Allí, 1,331 · 1,92 está frente a 0,379 · 1,06. La diferencia entra en la función exponencial."
+          },
+          "swapped": {
+            "title": "El hueso sin calcio a 40 keV: 26,9 % menos",
+            "setting": "Rayos de 40 keV.",
+            "reads": "NIST: a 40 keV el hueso atenúa con 0,6655 cm² por gramo, el calcio con 1,830, el oxígeno con 0,2585 y el tejido blando con 0,2688. El calcio es el 22,5 % del peso del hueso.",
+            "why": "Comprueba el hueso de la derecha, que no existe. Se admiten dos milésimas, porque al restar pesa más el redondeo de las tablas.",
+            "step": "Al hueso entero se le quita su calcio y se le suma otro tanto de oxígeno: 0,6655 − 0,225 · (1,830 − 0,2585) = 0,3119. Después se sigue como con el hueso."
+          },
+          "grain": {
+            "title": "El hueso frente al grano: 4,57 veces mayor",
+            "setting": "El principio de la página: 40 keV, 5 cm, 300 rayos por píxel.",
+            "reads": "Wikipedia: la desviación típica de un recuento al azar es la raíz de su promedio. La relación contraste-ruido es la diferencia de dos señales dividida por el ruido.",
+            "why": "Comprueba con qué claridad un solo píxel muestra el hueso. Se admite una milésima, que es el redondeo de las tablas.",
+            "step": "Junto al hueso llegan 72,2 rayos, detrás 26,7. Los dos números varían de forma independiente, así que se suman los cuadrados de las desviaciones: 45,4 dividido por la raíz de 98,9."
+          }
+        }
+      },
+      "symbols": {
+        "xrayvision_P": "parte de los rayos que detiene 1 cm de hueso",
+        "xrayvision_mK": "lo que detiene un gramo de hueso",
+        "xrayvision_rhoK": "densidad del hueso",
+        "xrayvision_d": "grosor del hueso, 1 cm",
+        "xrayvision_n": "exponente del número de protones",
+        "xrayvision_sigmaCa": "con qué facilidad un átomo de calcio se traga un rayo",
+        "xrayvision_sigmaO": "lo mismo para un átomo de oxígeno",
+        "xrayvision_a": "lo que un gramo de carne se traga",
+        "xrayvision_s": "lo que un gramo de carne desvía",
+        "xrayvision_C": "parte que falta detrás del hueso",
+        "xrayvision_mF": "lo que detiene un gramo de carne",
+        "xrayvision_rhoF": "densidad de la carne",
+        "xrayvision_Cs": "parte que falta detrás del hueso sin calcio",
+        "xrayvision_ms": "lo que detiene un gramo de hueso sin calcio",
+        "xrayvision_w": "parte del calcio en el peso del hueso",
+        "xrayvision_mCaO": "lo que detienen un gramo de calcio y un gramo de oxígeno",
+        "xrayvision_k": "cuántas veces mayor es la diferencia que su ruido",
+        "xrayvision_N": "rayos por píxel junto al hueso",
+        "xrayvision_NK": "rayos por píxel detrás del hueso"
+      }
+    }
+  }
+}

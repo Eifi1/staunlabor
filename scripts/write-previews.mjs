@@ -631,6 +631,8 @@ const SETTLE = {
   // One electron after another 5 s into the preview, which starts with 600 dots and grows by
   // half in a second: some 9000 dots, the stripes there.
   electrons: 5000,
+  // The football that is a wave 3 s into the preview, which starts with 600 dots: some 2000, five stripes.
+  buckywave: 3000,
   // The crystal's pattern 13 s in: once round in twelve seconds, the film full, before the next one begins.
   bragg: 13000,
   // Current from a lemon 4 s into the preview: three lemons in a row, the red diode lit, an hour gone.
@@ -1979,6 +1981,32 @@ const SETTLE = {
   countatoms: 5000,
   // One in a hundred billion 1.5 s into the preview: the cube with its molecules, still smelled.
   faintsmell: 1500,
+  // The town's roof just gone all green, 3.2 s into a preview that begins brown.
+  patina: 3200,
+  // The thick glass just cracked.
+  crackedglass: 6200,
+  // The cold drop, squeezed outside and pulled inside, its tail nicked and the break halfway through it.
+  glasstear: 6700,
+  // The lump of window glass at 900 °C, 7 s into the preview: a minute gone, half as high as it was, its foot spread.
+  glassmaking: 7000,
+  // The slender wedge under its push, 2 s into the preview: the arrow from above and the two to the sides.
+  wedge: 2000,
+  // The high ball on its way down, 2.6 s after the throw: the runner's looks fanned out behind him, he nearly there.
+  outfielder: 1400,
+  // The ball 1.7 s into the preview, at half its pace: coming down on the ring, a hundred throws' paths about its own.
+  freethrow: 1700,
+  // Four and a half minutes in, 10 s into the preview: the ladle has been poured, water settles on the skin in the air.
+  sauna: 10000,
+  // An hour in, 10 s into the preview: both pots at 90 °C, the open one under steam, its hob at 386 W, the other at 59.
+  potlid: 10000,
+  // Sweden rising 5 s into the preview: about 5000 years ago, the hill well out of the sea, its old shore high up.
+  risingland: 5000,
+  // A whole year 6 s into the preview: weeks with none, weeks with three and four.
+  poissonrain: 6000,
+  // The first mail whole on the balance, sorted out: the preview begins there and rests 2.6 s.
+  spamfilter: 1000,
+  // Ten times as fast as life: 6.5 s in, the inner minute is over, the press has fallen, and the real minute is just over too.
+  oneminute: 6500,
   // The data at eight times those of 2012: the particle's bump stands far above the background's noise.
   databump: 5000,
   // The finger 1 s into the preview: the owner's own, most of its points found again.
@@ -2097,6 +2125,8 @@ const SETTLE = {
   stairclimb: 1500,
   // The steam's gram all given off and at rest, 2.4 s into a preview that begins near the end of the condensing.
   steamburn: 2400,
+  // The word whole, the pen still at its end: 4.7 s into a preview that starts past the first letter.
+  writingdoll: 4700,
   // The loaf near the end of its time, crusted and brown; the preview begins there.
   crust: 1500,
   // The honey 3 s into the preview, which starts with the coil already piled up.
@@ -2227,6 +2257,77 @@ const SETTLE = {
   earbones: 1600,
   // The bulb as it starts, before the wire heats up.
   lumens: 300,
+  // 14 kg, weighed with all four weights.
+  fourweights: 500,
+  // The nutcracker, still half open, the two forces to be compared.
+  levers: 700,
+  // The valve shut a moment ago, the piston at 43 per cent of its stroke: the dot on its way down the curve.
+  steamlocomotive: 310,
+  // Some letters typed, the last key and its lamp marked.
+  enigma: 3200,
+  // The juice at its sweetest, half-way through the loop of 8 s: the stem furthest out.
+  hydrometer: 4000,
+  // The load on its way to the wheel, 2 s into the preview: 28 cm behind the axle, the three arrows all to be seen.
+  wheelbarrow: 2000,
+  // The slat flung back a moment ago, at its loudest: five waves round it.
+  bullroarer: 1200,
+  // The preview begins with the whole corridor behind the two figures.
+  corridor: 300,
+  // The cracks are at the top, most pieces have six corners, and the preview holds the picture.
+  basaltcolumns: 14000,
+  // The preview begins with the bar lifted: the straight line and the one the eye expects, with the gap between them.
+  brokenline: 300,
+  // The preview's first meeting done: both photons drawn to their ends, their energy beside them.
+  antimatter: 4700,
+  // The first couple, A and B with an O hidden in each: children of all four groups; the next comes after three seconds.
+  bloodtype: 1000,
+  // The glider 3 s into the preview, two thirds of its way, between the paths of the plane without a clip and the one with too much.
+  paperplane: 3000,
+  // The twelfth of the twenty-one bends, each 0.6 s: the wire on its way, half of its life used up.
+  paperclip: 7000,
+  // The preview begins with the torn thread, its cloud drawn from the first moment.
+  inkthread: 1500,
+  // The five words of the start over the eight characters; the next word comes after a second.
+  password: 600,
+  dancingpair: 1700,
+  // The first net: ten of a hundred fish wear a mark; the next net comes after 1.8 seconds.
+  capturefish: 600,
+  // The fourth wood at its best place, a second after its search ended: both curves go up and down together.
+  treerings: 5000,
+  // After 20 turns: the howl at the loudspeaker's limit, its neighbours fallen behind, the sound two thirds of the way.
+  feedbackhowl: 6900,
+  // The large disc, 6 s into the preview: the wide, slow stream for half the power.
+  propeller: 6000,
+  // The child riding near the middle, 6.8 s into the preview: the walk inwards done, the roundabout at its fastest.
+  roundabout: 6800,
+  // The hall 8.5 s into the preview, which opens as all go over to half the pace: the beat is there, the dots stand together.
+  applause: 8500,
+  // The jumper off Bennu 2.6 s into the preview, at 200 times the pace: six radii up, the whole small world under him.
+  jumpoff: 2600,
+  // The bubble 5 s into the preview, 78 s old: a black cap, white under it, the last bands of colour near the plate.
+  bubblecolours: 5000,
+  // The Moon 6.4 s into its run of 18: still turning, its bulges ahead, the marked place left of the middle.
+  moonface: 6400,
+  // The first hit done, 1.55 s in: the neutron and the hydrogen nucleus on their two ways.
+  neutronbrake: 1550,
+  // The board 0.13 s after the strike, at a twentieth of its pace: high up, nose still raised, the front foot pressing.
+  ollie: 5600,
+  // The first collision done, 2.7 s in: head-on, the fragments out on all sides.
+  collider: 2700,
+  // The gymnast 2.6 s into the preview, at half his pace: just past the bottom, bending, his trail behind him.
+  giantswing: 2600,
+  // The plate 3.7 s into the preview: too slow by now, staggering widely, just before it slides off.
+  spinningplate: 3700,
+  // The motorbike 0.9 s after the lip, at a quarter of its pace: the throttle opened, the nose held up over the slope.
+  motojump: 3600,
+  // The ball 0.55 s after the hand, at a quarter of its pace: close to the falling apple, both strokes long.
+  fallingapple: 2200,
+  // The chain 1.2 s into the preview, which opens in the gap: only the first balls swing, all the equal ones below do.
+  silentchain: 1200,
+  // The two points right at the start, 300 nm apart: two spots that still touch.
+  microscopelimit: 300,
+  // The jumper 2.6 s into the preview: halfway down, stretched over his skis, the whole path and P, K and L in sight.
+  skijump: 2600,
   // The fire 0.8 s into the preview, which opens 2 m from it: the front at its hottest, the back cold.
   bonfire: 800,
   // The cyclone 3 s into the preview, which opens with its grains already whirling.
@@ -2241,41 +2342,324 @@ const SETTLE = {
   doorhandle: 2600,
   // Horse and cart 3 s into the preview: gathering speed, 1000, 750 and 392 N on the three bodies.
   horsecart: 3000,
+  // The crowd in a hurry a moment into the preview, which opens 8 s after it set off: wedged in a half-circle round the door.
+  exitcrowd: 300,
   // The box 1.9 s into the preview: it sticks to the belt, which has carried it along until the spring is well stretched.
   creakingdoor: 1900,
   // The kidney 4.4 s into the preview, a day over: 180 litres filtered, the pipe back hardly narrower than the pipe in.
   kidney: 4400,
   // The voice a third of a second into the preview: the mark halfway through the phrase, every piece where it fits.
   speedyvoice: 300,
+  // The light that never goes out 8.5 s into the preview: the year is over and its bars are full.
+  standbypower: 8500,
+  // The stick 0.8 s after the throw, on its way down: most of the mark's path drawn beside the ball's.
+  baton: 3200,
+  // The insect 1.15 s into the preview, at a twentieth of its pace: farthest out, the thread stretched by a fifth.
+  spidersilk: 1150,
+  // The slowest tone at half an hour a second, half a swing on: the globe squeezed at the quake, wide between.
+  ringingearth: 900,
+  // The car 3 s into the preview, at a tenth of its pace: the wedges in, the brake full on, 30 cm down.
+  liftsafety: 3000,
+  // Half a turn into the ride: the child and the grown-up out at the picture's sides, their chains leaning alike.
+  // Both jets in the picture 0.7 s into the preview, which starts eight seconds in: the lower one with its line behind it, the upper with none.
+  contrail: 700,
+  // The candle 9 s into the preview: three quarters of its fuel gone, a third of the rocket left, half of its 9.7 km/s reached.
+  rocketequation: 9000,
+  // The leaf stands open and the drum has turned most of its half.
+  revolvingdoor: 5000,
+  // Every colour tested and green, the one hit, tested again: 2 s after the start, for 2.5 s.
+  twentytests: 2800,
+  // The triangles, three seconds after the nails.
+  pegboard: 4500,
+  // Half pace: after 7 s the wave has run up from below the ramp to 0.3 m from its place, the surfer on its face.
+  riverwave: 7000,
+  // The thirteenth round and the notebook of twelve steps: the preview begins there.
+  rockpaper: 600,
+  // The pieces arrive after 2.5 s and rest for two: the hole is there, in its thick outline.
+  missingsquare: 3600,
+  // All 300 tosses done after 6.8 s: the middle under a franc, the average off at the top; the preview holds them for four seconds.
+  howmuchbet: 7800,
+  // Pulled tight after 2.4 s and held until 5: bent on the map, straight on the globe.
+  shortestflight: 3400,
+  // The shell nearly gone and the balloon nearly full, 6 s into the preview: some fifty-four hours in vinegar.
+  // The preview opens on the ruby and holds it for a moment before it turns towards the emerald.
+  ruby: 700,
+  vinegaregg: 6000,
+  // READ fifteen cycles on, just before the mask, at eight cycles a second: the letters and the word at their height.
+  wholewords: 1800,
+  // The preview's start: the person 25 cm down in the snow, the hare on top of it, the soles just beginning to grow.
+  snowshoe: 500,
+  // Folded up after 2.5 s, the book on it from 3.2 s; held for 3 s more.
+  corrugated: 4500,
+  // The force from outside near its height: the crack inside, the ring around the load pulled apart, just before the egg breaks.
+  eggstrength: 3000,
+  // Both lives over after 7 s, the shrew's dashed line above the whale's end; the preview holds them for three.
+  billionbeats: 7800,
+  // The hundred million years over after 8 s, the stairs at their top; the preview holds them for three.
+  impactodds: 8800,
+  // A second into the way from sand to gravel: the dots half open, the animal still lighter than its ground.
+  camouflage: 5000,
+  // The jet at its end after 3.8 s: the gas out as a cloud, the cork 1.2 cm away; the preview holds it for 2.5 s.
+  corkpop: 4600,
+  // The preview runs from the start: after 3 s the bubbles have gone once down the slope, the near view is full of them.
+  stoutbubbles: 3000,
+  // Shaken twice as fast as on the page, the ground is soup to the water table after 8.1 s, the house leaning, the shaft out; held for 3 s.
+  liquefaction: 8900,
+  // The preview opens with the water on its way down; 1.2 s on, two thirds of it stand in the box below.
+  pythagoras: 1200,
+  // The preview opens on the Earth with its metre and the cat, and stays there for 2.2 s.
+  ropeearth: 1000,
+  // The preview opens half-way through the hour; after 4 s five sixths of the Perseids are in the sky, all drawn on backwards to the radiant.
+  meteorradiant: 4000,
+  // The mountain 5.5 s into its growth: past the limit, the rock under it red, its flanks moving apart.
+  highestmountain: 5500,
+  // The preview opens on the 8 beside the 7, thirty-two small squares in the large one, for 2.5 s.
+  // Venus half a minute's third into her round: a wide crescent, the largest lit area just reached.
+  venusphases: 8200,
+  magnitude: 1000,
+  // The wheel at its end speed from the start, one turn in four seconds; the gas's long arrow beside the light's short one.
+  lightmill: 2500,
+  // The pulse two thirds of its way, at some 4700 km: the amplifiers behind it in colour.
+  glassfibre: 4300,
+  // The slider half-way back: some knobs held on the left, both rows spread on the right.
+  zipper: 3400,
+  // The lamp some 8 degrees to the right after a second: most of the light leaves at the front, its colours apart.
+  cutdiamond: 1000,
+  // Some seven rounds in, the pace is 1 + rounds/4 a second: the cells are even already, and the land is still shown as a map.
+  voronoi: 4000,
+  // The flower closed, with all eight petals.
+  spirograph: 4800,
+  // The knob at 3.5, 35 clicks of an eighth of a second from its start: the beat of four as four dots, the cloud of chaos beside it.
+  // The layer at 65 %, its water through and flowing after 6 s.
+  percolate: 7000,
+  perioddoubling: 4500,
+  // The first notes played, the next pins on their way.
+  musicbox: 2200,
+  // Ten seconds of growing floor, then three at rest: today, the whole pattern and the ship.
+  polereversal: 11500,
+  // The water boiling under its ice, half of it frozen: the preview runs 30 seconds of the model a second.
+  triplepoint: 7500,
+  // The petals white and stiff, the stem half frozen, the bubbles still rising: the preview runs six seconds of the dip a second.
+  liquidnitrogen: 2500,
+  // A week of warm days, 11 s into the preview: a few large crystals where there were many small ones.
+  icecream: 11000,
+  // The bent wire just lowered into the warm water, its layers still leaning: they stand up a moment later.
+  memorywire: 3000,
+  // The slit goes from the bluish green towards red in the preview; after 1.5 s it stands on green, and green is all that lands on the wall.
+  newtonprism: 1500,
+  // The fifteenth of three rounds a second: a letter's change has reached half of all bits.
+  hashing: 5000,
+  // The first word, bouba, under it the spiky shape and the round one.
+  boubakiki: 1500,
+  // The model's look 3.8 s into the preview, five times slower than life: the eye has landed, the first step runs.
+  eyejump: 3800,
+  // Some 23 minutes out of the oven, of the 97 the preview shows in 9 s: the ring of the hottest place half-way to the middle.
+  roast: 2200,
+  // The face upright, a second after its turn of four: the eyes and the mouth turned over in it.
+  upsidedownface: 6000,
+  // Some half a turn on: the middle pointer is well ahead of the even one, the last shaft’s is on it.
+  cardanjoint: 3000,
+  // Both discs over the middle of their way, side by side, the lower one turned by nearly two turns.
+  airhockeyspin: 4200,
+  chairoplane: 2700,
+  // The shot 0.9 s after it was fired, at a quarter of its pace: the crack is at the microphone, the gun's circle still on its way.
+  gunshot: 3600,
+  // Ten and a half minutes into the drive, of which the preview shows 50 s a second from the fifth on: the rover stands at the rock, which
+  // has just come on the screen, and the stop has set off.
+  delayedrover: 6800,
+  // The tilt just turned about, 1.3 s into the flight, which the preview shows at a quarter of its pace: front propellers strong, back weak.
+  drone: 5200,
+  // The first dead end of the hard puzzle, 3.9 s into the preview, which rests there for 1.6 s: a cell framed in red.
+  sudoku: 4700,
+  // Some four seconds into the burning: the wheel at its top speed, the rockets' trails closed to a ring.
+  firewheel: 2500,
+  // Seven seconds after the break: the front some 130 m out, the dip 98 m back in the lake.
+  dambreak: 7000,
+  // The ball down, right below the gripper, with its half parabola behind it: the fall takes 4.4 s of the preview, the rest 1.5.
+  movingtrain: 5000,
+  // The coin 3.5 s into its run, which the preview shows at half its pace: the wide bend behind it, curled up already.
+  leaningcoin: 7000,
+  // The two discs half-way through their rubbing, the bar with some of each.
+  spinup: 4500,
+  // The first sniff begun, which the preview shows at a quarter of its pace: the cheeks blow, air comes in through the nose.
+  didgeridoo: 6500,
+  // The loop open, after it has grown to its size.
+  trickroping: 12000,
+  // The mug caught, the nut in its spiral round the pencil: 0.45 s into the run, which the preview shows at a tenth of its pace.
+  loopingpendulum: 4500,
+  // The spool swung round to the left, its near cup open to the viewer.
+  diabolo: 3000,
+  // The station 25 minutes into its turn, nose down by 30°, gravity at its strongest and the gyros half folded.
+  spacegyros: 2500,
+  // An A0 after its fourth cut, A1 to A4 named: a cut takes 1.2 s, and the scissors wait for the first half of it.
+  papersize: 5100,
+  // The square's network at its rest, 120° at both crossings: the film gets there within 6 s and the preview holds it for 1.5 s.
+  shortestnet: 5000,
+  // The carpet three quarters laid, at half its pace: the roll small and fast.
+  carpet: 7600,
+  // The mirrors 4.6 s into the preview, back at some 135 nm: the lower one hangs without its props, the waves wide.
+  emptyforce: 4600,
+  // Some 1200 hops, 12 s into a preview that begins with the 600th: marked lead stands on both sides of the border.
+  atomhop: 12000,
+  // The preview begins nine seconds into its search: by now the fifth atom of oganesson has just arrived.
+  superheavy: 4700,
+  // The drop just off the jet's tip, the crater all but shut.
+  dropjet: 5600,
+  // Some 220 million years in, 8 s into a preview that begins with 60: the jar nearly as full as today's.
+  seasalt: 8000,
+  // Just after the touch at walking pace: both wagons in the picture, the buffers' bar filled.
+  shunting: 2600,
+  // The tone's numbers 2 s into the preview, five steps in: the switches at 249 of 255, the cone well out.
+  numbersound: 2100,
+  // The thread runs onto its reel, 6 s into the preview: three quarters pulled, a quarter of the acid chloride left.
+  nylonrope: 6000,
+  // The ship round the Moon and on its way back, both close-ups filled.
+  freereturn: 5200,
+  // The small ball near its highest point, above the roof.
+  stackedballs: 4300,
+  // The lively ball caught on its way back, its block falling; the dead ball hangs, its block stands.
+  deadball: 2500,
+  // The coupling risen, the seven gaps where the magic numbers are.
+  magicnuclei: 4500,
+  // Both tracks drawn to their ends: the preview begins with the photon at the metal and rests on the whole picture.
+  pairmaking: 3000,
+  // The fish just pulled up, its bladder twice the right size.
+  fishbladder: 900,
+  // One whole stroke after the start, which the preview shows at a quarter of its pace: the oars in the air, the boat at its fastest.
+  rowingboat: 7500,
+  // The first of the two pushes made, the load farthest behind its trolley.
+  craneload: 1200,
+  // The car has long stood, the train is two thirds of its way.
+  rollingtyre: 4000,
+  // Twelve names drawn, two of them by their own guests: the preview draws for 5 s and rests.
+  wrongpresent: 6500,
+  // The head stopped, the beak at its deepest: there the preview rests from 5.7 to 7.2 s.
+  woodpecker: 6400,
+  hairraiser: 7000,
+  // The squid 0.13 s into its first squeeze, at a quarter of its pace: the jet out, the ruler sliding past.
+  squidjet: 520,
+  // The string nobody plucks 5.6 s into the preview, whose loop of 6 s starts as the voice stops: 1.6 s into the next song.
+  pianoanswers: 5600,
+  shakerfeed: 3000,
+  // The wash 13 s into the preview: dry, the jugs and the bars at their fullest.
+  tumbledryer: 13000,
+  // The step at its end, the skin's warmth at its deepest: the preview's second round.
+  firewalk: 7500,
+  // The hoop on its way home, 1.7 s into the throw, which the preview shows at half its pace.
+  backspinhoop: 3400,
+  // The light weight on its fourth swing, the heavy one low: 3.35 s into the run, at half its pace.
+  swingingmasses: 6700,
+  // The balls 1.5 s on their way at a quarter of their pace, the map painted: six seconds into the preview.
+  magnetpendulum: 6000,
+  // The first turn done, the scanner two thirds through its second, in the other half of the room.
+  lidar: 6700,
+  // The ripples at their fullest, two shakes after the preview's start.
+  faradaywaves: 2000,
+  // The shaft held for 5 s, 8 s into the preview: all twelve volts drive the current, the winding near 87 °C.
+  stallcurrent: 8000,
+  // The push on its way up, 363 kN after 1.2 s: the pier cracked and still standing.
+  buttress: 1200,
+  // The person as quarks and electrons, 785 g on the scales: the last of the four stages.
+  protonmass: 8500,
+  // At half pace, 1.45 s after the take-off: head down on the pole as it straightens, the bar over him.
+  polevault: 3500,
+  // The wave at the front wall, its push at the greatest.
+  tanker: 1300,
+  // Just after the current's peak at 50 Hz, 4.4 s into the preview: the middle nearly empty, the drilled bar at 96 %.
+  hollowwire: 4400,
+  // Twenty fins 5.6 s into the preview: the plate at 58 °C, the air running through forty plates' worth of surface.
+  coolingfins: 5600,
+  // The first rider on his way back beside the three others.
+  slipstream: 4100,
+  // The middle ball half-way up, the large one at the top, the small one at the foot.
+  lavalamp: 1700,
+  // Number 30's picture whole, as it rests after 8 s of drawing.
+  eightrules: 8800,
+  // The torch has gone out at 77 %, the clock goes on: 60 % left after 4.4 s.
+  tiredbattery: 4400,
+  // The steel ball on ice at −7 °C 3.4 s into the preview: nearly at rest, 18 mm on, the one on glass long still.
+  slipperyice: 3400,
+  // Both batteries empty after 7 s: the winter's car stands at 276 km, the summer's at 450.
+  winterrange: 7600,
+  // The street full, 28 cars and their gaps, as it rests after 8 s of filling.
+  randomparking: 8800,
+  // The night 6 s into the preview, at three o'clock of ten: the windows lit, nine blocks down and the tenth on its way.
+  blocktower: 6000,
+  // The bird's syllable half sung, 2.5 s of slow motion: both lines on their way, the labia open.
+  birdduet: 2500,
+  // The third round: half the country is dark and four lines are above their limit.
+  blackout: 5500,
+  // The stalk with drops six tenths up, a drop at its tip nearly full.
+  chemgarden: 1500,
+  // The cloud 6.6 s into the preview: the first flash has just gone, and its bolt still stands.
+  cloudcharge: 6600,
+  // The ball 5 s into the preview: pushed for three, it turns on by itself.
+  granitefountain: 5000,
+  // The third film: the red ball leaves at an angle.
+  causality: 3800,
+  // The nut 3.5 s into the preview, which starts at the twelfth shake: some 14 shakes on, well past the middle, 60 grains below it.
+  brazilnut: 3500,
+  // Six hours into the preview's run, eleven after its start: 34 bacteria, all alight.
+  quorum: 6000,
+  // The twentieth generation or so, after 3.5 s: some thirty of a hundred are males, three of them fathers.
+  evensexes: 3500,
+  // Eight in the morning after 3.5 s: the sun up over the valley, the village still under 280 m of fog.
+  // The drop of methanol still fresh and green on the blue wing.
+  morpho: 2000,
+  valleyfog: 3500,
+  // The leaf 1.5 s into its autumn: still green, 76 of 100 green photons kept.
+  greenleaf: 1500,
+  // The climb is over after 5.5 seconds: five grown clouds on one flat base.
+  cloudform: 6000,
+  // The best put, high in its flight.
+  shotput: 1000,
+  // The wheel 3 s into the preview, at 8.5 turns a second: a third of the light is left, some of it on its way both out and back.
+  lightcogwheel: 3000,
+  // Ten in the evening, eight hours into the preview: sitting still, one bulb lit, most of the day filled.
+  candlepower: 8000,
+  // The middle of the swing, where RANDU's planes are seen from their edge.
+  badrandom: 6000,
 };
 /** JPEG at this quality: a card is 60–150 kB, under WhatsApp's limit for a
  *  large picture, which a PNG of the same card is not. */
 const QUALITY = 85;
 
-await withPreviewServer(PORTS.previews, process.argv.slice(2), async ({ cards, origin }) => {
-  await mkdir(OUT, { recursive: true });
-  const browser = await chromium.launch();
-  try {
-    const page = await browser.newPage({
-      viewport: { width: 1200, height: 630 },
-      colorScheme: "light",
-      reducedMotion: "no-preference",
-      locale: "de-CH",
-    });
-    page.on("pageerror", (error) => console.error(`  page error: ${error.message}`));
-    for (const card of cards) {
-      await page.goto(`${origin}/preview-card.html?card=${card}`);
-      await page.waitForFunction(() => document.documentElement.dataset.loaded === "true", null, {
-        timeout: 60_000,
+await withPreviewServer(
+  PORTS.previews,
+  process.argv.slice(2),
+  async ({ cards, origin }) => {
+    await mkdir(OUT, { recursive: true });
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 1200, height: 630 },
+        colorScheme: "light",
+        reducedMotion: "no-preference",
+        locale: "de-CH",
       });
-      await page.waitForTimeout(SETTLE[card] ?? SETTLE_DEFAULT);
-      await page.evaluate(() => window.holdStill());
-      await page.waitForFunction(() => document.documentElement.dataset.held === "true");
-      const file = path.join(OUT, `${card}.jpg`);
-      await page.screenshot({ path: file, type: "jpeg", quality: QUALITY });
-      console.log(`${card} → ${path.relative(process.cwd(), file)}`);
+      page.on("pageerror", (error) =>
+        console.error(`  page error: ${error.message}`),
+      );
+      for (const card of cards) {
+        await page.goto(`${origin}/preview-card.html?card=${card}`);
+        await page.waitForFunction(
+          () => document.documentElement.dataset.loaded === "true",
+          null,
+          {
+            timeout: 60_000,
+          },
+        );
+        await page.waitForTimeout(SETTLE[card] ?? SETTLE_DEFAULT);
+        await page.evaluate(() => window.holdStill());
+        await page.waitForFunction(
+          () => document.documentElement.dataset.held === "true",
+        );
+        const file = path.join(OUT, `${card}.jpg`);
+        await page.screenshot({ path: file, type: "jpeg", quality: QUALITY });
+        console.log(`${card} → ${path.relative(process.cwd(), file)}`);
+      }
+    } finally {
+      await browser.close();
     }
-  } finally {
-    await browser.close();
-  }
-});
+  },
+);

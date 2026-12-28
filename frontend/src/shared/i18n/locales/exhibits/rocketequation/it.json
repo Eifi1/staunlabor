@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "rocketequation": {
+      "at": {
+        "fuel": "Un razzo espelle gas caldo all’indietro e così acquista velocità. Il carburante per farlo lo porta con sé. Finché è a bordo, bisogna accelerare anche quello. Qui si chiama carburante tutto ciò che il motore consuma, compreso l’ossigeno di bordo.",
+        "candle": "Qui il razzo è disegnato come una candela che brucia dal basso. Ogni fetta è il carburante per un chilometro al secondo in più. In cima c’è ciò che arriva: carico utile, serbatoi e motori. Scelga una meta e lasci bruciare la candela."
+      },
+      "view_rocket": "Un razzo da 100 t come una candela: a sinistra la velocità a passi uguali, a destra il carburante per ciascuno",
+      "view_planet": "Massa al lancio per ogni tonnellata che arriva, secondo il raggio del mondo che il razzo lascia",
+      "scene": {
+        "speed": "km/s",
+        "left": "Arriva",
+        "fuel": "Carburante"
+      },
+      "chart": {
+        "up": "Massa al lancio per tonnellata che arriva (t)",
+        "along": "Raggio del mondo (Terra = 1)",
+        "limit": "resta il {{left}}%",
+        "earth": "Terra"
+      },
+      "play": {
+        "title": "Il razzo come una candela",
+        "hint": "Lo avvii e guardi come la velocità sale piano all’inizio e in fretta alla fine. Poi cambi la meta e i gas.",
+        "caption": "A sinistra la velocità a passi uguali, a destra il razzo; la sua altezza sta per la sua massa, la punta non conta. La fetta di carburante più in alto può valere meno di 1 km/s. Pallido è ciò che è consumato. In un razzo vero i serbatoi si svuotano all’interno.",
+        "speed": "Velocità desiderata",
+        "speed_hint": "I 9,7 km/s per l’orbita comprendono ciò che costano la gravità e l’aria lungo la via. Le altre tre mete sono velocità di fuga senza queste perdite.",
+        "exhaust": "Velocità dei gas",
+        "exhaust_hint": "Don Pettit (NASA) dà 3,0 km/s per i carburanti solidi, 3,1 km/s per il cherosene con ossigeno, 4,5 km/s per l’idrogeno con ossigeno e 8,3 km/s per un motore sperimentale con reattore nucleare.",
+        "goal": "Meta: andar via o entrare in orbita",
+        "launch": "Massa al lancio per tonnellata che arriva",
+        "more": "Più pesante per 1 km/s in più",
+        "half": "Dopo metà del carburante",
+        "jet": "Energia in ogni kg di gas",
+        "fastest": "Al massimo, se resta il 4%",
+        "widest": "Mondo più grande per cui basta (raggi terrestri)",
+        "goals": {
+          "moon": "dalla Luna",
+          "mars": "da Marte",
+          "orbit": "orbita",
+          "earth": "dalla Terra"
+        },
+        "status": {
+          "ready": "Delle 100 t al lancio, {{fuel}} t sono carburante. Per carico utile, serbatoi e motori restano {{left}} t.",
+          "ready_light": "Delle 100 t al lancio, {{fuel}} t sono carburante. Restano solo {{left}} t; sotto {{least}} t qui il razzo è considerato impossibile da costruire.",
+          "burning": "Carburante consumato: {{burnt}} t. Velocità raggiunta: {{speed}} su {{goal}} km/s.",
+          "done": "Sono raggiunti {{goal}} km/s. Delle 100 t restano {{left}} t: carico utile, serbatoi e motori.",
+          "done_light": "Si raggiungerebbero {{goal}} km/s, ma restano solo {{left}} t. Sotto {{least}} t qui il razzo è considerato impossibile da costruire."
+        }
+      },
+      "model": {
+        "intro": "Nello spazio vuoto non c’è nulla su cui fare presa. Il razzo si spinge sui propri gas: loro volano all’indietro, lui acquista velocità in avanti.",
+        "push": "Ogni pezzetto espulso dà al razzo un piccolo aumento di velocità. Più il razzo è già leggero, più l’aumento è grande. Il segno meno c’è perché la sua massa diminuisce.",
+        "equation": "Sommando tutti i pezzetti viene fuori l’equazione del razzo. Conta solo il rapporto tra le masse prima e dopo la combustione, non la grandezza del razzo né la durata.",
+        "power": "Letta al contrario, la velocità sta nell’esponente. Ogni km/s in più moltiplica la massa al lancio per lo stesso numero: con gas a 4,5 km/s, il 25% in più. È il carburante per il carburante.",
+        "energy": "Gas più veloci aiuterebbero molto. Ma nei motori chimici l’energia della combustione pone un limite. Secondo Don Pettit, per i razzi con equipaggio nessuna combustione dà più energia di quella dell’idrogeno con l’ossigeno.",
+        "jet": "Questa è l’energia di movimento di ogni chilogrammo di gas, vista dal razzo: 10,1 MJ a 4,5 km/s. Per gas veloci il doppio ne serve quattro volte tanta.",
+        "history": "L’equazione porta il nome di Konstantin Ciolkovskij, che la pubblicò nel 1903. William Moore l’aveva già abbozzata nel 1810. Robert Goddard nel 1912 e Hermann Oberth nel 1920 arrivarono allo stesso risultato, ciascuno per conto proprio."
+      },
+      "computed": {
+        "intro": "Qui il razzo pesa sempre 100 t al lancio, così una tonnellata è proprio l’uno per cento. Tutto è calcolato direttamente dall’equazione, senza passi di tempo.",
+        "share": "Questa è la parte della massa al lancio che è carburante.",
+        "burn": "Così veloce è il razzo quando solo una parte del carburante è consumata. Nell’animazione scorre in modo uniforme e finisce in 12 secondi; un razzo vero impiega minuti.",
+        "left_out": "Sono tralasciate la gravità e l’aria lungo la via, tranne nei 9,7 km/s per l’orbita. Il razzo è in un solo pezzo e non sgancia serbatoi vuoti. I suoi gas hanno sempre la stessa velocità, e non si controlla se il motore riesce a sollevarlo da terra."
+      },
+      "sweet": {
+        "answer": "Perché la maggior parte del carburante serve ad accelerare altro carburante. Con gas a 4,5 km/s, il primo km/s verso l’orbita costa 19,9 t su 100 t. Il nono costa solo 3,4 t, perché allora il razzo è già leggero. La prima metà del carburante dà solo 2,6 km/s, la seconda 7,1 km/s.",
+        "real": "I razzi veri sono simili. Secondo Don Pettit, il Saturn V sulla rampa era carburante per l’85%, il Soyuz lo è per il 91%. Una lattina è bibita per il 94%. Del Saturn V arrivò in orbita come carico utile circa il 4% della massa al lancio.",
+        "planet": "Su una Terra più grande sarebbe più difficile. A pari densità la velocità di fuga cresce con il raggio, e la massa al lancio cresce con essa nell’esponente. Pettit suppone che si possa costruire al massimo il 96% di carburante, come nel serbatoio esterno dello Space Shuttle. Un razzo in un solo pezzo con gas a 4,5 km/s arriverebbe allora al massimo a 14,5 km/s. In questo modello basta per un mondo con 1,3 volte il raggio della Terra, senza carico utile e senza perdite.",
+        "caption": "Tanto deve pesare il razzo al lancio perché arrivi una tonnellata, con i gas scelti sopra. Oltre la linea tratteggiata resterebbe meno del 4%. Il punto arancione è il mondo più grande che può ancora lasciare per sempre. Un punto che non sta nell’immagine manca.",
+        "widest": "Il raggio più grande da cui un razzo così se ne va per sempre, rispetto alla Terra.",
+        "others": "Non è un limite per ogni razzo: con stadi che sganciano i serbatoi vuoti si va più lontano. Lo stesso Pettit mette il limite a una Terra più grande della metà, ma non dice con quale densità; questa pagina non arriva al suo numero. Michael Hippke ritiene pensabili i razzi chimici fino a circa dieci masse terrestri, ma sarebbero enormi.",
+        "links": "Sganciare serbatoi vuoti, saltare via da un piccolo mondo, e un razzo di acqua e aria:"
+      },
+      "symbols": {
+        "v": "la velocità che il razzo acquista",
+        "u": "la velocità dei gas, vista dal razzo",
+        "m": "la massa del razzo in quell’istante",
+        "dv": "il piccolo aumento di velocità",
+        "dm": "la piccola variazione della massa, negativa durante la combustione",
+        "m0": "la massa al lancio, con il carburante",
+        "m1": "la massa alla fine: carico utile, serbatoi e motori",
+        "q": "l’energia di movimento in ogni chilogrammo di gas",
+        "phi": "la parte della massa al lancio che è carburante",
+        "vs": "la velocità quando è consumata la parte s del carburante",
+        "s": "la parte consumata del carburante, da 0 a 1",
+        "R": "il raggio del mondo più grande",
+        "RE": "il raggio della Terra, 6371",
+        "vE": "la velocità di fuga della Terra, 11,186"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocketequation": {
+          "orbit": {
+            "title": "In orbita: 88,4% di carburante",
+            "setting": "9,7 km/s con gas a 4,5 km/s.",
+            "reads": "Il carburante su 100 t.",
+            "why": "Controlla l’equazione del razzo su un esempio di Wikipedia, arrotondato al decimo."
+          },
+          "stage": {
+            "title": "Un primo stadio: 67,1% di carburante",
+            "setting": "5,0 km/s con gas a 4,5 km/s.",
+            "reads": "Il carburante su 100 t.",
+            "why": "Controlla una seconda velocità. Wikipedia calcola così il primo di due stadi."
+          },
+          "hydrogen": {
+            "title": "Il razzo a idrogeno di Pettit: 83% di carburante",
+            "setting": "8,0 km/s con gas a 4,5 km/s.",
+            "reads": "Il carburante su 100 t.",
+            "why": "Confronta con la tabella di un astronauta della NASA. Lui arrotonda all’intero, la pagina ha 83,1."
+          },
+          "away": {
+            "title": "Via dalla Terra: circa 26 t per tonnellata",
+            "setting": "11,2 km/s con gas a 3,43 km/s.",
+            "reads": "La massa al lancio per ogni tonnellata che arriva.",
+            "why": "Confronta con un articolo di Michael Hippke. Lui arrotonda, la pagina ha 26,1."
+          },
+          "half": {
+            "title": "Dopo metà del carburante: 2,63 km/s",
+            "setting": "9,7 km/s con gas a 4,5 km/s.",
+            "reads": "La velocità quando metà del carburante è consumata.",
+            "why": "Controlla il logaritmo senza usarlo: sommando molte piccole spinte.",
+            "step": "Metà del carburante, 44,2 t, è espulsa in 20 000 pezzi uguali. Ognuno dà 4,5 km/s per la sua parte della massa ancora presente. La somma è 2,63 km/s."
+          },
+          "widest": {
+            "title": "Il mondo più grande: 1,29 raggi terrestri",
+            "setting": "Gas a 4,5 km/s; resta il 4% della massa al lancio.",
+            "reads": "Il raggio rispetto alla Terra, a pari densità.",
+            "why": "Controlla il limite nel grafico.",
+            "step": "Di 100 t restano 4 t, un rapporto di 25. Ciò dà al massimo 4,5 · ln 25 = 14,48 km/s. La velocità di fuga cresce con il raggio, quindi 14,48 / 11,186 = 1,29."
+          }
+        }
+      },
+      "symbols": {
+        "rocketequation_v": "la velocità che il razzo acquista",
+        "rocketequation_u": "la velocità dei gas, vista dal razzo",
+        "rocketequation_m0": "la massa al lancio, con il carburante",
+        "rocketequation_m1": "la massa alla fine: carico utile, serbatoi e motori",
+        "rocketequation_phi": "la parte della massa al lancio che è carburante",
+        "rocketequation_R": "il raggio del mondo più grande",
+        "rocketequation_RE": "il raggio della Terra, 6371",
+        "rocketequation_vE": "la velocità di fuga della Terra, 11,186",
+        "rocketequation_vh": "la velocità dopo metà del carburante"
+      }
+    }
+  }
+}

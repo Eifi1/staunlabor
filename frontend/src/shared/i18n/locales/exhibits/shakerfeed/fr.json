@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "shakerfeed": {
+      "at": {
+        "bowl": "Un bol rempli de vis tremble cinquante fois par seconde, de moins d’un cinquième de millimètre de chaque côté. Une piste monte en spirale le long de sa paroi, et les vis y grimpent jusqu’à sortir du bol. Aucun tapis ne les porte, rien ne pousse par derrière.",
+        "act": "De tels bols alimentent des machines d’assemblage en petites pièces. Ici, vous réglez dans quelle direction, de combien et à quel rythme le bol tremble, et la pente de la piste. La loupe montre la même chose cent fois plus lentement et cent fois plus grande."
+      },
+      "view_bowl": "Un bol sans paroi : des vis avancent sur une piste en spirale",
+      "view_lens": "Un morceau de piste à la loupe : des pièces sur la piste en pente qui oscille",
+      "view_shake": "Vitesse de la piste et de la pièce pendant une oscillation",
+      "view_direction": "Vitesse de la pièce selon la direction des secousses",
+      "scene": {
+        "slope": "Pente",
+        "press": "Appui"
+      },
+      "kinds": {
+        "back": "entraînée",
+        "forward": "freinée",
+        "flight": "en vol",
+        "rest": "adhère"
+      },
+      "chart": {
+        "speed": "Vitesse le long de la piste (mm/s)",
+        "time": "une oscillation",
+        "part": "Pièce",
+        "track": "Piste (en tirets)",
+        "climb": "Vitesse de la pièce (mm/s)",
+        "up": "vers le haut",
+        "down": "vers le bas",
+        "direction": "Direction des secousses par rapport à la piste",
+        "caption": "Une oscillation, telle qu’elle se répète sans cesse. Tant que la pièce est plus lente que la piste, le frottement l’entraîne ; tant qu’elle est plus rapide, il la freine. Le trait vertical est l’instant de la loupe."
+      },
+      "play": {
+        "title": "Le bol et la loupe",
+        "hint": "Les boutons choisissent une façon de secouer, les curseurs la modifient. En haut, les vis vont à leur vraie vitesse ; la loupe va cent fois plus lentement.",
+        "caption": "Le bol est dessiné sans sa paroi et à vitesse réelle. Le tremblement lui-même est trop petit pour être vu ici.",
+        "lens_caption": "Cent fois plus grand et cent fois plus lent ; seules les pièces ne sont pas à la même échelle. La piste oscille le long de la ligne en tirets. Plus la flèche est longue, plus la pièce appuie sur la piste ; en haut, l’appui est donné en multiples de son poids.",
+        "shakes": {
+          "slide": "Glisser",
+          "hop": "Sauter",
+          "along": "Secouer dans l’axe"
+        },
+        "shake_deg": "Direction des secousses",
+        "shake_deg_hint": "mesurée par rapport à la piste : 0° est exactement dans son axe",
+        "swing_mm": "Amplitude",
+        "swing_mm_hint": "de chaque côté. Le curseur s’arrête là où un saut durerait plus d’une oscillation",
+        "rate_hz": "Oscillations par seconde",
+        "rate_hz_hint": "beaucoup d’appareils en Europe tournent à 50 Hz, les petits aussi à 100 Hz",
+        "slope_deg": "Pente de la piste",
+        "slope_deg_hint": "sans secousses, toute pièce tient sur chacune de ces pistes",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "entre la pièce et la piste ; 0,4 est supposé",
+        "speed": "Vitesse vers le haut",
+        "way": "Trajet par oscillation",
+        "throw": "Nombre de projection (au-dessus de 1, la pièce décolle)",
+        "push": "Plus forte accélération de la piste",
+        "flight": "Part du temps en l’air",
+        "hop": "Saut le plus haut",
+        "least": "Amplitude à partir de laquelle elle glisse vers l’avant",
+        "status": {
+          "still": "La pièce adhère : les secousses sont trop faibles pour la déplacer.",
+          "nowhere": "La pièce glisse d’avant en arrière et reste sur place.",
+          "down": "La pièce glisse vers le bas, {{speed}} mm par seconde.",
+          "slide": "La pièce glisse vers le haut, {{speed}} mm par seconde, sans jamais décoller.",
+          "slide_level": "La pièce glisse vers l’avant sur la piste horizontale, {{speed}} mm par seconde, sans jamais décoller.",
+          "hop": "La pièce monte en sautillant, {{speed}} mm par seconde.",
+          "hop_level": "La pièce avance en sautillant sur la piste horizontale, {{speed}} mm par seconde."
+        },
+        "climb": {
+          "none": "Ainsi secouée, elle ne monterait sur aucune piste.",
+          "to": "Ainsi secouée, elle grimpe des pentes jusqu’à {{deg}}°.",
+          "all": "Ainsi secouée, elle grimpe même la piste la plus raide ici, à 8°."
+        }
+      },
+      "model": {
+        "intro": "Le modèle suit Sloot et Kruyt (1996) : une seule pièce, réduite à un point, sur une piste en pente. La piste oscille de r de chaque côté, le long d’une ligne plus raide qu’elle de l’angle β. Le frottement retient ou entraîne la pièce avec au plus μ fois la force avec laquelle elle appuie sur la piste.",
+        "press": "En bas, la piste est accélérée vers le haut et la pièce appuie plus fort sur elle. En haut, la piste se dérobe sous elle et la pièce appuie moins.",
+        "throw": "Le nombre de projection compare la plus forte accélération perpendiculaire à la piste à la pesanteur. Au-dessus de 1, la pièce décolle une fois par oscillation.",
+        "numbers": "Au départ, Γ = 0,91. La pièce reste sur la piste, mais elle appuie tantôt avec 1,9 fois son poids, tantôt avec moins d’un dixième. Avec une amplitude de 0,5 mm, Γ = 2,5 et la pièce est en l’air 86 % du temps.",
+        "starts": "À partir de l’amplitude r₊, la pièce glisse vers l’avant par rapport à la piste, à partir de r₋ vers l’arrière. La seconde formule vaut tant que μ tan β est inférieur à 1 ; sinon, elle ne glisse jamais vers l’arrière tant qu’elle est posée.",
+        "gentle": "Si r₊ vient avant r₋, même les secousses les plus faibles capables de déplacer quelque chose font monter la pièce. Il faut les deux, du frottement et une direction en biais : avec β = 0, cela ne marche jamais.",
+        "limit": "Pour le frottement et la direction du départ, cela vaut jusqu’à une pente de 5,3°. Secouée plus fort, comme au départ, la pièce monte dans le modèle jusqu’à 7,3°.",
+        "rate": "À accélération égale, des secousses lentes et amples sont plus rapides : 0,1 mm à 50 Hz donnent 5,7 mm/s, 0,4 mm à 25 Hz le double.",
+        "trials": "Sloot et Kruyt ont aussi mesuré. Un bloc de bois seul, qui ne décollait pas, avançait aussi vite que le dit la théorie, à 20 % près. Pour des grains, elle convenait assez bien tant qu’ils ne décollaient pas, et de nouveau autour de Γ = 2,5, mais là seulement en descente ; en montée, elle s’écartait davantage. Entre 1,5 et 2, elle était loin du compte. Autour de 2, un petit rebond dans le calcul aidait déjà ; cette page le laisse de côté.",
+        "to_washboard": "Ici aussi, le haut et le bas deviennent quelque chose qui voyage :",
+        "to_spindryer": "Des secousses que personne n’a demandées :"
+      },
+      "computed": {
+        "system": "Voici comment change la vitesse de la pièce par rapport à la piste : par l’oscillation de la piste, la pesanteur et le frottement R, qui s’oppose toujours au glissement. Quand la pièce repose sur la piste, R vaut juste ce qu’il faut pour adhérer.",
+        "phases": "Tant que la pièce adhère, glisse ou vole, son mouvement est une formule toute faite. Il reste à chercher quand chaque phase finit, en divisant sans cesse par deux. À l’atterrissage, la pièce ne rebondit pas, et le choc la freine avec le même coefficient de frottement.",
+        "steady": "D’une oscillation à la suivante, il ne reste qu’un nombre : la vitesse par rapport à la piste. Les oscillations s’enchaînent jusqu’à ce que ce nombre se répète. C’est ce régime établi que montre la page.",
+        "left_out": "Laissés de côté : qu’une vis bascule, roule, tourne et rebondit, que l’adhérence tient un peu mieux que le glissement, l’air, les voisines sur la piste, la courbure de la piste et les ressorts qui laissent osciller le bol."
+      },
+      "sweet": {
+        "answer": "Parce que le même frottement tire vers l’avant plus fort qu’il ne freine. Tant que la piste est plus rapide que la pièce, elle l’entraîne ; pendant ce temps, au réglage de départ, la pièce appuie en moyenne avec 1,26 fois son poids. Quand la pièce devance la piste, celle-ci la freine, mais la pièce n’appuie alors en moyenne qu’avec 0,79 fois son poids. C’est le biais qui fait la différence : quand la piste est accélérée vers l’avant, elle l’est aussi vers le haut et se presse contre la pièce. Quand elle est accélérée vers l’arrière, elle l’est aussi vers le bas, et la pression diminue.",
+        "along": "Secouée exactement dans l’axe de la piste, la pièce appuie toujours autant, et l’entraînement et le freinage se compensent. La pesanteur décide alors : la pièce glisse vers le bas à 10,8 mm/s, sur une piste où, sans secousses, elle resterait en place.",
+        "caption": "Les secousses du départ sur une piste de 3° de pente, dans différentes directions ; le point est le départ. En dessous d’environ 13°, la pièce descend ; c’est à 49° qu’elle monte le plus vite dans ce modèle, à 24 mm/s.",
+        "hops": "Pour cela, la pièce n’a pas besoin de sauter. Mais si elle décolle, elle va plus vite : avec une amplitude de 0,5 mm, elle fait 127 mm/s dans le modèle, car elle continue en l’air pendant que la piste revient en arrière sous elle."
+      },
+      "symbols": {
+        "N": "force avec laquelle la pièce appuie sur la piste",
+        "m": "masse de la pièce",
+        "g": "accélération de la pesanteur",
+        "alpha": "pente de la piste",
+        "beta": "direction des secousses par rapport à la piste",
+        "r": "amplitude de chaque côté",
+        "omega": "pulsation, 2π fois les oscillations par seconde",
+        "t": "temps",
+        "mu": "coefficient de frottement",
+        "Gamma": "nombre de projection",
+        "rplus": "amplitude à partir de laquelle la pièce glisse vers l’avant",
+        "rminus": "amplitude à partir de laquelle elle glisse vers l’arrière",
+        "x": "trajet de la pièce par rapport à la piste",
+        "R": "force de frottement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shakerfeed": {
+          "climbs": {
+            "title": "Monter en sautant : 0,498",
+            "setting": "Pente de 1 sur 20, direction avec tan β = 0,25, coefficient de frottement 0,23, nombre de projection 2 ; ici à 100 Hz.",
+            "reads": "Sloot et Kruyt, tableau 1 : en moyenne, la pièce va 0,498 fois aussi vite que la piste à son instant le plus rapide.",
+            "why": "Vérifie ensemble le vol, l’atterrissage et le glissement avec le calcul de la source. C’est sa théorie, pas une mesure."
+          },
+          "slips": {
+            "title": "Vers le bas malgré les secousses : −0,065",
+            "setting": "La même piste, nombre de projection 1,5.",
+            "reads": "Sloot et Kruyt, tableau 1 : la valeur est négative, −0,065 ; la pièce glisse en arrière.",
+            "why": "Vérifie que la page trouve aussi le bon sens : secouée un peu moins fort, la pièce descend sur la même piste."
+          },
+          "level": {
+            "title": "Sur piste horizontale : 0,210",
+            "setting": "Pas de pente, le reste comme avant, nombre de projection 1,5.",
+            "reads": "Sloot et Kruyt, tableau 1 : 0,210. Pour un bloc de bois qui ne décollait pas, leur théorie était juste à 20 % près.",
+            "why": "Vérifie la vitesse sans pente. La page obtient 0,209."
+          },
+          "half": {
+            "title": "Une demi-oscillation en l’air",
+            "setting": "Piste horizontale, 30°, 50 Hz, amplitude de 0,272 mm ; cela donne un nombre de projection de 1,37.",
+            "reads": "Sloot et Kruyt, équation 15 : quel nombre de projection correspond à un vol de n oscillations. Pour n = ½, il vaut 1,3685.",
+            "why": "Vérifie quand la pièce décolle et quand elle atterrit."
+          },
+          "sideways": {
+            "title": "Secouée dans l’axe : vers le bas",
+            "setting": "Pente de 3°, direction 0°, 100 Hz, amplitude de 0,5 mm, coefficient de frottement 0,3.",
+            "reads": "Sloot et Kruyt, équation 21 : pour des secousses très fortes exactement dans l’axe de la piste, la vitesse ne dépend que de la pente et du frottement.",
+            "why": "Vérifie le glissement dans les deux sens. La formule vaut pour des secousses infiniment fortes, ici elles sont de 20 g ; un écart d’un millième est donc admis."
+          },
+          "least": {
+            "title": "À partir d’ici, elle glisse vers l’avant : 0,042 mm",
+            "setting": "Le départ de la page : pente de 3°, direction 30°, 50 Hz, coefficient de frottement 0,4.",
+            "reads": "Sloot et Kruyt, équations 7 et 8 : le glissement peut commencer quand la piste et la pièce ont la même accélération.",
+            "why": "Vérifie à partir de quelle amplitude la pièce avance tout court.",
+            "step": "Elle glisse le plus facilement quand la piste est le plus accélérée, donc pour sin ωt = 1. Mis dans l’équation 8 et résolu en r, cela donne la formule ; avec les valeurs du départ, on trouve 0,0421 mm."
+          }
+        }
+      },
+      "symbols": {
+        "shakerfeed_eta": "vitesse de la pièce, rapportée à la plus grande de la piste",
+        "shakerfeed_v": "vitesse moyenne de la pièce",
+        "shakerfeed_omega": "pulsation",
+        "shakerfeed_r": "amplitude de chaque côté",
+        "shakerfeed_beta": "direction des secousses par rapport à la piste",
+        "shakerfeed_alpha": "pente de la piste",
+        "shakerfeed_mu": "coefficient de frottement",
+        "shakerfeed_g": "accélération de la pesanteur",
+        "shakerfeed_Gamma": "nombre de projection",
+        "shakerfeed_n": "durée du vol en oscillations",
+        "shakerfeed_q": "grandeur auxiliaire",
+        "shakerfeed_rplus": "amplitude à partir de laquelle la pièce glisse vers l’avant"
+      }
+    }
+  }
+}

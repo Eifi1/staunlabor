@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "trickroping": {
+      "at": {
+        "rope": "A rope runs through a small eye at one of its ends and so makes a loop. Trick ropers call the eye the honda, and the piece from there up to the hand the spoke.",
+        "spin": "The hand draws a small circle. If it turns fast enough, the loop hovers below it, round and almost level. If it turns too slowly, the loop falls shut."
+      },
+      "view_scene": "The lasso from above at a slant: at the top the hand on its small circle, from it the spoke down to the eye, below it the spinning loop",
+      "view_map": "How much of the rope is in the loop, over the speed of the hand",
+      "view_pull": "The pull in the spinning loop and the pull the spoke needs, over the size of the loop",
+      "scene": {
+        "hand": "Hand"
+      },
+      "chart": {
+        "share": "Rope in the loop (%)",
+        "speed": "turns per second",
+        "grows": "grows",
+        "shuts": "falls shut",
+        "pull": "Pull (N)",
+        "spin": "how hard the spinning pulls",
+        "carry": "how much the load needs",
+        "caption": "The dot is the loop now. On the solid line it stays, in the coloured field it grows towards it. Below the dashed line and to the left of the field it falls shut."
+      },
+      "play": {
+        "title": "Spinning the lasso",
+        "hint": "“Spin” begins with the loop you have set. The speed of the hand can be changed while the lasso is turning.",
+        "begin": "Spin",
+        "caption": "The dark dot at the top is the hand, the coloured one on the spoke the eye; the mark opposite shows the rope turning. The hand is a quarter turn ahead of the eye. Where the loop hangs lower than the picture reaches, the spoke has a gap.",
+        "per_second": "/s",
+        "starts": {
+          "large": "Large loop (75 %)",
+          "small": "Small loop (45 %)"
+        },
+        "hand_hz": "Speed of the hand",
+        "hand_hz_hint": "turns per second",
+        "start_share": "Rope in the loop at the start",
+        "start_share_hint": "the rest is the spoke",
+        "rope_m": "Length of the rope",
+        "rope_m_hint": "loop and spoke together",
+        "gram_per_m": "Weight of the rope",
+        "gram_per_m_hint": "changes only how hard it pulls on the hand",
+        "least": "Slowest speed for this rope",
+        "open": "It stays open with",
+        "edge": "It falls shut below",
+        "angle": "Spoke slants by",
+        "spin_n": "Pull from the spinning",
+        "carry_n": "Pull the load needs",
+        "rope_speed": "Speed of the rope",
+        "status": {
+          "ready": "{{share}} % of the rope is in the loop. The hand is not turning yet.",
+          "grows": "The spinning pulls harder than the load needs: the loop grows, with {{share}} % of the rope in it.",
+          "shrinks": "The load needs more pull than the spinning gives: the loop gets smaller, with {{share}} % of the rope in it.",
+          "open": "The loop stands open: {{share}} % of the rope, {{across}} m across, the spoke slanting by {{angle}}°.",
+          "shut_slow": "Fallen shut: the hand turns too slowly. This rope needs at least {{least}} turns per second.",
+          "shut_small": "Fallen shut: the loop was too small. At this speed more than {{edge}} % of the rope has to be in it."
+        }
+      },
+      "model": {
+        "intro": "In the model the loop is a level circle, and the hand is exactly above its middle. The rope slides through the eye without friction. This is how Chris Tully and Kirk McDonald of Princeton University work it out.",
+        "spin": "Every piece of the spinning loop wants to go straight on and is forced onto the circle by the rope. That takes this pull in the rope.",
+        "carry": "The same pull acts in the spoke. Its upward part carries the loop and the eye.",
+        "size": "Together they give the size of a loop that stays open.",
+        "mass": "The weight of the rope cancels out: a heavy rope makes the same loop as a light one, it only pulls harder on the hand.",
+        "rope": "The whole rope is in the loop’s circumference and in the spoke. So size and slant follow from the speed of the hand.",
+        "least": "The hand has to turn at least this many times per second. The 8.0 is the smallest value the calculation gives over all slants of the spoke.",
+        "numbers": "For 4.6 m of rope that is 1.86 turns per second; for 8 m, 1.41 is enough. At 2 turns per second the loop made from 4.6 m of rope stays open with 81 % of the rope: 1.19 m across, the spoke slanting by 43°. At 2.5 it is 85 % and 63°.",
+        "tilt": "It does not lie quite level. For a spoke slanting by 45°, Tully and McDonald work out a tilt of about 7°.",
+        "hand": "The hand’s small circle is not in the model. In reality it drives the loop, because the air slows it down: the hand goes a quarter turn ahead of the eye and so pulls it along. Carey Bunks describes this quarter turn in his book on the lasso.",
+        "dent": "A dent in the spinning loop runs back along the rope exactly as fast as the rope turns. Seen from outside it stands still, as on a running chain:"
+      },
+      "computed": {
+        "balance": "Where the loop stays open and where it tips over, the computer finds by halving: it closes in on the size at which the two pulls are equal.",
+        "way": "In between, the loop grows or shrinks. The direction comes from the difference between the two pulls. How fast it goes is assumed: τ is 0.5 s.",
+        "steps": "The computer solves this equation in steps of at most 5 ms, by Runge and Kutta’s method. A loop with less than 10 % of the rope counts as shut.",
+        "left_out": "Left out are: the air, and with it the drive from the hand; the friction in the eye, which can hold a loop even away from the balance; the weight of the spoke; the stiffness of the rope, and that it twists. The eye is just heavy enough for the loop to stay round. The floor is missing too: a loop on a long spoke would in reality soon lie on it."
+      },
+      "sweet": {
+        "answer": "The spinning holds it open. Every piece of the loop pushes outwards and tightens the rope. The weight works against that: it pulls rope through the eye into the spoke, and so pulls the loop shut.",
+        "twice": "Both grow with the size of the loop, but not equally. At 2 turns per second and with 4.6 m of rope the two pulls are equal twice:",
+        "caption": "The pull over the size of the loop. Below 56 % of the rope the load wins, and the loop falls shut. Between 56 % and 81 % the spinning wins, and it grows. At 81 % it stays, because beyond that the spoke is so flat that it hardly carries the load any more.",
+        "large": "So in the model it is better to begin large than small. If the hand turns more slowly, the two points move together. At 1.86 turns per second they meet, with 72 % of the rope in the loop. Slower still, no loop holds.",
+        "ropers": "Trick ropers know similar numbers: a rope of about 4.6 m, the spoke slanting by about 45° and as long as a quarter to a fifth of the circumference. The physicist Pierre-Thomas Brun, who studied the lasso with a more exact model and a robot, advises about two turns per second and 70 to 75 % of the rope in the loop. These are rules of thumb; the comparison should not be taken to the last per cent.",
+        "whirl": "A string without a loop flies out too when it is turned, but only in certain shapes:"
+      },
+      "symbols": {
+        "T": "pull in the rope",
+        "mu": "mass of the rope per metre",
+        "omega": "angular velocity of the loop",
+        "r": "radius of the loop",
+        "theta": "angle of the spoke to the vertical",
+        "g": "acceleration of gravity",
+        "S": "length of the whole rope",
+        "n0": "lowest number of turns of the hand per second",
+        "q": "share of the rope that is in the loop",
+        "t": "time",
+        "tau": "assumed time that sets the pace of the change",
+        "T1": "pull from the spinning",
+        "T2": "pull the load needs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trickroping": {
+          "radius": {
+            "title": "Spoke slanting by 45°: radius 0.614 m",
+            "setting": "4.73 m of rope, 2 turns per second.",
+            "reads": "Tully and McDonald: the size of the loop depends on the angular velocity and the angle of the spoke, by their equation (4).",
+            "why": "Checks the size of the open loop against the formula. The rope’s length is chosen so that the spoke slants by 45°."
+          },
+          "pull": {
+            "title": "Pull in the rope: 3.57 N",
+            "setting": "4.73 m of rope with 60 g per metre, 2 turns per second.",
+            "reads": "Tully and McDonald: the pull in the loop is the mass per metre times the square of the rope’s speed, and in the spoke it is just as large.",
+            "why": "Checks the pull the spoke needs for the load against the pull from the spinning."
+          },
+          "tilt": {
+            "title": "Almost level: a tilt of about 7°",
+            "setting": "4.73 m of rope, 2 turns per second, the spoke slanting by 45°.",
+            "reads": "Tully and McDonald give about 7° as their example for 45°.",
+            "why": "Checks the tilt of the loop against the source’s example. The source rounds to whole degrees, hence the tolerance of half a degree."
+          },
+          "spoke": {
+            "title": "The spoke: a quarter to a fifth of the circumference",
+            "setting": "4.6 m of rope, 2 turns per second.",
+            "reads": "Bunks: a beginner’s lasso is about 4.6 m long, and the spoke measures between a quarter and a fifth of the loop’s circumference. Brun: about two turns per second.",
+            "why": "Checks the ratio of spoke and loop against a trick roper’s rule of thumb. The tolerance reaches from a fifth to a quarter."
+          },
+          "share": {
+            "title": "70 to 75 % of the rope in the loop",
+            "setting": "4.6 m of rope, 1.9 turns per second, just above the slowest speed; 75 % of the rope in the loop at the start.",
+            "reads": "Live Science on the work of Brun, Audoly and Ribe: the ideal lasso has a large loop with 70 to 75 % of the whole length of the rope.",
+            "why": "Compares the share at the slowest speed with the researchers’ advice. They use a more exact model, and their advice is not expressly for the slowest speed; the tolerance reaches from 70 to 75 %."
+          },
+          "slowest": {
+            "title": "Slowest speed: 1.86 turns per second",
+            "setting": "4.6 m of rope.",
+            "reads": "Tully and McDonald give the loop’s radius for every angle of the spoke; Bunks gives 4.6 m for a lasso.",
+            "why": "Checks the lowest speed at which a loop stays open.",
+            "step": "Circumference and spoke together make the whole rope. With equation (4) for the radius, every angle asks for a speed of its own. The smallest among 10,000 angles between 20° and 30° lies at about 25°."
+          }
+        }
+      },
+      "symbols": {
+        "trickroping_T": "pull in the rope",
+        "trickroping_mu": "mass of the rope per metre",
+        "trickroping_omega": "angular velocity of the loop",
+        "trickroping_r": "radius of the loop",
+        "trickroping_theta": "angle of the spoke to the vertical",
+        "trickroping_g": "acceleration of gravity",
+        "trickroping_S": "length of the whole rope",
+        "trickroping_n0": "lowest number of turns of the hand per second",
+        "trickroping_q": "share of the rope that is in the loop",
+        "trickroping_L": "length of the spoke",
+        "trickroping_alpha": "tilt of the loop",
+        "trickroping_e": "mass of the eye divided by the loop’s",
+        "trickroping_l": "mass of the spoke divided by the loop’s"
+      }
+    }
+  }
+}

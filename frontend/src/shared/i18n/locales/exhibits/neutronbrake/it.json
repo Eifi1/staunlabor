@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "neutronbrake": {
+      "at": {
+        "neutron": "Un neutrone, un mattone dei nuclei atomici senza carica elettrica, attraversa un materiale e urta un nucleo dopo l’altro. Appena uscito da una fissione nucleare viaggia a circa 20 000 km/s.",
+        "page": "Qui Lei sceglie il nucleo e guarda urto dopo urto. Sul piombo il neutrone rimbalza veloce quasi come è arrivato. Il nucleo dell’idrogeno comune pesa quasi esattamente quanto il neutrone: colpito al centro, vola via al suo posto, e il neutrone resta fermo."
+      },
+      "view_hit": "Un neutrone urta un nucleo atomico",
+      "view_journey": "Energia del neutrone dopo ogni urto",
+      "view_transfer": "Parte dell’energia ceduta secondo la massa del nucleo",
+      "play": {
+        "title": "Urto dopo urto",
+        "hint": "Faccia urtare il neutrone contro l’idrogeno e poi contro il piombo. Poi miri Lei: proprio al centro.",
+        "again": "Nuovo neutrone",
+        "end": "Alla fine",
+        "nucleus": "Nucleo (massa, neutrone = 1)",
+        "nuclei": {
+          "hydrogen": "Idrogeno (1)",
+          "deuterium": "Idrogeno pesante (2)",
+          "carbon": "Carbonio (12)",
+          "oxygen": "Ossigeno (16)",
+          "lead": "Piombo (207)"
+        },
+        "way": "Come colpisce il neutrone",
+        "way_chance": "A caso",
+        "way_aimed": "Mirando",
+        "offset": "Distanza dal centro",
+        "offset_hint": "0 colpisce proprio il centro; con 1 le due palline si sfiorerebbero soltanto. Mirando, ogni urto è uguale, cosa che nella realtà nessuno può fare.",
+        "hits": "Urti finora",
+        "hits_hint": "Scorra per saltare degli urti.",
+        "loss_tile": "Perdita per urto, in media",
+        "loss_aimed_tile": "Perdita per urto",
+        "total_tile": "Urti di questo neutrone fino alla fine",
+        "mean_tile": "Urti, media di molti neutroni",
+        "status": {
+          "start": "Ancora nessun urto: {{energy}}, {{speed}} km/s. Urti che mancano a questo neutrone fino alla fine: {{total}}.",
+          "flying": "Dopo l’urto {{hits}} di {{total}}: {{energy}}, {{speed}} km/s. È il {{share}} % della velocità iniziale.",
+          "thermal": "Dopo l’urto {{hits}}, l’ultimo: {{energy}}, {{speed}} km/s. Il neutrone ora conta come frenato: non ha più energia di quella che spetta al calore di una stanza.",
+          "stopped": "Un solo urto e il neutrone è fermo. Tutta la sua energia l’ha ora il nucleo, altrettanto pesante."
+        }
+      },
+      "scene": {
+        "before": "Prima",
+        "after": "Dopo",
+        "neutron": "Neutrone",
+        "nucleus": "Nucleo:",
+        "caption": "Tratteggiato il percorso del neutrone prima dell’urto, continui i percorsi dopo, tutti mostrati per lo stesso tempo: più corta è la traccia, più lento il moto. Prima di ogni urto il neutrone è disegnato di nuovo ugualmente veloce, per quanto sia già lento. Più pesante è il nucleo, più grande la pallina; i nuclei non hanno questo aspetto."
+      },
+      "journey": {
+        "hits": "Urti",
+        "warm": "Calore di una stanza: 0,025 eV",
+        "caption": "L’energia di questo neutrone dopo ogni urto; ogni linea verso l’alto vale mille volte di più. Pallido ciò che deve ancora venire. Tratteggiata, la discesa media di molti neutroni. La scala finisce a 0,001 eV; ciò che sta sotto è posato sulla base.",
+        "caption_aimed": "L’energia di questo neutrone dopo ogni urto; ogni linea verso l’alto vale mille volte di più. Pallido ciò che deve ancora venire. Mirando, ogni urto toglie la stessa parte. La scala finisce a 0,001 eV; lì sta anche un neutrone fermo."
+      },
+      "transfer": {
+        "lost": "Energia ceduta in un urto",
+        "mass": "Massa del nucleo (neutrone = 1)",
+        "caption": "Linea continua: colpito al centro. Tratteggiata: in media, quando decide il caso. H idrogeno, D idrogeno pesante, C carbonio, O ossigeno, Pb piombo. Nessun nucleo è più leggero di quello dell’idrogeno; la parte sinistra vale per palline."
+      },
+      "sweet": {
+        "equal": "Non conta che il nucleo sia pesante, ma che pesi uguale. Solo allora un urto può togliere tutto al neutrone. Un compagno cento volte più pesante gli toglie tanto poco quanto uno cento volte più leggero, al massimo il 4 %.",
+        "why": "Un nucleo molto pesante si sposta appena; il neutrone rimbalza come una palla contro il muro. Un compagno molto leggero schizza via e può portarsi via solo poco. A parità di peso i due si scambiano i ruoli, come due bocce da biliardo: una si ferma, l’altra rotola via.",
+        "count": "In questo modello un neutrone ha bisogno in media di tanti urti per essere frenato: 19 sull’idrogeno, 26 sull’idrogeno pesante, 116 sul carbonio, 152 sull’ossigeno, 1890 sul piombo."
+      },
+      "model": {
+        "push": "In un urto elastico la quantità di moto e l’energia cinetica dei due insieme restano uguali. Quanta ne cede il neutrone dipende solo da due cose: quanto pesa il nucleo e quanto vicino al centro lo colpisce.",
+        "kept": "Questa è la parte della sua energia che il neutrone conserva: la minima se colpisce il centro (b = 0), tutta se sfiora soltanto (b = 1). A masse uguali α è zero, per il piombo 0,98.",
+        "chance": "In un materiale nessuno mira. Il neutrone colpisce ogni punto del disco del nucleo con uguale probabilità, e così ogni perdita tra zero e la massima possibile è ugualmente probabile.",
+        "mean": "In media se ne va la metà della massima perdita possibile: il 50 % dell’energia sull’idrogeno, il 14 % sul carbonio, poco meno dell’1 % sul piombo.",
+        "water": "L’acqua frena quindi grazie al suo idrogeno: lo sono due dei suoi atomi su tre. I nuclei di ossigeno tolgono al neutrone in media solo l’11 % per urto. Anche la paraffina e molte materie plastiche contengono molto idrogeno.",
+        "real": "Nella realtà un nucleo pesante non è così impotente come qui. Un neutrone veloce può eccitarlo e perdere così molta più energia che con un semplice rimbalzo. Quando è diventato troppo lento per questo, resta solo il rimbalzo.",
+        "caught": "Frenato non vuol dire sparito: anche un neutrone lento continua a volare finché un nucleo lo cattura. E questa pagina conta urti, non centimetri; quanto vola tra due urti dipende dal materiale.",
+        "to_cradle": "Palline dello stesso peso che si passano tutto:",
+        "to_reactor": "Che cosa fanno i neutroni in un reattore:",
+        "to_shielding": "Contro altre radiazioni il piombo serve eccome:"
+      },
+      "computed": {
+        "system": "Qui non c’è equazione differenziale, solo un calcolo dopo l’altro: ogni urto moltiplica l’energia per la parte che resta. Il caso estrae b² in modo uniforme tra 0 e 1. Si conta da 2 MeV fino a 0,025 eV o meno, un ottantamilionesimo.",
+        "decrement": "Poiché le parti si moltiplicano, si conta con i logaritmi: ξ è di quanto cala in media il logaritmo dell’energia per urto. Per l’idrogeno (α = 0) ξ = 1, per il piombo 0,0096.",
+        "count": "N è la formula consueta; per l’idrogeno dà 18,2. In media sono un po’ di più, perché l’ultimo urto di solito supera il traguardo: 19,2. Qui l’aggiunta non è mai più di un urto.",
+        "halving": "Una trappola: sull’idrogeno un urto dimezza in media l’energia, e dimezzando circa 26 volte si arriva. Eppure in media bastano 19 urti, perché alcuni colpi in pieno tolgono quasi tutto e ne risparmiano molti altri.",
+        "drawn": "Le palline lisce sono l’immagine. Per i nuclei veri ogni perdita fino alla massima è ugualmente probabile finché il neutrone, visto dal centro di massa comune, rimbalza ugualmente spesso in tutte le direzioni. La pagina lo presuppone a ogni energia. Le masse sono arrotondate a masse intere di neutrone.",
+        "left_out": "Tralasciato: che un neutrone può eccitare nuclei pesanti ed essere catturato, che i nuclei stessi si muovono, il che conta alla fine del percorso, e che l’idrogeno dell’acqua è legato in molecole."
+      },
+      "symbols": {
+        "energies": "energia del neutrone prima e dopo l’urto",
+        "E": "energia del neutrone prima dell’urto",
+        "b": "distanza dal centro, da 0 a 1 (1: sfiorato)",
+        "alpha": "minima parte dell’energia che può restare",
+        "A": "massa del nucleo in masse di neutrone",
+        "loss": "energia persa per urto, in media",
+        "xi": "calo medio di ln E per urto",
+        "N": "numero di urti secondo la formula consueta",
+        "mean": "numero di urti, media di molti neutroni",
+        "ends": "energia all’inizio e al traguardo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "neutronbrake_E": "energia del neutrone prima dell’urto",
+        "neutronbrake_A": "massa del nucleo in masse di neutrone",
+        "neutronbrake_loss": "energia persa per urto, in media",
+        "neutronbrake_xi": "calo medio di ln E per urto",
+        "neutronbrake_N": "numero di urti secondo la formula consueta",
+        "neutronbrake_mean": "numero di urti, media di molti neutroni",
+        "neutronbrake_ends": "energia all’inizio e al traguardo",
+        "neutronbrake_v": "velocità del neutrone prima e dopo l’urto",
+        "neutronbrake_speed": "velocità del neutrone",
+        "neutronbrake_joule": "energia del neutrone (0,025 eV = 4,0·10⁻²¹ J)",
+        "neutronbrake_m": "massa del neutrone"
+      },
+      "cases": {
+        "neutronbrake": {
+          "kick": {
+            "title": "Di ritorno dal piombo",
+            "setting": "Piombo, mirando al centro, un urto.",
+            "reads": "Il nucleo pesa 207 volte tanto. Il neutrone conserva 206/208 della velocità, il 99 %, e torna indietro.",
+            "why": "Verifica l’urto con la formula per due palline che si scontrano frontalmente. Solo il valore assoluto: il neutrone torna indietro."
+          },
+          "half": {
+            "title": "La metà sull’idrogeno",
+            "setting": "Idrogeno, a caso.",
+            "reads": "In media il neutrone perde metà della sua energia.",
+            "why": "Verifica la perdita media con la lezione del MIT, che la ricava dalla distribuzione uniforme."
+          },
+          "hydrogen": {
+            "title": "18 urti sull’idrogeno",
+            "setting": "Idrogeno, a caso; la formula consueta.",
+            "reads": "Da 2 MeV a 0,025 eV: ln 80 000 000 = 18,2, diviso ξ = 1.",
+            "why": "Verifica il numero consueto di urti con la tabella di Wikipedia, che dà urti interi."
+          },
+          "carbon": {
+            "title": "114 urti sul carbonio",
+            "setting": "Carbonio, a caso; la formula consueta.",
+            "reads": "Con A = 12, ξ = 0,158, e 18,2 diviso 0,158 dà 115,3.",
+            "why": "Verifica la formula di ξ. La tabella usa ξ = 0,1589 e arriva perciò a poco più di un urto in meno."
+          },
+          "slow": {
+            "title": "Il traguardo come velocità",
+            "setting": "Un neutrone di esattamente 0,025 eV. Non c’è nulla da impostare.",
+            "reads": "Dall’energia e dalla massa segue la velocità: 2,19 km/s.",
+            "why": "Verifica il passaggio dall’energia alla velocità mostrato nella riga di stato."
+          },
+          "mean": {
+            "title": "Un urto in più del consueto",
+            "setting": "Idrogeno, a caso, media di molti neutroni.",
+            "reads": "A ln 80 000 000 = 18,2 si aggiunge esattamente un urto: 19,2.",
+            "why": "Verifica l’aggiunta alla formula consueta dove si può calcolare a mano.",
+            "step": "A masse uguali E′/E è distribuito uniformemente tra 0 e 1. Allora gli urti, segnati uno dopo l’altro su ln E, cadono come eventi casuali, in media uno per unità. Sopra il traguardo ce ne sono dunque in media 18,2, e si aggiunge l’urto che lo oltrepassa."
+          }
+        }
+      }
+    }
+  }
+}

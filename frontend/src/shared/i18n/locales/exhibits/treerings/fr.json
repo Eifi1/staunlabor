@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "treerings": {
+      "at": {
+        "beam": "Dans une vieille maison, il y a une poutre. On peut compter ses cernes, mais ils disent seulement combien de temps l’arbre a poussé, pas quand. Le quand est dans le motif : une bonne année donne un cerne large, une mauvaise un cerne étroit, et cela chez beaucoup d’arbres d’une région à la fois.",
+        "page": "Voici cinq bois. Le bois 1 vient d’un arbre vivant, prélevé l’hiver après 2025 : son dernier cerne a donc poussé en 2025. Quand les autres ont poussé, seul leur motif le révèle. Faites-les glisser l’un après l’autre le long du calendrier jusqu’à ce que les cernes concordent. C’est l’ordinateur qui a fait pousser ces bois ; ce ne sont pas des mesures."
+      },
+      "view_match": "Le bois en main avec ses cernes et, dessous, les largeurs de ses cernes sur celles du calendrier",
+      "view_calendar": "La valeur t à chaque place du calendrier et, dessous, les bois en barres au-dessus des années",
+      "view_chain": "Quatre planches, chacune remontant d’une demi-longueur de plus que la précédente",
+      "match": {
+        "wood": "Bois {{wood}}",
+        "last": "dernier cerne {{year}}",
+        "calendar": "calendrier jusqu’ici",
+        "hand": "bois en main"
+      },
+      "whole": {
+        "axis": "t, si le dernier cerne a poussé cette année-là",
+        "caption": "En haut : comment le bois s’ajuste à chaque place ; en tirets, t = 3,5. En bas : les bois fixés en barres pleines, en tirets le bois en main."
+      },
+      "trick": {
+        "today": "aujourd’hui",
+        "back": "toujours plus loin",
+        "caption": "Aucune planche n’a besoin d’être vieille. Là où deux se superposent, toutes deux ont vécu les mêmes années ; là, leurs motifs concordent."
+      },
+      "play": {
+        "title": "Poser bois contre bois",
+        "hint": "Laissez le bois glisser le long du calendrier avec ▶, ou déplacez-le vous-même. S’il s’ajuste, fixez-le ; vient alors le suivant, plus ancien.",
+        "caption": "En haut, le bois en main, chaque cerne aussi épais qu’il a poussé. Dessous, les largeurs des cernes, chacune comparée à ses voisines : si les deux lignes montent et descendent ensemble, les années sont les bonnes.",
+        "to_best": "À la meilleure place",
+        "fix": "Fixer ici",
+        "undo": "Retirer le dernier bois",
+        "another": "D’autres arbres",
+        "again": "Repartir de l’arbre vivant",
+        "lag": "Reculé de",
+        "lag_hint": "Le dernier cerne de ce bois aurait poussé autant d’années avant 2025. Chaque place avec au moins 30 années communes est essayée.",
+        "years": "ans",
+        "rings": "Cernes par bois",
+        "rings_hint": "Plus il y a de cernes, plus chaque bois remonte loin. Un changement recommence le calendrier.",
+        "overlap": "Années communes",
+        "overlap_hint": "Chaque bois partage en réalité autant d’années avec le précédent. Moins il y en a, plus le hasard trompe facilement.",
+        "share": "Part du temps qu’il a fait",
+        "share_hint": "Ce que tous les arbres ont en commun dans les hauts et les bas des cernes. Le reste est le sort de chaque arbre.",
+        "calendar_years": "Calendrier jusqu’ici, années",
+        "t": "t à cette place",
+        "r": "Concordance r",
+        "chance_one": "Aussi bien à une fausse place",
+        "chance_any": "Aussi bien à l’une de toutes",
+        "status": {
+          "lies": "Bois {{wood}}, dernier cerne {{year}} : {{compared}} années comparées, t = {{t}}.",
+          "best": "Nulle part il ne s’ajuste mieux.",
+          "weak": "Nulle part il ne s’ajuste mieux, mais t est au-dessous de 3,5 : on ne peut pas s’y fier.",
+          "chance": "C’est 3,5 ou plus, et pourtant il s’ajuste mieux à une autre place.",
+          "none": "C’est au-dessous de 3,5, et il s’ajuste mieux à une autre place.",
+          "done": "Les cinq bois sont posés. D’après votre calendrier, le plus ancien cerne du bois 5 a poussé en {{year}}.",
+          "right": "C’est juste, et les autres bois sont aussi à leur place.",
+          "wrong": "Bois mal posés : {{wrong}} sur {{of}}. En réalité, ce cerne a poussé en {{truth}}."
+        }
+      },
+      "model": {
+        "intro": "Un jeune arbre fait des cernes larges, un vieux des cernes étroits. Cette lente évolution ne dit rien du temps qu’il a fait. Ce qui compte n’est donc pas la largeur elle-même, mais si un cerne est plus large ou plus étroit que ses voisins.",
+        "index": "Chaque largeur est divisée par la moyenne des cinq cernes dont elle occupe le milieu, et l’on prend le logarithme du pourcentage. M. G. L. Baillie et J. R. Pilcher l’ont décrit ainsi à Belfast en 1973. Les deux cernes à chaque bout disparaissent.",
+        "slide": "Puis on déplace le bois année par année le long du calendrier. À chaque place, le nombre r dit à quel point les deux séries montent et descendent ensemble : 1 veut dire exactement pareil, 0 aucun lien.",
+        "t": "Le même r pèse davantage si l’on compare plus d’années. C’est ce qui en fait t. À partir de t = 3,5, le programme de 1973 signalait une place.",
+        "example": "Avec les bois du début, le bois 2 s’ajuste le mieux si son dernier cerne a poussé en 1965 : 56 années comparées, r = 0,61, t = 5,60. Posé à ras de l’arbre vivant, il n’atteint que t = 0,33.",
+        "many": "Qui cherche à beaucoup de places trouve plus facilement une concordance due au hasard. p vaut pour une fausse place, P pour que cela arrive quelque part parmi M fausses places.",
+        "chance": "Dans ce modèle, une seule fausse place avec 56 années atteint t = 3,5 dans 0,26 % des cas, l’une quelconque de 91 déjà dans 21 %. À 12 000 places de 100 années chacune, même t = 5 apparaîtrait par hasard avec 34 %, t = 6 avec 1,6 %.",
+        "forests": "Cent fois, l’ordinateur a fait pousser d’autres arbres et posé chaque bois à sa meilleure place. Avec 60 années communes, toute la chaîne était juste 76 fois, avec 30 seulement 12 fois, avec 90 chaque fois.",
+        "real": "Les spécialistes non plus ne se fient pas à un seul t. Le laboratoire d’Oxford écrit que les valeurs au-dessus de 3,5 passent pour significatives, mais que de fausses concordances avec 4 et 5 sont fréquentes. Il veut donc voir plusieurs valeurs de 5, 6 ou plus tirées de calendriers indépendants, et compare aussi les courbes à l’œil.",
+        "felled": "Ce que l’on date ainsi, c’est le dernier cerne encore présent. S’il y a l’écorce à l’extérieur, c’est l’année de l’abattage. Si l’aubier extérieur manque, il faut estimer : pour les vieux bois de construction en chêne du nord de l’Angleterre, le même laboratoire compte de 12 à 45 cernes d’aubier (pour 95 % des bois)."
+      },
+      "computed": {
+        "grown": "Les cinq bois poussent à partir de nombres au hasard. Pour chaque année, l’ordinateur tire un temps qui les touche tous, et pour chaque cerne quelque chose que seul cet arbre vit.",
+        "width": "La largeur d’un arbre de cet âge, fois une variation au hasard. ρ est la part du temps qu’il a fait. À la bonne place, c’est à peu près aussi le r de deux bois isolés.",
+        "calendar": "Le calendrier est la moyenne de tous les bois déjà fixés, année par année. Si l’un est mal posé, le calendrier transmet l’erreur.",
+        "student": "La fréquence à laquelle le hasard atteint un t se lit dans les tables de la loi de Student. Mais la comparaison avec les cernes voisins lie des années successives ; c’est pourquoi t se disperse ici, aux fausses places, 1,20 fois plus que dans la table, et la page en tient compte. Elle prend les places pour indépendantes, ce qui n’est vrai qu’à peu près.",
+        "left_out": "Laissés de côté : un temps qui dure plusieurs années, l’aubier et l’écorce, les cernes manquants ou doubles, les arbres d’autres espèces et régions, les dégâts d’insectes. De plus, un vrai calendrier repose chaque année sur beaucoup d’arbres, pas sur un ou deux."
+      },
+      "sweet": {
+        "answer": "On ne compte pas la poutre, on la pose à côté. Son motif de cernes larges et étroits ne s’ajuste qu’à sa propre époque. Chez un arbre vivant, on connaît l’année du dernier cerne. Une poutre qui partage des années avec lui remonte plus loin, et la suivante plus loin encore.",
+        "length": "Voilà combien d’années couvrent n bois de R cernes chacun, si chacun partage O années avec le précédent.",
+        "long": "Cinq bois comme au début donnent 360 ans. Les chênes et les pins de l’Université de Hohenheim donnent un calendrier de 12 460 ans, qui rejoint le présent. Avec les bois de cette page, 120 cernes et 60 années communes, ce serait une chaîne de 207.",
+        "zurich": "La partie la plus ancienne du calendrier européen s’appuie aussi sur des trouvailles de Zurich : 253 souches de pin tirées du sol. Les arbres ont vécu de 41 à 506 ans et ont poussé à la fin de la dernière glaciation.",
+        "links": "Ce que le même arbre révèle par son carbone, pourquoi beaucoup d’essais donnent des succès dus au hasard et comment l’eau monte dans l’arbre :"
+      },
+      "symbols": {
+        "x": "valeur du cerne i que l’on compare",
+        "w": "largeur du cerne",
+        "m": "moyenne des cinq cernes autour de lui",
+        "k": "distance au cerne i, en cernes",
+        "t": "poids de la concordance",
+        "r": "concordance, de −1 à 1",
+        "N": "nombre d’années comparées",
+        "P": "probabilité pour une place quelconque",
+        "p": "probabilité pour une place",
+        "M": "nombre de places",
+        "g": "largeur propre à l’âge de l’arbre",
+        "z": "la variation au hasard",
+        "rho": "part du temps qu’il a fait, de 0 à 1",
+        "a": "temps de l’année, le même pour tous les arbres",
+        "b": "ce que seul cet arbre vit",
+        "L": "longueur du calendrier",
+        "R": "cernes par bois",
+        "n": "nombre de bois",
+        "O": "années communes",
+        "years": "ans"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treerings": {
+          "table": {
+            "title": "Une ligne de la table : 0,05 %",
+            "setting": "t = 3,390 à 100 degrés de liberté, soit 102 années comparées. C’est le début qui est réglé.",
+            "reads": "Wikipédia, table de la loi de Student : à 100 degrés de liberté, t est au-dessous de 3,390 dans 99,95 % des cas, donc au-dessus dans 0,05 %.",
+            "why": "Vérifie comment la page tire de t une probabilité. 0,3 % est admis, car la table arrondit t à trois décimales."
+          },
+          "hundred": {
+            "title": "Cent essais : 99,4 %",
+            "setting": "100 essais indépendants, chacun réussit par hasard avec 5 %. C’est le début qui est réglé.",
+            "reads": "Wikipédia : avec 100 tests indépendants à 5 % chacun, la probabilité d’au moins un faux succès est d’environ 99,4 %.",
+            "why": "Vérifie le passage d’une place à beaucoup. 0,05 % est admis, car la source arrondit."
+          },
+          "slope": {
+            "title": "Le même t par un autre chemin : 5,60",
+            "setting": "Les bois du début, le bois 2 à sa bonne place, 60 ans en arrière.",
+            "reads": "Baillie et Pilcher : chaque largeur devient un pourcentage de la moyenne de cinq cernes, dont on prend le logarithme ; alors t = r · √(N − 2)/√(1 − r²).",
+            "why": "Vérifie ensemble la conversion des largeurs, la correspondance des années et t. 10⁻⁹ est admis.",
+            "step": "Pour chaque année commune, on porte la valeur d’un bois contre celle de l’autre et l’on trace la meilleure droite. Sa pente, divisée par l’erreur type de celle-ci, est exactement ce t."
+          },
+          "spread": {
+            "title": "Les fausses places se dispersent 1,20 fois plus",
+            "setting": "60 forêts sans temps commun, chaque place du bois 2 ; l’une d’elles est réglée.",
+            "reads": "Baillie et Pilcher : chaque largeur est comparée à la moyenne des cinq cernes dont elle occupe le milieu.",
+            "why": "Vérifie combien t varie aux fausses places. 4 % est admis : il n’y a que 60 forêts, et la loi de Student aussi est un peu plus large que 1.",
+            "step": "Si l’on retire d’une série au hasard la moyenne de cinq, les années distantes de 1, 2, 3 et 4 sont liées par −0,3, −0,35, 0,1 et 0,05. Entre deux séries de ce genre, la dispersion passe à √(1 + 2 · somme des carrés) = √1,45 = 1,204."
+          },
+          "right": {
+            "title": "À la bonne place : t = 5,4 en moyenne contre 5,5",
+            "setting": "60 forêts avec 60 % de temps commun, le bois 2 à sa bonne place ; c’est celle du début qui est réglée.",
+            "reads": "Baillie et Pilcher : t = r · √(N − 2)/√(1 − r²), avec N années comparées.",
+            "why": "Vérifie si les arbres ont autant en commun que le dit le curseur. 8 % est admis : un seul t varie de plus de 1, et 60 sont moyennés.",
+            "step": "Si le temps fait 60 % de la variation et le hasard propre 40 %, deux arbres vont ensemble avec r = 0,6. Sur 60 années communes, il en reste 56 à comparer : 0,6 · √54/0,8 = 5,51."
+          },
+          "oldest": {
+            "title": "Le plus ancien cerne : 1666",
+            "setting": "Les bois du début, chacun posé à sa meilleure place.",
+            "reads": "Wikipédia : si les motifs d’arbres successifs qui se chevauchent concordent, on peut en bâtir de longs calendriers.",
+            "why": "Vérifie toute la chaîne : si la recherche posait ne serait-ce que le dernier bois un an à côté, une autre année en sortirait.",
+            "step": "Chaque bois a 120 cernes et en partage 60 avec le précédent, il remonte donc 60 ans plus loin. Le dernier cerne du cinquième a poussé 4 · 60 = 240 ans avant 2025, le premier 119 ans plus tôt : 1666."
+          }
+        }
+      },
+      "symbols": {
+        "treerings_t": "poids de la concordance",
+        "treerings_N": "nombre d’années comparées",
+        "treerings_p": "probabilité pour une place",
+        "treerings_P": "probabilité d’au moins un succès",
+        "treerings_b": "pente de la meilleure droite",
+        "treerings_sb": "erreur type de la pente",
+        "treerings_e": "distance du point i à la droite",
+        "treerings_x": "valeur de l’un des bois l’année i",
+        "treerings_xmean": "moyenne de ces valeurs",
+        "treerings_sigma": "dispersion de t aux fausses places",
+        "treerings_rho": "part du temps qu’il a fait",
+        "treerings_J": "année du plus ancien cerne",
+        "treerings_R": "cernes par bois",
+        "treerings_O": "années communes"
+      }
+    }
+  }
+}

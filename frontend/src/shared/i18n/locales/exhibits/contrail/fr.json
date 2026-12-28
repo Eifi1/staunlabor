@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "contrail": {
+      "at": {
+        "sky": "Un avion trace une ligne blanche dans le ciel, le suivant, à la même altitude, n’en trace aucune. La ligne est de la glace. Elle naît d’abord de l’eau du carburant brûlé, qui gèle derrière le réacteur.",
+        "page": "Ici, deux avions volent côte à côte, A et B. B transforme en poussée une plus grande part de la chaleur de son carburant. Vous choisissez l’altitude, l’humidité et la chaleur de l’air et voyez qui trace une ligne, où elle commence et combien de temps elle dure."
+      },
+      "view_sky": "Deux avions vus d’en bas sur un ciel bleu, côte à côte, en route vers la droite ; derrière chacun, la ligne qu’il trace dans cet air, ou aucune",
+      "view_humidity": "Graphique : humidité dans les gaz des deux avions selon le temps depuis le réacteur ; elle monte, culmine après une fraction de seconde et redescend vers l’humidité de l’air",
+      "view_mixing": "Graphique : pression de vapeur selon la température ; les droites de mélange des deux avions descendent vers l’air froid, celle de B est plus raide et atteint la courbe de saturation plus tôt que celle de A",
+      "play": {
+        "title": "Deux avions côte à côte",
+        "hint": "Changez l’altitude par petits pas : dans une bande étroite, un seul des deux trace une ligne. Rendez ensuite l’air plus humide.",
+        "height_km": "Altitude",
+        "humidity_pct": "Humidité de l’air",
+        "humidity_pct_hint": "Mesurée par rapport à l’eau liquide, comme dans un bulletin météo. Un air si froid est rarement aussi humide : le plus souvent, des nuages de glace se forment d’eux-mêmes avant.",
+        "warmer_k": "Plus chaud que la norme",
+        "warmer_k_hint": "0 est l’atmosphère standard : 15 °C au niveau de la mer et 6,5 °C de moins à chaque kilomètre, jusqu’à 11 km.",
+        "a_pct": "Rendement A",
+        "a_pct_hint": "La part de la chaleur du carburant qui sert à faire avancer l’avion. En croisière, elle était proche de 20 % dans les années 1950 et voisine de 30 % en moyenne en 1992.",
+        "b_pct": "Rendement B",
+        "seconds": "Temps",
+        "caption": "Vus d’en bas ; les deux volent à la même altitude, à 240 m/s. La longueur des lignes est à l’échelle, leur largeur et les avions ne le sont pas.",
+        "chart_caption": "Humidité des gaz en % de la saturation sur l’eau. Quand elle dépasse 100 %, des gouttelettes se forment et gèlent. Quand elle retombe sous la courbe en pointillé, la ligne disparaît.",
+        "status": {
+          "none": "À {{height}} km, aucun des deux ne trace de ligne. Les gaz de A atteignent au plus {{peak_a}} % d’humidité, ceux de B {{peak_b}} %. Il faut plus de 100 %.",
+          "only_a_fades": "Seul A trace une ligne. Elle commence {{gap_a}} m derrière l’avion et disparaît après {{gone_a}}. Les gaz de B atteignent au plus {{peak_b}} % d’humidité.",
+          "only_a_stays": "Seul A trace une ligne. Elle commence {{gap_a}} m derrière l’avion et reste : l’air est saturé sur la glace. Les gaz de B atteignent au plus {{peak_b}} % d’humidité.",
+          "only_b_fades": "Seul B trace une ligne. Elle commence {{gap_b}} m derrière l’avion et disparaît après {{gone_b}}. Les gaz de A atteignent au plus {{peak_a}} % d’humidité.",
+          "only_b_stays": "Seul B trace une ligne. Elle commence {{gap_b}} m derrière l’avion et reste : l’air est saturé sur la glace. Les gaz de A atteignent au plus {{peak_a}} % d’humidité.",
+          "both_fades": "Les deux tracent une ligne, {{gap_a}} m derrière A et {{gap_b}} m derrière B. L’air n’est pas saturé sur la glace : celle de A disparaît après {{gone_a}}, celle de B après {{gone_b}}.",
+          "both_stays": "Les deux tracent une ligne, {{gap_a}} m derrière A et {{gap_b}} m derrière B. Les deux lignes restent : l’air est saturé sur la glace."
+        },
+        "tiles": {
+          "air": "Air à cette altitude",
+          "ice": "Son humidité sur la glace",
+          "limit_a": "A : ligne si plus froid que",
+          "limit_b": "B : ligne si plus froid que",
+          "from_a": "A : altitude minimale avec ligne",
+          "from_b": "B : altitude minimale avec ligne"
+        },
+        "status_more": {
+          "beyond": "plus de {{time}}",
+          "beyond_note": "La mesure de la dilution ne va pas plus loin.",
+          "thin_note": "Là où la ligne manque, l’air est déjà trop ténu ; plus bas, il y en aurait une."
+        }
+      },
+      "scene": {
+        "jet": "{{which}} : rendement {{n}} %"
+      },
+      "chart": {
+        "axis_time": "secondes derrière le réacteur",
+        "axis_air": "température du mélange en °C",
+        "water": "saturé sur l’eau",
+        "ice": "saturé sur la glace"
+      },
+      "model": {
+        "intro": "Le kérosène contient de l’hydrogène. En brûlant, celui-ci s’unit à l’oxygène de l’air, et 1 kg de carburant donne 1,22 kg d’eau, sous forme de vapeur chaude. Derrière le réacteur, les gaz se mélangent à l’air froid et perdent chaleur et vapeur dans la même proportion.",
+        "mixing": "À chaque degré que le mélange a encore de plus que l’air correspond la même quantité de vapeur en plus. Sur le graphique, c’est une droite.",
+        "slope": "Voici la pente de la droite : forte avec beaucoup d’eau, une pression élevée et peu de chaleur dans les gaz.",
+        "efficiency": "C’est ici que les deux avions diffèrent. Ce qui sert à faire avancer l’avion manque comme chaleur dans les gaz ; l’eau reste la même. Au départ, G vaut 1,58 Pa/K pour A et 1,76 Pa/K pour B.",
+        "curve": "L’air froid peut contenir bien moins de vapeur que l’air chaud, et cette limite est une courbe. La droite peut la franchir en chemin, alors que ni les gaz chauds ni l’air froid ne sont saturés. Des gouttelettes se forment alors, comme avec l’haleine un jour d’hiver.",
+        "touch": "Dans l’air le plus chaud où cela suffit tout juste, la droite touche la courbe en un point. C’est le critère de Schmidt et Appleman.",
+        "limit": "Au départ, l’air est à −49,7 °C. Il faudrait à A −50,2 °C ou moins, à B −49,1 °C suffisent.",
+        "ice": "Les gouttelettes gèlent vite. Sur la glace, l’air est saturé plus tôt que sur l’eau : ici dès 61 % d’humidité. S’il est plus sec, la glace s’évapore. S’il est plus humide, la ligne reste, et sa glace grandit grâce à la vapeur d’eau de l’air alentour."
+      },
+      "computed": {
+        "intro": "La vitesse à laquelle les gaz se diluent a été mesurée lors de plus de 70 passages dans des panaches : après une seconde, les gaz de 1 kg de carburant se sont mélangés à 7000 kg d’air, après dix à 44 000 kg.",
+        "thinning": "Voilà de combien le mélange est plus chaud que l’air après le temps t. Après une seconde, c’est encore 4,7 °C pour A.",
+        "crossings": "Les points où la droite croise les deux courbes de saturation sont trouvés en divisant un intervalle par deux, encore et encore. Les courbes suivent des formules de Sonntag. Pour de l’eau liquide aussi froide, elles sont incertaines : à −60 °C, les formules en usage se situent entre 6 % au-dessous et 3 % au-dessus d’une formule plus ancienne prise pour comparaison, celle de Goff et Gratch.",
+        "measured": "Schumann, Busen et Plohr ont fait voler deux quadriréacteurs aile contre aile, avec des rendements de 23 et 31 %. Sur 80 m d’altitude, seul le plus sobre traçait une ligne. L’air s’y refroidissait de 12 °C par kilomètre ; pour l’atmosphère standard, ils donnent 200 m. Le modèle donne environ 100 m et 212 m.",
+        "left_out": "Ne sont pas compris : le temps que gouttelettes et glace mettent à grandir et à s’évaporer, la descente des tourbillons, la chaleur libérée par le gel, et le fait que le panache est plus humide au milieu qu’au bord. Le début et la fin de la ligne sont donc des estimations, la fin venant plutôt trop tôt : dans l’air sec, on observe des secondes à des minutes, d’un à plusieurs dizaines de kilomètres derrière l’avion."
+      },
+      "sweet": {
+        "answer": "Un avion trace une ligne quand l’air est assez froid, et le plus sobre la trace le premier. De la chaleur du carburant, 69 % restent dans les gaz de B et 77 % dans ceux de A, pour la même quantité d’eau. La droite de B est donc plus raide et franchit la limite sous laquelle A reste encore.",
+        "caption": "Pression de vapeur en Pa. Les gaz descendent leur droite depuis le haut à droite jusqu’au point, l’air à cette altitude. Au-dessus de la courbe, des gouttelettes se forment.",
+        "height": "Plus haut, il fait plus froid ; la ligne n’apparaît donc qu’à partir d’une certaine altitude : au départ dès 9,84 km pour B et dès 10,05 km pour A. Plus haut encore, elle cesse. À partir de 11 km, l’air ne se refroidit plus, il devient seulement plus ténu, et la droite s’aplatit : dans un air standard tout à fait sec, la bande va de 10,2 à 13,8 km pour un rendement de 30 %.",
+        "frugal": "Des réacteurs plus sobres tracent donc plus souvent des lignes. Si le rendement passe de 30 à 50 %, elles commencent 670 m plus bas dans le modèle.",
+        "weather": "La ligne renseigne aussi sur l’air : si elle disparaît vite, il est sec. Si elle reste, il est saturé sur la glace. Les avions de ligne passent environ 15 % de leur temps de vol dans un tel air.",
+        "link_mirror": "La même limite, sur une vitre froide :",
+        "link_engine": "Comment la chaleur devient poussée dans un réacteur :"
+      },
+      "symbols": {
+        "e": "Pression de vapeur dans le mélange",
+        "eL": "Pression de vapeur dans l’air",
+        "G": "Pression de vapeur apportée par chaque degré",
+        "T": "Température du mélange",
+        "TL": "Température de l’air",
+        "E": "Eau d’un kilogramme de carburant, 1,223",
+        "p": "Pression de l’air",
+        "cp": "Chaleur pour réchauffer 1 kg d’air de 1 °C, 1004",
+        "eps": "Masse d’une molécule d’eau par rapport à la moyenne de l’air, 0,622",
+        "Q": "Chaleur d’un kilogramme de carburant, 43,2 millions",
+        "eta": "Rendement : part de la chaleur qui fait avancer l’avion",
+        "eW": "Pression de vapeur à laquelle l’air est saturé sur l’eau",
+        "TB": "Température où la droite touche la courbe",
+        "N": "Air mélangé aux gaz d’un kilogramme de carburant",
+        "t": "Temps depuis le réacteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrail": {
+          "low_wet": {
+            "title": "Lignes dans l’air saturé : dès 8,2 km",
+            "setting": "Atmosphère standard, 100 % d’humidité, A avec un rendement de 30 %.",
+            "reads": "L’altitude dès laquelle A trace une ligne.",
+            "why": "Vérifie la limite dans l’air le plus humide. La source indique 8,2 km, le modèle donne 8,24 km, 1 % est permis."
+          },
+          "low_dry": {
+            "title": "Lignes dans l’air tout à fait sec : dès 10,2 km",
+            "setting": "Atmosphère standard, 0 % d’humidité, A avec un rendement de 30 %.",
+            "reads": "L’altitude dès laquelle A trace une ligne.",
+            "why": "Vérifie la même limite à l’autre bout. Le modèle donne 10,19 km, 0,5 % est permis."
+          },
+          "apart": {
+            "title": "Rendements de 23 et 31 % : 200 m",
+            "setting": "Atmosphère standard, 40 % d’humidité.",
+            "reads": "De combien B commence plus bas que A.",
+            "why": "Vérifie l’effet du rendement. La valeur de la source est arrondie et n’indique pas l’humidité. Le modèle donne 212 m, 8 % sont permis."
+          },
+          "future": {
+            "title": "Rendements de 30 et 50 % : 700 m",
+            "setting": "Atmosphère standard, 40 % d’humidité.",
+            "reads": "De combien B commence plus bas que A.",
+            "why": "Vérifie un grand pas de rendement. La source dit « environ 700 m », le modèle donne 670 m, 8 % sont permis."
+          },
+          "slope": {
+            "title": "La droite à 11 km : 1,477 Pa/K",
+            "setting": "Altitude de 11 km, A avec un rendement de 30 %.",
+            "reads": "La pente de la droite de A. Le froid qu’il faut en dépend.",
+            "why": "Vérifie la pente à la main, avec la pression de l’air du tableau.",
+            "step": "1,223 · 22 632 · 1004 / (0,622 · 43 200 000 · 0,7) = 1,477."
+          },
+          "gone": {
+            "title": "Disparue après 4,1 s dans l’air sec",
+            "setting": "Altitude de 11 km, −56,5 °C, 0 % d’humidité, A avec un rendement de 30 %.",
+            "reads": "Quand la ligne de A a disparu.",
+            "why": "Vérifie la fin de la ligne avec une autre formule de la pression de vapeur sur la glace, celle de Murphy et Koop. 1 % est permis.",
+            "step": "Sans vapeur dans l’air, la ligne finit là où G · ΔT égale la pression de vapeur sur la glace. Ce ΔT par essais, le temps par la dilution mesurée : 4,07 s."
+          }
+        }
+      },
+      "symbols": {
+        "contrail_z": "Altitude",
+        "contrail_TG": "Air le plus chaud où une ligne se forme",
+        "contrail_U": "Humidité de l’air sur l’eau",
+        "contrail_dz": "De combien le plus sobre commence plus bas",
+        "contrail_etas": "Rendements des deux",
+        "contrail_eE": "Pression de vapeur à laquelle l’air est saturé sur la glace",
+        "contrail_dT": "De combien le mélange est encore plus chaud que l’air",
+        "contrail_G": "Pression de vapeur apportée par chaque degré",
+        "contrail_TL": "Température de l’air",
+        "contrail_Q": "Chaleur d’un kilogramme de carburant, 43,2 millions",
+        "contrail_cp": "Chaleur pour réchauffer 1 kg d’air de 1 °C, 1004",
+        "contrail_eta": "Rendement : part de la chaleur qui fait avancer l’avion",
+        "contrail_E": "Eau d’un kilogramme de carburant, 1,223",
+        "contrail_p": "Pression de l’air",
+        "contrail_eps": "Masse d’une molécule d’eau par rapport à la moyenne de l’air, 0,622",
+        "contrail_t": "Temps depuis le réacteur"
+      }
+    }
+  }
+}

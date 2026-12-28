@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "enigma": {
+      "at": {
+        "task": "Az Enigmával a német hadsereg a második világháború előtt és alatt titkosította a rádióüzeneteit. Lenyomunk egy billentyűt, és egy lámpa egy másik betűt mutat. Ha ugyanazt a billentyűt újra lenyomjuk, többnyire megint másik lámpa gyullad ki, mert minden leütésnél elfordul egy tárcsa.",
+        "page": "Üssön A-t újra meg újra, és figyelje, melyik lámpa nem gyullad ki soha. Utána egy elfogott üzenet lesz Ön előtt, és kitalálhatja, hol áll benne egy szó."
+      },
+      "view_machine": "A gép: három ablak a tárcsák betűivel, alattuk 26 lámpa, amelyek közül egy világít",
+      "view_path": "Az áram útja a billentyűtől a dugaszoló táblán és a tárcsákon át a fordítótárcsáig, majd más huzalokon vissza a lámpához",
+      "view_tally": "Diagram: hányszor gyullad ki a 26 lámpa mindegyike, ha ezerszer ugyanazt a betűt ütjük le",
+      "view_crib": "Az üzenet egy darabja, alatta a feltételezett szó, és egy sáv az összes hellyel, ahol állhatna",
+      "play": {
+        "title": "A gépnél",
+        "hint": "Nyomja le a billentyűket. Ha hagyja futni, a gép újra meg újra az utolsó betűt üti le.",
+        "caption_machine": "Fent a három tárcsa ablaka. Sárga: a világító lámpa. Színes kerettel: a leütött betű. Az ő lámpája sötét marad.",
+        "caption_path": "Az áram útja az utolsó leütésnél: jobbról, a billentyűtől be, bal szélen a fordítótárcsán át, majd más huzalokon vissza a lámpához. A pontok az érintkezők A-tól Z-ig, felülről lefelé.",
+        "status": {
+          "none": "Nyomjon le egy billentyűt.",
+          "lit": "{{number}}. leütés: lenyomva {{typed}}, világít {{lit}}.",
+          "full": "A lap megtelt. Utoljára: lenyomva {{typed}}, világít {{lit}}."
+        },
+        "keys": "Billentyűk",
+        "text": "Leütött szöveg",
+        "text_hint": "Csak az A–Z betűk, legfeljebb {{most}}.",
+        "typed": "Leütve",
+        "lit": "Kigyulladt",
+        "rotor": {
+          "left": "Bal tárcsa",
+          "middle": "Középső tárcsa",
+          "right": "Jobb tárcsa"
+        },
+        "start": {
+          "left": "Bal kezdet",
+          "middle": "Középső kezdet",
+          "right": "Jobb kezdet"
+        },
+        "cables": "Kábelek a dugaszoló táblán",
+        "cables_hint": "Minden kábel két betűt cserél fel, a tárcsák előtt és utánuk még egyszer. A párokat az oldal adja meg.",
+        "count": "Ennyi kábelt {{plugs}} módon lehet bedugni. A tárcsákkal együtt ez {{total}} beállítás."
+      },
+      "crib": {
+        "title": "Egy szó keresése az üzenetben",
+        "hint": "Tolja végig a feltételezett szót az üzenet alatt. Ahol egy betű önmaga alá kerül, ott a szó nem állhat.",
+        "caption": "Bekeretezve: önmagukkal találkozó betűk. Az alsó sáv az összes helyet mutatja: a teli lehetetlen, az üres lehetséges. A nyíl a választott helyet jelzi.",
+        "place": "A szó helye",
+        "next": "Következő lehetséges hely",
+        "left": "Maradt: {{left}} hely, összesen {{places}} közül. Puszta véletlenből körülbelül {{expected}} maradna.",
+        "word": "Feltételezett szó",
+        "word_hint": "Csak A–Z, legfeljebb {{most}} betű.",
+        "words": "Kipróbálható szavak",
+        "message": "Üzenet",
+        "messages": {
+          "own": "Erről a gépről",
+          "textbook": "A Wikipédia példája"
+        },
+        "notes": {
+          "own": "A nyílt szöveget ez az oldal találta ki, németül: egy őrhely azt jelenti, hogy nem történt semmi („Keine besonderen Ereignisse”). A fenti beállítással van titkosítva.",
+          "absent": "Az oldal ismeri a nyílt szöveget, és ez a szó nincs benne. Egy lehetséges hely tehát még semmit sem bizonyít.",
+          "textbook": "Az Enigma feltöréséről szóló cikk példája. Ott három helyet próbálnak ki, itt ezek a 3–5. helyek."
+        },
+        "verdict": {
+          "empty": "Írjon be egy szót.",
+          "clash": "{{at}}. hely: lehetetlen. Önmagával találkozik: {{letters}}.",
+          "free": "{{at}}. hely: egyetlen betű sem találkozik önmagával. A szó állhat itt.",
+          "true": "{{at}}. hely: egyetlen betű sem találkozik önmagával, és a szó valóban itt áll."
+        }
+      },
+      "chart": {
+        "reflector": "Fordító",
+        "board": "Dugaszok",
+        "lit": "Hányszor gyullad ki a lámpa",
+        "lamp": "Lámpa",
+        "message": "Üzenet",
+        "word": "Feltételezett szó",
+        "place": "A szó helye"
+      },
+      "model": {
+        "intro": "A tárcsa egy korong, mindkét oldalán 26 érintkezővel. Belül 26 huzal köti össze őket összevissza, így minden tárcsa egy betűből másikat csinál. Három tárcsa áll egymás mellett, előttük a dugaszoló tábla, mögöttük a fordítótárcsa, amely az áramot az összes tárcsán át visszaküldi.",
+        "steps": "Minden betű előtt a jobb oldali tárcsa egy lépést fordul. Egy bizonyos ponton magával viszi a középsőt, az pedig ugyanígy a bal oldalit. Így az egész huzalozás betűről betűre változik.",
+        "way": "Az áram bemegy, a fordítótárcsa egy másik érintkezőre küldi, és ugyanazokon az alkatrészeken át visszafut.",
+        "twice": "Ez kényelmes: ha a G-ből P lesz, ugyanabban az állásban a P-ből G lesz. A címzett ugyanúgy állítja be a gépét, és egyszerűen begépeli a titkos szöveget. De ennek ára van.",
+        "never": "Ahhoz, hogy az A-ból A legyen, az áramnak ugyanazon a huzalon kellene visszajönnie, amelyen érkezett. A fordítótárcsának egy érintkezőt önmagával kellene összekötnie. De mindig két különbözőt köt össze, 13 párt.",
+        "keys": "Nem a beállítások számán múlt. Öt tárcsából hármat választanak valamilyen sorrendben, ez 60 lehetőség. Minden tárcsának 26 állása van, együtt 17 576. Ehhez jön a dugaszoló tábla.",
+        "count": "Tíz kábellel körülbelül 1,59 · 10²⁰ beállítás van. Mindet kipróbálni reménytelen volt.",
+        "chance": "Mennyit segít, hogy egyetlen betű sem találkozik önmagával? Rossz helyen a betűk mintha véletlenül kerülnének egymás fölé. Ilyenkor mindegyik 26 esetből egyszer találkozik önmagával.",
+        "left": "100 rossz helyből egy 4 betűs szó körülbelül 85-öt él túl, egy 25 betűs körülbelül 38-at. A hosszú szavak segítenek tehát a legtöbbet. Ez átlag; az egyes üzenetek eltérnek tőle.",
+        "poles": "Az Enigmát először Lengyelországban törték fel. 1932 végén Marian Rejewski matematikus megfejtette a tárcsák huzalozását anélkül, hogy látta volna a katonai gépet: a permutációk matematikájával és egy kém irataival, amelyeket a francia hírszerzés adott át. 1939 júliusában a lengyelek megmutatták módszereiket a franciáknak és a briteknek.",
+        "bombe": "A Bletchley Parkban ezután olyan szavakat kerestek, amelyeknek szerepelniük kellett a nyílt szövegben. Ha megvolt a hely, Alan Turing gépe, a „bombe” végigvette egy tárcsasorrend mind a 17 576 állását. Az ellentmondásra vezető állás kiesett. A maradékot emberek vizsgálták tovább.",
+        "habits": "Segített a megszokás. Egy észak-afrikai őrhely rendszeresen ezt jelentette: „Keine besonderen Ereignisse”, nincs jelentenivaló. Ilyen használati hibák nélkül Robert Churchhouse kriptológus szerint az Enigmát szinte biztosan nem törték volna fel."
+      },
+      "computed": {
+        "tables": "Az oldal az I–V. tárcsa és a B fordítótárcsa közzétett huzalozásával számol. Mindegyik egy 26 betűs táblázat. Ha egy tárcsa elfordult, a táblázata eltolódik:",
+        "shift": "Az elfordulással előrelépünk, leolvassuk a táblázatot, majd ugyanannyit visszalépünk. A visszaúton a táblázatot fordítva olvassuk.",
+        "stepping": "A szerkezet egy furcsasága is benne van: ha a középső tárcsa maga is az átviteli pontján áll, a következő leütésnél megint továbblép, a bal oldalival együtt.",
+        "left_out": "Kimaradtak a tárcsák állítható gyűrűi (itt mind A-n állnak), a haditengerészet négytárcsás gépe és minden, ami a hely megtalálása után következett. A helytől a napi kulcsig még sok munka volt hátra."
+      },
+      "sweet": {
+        "answer": "Matematikával, egy kém irataival, gépekkel és a rádiósok megszokásaival. És az Enigma saját hibájával: egyetlen betűből sem lesz soha önmaga.",
+        "trick": "A trükk az, hogy kihúzzuk a lehetetlent. Feltételezünk egy szót, amelynek szerepelnie kell az üzenetben, és végigtoljuk alatta. Ha valahol egy betű önmagával találkozik, a szó nem ott áll. Ehhez sem a beállítás, sem a gép nem kell, csak papír.",
+        "caption": "{{letter}} ezerszer leütve, az Ön fenti beállításával. Szaggatva: 40, ha minden egyenletesen oszlana meg a másik 25 lámpa között. {{letter}} fölött nincs oszlop.",
+        "keys": "A beállítások óriási száma tehát önmagában nem véd. Egy apró, mindig érvényes szabályosság minden üzenettel elárul valamit az ellenfélnek.",
+        "link_caesar": "Hogyan törhető fel egy sokkal egyszerűbb titkosírás:"
+      },
+      "symbols": {
+        "x": "leütött betű",
+        "e": "kigyulladó betű",
+        "w": "az út befelé: dugaszoló tábla és három tárcsa",
+        "wback": "ugyanaz az út visszafelé",
+        "u": "a fordítótárcsa",
+        "y": "az érintkező, ahol az áram eléri a fordítótárcsát, W(x)",
+        "n": "a kábelek száma",
+        "kn": "ahányféleképpen n kábel bedugható",
+        "z": "az összes beállítás száma",
+        "f": "átlagosan megmaradó helyek",
+        "s": "az összes hely száma",
+        "m": "a szó betűinek száma",
+        "a": "az érintkező, ahová az áram érkezik, 0-tól 25-ig",
+        "aback": "az érintkező, ahol elhagyja a tárcsát",
+        "wiring": "a tárcsa táblázata",
+        "d": "a tárcsa elfordulása, 0-tól 25 lépésig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enigma": {
+          "lamp": {
+            "title": "G-ből P lesz",
+            "setting": "I., II., III. tárcsa, kezdet AAZ, kábel nélkül, G leütve.",
+            "reads": "A sárga lámpa, sorszámával az ábécében.",
+            "why": "Az áram egész útját ellenőrzi: Tony Sale, a Bletchley Park-i múzeum első kurátora tárcsáról tárcsára kiszámolta ezt a példát."
+          },
+          "double": {
+            "title": "A kettős lépés",
+            "setting": "I., II., III. tárcsa, kezdet ADU, kábel nélkül, háromszor A leütve.",
+            "reads": "A három ablak, BFX, ábécébeli sorszámokként egymás után: 2, 06, 24.",
+            "why": "A szerkezetet ellenőrzi: a középső tárcsa kétszer lép egymás után, D-ről E-re, majd rögtön F-re."
+          },
+          "plugs": {
+            "title": "Tíz kábel a dugaszoló táblán",
+            "setting": "Tíz kábel.",
+            "reads": "Az első szám a kábelek csúszkája alatt.",
+            "why": "Azt ellenőrzi, hányféleképpen lehet 26 betűből tíz párt bedugni."
+          },
+          "orders": {
+            "title": "Kábelek nélkül csak egymillió",
+            "setting": "Nincs kábel.",
+            "reads": "A második szám a kábelek csúszkája alatt.",
+            "why": "A tárcsák részét ellenőrzi: a sorrendjüket és az állásaikat.",
+            "step": "60 sorrend és 17 576 állás szorzata 1 054 560. Kábelek nélkül ehhez semmi sem jön."
+          },
+          "clashes": {
+            "title": "A Wikipédia példája",
+            "setting": "Üzenet a Wikipédiából, KEINEBESONDERENEREIGNISSE az 5. helyen.",
+            "reads": "A bekeretezett betűk száma.",
+            "why": "A tologatást ellenőrzi: a cikkben ezen a helyen három betű piros, az O, az E és az S."
+          },
+          "never": {
+            "title": "Az A sosem gyullad ki A-ra",
+            "setting": "A kezdeti beállítás, ezerszer A.",
+            "reads": "Az A fölötti oszlop a trükkről szóló részben.",
+            "why": "Azt a gyengeséget ellenőrzi, amely segített a sejtett szavak keresésében."
+          }
+        }
+      },
+      "symbols": {
+        "enigma_e": "kigyulladó betű; a P az ábécé 16. betűje",
+        "enigma_windows": "az ablakokban álló betűk, balról jobbra",
+        "enigma_n": "a kábelek száma, itt 10",
+        "enigma_kn": "ahányféleképpen n kábel bedugható",
+        "enigma_z0": "a beállítások száma kábelek nélkül",
+        "enigma_c5": "az 5. helyen önmagukkal találkozó betűk",
+        "enigma_ha": "hányszor gyullad ki az A lámpa"
+      }
+    }
+  }
+}

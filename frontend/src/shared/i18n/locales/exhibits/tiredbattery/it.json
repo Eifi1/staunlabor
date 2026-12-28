@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "tiredbattery": {
+      "at": {
+        "torch": "Una torcia si spegne. Si toglie la pila e la si mette in un orologio da parete: l’orologio continua a ticchettare come se niente fosse.",
+        "set": "Qui una pila sta fra i due apparecchi. Consumate la sua carica e guardate quale si arrende per primo. Potete anche regolare quanto serve alla torcia e quanto freddo fa al suo interno."
+      },
+      "view_scene": "Una pila fra una torcia e un orologio da parete",
+      "view_power": "La potenza della pila secondo la corrente, con quanto serve alla torcia",
+      "view_voltage": "La tensione secondo la carica, a riposo e nella torcia",
+      "scene": {
+        "torch": "Torcia",
+        "clock": "Orologio",
+        "lit": "accesa",
+        "dark": "spenta",
+        "runs": "va",
+        "stopped": "fermo"
+      },
+      "power": {
+        "up": "Potenza",
+        "along": "Corrente",
+        "need": "La torcia vuole {{power}} W",
+        "caption": "La curva mostra quanto dà la pila a ogni corrente. In chiaro: lì è sotto 0,8 V e la torcia si arrende. Il punto è la torcia accesa. Se la parte marcata della curva sta tutta sotto la linea tratteggiata, resta buio."
+      },
+      "voltage": {
+        "up": "Tensione",
+        "along": "Carica rimasta",
+        "clock": "nell’orologio",
+        "torch": "nella torcia"
+      },
+      "play": {
+        "title": "Una pila, due apparecchi",
+        "hint": "Lasciate esaurire la carica o spostate il cursore. Poi: fin dove arriva la stessa pila nel gelo, o con una torcia più debole?",
+        "caption": "I due apparecchi con la stessa pila: che cosa farebbero adesso? Sotto la pila ci sono la carica e la tensione a riposo, cioè senza apparecchio. Le lancette girano solo per mostrare che l’orologio va, non al ritmo vero.",
+        "charge": "Carica rimasta",
+        "power": "Potenza della torcia",
+        "power_hint": "Quanto la torcia chiede alla pila. La sua elettronica tiene costante la luce e ha bisogno di almeno 0,8 V. Il valore è scelto qui.",
+        "celsius": "Temperatura nella torcia",
+        "celsius_hint": "Il freddo aumenta la resistenza dentro la pila. L’orologio è appeso in casa: per lui non vale.",
+        "frost": "Gelo",
+        "warm": "In casa",
+        "inner": "Resistenza interna",
+        "most": "Al massimo per la torcia",
+        "heat": "Resta nella pila come calore",
+        "torch_left": "La torcia dura ancora",
+        "clock_left": "L’orologio va ancora",
+        "clock_drop": "L’orologio abbassa la tensione di",
+        "status": {
+          "both": "Carica {{charge}} %: la torcia riceve i suoi {{need}} W a {{under}} V. La pila non dà più di {{most}} W. Anche l’orologio va.",
+          "dark": "Carica {{charge}} %: troppo debole per la torcia. Le servono {{need}} W e la pila ne dà solo {{most}} W. L’orologio andrà ancora per {{days}} d.",
+          "light": "Carica {{charge}} %: ora l’orologio è fermo. Sotto 1,2 V non va, e la pila anche a riposo non ha più di {{rest}} V. A questa torcia debole basta ancora.",
+          "none": "Carica {{charge}} %: sono fermi tutti e due. Anche a riposo la pila non ha più di {{rest}} V, troppo poco per l’orologio, e con {{most}} W dà troppo poca potenza per la torcia."
+        }
+      },
+      "model": {
+        "intro": "In una pila non c’è solo una tensione, ma anche una resistenza: la corrente deve attraversare la pila stessa. La si immagina come una sorgente di tensione perfetta con una resistenza davanti.",
+        "drop": "Più corrente scorre, più tensione si perde già dentro la pila. Senza corrente si misura tutta la tensione, anche su una pila stanca.",
+        "power": "La potenza per l’apparecchio è tensione per corrente. L’ultima parte è il calore che resta nella pila. Cresce con il quadrato della corrente e a un certo punto si mangia il guadagno: più corrente dà allora meno potenza, non di più.",
+        "most": "È il massimo che la pila può dare alla torcia senza scendere sotto 0,8 V. Consumandosi, la tensione a riposo cala e la resistenza sale: 0,45 Ω piena, 0,61 Ω a metà, 0,90 Ω vuota. Entrambe abbassano il limite, da 1,40 W a 0,27 W.",
+        "cold": "Il freddo agisce come l’età. Energizer scrive che rallenta le reazioni chimiche e rende meno mobili gli ioni nell’elettrolita; a −20 °C la resistenza di una pila nuova è nel suo diagramma 2,7 volte quella a 20 °C. In questo modello anche una pila piena dà allora solo 0,52 W. Ma la carica non è persa: al caldo la potenza ritorna.",
+        "chemistry": "In una pila alcalina si consumano zinco e biossido di manganese. Lo zinco diventa ossido di zinco e il biossido di manganese accoglie gli elettroni. Energizer attribuisce l’aumento della resistenza a sottoprodotti che si formano sulla superficie degli elettrodi e alle sostanze che scarseggiano."
+      },
+      "computed": {
+        "intro": "Le curve della pila sono misurate, non calcolate. Nel 2004 Texas Instruments ha scaricato una pila AA a 330 mW costanti e ha registrato la tensione a riposo e sotto carico. Wikipedia dà entrambe le curve per ogni decimo della carica; fra l’uno e l’altro questa pagina traccia rette.",
+        "inner": "La resistenza segue dalle due tensioni: ciò che manca sotto carico, diviso per la corrente. Che resti uguale per correnti più forti e più deboli è un’ipotesi. I 330 mW sono stati misurati probabilmente all’uscita del convertitore che alza la tensione; la pila dava allora un po’ di più, e la sua resistenza sarebbe un po’ più piccola.",
+        "under": "La tensione nella torcia accesa. Se cala, l’elettronica preleva più corrente per avere la stessa potenza, e questo abbassa ancora la tensione. Con una pila piena e 1 W è di 1,22 V.",
+        "hours": "La durata della luce è la somma di 200 piccoli passi della carica. La carica intera è posta a 2 Ah: tanto ha dato, secondo la scheda tecnica, una pila AA di Duracell a 0,25 W fino a scendere a 0,8 V.",
+        "compared": "Quanto è giusto? A 0,5 W la torcia dura qui 3,8 h; la pila di Duracell è arrivata a 3,7 h. A 1 W sono qui solo 0,5 h, là circa 0,9 h: nel modello torce così forti si spengono troppo presto. E la pila stessa di Texas Instruments è durata a 330 mW circa 5,2 h invece di 6,7 h. Le pile sono diverse fra loro.",
+        "left_out": "Si trascura che una pila si riprende durante una pausa, che con poca corrente dà più carica e che negli anni ne perde un po’ anche da sola. Una torcia più vecchia, con lampadina a filamento e senza elettronica, non si spegnerebbe di colpo: farebbe sempre meno luce."
+      },
+      "sweet": {
+        "answer": "Una pila è scarica sempre e solo per un certo apparecchio: quando non riesce più a dargli la sua potenza con tensione sufficiente. Per la torcia da 1 W, in questo modello, accade già quando resta il 77 % della carica; a una pila di Duracell, secondo il diagramma del produttore, ne restava allora circa il 60 %. L’orologio va avanti ancora 370 giorni.",
+        "caption": "La stessa pila, piena al margine sinistro, vuota al destro. Nell’orologio conserva quasi la tensione a riposo; nella torcia da 1 W la tensione crolla. I punti mostrano dove l’apparecchio si ferma, le linee tratteggiate quanti volt gli servono.",
+        "torch": "Poco prima di spegnersi la torcia preleva 1,25 A, e il 41 % del lavoro resta nella pila come calore. Un attimo dopo nessuna corrente può più dare quel watt senza che la tensione scenda sotto 0,8 V. L’orologio invece chiede meno di un quattromillesimo di tanto. Non abbassa la tensione nemmeno di un decimo di millivolt.",
+        "clock": "Ecco quanto dura la carica. Si calcola con 150 µA e almeno 1,2 V. Sono i valori della scheda tecnica di un movimento d’orologio con due pile AA, pendolo e suoneria; l’azionamento del pendolo non vi è compreso, e qui una sola pila muove soltanto le lancette. A riposo ha 1,2 V finché resta il 10 %. Una pila nuova basta così per 500 giorni. Movimenti più parsimoniosi durano di più.",
+        "tester": "Perciò un voltmetro su una pila a riposo inganna: al 77 % in questo modello segna ancora 1,37 V. Energizer consiglia di misurare la tensione sotto carico, per una pila da 1,5 V su circa 10 Ω.",
+        "links": "Da dove viene la tensione, che cosa si muove in una batteria ricaricabile e quanto fa in un anno un piccolo consumo:"
+      },
+      "symbols": {
+        "V": "la tensione che riceve l’apparecchio",
+        "V0": "la tensione della pila a riposo",
+        "r": "la resistenza dentro la pila",
+        "I": "la corrente",
+        "P": "la potenza che riceve l’apparecchio",
+        "Vmin": "la tensione minima che serve alla torcia, 0,8 V",
+        "VT": "la tensione nella prova, sotto 330 mW",
+        "PT": "la potenza nella prova, 0,33 W",
+        "t": "il tempo per cui l’apparecchio funziona",
+        "Q": "la carica utilizzabile; 1 Ah sono 3600 coulomb",
+        "Pmax": "la massima potenza che la pila può dare alla torcia"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "tiredbattery_V": "la tensione che riceve l’apparecchio",
+        "tiredbattery_V0": "la tensione della pila a riposo",
+        "tiredbattery_r": "la resistenza dentro la pila",
+        "tiredbattery_I": "la corrente",
+        "tiredbattery_P": "la potenza che riceve l’apparecchio",
+        "tiredbattery_Vmin": "la tensione minima che serve alla torcia, 0,8 V",
+        "tiredbattery_VT": "la tensione nella prova, sotto 330 mW",
+        "tiredbattery_PT": "la potenza nella prova, 0,33 W",
+        "tiredbattery_t": "il tempo per cui l’apparecchio funziona",
+        "tiredbattery_Q": "la carica utilizzabile; 1 Ah sono 3600 coulomb",
+        "tiredbattery_f": "quante volte la resistenza è maggiore con questo freddo rispetto a 20 °C",
+        "tiredbattery_Vm": "la tensione media nella torcia"
+      },
+      "cases": {
+        "tiredbattery": {
+          "loaded": {
+            "title": "A metà sotto 330 mW: 1,12 V",
+            "setting": "Carica 50 %, una torcia da 0,33 W, 20 °C.",
+            "reads": "La tensione nella torcia.",
+            "why": "Verifica che la pagina riproduca la misura. Non è una prova indipendente: la resistenza viene dalla stessa tabella."
+          },
+          "tester": {
+            "title": "Un quinto rimasto, provata: 1,1 V",
+            "setting": "Carica 20 %. Su 10 Ω, 1,1 V sono una potenza di 0,121 W; tanto assorbe qui la torcia.",
+            "reads": "La tensione nella torcia.",
+            "why": "Confronta con la regola pratica di Energizer. La pagina dà 1,17 V: è un’altra pila, e la fonte dice «circa»."
+          },
+          "half": {
+            "title": "Una torcia da 0,5 W: 3,7 h",
+            "setting": "Pila piena, una torcia da 0,5 W, 20 °C.",
+            "reads": "Quanto dura la torcia prima di spegnersi.",
+            "why": "Confronta con una pila di Duracell fino a 0,8 V, letto dal diagramma della scheda tecnica. La pagina dà 3,79 h."
+          },
+          "dark": {
+            "title": "Quando si spegne la torcia: al 77 %",
+            "setting": "Una torcia da 1 W, 20 °C.",
+            "reads": "La carica che resta allo spegnimento.",
+            "why": "Verifica la risposta della pagina: la carica alla quale 1 W si ottiene ancora appena a 0,8 V.",
+            "step": "All’80 % il lato sinistro è 0,8 · 0,58 = 0,464 e il destro 0,423: basta. Al 70 % sono 0,432 e 0,509: non basta. L’avanzo scende dunque da 0,041 a −0,077 ed è zero dopo 0,35 del tratto, al 76,5 %."
+          },
+          "frost": {
+            "title": "Pila piena nel gelo: 1,2 Ω",
+            "setting": "Pila piena, −20 °C nella torcia.",
+            "reads": "La resistenza dentro la pila.",
+            "why": "Verifica come la pagina mette il freddo nella resistenza.",
+            "step": "Dalla prova: (1,59 − 1,49) · 1,49 / 0,33 = 0,4515 Ω a 20 °C. Nel diagramma di Energizer sono 0,4 Ω a −20 °C e 0,15 Ω a 20 °C, cioè 2,67 volte tanto: 1,204 Ω."
+          },
+          "clock": {
+            "title": "Una pila nuova nell’orologio: 500 giorni",
+            "setting": "Pila piena.",
+            "reads": "Quanti giorni va ancora l’orologio.",
+            "why": "Verifica quanto va l’orologio. La scheda tecnica promette «≥ 6 mesi», ma per un movimento con due pile che suona anche le ore e muove un pendolo. Se ne prendono solo i 150 µA senza pendolo e gli 1,2 V, qui per una pila.",
+            "step": "Di 2 Ah il 90 % è utilizzabile finché la tensione a riposo scende a 1,2 V: 1,8 Ah. Diviso per 0,00015 A fa 12000 h, cioè 500 giorni."
+          }
+        }
+      }
+    }
+  }
+}

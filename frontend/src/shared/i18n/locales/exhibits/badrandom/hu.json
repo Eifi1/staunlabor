@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "badrandom": {
+      "view_cloud": "Pontokkal teli kocka, ferdén felülről nézve; három éle 1-essel, 2-essel és 3-assal van jelölve",
+      "view_slice": "Két négyzet pontokkal: a RANDU-nál ferde csíkokban, a MINSTD-nél mindenütt szétszórva",
+      "at": {
+        "cube": "Egy számítógép 0 és 1 közötti számokat számol ki, amelyeknek véletlennek kell látszaniuk. Minden három egymást követő szám egy pontot ad: az első azt mondja meg, mennyire jobbra, a második, mennyire hátra, a harmadik, mennyire fölfelé. Így telik meg egy kocka pontokkal.",
+        "turn": "Forgassa el a kockát. Szinte minden irányból ködös. Csak néhány irányból rendeződnek a pontok csíkokba: mind néhány síkon vannak, és Ön ezeket az élük felől látja."
+      },
+      "cloud": {
+        "caption": "Minden pont három egymást követő számot jelent; az 1, 2 és 3 számjegy az élüket nevezi meg. A rajz távlat nélküli: ami hátul van, ugyanakkora."
+      },
+      "play": {
+        "title": "A pontfelhő forgatása",
+        "hint": "Hagyja forogni a kockát, húzza el saját kezűleg, vagy állítsa a síkok élére. Aztán válasszon másik gépet.",
+        "again": "Új kezdőszám",
+        "to_edge": "Élére",
+        "machine": "Véletlengép",
+        "machine_randu": "RANDU",
+        "machine_minstd": "MINSTD",
+        "machine_tiny": "Apró",
+        "about_randu": "A RANDU-t főleg az 1960-as és 1970-es években használták. Az utolsó számot megszorozza 65539-cel, és megtartja a 2147483648-cal való osztás maradékát.",
+        "about_minstd": "A MINSTD-t 1988-ban javasolták minimális mércének. A recept ugyanaz, csak más számokkal: szorozva 16807-tel, a 2147483647-tel való osztás maradéka.",
+        "about_tiny": "Az Apró 37-tel szoroz, 1-et hozzáad, és megtartja a 128-cal való osztás maradékát. 128 szám után elölről kezdi, és minden további pont egy régire esik.",
+        "yaw": "Elforgatás",
+        "tilt": "Döntés",
+        "tilt_hint": "90°-nál pontosan felülről néz.",
+        "points": "Pontok",
+        "planes_tile": "Síkok, amelyeken pont van",
+        "gap_tile": "Síkok távolsága, az él része",
+        "most_tile": "Legfeljebb ennyi sík lehet",
+        "sixes_tile": "Hatosok aránya, igazságosan 16,7 %",
+        "different_tile": "Különböző pontok",
+        "period_tile": "Számok az újrakezdésig",
+        "status": {
+          "striped": "Az élük felől nézve: {{points}} különböző pont {{planes}} síkon.",
+          "off": "A tekintet {{off}}°-kal elkerüli a síkokat. Forgassa tovább.",
+          "steep": "A tekintet {{off}}°-kal elkerüli a síkokat. Ilyen meredeken fölülről a forgatás nem segít, csak a kisebb döntés.",
+          "fine": "Ezek a pontok is síkokon vannak, legfeljebb {{planes}} síkon. Távolságuk az él {{gap}} %-a: túl sűrű ahhoz, hogy látsszon."
+        }
+      },
+      "sweet": {
+        "answer": "Pusztán számolással nem. Ugyanaz a kezdőszám, ugyanazok a számok: aki ismeri a receptet és az utolsó számot, az összes többit is ismeri. A jó recept elrejti ezt a rendet, a rossz megmutatja, amint a megfelelő irányból nézzük.",
+        "third": "A RANDU-nál a rend három egymást követő számban van: a harmadik a második hatszorosa mínusz az első kilencszerese, és ebből csak a tizedesvessző utáni rész. Az alábbi képen csak olyan pontok vannak, amelyeknek a második száma szinte pontosan egy fél. Ha ekkor az elsőt is ismerjük, a harmadiknak alig marad választása.",
+        "caption": "Vékony szelet a felhőből: jobbra az első szám, fölfelé a harmadik. 30 000 pont közül azok látszanak, amelyeknek a második száma 0,49 és 0,51 között van.",
+        "why_hidden": "Miért nem tűnik ez fel? Egyenként számlálva a számok nem feltűnők: körülbelül egyhatoduk lenne hatos. A csíkok pedig csak szűk tartományban látszanak: ha körülbelül 5°-kal mellénézünk, minden sík már a következőig elkenődik.",
+        "good": "A MINSTD-nek is vannak síkjai, mint minden ilyen gépnek. De 59-szer olyan sűrűn vannak. A kockában már nem látszanak, a számok mégis megjósolhatók."
+      },
+      "model": {
+        "intro": "Mindhárom gép egyetlen receptet követ, a lineáris kongruenciagenerátort: szorozni, hozzáadni, megtartani a maradékot. Más nem történik, és semmi sem véletlen benne.",
+        "recipe": "Így lesz egy számból a következő. m-mel osztva 0 és 1 között van.",
+        "three": "A RANDU szorzója 65539, azaz 2¹⁶ + 3. Számítógépnek ez kényelmes. Az ára akkor látszik, ha kétszer egymás után alkalmazzuk:",
+        "square": "Két lépés egyetlen szorzás a²-tel. Ebben 2³² a 2³¹ többszöröse, és kiesik a maradékból. Marad egy rövid szabály három egymást követő számra.",
+        "planes": "m-mel osztva a szabály azt mondja: ez az összeg minden pontra egész szám. Minden egész szám egy síkot ad. A kockában csak a −5 és 9 közötti tizenötnek van helye.",
+        "gap": "Ekkora az egyik síktól a következőig a távolság, kockaélben mérve: valamivel több mint egy tizenegyed.",
+        "bound": "Minden ilyen gép pontjai legfeljebb ennyi síkon elférnek. A korlát George Marsagliától származik. A RANDU-nál ez 2344 lenne 15 helyett.",
+        "left_out": "Kimaradt: sok más recept is van, és olyan készülékek, amelyek mérik a véletlent, nem számolják. Egy recept sok más próbát is kiáll vagy elbukik; itt csak a térbeli síkokról van szó.",
+        "quantumdice_link": "Véletlen, amelyet senki sem tud kiszámolni, a recept ismeretében sem:",
+        "runs_link": "Miről ismerhető fel egy kitalált véletlen sorozat:",
+        "poissonrain_link": "Miért alkot csomókat az igazi véletlen:"
+      },
+      "computed": {
+        "exact": "Az oldal egész számokkal számol, ezért kerekítési hiba nélkül. A síkokhoz azt számolja meg, hány különböző k egész szám fordul elő a látható pontok között.",
+        "edge": "Ennél az elforgatásnál és döntésnél a tekintet pontosan a RANDU síkjaiban van. Döntés nélkül ez 56,3°. A gomb ugyanezt az egyenletet oldja meg minden gépre.",
+        "others": "Minden gépnek saját szabálya van kis egész számokkal: 9, −6, 1 a RANDU-nál, 90, −44, 631 a MINSTD-nél, 2, 1, 1 az Aprónál. Ez az, amelynek síkjai a legtávolabb vannak egymástól. Az oldal akkor beszél csíkokról, ha egy sík a kocka mélységében a távolság felénél kevésbé kenődik el; ez a küszöb a mi választásunk.",
+        "sources": "Az alap a Wikipédia, az OEIS A096555 számsorozata, valamint Guy Steele és Sebastiano Vigna cikke (2020), ahonnan az Apró is való. A hozzáadott 1 a mi választásunk. Marsaglia 1968-as cikkét, a „Random Numbers Fall Mainly in the Planes” címűt, eredetiben nem olvastuk."
+      },
+      "symbols": {
+        "x": "a gép n-edik száma, egész szám",
+        "u": "ugyanez a szám m-mel osztva, 0 és 1 között",
+        "a": "a gép szorzója",
+        "c": "amit hozzáad: az Aprónál 1, különben 0",
+        "m": "a szám, amellyel oszt",
+        "mod": "az osztás maradéka",
+        "a_randu": "a RANDU szorzója, 65539",
+        "k": "a sík sorszáma, egész szám",
+        "d": "távolság síktól síkig, kockaélben",
+        "N": "a síkok száma a kockában",
+        "phi": "elforgatás fokban",
+        "theta": "döntés fokban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "badrandom": {
+          "sequence": {
+            "title": "A RANDU 25. száma",
+            "setting": "RANDU, 1-es kezdőszámmal.",
+            "reads": "24-szer szorozni és megtartani a maradékot.",
+            "why": "Számról számra összeveti a számolást a közzétett sorozattal."
+          },
+          "planes": {
+            "title": "RANDU: 15 sík",
+            "setting": "RANDU, 2000 pont.",
+            "reads": "Az egész számok, amelyeknek van helyük a kockában.",
+            "why": "Ellenőrzi, hány síkon vannak valóban a látható pontok."
+          },
+          "bound": {
+            "title": "Legfeljebb 2344 sík lehetséges",
+            "setting": "RANDU, m = 2³¹.",
+            "reads": "6-szor m köbgyöke, lefelé kerekítve.",
+            "why": "Összeveti Marsaglia korlátját a forrás értékével."
+          },
+          "round": {
+            "title": "Az Apró 128 szám után ismétel",
+            "setting": "Apró, 2000 pont.",
+            "reads": "A kör olyan hosszú, mint m.",
+            "why": "Ellenőrzi, hogy 2000 pont közül csak 128 különböző. A 37 és az 1 teljesíti a forrás három feltételét."
+          },
+          "gap": {
+            "title": "Síktól síkig az él 9,2 %-a",
+            "setting": "RANDU.",
+            "reads": "Egy osztva a (9, −6, 1) nyíl hosszával.",
+            "why": "Ellenőrzi a síkok távolságát.",
+            "step": "A forrás szabálya, az első szám 9-szerese mínusz a második 6-szorosa plusz a harmadik, a (9, −6, 1) nyilat adja, amely merőleges a síkokra. Hossza 81 + 36 + 1 = 118 gyöke, a távolság egy osztva ezzel a hosszal."
+          },
+          "edge": {
+            "title": "Döntés nélkül 56,31°-nál élére áll",
+            "setting": "RANDU, elforgatás 56,31°, döntés 0°.",
+            "reads": "Az elforgatás tangense 9 osztva 6-tal.",
+            "why": "Ellenőrzi az irányt, amelyből a csíkok megjelennek.",
+            "step": "A tekintet akkor van a síkokban, ha merőleges a (9, −6, 1) nyílra. Vízszintesen az iránya (cos φ, sin φ, 0). Tehát 9 cos φ − 6 sin φ = 0."
+          }
+        }
+      },
+      "symbols": {
+        "badrandom_x": "a gép n-edik száma, egész szám",
+        "badrandom_u": "ugyanez a szám m-mel osztva, 0 és 1 között",
+        "badrandom_m": "a szám, amellyel oszt",
+        "badrandom_k": "a sík sorszáma, egész szám",
+        "badrandom_d": "távolság síktól síkig, kockaélben",
+        "badrandom_N": "a síkok száma a kockában",
+        "badrandom_phi": "elforgatás fokban",
+        "badrandom_P": "számok, amíg a gép elölről kezdi"
+      }
+    }
+  }
+}

@@ -1,0 +1,194 @@
+[
+ {
+  "key": "conducts",
+  "unit": "",
+  "expected": 4.0,
+  "measured": 4.44444444444,
+  "deviation": 0.111111111111,
+  "tolerance": 0.12,
+  "derived": false,
+  "setting": {
+   "block": "steel",
+   "bed_c": 500.0,
+   "step_s": 0.5,
+   "wood_kg_m3": 450.0
+  },
+  "sources": [
+   {
+    "cite": "D. Willey, “Firewalking Myth vs Physics”, University of Pittsburgh at Johnstown",
+    "url": "https://sites.pitt.edu/~dwilley/Fire/FireTxt/fire.html",
+    "quote": "but the thermal conductivity of coarse charcoal is very small and that of skin or flesh is only about four times more."
+   },
+   {
+    "cite": "P. B. Cachim, J.-M. Franssen, “Comparison between the charring rate model and the conductive model of Eurocode 5”, Fire and Materials 33 (2009) 129–143, §2.2 and table II (the authors' version)",
+    "url": "https://orbi.uliege.be/handle/2268/4998",
+    "quote": "The equivalent conductivity, specific heat capacity and density ratio (the ratio between density at a specific temperature and density of dry wood) as defined in EC5 are presented in Table II. … Temperature (°C) | Density ratio, G | Conductivity, λ (W/mK) | Specific heat capacity, c (J/kgK) … 500 | 0.33 | 0.090 | 1200"
+   }
+  ]
+ },
+ {
+  "key": "touching",
+  "unit": "°C",
+  "expected": 84.6060046436,
+  "measured": 84.6060046436,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "block": "steel",
+   "bed_c": 500.0,
+   "step_s": 0.5,
+   "wood_kg_m3": 450.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Thermal effusivity”, §Temperature at a contact surface",
+    "url": "https://en.wikipedia.org/wiki/Thermal_effusivity#Temperature_at_a_contact_surface",
+    "quote": "Tm = T1 + (T2 − T1) e2/(e2 + e1) = (e1T1 + e2T2)/(e1 + e2). This expression is valid for all times for semi-infinite bodies in perfect thermal contact."
+   },
+   {
+    "cite": "P. B. Cachim, J.-M. Franssen, “Comparison between the charring rate model and the conductive model of Eurocode 5”, Fire and Materials 33 (2009) 129–143, §2.2 and table II (the authors' version)",
+    "url": "https://orbi.uliege.be/handle/2268/4998",
+    "quote": "The equivalent conductivity, specific heat capacity and density ratio (the ratio between density at a specific temperature and density of dry wood) as defined in EC5 are presented in Table II. … Temperature (°C) | Density ratio, G | Conductivity, λ (W/mK) | Specific heat capacity, c (J/kgK) … 500 | 0.33 | 0.090 | 1200"
+   },
+   {
+    "cite": "Wikipedia, “Thermal effusivity”, table “List of thermal effusivities”",
+    "url": "https://en.wikipedia.org/wiki/Thermal_effusivity",
+    "quote": "Material | Thermal effusivity kJ/(m² K √s) … Skin | 1.0"
+   },
+   {
+    "cite": "NBSIR 81-2320, National Bureau of Standards (1981), §2.2 Initial Tissue Temperature Profile",
+    "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/IR/nbsir81-2320.pdf",
+    "quote": "The core or deep body temperature is approximately 37 °C, while the surface temperature under indoor ambient conditions is about 32 °C."
+   }
+  ]
+ },
+ {
+  "key": "drawn",
+  "unit": "m",
+  "expected": 0.00100503781526,
+  "measured": 0.00100503781526,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "block": "steel",
+   "bed_c": 500.0,
+   "step_s": 0.5,
+   "wood_kg_m3": 450.0
+  },
+  "sources": [
+   {
+    "cite": "C. J. M. Lasance, “Thermal Effusivity”, Electronics Cooling, November 2007 (the page's product sign in 2√(a·t) is a broken character; written here as ·)",
+    "url": "https://www.electronics-cooling.com/2007/11/thermal-effusivity/",
+    "quote": "This is ‘controlled’ by the thermal penetration depth δ, roughly equal to 2√(a·t), with t the time. It is essentially the distance from the surface at which the temperature begins to rise at some time t after excitation at the surface."
+   },
+   {
+    "cite": "P. B. Cachim, J.-M. Franssen, “Comparison between the charring rate model and the conductive model of Eurocode 5”, Fire and Materials 33 (2009) 129–143, §2.2 and table II (the authors' version)",
+    "url": "https://orbi.uliege.be/handle/2268/4998",
+    "quote": "The equivalent conductivity, specific heat capacity and density ratio (the ratio between density at a specific temperature and density of dry wood) as defined in EC5 are presented in Table II. … Temperature (°C) | Density ratio, G | Conductivity, λ (W/mK) | Specific heat capacity, c (J/kgK) … 500 | 0.33 | 0.090 | 1200"
+   }
+  ]
+ },
+ {
+  "key": "heat",
+  "unit": "J/m²",
+  "expected": 41973.5189107,
+  "measured": 41973.5189107,
+  "deviation": 1.73346381314e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "block": "steel",
+   "bed_c": 500.0,
+   "step_s": 0.5,
+   "wood_kg_m3": 450.0
+  },
+  "sources": [
+   {
+    "cite": "M. M. Yovanovich, “Transient Conduction in Halfspace: Dirichlet Problem”, University of Waterloo, ME 353 (Maple worksheet hsdirichlet)",
+    "url": "https://www.mhtlab.uwaterloo.ca/courses_old/me353/maple/trancond/hsdirichlet1.html",
+    "quote": "T:= Ti + (T0-Ti)*erfc(x/(2*sqrt(alpha*t))); … Average surface heat flux. … Alternative relation. q0ave:= 2/sqrt(Pi)*k*(T0-Ti)/sqrt(alpha*t1);"
+   },
+   {
+    "cite": "Wikipedia, “Thermal effusivity”, §Temperature at a contact surface",
+    "url": "https://en.wikipedia.org/wiki/Thermal_effusivity#Temperature_at_a_contact_surface",
+    "quote": "Tm = T1 + (T2 − T1) e2/(e2 + e1) = (e1T1 + e2T2)/(e1 + e2). This expression is valid for all times for semi-infinite bodies in perfect thermal contact."
+   },
+   {
+    "cite": "P. B. Cachim, J.-M. Franssen, “Comparison between the charring rate model and the conductive model of Eurocode 5”, Fire and Materials 33 (2009) 129–143, §2.2 and table II (the authors' version)",
+    "url": "https://orbi.uliege.be/handle/2268/4998",
+    "quote": "The equivalent conductivity, specific heat capacity and density ratio (the ratio between density at a specific temperature and density of dry wood) as defined in EC5 are presented in Table II. … Temperature (°C) | Density ratio, G | Conductivity, λ (W/mK) | Specific heat capacity, c (J/kgK) … 500 | 0.33 | 0.090 | 1200"
+   }
+  ]
+ },
+ {
+  "key": "below",
+  "unit": "°C",
+  "expected": 74.2209137891,
+  "measured": 74.2209137891,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "block": "steel",
+   "bed_c": 500.0,
+   "step_s": 0.5,
+   "wood_kg_m3": 450.0
+  },
+  "sources": [
+   {
+    "cite": "M. M. Yovanovich, “Transient Conduction in Halfspace: Dirichlet Problem”, University of Waterloo, ME 353 (Maple worksheet hsdirichlet)",
+    "url": "https://www.mhtlab.uwaterloo.ca/courses_old/me353/maple/trancond/hsdirichlet1.html",
+    "quote": "T:= Ti + (T0-Ti)*erfc(x/(2*sqrt(alpha*t))); … Average surface heat flux. … Alternative relation. q0ave:= 2/sqrt(Pi)*k*(T0-Ti)/sqrt(alpha*t1);"
+   },
+   {
+    "cite": "Wikipedia, “Thermal effusivity”, §Temperature at a contact surface",
+    "url": "https://en.wikipedia.org/wiki/Thermal_effusivity#Temperature_at_a_contact_surface",
+    "quote": "Tm = T1 + (T2 − T1) e2/(e2 + e1) = (e1T1 + e2T2)/(e1 + e2). This expression is valid for all times for semi-infinite bodies in perfect thermal contact."
+   },
+   {
+    "cite": "P. B. Cachim, J.-M. Franssen, “Comparison between the charring rate model and the conductive model of Eurocode 5”, Fire and Materials 33 (2009) 129–143, §2.2 and table II (the authors' version)",
+    "url": "https://orbi.uliege.be/handle/2268/4998",
+    "quote": "The equivalent conductivity, specific heat capacity and density ratio (the ratio between density at a specific temperature and density of dry wood) as defined in EC5 are presented in Table II. … Temperature (°C) | Density ratio, G | Conductivity, λ (W/mK) | Specific heat capacity, c (J/kgK) … 500 | 0.33 | 0.090 | 1200"
+   }
+  ]
+ },
+ {
+  "key": "steel",
+  "unit": "",
+  "expected": 7.8655042006,
+  "measured": 7.8655042006,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "block": "steel",
+   "bed_c": 500.0,
+   "step_s": 0.5,
+   "wood_kg_m3": 450.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Thermal effusivity”, §Temperature at a contact surface",
+    "url": "https://en.wikipedia.org/wiki/Thermal_effusivity#Temperature_at_a_contact_surface",
+    "quote": "Tm = T1 + (T2 − T1) e2/(e2 + e1) = (e1T1 + e2T2)/(e1 + e2). This expression is valid for all times for semi-infinite bodies in perfect thermal contact."
+   },
+   {
+    "cite": "M. M. Yovanovich, “Transient Conduction in Halfspace: Dirichlet Problem”, University of Waterloo, ME 353 (Maple worksheet hsdirichlet)",
+    "url": "https://www.mhtlab.uwaterloo.ca/courses_old/me353/maple/trancond/hsdirichlet1.html",
+    "quote": "T:= Ti + (T0-Ti)*erfc(x/(2*sqrt(alpha*t))); … Average surface heat flux. … Alternative relation. q0ave:= 2/sqrt(Pi)*k*(T0-Ti)/sqrt(alpha*t1);"
+   },
+   {
+    "cite": "Thermtest, “Materials Thermal Properties Database”, row “steel stainless 304”",
+    "url": "https://thermtest.com/thermal-resources/materials-database",
+    "quote": "Material | Thermal Conductivity (W/m*K) | Thermal Diffusivity (mm2/s) | Specific Heat Capacity (J/kg*K) | Volumetric Specific Heat(MJ/m³K) | Thermal Effusivity (Ws0.5/(m2K)) | Material Density (kg/m3) … steel stainless 304 | 14.644 | 3.68 | 502 | 3.976 | 7631 | 7920"
+   },
+   {
+    "cite": "P. B. Cachim, J.-M. Franssen, “Comparison between the charring rate model and the conductive model of Eurocode 5”, Fire and Materials 33 (2009) 129–143, §2.2 and table II (the authors' version)",
+    "url": "https://orbi.uliege.be/handle/2268/4998",
+    "quote": "The equivalent conductivity, specific heat capacity and density ratio (the ratio between density at a specific temperature and density of dry wood) as defined in EC5 are presented in Table II. … Temperature (°C) | Density ratio, G | Conductivity, λ (W/mK) | Specific heat capacity, c (J/kgK) … 500 | 0.33 | 0.090 | 1200"
+   }
+  ]
+ }
+]

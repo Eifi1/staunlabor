@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "sauna": {
+      "at": {
+        "room": "In einer finnischen Sauna ist die Luft 80 bis 100 °C heiss, und man sitzt minutenlang darin. Wasser von 60 °C dagegen verbrüht die Haut in wenigen Sekunden.",
+        "page": "Hier liegen vier Stellen derselben nackten Haut nebeneinander: in der Saunaluft, in einem Zuber mit heissem Wasser, unter einem Brett und unter einer Stahlplatte, beide so heiss wie die Luft. Eine Uhr läuft neun Minuten, und unter jeder Stelle steht, wie warm die Haut dort ist und wie viel Wärme sie aufgenommen hat."
+      },
+      "view_skin": "Vier Hautstellen im Schnitt, bedeckt von Luft, Wasser, Holz und Stahl; je röter, desto wärmer, und so tief, wie die Wärme gekommen ist",
+      "view_chart": "Diagramm: Temperatur der Haut über neun Minuten; Stahl, Wasser und Holz heizen sie sofort auf, die Luft nur langsam",
+      "view_flow": "Balken: Was die Luft der Haut an Wärme bringt, vor und nach einer Kelle Wasser; vorher kühlt der Schweiss, nachher heizt der Dampf",
+      "play": {
+        "title": "Vier Stellen Haut",
+        "hint": "Lassen Sie die Zeit laufen und vergleichen Sie Luft und Wasser. Giessen Sie dann eine Kelle auf den Ofen und achten Sie auf die vierte Minute.",
+        "ladles": "Kellen Wasser auf den Ofen (nach 4 Minuten)",
+        "seconds": "Zeit",
+        "air_c": "Temperatur in der Sauna",
+        "air_hint": "Gilt auch für das Brett und die Stahlplatte.",
+        "humidity_pct": "Luftfeuchtigkeit",
+        "humidity_hint": "Bei 90 °C sind 10 % schon viel Wasser: Diese Luft ist erst an Dingen unter 39.5 °C gesättigt.",
+        "water_c": "Temperatur im Zuber",
+        "caption": "Fett unter jeder Stelle: Temperatur der Haut an der Oberfläche; darunter die Wärme, die sie bisher aufgenommen hat. Rot reicht so tief, wie die Wärme gekommen ist (blau: ausgekühlt). Tropfen auf der Haut: Wasser aus der Luft setzt sich ab. Pfeile nach oben: Schweiss verdunstet.",
+        "chart_caption": "Temperatur der Haut in °C. Die gestrichelte rote Linie liegt bei 44 °C: Von da an schadet Wärme der Haut, dort nach etwa sechs Stunden, höher viel rascher. Die Zeitachse ist am Anfang gedehnt.",
+        "time_s": "{{n}} s",
+        "time_min": "{{n}} min",
+        "not_reached": "nicht in neun Minuten",
+        "status": {
+          "start": "Die Haut ist überall {{skin}} °C warm. Welche der vier Stellen wird zuerst zu heiss, welche zuletzt?",
+          "wet": "Nach {{time}}: In der Luft ist die Haut {{air}} °C warm, im Zuber {{water}} °C. Auf die Haut in der Luft setzt sich Wasser und wärmt sie mit.",
+          "sweat": "Nach {{time}}: In der Luft ist die Haut {{air}} °C warm, im Zuber {{water}} °C. An der Luft verdunstet Schweiss und bremst das Aufheizen.",
+          "cools": "Nach {{time}}: In der Luft ist die Haut {{air}} °C warm, im Zuber {{water}} °C. An der Luft kühlt sie gerade ab: Der Schweiss nimmt mehr Wärme mit, als die Luft bringt.",
+          "hot": "Nach {{time}}: In der Luft ist die Haut {{air}} °C warm, im Zuber {{water}} °C. In der Luft liegt sie nun bei der Marke von {{harm}} °C oder darüber; das Blut, das echte Haut kühlt, fehlt im Modell."
+        },
+        "tiles": {
+          "air": "Von der Luft, die vorbeistreicht",
+          "walls": "Strahlung der Wände",
+          "water": "Vom Wasser: Tau (+) oder Schweiss (−)",
+          "total": "Luft, Wände und Wasser zusammen",
+          "dew": "Taupunkt der Luft",
+          "harm": "Haut in der Luft erreicht 44 °C nach"
+        }
+      },
+      "scene": {
+        "air": "Luft",
+        "water": "Wasser",
+        "wood": "Holz",
+        "steel": "Stahl",
+        "scale": "1 cm in der Haut"
+      },
+      "chart": {
+        "air": "in der Luft",
+        "water": "im Wasser",
+        "wood": "unter Holz",
+        "steel": "unter Stahl",
+        "axis_x": "Zeit in Minuten, zuerst in Sekunden"
+      },
+      "flow": {
+        "before": "vor der Kelle",
+        "after": "gleich danach",
+        "air": "Luft, die vorbeistreicht",
+        "walls": "Strahlung der heissen Wände",
+        "water": "Wasser: verdunstet (−) oder setzt sich ab (+)",
+        "caption": "Wärme je Sekunde und Quadratmeter Haut, bei 90 °C und 10 % Feuchte, wenn nach vier Minuten eine Kelle auf den Ofen kommt. Das Thermometer zeigt beide Male 90 °C."
+      },
+      "model": {
+        "intro": "Ob Haut zu heiss wird, hängt davon ab, wie viel Wärme in jeder Sekunde hineinfliesst und wie rasch sie im Körper weiterkommt. Heisse Luft bringt Wärme auf drei Wegen: Sie streicht vorbei, die Wände strahlen, und ihr Wasserdampf kann sich auf der Haut absetzen.",
+        "flow": "So viel Wärme bringt die Luft je Quadratmeter: durch Vorbeistreichen, durch Strahlung und durch Wasser. Der dritte Teil ist negativ, solange Schweiss verdunsten kann. Nach zehn Sekunden sind es bei 90 °C und 10 % Feuchte 236, 320 und 61 W/m².",
+        "sweat": "Verdunsten kann Schweiss nur, wenn der Dampfdruck an der Haut höher ist als in der Luft. Zu Beginn ist die Haut mit 35 °C kälter als der Taupunkt der Luft, 39.5 °C: Dann setzt sich Wasser auf sie ab wie auf eine kalte Flasche. Nach einer Minute ist sie im Modell wärmer, und der Schweiss beginnt zu kühlen, mit höchstens 200 W/m².",
+        "water": "Wasser leitet Wärme viel besser als Luft und speichert weit mehr davon. Schon die erste Berührung bringt die Haut im Zuber von 60 °C auf gut 50 °C, und dann strömt ständig heisses Wasser nach.",
+        "touch": "Holz und Stahl berühren die Haut ebenso direkt. Sofort stellt sich eine gemeinsame Temperatur ein, und die hängt vom Stoff ab:",
+        "contact": "Je besser ein Stoff Wärme nachliefert, desto näher liegt die gemeinsame Temperatur bei seiner. Bei 90 °C sind es unter Holz 51.7 °C, unter Stahl 83.6 °C.",
+        "bench": "Auch das Holz wäre also zu heiss, wäre es so heiss wie die Luft oben. In einer Studie von 2026 waren es in Sitzhöhe im Mittel nur 50.8 °C, 1.73 m über dem Boden 69.0 °C. Und Metall kann in der Sauna so heiss werden, dass man sich daran verbrennt.",
+        "blood": "Im Modell fehlt das Blut. Es trägt in der Sauna viel Wärme von der Haut ins Innere. Darum bleibt echte Haut bei 40 bis 41 °C, während die gerechnete nach neun Minuten bei 44.7 °C steht. Dafür wird mit der Zeit der ganze Körper wärmer; deshalb hat jeder Saunagang ein Ende.",
+        "link_contact": "Warum sich Metall und Holz so verschieden anfühlen, zeigt"
+      },
+      "computed": {
+        "skin": "Die Haut ist hier ein so dicker Körper, dass die Wärme sein Ende nicht erreicht: Nach neun Minuten ist sie 19 mm tief gekommen. Für einen solchen Körper kennt man die Lösung der Wärmeleitungsgleichung:",
+        "integral": "Jede Wärme, die früher hineinfloss, zählt noch, aber umso weniger, je länger sie Zeit hatte, in die Tiefe zu wandern.",
+        "steps": "Weil der Zufluss selbst von der Temperatur der Haut abhängt, wird in 120 Schritten gerechnet, der erste 0.04 s lang, der letzte 9 s. In jedem Schritt wird die Temperatur gesucht, die zu ihrem eigenen Zufluss passt.",
+        "still": "So viel Wärme bringt ruhige Luft einem ganzen Körper je Grad Unterschied. Die Formel ist an Messungen bis 50 °C angepasst; hier wird sie bis 100 °C weitergeführt. T steht für die Haut.",
+        "ladle": "Der Dampfdruck in der Sauna. Eine Kelle von 0.2 kg in 10 m³ Luft hebt ihn bei 90 °C um 3.4 kPa. Beide Grössen sind angenommen, ebenso, dass aller Dampf bleibt und die Luft gleich heiss.",
+        "tub": "Im Zuber gibt das Wasser seine Wärme zuerst ab wie ein fester Körper. Nach ein bis zwei Sekunden bringt die Strömung an der Haut mehr; für sie gilt die Formel von Churchill und Chu für eine senkrechte Platte, hier 18 cm hoch wie eine Hand. Wer die Hand bewegt, bekommt noch mehr Wärme ab.",
+        "measured": "Nach Leppäluoto (1988) bringt eine finnische Sauna der Haut 300 bis 600 W/m², und Schweiss nimmt etwa 200 W/m² mit. Im Modell bringt die Luft im Mittel der neun Minuten 503 W/m²; zieht man ab, was der Schweiss mitnimmt, bleiben 406 W/m².",
+        "blagden": "1775 berichtete der Arzt Charles Blagden der Royal Society von einem geheizten Zimmer. Joseph Banks blieb sieben Minuten darin; das Thermometer stand zuerst bei rund 99 °C. Die Uhrketten waren so heiss, dass man sie kaum berühren konnte. In einem gewöhnlichen Zimmer prüften die beiden auch heisse Flüssigkeiten: Wasser ertrugen sie bis 50.6 °C, Quecksilber nur bis 47.2 °C. Im Modell wird die Haut in beiden fast gleich warm, 44.6 und 44.8 °C. Das passt gut, vielleicht auch zufällig: Öl und Weingeist, die sie heisser ertrugen, sind nicht gerechnet.",
+        "left_out": "Nicht gerechnet: das Blut, die Schichten der Haut, ein wedelndes Tuch, das Glühen des Ofens, dass Schweiss erst nach und nach kommt und dass Dampf wieder abzieht. Bei so viel Dampf in der Luft ist die Formel für das Wasser nur eine Näherung. Eine Verbrennung wird nicht berechnet, und wie lange jemand in der Sauna bleiben kann, lässt sich hier nicht ablesen."
+      },
+      "sweet": {
+        "trick": "Ein Thermometer sagt, wie heiss etwas ist, aber nicht, wie rasch es seine Wärme hergibt. In den ersten zehn Sekunden nimmt ein Quadratmeter Haut im Modell aus der Luft von 90 °C 6.4 kJ auf, aus dem Wasser von 60 °C 63 kJ. Den kleinen Zufluss aus der Luft tragen Schweiss und Blut zum Teil von der Haut weg, und der Körper wird nur langsam wärmer. Für den grossen aus dem Wasser reicht das nicht.",
+        "ladle": "Darum fühlt sich eine Kelle Wasser auf dem Ofen wie eine Hitzewelle an. Die Luft wird im Modell nicht heisser, aber ihr Taupunkt steigt von 39.5 auf 46.8 °C, und die Haut mit ihren 42.8 °C liegt plötzlich darunter. Eben noch nahm der Schweiss 99 W/m² mit, nun setzt sich Wasser ab und bringt 140 W/m². Zusammen fliessen 60 % mehr Wärme in die Haut.",
+        "drops": "Was in der Sauna von der Haut tropft, ist also nicht nur Schweiss. In zwei Versuchen mit markiertem Wasser kam im Mittel rund die Hälfte und rund ein Drittel davon aus der Luft.",
+        "link_steam": "Wie viel Wärme im Dampf steckt, zeigt",
+        "link_fog": "Dasselbe Wasser aus der Luft, an kaltem Glas:"
+      },
+      "symbols": {
+        "q": "Wärme, die je Sekunde in einen Quadratmeter Haut fliesst",
+        "h": "Wärme durch Vorbeistreichen, je Grad Unterschied",
+        "TL": "Temperatur der Saunaluft und der Wände",
+        "T": "Temperatur der Haut an der Oberfläche",
+        "F": "Anteil der Haut, der die Wände sieht, 0.71",
+        "eps": "Emissionsgrad der Haut, 0.98",
+        "sigma": "Stefan-Boltzmann-Konstante",
+        "lewis": "Umrechnung von Wärme auf Wasser, 16.5",
+        "p": "Dampfdruck in der Saunaluft",
+        "ps": "Dampfdruck über nasser Haut von der Temperatur T",
+        "TK": "Gemeinsame Temperatur an der Berührungsstelle",
+        "T0": "Haut zu Beginn, 35 °C",
+        "TB": "Temperatur des Holzes oder des Stahls",
+        "eH": "Wärmeeindringzahl der Haut, 1000",
+        "eB": "Wärmeeindringzahl des Körpers, der sie berührt: Holz 437, Stahl 7630",
+        "Tt": "Temperatur der Haut zur Zeit t",
+        "qt": "Wärme, die zur früheren Zeit t′ hineinfloss, je Sekunde",
+        "t": "Zeit seit Beginn",
+        "tp": "Früherer Zeitpunkt",
+        "phi": "Relative Luftfeuchtigkeit, 10 % = 0.1",
+        "psL": "Höchster Dampfdruck in Luft dieser Temperatur",
+        "m": "Wasser, das auf dem Ofen verdampft",
+        "RW": "Gaskonstante von Wasserdampf, 461.5",
+        "V": "Luft in der Sauna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sauna": {
+          "load": {
+            "title": "Finnische Sauna: 300 bis 600 W/m²",
+            "setting": "90 °C, 10 % Feuchte, keine Kelle, neun Minuten.",
+            "reads": "Die Wärme aus Luft, Strahlung und Wasser, das sich absetzt, geteilt durch 540 s. Was der Schweiss mitnimmt, ist nicht abgezogen.",
+            "why": "Prüft, ob die Sauna im Modell so viel Wärme bringt, wie Leppäluoto angibt; den Verlust durch Schweiss nennt er getrennt. Verglichen wird mit der Mitte seines Bereichs, 450 W/m²; erlaubt ist der ganze Bereich."
+          },
+          "dew": {
+            "title": "Taupunkt der Saunaluft: 39 °C",
+            "setting": "90 °C und 10 % Feuchte.",
+            "reads": "Der Taupunkt der Luft.",
+            "why": "Prüft, unterhalb welcher Temperatur sich Wasser auf der Haut absetzt. Eine Tabelle für gesättigtes Wasser gibt 7.014 kPa und 39.05 °C; erlaubt sind 2 %."
+          },
+          "steel": {
+            "title": "Haut an 90 °C heissem Stahl: 83.6 °C",
+            "setting": "Stahl von 90 °C auf Haut von 35 °C.",
+            "reads": "Die Temperatur der Haut unter dem Stahl.",
+            "why": "Prüft die gemeinsame Temperatur zweier Körper, die sich berühren, mit den Zahlen für Haut und Stahl."
+          },
+          "ladle": {
+            "title": "Eine Kelle Wasser: 10.4 kPa Dampfdruck",
+            "setting": "90 °C, 10 % Feuchte, eine Kelle, neun Minuten.",
+            "reads": "Der Dampfdruck in der Sauna; er bestimmt den Taupunkt.",
+            "why": "Prüft, wie viel Dampf eine Kelle bringt. Grösse von Kelle und Raum sind angenommen.",
+            "step": "Vorher 0.1 · 70.14 = 7.014 kPa. Dazu 0.2 · 461.5 · 363.15 / 10 = 3352 Pa. Zusammen 10.37 kPa."
+          },
+          "course": {
+            "title": "Neun Minuten mit einer Kelle: 47 °C",
+            "setting": "90 °C, 10 % Feuchte, eine Kelle nach vier Minuten.",
+            "reads": "Die Temperatur der Haut in der Luft nach neun Minuten.",
+            "why": "Prüft die Rechnung über alle Schritte mit einem zweiten Verfahren. Gemessen ist dieser Wert nicht; echte Haut bleibt kühler.",
+            "step": "Die Haut wird in Scheiben von 0.25 mm geteilt. Alle 0.15 s gibt jede Wärme an ihre Nachbarn weiter, und die oberste bekommt den Zufluss aus der Luft."
+          },
+          "bearable": {
+            "title": "1775 gerade noch ertragen: Wasser und Quecksilber",
+            "setting": "Wasser von 50.6 °C, nach einer Sekunde.",
+            "reads": "Die Temperatur der Haut im Wasser.",
+            "why": "Prüft, ob die beiden heissesten Flüssigkeiten, die Blagden und Banks noch ertrugen, die Haut gleich warm machen. Erlaubt sind 2 %.",
+            "step": "Quecksilber von 47.2 °C hat den Koeffizienten √(8.30 · 13 546 · 139.5) = 3960. (1000 · 35 + 3960 · 47.22) / 4960 = 44.8 °C."
+          }
+        }
+      },
+      "symbols": {
+        "sauna_T0": "Haut zu Beginn, 35 °C",
+        "sauna_TK": "Gemeinsame Temperatur an der Berührungsstelle",
+        "sauna_eH": "Wärmeeindringzahl der Haut, 1000",
+        "sauna_eB": "Wärmeeindringzahl des Körpers, der sie berührt",
+        "sauna_TB": "Temperatur dieses Körpers",
+        "sauna_t": "Zeit seit Beginn",
+        "sauna_phi": "Relative Luftfeuchtigkeit, 10 % = 0.1",
+        "sauna_qbar": "Mittlerer Wärmezufluss",
+        "sauna_Q": "Aufgenommene Wärme",
+        "sauna_Td": "Taupunkt",
+        "sauna_TL": "Temperatur der Saunaluft",
+        "sauna_ps": "Höchster Dampfdruck bei dieser Temperatur",
+        "sauna_p": "Dampfdruck in der Sauna",
+        "sauna_psL": "Höchster Dampfdruck in der Saunaluft",
+        "sauna_m": "Wasser aus der Kelle, 0.2 kg",
+        "sauna_RW": "Gaskonstante von Wasserdampf, 461.5",
+        "sauna_TLK": "Temperatur der Saunaluft, absolut",
+        "sauna_V": "Luft in der Sauna, 10 m³",
+        "sauna_T": "Temperatur in der Haut",
+        "sauna_z": "Tiefe unter der Oberfläche",
+        "sauna_k": "Wärmeleitfähigkeit der Haut, 0.40",
+        "sauna_rhoc": "Wärme je Kubikmeter Haut und Grad, 2.5 Millionen",
+        "sauna_q": "Wärmezufluss aus der Luft"
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "faradaywaves": {
+      "at": {
+        "dish": "Egy lapos tál víz rázógépen áll, amely másodpercenként sokszor mozgatja fel és le. Gyenge rázásnál a víz sima marad. Erősebbnél hirtelen finom, egy helyben álló hullámok borítják, gyakran szabályos mintában.",
+        "slow": "Itt minden lassítva megy. Figyeljen egyetlen hullámhegyet: a tál egy fel-le mozgása után völgy lesz belőle, és csak a második után lesz újra hegy.",
+        "glass": "Ugyanezek a hullámok finom csíkokként látszanak a boron, amikor a pohár zeng."
+      },
+      "views": {
+        "scene": "A rázott tál metszete és felszíne felülről, ugyanabban a pillanatban",
+        "traces": "A tál négy rázása és alatta egy hullám két lengése",
+        "limit": "Milyen erősen kell rázni, hogy hullámok nőjenek, az ütem szerint",
+        "trick": "Mit ad a rázás a hullámnak, és mit vesz el tőle: fele ütemben és teljes ütemben"
+      },
+      "scene": {
+        "side": "oldalról",
+        "above": "felülről"
+      },
+      "traces": {
+        "dish": "tál: négyszer fel és le",
+        "ripple": "hullám egy helyen: kétszer"
+      },
+      "limit": {
+        "up": "rázás (g)",
+        "across": "rázás másodpercenként"
+      },
+      "trick": {
+        "half": "hullám fele ütemben: csak nyer",
+        "full": "hullám teljes ütemben: kioltja egymást"
+      },
+      "play": {
+        "title": "Rázza, amíg hullámok nem állnak",
+        "hint": "Állítsa be, milyen erősen és milyen gyorsan rázzák a tálat. A változás azonnal hat: a hullámok onnan nőnek vagy halnak el, ahol éppen tartanak.",
+        "skip": "{{shakes}} rázással tovább",
+        "liquid": "A tálban",
+        "liquids": {
+          "water": "víz",
+          "thin": "híg olaj",
+          "thick": "sűrűbb olaj"
+        },
+        "just": "Épp a küszöb fölé",
+        "shake": "Rázás",
+        "shake_hint": "a tál legnagyobb gyorsulása; 1 g annyi, mint a Föld nehézségi gyorsulása",
+        "hz": "Rázás másodpercenként",
+        "hz_hint": "hányszor megy a tál egy másodperc alatt teljesen fel és le",
+        "depth": "Mélység",
+        "depth_hint": "milyen magasan áll a folyadék",
+        "ripple": "A hullámok lengése",
+        "wave": "Hegytől hegyig",
+        "limit": "Küszöb",
+        "stroke": "A tál kitérése",
+        "damping": "Egyedül a súrlódás ennyi idő alatt felezi",
+        "caption": "Metszetben és felülről, ugyanabban a pillanatban és méretarányban. Lassítva: másodpercenként {{pace}} rázás {{hz}} helyett. A tál mozgása fel van nagyítva. Felülről a hegyek az egyik, a völgyek a másik színűek.",
+        "patterns": {
+          "water_squares": "Rayleigh 1883-ban négyzeteket látott a vízen, másodpercenként 31 rázásnál; más ütemekre az oldal feltételezi őket.",
+          "thin_hexagons": "Ilyen olajban épp a küszöb fölött hatszögeket láttak, másodpercenként 25 rázás alatt.",
+          "thin_squares": "Ilyen olajban épp a küszöb fölött négyzeteket láttak, másodpercenként 25 rázástól fölfelé.",
+          "thick_hexagons": "Ilyen olajban épp a küszöb fölött hatszögeket láttak, másodpercenként 25 rázás alatt.",
+          "thick_squares": "Ilyen olajban épp a küszöb fölött négyzeteket láttak, másodpercenként 25 és 50 rázás között.",
+          "thick_stripes": "Ilyen olajban épp a küszöb fölött csíkokat láttak, másodpercenként 50 rázás fölött."
+        },
+        "traces_caption": "Fent a tál, lent a hullám egy rögzített helyen. A pontok mutatják, hol tartanak most; a magasságok nem méretarányosak.",
+        "limit_caption": "A színes területen hullámok nőnek, alatta a felszín sima marad. A pont az Ön rázása. 0,03 g alatt a vonal a szélen fut.",
+        "limit_measured": "A kis négyzetek mért értékek, Kudrolli és Gollub ábrájáról leolvasva.",
+        "status": {
+          "ready": "A tál még áll, a felszín szinte sima.",
+          "growing": "A tál rázásai: {{shakes}}. A hullámok lengései: {{swings}}. A hullámok nőnek, {{double}} rázásonként a kétszeresükre.",
+          "full": "A tál rázásai: {{shakes}}. A hullámok lengései: {{swings}}. A hullámok magasak; itt az oldal megállítja a növekedésüket.",
+          "fading": "A tál rázásai: {{shakes}}. A hullámok lengései: {{swings}}. A hullámok elhalnak: a növekedéshez több kell, mint {{limit}} g.",
+          "flat": "A tál rázásai: {{shakes}}. A felszín szinte sima marad: a hullámokhoz több kell, mint {{limit}} g."
+        }
+      },
+      "model": {
+        "intro": "Aki a tállal együtt utazna, azt érezné, hogy a víz az ütemre nehezebb és könnyebb lesz, ahogyan mi magunk is az induló és fékező liftben. Akkor a legnehezebb, amikor a tál alul megfordul. A súly az, ami a hullámhegyet visszahúzza. A rázás tehát nem löki a hullámot, hanem az ütemre változtatja, milyen erősen húzza vissza valami.",
+        "oscillator": "Egy kis hullám magassága úgy leng, mint egy súly olyan rugón, amelynek ereje a tál ütemére nő és csökken. A súrlódás fogyasztja.",
+        "own": "Ilyen gyorsan leng egy hullám magától. A nehézségi erő és a felületi feszültség simítja el, mindkettő annál erősebben, minél rövidebb. Az összes hullám közül az nő meg először, amelynek saját lengése éppen fele az ütemnek.",
+        "lengths": "A 3 mm mély vízben másodpercenként 60 rázás 8,5 mm hosszú hullámokat ad, hegytől hegyig mérve. 20 rázásnál 20,0 mm, 100 rázásnál 5,9 mm hosszúak. Az oldal kezdetén maga a tál csak 0,03 mm utat tesz meg a közepétől.",
+        "threshold": "Legalább ilyen erősen kell rázni. Ez alatt a súrlódás többet vesz el, mint amennyit a rázás ad, és a felszín sima marad.",
+        "friction": "Ezen az oldalon ez 3 mm víznél, másodpercenként 60 rázásnál 0,13 g, a híg olajnál 1,37 g, a sűrűbbnél 3,5 g. Az alja is fékez: másodpercenként 20 rázásnál a 2 mm mély víznek 0,17 g kell, a 10 mm mélynek csak 0,015 g.",
+        "patterns": "Hogy csíkok, négyzetek vagy hatszögek lesznek-e, ezt a modell nem mondja meg. Az oldal azt rajzolja, amit Arshad Kudrolli és Jerry Gollub 1996-ban épp a küszöb fölött látott 3 mm mély szilikonolajban; a minták közti határok közelítőek. Sokkal erősebb rázásnál zűrzavar lett belőlük, amelyet az oldal nem mutat.",
+        "history": "Michael Faraday 1831-ben írta le a fele ütemet. Ludwig Matthiessen később ellentmondott neki, és Lord Rayleigh 1883-ban újraszámolta: az állványa másodpercenként 31 rázást tett, a víz 15,5 lengést. A hullámok hosszából és a mindössze 0,68 mm mélységből azonban 20,8-at számított 15,5 helyett. A súrlódásra gyanakodott. Az ő méréseire a mi modellünk ugyanazt a túl nagy számot adja: ilyen vékony rétegekre rosszul használható."
+      },
+      "computed": {
+        "closed": "A fele ütem nincs előre beletéve: a tesztjeinkben az első egyenletet lépésről lépésre számoljuk, és a növekvő hullám minden rázás után fejjel lefelé áll. Maga az oldal elsőrendű közelítésekkel dolgozik, kis hullámokra és híg folyadékokra.",
+        "damping": "A súrlódásnak három része van: az alján, az egész folyadékban és a felszínen. A képlet Hanns Walter Müllertől és munkatársaitól való.",
+        "growth": "Ilyen gyorsan nőnek a hullámok, ha r nulla fölött van; különben elhalnak. A küszöb kétszeresénél olyan gyorsan nőnek, ahogyan a súrlódás egyedül csillapítaná őket.",
+        "tested": "A híg olajnál a küszöb legfeljebb 5 %-kal tér el a méréstől azon a négy helyen, amelyet Kudrolli és Gollub ábrájáról olvastunk le. A sűrűbbre nincs mérésünk; a mély olajra végzett teljes számításhoz képest legfeljebb valamivel több mint 8 %-kal alacsony. Az olajok sűrűsége és felületi feszültsége egy hasonló szilikonolajé.",
+        "chosen": "Hogy végül milyen magasak lesznek a hullámok, azt a számítás nem mondja meg. Az oldal hosszuk tizenkettedénél megállítja őket, és ennek a magasságnak a huszadát kitevő remegésből növeszti. Mindkettőt mi választottuk.",
+        "left_out": "Kimaradt a tál széle és a belőle induló hullámok, a vízen lévő hártya, az elpattanó cseppek és minden, ami messze a küszöb fölött történik."
+      },
+      "sweet": {
+        "answer": "Mert a rázás minden fél lengésben segíti a hullámot. A hullám akkor esik vissza a hegyről, amikor a víz éppen nehéz, és akkor tér ki a völgy felé, amikor könnyű. Ez kétszer fér bele egy lengésbe: egyszer a hegynél, egyszer a völgynél. Egy lengéshez tehát két rázás kell.",
+        "why": "A súlynak mindegy, hogy a felszín felülről vagy alulról tér vissza; mindkét esetben simítja. Ezért jut minden fél lengésre egy egész rázás.",
+        "caption": "Két rázáson át. A vonal fölött a rázás energiát ad a hullámnak, a vonal alatt elvesz tőle.",
+        "full": "Egy teljes ütemben lengő hullám ebben a közelítésben annyit kapna, amennyit veszít. Egészen kizárva nincs: nagyon vékony rétegekben, ahol az alja erősen fékez, teljes ütemű hullámokat is láttak.",
+        "start": "Tökéletesen sima felszínről semmi sem indulna el, mert a rázás csak azt erősíti, ami már megvan. A valóságban a víz mindig remeg egy kicsit.",
+        "pumping": "Lengésenként kétszer húzni, a saját kezünkkel:",
+        "chladni": "Minták egy lemezen, amely a meghajtás ütemére leng:",
+        "kapitza": "Az alulról jövő rázás meg is tarthat, nem csak fölerősíthet:"
+      },
+      "symbols": {
+        "zeta": "a hullám magassága a sima szint fölött",
+        "sigma": "csillapítás a súrlódás miatt",
+        "omega0": "a hullám saját lengése súrlódás nélkül, 2π-szer a másodpercenkénti lengések",
+        "a": "a tál legnagyobb gyorsulása",
+        "k": "hullámszám, 2π osztva a hullám hosszával",
+        "h": "a folyadék mélysége",
+        "Omega": "a tál üteme, 2π-szer a másodpercenkénti rázások",
+        "t": "idő",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "T": "felületi feszültség",
+        "rho": "a folyadék sűrűsége",
+        "ac": "küszöb: a legkisebb gyorsulás, amelynél hullámok nőnek",
+        "X1": "a súrlódás része az alján",
+        "X2": "a súrlódás része az egész folyadékban",
+        "X3": "a súrlódás része a felszínen",
+        "eps": "a viszkozitás a hullám lengéséhez mérve, puszta szám",
+        "nu": "viszkozitás osztva a sűrűséggel",
+        "c": "a mélység hatása, mély folyadékban 1",
+        "r": "a hullámok növekedése: magasságuk úgy változik, mint e az r-szer idő hatványon"
+      }
+    },
+    "checks": {
+      "cases": {
+        "faradaywaves": {
+          "half": {
+            "title": "Rayleigh számlálása: 31-ből 15,5",
+            "setting": "Rayleigh rúdja: másodpercenként 31 rázás. A gomb 2 mm mélységet állít be, az oldal legkisebbjét; az ő vize 0,68 mm mély volt.",
+            "reads": "Rayleigh: a hullámok másodpercenként 15,5-ször lengenek, pontosan feleannyiszor, mint a rúd.",
+            "why": "A rajzolt hullámot ellenőrzi: megszámolja, két másodperc alatt hányszor halad át fölfelé a sima szinten. Megengedett: 10⁻⁹."
+          },
+          "reckoned": {
+            "title": "Rayleigh számítása: másodpercenként 20,8 lengés",
+            "setting": "8,48 mm hosszú hullámok 0,681 mm mély vízen, súrlódás nélkül. A gomb Rayleigh ütemét és 2 mm mélységet állít be.",
+            "reads": "Rayleigh: a hosszból és a mélységből másodpercenként 20,8 lengés adódik; 15,5-nek kellett volna lennie, valószínűleg a súrlódás miatt.",
+            "why": "A saját lengés képletét ellenőrzi nehézségi erővel, felületi feszültséggel és mélységgel: 20,9. A számítást ellenőrzi, nem a természetet. Megengedett: 0,5 %, mert ő kissé más felületi feszültséggel és nehézségi gyorsulással számolt."
+          },
+          "slowest": {
+            "title": "A víz leglassabb hulláma: 1,7 cm",
+            "setting": "10 mm mély víz, másodpercenként 27 rázás: 0,23 m/s kétszerese osztva 1,7 cm-rel.",
+            "reads": "Wikipédia: a vízen az 1,7 cm-es hullámok a leglassabbak, 0,23 m/s-mal.",
+            "why": "Azt ellenőrzi, melyik hullámot választja az oldal egy ütemhez ott, ahol a nehézségi erő és a felületi feszültség egyformán számít: 17,1 mm. Megengedett: 2 %, mert a forrás csak két jegyet ad."
+          },
+          "oil": {
+            "title": "A küszöb híg olajban: 1,41 g",
+            "setting": "0,1 cm²/s-os szilikonolaj, 3 mm mély, másodpercenként 60 rázás.",
+            "reads": "Kudrolli és Gollub, 2. ábra: a legalsó vonal alatt a felszín sima marad. Müller és munkatársai adják meg a súrlódás három részét.",
+            "why": "A súrlódást és a küszöböt méréssel ellenőrzi: 1,37 g. Megengedett: 5 %. Az 1,41 g értéket mi olvastuk le a nyomtatott ábráról, körülbelül 3 % pontossággal."
+          },
+          "growth": {
+            "title": "Milyen gyorsan nőnek a hullámok: másodpercenként 3,44",
+            "setting": "Az oldal kezdete: 3 mm mély víz, másodpercenként 60 rázás, 0,5 g.",
+            "reads": "Clamond és Rajchenbach: a fele ütemhez pontosan illő hullámok Fω/4 mínusz a σ csillapítás szerint nőnek.",
+            "why": "Az oldal hullámainak növekedését ellenőrzi 20 rázáson át a kézzel kiszámolt képlettel. Megengedett: 10⁻⁹.",
+            "step": "Az ő F-jük itt a·k·tanh(kh)/ω², mert a felületi feszültség is húz. Így Fω/4-ből a·k·tanh(kh)/(4ω) lesz. Ebből levonjuk σ-t, a Müller-féle három súrlódási rész összegét szorozva ω/2-vel. A hullám hossza, 8,5 mm, az oldalé."
+          },
+          "fed": {
+            "title": "Fele ütemben mindig nyer: ½",
+            "setting": "Egy fele ütemben lengő hullám, két rázáson át.",
+            "reads": "Wikipédia: ha egy paraméter a saját frekvencia körülbelül kétszeresével változik, a lengés ráhangolódik és energiát vesz fel.",
+            "why": "A fogás rajzát ellenőrzi: átlagosan a rázás a legnagyobb érték felét adja. Megengedett: 10⁻⁹.",
+            "step": "A többletsúly cos Ωt szerint változik, a hullám esése sin(2ωt + 90°) szerint. Fele ütemben 2ω egyenlő Ω-val, és a szorzat cos² Ωt lesz. Ez sosem negatív, átlaga ½."
+          }
+        }
+      },
+      "symbols": {
+        "faradaywaves_lambda": "a hullám hossza, hegytől hegyig",
+        "faradaywaves_k": "hullámszám, 2π osztva a hosszal",
+        "faradaywaves_h": "mélység",
+        "faradaywaves_g": "nehézségi gyorsulás",
+        "faradaywaves_T": "felületi feszültség",
+        "faradaywaves_rho": "sűrűség",
+        "faradaywaves_sigma": "csillapítás a súrlódás miatt",
+        "faradaywaves_omega": "a hullám lengése, 2π-szer a másodpercenkénti lengések",
+        "faradaywaves_a": "a tál legnagyobb gyorsulása",
+        "faradaywaves_f": "a hullám lengései másodpercenként",
+        "faradaywaves_f0": "a tál rázásai másodpercenként",
+        "faradaywaves_lambdam": "a leglassabb hullám hossza",
+        "faradaywaves_cm": "a sebessége",
+        "faradaywaves_ac": "a rázás küszöbe",
+        "faradaywaves_r": "a hullámok növekedése",
+        "faradaywaves_Omega": "a tál üteme, 2π-szer a másodpercenkénti rázások",
+        "faradaywaves_t": "idő"
+      }
+    }
+  }
+}

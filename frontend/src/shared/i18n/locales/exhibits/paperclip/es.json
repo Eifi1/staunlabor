@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "paperclip": {
+      "at": {
+        "clip": "Un clip desplegado se puede doblar de un lado a otro. Durante mucho rato no pasa nada. Luego se parte, aunque no se haya doblado con más fuerza que antes.",
+        "page": "Aquí un trozo de alambre está sujeto en un soporte y se dobla. Sus capas más exteriores aparecen en color donde se dobla: una se estira, la otra se comprime, y si se dobla hacia ambos lados, se intercambian con cada doblez. La barra de abajo muestra cuánta vida del alambre se ha gastado. Cada doblez se lleva su trozo."
+      },
+      "view_scene": "Un alambre sujeto en un soporte se dobla de un lado a otro; debajo, una barra con la vida gastada",
+      "view_chart": "Gráfico: cuántos dobleces aguanta el acero según la deformación, con 31 barras medidas y su alambre",
+      "view_trick": "Barras: los dobleces hasta la rotura con 90, 60, 45, 30 y 20 grados",
+      "scene": {
+        "bends": "Doblez {{value}}",
+        "strain": "La deformación oscila ±{{value}} %",
+        "used": "Vida gastada: {{value}} %"
+      },
+      "chart": {
+        "bends": "Dobleces hasta la rotura",
+        "strain": "Deformación, ±",
+        "bars": "31 barras de acero medidas",
+        "formula": "Fórmula",
+        "wire": "Su alambre"
+      },
+      "play": {
+        "title": "Doble hasta que se rompa el alambre",
+        "hint": "Póngalo en marcha o doble de uno en uno. Después doble solo la mitad y compare.",
+        "caption": "A trazos: hasta dónde se dobla. Las pequeñas grietas no están dibujadas, solo la rotura.",
+        "batch": "Como este alambre dura mucho, cada movimiento dibujado representa {{times}} dobleces.",
+        "chart_caption": "Cuanto menor es la deformación, más dura el acero. Cada paso a la derecha es cien veces más; cada paso hacia arriba, diez veces más.",
+        "bend_once": "Doblar una vez",
+        "bend_many": "Doblar {{times}} veces",
+        "sides": "Se dobla",
+        "both": "hacia ambos lados",
+        "one": "hacia un lado y vuelta",
+        "angle": "Ángulo",
+        "angle_hint": "Cuánto se dobla el alambre desde la recta. También puede cambiar el ángulo entre dos dobleces.",
+        "wire": "Grosor del alambre",
+        "wire_hint": "En el mismo arco, un alambre fino se estira menos por fuera.",
+        "length": "Longitud de la zona doblada",
+        "length_hint": "El doblez se reparte en esta longitud. Corta significa un pliegue brusco.",
+        "tiles": {
+          "strain": "La deformación de la capa exterior oscila ±",
+          "plastic": "De ella queda, no recupera",
+          "share": "Un doblez gasta",
+          "bends": "Se rompe en el doblez"
+        },
+        "status": {
+          "ready": "El alambre es nuevo. Doblado así, en este modelo se rompe en el doblez {{total}}.",
+          "going": "Tras el doblez {{bends}} se ha gastado el {{used}} % de su vida. Si sigue así, dobleces que faltan hasta la rotura: {{left}}.",
+          "broken": "Roto en el doblez {{bends}}. Por sí solo, ninguno fue demasiado."
+        }
+      },
+      "model": {
+        "tired": "El metal está hecho de cristales en los que las capas de átomos pueden deslizarse unas sobre otras. Eso ocurre al doblar, y por eso el alambre queda torcido. Al doblarlo de vuelta se deslizan hacia atrás, pero no todo regresa a su sitio. Cada vez se acumulan las huellas en bandas estrechas. Allí empiezan grietas diminutas, y cada nuevo doblez las hace crecer un poco. Ese es el cansancio del metal. Descansar no le sirve.",
+        "link_raft": "Cómo se deslizan unas sobre otras las capas de átomos lo muestra una balsa de pompas de jabón:",
+        "outside": "Cuánto castiga un doblez al alambre se lee en su capa más exterior. Por fuera del arco se estira, por dentro se comprime. Si se dobla hacia el otro lado, es al revés.",
+        "strain": "Cuanto más grueso el alambre, más amplio el giro y más corta la zona doblada, mayor es la deformación. En el alambre del principio alterna entre un 13,1 % más largo y un 13,1 % más corto.",
+        "bars": "Cuántas veces lo aguanta un acero hay que medirlo. Los valores son de S. Keshevan, Universidad de Waterloo, 1967. Estiró y comprimió 31 barras de acero blando hasta que se rompieron. La más deformada aguantó 5 inversiones; la menos deformada, 16 millones.",
+        "life": "Esta fórmula de Basquin, Coffin y Manson pasa por los puntos medidos. La primera parte es la deformación que se recupera; la segunda, la que queda. En el alambre del principio, el 98 % es de la que queda.",
+        "adding": "Si un alambre aguanta 20 dobleces iguales, cada uno gasta una vigésima parte de su vida. Así de sencilla es la regla de Palmgren y Miner, que también suma dobleces grandes y pequeños. Tras diez dobleces de 90° se ha ido el 46,6 %. A partir de ahí, el alambre se rompe en el 11.º doblez más de 90° o en el 36.º de 45°.",
+        "sum": "Cada doblez aporta uno dividido por el número de dobleces de su clase que aguantaría el alambre. Cuando la suma llega a 1, se rompe. El primero de todos parte del alambre recto, así que tiene solo la mitad de amplitud y gasta el 1,5 % en vez del 5,0 %.",
+        "debate": "No todos los expertos llaman a esto fatiga. Dos peritos en fallos examinaron clips doblados hasta partirse y hablaron en 2024 de metal deformado en frío y de una rotura dúctil por sobrecarga, no de una rotura por fatiga. Con tan pocos dobleces y tan fuertes se está en el límite de lo que significa la palabra."
+      },
+      "computed": {
+        "data": "Los cuatro números de la fórmula los ajustó la Universidad de Waterloo a las barras de Keshevan: 0,00428 y −0,1235 para la parte que se recupera, 0,729 y −0,5814 para la que queda. El acero se llama SAE 1015 y contiene un 0,14 % de carbono.",
+        "bisect": "La fórmula dice con qué deformación se rompe el acero tras n dobleces. Lo que se pregunta es lo inverso. Para ello el ordenador divide un intervalo por la mitad una y otra vez hasta fijar n. Un doblez es aquí el camino de un extremo al otro. Ida y vuelta son, pues, dos.",
+        "assumed": "Se han supuesto 1 mm de alambre, una zona doblada de 6 mm y 90°. El alambre de un clip está estirado en frío y es más duro que las barras, y lo brusco del pliegue depende de los dedos. Su clip puede, pues, romperse antes o después de lo que dice la página.",
+        "scatter": "Tampoco las barras iguales se rompen igual. 29 de las 31 duraron entre la mitad y el doble de lo que dice la fórmula. Dos con la misma deformación del 1,25 % se rompieron tras 1010 y tras 3300 inversiones. La menos deformada duró unas siete veces más de lo calculado.",
+        "left_out": "No se calcula: que el alambre se endurece y se calienta al doblarlo; que se aplasta en un pliegue brusco; que, al doblar hacia un solo lado, cada capa siempre se estira o siempre se comprime, pues se calcula como al doblar hacia ambos lados con igual oscilación; si van antes los dobleces grandes o los pequeños, cosa que en realidad sí importa; dónde empieza la grieta y con qué rapidez crece."
+      },
+      "sweet": {
+        "trick": "En este modelo, nada anuncia la rotura: el vigésimo doblez se ve como el segundo y gasta exactamente lo mismo. El vigesimoprimero es uno de más solo porque antes hubo veinte.",
+        "caption": "Dobleces hasta la rotura, en este modelo, según el ángulo. El alambre tiene 1 mm de grosor y se dobla hacia ambos lados en una longitud de 6 mm.",
+        "small": "Quien dobla solo un tercio llega a casi siete veces más dobleces. Los pequeños dañan mucho menos, pero también cuentan. El alambre más fino, doblado con la mayor suavidad posible, se rompe en el modelo tras unos 730 000 dobleces. Y eso que cada vez se recuperan unas tres cuartas partes de su deformación.",
+        "axles": "August Wöhler lo estudió de forma sistemática en ejes de ferrocarril en el siglo XIX, pues un eje cargado se dobla un poco de un lado a otro en cada vuelta. Gráficos como el de esta página se llaman por él curvas de Wöhler. Para algunos aceros se supone un límite por debajo del cual nunca se fatigan. Si existe de verdad es objeto de debate. La fórmula de aquí no tiene ninguno.",
+        "comet": "En 1954 dos aviones de pasajeros Comet se rompieron en el aire. En cada vuelo la cabina se presuriza una vez y vuelve a descargarse. En un tanque de agua se repitió eso con un tercer fuselaje hasta que reventó tras 3057 vuelos, 1221 reales y 1836 simulados. La grieta partió del agujero de un perno junto a una escotilla."
+      },
+      "symbols": {
+        "eps": "mitad de la oscilación de la deformación en la capa exterior",
+        "d": "grosor del alambre",
+        "dphi": "giro en un doblez, en radianes",
+        "L": "longitud de la zona doblada",
+        "n": "dobleces hasta la rotura",
+        "epsE": "deformación que se recupera con n = 1, aquí 0,00428",
+        "b": "exponente de la parte que se recupera, aquí −0,1235",
+        "epsF": "deformación que queda con n = 1, aquí 0,729",
+        "c": "exponente de la parte que queda, aquí −0,5814",
+        "D": "parte gastada de la vida",
+        "ni": "dobleces hasta la rotura si todos fueran como el primero, como el segundo, etc."
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperclip": {
+          "twenty": {
+            "title": "Con una deformación de ±13,07 % el acero aguanta 20 dobleces",
+            "setting": "El alambre del principio tras 20 dobleces; su deformación es de ±13,09 %.",
+            "reads": "Los dobleces hasta la rotura con la deformación de la tabla. El alambre de arriba está casi acabado tras 20 dobleces.",
+            "why": "Comprueba la fórmula en la zona del clip, con la tabla de la Universidad de Waterloo."
+          },
+          "long": {
+            "title": "Con una deformación de ±0,155 % son 200 000",
+            "setting": "Alambre de 0,5 mm, zona doblada de 20 mm, 14° hacia un lado y vuelta; eso da ±0,153 %.",
+            "reads": "Los dobleces hasta la rotura con la deformación de la tabla. El alambre de arriba tiene una deformación algo menor, por eso dura un poco más.",
+            "why": "Comprueba el otro extremo de la curva, donde domina la parte que se recupera. La tabla redondea la deformación a tres cifras; de ahí la tolerancia."
+          },
+          "scatter": {
+            "title": "29 de 31 barras quedan dentro de un factor dos",
+            "setting": "Las 31 barras medidas, los puntos del gráfico.",
+            "reads": "Cuántas barras duraron al menos la mitad y como mucho el doble de lo que dice la fórmula.",
+            "why": "Comprueba hasta dónde se puede confiar en la fórmula: más o menos al doble o a la mitad.",
+            "step": "La fuente da mediciones y fórmula, no la dispersión. Aquí se cuenta en cuántas barras la deformación medida queda entre los valores de la fórmula para el doble y para la mitad del número."
+          },
+          "strain": {
+            "title": "Deformación de la capa exterior: ±13,09 %",
+            "setting": "Alambre de 1 mm, zona doblada de 6 mm, 90° hacia ambos lados.",
+            "reads": "La deformación; la página muestra 13,1 %.",
+            "why": "Comprueba la geometría: la mitad del grosor dividida por el radio del arco, aquí 3,8 mm."
+          },
+          "sum": {
+            "title": "Diez dobleces gastan el 46,6 %",
+            "setting": "El alambre del principio tras diez dobleces.",
+            "reads": "La vida gastada, en la línea de estado y bajo la barra.",
+            "why": "Comprueba la suma, y que el primer doblez tiene solo la mitad de amplitud que los demás.",
+            "step": "La regla y la fórmula están en las fuentes; el ejemplo, no. El primer doblez recorre 90°, otros nueve recorren 180°. Sus números n₁ = 67,6 y n₂ = 19,9 se hallan aquí con el método de Newton; en la página, dividiendo por la mitad."
+          },
+          "one_side": {
+            "title": "Hacia un lado y vuelta: se rompe en el doblez 68",
+            "setting": "Alambre de 1 mm, zona doblada de 6 mm, 90° hacia un lado y recto de nuevo.",
+            "reads": "El doblez en el que se rompe el alambre.",
+            "why": "Comprueba que cuenta la amplitud del movimiento, no el ángulo mayor. Con la mitad de amplitud dura más del triple.",
+            "step": "Cada doblez recorre 90° en vez de 180°, así que la deformación es la mitad. De la fórmula sale con el método de Newton n = 67,6, y el alambre está roto en el siguiente número entero."
+          }
+        }
+      },
+      "symbols": {
+        "paperclip_eps": "mitad de la oscilación de la deformación en la capa exterior",
+        "paperclip_n": "dobleces hasta la rotura según la fórmula",
+        "paperclip_d": "grosor del alambre",
+        "paperclip_L": "longitud de la zona doblada",
+        "paperclip_nbar": "inversiones medidas hasta la rotura",
+        "paperclip_R": "radio del arco",
+        "paperclip_D": "parte gastada de la vida",
+        "paperclip_n1": "dobleces hasta la rotura si todos fueran como el primero",
+        "paperclip_n2": "dobleces hasta la rotura si todos fueran como los siguientes"
+      }
+    }
+  }
+}

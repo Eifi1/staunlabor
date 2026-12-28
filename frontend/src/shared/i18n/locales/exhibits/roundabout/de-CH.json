@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roundabout": {
+      "view_scene": "Das Karussell von oben mit dem Kind, das anläuft oder mitfährt",
+      "view_bars": "Der Drehimpuls von Karussell und Kind als Balken",
+      "view_chart": "Die Drehzahl nach dem Sprung über dem Tempo des Kindes entlang des Randes",
+      "at": {
+        "jump": "Auf dem Spielplatz dreht sich ein Karussell zum Anschieben: eine Scheibe auf einer Achse, mit Bügeln zum Festhalten. Ein Kind läuft an und springt am Rand auf.",
+        "ways": "Es kann mit der Drehung laufen, gerade auf die Achse zu oder der Drehung entgegen. Danach kann es zur Mitte gehen und wieder zurück an den Rand."
+      },
+      "play": {
+        "title": "Anlaufen, aufspringen, zur Mitte gehen",
+        "hint": "Wählen Sie, woher das Kind kommt, und lassen Sie es aufspringen. Dann schicken Sie es zur Mitte und zurück.",
+        "caption": "Von oben, massstäblich. Der eine Pfeil zeigt das Tempo des Randes, der andere das des Kindes; über 10 m/s wächst der Pfeil des Randes nicht mehr.",
+        "jump": "Aufspringen",
+        "inwards": "Zur Mitte",
+        "outwards": "Zum Rand",
+        "way": "Das Kind läuft",
+        "ways": {
+          "with": "Mit der Drehung",
+          "in": "Gerade hinein",
+          "against": "Dagegen"
+        },
+        "run_m_s": "Tempo des Kindes",
+        "turns_s": "Drehungen vorher",
+        "child_kg": "Masse des Kindes",
+        "disc_kg": "Masse des Karussells",
+        "radius_m": "Radius",
+        "place": "Platz des Kindes",
+        "rim": "Tempo des Randes vorher",
+        "now": "Drehungen je Sekunde",
+        "total": "Drehimpuls zusammen",
+        "lost": "Verlust beim Aufspringen",
+        "axle": "Stoss auf die Achse",
+        "walked": "Arbeit des Kindes beim Gehen",
+        "status": {
+          "before": "Das Karussell macht {{turns}} Drehungen in der Sekunde; sein Rand läuft mit {{rim}} m/s.",
+          "still": "Das Karussell steht still.",
+          "rest": "Das Karussell stand still und dreht auch jetzt nicht oder kaum.",
+          "started": "Das Karussell stand still. Der Sprung hat es in Gang gesetzt: {{to}} Drehungen in der Sekunde.",
+          "stopped": "Der Sprung hat das Karussell angehalten oder beinahe; vorher waren es {{from}} Drehungen in der Sekunde.",
+          "reversed": "Der Sprung hat das Karussell umgekehrt: vorher {{from}} Drehungen in der Sekunde, jetzt {{to}} andersherum.",
+          "same": "Das Karussell dreht praktisch gleich schnell weiter, mit {{to}} Drehungen in der Sekunde: Das Kind lief so schnell wie der Rand, oder es ist zu leicht, um viel zu ändern.",
+          "slowed": "Langsamer: {{to}} statt {{from}} Drehungen in der Sekunde. Das Kind kam in Drehrichtung langsamer als der Rand, und das Karussell musste es mitnehmen.",
+          "sped": "Schneller: {{to}} statt {{from}} Drehungen in der Sekunde. Das Kind lief schneller als der Rand und hat das Karussell angeschoben.",
+          "inside": "Wo das Kind jetzt steht, sind es {{now}}."
+        },
+        "run_m_s_hint": "Wie schnell das Kind beim Absprung läuft. Bei 0 steht es am Rand und hält sich fest.",
+        "turns_s_hint": "Wie oft sich das Karussell vor dem Sprung in einer Sekunde dreht.",
+        "child_kg_hint": "Je schwerer, desto mehr ändert der Sprung.",
+        "disc_kg_hint": "Gerechnet als gleichmässige Scheibe. Je schwerer, desto weniger ändert der Sprung.",
+        "radius_m_hint": "Von der Achse bis zum Rand, wo das Kind aufspringt.",
+        "place_hint": "0 % ist die Mitte, 100 % der Rand. Einstellbar, sobald das Kind mitfährt."
+      },
+      "scene": {
+        "turns": "Drehungen je Sekunde",
+        "child": "Kind",
+        "rim": "Rand"
+      },
+      "bars": {
+        "disc": "Karussell vorher: {{disc}} kg·m²/s",
+        "child": "Das Kind bringt mit: {{child}} kg·m²/s",
+        "both": "Zusammen: {{total}} kg·m²/s, davon beim Kind {{child}}",
+        "waiting": "Zusammen: nach dem Sprung",
+        "caption": "Drehimpuls, der Schwung einer Drehung. Geht das Kind zur Mitte, verschiebt sich nur der Anteil; die Summe bleibt."
+      },
+      "chart": {
+        "turns": "Drehungen je Sekunde nach dem Sprung",
+        "speed": "Tempo des Kindes entlang des Randes in m/s",
+        "before": "vorher",
+        "rim": "Rand",
+        "caption": "Das Karussell der Seite. Minus heisst: gegen die Drehung. Gerade hinein zählt als 0."
+      },
+      "sweet": {
+        "trick": "Entscheidend ist das Tempo des Randes. Läuft das Kind in Drehrichtung langsamer als der Rand, bremst es das Karussell; läuft es schneller, schiebt es an; läuft es gleich schnell, ändert sich nichts. Stehen, gerade hineinspringen und dagegenlaufen sind alle langsamer als der Rand, darum bremst Aufspringen meistens.",
+        "numbers": "Beim Karussell der Seite läuft der Rand mit 3.4 m/s, und es macht 0.30 Drehungen in der Sekunde. Springt das Kind mit 2 m/s auf, sind es danach 0.27 mit der Drehung, 0.22 gerade hinein und 0.17 dagegen. Mit 5 m/s in Drehrichtung werden es 0.34."
+      },
+      "model": {
+        "intro": "Beim Aufspringen drückt von aussen nur die Achse auf Karussell und Kind. Ein Stoss durch die Achse hat keinen Hebelarm und kann keine Drehung ändern. Darum bleibt der Drehimpuls gleich: der Schwung einer Drehung, Trägheitsmoment mal Drehgeschwindigkeit. Das Trägheitsmoment sagt, wie schwer etwas in Drehung zu bringen ist; Masse weit aussen zählt am meisten. Das Karussell ist hier eine gleichmässige Scheibe, das Kind ein Punkt.",
+        "jump": "Links der Drehimpuls des Karussells und der des Kindes vor dem Sprung, rechts der von beiden zusammen danach. Vom Kind zählt nur das Tempo entlang des Randes.",
+        "numbers": "Das Karussell der Seite hat 194.4 kg·m², das Kind am Rand 71.3 kg·m². Mit der Drehung und 2 m/s bringt das Kind 79 kg·m²/s zu den 366 kg·m²/s des Karussells; die 446 (gerundet) verteilen sich auf beide, und es bleiben 0.27 Drehungen in der Sekunde.",
+        "walk_intro": "Geht das Kind danach zur Mitte, bleibt der Drehimpuls wieder gleich, denn Kind und Karussell drücken nur aufeinander. Das Trägheitsmoment aber sinkt.",
+        "walk": "Der Drehimpuls geteilt durch das Trägheitsmoment, das mit dem Abstand des Kindes von der Achse kleiner wird: Je näher an der Achse, desto schneller.",
+        "walk_numbers": "Nach dem Sprung gerade hinein mit 2 m/s sind es 0.22 Drehungen in der Sekunde. In der Mitte sind es im Modell wieder 0.30 wie zuvor: Der Drehimpuls war nicht weg, das Kind trug einen Teil davon. Karussell und Kind zusammen haben danach 93 J mehr Bewegungsenergie. Diese Arbeit leistet das Kind; es muss sich nach innen ziehen.",
+        "to_platform": "Dasselbe am eigenen Leib:",
+        "energy_intro": "Der Drehimpuls bleibt, die Bewegungsenergie nicht. Bis Kind und Rand gleich schnell sind, reiben sie aneinander.",
+        "energy": "Der erste Teil hängt am Unterschied zwischen dem Tempo des Kindes entlang des Randes und dem des Randes selbst; er ist null, wenn beide gleich schnell sind. Der zweite ist die Energie des Laufens auf die Achse zu, die ganz verloren geht.",
+        "energy_numbers": "Bei 2 m/s gehen 16 J verloren mit der Drehung, 137 J gerade hinein und 234 J dagegen. Gerade hinein bekommt die Achse dabei einen Stoss von 70 N·s: Der gewöhnliche Impuls des Kindes bleibt nicht im Karussell, er geht über die Achse in den Boden.",
+        "left_out": "Weggelassen: die Reibung im Lager und die Luft, die ein wirkliches Karussell mit der Zeit anhalten; die Grösse des Kindes, das auch in der Mitte etwas Trägheit behält; die Bügel, mit denen das Karussell keine gleichmässige Scheibe mehr ist; und ob sich ein Kind bei diesem Tempo halten könnte.",
+        "to_spinup": "Wie viel in der Reibung bleibt, wenn zwei Scheiben aufeinandertreffen:"
+      },
+      "computed": {
+        "system": "Es braucht keine Zeitschritte: Der Sprung ist eine einzige Gleichung, und nach jedem Schritt des Kindes gilt wieder dieselbe.",
+        "mean": "Die neue Drehgeschwindigkeit ist ein gewichtetes Mittel: aus der des Karussells und der, mit der das Kind allein um die Achse liefe. Die Gewichte sind die Trägheitsmomente. Darum liegt sie immer zwischen den beiden.",
+        "solved": "Der Browser rechnet das für jedes Bild neu und dreht die Scheibe um den Winkel, der in dieser Zeit zusammenkommt. Wie schnell das Kind in der Zeichnung zur Mitte geht, ist frei gewählt und ändert die Drehzahl dort nicht."
+      },
+      "symbols": {
+        "I": "Trägheitsmoment des Karussells",
+        "M": "Masse des Karussells",
+        "R": "Radius",
+        "omega0": "Drehgeschwindigkeit vor dem Sprung",
+        "omega": "Drehgeschwindigkeit nach dem Sprung",
+        "m": "Masse des Kindes",
+        "u": "Tempo des Kindes entlang des Randes, in Drehrichtung positiv",
+        "L": "Drehimpuls von beiden zusammen",
+        "r": "Abstand des Kindes von der Achse",
+        "omega_r": "Drehgeschwindigkeit mit dem Kind im Abstand r",
+        "dE": "verlorene Bewegungsenergie",
+        "w": "Tempo des Kindes auf die Achse zu",
+        "own": "Drehgeschwindigkeit, mit der das Kind allein um die Achse liefe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roundabout": {
+          "runner": {
+            "title": "Anlauf auf ein stehendes Karussell: 0.80 rad/s",
+            "setting": "Ein stehendes Karussell mit 2 m Radius und 300 kg·m², hier eine Scheibe von 150 kg; ein Junge von 50 kg läuft mit 4 m/s am Rand entlang.",
+            "reads": "OpenStax, Aufgabe 61: Ein Junge von 50 kg läuft tangential zum Rand mit 4.0 m/s und springt auf ein ruhendes Karussell mit 300 kg·m². Lösung: 0.80 rad/s.",
+            "why": "Prüft das Anschieben durch den Sprung gegen die gedruckte Lösung. Das sind 0.127 Drehungen in der Sekunde. Erlaubt sind 10⁻⁹."
+          },
+          "middle": {
+            "title": "Ein Kind geht zur Mitte: 25.33 Drehungen in der Minute",
+            "setting": "Drei Kinder am Rand, 20 Drehungen in der Minute; das mit 28 kg geht zur Mitte. Die beiden anderen zählen zum Karussell, zusammen wie eine Scheibe von 210 kg. Das dritte springt mit dem Tempo des Randes auf, 3.35 m/s, und ändert so nichts.",
+            "reads": "OpenStax, Aufgabe 63: Karussell von 100 kg und 1.60 m, Kinder von 22, 28 und 33 kg. Lösung: 340.48 kg·m² vorher, 268.8 kg·m² nachher, 25.33 Drehungen in der Minute.",
+            "why": "Prüft das Gehen zur Mitte gegen die gedruckte Lösung. Erlaubt sind 2·10⁻⁴, denn sie hat zwei Nachkommastellen."
+          },
+          "grab": {
+            "title": "Festhalten am Rand: 0.366 statt 0.5",
+            "setting": "Das Karussell der Seite mit 0.5 Drehungen in der Sekunde; das Kind steht am Rand und hält sich fest.",
+            "reads": "OpenStax, Aufgabe 62: Karussell von 120 kg und 1.80 m Radius, 0.500 Drehungen in der Sekunde; ein Kind von 22.0 kg, anfangs in Ruhe, fasst den äusseren Rand. Beispiel 11.9: Das Trägheitsmoment einer Scheibe mit einem Körper am Rand ist (m + M/2)·R².",
+            "why": "Prüft, wie stark ein Kind ohne Anlauf bremst. Erlaubt sind 10⁻⁹.",
+            "step": "Der Drehimpuls bleibt, der Radius kürzt sich heraus: 0.5 mal 60 durch (60 + 22). Aufgabe 62 hat im Buch keine gedruckte Lösung."
+          },
+          "straight": {
+            "title": "Gerade hinein: der Anlauf zählt nicht",
+            "setting": "Wie zuvor, aber das Kind läuft mit 3 m/s genau auf die Achse zu.",
+            "reads": "OpenStax, 11.2: Geht der Impuls durch den Ursprung, ist der Drehimpuls null, weil der Hebelarm null ist. Dazu Karussell und Kind der Aufgabe 62.",
+            "why": "Prüft, dass ein Anlauf auf die Achse zu nichts zur Drehung beiträgt: 0.366 wie beim Festhalten. Erlaubt sind 10⁻⁹.",
+            "step": "Der Drehimpuls des Laufens ist null. Es bleibt der des Karussells, geteilt durch dasselbe Trägheitsmoment wie beim Festhalten."
+          },
+          "lost": {
+            "title": "Verlorene Energie: 356 J",
+            "setting": "Wie beim vorigen Beispiel: 0.5 Drehungen in der Sekunde, das Kind läuft mit 3 m/s gerade hinein.",
+            "reads": "OpenStax, College Physics, 10.6: Eine Scheibe trifft einen Stab, der sich um einen Nagel dreht, und bleibt haften. Die Kraft am Nagel, hier an der Achse, hat keinen Hebelarm, der Drehimpuls bleibt erhalten; die Bewegungsenergie nicht, weil der Stoss unelastisch ist.",
+            "why": "Prüft die Formel der Seite gegen die Energien vorher und nachher, einzeln gerechnet. Erlaubt sind 10⁻⁹.",
+            "step": "Vorher 959 J in der Drehung und 99 J im Lauf, nachher 702 J bei 0.366 Drehungen in der Sekunde."
+          },
+          "axle": {
+            "title": "Der Stoss auf die Achse: 120 N·s",
+            "setting": "Der Junge des ersten Beispiels: 50 kg, 4 m/s, ein stehendes Karussell.",
+            "reads": "OpenStax, College Physics, 10.6: Eine Scheibe trifft einen Stab, der sich um einen Nagel dreht, und bleibt haften. Der Impuls kann sich ändern, denn die Kraft am Nagel, hier an der Achse, kann einen Anteil in der ursprünglichen Richtung haben. Lösung zu Aufgabe 61: 0.80 rad/s.",
+            "why": "Prüft, wie viel vom Impuls des Jungen in die Achse und den Boden geht. Erlaubt sind 10⁻⁹.",
+            "step": "Vorher hat der Junge 50 mal 4, also 200 N·s. Danach läuft er mit dem Rand, 0.8 mal 2 gleich 1.6 m/s, also 80 N·s. Die Mitte der Scheibe ruht, der Rest ging in die Achse."
+          }
+        }
+      },
+      "symbols": {
+        "roundabout_omega": "Drehgeschwindigkeit nach dem Sprung",
+        "roundabout_omega0": "Drehgeschwindigkeit vor dem Sprung",
+        "roundabout_f": "Drehungen je Sekunde nach dem Sprung",
+        "roundabout_f0": "Drehungen je Sekunde vor dem Sprung",
+        "roundabout_M": "Masse des Karussells",
+        "roundabout_I": "Trägheitsmoment des Karussells",
+        "roundabout_m": "Masse des Kindes",
+        "roundabout_R": "Radius",
+        "roundabout_v": "Tempo des Kindes",
+        "roundabout_n": "Drehungen je Minute, das Kind in der Mitte",
+        "roundabout_n0": "Drehungen je Minute, das Kind am Rand",
+        "roundabout_Irest": "Trägheitsmoment des Karussells mit den zwei Kindern, die bleiben",
+        "roundabout_dE": "verlorene Bewegungsenergie",
+        "roundabout_J": "Stoss auf die Achse"
+      }
+    }
+  }
+}

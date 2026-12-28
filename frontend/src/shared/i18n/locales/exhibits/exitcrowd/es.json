@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "exitcrowd": {
+      "view_room": "La sala vista desde arriba: 120 personas como círculos, la puerta a la derecha",
+      "view_out": "Cuántos están fuera, a lo largo del tiempo",
+      "view_paces": "Cuánto tardan 120 personas según lo rápido que quiera ir cada una",
+      "view_pillars": "Cuánto tardan 120 personas con una columna ante la puerta, según su distancia",
+      "at": {
+        "crowd": "Está viendo una sala desde arriba. Cada círculo es una persona, tan ancha como sus hombros. Todas quieren salir por la puerta de la derecha, y cuanto más intenso el color, más apretada está.",
+        "try": "Deje primero que todos caminen con calma, luego deprisa y luego que corran. ¿Cuándo se vacía antes la sala? Después ponga una columna ante la puerta."
+      },
+      "room": {
+        "caption": "Quien ha pasado la puerta se vuelve gris. Junto a la puerta figura su anchura."
+      },
+      "out": {
+        "axis_time": "segundos",
+        "axis_out": "personas fuera",
+        "caption": "Cada escalón es alguien que sale. Donde la línea queda plana, todo está atascado. Fina, detrás: la última prueba que llegó al final."
+      },
+      "paces": {
+        "axis_pace": "velocidad deseada, m/s",
+        "axis_time": "segundos hasta que salen todos"
+      },
+      "pillars": {
+        "axis_gap": "distancia de la columna a la puerta, m",
+        "middle": "columna en el centro",
+        "aside": "columna a un lado"
+      },
+      "play": {
+        "title": "Todos fuera",
+        "hint": "Cambie la velocidad y compare con la prueba anterior. Al mezclar se colocan otras personas.",
+        "again": "Mezclar",
+        "pace": "Velocidad que quiere cada uno",
+        "pace_hint": "1 m/s es caminar con calma, 5 m/s es correr.",
+        "pillar": "Columna ante la puerta",
+        "pillars": {
+          "none": "Ninguna",
+          "middle": "En el centro",
+          "aside": "40 cm a un lado"
+        },
+        "gap": "Espacio libre entre columna y puerta",
+        "gap_hint": "La columna mide 60 cm de grosor.",
+        "status": {
+          "ready": "{{people}} personas están listas. Cada una quiere ir a la puerta a {{pace}} m/s.",
+          "going": "Fuera: {{out}}, después de {{time}} s.",
+          "stuck": "Desde hace {{idle}} s no pasa nadie.",
+          "out": "Las {{people}} personas están fuera, después de {{time}} s.",
+          "shut": "Fuera: {{out}}. Después no pasó nadie durante un minuto: la puerta está atascada y la prueba acaba aquí."
+        },
+        "out_tile": "Fuera",
+        "longest_tile": "Pausa más larga en la puerta",
+        "drive_tile": "Fuerza con que empuja quien no avanza",
+        "row_tile": "Cuántos deben empujar en fila hasta que dos se tocan"
+      },
+      "sweet": {
+        "answer": "Porque la gente se encaja ante la puerta. Quien camina con calma guarda distancia y pasa. Quien empuja queda apretado contra los demás, y donde los cuerpos rozan ya nadie adelanta con facilidad. Entonces un arco de personas queda quieto un momento ante la puerta, hasta que alguien se desliza.",
+        "paces": "En este modelo, 120 personas tardan de media {{slow}} s si cada una quiere ir a 1 m/s, y solo {{best}} s a 2 m/s. Si todas quieren salir a 5 m/s, se tarda de nuevo {{fast}} s.",
+        "paces_caption": "Diez grupos a cada velocidad: el punto es su media, la raya muestra cuánto se dispersan.",
+        "drill": "También se probó con personas. Un equipo de Pamplona hizo pasar a 85 estudiantes por una puerta de 75 cm de ancho. Calculado para todos, tardaron {{calm}} ± {{calm_half}} s cuando no podían empujar y {{pushing}} ± {{pushing_half}} s cuando podían hacerlo con mesura. Los dos márgenes se solapan, pero otras pruebas del mismo grupo mostraron lo mismo. Eso sí, quienes allí podían empujar también se acercaban más deprisa a la puerta: las pruebas no separan la prisa de los empujones.",
+        "pillar": "¿Y una columna ante la puerta? En este modelo importa cada palmo. A 4 m/s, las 120 personas tardan de media {{free}} s sin columna. Si está a 80 cm del centro de la puerta, son {{near}} s. A 1 m de distancia solo {{through}} de diez grupos salen por completo, y estos tardan {{far}} s. Los tres investigadores del modelo escriben que ayudan las columnas desplazadas a un lado. Aquí, una columna a 40 cm del centro hacia un lado no dio una ventaja clara, y a 80 cm de la puerta uno de diez grupos quedó atascado.",
+        "pillars_caption": "Diez grupos cada vez, a 4 m/s. A trazos: la media sin columna. Donde la puerta se atascó, solo cuentan los grupos que salieron.",
+        "soldiers": "Con personas quedó poco de eso. En varias series de pruebas de Pamplona, una de ellas con 180 soldados, una columna no cambió el tiempo de forma apreciable. Otros hallaron una pequeña ventaja. Lo que se ve aquí es un modelo, no un consejo para una emergencia."
+      },
+      "model": {
+        "intro": "El modelo es de Dirk Helbing, Illés Farkas y Tamás Vicsek, del año 2000. En él cada persona es un disco que quiere llegar a la puerta y guarda distancia con los demás.",
+        "motion": "Cada uno ajusta su velocidad en medio segundo, más o menos, a la que quisiera llevar. A eso se suman las fuerzas de los demás, de las paredes y de la columna.",
+        "two": "Entre dos personas, una fuerza las mantiene separadas y otra las hace rozar. No todo es mecánica: a distancia es el deseo de tener sitio.",
+        "pair": "Arriba: el guardar distancia, que crece rápido con la cercanía, y la presión de los cuerpos. Abajo: el rozamiento. Presión y rozamiento solo actúan cuando dos se tocan, es decir, cuando d es menor que r.",
+        "touch": "Quien está parado y quiere seguir empuja más cuanto más rápido quiere ir: 240 N a 1,5 m/s, 640 N a 4 m/s. Si hay varios uno detrás de otro, se suma.",
+        "row": "Tantos deben empujar uno detrás de otro hasta tocar al primero, que está quieto. A 1 m/s hacen falta 13, a 4 m/s solo 4. Por eso los que tienen prisa se rozan mucho antes.",
+        "wedge": "Ante la puerta todos empujan hacia un punto. Allí se apoyan unos en otros como las piedras de un arco, y el rozamiento los sujeta. Los tres investigadores hallaron el efecto solo con un rozamiento bastante fuerte.",
+        "silo_link": "También los granos se apoyan unos en otros y en la pared:",
+        "queue_link": "Esperar sin apreturas, cuando se atiende a uno tras otro:",
+        "jam_link": "También en la carretera uno se queda parado aunque nada estorbe:"
+      },
+      "computed": {
+        "steps": "La página calcula en pasos de dos milésimas de segundo. En cada paso determina todas las fuerzas sobre cada una de las 120 personas, luego sus velocidades y luego sus lugares.",
+        "euler": "Primero la nueva velocidad a partir de la aceleración, luego el nuevo lugar a partir de la nueva velocidad.",
+        "own": "El peso, las fuerzas y la anchura de los hombros son los de los tres investigadores. Ellos tenían 200 personas en una sala de 15 m de largo y de ancho, y allí la curva cambia ya hacia 1,5 m/s. Cómo se colocan al principio y cómo apuntan a la puerta y rodean la columna no figura en su artículo: eso lo eligió esta página, igual que la sala de 10 m de ancho.",
+        "chaos": "Un gentío así es caótico: si alguien empieza un milímetro más allá, cambia quién sale y cuándo. Por eso un solo grupo dice poco. Las curvas del apartado «El truco» reúnen diez cada vez. Que la puerta tras la columna se atasque del todo depende incluso de lo fino que se calcule.",
+        "left_out": "Falta mucho: aquí nadie se cae, nadie resulta herido, nadie habla ni cede el paso, y todos pesan lo mismo y tienen la misma prisa. El color muestra lo apretada que está la gente solo como más o menos. El modelo no está comprobado para fuerzas reales."
+      },
+      "symbols": {
+        "m": "masa de una persona, 80 kg",
+        "v": "velocidad",
+        "dv": "aceleración",
+        "v0": "velocidad que cada uno quisiera",
+        "e": "dirección hacia la puerta",
+        "tau": "tiempo para alcanzar esa velocidad, 0,5 s",
+        "f": "fuerzas de los demás, las paredes y la columna",
+        "fn": "fuerza que mantiene separados a dos",
+        "ft": "rozamiento, perpendicular a ella",
+        "r": "suma de los dos radios",
+        "d": "distancia entre sus centros",
+        "A": "fuerza en el momento de tocarse, 2000 N",
+        "B": "distancia en la que baja a algo más de un tercio, 0,08 m",
+        "k": "cuánto resisten los cuerpos la presión",
+        "kappa": "con qué fuerza rozan los cuerpos",
+        "slip": "velocidad con que se deslizan uno junto a otro",
+        "n": "personas que empujan en fila, redondeado hacia arriba",
+        "x": "lugar",
+        "dt": "un paso, 0,002 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "exitcrowd": {
+          "drive": {
+            "title": "240 N a 1,5 m/s",
+            "setting": "Cada uno quiere ir a 1,5 m/s.",
+            "reads": "Masa por velocidad deseada, dividido por el tiempo de ajuste.",
+            "why": "Comprueba con qué fuerza empuja quien no avanza.",
+            "step": "La fuente da la ecuación del movimiento y los valores. Quien está quieto tiene velocidad cero, y queda 80 · 1,5 / 0,5."
+          },
+          "space": {
+            "title": "A 2 m/s quedan 15 cm de espacio",
+            "setting": "Cada uno quiere ir a 2 m/s.",
+            "reads": "La distancia a la que empujar y guardar distancia son igual de fuertes.",
+            "why": "Comprueba que uno solo aún no toca al de delante.",
+            "step": "Uno empuja con 80 · 2 / 0,5 = 320 N. El guardar distancia empieza en 2000 N y baja a algo más de un tercio cada 8 cm: 0,08 · ln(2000/320) = 0,147 m."
+          },
+          "row": {
+            "title": "A 4 m/s bastan cuatro para que dos se toquen",
+            "setting": "Cada uno quiere ir a 4 m/s.",
+            "reads": "La fuerza al tocarse, dividida por la de una sola persona.",
+            "why": "Comprueba por qué los que tienen prisa se rozan antes.",
+            "step": "Cada uno empuja con 80 · 4 / 0,5 = 640 N, y las fuerzas en fila se suman. 2000 / 640 = 3,125: tres no bastan, cuatro sí."
+          },
+          "push": {
+            "title": "Un centímetro uno dentro del otro: 3466 N",
+            "setting": "Nada que ajustar: es la fuerza entre dos que se tocan.",
+            "reads": "El guardar distancia y la presión de los cuerpos, juntos.",
+            "why": "Comprueba la fuerza que la página usa en cada paso con la fórmula de la fuente."
+          },
+          "pushing": {
+            "title": "Prueba con empujones: 32 s para 85",
+            "setting": "Nada que ajustar: es la prueba con estudiantes del apartado «El truco».",
+            "reads": "Número de personas por tiempo de cada una.",
+            "why": "Comprueba el tiempo que la página da de la prueba.",
+            "step": "La fuente da 0,38 s por persona y 85 estudiantes. Multiplicado, son 32,3 s."
+          },
+          "more": {
+            "title": "Empujar costó en la prueba un 19 % más de tiempo",
+            "setting": "Nada que ajustar: son las medias de las dos pruebas.",
+            "reads": "Tiempo por persona con empujones, dividido por el de sin ellos, menos uno.",
+            "why": "Comprueba que con personas empujar también tardó más. Ambos tiempos tienen margen de error, así que la diferencia se conoce solo a grandes rasgos.",
+            "step": "La fuente da 0,38 y 0,32 s por persona: 0,38 / 0,32 = 1,1875."
+          }
+        }
+      },
+      "symbols": {
+        "exitcrowd_F": "fuerza con que empuja uno",
+        "exitcrowd_m": "masa de una persona, 80 kg",
+        "exitcrowd_v0": "velocidad que cada uno quisiera",
+        "exitcrowd_tau": "tiempo para alcanzar esa velocidad, 0,5 s",
+        "exitcrowd_A": "fuerza en el momento de tocarse, 2000 N",
+        "exitcrowd_B": "distancia en la que baja a algo más de un tercio, 0,08 m",
+        "exitcrowd_fn": "fuerza que mantiene separados a dos",
+        "exitcrowd_n": "personas que empujan en fila, redondeado hacia arriba",
+        "exitcrowd_k": "cuánto resisten los cuerpos la presión",
+        "exitcrowd_s": "espacio que queda entre dos",
+        "exitcrowd_u": "cuánto están apretados uno en otro, 0,01 m",
+        "exitcrowd_T": "tiempo hasta que salen todos",
+        "exitcrowd_N": "número de personas",
+        "exitcrowd_tp": "tiempo por persona con empujones",
+        "exitcrowd_tc": "tiempo por persona sin empujones"
+      }
+    }
+  }
+}

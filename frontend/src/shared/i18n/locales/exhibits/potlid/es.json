@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "potlid": {
+      "at": {
+        "kitchen": "Dos ollas iguales con la misma cantidad de agua están sobre dos placas iguales. Una lleva tapa. Las dos placas calientan el agua y luego la mantienen caliente, como al cocer a fuego lento, justo por debajo de la ebullición.",
+        "page": "Debajo de cada olla se lee cuánto calor le da la placa en este momento, cuánto le ha dado hasta ahora y cuánta agua se ha evaporado. Un reloj corre durante noventa minutos."
+      },
+      "view_pots": "Dos ollas iguales en sección sobre placas encendidas, la izquierda abierta con vapor que sube, la derecha con tapa",
+      "view_hob": "Gráfico: calor de cada placa durante noventa minutos; las dos calientan igual, después la olla abierta necesita mucho más que la tapada",
+      "view_keep": "Gráfico: calor necesario de 40 a 98 °C; sin tapa crece cada vez más deprisa, casi solo por el vapor; con tapa sigue siendo pequeño",
+      "play": {
+        "title": "Dos ollas, una tapa",
+        "hint": "Deje correr el tiempo y fíjese en lo que dan las placas cuando el agua ya está bastante caliente. Después elija una temperatura más baja.",
+        "minutes": "Tiempo",
+        "hold_c": "Mantener el agua a",
+        "hold_c_hint": "Hasta 98 °C: cuando el agua hierve a borbotones, este cálculo ya no vale.",
+        "heat_w": "Potencia máxima de la placa",
+        "heat_w_hint": "Es lo que llega a la olla. La cocina consume más electricidad.",
+        "diameter_cm": "Diámetro de las ollas",
+        "height_cm": "Altura de las ollas",
+        "fill_pct": "Llenado",
+        "caption": "Arriba, la temperatura del agua; abajo, en negrita, el calor que da la placa ahora. Las ollas y el nivel del agua están a escala. El vapor y el brillo solo indican si es mucho o poco.",
+        "chart_caption": "Calor de la placa en W. El área bajo cada línea es todo el calor que ha recibido la olla. La línea vertical es el reloj.",
+        "status": {
+          "start": "En las dos ollas hay la misma cantidad de agua a 20 °C. ¿Cuánto calor menos necesita la olla con tapa para mantenerse a {{hold}} °C?",
+          "heating": "Después de {{time}} min: sin tapa {{open}} °C, con tapa {{covered}} °C. Las dos placas siguen dando todo lo que tienen.",
+          "lid": "Después de {{time}} min: sin tapa {{open}} °C, con tapa {{covered}} °C. A la olla con tapa le bastan ahora {{keeps}} W; la otra placa sigue dando todo lo que tiene.",
+          "both": "Después de {{time}} min: las dos ollas se mantienen a {{hold}} °C. Con tapa hacen falta {{keeps}} W, sin tapa {{needs}} W, es decir, {{times}} veces más.",
+          "weak": "Después de {{time}} min: sin tapa {{open}} °C, con tapa {{covered}} °C. La olla abierta nunca llega a {{hold}} °C: allí perdería {{needs}} W, más de lo que da la placa."
+        },
+        "tiles": {
+          "vapour": "Abierta: con el vapor",
+          "surface": "Abierta: por la superficie del agua",
+          "lid": "Tapada: por la tapa",
+          "wall": "Ambas: por la pared",
+          "litres": "Agua en cada olla",
+          "saved": "Ahorro hasta ahora"
+        }
+      },
+      "scene": {
+        "open": "sin tapa",
+        "covered": "con tapa",
+        "used": "{{n}} Wh hasta ahora",
+        "lost": "{{n}} g evaporados"
+      },
+      "chart": {
+        "axis_time": "tiempo en minutos",
+        "axis_water": "temperatura del agua en °C",
+        "vapour": "de ello, con el vapor"
+      },
+      "model": {
+        "intro": "Una olla que mantiene su temperatura pierde cada segundo tanto calor como le da la placa. El calor necesario para mantenerla caliente es, pues, la suma de sus pérdidas.",
+        "balance": "El calor sale de la olla por tres vías: con el vapor, por arriba hacia el aire y como radiación, y por la pared.",
+        "shares": "En la olla del principio, a 90 °C y sin tapa, son 308 W con el vapor, 39 W por la superficie del agua y 38 W por la pared. Cada kilogramo de agua que se evapora se lleva 2,28 MJ, y en una hora la olla abierta pierde casi medio kilogramo.",
+        "vapour": "El agua se evapora tanto más deprisa cuanto más vapor contiene el aire justo encima de la superficie, comparado con el aire de la habitación.",
+        "steep": "Esa cantidad crece mucho con la temperatura: la presión de vapor es de 7,4 kPa a 40 °C y de 70 kPa a 90 °C. Además, el aire húmedo y caliente es más ligero y sube más deprisa. Por eso el vapor se lleva a 90 °C 16 veces más calor que a 40 °C.",
+        "lid": "La tapa retiene el vapor. Este se condensa en ella, le cede su calor y vuelve a gotear. Ya casi solo se pierde lo que la tapa caliente y la pared ceden a la habitación. Con el poco vapor que aun así se escapa son 59 W.",
+        "heating": "Al calentar, la tapa ayuda poco. Durante mucho tiempo el agua está demasiado fría para evaporarse mucho, y la placa da mucho más de lo que se pierde: 11,3 en vez de 12,3 minutos."
+      },
+      "computed": {
+        "intro": "Las pérdidas dependen solo de la temperatura del agua y de la forma de la olla. Para la evaporación hay una fórmula que Bower y Saylor midieron en recipientes con agua templada y aire en calma:",
+        "sherwood": "Así de rápido se lleva el vapor el aire que sube. Se midió con agua de unos 43 °C como máximo; aquí la fórmula se prolonga hasta 98 °C.",
+        "rayleigh": "El número de Rayleigh dice cuánto puede el empuje del aire húmedo y caliente frente a su viscosidad.",
+        "others": "El mismo aire se lleva también calor; para ello sirve la misma fórmula, también sobre la tapa, allí sin vapor. En la pared vale la fórmula de Churchill y Chu para una placa vertical. El agua radia con una emisividad de 0,95; el acero pulido, con 0,075.",
+        "warming": "Lo que la placa da por encima de las pérdidas calienta el agua. Se calcula en pasos de 30 s. Cuando el agua está bastante caliente, la placa da solo lo que se pierde.",
+        "measured": "Olamide Opadokun lo midió en 2019 en la Iowa State University. Para una olla de 28 cm a 90 °C, su cocina necesitó 865 W sin tapa y 217 W con tapa, su nivel más bajo: cuatro veces más. Con el rendimiento del 83 % que ella supone, llegaron a la olla 718 y 180 W. El modelo da 773 y 141 W, 5,5 veces más. Las mediciones anteriores que cita van de 2 a 6,75 veces.",
+        "assumed": "Se supone una habitación a 20 °C con un 50 % de humedad, agua a 20 °C, una tapa tan caliente como el agua y que deja escapar una centésima del vapor. En los ensayos de Opadokun fue, de media, una centésima más o menos, o menos aún.",
+        "left_out": "No se calcula: la ebullición, una tapa ladeada, las corrientes de aire y la campana, la comida y la sal en el agua, el calor que absorbe la propia olla ni lo que la cocina pierde aparte. Tampoco se calcula que, cerca de la ebullición, el vapor se arrastra a sí mismo, lo que aumentaría bastante la pérdida, ni que la superficie está algo más fría que el agua y el borde de la olla la protege, lo que la reduce. Por eso los valores a 98 °C son los más inciertos."
+      },
+      "sweet": {
+        "answer": "En el modelo, la tapa ahorra a 90 °C el 85 % del calor para mantener caliente la olla del principio: 59 en vez de 386 W. Olamide Opadokun midió un 75 % en una olla más grande; mediciones anteriores que cita dieron un 85 % a 90 °C. Como calentarla también cuesta, al cabo de una hora es la mitad en total: 283 en vez de 563 Wh. Cuanto más caliente el agua, más ahorra en el modelo: a 40 °C la olla abierta necesita 3 veces más, a 98 °C 7,7 veces.",
+        "caption": "Calor en W que necesita su olla para mantenerse a cada temperatura. El área es la parte del vapor en la olla abierta; la línea vertical, su temperatura.",
+        "boil": "Pero la tapa solo ahorra si se baja la placa. Cuando el agua hierve a borbotones, todo lo que la placa da de más se va como vapor, con tapa o sin ella. En una serie de mediciones de 1979, a 100 °C ya casi no había diferencia.",
+        "quick": "Tampoco acelera mucho el calentamiento: en los ensayos de Opadokun se acortó entre un 3,6 y un 11,7 %, en el modelo un 8 %.",
+        "link_pressure": "Lo que ocurre cuando la tapa encierra del todo el vapor lo muestra",
+        "link_tower": "Donde se busca la evaporación, porque enfría:"
+      },
+      "symbols": {
+        "P": "Calor que la placa da a la olla por segundo",
+        "PhiV": "Pérdida con el vapor",
+        "PhiO": "Pérdida por arriba: superficie del agua o tapa",
+        "PhiW": "Pérdida por la pared",
+        "L": "Calor que se lleva un kilogramo de agua al evaporarse",
+        "A": "Superficie del agua",
+        "beta": "Velocidad con la que se aleja el vapor",
+        "rhoS": "Vapor en el aire justo encima del agua",
+        "rhoR": "Vapor en el aire de la habitación",
+        "D": "Coeficiente de difusión del vapor en el aire",
+        "d": "Diámetro de la olla",
+        "Sc": "Número de Schmidt, 0,60",
+        "Ra": "Número de Rayleigh",
+        "g": "Aceleración de la gravedad",
+        "dRho": "Diferencia de densidad entre el aire de la habitación y el aire húmedo junto al agua",
+        "rho": "Densidad media de los dos",
+        "nu": "Viscosidad cinemática del aire",
+        "a": "Difusividad térmica del aire",
+        "m": "Masa del agua",
+        "c": "Calor por kilogramo de agua y grado, 4184",
+        "T": "Temperatura del agua",
+        "t": "Tiempo",
+        "Phi": "Todas las pérdidas a esa temperatura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "potlid": {
+          "heat_open": {
+            "title": "2,8 litros sin tapa: 1189 s hasta 90 °C",
+            "setting": "Olla de 20 cm, 2,79 litros, 800 W en la olla.",
+            "reads": "El tiempo hasta que la olla abierta llega a 90 °C.",
+            "why": "Comprueba el calentamiento con una medición. La cocina consumía 966 W; el 83 % son 802 W. El modelo tarda 1228 s; se admite un 4 %."
+          },
+          "heat_lid": {
+            "title": "2,8 litros con tapa: 1050 s hasta 90 °C",
+            "setting": "La misma olla con tapa, 800 W en la olla.",
+            "reads": "El tiempo hasta que la olla tapada llega a 90 °C.",
+            "why": "Comprueba si la tapa ahorra tanto tiempo como se midió. El modelo tarda 1056 s; se admite un 3 %."
+          },
+          "keep_open": {
+            "title": "Mantener 90 °C sin tapa: 718 W",
+            "setting": "Olla de 28 cm, medio llena, 90 °C, a los 83 minutos.",
+            "reads": "El calor que necesita ahora la olla abierta.",
+            "why": "Comprueba la suma de las pérdidas. La cocina tiene pocos niveles y su rendimiento es supuesto; por eso se admite un 10 %.",
+            "step": "La cocina consumía 865 W. 0,83 · 865 W = 718 W."
+          },
+          "keep_lid": {
+            "title": "Mantener 90 °C con tapa: 180 W",
+            "setting": "La misma olla con tapa.",
+            "reads": "El calor que necesita ahora la olla tapada.",
+            "why": "Comprueba las pérdidas sin vapor. La cocina estaba en su nivel más bajo y el agua aún se calentó hasta 1 °C, así que hacía falta más bien menos. Se admite un 25 %.",
+            "step": "La cocina consumía 217 W. 0,83 · 217 W = 180 W."
+          },
+          "lost": {
+            "title": "Agua evaporada: 897 g",
+            "setting": "Olla de 28 cm, medio llena, calentamiento y 45 minutos a 90 °C.",
+            "reads": "El agua que ha perdido la olla abierta.",
+            "why": "Comprueba la evaporación. El trabajo no dice si cuenta la pérdida durante el calentamiento; aquí cuenta. Sin ella, el modelo quedaría un 21 % por debajo. Se admite un 5 %."
+          },
+          "vapour": {
+            "title": "El vapor a 90 °C: 311 W",
+            "setting": "Olla de 20 cm, agua a 90 °C.",
+            "reads": "La pérdida con el vapor.",
+            "why": "Comprueba la fórmula de la evaporación con valores de tablas en vez de ecuaciones. Se admite un 2 %.",
+            "step": "Tabla: 0,4235 kg/m³ de vapor a 90 °C, 0,0087 en la habitación. Ra = 7,8 · 10⁷, β = 0,0105 m/s, superficie 0,0314 m², 2,283 MJ/kg."
+          }
+        }
+      },
+      "symbols": {
+        "potlid_P": "Calor que la placa da a la olla por segundo",
+        "potlid_PhiV": "Pérdida con el vapor",
+        "potlid_L": "Calor que se lleva un kilogramo de agua al evaporarse",
+        "potlid_m": "Masa del agua",
+        "potlid_c": "Calor por kilogramo de agua y grado, 4184",
+        "potlid_T": "Temperatura del agua",
+        "potlid_t": "Tiempo",
+        "potlid_Phi": "Todas las pérdidas a esa temperatura",
+        "potlid_PhiO": "Pérdida por arriba: superficie del agua o tapa",
+        "potlid_PhiW": "Pérdida por la pared",
+        "potlid_mV": "Agua evaporada",
+        "potlid_A": "Superficie del agua",
+        "potlid_beta": "Velocidad con la que se aleja el vapor",
+        "potlid_rhoS": "Vapor en el aire justo encima del agua",
+        "potlid_rhoR": "Vapor en el aire de la habitación"
+      }
+    }
+  }
+}

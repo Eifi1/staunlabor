@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pianoanswers": {
+      "at": {
+        "piano": "Prema il pedale destro di un pianoforte: gli smorzatori si staccano dalle corde. Ora canti con forza una nota nella cassa e smetta: il pianoforte continua a suonare, senza che nessuno abbia toccato un tasto.",
+        "sing": "In alto vede i parziali della voce, in basso gli 88 tasti e sopra ogni tasto una barra: quanto forte vibra la sua corda. Prema «Cantare»: le barre crescono finché la voce suona, poi scendono lentamente.",
+        "helmholtz": "Hermann von Helmholtz descrive l’esperimento due volte nel suo libro sulle sensazioni sonore: con un solo tasto abbassato in silenzio e con tutti gli smorzatori alzati. Qui può impostarli entrambi. Nel secondo tornava indietro persino la vocale cantata."
+      },
+      "play": {
+        "title": "Canti nel pianoforte",
+        "hint": "Cambi vocale e osservi quale corda risponde di più. Poi canti qualche cent accanto al tasto.",
+        "sing": "Cantare",
+        "stop": "Fermare",
+        "voice": "Voce",
+        "voice_whistle": "fischio",
+        "voice_a": "«a»",
+        "voice_i": "«i»",
+        "voice_u": "«u»",
+        "free": "Corde libere",
+        "free_pedal": "tutte (pedale)",
+        "free_one": "un solo tasto",
+        "key": "Nota cantata",
+        "key_hint": "Contata come tasto, da sinistra. A4 è il tasto 49, a 440 Hz; C4 è il do centrale. I nomi sono internazionali: A è la, C è do, E è mi.",
+        "cents": "Scarto della voce",
+        "cents_hint": "In cent (ct), centesimi di semitono. A ±50 la voce sta esattamente fra due tasti.",
+        "held": "Tasto abbassato",
+        "held_hint": "Abbassato piano, senza colpo: solo questa corda è libera.",
+        "sing_s": "Durata del canto",
+        "sing_hint": "Il tempo per cui la voce tiene la nota, qui del tutto ferma.",
+        "ring_s": "La corda risuona",
+        "ring_hint": "Finché la sua vibrazione scende a un decimo, 20 dB. Klaus Wogram ha misurato 3,4 s per la nota D3 di un piccolo pianoforte verticale; qui un solo tempo vale per tutte le corde.",
+        "sound_hint": "Metta prima il volume basso, poi prema «Cantare». Si sentono suoni sinusoidali puri: prima la voce, poi le corde. Quanto forte suona il pianoforte rispetto alla voce è una nostra scelta.",
+        "caption": "A riposo l’immagine mostra il momento in cui la voce tace. 0 dB: così vibra una corda accordata esattamente sulla nota cantata e spinta dal parziale più forte della voce. Dalla linea tratteggiata in su una corda qui conta come risposta; sotto −40 dB non è disegnato nulla.",
+        "tuning_caption": "La corda del tasto cantato, spinta da un suono puro accanto a essa: quanti decibel le mancano rispetto al centro esatto. Tratteggiato: dove si trova ora la Sua voce.",
+        "sung_tile": "Nota cantata",
+        "meets_tile": "Parziale della voce che sveglia di più",
+        "gap_tile": "Il parziale della corda se ne scosta",
+        "tenth_tile": "Scarto che lascia un decimo dell’energia",
+        "status": {
+          "own": "Corde che rispondono: {{number}}. La più forte è {{loudest}}, quella della nota cantata, con {{db}} dB.",
+          "other": "Corde che rispondono: {{number}}. La più forte è {{loudest}}, con {{db}} dB: il parziale {{string_partial}} della corda incontra il parziale {{voice_partial}} della voce. La corda della nota cantata, {{own}}, arriva a {{own_db}} dB.",
+          "none": "Nessuna corda arriva a {{least}} dB. La più vicina è {{loudest}}, con {{db}} dB: nessuna coppia forte di parziali si incontra abbastanza da vicino.",
+          "one_answers": "{{loudest}} risponde con {{db}} dB: il parziale {{string_partial}} della corda incontra il parziale {{voice_partial}} della voce.",
+          "one_silent": "{{loudest}} resta quasi ferma, {{db}} dB: agisce di più il parziale {{voice_partial}} della voce sul parziale {{string_partial}} della corda; i due distano {{gap}} cent.",
+          "one_weak": "{{loudest}} resta quasi ferma, {{db}} dB: agisce di più il parziale {{voice_partial}} della voce sul parziale {{string_partial}} della corda. Ma anche centrato esattamente è troppo debole per svegliare questa corda."
+        }
+      },
+      "view": {
+        "piano": "Parziali della voce, tastiera e, sopra ogni tasto, quanto forte vibra la sua corda",
+        "tuning": "Quanto forte vibra una corda quando il suono le sta accanto",
+        "voice": "Voce",
+        "stops": "la voce tace",
+        "sings": "canta da {{seconds}} s",
+        "silent": "tace da {{seconds}} s",
+        "whole": "vibra tutta intera",
+        "parts": "vibra a parti",
+        "beside": "suono accanto alla corda, cent"
+      },
+      "model": {
+        "intro": "Una nota cantata non è un solo suono ma una serie: il fondamentale f e i suoi multipli, i parziali. Anche una corda vibra in una serie di modi: tutta intera, in due metà, in tre parti. Risponde dove una frequenza di una serie cade su una dell’altra.",
+        "partials": "I parziali della corda stanno quasi sui multipli. Poiché l’acciaio è un po’ rigido, stanno leggermente sopra.",
+        "pushes": "La voce scuote la tavola armonica, e la tavola l’estremità di ogni corda. Ognuna di queste spinte è minuscola. Se arrivano a tempo con la corda, si sommano. Se arrivano fuori tempo, le successive annullano le precedenti.",
+        "gathered": "Tanto si è accumulato dopo il tempo di canto S, misurato in secondi di spinta piena. Se il suono è esatto, la distanza δ è zero e G è massimo.",
+        "fading": "La rapidità con cui una corda si spegne segue dal tempo T in cui la sua vibrazione scende a un decimo.",
+        "level": "La barra di una corda: tutte le coppie di parziali insieme, rispetto a una corda che sta esattamente sulla nota cantata. Le corde acute guadagnano di più, perché le spinte vi corrono avanti e indietro più spesso.",
+        "voice": "La forza dei parziali viene dal modello dei tubi parlanti: dallo stesso ronzio la bocca forma una a, una i o una u mettendo in risalto parziali diversi. Il fischio qui ne ha uno solo.",
+        "left_out": "Tralasciato: nessuna voce è ferma come questa; una vera oscilla e sfiora così più corde, ciascuna per meno tempo. La tavola armonica qui accoglie tutti i suoni allo stesso modo. In realtà i parziali acuti si spengono prima, molti tasti hanno due o tre corde, i più alti non hanno smorzatore, e le corde si svegliano anche fra loro. Quanto forte si senta ciascuna nella stanza, la pagina non lo calcola."
+      },
+      "computed": {
+        "system": "Invece della vibrazione stessa, la pagina calcola ciò che vi si accumula. Una spinta corre fino all’altro capo della corda, torna dopo la durata di un’oscillazione, un po’ più debole, e incontra la successiva.",
+        "trips": "La somma di tutti i viaggi di andata e ritorno durante il canto. Per A3 sono 440 in due secondi; con buona approssimazione la somma dà la formula G di sopra.",
+        "solved": "Per ognuna delle 88 corde e ogni parziale della voce fino a 5000 Hz la pagina cerca i due parziali più vicini della corda e li somma, come somma di quadrati. Quando la voce tace, tutte le barre scendono alla stessa velocità: 20 dB nel tempo T."
+      },
+      "sweet": {
+        "answer": "Il pianoforte risponde perché ogni corda prende dalla Sua voce proprio ciò che essa stessa può vibrare, e lo lascia suonare quando Lei ha smesso.",
+        "vowels": "Perciò non risponde sempre di più la corda della nota che Lei canta. In questo modello lo stesso A3 sveglia soprattutto la corda A3 con una «i», A4 con una «u» e, con una «a», E4, la cui nota Lei non ha affatto cantato. Ogni vocale lascia un’altra scelta di corde, e così con la nota torna anche la vocale.",
+        "patience": "E più a lungo una corda risuona, più esattamente vuole essere colpita. Per A3 e dieci secondi di canto resta un decimo dell’energia quando il suono è a 28,6 cent e la corda risuona per 0,3 s. A 3,4 s bastano 2,5 cent, a 10 s 0,9 cent. Se si accumula a lungo, anche un piccolo errore col tempo annulla le spinte.",
+        "caption": "La stessa corda A3 con tre tempi di risonanza, spinta ogni volta per dieci secondi da un suono puro. In decibel sotto il centro esatto.",
+        "sharp": "Con un canto lungo vale per ogni corpo che vibra per simpatia: più oscillazioni N compie da solo prima che gli resti un decimo dell’energia, più stretta è la finestra Δf da ciascun lato. Helmholtz ne stampa una tabella.",
+        "third": "Perciò si nota anche l’accordatura del pianoforte. Il quinto parziale della voce forma con le ottave del fondamentale una terza maggiore pura, ma la terza dei tasti è più larga di 13,7 cent. Se canta A3 su «a», C♯6 resta quasi ferma, a −38 dB, benché sulla carta sia il quinto parziale.",
+        "links": "Per saperne di più:"
+      },
+      "symbols": {
+        "fkn": "frequenza del parziale n della corda k",
+        "n": "numero del parziale della corda",
+        "fk": "suono più grave della corda k",
+        "k": "tasto, contato da sinistra",
+        "B": "rigidità della corda, senza unità",
+        "G": "spinte accumulate",
+        "delta": "distanza dei due parziali, come angolo al secondo",
+        "alpha": "rapidità con cui la corda si spegne",
+        "S": "durata del canto",
+        "i": "unità immaginaria",
+        "m": "numero del parziale della voce",
+        "f": "nota cantata",
+        "T": "risonanza fino a un decimo della vibrazione",
+        "Lk": "barra della corda k",
+        "Ak": "tutte le coppie di parziali insieme",
+        "am": "forza del parziale m, il più forte è 1",
+        "u": "velocità di vibrazione della corda",
+        "v": "velocità con cui la muove il ponticello",
+        "j": "numero del viaggio di andata e ritorno",
+        "Df": "errore che lascia un decimo dell’energia",
+        "N": "oscillazioni finché resta un decimo dell’energia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pianoanswers": {
+          "shared": {
+            "title": "L’armonico comune",
+            "setting": "«a» su A4, abbassato solo E4, risonanza 0,3 s.",
+            "reads": "Il terzo parziale della voce e il quarto della corda stanno entrambi a 1320 Hz.",
+            "why": "Verifica che la pagina trovi la coppia giusta. Nella pagina i due distano 3,8 cent, perché la corda è temperata e un po’ rigida: con 3,4 s di risonanza E4 resterebbe a −34 dB, perciò qui è breve."
+          },
+          "undertone": {
+            "title": "Cantare una dodicesima sotto",
+            "setting": "«i» su F2, abbassato solo C4.",
+            "reads": "Il parziale della voce che sveglia C4: il terzo.",
+            "why": "Verifica l’esperimento di Helmholtz con una scheggia di legno sulla corda: salta di più quando si suona una nota di cui la corda è un parziale. F (fa) è tra quelle che nomina."
+          },
+          "window": {
+            "title": "La tabella di Helmholtz: un ottavo di tono",
+            "setting": "Fischio su A2, dieci secondi, risonanza 0,691 s (mostrato 0,7).",
+            "reads": "Se un corpo scende a un decimo dell’energia in 38 oscillazioni, un decimo è anche ciò che riceve da un suono a un ottavo di tono: 25 cent.",
+            "why": "Verifica il legame fra risonanza e precisione. La tabella è arrotondata, perciò è ammesso l’1 %."
+          },
+          "third": {
+            "title": "La terza che manca il bersaglio",
+            "setting": "«a» su A3, abbassato solo C♯6.",
+            "reads": "La terza dei tasti è più larga di 13,69 cent di quella pura, dove sta il quinto parziale.",
+            "why": "Verifica la posizione delle corde: a temperamento equabile, mentre la voce è fatta di multipli esatti."
+          },
+          "trips": {
+            "title": "Contato spinta per spinta",
+            "setting": "Fischio 10 cent sopra A3, abbassato solo A3, due secondi, risonanza 3,4 s.",
+            "reads": "La barra di A3: 17,0 dB sotto una corda colpita esattamente.",
+            "why": "Verifica la formula delle spinte accumulate per una seconda via.",
+            "step": "Helmholtz dice solo che devono accumularsi moltissime piccole spinte. Qui ognuna va e torna da sola, perde un poco e conta con la sua fase; la stessa somma per una corda sul suono fischiato è lo zero. La pagina prende le spinte come un flusso uniforme, perciò è ammesso lo 0,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "pianoanswers_m": "numero del parziale della voce",
+        "pianoanswers_f": "nota cantata",
+        "pianoanswers_T": "risonanza fino a un decimo della vibrazione",
+        "pianoanswers_N": "oscillazioni finché resta un decimo dell’energia",
+        "pianoanswers_S": "durata del canto",
+        "pianoanswers_j": "numero del viaggio di andata e ritorno",
+        "pianoanswers_fs": "frequenza comune",
+        "pianoanswers_fC": "suono della corda C4",
+        "pianoanswers_Delta": "terza dei tasti sopra quella pura",
+        "pianoanswers_L": "barra di A3",
+        "pianoanswers_P": "somma delle spinte",
+        "pianoanswers_s": "suono della corda",
+        "pianoanswers_q": "ciò che un viaggio lascia di una spinta"
+      }
+    }
+  }
+}

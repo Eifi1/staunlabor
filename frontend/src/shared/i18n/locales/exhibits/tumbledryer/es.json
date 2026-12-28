@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tumbledryer": {
+      "at": {
+        "wash": "Cinco kilos de ropa salen chorreando del aclarado, con casi siete litros de agua. Primero la máquina centrifuga: el agua sale volando en gotas. Lo que queda entre las fibras tiene que evaporarse, en la secadora o en el tendedero.",
+        "set": "La jarra izquierda recoge el agua centrifugada, la derecha representa el vapor. Debajo crecen dos barras: la electricidad para lo uno y para lo otro. Elija cómo se seca la ropa y ajuste la velocidad de centrifugado."
+      },
+      "view_scene": "Una carga de ropa pierde su agua, primero al centrifugar y luego al secar; dos barras muestran la electricidad que hace falta",
+      "view_chart": "Electricidad por litro de agua: centrifugado, secadora con bomba de calor, de evacuación y de condensación",
+      "scene": {
+        "wet": "Chorreando",
+        "spin": "Centrifugar",
+        "dry": "Secar",
+        "done": "Seca",
+        "left": "En la ropa: {{water}}",
+        "liquid": "líquida",
+        "vapour": "como vapor",
+        "heat": "a trazos: calor para evaporar, {{energy}}"
+      },
+      "ways": {
+        "spin": "Centrifugado",
+        "condenser": "Secadora de condensación",
+        "vented": "Secadora de evacuación",
+        "heatpump": "Secadora con bomba de calor",
+        "line": "Tendedero"
+      },
+      "dryers": {
+        "condenser": "Condensador",
+        "vented": "Con tubo",
+        "heatpump": "Bomba de calor",
+        "line": "Cuerda"
+      },
+      "play": {
+        "title": "Primero centrifugar, luego secar",
+        "hint": "Deje que la ropa se seque y compare las dos jarras con las dos barras. Después cambie de secadora.",
+        "caption": "Las jarras muestran adónde va el agua. La de trazos representa el vapor, como si volviera a ser agua. Las barras muestran la electricidad, ambas a la misma escala. El tiempo está acortado, y aquí el agua se va a ritmo constante.",
+        "rpm": "Velocidad de centrifugado",
+        "rpm_unit": "rpm",
+        "rpm_hint": "A 1000 rpm, el agua que queda pesa el 60 % de la ropa seca, a 1400 el 50 % y a 1600 todavía el 45 %. Los datos son de la Wikipedia en alemán. Entre ellos la página traza líneas rectas.",
+        "load": "Ropa seca",
+        "dryer": "Se seca con",
+        "spin_litre": "Electricidad por litro, centrifugar",
+        "dry_litre": "Electricidad por litro, secar",
+        "less": "Menos agua restante que a 1000 rpm",
+        "saved": "Electricidad ahorrada frente a 1000 rpm",
+        "status": {
+          "wet": "Chorreando: {{load}} kg de ropa contienen {{wet}} de agua.",
+          "spin": "Centrifugar: agua expulsada {{spun}}, electricidad {{spin}}.",
+          "dry": "Secar: agua evaporada {{dried}}, electricidad {{dry}}.",
+          "dry_line": "En el tendedero: agua evaporada {{dried}}, sin electricidad. El aire ha dado {{heat}} de calor.",
+          "done": "Seca. Centrifugar: {{spun}} por {{spin}}. Secar: {{dried}} por {{dry}}, {{times}} veces más por litro.",
+          "done_line": "Seca. Centrifugar: {{spun}} por {{spin}}. El tendedero: {{dried}} sin electricidad, con {{heat}} de calor del aire."
+        }
+      },
+      "model": {
+        "intro": "Al centrifugar, el agua sigue líquida. Solo se la empuja fuera de la tela y sale volando. Al secar se convierte en vapor, y para eso cada partícula tiene que arrancarse de sus vecinas. Eso cuesta calor, aunque el agua no llegue a hervir.",
+        "vapour": "Este es el calor que necesita el agua para evaporarse. A 25 °C son 0,68 kWh por cada litro.",
+        "fling": "Esta es la energía de movimiento que se lleva cada kilogramo de agua que sale del borde del tambor. A 1400 rpm y con un tambor de 50 cm son 37 m/s y solo 0,19 Wh, menos de una tresmilésima parte del calor para evaporarlo.",
+        "motor": "Una máquina real necesita mucho más que eso para centrifugar: el motor pone en marcha el tambor y la ropa y los hace girar durante minutos contra el rozamiento y el aire. Un estudio estadounidense de 1981 cuenta con 50 Wh para algo más de dos litros. Son 22 Wh por litro, y sigue siendo poco.",
+        "dryers": "Una secadora de evacuación calienta aire, lo sopla a través de la ropa y lo echa fuera. Una de condensación enfría el aire húmedo hasta que el agua vuelve a ser líquida, y lo calienta de nuevo. Las dos necesitan más o menos una vez y media el calor de evaporación, porque también se pierde calor.",
+        "pump": "Cuando el vapor vuelve a ser agua, devuelve todo ese calor. Una bomba de calor lo recoge en su lado frío y con él calienta el aire en su lado caliente. Por eso le basta con menos electricidad que el calor que pide la evaporación: con el 48 %. El mejor aparato tardaba 134 minutos en lugar de 76. En la UE, desde el 1 de julio de 2025 solo pueden salir al mercado secadoras nuevas con bomba de calor."
+      },
+      "computed": {
+        "water": "En el estudio de 1981, la ropa chorreando contiene 1,36 veces su peso seco en agua. Era mitad algodón, mitad poliéster. El algodón puro retiene más; si tras centrifugar quedara la misma cantidad, la parte extraída sería mayor. En esta página, un kilogramo de agua cuenta como un litro.",
+        "left": "Esta es el agua que queda después de centrifugar. A 1400 rpm pesa la mitad que la ropa seca.",
+        "spin": "Para el centrifugado vale lo mismo a cualquier velocidad: 22 Wh por litro. El dato viene de una máquina a 525 rpm, y el propio estudio solo estimó los 50 Wh, como la quinta parte de la electricidad de la máquina. Una máquina rápida de hoy puede necesitar más o menos. La comparación cambia poco: incluso cinco veces ese valor sería una novena parte de lo que necesita una secadora de evacuación.",
+        "cycle": "Para las secadoras, la página toma los mejores aparatos de 7 kg del anexo de un reglamento de la UE de 2023. Su consumo es una media entre carga completa y media carga. Dividido por el agua que desaparece, da la electricidad por kilogramo.",
+        "heat": "El calor de evaporación sigue esta fórmula, ajustada a valores medidos. Cuanto más caliente está el agua, menos necesita. La página calcula con 25 °C.",
+        "left_out": "No se cuenta la electricidad del lavado mismo, que sobre todo calienta agua. También las cargas pequeñas, los aparatos viejos y las últimas gotas, que las fibras retienen con más fuerza, necesitan más por litro. La página no calcula cuánto tarda todo, y menos en el tendedero: allí deciden el viento, el sol y la humedad."
+      },
+      "sweet": {
+        "answer": "Centrifugar echa el agua fuera, secar la convierte en vapor. Echarla fuera cuesta aquí 22 Wh por litro, evaporarla con una resistencia unos 1000 Wh. De los casi siete litros que hay en cinco kilos de ropa, el centrifugado saca el 63 % y necesita 95 Wh. Para los dos litros y medio que quedan, la secadora de condensación necesita 2,62 kWh.",
+        "caption": "Electricidad para un litro de agua. La línea de trazos es el calor que pide la evaporación. Solo la bomba de calor queda por debajo, porque recupera ese calor.",
+        "half": "Por eso vale la pena el medio litro: con 1400 en vez de 1000 rpm queda medio litro menos en cinco kilos de ropa. La secadora de condensación ahorra así 513 Wh, la de bomba de calor 152 Wh. El centrifugado adicional ya está descontado.",
+        "saved": "Se ahorra el agua que la secadora ya no tiene que evaporar, multiplicada por la diferencia entre los dos caminos.",
+        "line": "¿Y el tendedero? También allí el resto necesita 1,70 kWh de calor, tanto como en cualquier secadora. Solo que viene del aire y del sol y no del enchufe. Por eso la ropa mojada se siente fría al viento.",
+        "links": "Qué sacude la máquina al centrifugar, cómo el calor sube cuesta arriba y cómo enfría la evaporación:"
+      },
+      "symbols": {
+        "Q": "el calor para evaporar",
+        "m": "el agua que queda en la ropa después de centrifugar",
+        "h": "el calor que necesita un kilogramo de agua para evaporarse",
+        "Ek": "la energía de movimiento del agua",
+        "m_out": "el agua que sale volando",
+        "v": "la velocidad en el borde del tambor",
+        "w": "el agua restante como parte de la ropa seca",
+        "M": "la ropa seca",
+        "e": "la electricidad para un kilogramo de agua",
+        "E": "la electricidad de un ciclo de secado, en promedio",
+        "w_cycle": "el agua al principio como parte de la ropa seca, 0,6",
+        "M_rated": "la carga completa, 7 kg",
+        "g1": "el peso de la carga completa en la media, 0,24",
+        "g2": "el peso de la media carga en la media, 0,76",
+        "mu": "la masa molar del agua, 18,02",
+        "tau": "la temperatura absoluta en miles de kelvin, aquí 0,298",
+        "dE": "la electricidad ahorrada",
+        "dm": "el agua que la secadora ya no tiene que evaporar",
+        "ed": "la electricidad de la secadora por kilogramo de agua",
+        "es": "la electricidad del centrifugado por kilogramo de agua"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tumbledryer": {
+          "vapour": {
+            "title": "Evaporar un kilogramo de agua: 678 Wh",
+            "setting": "Agua a 25 °C.",
+            "reads": "El calor de evaporación por kilogramo.",
+            "why": "Compara la fórmula con la tabla que está a su lado: 2441 kJ. La página calcula 2443 kJ, es decir, 679 Wh."
+          },
+          "old": {
+            "title": "Una secadora de 1981: 970 Wh por kilogramo",
+            "setting": "Una secadora de evacuación. En el estudio: 7 libras de ropa, secadas una vez desde el 77 % de agua y otra desde el 40 %.",
+            "reads": "La electricidad de la secadora de evacuación por kilogramo de agua.",
+            "why": "Compara el valor de hoy con una medición de hace más de cuarenta años. La página calcula 991, algo más de un 2 % más. Son dos aparatos distintos, y el estudio secó un tejido de algodón y poliéster, solo hasta un 5 % de agua. Hoy se seca algodón hasta el 0 %. La buena coincidencia es, pues, en parte casualidad."
+          },
+          "condenser": {
+            "title": "La secadora de condensación: 1048 Wh por kilogramo",
+            "setting": "El mejor aparato de 7 kg según el reglamento de la UE.",
+            "reads": "La electricidad de la secadora por kilogramo de agua.",
+            "why": "Comprueba cómo el consumo de un ciclo de secado se convierte en electricidad por kilogramo de agua.",
+            "step": "Carga completa: el 60 % de 7 kg son 4,2 kg de agua; media carga: 2,1 kg. La media es 0,24 · 4,2 + 0,76 · 2,1 = 2,604 kg. 2730 Wh / 2,604 kg = 1048 Wh por kilogramo."
+          },
+          "spin": {
+            "title": "Centrifugar: 22 Wh por kilogramo",
+            "setting": "La máquina del estudio de 1981.",
+            "reads": "La electricidad del centrifugado por kilogramo de agua.",
+            "why": "Comprueba el valor con el que la página calcula el centrifugado. El texto del estudio divide por las 9,5 libras de agua, también por las que se quedan en la ropa; su figura 1 muestra que solo salen 4,95.",
+            "step": "4,95 libras son 2,245 kg. 50 Wh / 2,245 kg = 22,3 Wh por kilogramo."
+          },
+          "half": {
+            "title": "El medio litro: 0,5 kg menos de agua",
+            "setting": "5 kg de ropa, 1400 en vez de 1000 rpm.",
+            "reads": "El agua que se le ahorra a la secadora.",
+            "why": "Comprueba el ejemplo que da nombre a la página.",
+            "step": "A 1000 rpm queda el 60 % de 5 kg, o sea 3 kg; a 1400 todavía el 50 %, 2,5 kg. La diferencia es de 0,5 kg."
+          },
+          "heatpump": {
+            "title": "Con bomba de calor: 0,82 kWh para el resto",
+            "setting": "5 kg de ropa, centrifugada a 1400 rpm, secadora con bomba de calor.",
+            "reads": "La electricidad para secar.",
+            "why": "Comprueba el camino desde el consumo del reglamento de la UE hasta la barra del dibujo.",
+            "step": "Un ciclo de secado necesita en promedio 0,85 kWh para 2,604 kg de agua. En la ropa quedan 2,5 kg: 2,5 · 0,85 / 2,604 = 0,816 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "tumbledryer_e": "la electricidad para un kilogramo de agua",
+        "tumbledryer_E": "la electricidad de un ciclo",
+        "tumbledryer_m": "el agua",
+        "tumbledryer_M": "la ropa seca; en las secadoras, la carga completa, 7 kg",
+        "tumbledryer_w": "el agua al principio como parte de la ropa seca, 0,6",
+        "tumbledryer_g1": "el peso de la carga completa en la media, 0,24",
+        "tumbledryer_g2": "el peso de la media carga en la media, 0,76",
+        "tumbledryer_h": "el calor que necesita un gramo de agua para evaporarse",
+        "tumbledryer_mu": "la masa molar del agua, 18,02",
+        "tumbledryer_tau": "la temperatura absoluta en miles de kelvin, aquí 0,298",
+        "tumbledryer_E12": "la electricidad para la carga más mojada y la más seca",
+        "tumbledryer_w12": "el agua al principio como parte de la ropa seca, en los dos casos",
+        "tumbledryer_dm": "el agua que se le ahorra a la secadora",
+        "tumbledryer_Q": "la electricidad para secar"
+      }
+    }
+  }
+}

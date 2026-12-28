@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "lighthouse": {
+      "at": {
+        "tower": "En muchos faros antiguos rodea la lámpara una pared de vidrio con nervios. Cada panel es una lente: recoge luz que de otro modo se iría en todas direcciones y la envía al mar como un haz.",
+        "you": "Aquí hay una lente así delante de una llama, cortada y vista de lado. Usted la divide en escalones y ve cuánto vidrio queda y cuán brillante es el haz. La línea discontinua es la lente entera de la que salen los anillos."
+      },
+      "view_lens": "Una lente vista de lado y cortada: a la izquierda la llama, cuyos rayos atraviesan el vidrio y salen horizontales",
+      "view_face": "Lo que se ve desde un barco lejano: a la izquierda la lente luminosa con anillos oscuros, a la derecha la llama sola a la misma escala",
+      "view_steps": "El peso de la lente según el número de escalones: primero baja deprisa y luego cada vez más despacio",
+      "scene": {
+        "glass": "vidrio",
+        "left_out": "vidrio suprimido de la lente entera",
+        "lens": "lente, {{cm}} cm de ancho",
+        "flame": "llama sola, {{cm}} cm"
+      },
+      "chart": {
+        "weight": "vidrio, kg",
+        "steps": "escalones"
+      },
+      "play": {
+        "title": "Divida la lente",
+        "hint": "Empiece con la lente entera y aumente después el número de escalones. ¿Qué cambia en el vidrio y qué en los rayos de luz?",
+        "caption": "De lado, vidrio y distancias a escala; las llamas muy pequeñas se dibujan más grandes. Todo rayo que sale del centro de la llama deja el vidrio en horizontal, tenga los escalones que tenga.",
+        "face_caption": "Así lo ve un barco muy lejano en el centro del haz: a la izquierda la lente luminosa, a la derecha la llama sola, ambas a la misma escala. Los anillos oscuros son los escalones. Cuanto más pálida la lente, más luz se pierde en ella.",
+        "pictures": {
+          "whole": "Lente entera",
+          "eleven": "Once escalones",
+          "clear": "Entera, de vidrio claro"
+        },
+        "status": {
+          "whole": "Lente entera: {{kg}} kg de vidrio, {{cm}} cm de grosor en el centro. Su haz es {{gain}} veces tan brillante como la llama sola.",
+          "cut": "Con {{steps}} escalones la lente pesa {{kg}} kg en vez de {{whole}} kg. Su haz es {{gain}} veces tan brillante como la llama sola; el de la lente entera, {{was}} veces."
+        },
+        "sliders": {
+          "steps": "Escalones",
+          "steps_hint": "1 es la lente entera. Si hay más, el primer escalón es el disco del centro y cada uno de los demás es un anillo.",
+          "angle_deg": "Abertura, vista desde la llama",
+          "angle_deg_hint": "Lo que abarca la lente delante de la llama. Los anillos de la gran lente de 1848 llegaban a unos 62°.",
+          "focal_mm": "Distancia a la llama",
+          "focal_mm_hint": "Una lente de faro de primer orden tiene 920 mm; una de sexto orden, 150 mm. Con la distancia crece toda la lente.",
+          "edge_mm": "Grosor en el borde",
+          "edge_mm_hint": "Así de delgado queda cada anillo en su borde exterior.",
+          "murk_percent": "Luz que absorben 4 cm de vidrio",
+          "murk_percent_hint": "El 22 % lo hemos deducido de una medición en vidrio crown inglés corriente, publicada en 1848. Ya lo había más puro. 0 sería un vidrio del todo claro.",
+          "flame_mm": "Anchura de la llama",
+          "flame_mm_hint": "Hemos calculado 83 mm a partir del haz de 5° 9′ de ancho que Alan Stevenson indica en 1848."
+        },
+        "tiles": {
+          "weight": "Vidrio",
+          "weight_note": "{{saved}} % menos que la lente entera",
+          "thickest": "Punto más grueso",
+          "thickest_note": "en el centro; lente entera: {{whole}} cm",
+          "gain": "Veces más brillante",
+          "gain_note": "que la llama sola; lente entera: {{whole}} veces",
+          "lost": "Perdido en el vidrio",
+          "lost_note": "absorbido o devuelto por las superficies",
+          "slope": "Inclinación en el borde",
+          "slope_note": "así de inclinada está la superficie en el extremo",
+          "beam": "Anchura del haz",
+          "beam_note": "cuanto más ancha la llama, más ancho",
+          "caught": "Luz recogida",
+          "caught_note": "de la luz de una lámpara que brilla igual en todas direcciones"
+        }
+      },
+      "sweet": {
+        "answer": "Se quita el vidrio que no hace nada. La luz solo cambia de dirección donde entra en el vidrio y donde sale, y allí solo cuenta lo inclinada que esté la superficie. El vidrio de en medio no desvía nada. Solo hace pesada la lente y absorbe luz.",
+        "rings": "Dividida en dos escalones, nuestra lente de 1,1 m pesa aún 199 kg en vez de 405; en cinco, 89; en once, 51, y en cuarenta, 28.",
+        "caption": "El vidrio de la lente tal como la página la muestra al principio, para 1 a 40 escalones. El punto mayor corresponde a once escalones.",
+        "tonnes": "¿Y las toneladas de las que tanto se habla? Nuestra lente entera se quedaría por debajo de media. Si abarcara 80° en vez de 62°, mediría 1,55 m de ancho y pesaría 1450 kg; en once escalones, 143 kg.",
+        "price": "No sale gratis: de lejos, cada escalón es un anillo oscuro, y una lente así da peores imágenes que una lisa. Pero un faro no necesita ninguna imagen, solo un haz."
+      },
+      "model": {
+        "bend": "Entre la entrada y la salida la luz va recta. Hacia dónde va después depende, pues, solo de las dos superficies. La primera es plana. La segunda debe estar en cada punto inclinada justo de modo que el rayo salga horizontal.",
+        "slope": "La ley de la refracción da la dirección en el vidrio (v) y, con ella, la inclinación δ que necesita la superficie exterior. El grosor del vidrio no aparece.",
+        "numbers": "En el centro la superficie no necesita inclinación alguna; en el borde de nuestra lente, a 31° del eje, necesita 50,8°. Por eso, en una sola pieza, el vidrio se acumula hacia el centro hasta 31,0 cm.",
+        "steps": "Ahora se divide la lente en anillos y se hace cada uno tan delgado que en su borde exterior queden 8 mm. En su punto más grueso, nuestra lente de once escalones mide entonces aún 3,5 cm. Para cada rayo la inclinación es la misma; solo sale un poco más cerca del eje, y por eso hay que calcular de nuevo cada superficie.",
+        "larger": "Una lente no puede hacer más brillante la llama: la hace parecer mayor. De lejos, toda la cara de la lente brilla tanto como la llama misma, menos lo que se pierde en el vidrio.",
+        "gain": "Cuántas veces más brillante que la llama sola es el haz en su centro: la cara luminosa de la lente dividida por la superficie de la llama.",
+        "gain_numbers": "Con un vidrio así de turbio son 120 veces con once escalones; con la lente entera, solo 66: es tan gruesa que retiene el 63 % de la luz; la escalonada, el 20 %. Con vidrio del todo claro ganaría la lente entera, 164 frente a 137, porque los escalones mismos no brillan.",
+        "beam": "Como la llama es ancha, el haz se abre. Con 83 mm y una distancia de 920 mm mide 5,2° de ancho. Una llama como un punto daría un haz tan estrecho que un barco apenas llegaría a verlo.",
+        "history": "Buffon propuso en 1748 tallar una lente en escalones de una sola pieza, como lente ustoria. Hacia 1819 Augustin Fresnel llegó por su cuenta a las lentes en escalones, montó los anillos uno a uno y calculó de nuevo cada superficie. Su primera lente de faro se encendió en 1823 en la torre de Cordouan, ante la Gironda.",
+        "weight": "Alan Stevenson publicó en 1848 las medidas de la gran lente. En los bordes exteriores de sus ocho primeros anillos la inclinación se aparta menos de 0,3° de nuestra fórmula. Como peso da 109 libras, es decir, 49 kg, para una cara de unos 0,84 m². Una lente redonda con esa cara pesa 41 kg en el modelo. No escribe si se pesó también el marco.",
+        "real": "Para el brillo indica unas 180 veces el de la llama; el modelo llega a 108 con la misma cara. No sabemos por qué. Un vidrio del todo claro llevaría el modelo solo a 122, y las llamas de esas lámparas, de 10 a 11 cm, eran más altas que la nuestra, lo que más bien baja el valor. En los faros reales, además, unos prismas encima y debajo de la lente recogen más luz. Aquí faltan.",
+        "to_telescope": "Lo que pueden dos lentes seguidas lo muestra",
+        "to_glassfibre": "Lo claro que puede ser hoy el vidrio lo muestra"
+      },
+      "computed": {
+        "rays": "Todo se deduce de los rayos que salen del centro de la llama. A cada ángulo u le corresponde un punto de la superficie exterior.",
+        "surface": "El grosor del vidrio donde sale el rayo u (z) y la distancia de ese punto al eje (r). La fórmula dice que todos los caminos desde la llama hasta un plano delante de la lente tienen la misma longitud óptica.",
+        "steps": "Para la lente entera, T es tal que en el borde quedan justo 8 mm de vidrio. Para N escalones dividimos lo que T supera esos 8 mm en N partes iguales. Cada anillo recibe el menor T que aún deja 8 mm en su borde exterior. Los escalones siguen los rayos, y por eso ningún rayo del centro de la llama da en uno.",
+        "weight": "El vidrio se suma rayo a rayo, del eje al borde, y se multiplica por la densidad.",
+        "light": "La parte de la luz que pasa: lo que dejan pasar 40 mm de vidrio, elevado a la longitud del camino; y la pérdida en ambas superficies según las fórmulas que también son de Fresnel.",
+        "source": "Índice de refracción 1,51: con él calculó Fresnel. Densidad 2,53 g/cm³: vidrio de ventana corriente. Stevenson perdió algo menos de 2/7 de la luz en una placa de vidrio crown de 40 mm; cerca del 8 % de la luz lo devuelven las dos superficies, así que quedan como mucho 22 % para el vidrio. La placa era vidrio inglés corriente. En París vio vidrio más puro, y las lentes de los faros eran de vidrio francés.",
+        "chosen": "Son supuestos nuestros: una lente redonda (las reales eran cuadradas), escalones de igual profundidad (los anillos de Fresnel no lo eran del todo, y sus superficies eran arcos de círculo), una llama redonda igual de brillante en todas partes y una lámpara que brilla igual en todas direcciones.",
+        "left_out": "No están en el modelo: los colores, que se desvían de forma distinta; el marco; el cemento de las juntas; los cristales de la linterna, y el aire hasta el barco."
+      },
+      "symbols": {
+        "u": "ángulo del rayo con el eje antes del vidrio",
+        "v": "ángulo del rayo con el eje en el vidrio",
+        "n": "índice de refracción del vidrio, 1,51",
+        "delta": "inclinación de la superficie exterior",
+        "g": "veces más brillante que la llama sola",
+        "D": "parte de la luz que pasa",
+        "A": "cara luminosa de la lente",
+        "s": "anchura de la llama",
+        "beta": "anchura del haz",
+        "f": "distancia de la llama a la cara plana",
+        "z": "grosor del vidrio donde sale el rayo",
+        "T": "grosor que tendría esta superficie en el eje",
+        "r": "distancia del punto de salida al eje",
+        "m": "masa del vidrio",
+        "rho": "densidad del vidrio",
+        "a": "distancia al eje a la profundidad t",
+        "t": "profundidad en el vidrio, desde la cara plana",
+        "U": "mitad de la abertura de la lente",
+        "q": "parte que absorben 40 mm de vidrio",
+        "l": "camino del rayo en el vidrio",
+        "R": "parte que devuelven la primera y la segunda superficie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lighthouse": {
+          "formula": {
+            "title": "La fórmula de Fresnel para la inclinación",
+            "setting": "La página tal como empieza; el borde de la lente, a 31° del eje.",
+            "reads": "Lo inclinada que debe estar la superficie para que el rayo salga horizontal, en la forma en que Stevenson reproduce el cálculo de Fresnel.",
+            "why": "Comprueba el núcleo del modelo: la inclinación de la superficie. Ambas fórmulas dicen lo mismo, así que no se admite ninguna diferencia."
+          },
+          "ring_five": {
+            "title": "El quinto anillo de la gran lente",
+            "setting": "Abertura 41,5°: allí terminaba el quinto anillo, a 350,5 mm del eje.",
+            "reads": "La inclinación de una superficie circular en su borde se deduce del radio y de la posición del centro, que da la lámina de Stevenson.",
+            "why": "Comprueba el modelo con una lente que se construyó. Sus anillos eran arcos de círculo; por eso se admite un 0,5 %."
+          },
+          "beam": {
+            "title": "Una llama de un cuarto de su distancia",
+            "setting": "Llama de 50 mm de ancho, distancia de 200 mm.",
+            "reads": "La mitad del ángulo del haz: media llama entre la distancia.",
+            "why": "Stevenson calcula el ejemplo para un espejo cóncavo, 1 pulgada a 4 pulgadas, y da 14° 22′. Según él, para las lentes vale la misma regla."
+          },
+          "quotient": {
+            "title": "Lente entre llama",
+            "setting": "Lente entera de vidrio claro, abertura 58,6°, llama de 83 mm: una cara de unas 1300 pulgadas cuadradas.",
+            "reads": "Cuántas veces más brillante es el haz: la cara de la lente entre la superficie de la llama.",
+            "why": "Comprueba el haz con la regla práctica de Stevenson. Esta omite lo que devuelven las dos superficies; por eso se admite un 10 %."
+          },
+          "eight_rings": {
+            "title": "Ocho anillos, pesados a partir de la lámina",
+            "setting": "Abertura 52,5°, ocho escalones: hasta ahí llegaba el octavo anillo.",
+            "reads": "El vidrio de los anillos reales, sumado capa a capa a partir de los círculos de la lámina.",
+            "why": "Comprueba el peso con la lente construida. Sus escalones no eran tan profundos como los nuestros; por eso se admite un 10 %.",
+            "step": "La fuente da para cada anillo el radio y el centro del círculo. De ahí sale el grosor en cada punto; la novena línea no encaja con las demás, y por eso contamos solo ocho anillos. Se añade la densidad del vidrio de ventana."
+          },
+          "followed": {
+            "title": "La lente entera, paso a paso",
+            "setting": "Un escalón; lo demás, como empieza la página.",
+            "reads": "La superficie se sigue desde el borde hacia dentro, en cada punto tan inclinada como pide la fórmula de Fresnel.",
+            "why": "Comprueba por un segundo camino la fórmula cerrada del grosor y la suma del vidrio.",
+            "step": "La fuente da solo la inclinación. De ella sale la forma en muchos pasos pequeños, y de la forma, el peso."
+          }
+        }
+      },
+      "symbols": {
+        "lighthouse_delta": "inclinación de la superficie exterior",
+        "lighthouse_n": "índice de refracción del vidrio",
+        "lighthouse_v": "ángulo del rayo en el vidrio",
+        "lighthouse_u": "ángulo del rayo antes del vidrio",
+        "lighthouse_r5": "radio exterior del quinto anillo",
+        "lighthouse_y5": "posición del centro del círculo, perpendicular al eje",
+        "lighthouse_R5": "radio del círculo al que pertenece la superficie",
+        "lighthouse_beta": "anchura del haz",
+        "lighthouse_s": "anchura de la llama",
+        "lighthouse_f": "distancia a la llama",
+        "lighthouse_g": "veces más brillante que la llama sola",
+        "lighthouse_A": "cara de la lente",
+        "lighthouse_m": "masa del vidrio",
+        "lighthouse_rho": "densidad del vidrio",
+        "lighthouse_r": "distancia al eje",
+        "lighthouse_z": "grosor del vidrio",
+        "lighthouse_zk": "grosor del anillo k",
+        "lighthouse_Rk": "radio del círculo del anillo k",
+        "lighthouse_xy": "posición del centro del círculo, a lo largo del eje y perpendicular a él"
+      }
+    }
+  }
+}

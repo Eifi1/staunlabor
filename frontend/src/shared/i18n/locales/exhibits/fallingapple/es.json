@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "fallingapple": {
+      "at": {
+        "apple": "Una manzana cuelga de una rama y alguien le apunta con una pelota. Justo en el instante en que la pelota sale de la mano, la manzana se suelta y cae.",
+        "act": "Lance apuntando directamente a la manzana y cambie después la velocidad. Luego haga que la manzana se suelte tarde o que no se suelte, y active el aire.",
+        "known": "En física el problema suele llamarse «el mono y el cazador». En las aulas, una bola sale de un arma de aire comprimido hacia un blanco sujeto por un electroimán, que lo suelta en el instante del disparo."
+      },
+      "view_scene": "El lanzamiento visto de lado, con la línea de puntería, la pelota y la manzana",
+      "view_apple": "El mismo lanzamiento visto desde la manzana que cae",
+      "view_trick": "A qué altura sobre la manzana pasa la pelota, según la velocidad",
+      "trick": {
+        "axis": "Metros a los que la pelota pasa sobre la manzana",
+        "speed": "velocidad del lanzamiento en km/h",
+        "once": "cae enseguida, sin aire",
+        "air": "cae enseguida, con aire",
+        "late": "cae {{late}} s tarde",
+        "stays": "se queda colgada",
+        "caption": "Apuntando directamente a la manzana, desde el lugar con que empieza la página. Cero significa centro con centro; por debajo de cero, la pelota pasa demasiado baja."
+      },
+      "play": {
+        "title": "Lanzar y acertar",
+        "hint": "«Lanzar» inicia el lanzamiento. Cada cambio en los controles devuelve la pelota y la manzana a su sitio.",
+        "launch": "Lanzar",
+        "caption": "A trazos: la línea de puntería. Los dos trazos verticales muestran cuánto ha caído la pelota bajo la línea y la manzana bajo la rama. Los puntos están cada 0,1 s. Todo está a escala, salvo la pelota y la manzana, dibujadas más grandes; el árbol está detrás de la trayectoria.",
+        "caption_apple": "Así lo ve la manzana: ella se queda en su sitio y la pelota viene hacia ella. A trazos: la línea de puntería.",
+        "apple": "La manzana",
+        "apples": {
+          "falls": "cae",
+          "stays": "se queda"
+        },
+        "air": "Aire",
+        "airs": {
+          "without": "sin",
+          "with": "con"
+        },
+        "above_m": "Apuntar por encima de la manzana",
+        "above_m_hint": "0: directamente a la manzana",
+        "speed_m_s": "Velocidad del lanzamiento",
+        "speed_m_s_hint": "con qué rapidez sale la pelota de la mano",
+        "late_s": "La manzana se suelta tarde en",
+        "late_s_hint": "tiempo desde que la pelota sale de la mano",
+        "apart_m": "Distancia a la manzana",
+        "apart_m_hint": "en horizontal, desde la mano",
+        "up_m": "Altura de la manzana",
+        "up_m_hint": "sobre la mano; la mano está a 1,5 m del suelo",
+        "pass": "Bajo la rama tras",
+        "gap": "Pelota sobre la manzana",
+        "least": "Acierto directo más lento, sin aire",
+        "still": "Si no cayera: apuntar por encima, sin aire",
+        "status": {
+          "ready_falls": "Todo listo. La manzana se suelta en cuanto la pelota sale de la mano.",
+          "ready_late": "Todo listo. La manzana no se suelta hasta {{late}} s después de que la pelota salga de la mano.",
+          "ready_stays": "Todo listo. La manzana se queda en la rama.",
+          "hanging": "{{t}} s: la pelota está {{ball}} m bajo la línea de puntería, la manzana cuelga.",
+          "falling": "{{t}} s: la pelota está {{ball}} m bajo la línea de puntería, la manzana {{apple}} m bajo la rama.",
+          "hit": "Acierto tras {{t}} s, a {{high}} m del suelo.",
+          "under": "Fallo: la pelota pasó {{gap}} m por debajo de la manzana.",
+          "over": "Fallo: la pelota pasó {{gap}} m por encima de la manzana.",
+          "short": "Fallo: la pelota llegó al suelo tras {{t}} s, antes de estar bajo la rama."
+        }
+      },
+      "model": {
+        "intro": "Sin gravedad, la pelota volaría por la línea de puntería y la manzana se quedaría en el aire. La gravedad tira de las dos hacia abajo con la misma rapidez, aunque la pelota vuele además hacia delante. Así, tras el mismo tiempo, a las dos les falta la misma altura.",
+        "both": "La altura de la pelota y la de la manzana, sin aire. La pelota pierde respecto a la línea de puntería lo mismo que la manzana respecto a la rama. Cuando la pelota está bajo la rama, en x = d, las dos alturas son iguales.",
+        "numbers": "Al principio, la manzana de esta página cuelga 4 m por encima de la mano y a 9 m de distancia. A 54 km/h la pelota llega allí tras 0,66 s, y hasta entonces las dos han caído 2,11 m. A 36 km/h son 4,76 m; a 108 km/h, solo 0,53 m. Acierta siempre, solo que más abajo o más arriba.",
+        "late": "A qué altura sobre la manzana pasa la pelota si aquella se suelta tarde en τ: el valor es negativo, es decir, por debajo. La fórmula vale sin aire y mientras la manzana se suelte antes de que llegue la pelota.",
+        "late_numbers": "Si la manzana se suelta 0,2 s tarde, la pelota pasa 1,09 m por debajo. Con solo 0,02 s ya son 13 cm, y pasa de largo. Si la manzana se queda colgada, faltan 2,11 m: habría que apuntar 2,76 m por encima de ella.",
+        "air": "Con aire ya no sale exacto. El aire frena más a la pelota rápida que a la manzana, y también en su caída. Por eso, en este modelo, a 54 km/h la pelota pasa 13 cm por encima de la manzana. A 108 km/h la diferencia es tan pequeña que acierta."
+      },
+      "computed": {
+        "motion": "La aceleración de la pelota: la gravedad y el aire, que frena contra la dirección del vuelo, con el cuadrado de la velocidad. Sin aire, k es cero.",
+        "solved": "La pelota se calcula en pasos de 0,01 s, según Runge y Kutta; sin aire, eso es exacto. Para la manzana hay una fórmula lista también con aire. Cuenta como acierto que la pelota y la manzana se toquen, las dos con su tamaño real.",
+        "least": "El lanzamiento directo más lento que alcanza la manzana todavía por encima del suelo, sin aire. Para el lanzamiento con que empieza la página son 33,5 km/h.",
+        "stays": "Con qué inclinación hay que lanzar sin aire si la manzana se queda colgada; es el más plano de dos ángulos posibles. Si w es menor que cero, la pelota no llega hasta la manzana.",
+        "chosen": "La pelota es de tenis: 57 g, radio de 3,3 cm, coeficiente de resistencia 0,55 (R. Cross). La manzana pesa 118 g y mide 6,3 cm, la media de la variedad Delbarstival en un estudio de la Universidad de Teherán; como coeficiente de resistencia tomamos el de una esfera, 0,47. La distancia, la altura, la velocidad y la mano a 1,5 m del suelo las elegimos nosotros.",
+        "left_out": "Quedan fuera el viento y el efecto de giro, el tirón del rabillo, las hojas y las ramas, y la cuestión de lo bien que apunta cada cual. En el modelo, los coeficientes de resistencia son iguales a cualquier velocidad."
+      },
+      "sweet": {
+        "answer": "Directamente a la manzana. En cuanto la pelota sale de la mano, las dos caen igual: la manzana se aleja de la rama y la pelota, de la línea de puntería. La velocidad solo decide a qué altura se encuentran.",
+        "frame": "Imagine que usted cae junto a la manzana. Entonces ella se queda quieta a su lado, y la pelota viene recta hacia ella, siempre igual de rápida. Eso muestra el segundo dibujo.",
+        "condition": "Tres cosas tienen que cumplirse: la manzana se suelta justo al lanzar, el aire no estorba y la pelota es lo bastante rápida para que se encuentren por encima del suelo.",
+        "weightless": "Quien cae con lo demás no siente peso. Así les ocurre a las personas en la estación espacial:",
+        "freekick": "Aquí se apunta fuera a propósito y el aire lleva la pelota a la portería:",
+        "rulerdrop": "Y cuánto tarda uno mismo cuando algo empieza a caer:"
+      },
+      "symbols": {
+        "yB": "altura de la pelota sobre la mano",
+        "yA": "altura de la manzana sobre la mano",
+        "H": "altura de la rama sobre la mano",
+        "d": "distancia horizontal de la mano a la rama",
+        "x": "camino horizontal de la pelota",
+        "g": "aceleración de la caída libre, 9,81 m/s²",
+        "t": "tiempo desde el lanzamiento",
+        "a": "altura de la pelota sobre la manzana cuando está bajo la rama",
+        "tau": "retraso de la manzana",
+        "T": "tiempo hasta que la pelota está bajo la rama",
+        "vmin": "velocidad del acierto directo más lento",
+        "L": "camino de la mano a la manzana, en línea recta",
+        "h": "altura de la mano sobre el suelo, 1,5 m",
+        "theta": "ángulo del lanzamiento sobre la horizontal",
+        "v": "velocidad del lanzamiento",
+        "w": "magnitud auxiliar bajo la raíz",
+        "vec_v": "velocidad de la pelota",
+        "vec_g": "aceleración de la caída libre, hacia abajo",
+        "k": "efecto de frenado del aire sobre la pelota",
+        "rho": "densidad del aire, 1,21 kg/m³",
+        "C": "coeficiente de resistencia",
+        "A": "sección transversal",
+        "m": "masa de la pelota"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fallingapple": {
+          "time": {
+            "title": "Bajo la rama tras 0,66 s",
+            "setting": "El lanzamiento con que empieza la página: 54 km/h, distancia 9 m, altura 4 m, sin aire.",
+            "reads": "Wikipedia: el camino horizontal es x = v₀·t·cos θ.",
+            "why": "Comprueba cuándo cruza la pelota la vertical bajo la rama. Permitido: 10⁻⁹."
+          },
+          "meeting": {
+            "title": "El punto de encuentro: 1,89 m sobre la mano",
+            "setting": "El mismo lanzamiento.",
+            "reads": "Wikipedia: la altura es y = v₀·t·sin θ − ½·g·t², y blanco y proyectil caen lo mismo en el mismo tiempo.",
+            "why": "Comprueba si la manzana está entonces donde la fórmula pone la pelota. Permitido: 10⁻⁹."
+          },
+          "angle": {
+            "title": "Una manzana que se queda: 36,9° de inclinación",
+            "setting": "La manzana se queda colgada; se apunta 2,76 m por encima de ella.",
+            "reads": "Wikipedia: el ángulo para dar en un punto con una velocidad dada, el más plano de los dos.",
+            "why": "Comprueba cuánto hay que apuntar por encima de la manzana según la página, como ángulo. Permitido: 10⁻⁹."
+          },
+          "fall": {
+            "title": "La manzana en el aire: ha caído 2,54 m",
+            "setting": "El primer lanzamiento, pero con aire; la pelota tarda ahora 0,72 s.",
+            "reads": "Wikipedia: el camino de caída con aire, y = (v∞²/g)·ln cosh(g·t/v∞). Estudio de Teherán: 118,43 g, 63,38 mm.",
+            "why": "Comprueba la caída de la manzana hasta el instante en que la pelota está bajo la rama. Permitido: 10⁻⁹."
+          },
+          "late": {
+            "title": "0,2 s tarde: 1,09 m por debajo",
+            "setting": "El primer lanzamiento; la manzana se suelta 0,2 s después que la pelota.",
+            "reads": "Wikipedia: sin aire, las dos caen lo mismo en el mismo tiempo, a saber ½·g·t².",
+            "why": "Comprueba a qué distancia bajo la manzana pasa la pelota. Permitido: 10⁻⁹.",
+            "step": "La pelota ha caído ½·g·T²; la manzana, solo ½·g·(T − τ)². La diferencia es g·τ·(T − τ/2) = 9,81 · 0,2 · 0,557 m."
+          },
+          "air": {
+            "title": "Con aire: 13 cm por encima",
+            "setting": "El primer lanzamiento, pero con aire para la pelota y la manzana.",
+            "reads": "Wikipedia: el aire frena con el cuadrado de la velocidad. R. Cross: 0,55 como coeficiente de resistencia de una pelota de tenis, radio de 3,3 cm.",
+            "why": "Comprueba la trayectoria de la página con un segundo cálculo por otro método. Permitido: una millonésima.",
+            "step": "El segundo cálculo avanza en pasos de 0,00002 s, cada uno con la velocidad en su mitad, hasta que la pelota está a 9 m. De su altura se resta la de la manzana según la fórmula lista."
+          }
+        }
+      },
+      "symbols": {
+        "fallingapple_s": "camino que ha caído la manzana",
+        "fallingapple_u": "velocidad máxima de caída de la manzana",
+        "fallingapple_y": "altura sobre la mano",
+        "fallingapple_m": "masa de la manzana",
+        "fallingapple_d": "distancia horizontal de la mano a la rama",
+        "fallingapple_H": "altura de la rama sobre la mano",
+        "fallingapple_v": "velocidad del lanzamiento",
+        "fallingapple_theta": "ángulo del lanzamiento sobre la horizontal",
+        "fallingapple_g": "aceleración de la caída libre, 9,81 m/s²",
+        "fallingapple_T": "tiempo hasta que la pelota está bajo la rama",
+        "fallingapple_a": "altura de la pelota sobre la manzana cuando está bajo la rama",
+        "fallingapple_k": "efecto de frenado del aire sobre la pelota",
+        "fallingapple_w": "magnitud auxiliar bajo la raíz",
+        "fallingapple_rho": "densidad del aire, 1,21 kg/m³",
+        "fallingapple_C": "coeficiente de resistencia",
+        "fallingapple_A": "sección transversal",
+        "fallingapple_tau": "retraso de la manzana",
+        "fallingapple_vec_v": "velocidad de la pelota",
+        "fallingapple_vec_g": "aceleración de la caída libre, hacia abajo"
+      }
+    }
+  }
+}

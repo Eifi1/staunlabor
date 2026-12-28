@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "voronoi": {
+      "at": {
+        "task": "Auf einem Stück Land stehen Brunnen, und jedes Haus holt sein Wasser beim nächsten. Wo verläuft die Grenze zwischen zwei Brunnen, und wer versorgt wie viel Land?",
+        "page": "Hier verschieben Sie Brunnen und ein Haus und sehen die Grenzen mitwandern. Lassen Sie danach jeden Brunnen in die Mitte seines Feldes rücken, immer wieder: Die Felder werden gleichmässiger. Als Fell gezeichnet, erinnern sie an eine Netzgiraffe."
+      },
+      "view_land": "Karte: nummerierte Brunnen, um jeden sein Feld mit geraden Grenzen, dazu ein Haus und sein Weg zum nächsten Brunnen",
+      "view_coat": "Dieselben Felder als Fell: braune Flecken mit hellen Fugen dazwischen",
+      "view_chart": "Diagramm: der typische Weg zum nächsten Brunnen nach jeder Runde, dazu als gestrichelte Linie die Grenze, die gleiche Sechsecke setzen",
+      "play": {
+        "title": "Land aufteilen",
+        "hint": "Ziehen Sie einen Brunnen oder das Haus an einen anderen Ort, oder tippen Sie auf das Land, um das Haus dorthin zu stellen. Starten Sie dann das Einmitten.",
+        "start": "Die Brunnen stehen am Anfang",
+        "starts": {
+          "scattered": "zufällig",
+          "grid": "im Quadratgitter",
+          "london": "wie in London 1854"
+        },
+        "look": "Gezeichnet als",
+        "looks": {
+          "map": "Karte",
+          "coat": "Giraffenfell"
+        },
+        "rounds": "Runden",
+        "rounds_hint": "In einer Runde rückt jeder Brunnen in die Mitte seines Feldes, dann wird das Land neu aufgeteilt. Zwischen zwei Runden gleiten die Brunnen geradeaus.",
+        "count": "Zahl der Brunnen",
+        "house_x": "Haus, vom linken Rand",
+        "house_y": "Haus, vom unteren Rand",
+        "again": "Neu verteilen",
+        "caption_map": "Kreise: die Brunnen. Kreuze: die Mitten der Felder, dorthin rücken die Brunnen. Farbig: das Feld, in dem das Haus steht.",
+        "caption_coat": "Die Flecken sind die Felder der Brunnen, mit einer hellen Fuge dazwischen. Die Brunnen selbst sind nicht gezeichnet.",
+        "london": "Nummer 7 ist die Pumpe in der Broad Street. Vor der ersten Runde stehen die 13 Pumpen wie auf John Snows Karte.",
+        "chart_caption": "Der Punkt steht für das Land, wie es oben gezeichnet ist. Unter die gestrichelte Linie kommt mit dieser Zahl Brunnen niemand.",
+        "status": {
+          "own": "Das Haus gehört zu Brunnen {{well}}, der Weg ist {{near}} m lang. Zu Brunnen {{second}} wären es {{far}} m.",
+          "border": "Das Haus steht auf einer Grenze: Zu Brunnen {{well}} und zu Brunnen {{second}} ist es gleich weit, {{near}} m.",
+          "corner": "Das Haus steht auf einer Ecke: Mindestens drei Brunnen sind gleich weit weg, {{near}} m, darunter Brunnen {{well}} und Brunnen {{second}}.",
+          "even": "Alle {{patches}} Flecken gehören zu fast gleich grossen Feldern.",
+          "coat": "Das grösste der {{patches}} Felder ist {{ratio}}-mal so gross wie das kleinste. Beim Einmitten gleichen sich die Grössen meist an."
+        },
+        "tiles": {
+          "typical": "Typischer Weg zum Brunnen",
+          "farthest": "Weitester Weg",
+          "largest": "Grösstes Feld",
+          "smallest": "Kleinstes Feld"
+        }
+      },
+      "chart": {
+        "axis_y": "Typischer Weg zum nächsten Brunnen in m",
+        "hexagon": "Grenze: lauter gleiche Sechsecke",
+        "axis_x": "Runden"
+      },
+      "model": {
+        "intro": "Das Land ist ein Quadrat mit 1500 m Seite, das sind 225 Hektaren. Jeder Ort gehört zu dem Brunnen, der ihm am nächsten ist, gemessen in der Luftlinie. So eine Aufteilung heisst Voronoi-Diagramm, nach dem Mathematiker Georgi Woronoi.",
+        "nearest": "Der Ort x liegt im Feld des Brunnens i, wenn es zu keinem anderen Brunnen j näher ist.",
+        "cut": "Wo verläuft die Grenze? Bei nur zwei Brunnen genau in der Mitte: Man verbindet sie mit einer Linie und zieht durch deren Mittelpunkt eine zweite, rechtwinklig dazu.",
+        "border": "Alle Orte auf dieser Geraden sind von beiden Brunnen gleich weit weg. Die Formel sagt: Der Weg vom Mittelpunkt zum Ort steht rechtwinklig auf der Verbindung der Brunnen.",
+        "corner": "Für mehr Brunnen schneidet man das Land für jeden anderen Brunnen einmal entlang seiner Geraden. Was übrig bleibt, ist das Feld: ein Vieleck mit geraden Rändern und ohne einspringende Ecken. An einer Ecke im Innern des Landes sind drei oder mehr Brunnen gleich weit weg.",
+        "snow": "In London brach 1854 im Quartier Soho die Cholera aus. Der Arzt John Snow ging 83 Todesfällen nach. Nur 10 davon gab es in Häusern, die deutlich näher bei einer anderen Pumpe lagen, 73 im Gebiet der Pumpe in der Broad Street. Und von den zehn holten fünf Familien ihr Wasser trotzdem immer dort, drei Kinder gingen in der Nähe zur Schule.",
+        "line": "Später zeichnete Snow auf seiner Karte eine Linie um die Pumpe: Auf ihr war es zur Broad Street gleich weit wie zu einer der umliegenden Pumpen. Er mass aber den nächsten Weg auf der Strasse. Unsere Seite nimmt die Luftlinie, darum sieht das Feld hier anders aus.",
+        "giraffe": "Die Netzgiraffe hat vieleckige braune Flecken, getrennt durch dünne helle Linien. Das sieht einem Voronoi-Diagramm ähnlich, heisst aber nicht, dass die Flecken so entstehen. Ein Forschungsmodell lässt dafür Hautzellen sich teilen und aufeinander wirken; das rechnen wir hier nicht.",
+        "link_zebra": "Ein anderes Modell für Tierfelle, mit zwei Stoffen, zeigt"
+      },
+      "computed": {
+        "rule": "Das Einmitten geht in Runden: Jeder Brunnen rückt in die Mitte seines Feldes, dann wird neu aufgeteilt. Das Verfahren hat Stuart Lloyd 1957 vorgeschlagen, für die Übertragung von Signalen.",
+        "centre": "Die Mitte ist der Schwerpunkt des Feldes. Man zerlegt es in Dreiecke, je eines vom Brunnen zu einem Rand, und mittelt deren Schwerpunkte; grosse Dreiecke zählen mehr.",
+        "typical": "Wie gut ist eine Aufteilung? Die Seite nimmt für jeden Ort den Weg zu seinem Brunnen im Quadrat, mittelt über das ganze Land und zieht die Wurzel. Lange Wege zählen dadurch stärker als beim gewöhnlichen Durchschnitt.",
+        "better": "Darum hilft das Einmitten: Der erste Teil hängt nicht vom Brunnen ab, der zweite verschwindet, wenn der Brunnen in der Mitte steht. Wird danach neu aufgeteilt, bekommt jeder Ort einen Brunnen, der höchstens so weit weg ist wie vorher. Keine Runde macht den typischen Weg länger.",
+        "hexagon": "Weniger geht nicht: So lang wäre der typische Weg, wenn alle Felder gleich grosse regelmässige Sechsecke wären. Dass n Brunnen in einem Quadrat nie besser sind, hat László Fejes Tóth bewiesen. Ein Quadrat lässt sich so nicht ohne Rest füllen, darum bleibt immer ein Abstand.",
+        "numbers": "Im Beispiel vom Anfang mit 20 Brunnen ist der typische Weg zuerst 247 m, nach einer Runde 170 m und nach sechzig Runden 138 m. Die Grenze liegt bei 134 m. Das grösste Feld schrumpft von 29.2 auf 13.0 Hektaren, das kleinste wächst von 2.8 auf 8.8.",
+        "left_out": "Nicht gerechnet: Strassen, Hügel, wie viel Wasser ein Brunnen gibt und wie viele Leute wo wohnen. Am Rand hört das Land einfach auf; Brunnen ausserhalb würden den Feldern dort etwas wegnehmen. Zufällig verteilte Brunnen stehen hier mindestens 90 m auseinander."
+      },
+      "sweet": {
+        "trick": "Niemand plant das ganze Land. Jeder Brunnen kennt nur sein eigenes Feld und rückt in dessen Mitte. Trotzdem wird das Ganze gleichmässig, weil jede Verschiebung auch die Grenzen zu den Nachbarn verschiebt.",
+        "first": "Das meiste geschieht sofort. Im Beispiel vom Anfang wird der typische Weg in sechzig Runden um 109 m kürzer, 77 m davon schafft schon die erste.",
+        "grid": "Das Beste findet das Verfahren aber nicht unbedingt. Beim Quadratgitter steht jeder Brunnen schon in der Mitte, also bewegt sich nichts: 153.1 m, während die Grenze bei 150.2 m liegt. Ziehen Sie einen einzigen Brunnen etwas zur Seite und starten Sie dann. In unseren Versuchen kam das Gitter nie zurück, es endete meist bei 152.9 m, ein wenig besser.",
+        "link_honeycomb": "Warum Bienen Sechsecke bauen, zeigt"
+      },
+      "symbols": {
+        "x": "ein Ort auf dem Land",
+        "pi": "Ort des Brunnens i",
+        "pj": "Ort irgendeines anderen Brunnens j",
+        "way": "Abstand in der Luftlinie",
+        "xb": "ein Ort auf der Grenze",
+        "m": "Mittelpunkt zwischen den zwei Brunnen",
+        "pij": "Orte der beiden Brunnen",
+        "s": "Mitte des Feldes, sein Schwerpunkt",
+        "A": "Fläche des Feldes",
+        "Dk": "Fläche des Dreiecks zwischen dem Brunnen und dem Rand k",
+        "ck": "Schwerpunkt dieses Dreiecks",
+        "w": "typischer Weg zum nächsten Brunnen",
+        "F": "Fläche des ganzen Landes",
+        "Zi": "Feld des Brunnens i",
+        "w6": "kleinster möglicher typischer Weg",
+        "n": "Zahl der Brunnen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voronoi": {
+          "broad": {
+            "title": "Das Feld der Broad Street: 21.7 ha",
+            "setting": "London 1854, vor der ersten Runde.",
+            "reads": "Die Fläche des Feldes von Pumpe 7; das Bild zeigt es farbig.",
+            "why": "Prüft die ganze Aufteilung an einem Feld, das andere berechnet haben: Ein Datenpaket zu Snows Karte enthält die Ecken aller 13 Felder."
+          },
+          "border": {
+            "title": "Auf der Grenze zwischen zwei Pumpen: 192.3 m",
+            "setting": "London 1854, das Haus genau zwischen Pumpe 6 und Pumpe 7.",
+            "reads": "Der Weg vom Haus zur zweitnächsten Pumpe.",
+            "why": "Prüft, dass die Grenze in der Mitte zwischen zwei Brunnen liegt: Der Weg zum zweitnächsten ist gleich lang wie der zum nächsten.",
+            "step": "Die Pumpen liegen 370.7 m in der einen und 102.6 m in der anderen Richtung auseinander, zusammen √(370.7² + 102.6²) = 384.6 m. Die Hälfte davon ist 192.3 m."
+          },
+          "corner": {
+            "title": "Auf einer Ecke: drei Pumpen, je 284.1 m",
+            "setting": "London 1854, das Haus auf der Ecke zwischen den Feldern 6, 7 und 8.",
+            "reads": "Der Weg vom Haus zur nächsten Pumpe.",
+            "why": "Prüft, dass an einer Ecke drei Brunnen gleich weit weg sind: Sie ist die Mitte des Kreises durch alle drei.",
+            "step": "Die drei Pumpen bilden ein Dreieck mit den Seiten 384.6, 470.4 und 562.0 m. Der Kreis durch seine Ecken hat den Radius 284.1 m."
+          },
+          "square": {
+            "title": "Das Quadratgitter: 153.1 m",
+            "setting": "Quadratgitter mit 16 Brunnen.",
+            "reads": "Der typische Weg zum Brunnen.",
+            "why": "Prüft den typischen Weg an einem Feld, bei dem man ihn von Hand ausrechnen kann.",
+            "step": "Jedes Feld ist ein Quadrat mit der Seite b = 1500/4 = 375 m und dem Brunnen in der Mitte. Das mittlere Quadrat des Weges ist in jeder der zwei Richtungen b²/12, zusammen b²/6, und 375/√6 = 153.1 m."
+          },
+          "hexagon": {
+            "title": "Die Grenze für 16 Brunnen: 150.2 m",
+            "setting": "Quadratgitter mit 16 Brunnen.",
+            "reads": "Die gestrichelte Linie im Diagramm.",
+            "why": "Prüft die Grenze, die gleiche Sechsecke setzen. Die Kennzahl steht in einer Tabelle, der Beweis der Grenze in der zweiten Quelle."
+          },
+          "halves": {
+            "title": "Zwei Brunnen teilen das Land in Hälften: 484.1 m",
+            "setting": "Zwei zufällig verteilte Brunnen nach sechzig Runden.",
+            "reads": "Der typische Weg zum Brunnen.",
+            "why": "Prüft das Einmitten bis zur Ruhe: Zwei Brunnen, die irgendwo beginnen, enden in den Mitten zweier gleicher Rechtecke.",
+            "step": "Jede Hälfte misst 750 auf 1500 m, mit dem Brunnen in der Mitte: √((750² + 1500²)/12) = 484.1 m."
+          }
+        }
+      },
+      "symbols": {
+        "voronoi_w": "typischer Weg zum Brunnen",
+        "voronoi_b": "Breite des Feldes",
+        "voronoi_h": "Höhe des Feldes",
+        "voronoi_A": "Fläche des Feldes",
+        "voronoi_xk": "Ecke Nummer k des Feldes auf der Karte",
+        "voronoi_d": "Weg vom Haus zum Brunnen",
+        "voronoi_a": "Abstand der beiden Pumpen",
+        "voronoi_abc": "Seiten des Dreiecks aus den drei Pumpen",
+        "voronoi_K": "Fläche dieses Dreiecks",
+        "voronoi_s": "halber Umfang dieses Dreiecks",
+        "voronoi_G": "Kennzahl des Sechsecks, 0.080187537",
+        "voronoi_F": "Fläche des Landes",
+        "voronoi_n": "Zahl der Brunnen"
+      }
+    }
+  }
+}

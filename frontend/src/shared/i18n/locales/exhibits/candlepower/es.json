@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "candlepower": {
+      "at": {
+        "see": "A la izquierda hay una persona; a la derecha, bombillas antiguas de 100 W. Se encienden tantas como hacen falta para gastar juntas la misma potencia que ella en ese momento. Una que brilla poco representa una parte de 100 W.",
+        "set": "Deje correr el día o mueva usted la hora. Debajo ve el día entero y, al final, una sala llena de gente como calefacción."
+      },
+      "view_day": "Una persona y tantas bombillas como gastan la misma potencia; debajo, su potencia a lo largo del día",
+      "view_hall": "Una sala llena de gente y tantos calefactores como dan el mismo calor",
+      "activities": {
+        "sleep": "sueño",
+        "still": "descanso en la silla",
+        "desk": "escritorio",
+        "house": "tareas de casa",
+        "walk": "caminata",
+        "run": "carrera"
+      },
+      "scene": {
+        "hours": "hora del día",
+        "people": "Personas en la sala: {{people}}",
+        "heaters": "Calefactores de 2 kW: {{heaters}}"
+      },
+      "play": {
+        "title": "Un día en vatios",
+        "hint": "Deje correr el día y fíjese en las bombillas. Luego elija quién es y qué hace.",
+        "caption": "Abajo está la potencia a lo largo del día: intensa hasta la hora elegida, pálida después. La línea discontinua es la media de todo el día.",
+        "hall_caption": "Cada punto es una persona como la elegida arriba, sentada y quieta.",
+        "sit": "Descanso",
+        "jog": "Correr",
+        "sex": "Ecuación para",
+        "sexes": {
+          "female": "Mujeres",
+          "male": "Hombres"
+        },
+        "age": "Edad en años",
+        "ages": {
+          "18": "18–30",
+          "30": "30–60",
+          "60": "desde 60"
+        },
+        "mass": "Masa",
+        "hour": "Hora del día",
+        "hour_hint": "El orden es fijo: sueño de 23 a 7 h, calma desde las 21 h. Las horas intermedias que no se reparten son de escritorio.",
+        "house_h": "Tareas de casa al día",
+        "walk_h": "Caminar al día",
+        "run_h": "Correr al día",
+        "run_hint": "Con el valor medio del informe para carreras largas. Quien corre más rápido gasta más.",
+        "people": "Personas en la sala",
+        "people_hint": "Todas son como la persona elegida arriba y están sentadas y quietas.",
+        "status": "{{time}}, {{what}}: {{watts}} W. Bombillas de 100 W: {{bulbs}}.",
+        "tiles": {
+          "rest": "En reposo total",
+          "mean": "Media del día",
+          "so_far": "Desde medianoche",
+          "day": "Día entero",
+          "kcal": "Día entero, kilocalorías",
+          "bread": "Día entero, en pan"
+        }
+      },
+      "model": {
+        "intro": "El vatio mide lo rápido que se gasta la energía: un julio por segundo. Incluso una persona que no hace nada necesita energía sin parar, para el corazón, el cerebro, el hígado y una temperatura de unos 37 °C. Viene de la comida.",
+        "rest": "Esto necesita el cuerpo, en promedio, en reposo total, despierto, en ayunas y sin frío. Crece con la masa; los dos números dependen del sexo y la edad. Para un hombre de 70 kg entre 30 y 60 años son 81 W; para una mujer de 60 kg, 65 W.",
+        "spread": "La ecuación sale de medidas en muchas personas y vale para grupos. En un hombre concreto de esa edad suele fallar en unos 8 W. No dice cuánto debe comer nadie.",
+        "activity": "Quien hace algo necesita un múltiplo de eso. El informe de la FAO, la OMS y la Universidad de las Naciones Unidas da 1,2 veces para estar sentado en calma, 1,5 para el trabajo de oficina, 2,8 para las tareas de casa y 3,2 para caminar. Para correr largas distancias da 6,34 en hombres y 6,55 en mujeres.",
+        "heat": "Casi todo acaba en calor, como en la bombilla, que convierte menos del 5 % en luz visible. Una excepción es el trabajo hecho sobre otra cosa: en bicicleta, en un trayecto largo, de media cerca del 25 % de la energía que gastan los músculos va a los pedales."
+      },
+      "computed": {
+        "intro": "El día tiene ocho horas de sueño y dos horas tranquilas por la noche. Usted fija las tareas de casa, el caminar y el correr; el resto es de escritorio. Este reparto lo ha elegido la página.",
+        "day": "La energía del día es la suma de sus tramos, cada uno con su potencia y su duración. Con los valores iniciales son 11,5 MJ o 2753 kilocalorías. En pan son 1038 g, contando 1110 kJ en 100 g.",
+        "hall": "En una sala las potencias se suman. 200 personas como la del principio, sentadas y quietas, desprenden 19,5 kW. Son casi diez calefactores de 2 kW.",
+        "air": "No todo calienta el aire enseguida: una parte se va con el vapor de agua de la piel y del aliento. Una tabla antigua para aire acondicionado cuenta 100 W para un hombre sentado; con 22 °C en la sala, 72 W como calor sensible y 28 W en el vapor.",
+        "left_out": "Se deja fuera lo que cambian el frío, el calor, la enfermedad y el embarazo, lo que cuesta la digestión, y que el cuerpo sigue gastando más un rato después de correr. Los niños tienen sus propias ecuaciones. Los saltos del dibujo no existen en la realidad: el cuerpo tarda minutos en adaptarse."
+      },
+      "sweet": {
+        "answer": "En este modelo, un hombre de 70 kg entre 30 y 60 años gasta sentado y quieto 97 W, casi exactamente una bombilla antigua de 100 vatios. Una mujer de 60 kg llega a 77 W. Dormido, él gasta 81 W; corriendo, 515 W, algo más de cinco bombillas. La media de todo el día de la página es de 133 W.",
+        "label": "Así, cualquier dato sobre comida se vuelve potencia: la energía de un día entre 86 400 segundos. 2000 kilocalorías al día son 97 W, otra vez cerca de una bombilla.",
+        "skin": "¿Por qué la bombilla quema y la persona no? La persona cede su calor por mucha más superficie. 97 W en 1,8 m² de piel son 54 W por metro cuadrado. En una esfera de 6 cm de diámetro, del tamaño de una bombilla, 100 W dan unas 160 veces más por metro cuadrado.",
+        "station": "También se aprovecha: en Estocolmo, el calor corporal de la gente de la Estación Central ayuda a calentar un edificio al otro lado de la calle.",
+        "links": "Cuánto llega a los pedales, qué hay en la comida y por qué los animales pequeños necesitan tanto:"
+      },
+      "symbols": {
+        "P0": "la potencia en reposo total, el metabolismo basal",
+        "a": "lo que añade cada kilogramo al día; 48 000 para hombres de 30 a 60 años",
+        "m": "la masa de la persona",
+        "b": "la parte diaria que no depende de la masa; 3,653 millones para los mismos hombres",
+        "td": "la duración de un día, 86 400 segundos",
+        "P": "la potencia en lo que la persona está haciendo",
+        "f": "el múltiplo del metabolismo basal que necesita una actividad",
+        "E": "la energía de un día entero",
+        "Pi": "la potencia en un tramo del día",
+        "ti": "la duración de ese tramo",
+        "PH": "la potencia calorífica de todas las personas de la sala",
+        "N": "el número de personas",
+        "mean": "la potencia media de todo el día",
+        "q": "la potencia en cada metro cuadrado de superficie",
+        "A": "la superficie; la piel de una persona media mide 1,8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "candlepower_P0": "la potencia en reposo total, el metabolismo basal",
+        "candlepower_a": "lo que añade cada kilogramo al día; 48 000 para hombres de 30 a 60 años",
+        "candlepower_m": "la masa de la persona",
+        "candlepower_b": "la parte diaria que no depende de la masa; 3,653 millones para los mismos hombres",
+        "candlepower_td": "la duración de un día, 86 400 segundos",
+        "candlepower_P": "la potencia en lo que la persona está haciendo",
+        "candlepower_f": "el múltiplo del metabolismo basal que necesita una actividad",
+        "candlepower_ti": "la duración de ese tramo",
+        "candlepower_PH": "la potencia calorífica de todas las personas de la sala",
+        "candlepower_N": "el número de personas",
+        "candlepower_mean": "la potencia media de todo el día",
+        "candlepower_E0": "la energía de un día en reposo total",
+        "candlepower_fi": "el múltiplo del metabolismo basal en un tramo del día"
+      },
+      "cases": {
+        "candlepower": {
+          "women": {
+            "title": "Mujeres de 55 kg en reposo: 5,40 MJ al día",
+            "setting": "Ecuación para mujeres de 30 a 60 años, 55 kg.",
+            "reads": "La energía que el cuerpo necesita en un día en reposo total.",
+            "why": "Comprueba la ecuación con un ejemplo del propio informe. Este redondea; la página calcula 5,408."
+          },
+          "men": {
+            "title": "Hombres jóvenes de 70 kg en reposo: 7,30 MJ al día",
+            "setting": "Ecuación para hombres de 18 a 30 años, 70 kg.",
+            "reads": "La energía que el cuerpo necesita en un día en reposo total.",
+            "why": "Comprueba otra fila de la tabla, para otro sexo y otra edad. La página calcula 7,306."
+          },
+          "eighty": {
+            "title": "Una persona en reposo: unos 80 W",
+            "setting": "Un hombre de 70 kg, de 30 a 60 años.",
+            "reads": "La potencia en reposo total.",
+            "why": "Comprueba el paso de megajulios al día a vatios. La fuente da un número redondo sin decir para quién; la página calcula 81,2 W."
+          },
+          "seated": {
+            "title": "Un hombre en el cine: 100 W",
+            "setting": "El mismo hombre a las 22 h, sentado y quieto.",
+            "reads": "Su potencia a esa hora.",
+            "why": "Compara con un número de otro oficio: así cuenta la climatización según normas antiguas. La tabla no dice para qué masa; la página calcula 97,4 W."
+          },
+          "day": {
+            "title": "El día entero de media: 133,3 W",
+            "setting": "El día inicial: 3 h de tareas de casa, 1 h caminando, media hora corriendo.",
+            "reads": "La potencia media del día.",
+            "why": "Comprueba que ningún tramo del día falte o se cuente dos veces.",
+            "step": "Horas por múltiplo: 8 · 1 + 2 · 1,2 + 9,5 · 1,5 + 3 · 2,8 + 1 · 3,2 + 0,5 · 6,34 = 39,42. Entre 24 son 1,6425. Por 81,17 W en reposo da 133,3 W."
+          },
+          "hall": {
+            "title": "200 personas en la sala: 19,5 kW",
+            "setting": "200 hombres de 70 kg, de 30 a 60 años, sentados y quietos.",
+            "reads": "La potencia calorífica de todos juntos.",
+            "why": "Comprueba que en la sala todos están quietos, aunque la persona de arriba haga otra cosa.",
+            "step": "En reposo 0,048 · 70 + 3,653 = 7,013 MJ al día; entre 86 400 s son 81,17 W. Por 1,2 por estar sentado y por 200 da 19 481 W."
+          }
+        }
+      }
+    }
+  }
+}

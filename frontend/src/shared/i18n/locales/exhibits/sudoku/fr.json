@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "sudoku": {
+      "at": {
+        "rule": "Un sudoku a 81 cases, dont certaines sont déjà remplies. Chaque ligne, chaque colonne et chaque bloc de trois cases sur trois reçoit chaque chiffre de 1 à 9 exactement une fois.",
+        "page": "Ici, vous regardez un ordinateur le résoudre, chiffre après chiffre. Parfois, il doit deviner. Il ne remarque alors que plus tard qu’il s’est trompé, et retire tout jusque-là. Vous choisissez jusqu’où il réfléchit, et vous pouvez aussi saisir votre propre grille.",
+        "history": "La forme actuelle a très probablement été conçue par l’Américain Howard Garns, un architecte à la retraite. Elle est parue pour la première fois en 1979, sous le nom de « Number Place ». Le nom sudoku vient du Japon."
+      },
+      "view_board": "Sudoku de 81 cases : les indices et les chiffres posés par la recherche",
+      "view_trail": "Diagramme : combien de cases étaient remplies après chacun des derniers pas",
+      "view_ways": "Barres pour quatre grilles et trois façons de chercher : combien de chiffres sont posés jusqu’à la solution",
+      "trail_axis": "les 200 derniers pas",
+      "cell": {
+        "empty": "Ligne {{row}}, colonne {{column}} : vide",
+        "clue": "Ligne {{row}}, colonne {{column}} : {{digit}}, indice",
+        "found": "Ligne {{row}}, colonne {{column}} : {{digit}}, posé par la recherche"
+      },
+      "place": "Ligne {{row}}, colonne {{column}}",
+      "units": {
+        "row": "la ligne {{number}}",
+        "column": "la colonne {{number}}",
+        "box": "le bloc {{number}}"
+      },
+      "puzzles": {
+        "easy": "Facile",
+        "medium": "Moyen",
+        "hard": "17 indices",
+        "trap": "Le piège",
+        "empty": "Vide"
+      },
+      "ways": {
+        "turn": "Dans l’ordre",
+        "fewest": "Case la plus serrée",
+        "think": "En réfléchissant"
+      },
+      "play": {
+        "title": "Regarder l’ordinateur",
+        "hint": "Faites résoudre la grille, d’abord lentement. Choisissez ensuite une autre façon de chercher et comparez combien de fois l’ordinateur doit revenir en arrière.",
+        "solve": "Résoudre",
+        "clues_only": "Revenir aux indices",
+        "finish": "Jusqu’à la solution",
+        "puzzle": "Grille",
+        "way": "Où pose-t-il le chiffre suivant ?",
+        "pace": "Rythme",
+        "paces": {
+          "slow": "Pour regarder",
+          "fast": "Rapide",
+          "full": "Très rapide"
+        },
+        "board_caption": "En gras : indices. En couleur : posés par la recherche, encadrés là où plusieurs chiffres convenaient. En rouge : impasse, montrée seulement à l’arrêt quand le rythme est rapide.",
+        "trail_caption": "Le nombre de cases remplies. Chaque chute est un retrait hors d’une impasse.",
+        "own": "Votre propre grille : touchez une case, puis un chiffre. Les chiffres gris n’y conviennent pas.",
+        "pad": "Chiffre pour la case choisie",
+        "erase": "Effacer l’indice",
+        "given": "Indices",
+        "given_note": "au moins 17 pour une solution unique",
+        "sets": "Chiffres posés",
+        "sets_note": "tous, les faux aussi",
+        "tries": "Essais",
+        "tries_note": "chiffres dans des cases où plusieurs convenaient",
+        "backs": "Retirés",
+        "backs_note": "parce que cela n’allait pas plus loin",
+        "ways_left": "Si l’on remplit ce qui se déduit sans deviner, puis que l’on donne à chacune des autres cases un des chiffres qui y conviennent encore, il y a {{ways}} façons de le faire.",
+        "ways_none": "Cette grille se résout sans deviner.",
+        "status": {
+          "start": "On part des indices.",
+          "turn": "{{place}} : le {{digit}} est le plus petit chiffre qui convient ici.",
+          "digit": "{{place}} : seul le {{digit}} convient encore ici.",
+          "place": "{{place}} : dans {{unit}}, le {{digit}} n’a plus de place qu’ici.",
+          "guess": "{{place}} : {{many}} chiffres conviennent ici. On essaie le {{digit}}.",
+          "next": "{{place}} : c’est maintenant le tour du {{digit}}.",
+          "back": "{{place}} : le {{digit}} est retiré.",
+          "stuck": "Impasse. {{place}} : plus aucun chiffre ne convient ici.",
+          "stuck_unit": "Impasse. Dans {{unit}}, il n’y a plus de place pour le {{digit}}.",
+          "solved": "Résolu. Chiffres posés : {{sets}}, dont retirés : {{backs}}.",
+          "none_found": "Tout est essayé : cette grille n’a pas de solution. Chiffres posés : {{sets}}.",
+          "long": "Déjà {{sets}} chiffres posés, et toujours pas de solution. La recherche peut continuer.",
+          "full": "Les 81 cases sont remplies, et tout est juste.",
+          "one": "Indices : {{given}}. Il y a exactement une solution.",
+          "none": "Indices : {{given}}. Il n’y a plus de solution, même si aucun chiffre n’en gêne encore un autre.",
+          "several": "Indices : {{given}}. Il y a plus d’une solution.",
+          "several_few": "Indices : {{given}}. Il y a plus d’une solution. En dessous de 17 indices, elle n’est jamais unique.",
+          "open": "Indices : {{given}}. Combien il y a de solutions, la page ne l’a pas trouvé en un temps raisonnable."
+        }
+      },
+      "sweet": {
+        "answer": "Voici comment un ordinateur résout un sudoku : il pose un chiffre qui convient selon les règles et continue jusqu’à ce que rien n’aille plus. Il retire alors les derniers chiffres, jusqu’à une case où un autre était possible, et essaie celui-là. Il n’oublie rien. S’il y a une solution, il la trouve tôt ou tard.",
+        "where": "L’astuce est dans le choix de la case suivante. « Dans l’ordre » prend toujours la première case vide. « Case la plus serrée » prend celle où le moins de chiffres conviennent : en devinant là, on se trompe moins souvent. « En réfléchissant » cherche en plus, avant de deviner, un chiffre qui n’a plus qu’une place dans une ligne, une colonne ou un bloc.",
+        "caption": "Chiffres posés jusqu’à la solution. De la gauche au bout de la plus longue barre, le nombre est cinq fois multiplié par dix. En gris : arrêté après 100 000 chiffres.",
+        "hard": "Sur la grille « 17 indices », la recherche dans l’ordre n’est pas au but, même après 100 000 chiffres. Avec la case la plus serrée, il en faut 481, en réfléchissant 127, dont seulement 25 essais.",
+        "trap": "« Le piège » est construit contre la recherche dans l’ordre. Sa première ligne est toute vide, et la solution y est 987654321. Qui commence par les petits chiffres y arrive en dernier : après 100 000 chiffres, la première case contient toujours un 2. La case la plus serrée n’aide guère non plus, il lui faut 45 267 chiffres. En réfléchissant, on n’a pas à deviner une seule fois.",
+        "link_queens": "La même façon de chercher, sur un échiquier et dessinée comme un arbre :"
+      },
+      "model": {
+        "rule": "Deux chiffres égaux ne peuvent pas se trouver dans la même ligne, la même colonne ou le même bloc. Pour chaque case, seules comptent donc les cases qu’elle « voit ».",
+        "peers": "Chaque case en voit 20 autres : 8 dans sa ligne, 8 dans sa colonne et 4 de plus dans son bloc. Touchez une case, et elles sont grisées.",
+        "open": "Dans une case convient ce qu’aucune de ces 20 ne contient. S’il reste un seul chiffre, il est certain. S’il n’en reste aucun, la recherche est dans une impasse.",
+        "fillings": "C’est le nombre de façons, sur la grille « 17 indices », de donner à chaque case vide un des chiffres qui y conviennent encore, une fois rempli tout ce qui se déduit sans deviner. Les parcourir toutes est sans espoir. Mais chaque chiffre posé exclut quelque chose chez 20 voisines, et une impasse règle d’un coup toutes les façons qui commencent ainsi.",
+        "proper": "Un vrai sudoku a exactement une solution. La même recherche permet de le vérifier : on la laisse continuer après la première solution et on regarde s’il en vient une deuxième.",
+        "seventeen": "Pour cela, 17 indices peuvent suffire, mais pas n’importe lesquels. Enlevez-en un, celui que vous voulez, sur la grille « 17 indices », et il y a aussitôt plusieurs solutions.",
+        "proof": "Que 16 ne suffisent jamais, Gary McGuire, Bastian Tugemann et Gilles Civario l’ont annoncé en 2012. Ils ont fait chercher par des ordinateurs, dans chaque sudoku rempli, une grille à 16 indices, les équivalents une seule fois, et n’en ont trouvé aucune. Cette page ne refait pas ce calcul."
+      },
+      "computed": {
+        "step": "Un pas pose un chiffre, en retire un ou constate une impasse. Pour chaque chiffre posé, la recherche retient quels autres seraient possibles dans la case. En se retirant, elle enlève chiffre après chiffre, le dernier d’abord, jusqu’à ce qu’un de ceux-là attende. En informatique, cela s’appelle le retour sur trace, ou backtracking.",
+        "balance": "À la fin, les 81 cases sont pleines. La deuxième ligne vaut pour la grille « 17 indices » en réfléchissant.",
+        "count": "Les règles de réflexion viennent d’un programme de Peter Norvig. Sur la même grille, il compte 25 possibilités dans 9 cases, et il y en a autant ici. Si votre propre grille a exactement une solution, la page le vérifie à nouveau après chaque chiffre ; après 10 000 chiffres posés, elle abandonne.",
+        "left_out": "Sont laissés de côté des raisonnements plus fins, par exemple avec deux cases où seuls conviennent les deux mêmes chiffres, et des programmes plus rapides. Les gens résolvent le plus souvent les sudokus par de tels raisonnements et n’aiment pas deviner."
+      },
+      "symbols": {
+        "n": "nombre de cases qu’une case voit",
+        "M": "chiffres qui conviennent dans la case z",
+        "S": "chiffres déjà présents dans les 20 cases vues",
+        "z": "une case vide",
+        "P": "nombre de façons de remplir les cases vides",
+        "m": "nombre de chiffres qui conviennent dans la case z",
+        "v": "nombre d’indices",
+        "g": "chiffres posés",
+        "r": "chiffres retirés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sudoku": {
+          "peers": {
+            "title": "Vingt cases en vue",
+            "setting": "Grille « 17 indices », la case du milieu choisie.",
+            "reads": "On compte les cases grisées, en moyenne sur les 81 cases : 20 (Norvig).",
+            "why": "Vérifie les lignes, les colonnes et les blocs sur lesquels repose toute la recherche."
+          },
+          "fillings": {
+            "title": "Un nombre à 39 chiffres",
+            "setting": "Grille « 17 indices », avant toute recherche.",
+            "reads": "Norvig multiplie le nombre de chiffres possibles de chaque case et obtient 4,628 · 10³⁸.",
+            "why": "Vérifie quels chiffres conviennent dans chaque case : un seul de trop ou de moins donnerait un autre nombre."
+          },
+          "guesses": {
+            "title": "25 essais suffisent",
+            "setting": "Grille « 17 indices », en réfléchissant, jusqu’à la solution.",
+            "reads": "Le programme de Norvig examine 25 possibilités sur cette grille.",
+            "why": "Vérifie toute la recherche : où elle devine, dans quel ordre et quand elle fait demi-tour."
+          },
+          "easy": {
+            "title": "Sans rien deviner",
+            "setting": "Grille « Facile », en réfléchissant, jusqu’à la solution.",
+            "reads": "Norvig résout cette grille avec les deux règles seules, donc avec 0 essai.",
+            "why": "Vérifie que la recherche ne devine pas là où quelque chose est certain."
+          },
+          "trap": {
+            "title": "Neuf, huit, sept…",
+            "setting": "Grille « Le piège », en réfléchissant, jusqu’à la solution.",
+            "reads": "La première ligne de la solution, lue comme un nombre : 987 654 321 (Wikipédia).",
+            "why": "Vérifie que la bonne solution est là à la fin."
+          },
+          "sixteen": {
+            "title": "Seize ne suffisent jamais",
+            "setting": "Grille « 17 indices », un indice en moins.",
+            "reads": "Chacun des 17 indices est omis une fois. Des 17 grilles à 16 indices, aucune n’a exactement une solution (McGuire, Tugemann et Civario).",
+            "why": "Vérifie le comptage des solutions sur un théorème démontré. La page ne démontre pas le théorème."
+          }
+        }
+      },
+      "symbols": {
+        "sudoku_n": "nombre de cases qu’une case voit",
+        "sudoku_p": "nombre de façons de remplir les cases vides",
+        "sudoku_m": "nombre de chiffres qui conviennent dans la case z",
+        "sudoku_t": "essais : chiffres dans des cases où plusieurs convenaient",
+        "sudoku_z": "première ligne de la solution, lue comme un nombre",
+        "sudoku_e": "grilles à 16 indices ayant exactement une solution"
+      }
+    }
+  }
+}

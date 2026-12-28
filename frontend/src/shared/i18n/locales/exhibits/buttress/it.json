@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "buttress": {
+      "view_scene": "Una cattedrale in sezione: la navata con la volta, il muro, l’arco rampante e il pilastro, con la linea delle pressioni",
+      "view_chart": "La spinta massima che regge la stessa pietra, secondo la profondità su cui è distribuita",
+      "at": {
+        "church": "Una cattedrale tagliata di traverso: dentro, l’alta navata centrale sotto la sua volta; fuori, un pilastro pesante; in mezzo, un arco di pietra che passa libero sopra la navata laterale. La volta tende ad aprirsi e spinge contro il muro.",
+        "choice": "Qui la pietra poggia soltanto sulla pietra, tenuta dal solo peso. Lei sceglie chi riceve la spinta: l’arco con il pilastro o il muro da solo. Poi cambia la spinta, l’altezza e la pietra finché qualcosa si ribalta."
+      },
+      "play": {
+        "title": "Portare la spinta nel terreno",
+        "hint": "Aumenti la spinta finché il pilastro si ribalta. Poi tolga l’arco e lasci il muro da solo.",
+        "caption": "La linea spessa è la linea delle pressioni: mostra dove la forza attraversa la pietra a ogni altezza. La freccia è la spinta della volta. La pietra dietro la fessura è chiara e non porta più nulla; a tratteggio, ciò che si ribalta o scivola. In scala, tranne il pinnacolo, la guglia sul pilastro.",
+        "enough": "Pietra appena sufficiente",
+        "way": "Chi riceve la spinta?",
+        "ways": {
+          "arm": "Arco e pilastro",
+          "wall": "Solo il muro"
+        },
+        "thrust_kn": "Spinta della volta",
+        "thrust_kn_hint": "Orizzontale e verso l’esterno, la parte che tocca a un arco rampante. Per la cattedrale di Maiorca sono stati calcolati 340 kN; 10 kN sono circa il peso di una tonnellata.",
+        "foot_m": "Altezza del piede dell’arco",
+        "foot_m_hint": "Qui l’arco arriva al pilastro. La volta spinge contro il muro 5 m più in alto.",
+        "depth_m": "Profondità del pilastro",
+        "depth_m_hint": "Nella direzione della spinta. Il pilastro è largo 1,5 m.",
+        "pinnacle_kn": "Peso del pinnacolo",
+        "pinnacle_kn_hint": "La guglia di pietra sul pilastro. A 0 non c’è.",
+        "wall_m": "Spessore del muro",
+        "wall_m_hint": "Un muro pieno senza finestre, calcolato su 8 m di lunghezza.",
+        "bears": "Regge al massimo",
+        "solid": "Senza fessura sarebbero",
+        "least_depth": "Profondità necessaria del pilastro",
+        "least_wall": "Spessore necessario del muro",
+        "over_eight": "più di 8 m",
+        "ground": "Peso al suolo",
+        "top_deg": "Inclinazione della forza in alto",
+        "ground_deg": "Inclinazione della forza al suolo",
+        "status": {
+          "arm_whole": "Il pilastro sta in piedi e non si fessura sul lato interno: la linea delle pressioni raggiunge il suolo {{edge}} m all’interno del bordo esterno.",
+          "arm_cracked": "Il pilastro sta in piedi. Sul lato interno si apre una fessura fino a {{height}} m di altezza; al suolo portano ancora {{bearing}} m su {{depth}} m di profondità.",
+          "arm_topples": "Il pilastro si ribalta verso l’esterno: la linea delle pressioni esce dalla pietra a {{leaves}} m dal suolo.",
+          "arm_slides": "Il pilastro cede: al piede dell’arco la spinta sposta le pietre superiori, l’attrito è troppo piccolo.",
+          "wall_whole": "Il muro sta in piedi e non si fessura sul lato interno: la linea delle pressioni raggiunge il suolo {{edge}} m all’interno del bordo esterno.",
+          "wall_cracked": "Il muro sta in piedi. Sul lato interno si apre una fessura fino a {{height}} m di altezza; al suolo portano ancora {{bearing}} m su {{depth}} m di spessore.",
+          "wall_topples": "Il muro si ribalta verso l’esterno: la linea delle pressioni esce dalla pietra a {{leaves}} m dal suolo."
+        }
+      },
+      "scene": {
+        "push": "spinta:",
+        "bears": "regge fino a:",
+        "line": "linea delle pressioni",
+        "crack": "fessura"
+      },
+      "chart": {
+        "bears": "spinta che la pietra regge, in kN",
+        "depth": "profondità nella direzione della spinta, in m",
+        "push": "spinta della volta",
+        "caption": "Sempre la stessa pietra, 7,5 m² in pianta, con l’arco e il pinnacolo dell’inizio della pagina. A sinistra forma un muro lungo la chiesa, a destra un pilastro di traverso."
+      },
+      "sweet": {
+        "turned": "La pietra si ribalta attorno al bordo esterno. Più il suo peso è lontano da quel bordo, più lungo è il braccio di leva del peso. Per questo non conta solo quanta pietra c’è, ma come è disposta: come muro spesso 1 m e lungo 7,5 m regge in questo modello 66 kN. Girata di traverso, profonda 5 m e larga 1,5 m, la stessa pietra regge 406 kN, sei volte tanto.",
+        "outside": "Pilastri così profondi ingombrerebbero la chiesa. Perciò stanno fuori, oltre la navata laterale, e l’arco porta loro la spinta. Al muro resta poco più che reggere sé stesso e la volta, e può avere grandi finestre. Senza l’arco dovrebbe essere spesso qui 2,44 m, e senza una sola finestra.",
+        "pinnacle": "Il pinnacolo rende la forza più ripida, perché il suo peso preme verso il basso. Subito sotto l’arco, con un pinnacolo di 100 kN la forza si inclina di 24,0° rispetto alla verticale invece di 27,2°; al suolo sono 7,0° invece di 7,2°. Contro il ribaltamento aiuta poco: 406 kN invece di 386 kN. Lo stesso peso di pietra, aggiunto come 22 cm di profondità, darebbe 421 kN. Il pinnacolo conta in pieno dove la pietra scivolerebbe prima: un pilastro profondo 8 m, con l’arco che arriva a 8 m di altezza, regge con esso 946 kN invece di 818 kN."
+      },
+      "model": {
+        "intro": "La spinta non si perde per strada. Al suolo è grande quanto in alto, 340 kN. Ma verso il basso si aggiunge sempre più peso, e la forza che ne risulta diventa più ripida. La linea per i punti in cui attraversa ogni altezza è la linea delle pressioni. Pietra su pietra può solo premere: se la linea esce dalla pietra, questa si ribalta.",
+        "arm": "Tanto preme l’arco sul bordo interno del pilastro: metà del suo peso, più ciò che la sua pendenza ricava dalla spinta.",
+        "line": "Sopra: il peso che poggia alla profondità y sotto la sommità. Sotto: i momenti rispetto al bordo esterno. Il peso trattiene, la spinta ribalta, e u è la distanza della linea delle pressioni dal bordo esterno.",
+        "line_numbers": "All’inizio della pagina l’arco preme sul pilastro con 393 kN. Al piede dell’arco poggiano 763 kN, al suolo 2788 kN. La forza si inclina in alto di 24,0°, al suolo solo di 7,0°, e la linea raggiunge il suolo 0,63 m all’interno del bordo esterno.",
+        "to_arch": "La stessa linea in un arco di pietre sciolte:",
+        "to_dome": "Che cosa fa la spinta a una cupola:",
+        "crack_intro": "Se la linea delle pressioni si avvicina al bordo esterno a meno di un terzo della profondità, la pietra sul lato interno non è più compressa. Si stacca, e ciò che sta dietro la fessura resta in piedi e non aiuta più. Così calcola John Ochsendorf nelle sue lezioni al MIT.",
+        "crack": "Così la profondità x che porta ancora si riduce di corso in corso verso il basso. La sua linea delle pressioni sta sempre a un terzo di x. Al suolo deve restare qualcosa.",
+        "crack_numbers": "Nel pilastro dell’inizio della pagina la fessura comincia a 7,89 m dal suolo, e in basso portano ancora 1,88 m su 5 m. Se la pietra restasse un pezzo solo reggerebbe 573 kN; con la fessura sono 406 kN, il 29 % in meno. Per una chiesa di Goa, Ochsendorf trova quasi il 40 % in meno.",
+        "slide": "Al piede dell’arco la spinta non deve superare l’attrito sotto le pietre superiori, altrimenti queste scivolano. Il pilastro dell’inizio della pagina si ribalta molto prima; scivolerebbe solo a 738 kN.",
+        "loads": "La spinta di 340 kN, l’arco di 408 kN con circa 9 m di luce, la pietra di 18 kN/m³ e il coefficiente di attrito 0,75 vengono da un lavoro di Paula Fuentes sulla cattedrale di Maiorca. L’altezza, la profondità, il pinnacolo e la discesa dell’arco li ha scelti questa pagina: il disegno non mostra una cattedrale precisa. Per il muro da solo si aggiunge il peso della volta, 64 parti per 39 parti di spinta, come per l’arco di Goa.",
+        "left_out": "Tralasciati: il vento, contro cui c’è spesso un secondo arco più in alto; la spinta che esercita l’arco stesso; un terreno che cede e un pilastro già inclinato; la malta che resiste un po’ alla trazione; la resistenza della pietra. Il modello dice quando qualcosa si ribalta, non come cade. Non segue nemmeno questo: subito sotto il punto in cui arriva la spinta, la linea delle pressioni passa spesso vicino al bordo interno, e lì potrebbe aprirsi il lato esterno."
+      },
+      "computed": {
+        "system": "Non servono passi di tempo: si cerca un equilibrio. Dividendo l’una per l’altra le due equazioni della fessura, si risolvono a mano.",
+        "straight": "La fessura è una linea retta. La sua pendenza K è fissata appena si sa dove comincia e quanto peso poggia lì. La soluzione è ricavata qui; per la chiesa di Goa ritrova i numeri di Ochsendorf.",
+        "limit": "Il browser trova la spinta massima per dimezzamento: prova una spinta, guarda se al suolo porta ancora della pietra e dimezza l’intervallo, 60 volte. Se la pietra scivola prima, vale quella spinta. Allo stesso modo cerca la profondità necessaria.",
+        "browser": "Il browser ricalcola tutto a ogni movimento di un cursore."
+      },
+      "symbols": {
+        "V": "pressione sul bordo interno, dell’arco o della volta",
+        "GB": "peso dell’arco rampante",
+        "H": "spinta orizzontale della volta",
+        "r": "altezza di cui l’arco scende verso l’esterno",
+        "l": "luce dell’arco",
+        "N": "peso che poggia a questa profondità",
+        "w": "peso della pietra per metro quadrato della vista laterale",
+        "b": "profondità del pilastro o spessore del muro",
+        "y": "profondità sotto la sommità",
+        "P": "peso del pinnacolo",
+        "u": "distanza della linea delle pressioni dal bordo esterno",
+        "y0": "altezza della pietra sopra la spinta",
+        "x": "profondità che porta ancora",
+        "mu": "coefficiente di attrito di pietra su pietra",
+        "K": "profondità che la fessura toglie per metro di altezza",
+        "yR": "profondità sotto la sommità a cui comincia la fessura",
+        "NR": "peso che poggia lì"
+      }
+    },
+    "checks": {
+      "cases": {
+        "buttress": {
+          "solid": {
+            "title": "Goa, come se la pietra fosse un pezzo solo: 112 kN",
+            "setting": "Una chiesa del XVI secolo a Goa: il pilastro profondo 2,7 m e alto 13,4 m, 25 kN/m³, l’arco spinge a 12,5 m di altezza, una striscia larga 1 m. I cursori della pagina non arrivano fin lì.",
+            "reads": "John Ochsendorf, lezione 4: il pilastro pesa 905 kN, l’arco preme verso il basso con 64 kN, un pilastro d’un pezzo solo si ribalta a 112 kN.",
+            "why": "Verifica i momenti rispetto al bordo esterno senza fessura. È ammesso il 4,5 per mille: la fonte arrotonda al kilonewton."
+          },
+          "cracked": {
+            "title": "Goa con la fessura: 69 kN",
+            "setting": "Lo stesso pilastro, che ora può fessurarsi sul lato interno.",
+            "reads": "Ochsendorf, lezione 4: la spinta orizzontale massima è di circa 69 kN, quasi il 40 % in meno.",
+            "why": "Verifica la fessura e la ricerca della spinta massima. È ammesso il 7,3 per mille, mezzo kilonewton."
+          },
+          "crack": {
+            "title": "Fin dove arriva la fessura: 8,7 m",
+            "setting": "Lo stesso pilastro con una spinta di 69 kN.",
+            "reads": "Ochsendorf, lezione 4: alla spinta massima corrisponde una fessura alta 8,7 m.",
+            "why": "Verifica dove comincia la fessura. È ammesso l’1,5 %: la fonte dice «approssimativamente», e a 69 kN la fessura arriva qui 11 cm più in alto."
+          },
+          "turned": {
+            "title": "La forza sotto il pinnacolo: 24,0°",
+            "setting": "Il pilastro dell’inizio della pagina: 340 kN di spinta, l’arco a 15 m di altezza, 5 m di profondità, 100 kN di pinnacolo.",
+            "reads": "Wikipedia, «Pinnacle»: il peso del pinnacolo devia la spinta verso il basso invece che di lato. Fuentes: la pietra pesa 18 kN/m³, l’arco inferiore 408 kN.",
+            "why": "Verifica l’inclinazione subito sotto il piede dell’arco. È ammesso 10⁻⁹.",
+            "step": "Verso il basso premono 100 kN di pinnacolo, 270 kN di testa del pilastro e 393 kN dell’arco, in tutto 763 kN. Di traverso spingono 340 kN. Il rapporto è la tangente dell’angolo."
+          },
+          "bearing": {
+            "title": "Che cosa porta ancora al suolo: 1,88 m",
+            "setting": "Lo stesso pilastro dell’inizio della pagina.",
+            "reads": "Ochsendorf, lezione 3: dove la pietra si fessura, la forza passa a un terzo della sezione che porta ancora.",
+            "why": "Verifica la fessura diritta per una seconda via. È ammesso 10⁻⁴: le fette sono spesse un decimo di millimetro.",
+            "step": "Si scende lungo il pilastro a fette sottili tenendo il conto del peso e del momento rispetto al bordo esterno. Appena la forza sta a meno di un terzo dal bordo, della fetta seguente conta solo il triplo di quella distanza."
+          },
+          "limit": {
+            "title": "Il limite del pilastro: 406 kN",
+            "setting": "Lo stesso pilastro; si cerca la spinta a cui si ribalta appena.",
+            "reads": "Ochsendorf, lezione 4: quando il pilastro si ribalta, una parte resta dietro la fessura. Fuentes: i pesi della pietra e dell’arco.",
+            "why": "Verifica il limite con i momenti della pietra che ancora ruota. È ammesso 10⁻⁹.",
+            "step": "Dal momento dell’intero pilastro rispetto al bordo esterno si toglie il cuneo dietro la fessura. È un triangolo il cui baricentro dista due terzi della profondità dal bordo esterno. Il resto, diviso per l’altezza della spinta, è il limite."
+          }
+        }
+      },
+      "symbols": {
+        "buttress_G": "peso del pilastro",
+        "buttress_h": "altezza della spinta dal suolo",
+        "buttress_hR": "altezza della fessura dal suolo",
+        "buttress_alpha": "inclinazione della forza rispetto alla verticale",
+        "buttress_M": "momento rispetto al bordo esterno",
+        "buttress_V": "pressione sul bordo interno, dell’arco o della volta",
+        "buttress_GB": "peso dell’arco rampante",
+        "buttress_H": "spinta orizzontale della volta",
+        "buttress_r": "altezza di cui l’arco scende verso l’esterno",
+        "buttress_l": "luce dell’arco",
+        "buttress_N": "peso che poggia a questa profondità",
+        "buttress_w": "peso della pietra per metro quadrato della vista laterale",
+        "buttress_b": "profondità del pilastro o spessore del muro",
+        "buttress_y": "profondità sotto la sommità",
+        "buttress_P": "peso del pinnacolo",
+        "buttress_u": "distanza della linea delle pressioni dal bordo esterno",
+        "buttress_y0": "altezza della pietra sopra la spinta",
+        "buttress_x": "profondità che porta ancora",
+        "buttress_yR": "profondità sotto la sommità a cui comincia la fessura",
+        "buttress_NR": "peso che poggia lì"
+      }
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "drone": {
+      "at": {
+        "drone": "Un piccolo drone è sospeso in aria. Non ha timone né alette, solo quattro eliche fisse che tirano verso l’alto. Due girano a sinistra e due a destra, sempre al contrario delle vicine. Si può cambiare soltanto la velocità di ognuna.",
+        "page": "In alto vede il drone dall’alto; la punta indica il davanti. Il numero in ogni elica dice quanto tira in più o in meno rispetto al volo stazionario. Scelga un movimento, avvii e guardi quali eliche tirano di più. Che cosa succede quando arriva una raffica?"
+      },
+      "view_scene": "Il drone dall’alto sopra il suolo; sotto, da dietro e da destra, con il tiro delle quattro eliche",
+      "view_chart": "Grafico: la spinta delle quattro eliche durante il volo, rispetto al volo stazionario",
+      "view_patterns": "Quattro piccoli droni dall’alto con più e meno sulle eliche, uno per movimento",
+      "scene": {
+        "above": "Dall’alto",
+        "behind": "Da dietro",
+        "side": "Da destra"
+      },
+      "chart": {
+        "order": "Ordine",
+        "gust": "Raffica",
+        "time": "Tempo in s",
+        "front_left": "dav. sin.",
+        "front_right": "dav. des.",
+        "back_left": "dietro sin.",
+        "back_right": "dietro des."
+      },
+      "patterns": {
+        "climb": "salire",
+        "pitch": "inclinarsi avanti",
+        "roll": "inclinarsi a destra",
+        "turn": "ruotare a destra"
+      },
+      "play": {
+        "title": "Cinque secondi di volo",
+        "hint": "Dia un ordine e avvii il volo. Inclinazione e salita valgono un secondo e poi, per un secondo, al contrario, così il drone frena. La rotazione dura entrambi i secondi.",
+        "caption": "Mostrato {{pace}} volte più lento; nel disegno le eliche girano ancora molto più piano che in realtà. Il drone resta al centro e il suolo gli scorre sotto: 25 cm da una linea all’altra. Nelle due immagini in basso le linee indicano l’altezza, una ogni 50 cm.",
+        "chart_caption": "La spinta di ogni elica in tutto il volo. La linea è la spinta nel volo stazionario: sopra tira di più, sotto di meno. In alto a destra è indicato quanto vale lo scarto massimo.",
+        "orders": {
+          "climb": "Salire",
+          "pitch": "Avanti",
+          "roll": "A destra",
+          "turn": "Ruotare"
+        },
+        "pitch_deg": "Inclinazione in avanti",
+        "pitch_deg_hint": "Sotto zero si inclina all’indietro.",
+        "roll_deg": "Inclinazione a destra",
+        "roll_deg_hint": "Sotto zero si inclina a sinistra.",
+        "turn_deg_s": "Rotazione a destra",
+        "turn_deg_s_hint": "In senso orario, visto dall’alto. Sotto zero ruota a sinistra.",
+        "climb_m_s2": "Accelerazione verso l’alto",
+        "climb_m_s2_hint": "Sotto zero scende.",
+        "brake": "Freno del regolatore",
+        "brake_hint": "Con quanta forza il regolatore si oppone a ogni movimento di ribaltamento, tanto più quanto è veloce. A zero raddrizza soltanto il drone, senza frenare.",
+        "air": "Aria",
+        "air_gust": "con raffica",
+        "air_calm": "calma",
+        "status": {
+          "ready": "È sospeso: le quattro eliche tirano allo stesso modo.",
+          "first": "Primo secondo: l’ordine vale come impostato.",
+          "second": "Secondo secondo: inclinazione e salita sono ora comandate al contrario.",
+          "turns": "L’ordine è soltanto di ruotare.",
+          "none": "Nessun ordine: resta sospeso.",
+          "after": "L’ordine è finito. Ora deve restare orizzontale.",
+          "gust": "Una raffica lo ribalta verso destra.",
+          "after_gust": "La raffica è passata. Il regolatore deve raddrizzare il drone.",
+          "still": "È orizzontale e fermo in aria, a {{m}} m dalla partenza.",
+          "drifts": "È orizzontale, ma continua a scivolare via a {{v}} m/s.",
+          "sways": "Oscilla ancora, fino a {{deg}}°.",
+          "tipped": "Dopo {{t}} s si è inclinato oltre {{deg}}°. Qui il modello finisce."
+        },
+        "tiles": {
+          "hover": "Spinta per elica nel volo stazionario",
+          "rpm": "Giri nel volo stazionario",
+          "most": "Spinta massima, stazionario = 100",
+          "least": "Spinta minima, stazionario = 100",
+          "top": "Velocità massima al suolo",
+          "away": "Distanza finale dalla partenza",
+          "turned": "Rotazione totale alla fine",
+          "tilt": "Inclinazione massima dalla raffica in poi",
+          "brake": "Freno minimo che serve al regolatore"
+        }
+      },
+      "model": {
+        "intro": "Un’elica spinge aria verso il basso e in cambio viene tirata verso l’alto. Questa forza si chiama spinta. Cresce con il quadrato della velocità di rotazione:",
+        "thrust": "Il doppio della velocità dà quattro volte la spinta. Il drone della pagina pesa 429 g. Nel volo stazionario ogni elica ne regge un quarto, 1,05 N, e per questo compie circa 3450 giri al minuto.",
+        "tilt_intro": "Se le due eliche dietro tirano più delle due davanti, la coda si alza e il drone si inclina in avanti. Questo effetto si chiama momento torcente. Di lato è uguale, con sinistra e destra:",
+        "tilt": "La differenza inclina, non sostiene: raggiunta l’inclinazione voluta, tutte e quattro tirano di nuovo allo stesso modo. A 15° ognuna tira il 4 % in più che nel volo stazionario, perché il drone non scenda.",
+        "turn_intro": "Ogni elica gira contro la resistenza dell’aria e così spinge il corpo in senso opposto. Nel volo stazionario due che girano a sinistra e due a destra si compensano. Se una coppia tira di più, il drone ruota su sé stesso, visto dall’alto al contrario di quella coppia:",
+        "turn": "Qui nessuna leva lunga aiuta. Un newton di differenza fa ruotare il drone con un braccio di 3,0 cm, ma lo inclina con 12,6 cm. Per questo ruotare richiede più differenza che inclinarsi: 4,2 volte tanta per lo stesso momento.",
+        "flight_intro": "Nessuna elica può spingere in avanti. Per questo deve inclinarsi tutto il drone: allora la spinta punta obliquamente in avanti. Se mantiene la quota, accelera con",
+        "flight": "A 15° sono 2,6 m/s². Tornato orizzontale, continua semplicemente a volare. Per fermarsi deve inclinarsi all’indietro altrettanto a lungo. Così nell’esempio della pagina raggiunge 2,5 m/s e, con aria calma, si ferma dopo 2,6 m.",
+        "link_helicopter": "Un elicottero ha un solo grande rotore e perciò ne serve un secondo in coda:"
+      },
+      "computed": {
+        "mix_intro": "Il regolatore calcola al contrario. Sa quanta spinta totale e quali tre momenti vuole, e li distribuisce sulle quattro eliche:",
+        "mix": "I segni sono gli schemi di più e meno dell’immagine nella parte sul trucco. Ogni schema lascia intatti gli altri tre movimenti. Perciò il drone può fare tutto insieme finché nessun motore raggiunge il limite.",
+        "control_intro": "Da solo non resta diritto, perché niente lo riporta in orizzontale. Un regolatore misura di continuo l’inclinazione e il movimento di ribaltamento e chiede un momento:",
+        "control": "La prima parte raddrizza, la seconda frena. La raffica della pagina inclina il drone di 18°, poi il regolatore lo recupera. Ma tiene solo l’inclinazione, non il posto: dopo, il drone scivola di lato a 0,7 m/s. Per restare fermo dovrebbe anche sapere dov’è.",
+        "edge_intro": "Senza alcun freno oscilla sempre di più appena qualcosa lo urta. Il motivo è che la spinta segue l’ordine con un po’ di ritardo: il motore ha bisogno di tempo per girare più veloce. Si calma solo se",
+        "edge": "Con i numeri della pagina il limite è 2,5 al secondo. A zero il drone dell’esempio si ribalta dopo 1,7 s, anche senza raffica. La condizione segue dal criterio di Routh e Hurwitz, finché nessun motore raggiunge il limite.",
+        "link_autopilot": "La stessa idea, con tre parti, mantiene la velocità di un’auto in salita:",
+        "data": "Massa, bracci, inerzia e spinta vengono da una tabella sul Parrot AR.Drone 2.0 (M. Karahan, 2023), i limiti di giri da dati sulla versione precedente. Il ritardo dei motori, 39 ms, è stato misurato su un altro piccolo drone. La forza del regolatore e quella della raffica sono ipotesi.",
+        "left_out": "Non calcolati: la resistenza dell’aria, che frena un drone in volo, l’influenza reciproca delle tre rotazioni, che conta a forti inclinazioni, l’effetto giroscopico delle eliche e gli errori dei sensori."
+      },
+      "sweet": {
+        "trick": "Il drone sterza con le differenze. Se tirano di più quelle dietro, si inclina e vola in avanti. Se tirano di più quelle a sinistra, va a destra. Se tirano di più le due che girano a sinistra, poste in diagonale, ruota a destra. E se tirano di più tutte e quattro, sale.",
+        "caption": "Più: più spinta che nel volo stazionario. Meno: meno. La punta indica il davanti.",
+        "count": "Quattro eliche sono quattro numeri che si possono scegliere liberamente, e bastano appena per quattro movimenti: salire, inclinarsi in avanti e di lato, ruotare. Questo drone non può scivolare di lato restando orizzontale.",
+        "lost": "Se un motore si guasta e il regolatore non risponde, nel modello questo drone si ribalta di un angolo retto in 0,21 s. Se ferma anche l’elica opposta, resta in equilibrio. Ma le due rimaste girano nello stesso senso e niente le contrasta: senza resistenza dell’aria, dopo 0,8 s fa tre giri al secondo. Inoltre ognuna dovrebbe tirare 2,1 N, il massimo che può.",
+        "real": "Droni veri hanno già continuato a volare così con tre eliche, per esempio in prove dell’Università di Zurigo e dell’Università tecnica di Delft. Il loro regolatore rinuncia alla rotazione e salva inclinazione e quota. Intanto il drone turbina su sé stesso a oltre 20 rad/s, più di tre giri al secondo."
+      },
+      "symbols": {
+        "F": "spinta di un’elica",
+        "Kf": "fattore di spinta dell’elica",
+        "Omega": "velocità angolare dell’elica",
+        "M": "momento che inclina in avanti",
+        "h": "distanza delle eliche dalla linea mediana",
+        "F1": "spinta delle eliche: 1 davanti a destra, 2 dietro a destra, 3 dietro a sinistra, 4 davanti a sinistra; 1 e 3 girano a sinistra",
+        "N": "momento che fa ruotare a destra",
+        "Km": "fattore di momento dell’elica",
+        "a": "accelerazione in avanti",
+        "g": "accelerazione di gravità",
+        "theta": "inclinazione",
+        "Fi": "spinta richiesta all’elica i",
+        "T": "spinta totale",
+        "R": "momento che inclina a destra",
+        "I": "momento d’inerzia attorno all’asse di ribaltamento",
+        "KP": "quanto forte raddrizza il regolatore",
+        "theta0": "inclinazione richiesta",
+        "KD": "freno del regolatore",
+        "rate": "quanto in fretta cambia l’inclinazione",
+        "tau": "ritardo dei motori"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "drone_g": "accelerazione di gravità",
+        "drone_Kf": "fattore di spinta dell’elica",
+        "drone_theta": "inclinazione",
+        "drone_KD": "freno del regolatore",
+        "drone_KP": "quanto forte raddrizza il regolatore",
+        "drone_tau": "ritardo dei motori",
+        "drone_Km": "fattore di momento dell’elica",
+        "drone_m": "massa del drone",
+        "drone_s": "distanza dalla partenza",
+        "drone_t": "durata di ogni metà dell’ordine, 1 s",
+        "drone_n": "giri dell’elica",
+        "drone_a": "accelerazione verso l’alto",
+        "drone_psi": "angolo di cui ha ruotato",
+        "drone_r": "velocità di rotazione ordinata",
+        "drone_A1": "prima oscillazione dopo la raffica",
+        "drone_A2": "oscillazione successiva dallo stesso lato",
+        "drone_alpha": "accelerazione angolare del drone",
+        "drone_Iz": "momento d’inerzia attorno all’asse verticale"
+      },
+      "cases": {
+        "drone": {
+          "hover": {
+            "title": "Nel volo stazionario: 3300 giri al minuto",
+            "setting": "Nessun ordine, freno 10, aria calma.",
+            "reads": "I giri nel volo stazionario.",
+            "why": "Verifica massa e fattore di spinta con i giri indicati per i motori. Il dato vale per la prima versione del drone, la tabella per la seconda con lo scafo da interni. Perciò è ammesso il 5 %."
+          },
+          "flight": {
+            "title": "10° avanti e indietro: 1,73 m",
+            "setting": "Inclinazione in avanti 10°, nessun altro ordine, freno 10, aria calma.",
+            "reads": "Quanto è lontano dalla partenza alla fine.",
+            "why": "Verifica che inclinarsi fa avanzare e inclinarsi indietro ferma. A mano l’inclinazione è immediata; nel modello ci mette un attimo e va un po’ oltre. Perciò è ammesso l’1 %.",
+            "step": "9,81 m/s² per tan 10° fanno 1,73 m/s². Un secondo di accelerazione e uno di frenata danno due volte la metà in metri, cioè 1,73 m."
+          },
+          "climb": {
+            "title": "Un secondo di salita, uno di frenata: 2 m in alto",
+            "setting": "Accelerazione verso l’alto 2 m/s², nessun altro ordine, freno 10, aria calma.",
+            "reads": "Quanto è lontano dalla partenza alla fine.",
+            "why": "Verifica che quattro eliche uguali sollevano soltanto e che il ritardo dei motori non cambia il percorso.",
+            "step": "2 m/s² per un secondo danno 1 m di percorso e 2 m/s di velocità. Frenare un secondo aggiunge un altro 1 m."
+          },
+          "turn": {
+            "title": "45° al secondo per due secondi: 90°",
+            "setting": "Rotazione a destra 45°/s, nessun altro ordine, freno 10, aria calma.",
+            "reads": "Di quanto ha ruotato alla fine.",
+            "why": "Verifica che una differenza tra le coppie fa soltanto ruotare: inclinazione e quota restano com’erano.",
+            "step": "Quello che il drone perde all’inizio della rotazione lo recupera fermandosi. Restano 45° per due secondi."
+          },
+          "edge": {
+            "title": "Proprio al limite: continua a oscillare uguale",
+            "setting": "Nessun ordine, freno 2,5024, con raffica.",
+            "reads": "La seconda oscillazione a destra, divisa per la prima.",
+            "why": "Verifica quanto freno serve almeno al regolatore. Con meno l’oscillazione cresce, con più si smorza. Il volo è registrato cinquanta volte al secondo, perciò è ammesso l’1 %.",
+            "step": "Motore e ribaltamento insieme danno un’equazione di terzo grado. Secondo Routh e Hurwitz si smorza proprio quando il freno supera 64 per s² per 0,0391 s, cioè 2,5024 al secondo."
+          },
+          "spin": {
+            "title": "Solo due eliche: 26 rad/s² di rotazione",
+            "setting": "Nessun ordine, freno 10, aria calma.",
+            "reads": "Quanto in fretta cresce la rotazione quando reggono solo due eliche opposte. La pagina lo dice nel testo; non mostra questo volo.",
+            "why": "Verifica perché ne servono due che girano a sinistra e due a destra: senza una coppia, niente compensa l’effetto dell’altra.",
+            "step": "Insieme le due reggono 4,21 N. Per 0,0301 m, il fattore di momento diviso per quello di spinta, fanno 0,127 N·m. Diviso per 0,0048 kg·m² dà 26,4 rad/s²."
+          }
+        }
+      }
+    }
+  }
+}

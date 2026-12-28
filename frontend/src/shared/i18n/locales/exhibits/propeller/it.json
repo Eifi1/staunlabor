@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "propeller": {
+      "view_scene": "Un’elica di lato: la corrente arriva larga e lenta e riparte stretta e veloce",
+      "view_chart": "La potenza minima in funzione del diametro dell’elica, da fermi e a 20 m/s",
+      "at": {
+        "scales": "Un’elica spinge contro una bilancia e uno strumento ne mostra la potenza. Poi tocca a una più grande. La bilancia segna la stessa spinta, ma lo strumento segna meno, e il vento dietro si è fatto più dolce.",
+        "page": "In questa pagina scegliete quanto è grande il cerchio percorso dalle pale, quanto forte deve spingere e quanto è veloce la marcia, in aria o in acqua. I punti del disegno sono l’aria o l’acqua che lo attraversa."
+      },
+      "play": {
+        "title": "Stessa spinta, altro disco",
+        "hint": "Ingrandite il disco e osservate la potenza e la velocità dietro l’elica.",
+        "caption": "I punti corrono da sinistra a destra, più lenti che nella realtà e mai più veloci che a 40 m/s. Molto davanti, dove quasi tutto è fermo, mancano. La freccia è la spinta. La grandezza del disco non è in scala.",
+        "enlarge": "Disco per quattro",
+        "medium": "L’elica gira in",
+        "media": {
+          "air": "Aria",
+          "water": "Acqua di mare"
+        },
+        "diameter_m": "Diametro",
+        "diameter_m_hint": "Il cerchio percorso dalle pale. Un diametro doppio significa una superficie quadrupla.",
+        "thrust_n": "Spinta",
+        "thrust_n_hint": "La forza con cui spinge l’elica. Sulla Terra 1000 N reggono circa 100 kg.",
+        "speed_m_s": "Marcia",
+        "speed_m_s_hint": "Quanto va veloce il veicolo. A 0 sta sospeso sul posto oppure è ormeggiato.",
+        "tiles": {
+          "power": "Potenza minima",
+          "fourfold": "Con disco quadruplo",
+          "useful": "Quota che spinge",
+          "flow": "Attraverso il disco",
+          "area": "Superficie del disco",
+          "density": "Densità"
+        },
+        "status": {
+          "rest": "Da fermi questa spinta costa almeno {{power}}. Con il disco quadruplo sarebbe la metà: {{four}}.",
+          "moving": "A {{speed}} m/s questa spinta costa almeno {{power}}. Il {{useful}} % muove il veicolo, il resto rimane indietro nel getto.",
+          "fourfold": "Con il disco quadruplo sarebbero {{four}}.",
+          "spent": "Un disco ancora più grande qui non porterebbe quasi più nulla.",
+          "rough": "Il getto supera i 100 m/s: con aria così veloce il modello diventa impreciso.",
+          "nearly_all": "A {{speed}} m/s questa spinta costa almeno {{power}}. Quasi tutto muove il veicolo."
+        }
+      },
+      "scene": {
+        "thrust": "Spinta",
+        "power": "almeno",
+        "ahead": "molto davanti",
+        "disc": "nel disco",
+        "behind": "molto dietro"
+      },
+      "chart": {
+        "power": "potenza minima in kW",
+        "size": "diametro in m",
+        "rest": "da fermi",
+        "cruise": "a 20 m/s",
+        "caption": "Per 1000 N in aria, entrambi gli assi logaritmici. I punti corrispondono a 2 m e a 4 m di diametro, cioè al disco quadruplo."
+      },
+      "sweet": {
+        "air": "Un’elica spinge gettando indietro aria o acqua. Per la spinta conta la massa al secondo per la sua velocità. Per l’energia che se ne va nel getto la velocità conta al quadrato. Il doppio dell’aria a metà velocità spinge quindi altrettanto e costa solo la metà. Da fermi serve per questo un disco quattro volte più grande, perché l’aria lo attraversa anche più lentamente.",
+        "rest": "Da fermi: la potenza minima cala con la radice della superficie. Un mezzo più denso aiuta allo stesso modo. Con 2 m di diametro, 1000 N costano 11,4 kW in aria e solo 0,39 kW in acqua di mare.",
+        "moving": "In marcia il guadagno è minore. A 20 m/s, 20 kW se ne vanno solo per avanzare, e nessun disco lo cambia. Con 2 m servono in tutto almeno 25,2 kW, con 4 m ancora 21,5 kW.",
+        "ship": "Le navi sono lente e hanno bisogno di molta spinta, perciò per loro la grandezza conviene. Il costruttore di motori MAN fa il calcolo per una petroliera di 80 000 tonnellate di portata lorda che naviga a 14,5 nodi: l’elica più grande che ci sta misura 7,2 m e richiede 8820 kW. Con 7,4 m sarebbero 8690 kW. Il limite lo pone lo scafo: l’elica deve restarne distante e rimanere tutta sott’acqua anche a nave vuota."
+      },
+      "model": {
+        "intro": "Il modello sostituisce l’elica con un disco sottile che spinge in modo uniforme tutto ciò che lo attraversa. Quante sono le pale e quanto veloci girano non compare. Perciò il risultato è un limite inferiore per ogni elica libera di quella grandezza.",
+        "thrust": "Sopra: ciò che attraversa il disco in un secondo è densità per superficie per velocità. Sotto: la spinta è questa massa per tutta la velocità che acquista. Metà, v, l’ha già nel disco; l’altra metà si aggiunge dietro.",
+        "power": "La potenza ha due parti. La prima muove il veicolo, la seconda rimane indietro come getto. Un disco più grande riduce solo la seconda.",
+        "numbers": "All’apertura della pagina, con 2 m e 1000 N da fermi, passano 44 kg d’aria al secondo. Nel disco l’aria va a 11,4 m/s, molto dietro a 22,8 m/s. Con 4 m sono 88 kg al secondo, e molto dietro restano 11,4 m/s.",
+        "helicopters": "Per gli elicotteri conta quanto peso grava su ogni metro quadrato del cerchio del rotore. A pieno carico sono 14 kg per il leggero Robinson R22 e 71 kg per il pesante Mil Mi-26. Per stare sospeso, nel modello l’R22 richiede almeno 73 W per chilogrammo, il Mi-26 165 W.",
+        "atlas": "Nel 2013 l’elicottero Atlas volò con la sola forza dei muscoli, con quattro rotori di 20,4 m di diametro ciascuno. Pesava 55 kg, più il pilota. Con 80 kg per lui il modello dà 851 W. La squadra aveva previsto 550 W in media e in volo ne servirono poco più di 700 W. Che possa bastare meno che nel modello si deve al suolo vicino: aiuta il rotore, e questa pagina non ne tiene conto.",
+        "to_helicopter": "Perché a un elicottero serve anche un piccolo rotore dietro:",
+        "to_jetengine": "La stessa idea nell’aereo, con un fan al posto dell’elica:",
+        "to_windturbine": "Una turbina eolica è grande perché prende potenza dal vento invece di dargliene:",
+        "left_out": "Ogni elica reale richiede di più. Le pale hanno resistenza, il getto ruota e alle estremità si perde qualcosa. Pale più grandi pesano di più e hanno più resistenza, perciò per ogni scopo c’è una grandezza migliore. Mancano anche l’aria molto veloce, le bolle di vapore nell’acqua e lo scafo, nella cui scia gira l’elica di una nave."
+      },
+      "computed": {
+        "system": "Sono dati la spinta, la superficie, la marcia e la densità. Le due equazioni per massa e spinta ne formano insieme una di secondo grado in v, e solo una soluzione è positiva.",
+        "solved": "La velocità acquistata fino al disco. Da fermi V è zero e resta solo la radice. Più veloce è la marcia, più piccola diventa v.",
+        "browser": "La pagina calcola con questa formula nel browser. I due estremi della corrente e la velocità nel disco vengono dal modello. Il passaggio intermedio è disegnato: così sale la velocità sull’asse di un tubo uniforme di vortici."
+      },
+      "symbols": {
+        "flow": "massa che attraversa il disco in un secondo",
+        "rho": "densità dell’aria o dell’acqua",
+        "A": "superficie del disco",
+        "V": "velocità di marcia",
+        "v": "velocità acquistata fino al disco",
+        "T": "spinta",
+        "P": "potenza minima"
+      }
+    },
+    "checks": {
+      "cases": {
+        "propeller": {
+          "static": {
+            "title": "80 N da fermi costano almeno 860 W",
+            "setting": "Un’elica di 0,6 m di diametro, 80 N, da ferma, aria al livello del mare",
+            "reads": "La potenza è la spinta per la velocità nel disco.",
+            "why": "Verifica la potenza da fermi con un esempio svolto di un manuale. L’elica misurata lì richiede 1,35 kW, nettamente più di questo minimo."
+          },
+          "flight": {
+            "title": "Un’elica d’aereo a 55 m/s",
+            "setting": "2 m di diametro, 1800 N, 55 m/s, aria di 1,18 kg/m³",
+            "reads": "La potenza è spinta per marcia più spinta per la velocità acquistata nel disco.",
+            "why": "Verifica la potenza in marcia. Dei 106,4 kW, 99 kW muovono l’aereo."
+          },
+          "small": {
+            "title": "Due grandezze: l’elica piccola",
+            "setting": "1,5 m di diametro, 2000 N, 45 m/s, aria di 1,10 kg/m³",
+            "reads": "La potenza è spinta per marcia più spinta per la velocità acquistata nel disco.",
+            "why": "Verifica l’effetto della grandezza, insieme all’esempio seguente."
+          },
+          "large": {
+            "title": "Due grandezze: l’elica grande",
+            "setting": "2,2 m di diametro, il resto come la piccola",
+            "reads": "La potenza è spinta per marcia più spinta per la velocità acquistata nel disco.",
+            "why": "Verifica che l’elica più grande richiede 9,3 kW in meno. Il manuale nomina anche ciò che vi si oppone: la resistenza delle pale, la velocità delle estremità, il peso e la distanza dal suolo."
+          },
+          "boat": {
+            "title": "Quanto sfrutta l’elica di una piccola barca",
+            "setting": "0,3 m di diametro, 1000 N, 4 m/s, acqua di mare",
+            "reads": "La quota che muove la barca dipende solo dalla spinta in rapporto a superficie, densità e quadrato della marcia.",
+            "why": "Verifica la quota utile in acqua con la formula di una dispensa del MIT. I numeri della barca sono nostri."
+          },
+          "fourfold": {
+            "title": "Disco quadruplo, metà potenza",
+            "setting": "4 m di diametro invece di 2 m, 1000 N, da fermi",
+            "reads": "La superficie quadrupla sotto la radice dimezza la potenza.",
+            "why": "Verifica la frase attorno a cui ruota la pagina.",
+            "step": "Da fermi la velocità molto dietro è il doppio di quella nel disco. Ne segue per 2 m una potenza di 11,4 kW. La superficie quadrupla la dimezza a 5,7 kW."
+          }
+        }
+      },
+      "symbols": {
+        "propeller_P": "potenza minima",
+        "propeller_T": "spinta",
+        "propeller_rho": "densità dell’aria o dell’acqua",
+        "propeller_A": "superficie del disco",
+        "propeller_V": "velocità di marcia",
+        "propeller_v": "velocità acquistata fino al disco",
+        "propeller_eta": "quota della potenza che muove il veicolo",
+        "propeller_P4": "potenza minima con disco quadruplo"
+      }
+    }
+  }
+}

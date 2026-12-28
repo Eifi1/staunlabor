@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bullroarer": {
+      "at": {
+        "slat": "A narrow, flat slat hangs on a cord. Whirl it in a circle and soon there is a deep roar, swelling and fading. The bullroarer, as it is called, has no pipe, no string that sounds and no skin.",
+        "you": "Whirl it: on the left the slat goes round, on the right you see it slowed down, end on, in the wind of its own motion. It turns about its own long axis. Change the arm, the width of the slat and the cord, and listen to the tone.",
+        "sacred": "Many ancient cultures used bullroarers in ceremonies. In many Aboriginal communities of Australia it is a sacred instrument that only the initiated may hear. That is why a plain slat goes round here, copied from none of theirs."
+      },
+      "view_scene": "A person whirls the slat in a circle; beside it its cross-section in the wind and the twist of the cord",
+      "view_chart": "The tone over half a minute",
+      "view_trick": "One turn of the slat and the two waves of pressure it makes",
+      "scene": {
+        "along": "looking along the slat",
+        "cord": "cord: {{turns}} turns"
+      },
+      "chart": {
+        "tone": "tone (Hz)",
+        "free": "without the cord’s pull",
+        "time": "time (s)",
+        "caption": "Strong: what has been heard already; faint: what is still to come. At zero the slat reverses its turning. Below about 20 Hz no tone is heard any more."
+      },
+      "trick": {
+        "wind": "wind",
+        "pressure": "pressure in front of the slat",
+        "turn": "one turn of the slat",
+        "caption": "A sketch: broadside on to the wind the slat dams up the air most, edge on hardly at all. The dot always marks the same edge."
+      },
+      "play": {
+        "title": "Whirl the slat",
+        "hint": "The slat starts at rest, the cord twisted 5 turns by hand. Every new setting starts the half minute anew.",
+        "caption": "The arm and the cord run at their true pace. In the circle on the right the slat and its waves are slowed down {{slower}} times; the waves’ spacing is not to scale. The bar shows how far, and which way, the cord is twisted.",
+        "arm_rpm": "Speed of the arm",
+        "arm_rpm_hint": "rounds a minute; the tone was measured from 60 to 96, the loudness from 72 to 120",
+        "width_mm": "Width of the slat",
+        "width_mm_hint": "measured from 40 to 100 mm",
+        "cord_mm": "Thickness of the cord",
+        "cord_mm_hint": "A thicker cord resists twisting more, here with the fourth power of its thickness.",
+        "tone": "Tone without the cord’s pull",
+        "turns": "Slat about its long axis",
+        "air": "Slat through the air",
+        "edge": "Edge compared with the wind",
+        "level": "Level at 4 m",
+        "reach": "Heard up to, in complete silence",
+        "hold": "Turns of the cord the air can hold",
+        "every": "Time from reversal to reversal",
+        "unheard": "below the threshold of hearing at {{metres}} m",
+        "not_yet": "fewer than two reversals in {{seconds}} s",
+        "sound_hint": "the slat’s tone at its true pitch; headphones reproduce such low tones better than a phone",
+        "status": {
+          "ready": "Ready: the cord is twisted by {{twist}} turns and sets the slat going. Without its pull the tone would settle at {{tone}} Hz.",
+          "slow": "After {{t}} s: {{turns}} turns a second, too slow for a tone one can hear. The cord is twisted by {{twist}} turns.",
+          "winding": "After {{t}} s: {{turns}} turns a second, a tone of {{tone}} Hz. The slat is twisting the cord, now by {{twist}} turns.",
+          "unwinding": "After {{t}} s: {{turns}} turns a second, a tone of {{tone}} Hz. The cord is driving the slat; it is still twisted by {{twist}} turns."
+        }
+      },
+      "model": {
+        "intro": "The slat does two things: it goes round the hand, once or twice a second, and as it does so it turns about its long axis, much faster. This second turning makes the tone. The wind of its own motion keeps it going, and a small nudge from the twisted cord is enough to start it.",
+        "turning": "How often the slat turns in a second: more often if the arm goes round faster, less often if the slat is wider. The numbers were measured on aluminium strips on 70 cm of string (Fletcher, Tarnopolsky and Lai, 2002). As the slat has two equal faces, every half turn makes one sound wave: the tone is twice as high.",
+        "numbers": "An arm going round 90 times a minute drags the slat through the air at 7.5 m/s. A slat 60 mm wide then turns 35 times a second and roars at 70 Hz. Its edge runs at 88 % of the speed of the wind. A narrow slat of 40 mm reaches 110 Hz, a wide one of 100 mm 38 Hz.",
+        "torque": "The air’s mean torque: none as long as the slat is at rest, driving as long as it turns more slowly than ω₀, braking above that. So the slat finds its own pace. In this model it does not start by itself; the wooden instrument did so in the experiment, at about 30 rounds of the arm a minute.",
+        "cord": "With every turn the cord is twisted further and pulls back harder. The slat slows down and the tone sinks, until the air can no longer hold out against the cord. Then the cord flings the slat round, and it all begins the other way about.",
+        "held": "The furthest the air can hold the cord twisted. Its torque is greatest when the slat turns half as fast as it would without the cord.",
+        "cord_numbers": "With the values at the start that is 40 turns. The slat’s momentum carries it on, to 63. It reverses every 4.4 s. Shortly afterwards the cord drives it, and for a moment the tone rises to 84 Hz, 20 % above the 70 Hz.",
+        "chosen": "These numbers about the cord rest on values we chose: the stiffness of the cord, the weight of the slat and the number α, which the measurement leaves open. They are set so that the slat reverses after some seconds, as it did in the experiment. The tone without the cord’s pull does not depend on them."
+      },
+      "computed": {
+        "motion": "The equation of motion: on the left the inertia of the slat, on the right the drive of the air and the pull of the cord. It is solved for 30 s in steps of 5 ms (Runge-Kutta, fourth order). Chart, drawing and sound follow this solution.",
+        "reach": "The level at 4 m rises with the speed of the arm; the width does not change it. Measured are 60 dB at 72 and 72 dB at 120 rounds a minute. At twice the distance it is 6 dB less. The tone is heard until it sinks below the threshold of hearing at its pitch (ISO 226).",
+        "paper": "The paper also gives its measurement as two further formulas. They do not fit its own charts: by the first, the slat from the start would come to 37 instead of 70 Hz. In converting to the speed through the air the authors seem to have multiplied by the length of the string instead of dividing by it. That is also why the paper reads out of it that the edge moves at about half the speed of the air; from the measured points it is some 88 % for the slat from the start. We use the formula that runs through the measured points.",
+        "left_out": "Left out: the uneven arm, which makes the roar pulsate in time with the rounds; the Doppler effect, which raises and lowers the tone by 2.2 % for someone in the plane of the circle; the profile of the slat; a cord that grows stiffer as it is twisted; wind, ground and noises on the sound’s way."
+      },
+      "sweet": {
+        "answer": "It is not the wood that sounds but the air. The wind of its motion turns the slat about its long axis like a windmill. Twice in each turn it stands broadside on and pushes the air ahead of it, twice it slices through. That makes two waves of pressure a turn: 35 turns a second give 70 Hz.",
+        "glide": "The rising and falling comes from the cord. It is twisted, slows the slat and in the end flings it back. Wider means lower, but not louder. Faster means louder and higher.",
+        "far": "Is it heard for kilometres? In this model the tone from the start carries about 130 m in complete silence. At 120 rounds a minute it is some 690 m, and with the narrowest slat as well 1.8 km, reckoned beyond what was measured. The reckoning is for a strip 33.5 cm long; wind or rustling leaves shorten the distance.",
+        "aeolian": "A wire in the wind sings too, without turning; there the eddies behind it make the tone:",
+        "flutter": "That a steady wind fans a turning motion further and further can happen to a bridge as well:"
+      },
+      "symbols": {
+        "f": "turns of the slat about its long axis in a second",
+        "F": "rounds of the arm in a second",
+        "W": "width of the slat",
+        "fT": "pitch of the tone",
+        "M": "torque of the air on the slat",
+        "alpha": "number for the effect of the air, here 0.1 (chosen)",
+        "rho": "density of the air, 1.2 kg/m³",
+        "H": "length of the slat, 0.335 m",
+        "omega": "turning of the slat",
+        "omega0": "turning without the cord’s pull, 2π·f",
+        "thetah": "greatest twist of the cord the air can hold",
+        "kappa": "stiffness of the cord against twisting",
+        "I": "moment of inertia of the slat about its long axis",
+        "theta": "twist of the cord",
+        "L4": "sound level at 4 m",
+        "r": "distance up to which the tone is heard",
+        "Lh": "threshold of hearing at this pitch"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bullroarer": {
+          "narrow": {
+            "title": "A narrow strip: 59 turns a second",
+            "setting": "40 mm wide, 96 rounds of the arm a minute.",
+            "reads": "Fletcher, Tarnopolsky and Lai, figure 6: the point lies at about 56.5 turns a second (read off by us).",
+            "why": "Tests the formula on the fastest strip measured. It is a straight line through all twelve points; a single one lies a little off it. Allowed: 5 %."
+          },
+          "wide": {
+            "title": "A wide strip: 11 turns a second",
+            "setting": "100 mm wide, 60 rounds of the arm a minute.",
+            "reads": "The same figure: the point lies at about 11 turns a second (read off by us).",
+            "why": "Tests the slow end, where the term −5 takes away almost a third. Allowed: 5 %, the reading."
+          },
+          "drone": {
+            "title": "The bullroarer: 70 Hz",
+            "setting": "60 mm wide, 90 rounds of the arm a minute.",
+            "reads": "The same paper: a bullroarer from Northern Australia roared at about 70 Hz at about 90 rounds a minute, and turned half as often, 35 times a second.",
+            "why": "Tests the factor of two between turning and tone. The width of that slat is not given; 60 mm is the upper end of what the paper calls typical. Allowed: 5 %."
+          },
+          "softer": {
+            "title": "Whirled more slowly: 60 dB",
+            "setting": "72 rounds of the arm a minute.",
+            "reads": "The same paper: at 4 m, 60 dB at 72 and 72 dB at 120 rounds a minute, each to within about 1 dB.",
+            "why": "Tests how the level grows with the speed; it is fixed at 120 rounds. Allowed: 1 dB."
+          },
+          "held": {
+            "title": "The air against the cord: 40.1 turns",
+            "setting": "The values at the start of the page.",
+            "reads": "The same paper: the air drives with a torque proportional to W³·ω·V and brakes with one proportional to W⁴·ω². Wikipedia: a twisted spring pulls back in proportion to its twist.",
+            "why": "Tests how far the air can hold the cord. Allowed: 10⁻⁹.",
+            "step": "Drive and brake cancel at ω₀; together they are α·ρ·H·W⁴·ω·(ω₀ − ω). That is greatest at ω₀/2. Set equal to κ·θ and divided by 2π, it gives the turns."
+          },
+          "far": {
+            "title": "A tone of 100 Hz: heard up to 448 m",
+            "setting": "48 mm wide, 99 rounds of the arm a minute.",
+            "reads": "Wikipedia: the level falls by 20·lg of the ratio of the distances. ISO 226: at 100 Hz the threshold of hearing is 26.5 dB.",
+            "why": "Tests the reach in still air over an open field. Allowed: 10⁻⁹.",
+            "step": "The level at 4 m is 72 + 54·lg(99/120) = 67.5 dB. That is 41 dB above the threshold, and every 20 dB make the distance ten times as long."
+          }
+        }
+      },
+      "symbols": {
+        "bullroarer_f": "turns of the slat in a second",
+        "bullroarer_F": "rounds of the arm in a second",
+        "bullroarer_W": "width of the slat",
+        "bullroarer_fT": "pitch of the tone",
+        "bullroarer_L4": "sound level at 4 m",
+        "bullroarer_Nh": "turns of the cord the air can hold",
+        "bullroarer_alpha": "number for the effect of the air, 0.1",
+        "bullroarer_rho": "density of the air, 1.2 kg/m³",
+        "bullroarer_H": "length of the slat, 0.335 m",
+        "bullroarer_omega0": "turning without the cord’s pull",
+        "bullroarer_kappa": "stiffness of the cord, 2.5·10⁻⁵ N·m/rad",
+        "bullroarer_r": "distance up to which the tone is heard"
+      }
+    }
+  }
+}

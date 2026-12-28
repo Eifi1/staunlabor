@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "eightrules": {
+      "view_pattern": "Righe di celle nere e bianche, una sotto l’altra, con la colonna centrale segnata",
+      "view_surplus": "Celle nere meno bianche della colonna centrale, accanto alla zona di una moneta lanciata",
+      "at": {
+        "row": "Qui le celle stanno in una riga, nere o bianche. Sotto nasce la riga seguente: ogni nuova cella dipende dalle tre che ha sopra, a sinistra, al centro e a destra. Con tre celle ci sono otto casi, quindi otto piccole regole.",
+        "number": "Per ogni caso Lei decide se la cella sotto diventa nera. Si ottengono così 256 gruppi di otto regole, numerati da 0 a 255. All’inizio c’è una sola cella nera."
+      },
+      "pattern": {
+        "caption": "La riga in alto è l’inizio e ognuna delle altre deriva da quella sopra. Le due frecce indicano la colonna centrale, colorata. Se la prima riga è sorteggiata, l’immagine mostra solo il centro delle righe, tranne con 128 righe."
+      },
+      "surplus": {
+        "column": "colonna centrale: nere meno bianche",
+        "coin": "zona in cui di solito resta una moneta",
+        "axis": "celle della colonna centrale, dall’alto",
+        "caption": "La colonna centrale continua sotto l’immagine, qui fino alla cella 1000. Per la moneta, testa conta come nero e croce come bianco. In ogni singolo punto sta nella zona colorata in circa 95 prove su 100. Ciò che supera 100 o scende sotto −100 è tagliato."
+      },
+      "rules": {
+        "title": "Le otto regole",
+        "case": "Sopra: {{left}}, {{here}}, {{right}}. Sotto: {{below}}.",
+        "black": "nera",
+        "white": "bianca"
+      },
+      "play": {
+        "title": "Impostare le otto regole",
+        "hint": "Prema una regola e la sua risposta si inverte. Quali numeri sembrano caso?",
+        "again": "Sorteggiare una nuova prima riga",
+        "known": "Numeri noti",
+        "start": "Prima riga",
+        "start_one": "Una cella nera",
+        "start_lot": "Sorteggiata",
+        "rule": "Numero",
+        "rule_hint": "Le cifre sotto le risposte nere, sommate, danno il numero.",
+        "rows": "Righe nell’immagine",
+        "rows_hint": "Cambia solo quanto si vede del disegno.",
+        "last_tile": "Celle nere nell’ultima riga dell’immagine",
+        "all_tile": "Celle nere in tutta l’immagine",
+        "middle_tile": "Nere tra le prime {{cells}} celle della colonna centrale",
+        "status": {
+          "so": "Numero {{rule}}: nella colonna centrale sono nere {{black}} celle su {{cells}}.",
+          "still": "Nella metà inferiore non cambia più colore.",
+          "repeats": "Nella metà inferiore si ripete ogni {{steps}} righe.",
+          "never": "Non vi si trova alcuna ripetizione, benché nulla sia sorteggiato.",
+          "never_lot": "Non vi si trova alcuna ripetizione. Qui però è già sorteggiata la prima riga."
+        }
+      },
+      "sweet": {
+        "answer": "Vero caso non ne creano: le stesse otto regole e la stessa prima riga danno sempre la stessa immagine. Ma la colonna centrale della numero 30 si distingue a stento dal caso. Da una sola cella nera vi diventano nere 481 delle prime 1000 celle, e questa pagina non vi trova alcuna ripetizione. Sul bordo sinistro, invece, il disegno resta a strisce regolari.",
+        "tests": "Stephen Wolfram, a cui si devono i numeri, ha contato oltre. Nel primo miliardo di celle della colonna centrale ce ne sono {{black}} nere, e lì non si ripete. Il suo programma Mathematica un tempo ricavava numeri casuali dalla numero 30. Moshe Sipper e Marco Tomassini hanno preso tutte le colonne insieme. Così la numero 30 è andata male in uno dei loro test.",
+        "open": "Di dimostrato c’è poco. Nessuno sa se la colonna centrale prima o poi si ripeta, né se alla lunga i due colori compaiano con la stessa frequenza. Nel 2019 Wolfram ha offerto in tutto {{prize}} dollari per tre domande di questo tipo. Riferisce anche ciò che Erica Jen ha mostrato nel 1986: due colonne non possono finire entrambe per ripetersi.",
+        "few": "La maggior parte dei numeri è tranquilla. Partendo da una cella nera, questa pagina non trova ripetizioni nella colonna centrale solo per 13 dei 256 numeri. In cinque di questi la colonna è quasi tutta di un colore. Ne restano otto: il 30 e il 45, poi entrambi allo specchio, con i colori scambiati e con tutte e due le cose. Essere nera per metà non basta. Con il numero 50 la colonna centrale cambia colore a ogni riga.",
+        "shell": "La conchiglia del cono Conus textile porta un disegno che somiglia alla numero 30. Questo non dimostra che l’animale la colori secondo regole simili."
+      },
+      "model": {
+        "intro": "Tutte le celle di una riga cambiano insieme, e ognuna vede solo sé stessa e le sue due vicine. Stephen Wolfram ha descritto e numerato questi gruppi di regole nel 1983. Si chiamano automi cellulari elementari.",
+        "number": "Ognuno degli otto casi ha un indice da 0 a 7. Se la sua risposta è nera, conta 2 elevato a quell’indice. Il totale è il numero. Per il numero 30 è 16 + 8 + 4 + 2.",
+        "thirty": "La numero 30 in una frase: la nuova cella è nera se lo è quella di sinistra oppure almeno una delle altre due, ma non entrambe le cose insieme.",
+        "ninety": "La numero 90 tralascia il centro: la cella diventa nera se esattamente una delle sue due vicine è nera. Ne nasce il merletto. Quante celle nere ci sono nella riga n lo dice n in binario: 2 elevato al numero dei suoi uno. La riga iniziale è la riga 0.",
+        "others": "Da una cella nera la numero 110 cresce solo verso sinistra. Nel 2004 Matthew Cook ha pubblicato la dimostrazione che può calcolare tutto ciò che calcola un computer, se la prima riga è preparata a questo scopo. La numero 184 è un traffico semplice. Per questa sorteggi la prima riga: le celle nere sono automobili, e ognuna avanza a destra se c’è posto.",
+        "left_out": "Il modello ha solo due colori, due vicine e una riga. Con di più esistono molti altri gruppi di regole.",
+        "conway_link": "Regole per un intero piano, con otto vicine invece di due:",
+        "jam_link": "Il traffico della numero 184, con più velocità e conducenti che si attardano:",
+        "runs_link": "Da che cosa si riconoscono i veri lanci di una moneta:"
+      },
+      "computed": {
+        "starts": "Con una cella nera all’inizio la riga è senza fine. Il calcolo è largo quanto il disegno può essere cresciuto, e tutto ciò che sta fuori ha un solo colore. Una riga sorteggiata ha 255 celle, ognuna nera o bianca con uguale probabilità. È un anello: dopo l’ultima cella torna la prima. Non si arrotonda da nessuna parte.",
+        "coin": "È la zona colorata della seconda immagine. Dopo n lanci l’eccesso di teste sulle croci resta sotto il doppio della radice di n in circa 95 prove su 100. Con 1000 lanci sono 63. Restarci dentro non dimostra il caso. Solo ciò che ne esce di molto si tradisce.",
+        "repeats": "La pagina cerca una ripetizione nelle celle da 501 a 1000 della colonna centrale, e trova tutte quelle che tornano entro 300 righe. Una più lunga o più tarda non la noterebbe.",
+        "sources": "Fonti: Wikipedia, «Elementary cellular automaton», «Rule 30», «Rule 90», «Rule 110» e «Rule 184»; Stephen Wolfram, «Announcing the Rule 30 Prizes» (2019). La zona della moneta è l’approssimazione consueta."
+      },
+      "symbols": {
+        "N": "numero del gruppo di regole, da 0 a 255",
+        "k": "indice del caso, da 0 a 7",
+        "s": "risposta nel caso k: 1 per nero, 0 per bianco",
+        "lmr": "celle sopra, a sinistra, al centro e a destra: 1 per nero, 0 per bianco",
+        "below": "nuova cella sotto",
+        "xor": "l’uno o l’altro, non entrambi",
+        "or": "l’uno, l’altro o entrambi",
+        "B": "celle nere nella riga n con la numero 90",
+        "n": "riga; l’inizio è 0",
+        "e": "quanti uno ha n in binario",
+        "U": "teste meno croci dopo n lanci",
+        "tosses": "numero di lanci"
+      }
+    },
+    "checks": {
+      "cases": {
+        "eightrules": {
+          "thousand": {
+            "title": "481 su 1000",
+            "setting": "Numero 30, una cella nera all’inizio.",
+            "reads": "Tra le prime 1000 celle della colonna centrale 481 sono nere.",
+            "why": "Verifica la colonna centrale con il conteggio di Wolfram. Un solo errore in 1000 righe si propagherebbe."
+          },
+          "ten_thousand": {
+            "title": "5032 su 10 000",
+            "setting": "Numero 30, dieci volte più lontano che sulla pagina.",
+            "reads": "Tra le prime 10 000 celle della colonna centrale 5032 sono nere.",
+            "why": "Verifica lo stesso su un tratto molto più lungo, dove si vedrebbe un errore raro."
+          },
+          "grown": {
+            "title": "19 celle nere nella riga 17",
+            "setting": "Numero 30, 18 righe nell’immagine.",
+            "reads": "Nella riga 17 ci sono 19 celle nere.",
+            "why": "Verifica una riga intera, non solo il centro. La riga iniziale conta come riga 0."
+          },
+          "powers": {
+            "title": "Merletto: 64 nella riga 63",
+            "setting": "Numero 90, 64 righe nell’immagine.",
+            "reads": "63 ha sei uno in binario. 2 elevato a 6 fa 64.",
+            "why": "Verifica la regola degli uno dove è nera una cella su due."
+          },
+          "universal": {
+            "title": "La numero 110 letta come cifra",
+            "setting": "Numero 110, 10 righe nell’immagine.",
+            "reads": "La riga 9, con nero come 1 e bianco come 0, è 396 800 in binario.",
+            "why": "Verifica ogni cella di una riga al suo posto, non solo quante sono."
+          },
+          "lace": {
+            "title": "Merletto: 729 in tutta l’immagine",
+            "setting": "Numero 90, 64 righe nell’immagine.",
+            "reads": "La somma di tutte le righe da 0 a 63 è 3 elevato a 6, cioè 729.",
+            "why": "Verifica tutte le 64 righe in una volta.",
+            "step": "Le righe da 0 a 63 sono tutti i numeri binari di sei cifre. Uno 0 lascia la quantità com’è, un 1 la raddoppia. Ogni cifra porta quindi 1 + 2 = 3, e sei cifre danno 3 elevato a 6 = 729."
+          }
+        }
+      },
+      "symbols": {
+        "eightrules_B": "celle nere nella riga n",
+        "eightrules_n": "riga; l’inizio è 0",
+        "eightrules_M": "nere tra le prime c celle della colonna centrale",
+        "eightrules_c": "numero di celle, dall’alto",
+        "eightrules_Z": "riga n letta come numero binario"
+      }
+    }
+  }
+}

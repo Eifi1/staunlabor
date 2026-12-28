@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "potlid": {
+      "at": {
+        "kitchen": "Zwei gleiche Töpfe mit gleich viel Wasser stehen auf zwei gleichen Herdplatten. Auf dem einen liegt ein Deckel. Beide Platten heizen das Wasser auf und halten es dann warm, wie beim Garziehen kurz unter dem Siedepunkt.",
+        "page": "Unter jedem Topf steht, wie viel Wärme die Platte gerade hineingibt, wie viel es bisher war und wie viel Wasser verdampft ist. Eine Uhr läuft neunzig Minuten."
+      },
+      "view_pots": "Zwei gleiche Töpfe im Schnitt auf glühenden Platten, der linke offen mit aufsteigendem Dampf, der rechte mit Deckel",
+      "view_hob": "Diagramm: Wärme von jeder Platte über neunzig Minuten; beide heizen gleich stark, danach braucht der offene Topf viel mehr als der bedeckte",
+      "view_keep": "Diagramm: nötige Wärme von 40 bis 98 °C; ohne Deckel steigt sie immer steiler, fast nur wegen des Dampfs, mit Deckel bleibt sie klein",
+      "play": {
+        "title": "Zwei Töpfe, ein Deckel",
+        "hint": "Lassen Sie die Zeit laufen und achten Sie darauf, was die Platten noch geben, wenn das Wasser warm genug ist. Stellen Sie danach eine tiefere Temperatur ein.",
+        "minutes": "Zeit",
+        "hold_c": "Wasser halten auf",
+        "hold_c_hint": "Bis 98 °C: Sobald Wasser sprudelnd kocht, gilt diese Rechnung nicht mehr.",
+        "heat_w": "Grösste Heizleistung",
+        "heat_w_hint": "Gemeint ist, was im Topf ankommt. Der Herd nimmt mehr Strom auf.",
+        "diameter_cm": "Durchmesser der Töpfe",
+        "height_cm": "Höhe der Töpfe",
+        "fill_pct": "Füllung",
+        "caption": "Oben die Temperatur des Wassers, unten fett die Wärme, die die Platte gerade gibt. Töpfe und Wasserstand sind massstäblich. Dampf und Glut zeigen nur, ob es viel oder wenig ist.",
+        "chart_caption": "Wärme von der Platte in W. Die Fläche unter jeder Linie ist die Wärme, die der Topf insgesamt bekommen hat. Der senkrechte Strich ist die Uhr.",
+        "status": {
+          "start": "In beiden Töpfen ist gleich viel Wasser von 20 °C. Wie viel weniger Wärme braucht der Topf mit Deckel, um {{hold}} °C zu halten?",
+          "heating": "Nach {{time}} min: Ohne Deckel {{open}} °C, mit Deckel {{covered}} °C. Beide Platten geben noch alles.",
+          "lid": "Nach {{time}} min: Ohne Deckel {{open}} °C, mit Deckel {{covered}} °C. Unter dem Topf mit Deckel genügen nun {{keeps}} W, die andere Platte gibt noch alles.",
+          "both": "Nach {{time}} min: Beide Töpfe halten {{hold}} °C. Mit Deckel braucht es dafür {{keeps}} W, ohne Deckel {{needs}} W, also {{times}}-mal so viel.",
+          "weak": "Nach {{time}} min: Ohne Deckel {{open}} °C, mit Deckel {{covered}} °C. Der offene Topf erreicht {{hold}} °C nie: Dort würde er {{needs}} W verlieren, mehr, als die Platte gibt."
+        },
+        "tiles": {
+          "vapour": "Offen: mit dem Dampf",
+          "surface": "Offen: von der Wasserfläche",
+          "lid": "Bedeckt: über den Deckel",
+          "wall": "Beide: über die Wand",
+          "litres": "Wasser je Topf",
+          "saved": "Bisher gespart"
+        }
+      },
+      "scene": {
+        "open": "ohne Deckel",
+        "covered": "mit Deckel",
+        "used": "bisher {{n}} Wh",
+        "lost": "{{n}} g verdampft"
+      },
+      "chart": {
+        "axis_time": "Zeit in Minuten",
+        "axis_water": "Temperatur des Wassers in °C",
+        "vapour": "davon mit dem Dampf"
+      },
+      "model": {
+        "intro": "Ein Topf, der seine Temperatur hält, verliert jede Sekunde so viel Wärme, wie die Platte ihm gibt. Die Heizleistung zum Warmhalten ist also nichts anderes als die Summe der Verluste.",
+        "balance": "Wärme verlässt den Topf auf drei Wegen: mit dem Dampf, von oben an die Luft und als Strahlung, und durch die Wand.",
+        "shares": "Im Topf vom Anfang sind das bei 90 °C ohne Deckel 308 W mit dem Dampf, 39 W von der Wasserfläche und 38 W über die Wand. Jedes Kilogramm Wasser, das verdunstet, nimmt 2.28 MJ mit; im offenen Topf ist es in einer Stunde fast ein halbes.",
+        "vapour": "Wasser verdunstet umso rascher, je mehr Dampf die Luft direkt über der Oberfläche enthält, verglichen mit der Luft im Raum.",
+        "steep": "Diese Dampfmenge steigt steil mit der Temperatur: Der Dampfdruck beträgt bei 40 °C 7.4 kPa, bei 90 °C 70 kPa. Feuchte, warme Luft ist zudem leichter und steigt schneller auf. Darum trägt der Dampf bei 90 °C 16-mal so viel Wärme fort wie bei 40 °C.",
+        "lid": "Der Deckel hält den Dampf zurück. Er kondensiert an ihm, gibt seine Wärme dort ab und tropft zurück. Verloren geht fast nur noch, was der warme Deckel und die Wand an den Raum abgeben. Mit dem wenigen Dampf, der doch entweicht, sind es 59 W.",
+        "heating": "Beim Aufheizen hilft der Deckel wenig. Das Wasser ist lange noch zu kühl, um viel zu verdunsten, und die Platte gibt viel mehr, als verloren geht: 11.3 statt 12.3 Minuten."
+      },
+      "computed": {
+        "intro": "Die Verluste hängen nur von der Temperatur des Wassers und der Form des Topfs ab. Für das Verdunsten gibt es eine Formel, die Bower und Saylor an Becken mit warmem Wasser in ruhiger Luft gemessen haben:",
+        "sherwood": "So schnell trägt die aufsteigende Luft den Dampf fort. Gemessen wurde an Wasser von höchstens etwa 43 °C; hier wird die Formel bis 98 °C weitergeführt.",
+        "rayleigh": "Die Rayleigh-Zahl sagt, wie stark der Auftrieb der feuchten, warmen Luft gegen ihre Zähigkeit ist.",
+        "others": "Dieselbe Luft nimmt auch Wärme mit; dafür dient dieselbe Formel, ebenso über dem Deckel, dort ohne Dampf. An der Wand gilt die Formel von Churchill und Chu für eine senkrechte Platte. Wasser strahlt mit dem Emissionsgrad 0.95, polierter Stahl mit 0.075.",
+        "warming": "Was die Platte mehr gibt, als verloren geht, wärmt das Wasser. Gerechnet wird in Schritten von 30 s. Ist das Wasser warm genug, gibt die Platte nur noch die Verluste.",
+        "measured": "Olamide Opadokun hat das 2019 an der Iowa State University gemessen. Ihr Herd brauchte für einen Topf von 28 cm bei 90 °C ohne Deckel 865 W, mit Deckel 217 W, seine kleinste Stufe: viermal so viel. Mit den 83 % Wirkungsgrad, die sie annimmt, kamen davon 718 und 180 W im Topf an. Das Modell gibt 773 und 141 W, also 5.5-mal so viel. Ältere Messungen, die sie zitiert, reichen vom 2- bis zum 6.75-Fachen.",
+        "assumed": "Angenommen sind ein Raum von 20 °C mit 50 % Luftfeuchtigkeit, Wasser von 20 °C, ein Deckel so warm wie das Wasser und dass er ein Hundertstel des Dampfs entweichen lässt. In Opadokuns Versuchen war es im Mittel rund ein Hundertstel oder weniger.",
+        "left_out": "Nicht gerechnet: das Sieden, ein gekippter Deckel, Zugluft und Dunstabzug, Essen und Salz im Wasser, die Wärme, die der Topf selbst aufnimmt, und was der Herd daneben verliert. Ebenso wenig: dass der Dampf nahe am Sieden sich selbst mitreisst, was den Verlust deutlich erhöhen würde; dass die Oberfläche etwas kühler ist als das Wasser und der Topfrand sie abschirmt, was ihn senkt. Am unsichersten sind darum die Werte bei 98 °C."
+      },
+      "sweet": {
+        "answer": "Im Modell spart der Deckel bei 90 °C im Topf vom Anfang 85 % der Wärme zum Warmhalten: 59 statt 386 W. Gemessen hat Olamide Opadokun an einem grösseren Topf 75 %; ältere Messungen, die sie zitiert, ergaben bei 90 °C 85 %. Weil auch das Aufheizen Wärme braucht, ist es nach einer Stunde insgesamt die Hälfte: 283 statt 563 Wh. Je heisser das Wasser, desto mehr bringt er im Modell: Bei 40 °C braucht der offene Topf das 3-Fache, bei 98 °C das 7.7-Fache.",
+        "caption": "Wärme in W, die Ihr Topf bei jeder Temperatur zum Warmhalten braucht. Die Fläche ist der Anteil des Dampfs am offenen Topf, der senkrechte Strich Ihre Temperatur.",
+        "boil": "Der Deckel spart aber nur, wenn man die Platte zurückdreht. Kocht das Wasser sprudelnd, geht alles, was die Platte zu viel gibt, als Dampf weg, mit oder ohne Deckel. In einer Messreihe von 1979 machte er bei 100 °C fast keinen Unterschied mehr.",
+        "quick": "Auch das Aufheizen beschleunigt er kaum: In Opadokuns Versuchen wurde es um 3.6 bis 11.7 % kürzer, im Modell um 8 %.",
+        "link_pressure": "Was geschieht, wenn der Deckel den Dampf ganz einschliesst, zeigt",
+        "link_tower": "Wo Verdunstung erwünscht ist, weil sie kühlt:"
+      },
+      "symbols": {
+        "P": "Wärme, die die Platte je Sekunde in den Topf gibt",
+        "PhiV": "Verlust mit dem Dampf",
+        "PhiO": "Verlust von oben: Wasserfläche oder Deckel",
+        "PhiW": "Verlust über die Wand",
+        "L": "Wärme, die ein Kilogramm verdunstendes Wasser mitnimmt",
+        "A": "Wasserfläche",
+        "beta": "Geschwindigkeit, mit der der Dampf fortgetragen wird",
+        "rhoS": "Dampf in der Luft direkt über dem Wasser",
+        "rhoR": "Dampf in der Raumluft",
+        "D": "Diffusionskoeffizient von Dampf in Luft",
+        "d": "Durchmesser des Topfs",
+        "Sc": "Schmidt-Zahl, 0.60",
+        "Ra": "Rayleigh-Zahl",
+        "g": "Fallbeschleunigung",
+        "dRho": "Dichteunterschied zwischen Raumluft und feuchter Luft am Wasser",
+        "rho": "Mittlere Dichte der beiden",
+        "nu": "Kinematische Zähigkeit der Luft",
+        "a": "Temperaturleitfähigkeit der Luft",
+        "m": "Masse des Wassers",
+        "c": "Wärme je Kilogramm Wasser und Grad, 4184",
+        "T": "Temperatur des Wassers",
+        "t": "Zeit",
+        "Phi": "Alle Verluste bei dieser Temperatur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "potlid": {
+          "heat_open": {
+            "title": "2.8 Liter ohne Deckel: 1189 s bis 90 °C",
+            "setting": "Topf von 20 cm, 2.79 Liter, 800 W im Topf.",
+            "reads": "Die Zeit, bis der offene Topf 90 °C erreicht.",
+            "why": "Prüft das Aufheizen gegen eine Messung. Der Herd nahm 966 W auf; 83 % davon sind 802 W. Das Modell braucht 1228 s, erlaubt sind 4 %."
+          },
+          "heat_lid": {
+            "title": "2.8 Liter mit Deckel: 1050 s bis 90 °C",
+            "setting": "Derselbe Topf mit Deckel, 800 W im Topf.",
+            "reads": "Die Zeit, bis der bedeckte Topf 90 °C erreicht.",
+            "why": "Prüft, ob der Deckel so viel Zeit spart wie gemessen. Das Modell braucht 1056 s, erlaubt sind 3 %."
+          },
+          "keep_open": {
+            "title": "90 °C halten ohne Deckel: 718 W",
+            "setting": "Topf von 28 cm, halb voll, 90 °C, nach 83 Minuten.",
+            "reads": "Die Wärme, die der offene Topf gerade braucht.",
+            "why": "Prüft die Summe der Verluste. Der Herd hat nur wenige Stufen und sein Wirkungsgrad ist angenommen, darum sind 10 % erlaubt.",
+            "step": "Der Herd nahm 865 W auf. 0.83 · 865 W = 718 W."
+          },
+          "keep_lid": {
+            "title": "90 °C halten mit Deckel: 180 W",
+            "setting": "Derselbe Topf mit Deckel.",
+            "reads": "Die Wärme, die der bedeckte Topf gerade braucht.",
+            "why": "Prüft die Verluste ohne Dampf. Der Herd lief auf der kleinsten Stufe, und das Wasser wurde noch bis zu 1 °C wärmer; nötig war also eher weniger. Erlaubt sind 25 %.",
+            "step": "Der Herd nahm 217 W auf. 0.83 · 217 W = 180 W."
+          },
+          "lost": {
+            "title": "Verdunstetes Wasser: 897 g",
+            "setting": "Topf von 28 cm, halb voll, Aufheizen und 45 Minuten bei 90 °C.",
+            "reads": "Das Wasser, das der offene Topf verloren hat.",
+            "why": "Prüft das Verdunsten. Die Arbeit sagt nicht, ob der Verlust beim Aufheizen mitzählt; hier zählt er mit. Ohne ihn läge das Modell 21 % zu tief. Erlaubt sind 5 %."
+          },
+          "vapour": {
+            "title": "Der Dampf bei 90 °C: 311 W",
+            "setting": "Topf von 20 cm, Wasser von 90 °C.",
+            "reads": "Der Verlust mit dem Dampf.",
+            "why": "Prüft die Formel für das Verdunsten mit Werten aus Tabellen statt aus Gleichungen. Erlaubt sind 2 %.",
+            "step": "Tabelle: 0.4235 kg/m³ Dampf bei 90 °C, 0.0087 im Raum. Ra = 7.8 · 10⁷, β = 0.0105 m/s, Fläche 0.0314 m², 2.283 MJ/kg."
+          }
+        }
+      },
+      "symbols": {
+        "potlid_P": "Wärme, die die Platte je Sekunde in den Topf gibt",
+        "potlid_PhiV": "Verlust mit dem Dampf",
+        "potlid_L": "Wärme, die ein Kilogramm verdunstendes Wasser mitnimmt",
+        "potlid_m": "Masse des Wassers",
+        "potlid_c": "Wärme je Kilogramm Wasser und Grad, 4184",
+        "potlid_T": "Temperatur des Wassers",
+        "potlid_t": "Zeit",
+        "potlid_Phi": "Alle Verluste bei dieser Temperatur",
+        "potlid_PhiO": "Verlust von oben: Wasserfläche oder Deckel",
+        "potlid_PhiW": "Verlust über die Wand",
+        "potlid_mV": "Verdunstetes Wasser",
+        "potlid_A": "Wasserfläche",
+        "potlid_beta": "Geschwindigkeit, mit der der Dampf fortgetragen wird",
+        "potlid_rhoS": "Dampf in der Luft direkt über dem Wasser",
+        "potlid_rhoR": "Dampf in der Raumluft"
+      }
+    }
+  }
+}

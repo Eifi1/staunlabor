@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "password": {
+      "at": {
+        "blocks": "Hay tres contraseñas, una debajo de otra, cortadas en sus piezas: palabras sorteadas, caracteres sorteados y lo que mucha gente elige por su cuenta. Cuanto más ancho es un bloque, más trabajo da a quien tiene que adivinar.",
+        "thief": "Añada una palabra o un carácter y lea a la derecha cuánto tarda el ladrón. También puede ajustar a qué velocidad prueba.",
+        "private": "Esta página no pide ninguna contraseña y no envía nada. Las que se muestran también son solo ejemplos fijos."
+      },
+      "view": "Tres contraseñas como filas de bloques y, debajo, hasta dónde llega un ladrón en un segundo, un día y un año",
+      "rows": {
+        "words": "Palabras sorteadas",
+        "characters": "Caracteres sorteados",
+        "habit": "La costumbre"
+      },
+      "examples": {
+        "words": "peine niebla taza pájaro carta prado barco cebra",
+        "habit": "Verano"
+      },
+      "marks": {
+        "million": "1 millón de años",
+        "universe": "Edad del universo"
+      },
+      "time": {
+        "under": "menos de 1 segundo",
+        "millions": "{{number}} millones de años",
+        "billions": "{{number}} mil millones de años",
+        "years": "{{number}} años"
+      },
+      "status": {
+        "times": "De media se tarda, con las palabras, {{words}}; con los caracteres, {{characters}}.",
+        "words": "Las palabras dan {{ratio}} veces el trabajo de los caracteres.",
+        "characters": "Los caracteres dan {{ratio}} veces el trabajo de las palabras.",
+        "even": "Ambos dan prácticamente el mismo trabajo."
+      },
+      "play": {
+        "title": "Deje que el ladrón adivine",
+        "hint": "Primero quite una palabra y luego añada una. Después pase al método lento, bcrypt.",
+        "more": "Una palabra más",
+        "caption": "Cada bloque es una pieza de la contraseña. La franja estrecha de la costumbre indica mayúscula o minúscula al principio. A trazos: hasta dónde llega de media el ladrón en ese tiempo.",
+        "words": "Número de palabras",
+        "words_hint": "Cada palabra se sortea de una lista de 7776, por ejemplo con cinco dados.",
+        "length": "Número de caracteres",
+        "kind": "Caracteres sorteados entre",
+        "digits": "Cifras en la costumbre",
+        "digits_hint": "La costumbre: una palabra, con mayúscula o minúscula al principio, después cifras y al final un signo especial.",
+        "rate": "Intentos por segundo",
+        "rate_hint": "La velocidad a la que el ladrón prueba contraseñas con una lista robada. Los botones ponen valores medidos en una tarjeta gráfica de 2022, para bcrypt con 32 rondas.",
+        "method": "Una tarjeta gráfica contra"
+      },
+      "kinds": {
+        "digits": "cifras (10)",
+        "lower": "minúsculas (26)",
+        "lower_digits": "minúsculas y cifras (36)",
+        "letters_digits": "letras y cifras (62)",
+        "all": "todo el teclado inglés (94)"
+      },
+      "methods": {
+        "bcrypt": "bcrypt",
+        "sha256": "SHA-256",
+        "md5": "MD5"
+      },
+      "tiles": {
+        "words": "Palabras",
+        "characters": "Caracteres",
+        "habit": "Costumbre"
+      },
+      "pieces": {
+        "view": "Seis barras: por cuánto multiplica una pieza más el trabajo del ladrón",
+        "capital": "Mayúscula o minúscula al principio",
+        "digit": "Una cifra",
+        "letter": "Una minúscula",
+        "sign": "Un signo especial",
+        "character": "Cualquiera de los 94 caracteres",
+        "word": "Una palabra de la lista",
+        "caption": "Por cuánto multiplica el trabajo una pieza sorteada. A igual longitud de barra, igual multiplicación."
+      },
+      "model": {
+        "intro": "Un ladrón que tiene que adivinar prueba todas las posibilidades. Suponemos que conoce la receta: sabe que son cinco palabras y tiene la lista. Solo desconoce el sorteo. Entonces lo único que cuenta es cuántas contraseñas puede dar la receta.",
+        "count": "Cada pieza se sortea entre el mismo número de posibilidades, así que cada pieza multiplica. Ocho caracteres de 94 dan 6000 billones de contraseñas; cinco palabras de 7776 dan 28 trillones.",
+        "bits": "Esos números son incómodos. Por eso se cuenta cuántas veces se duplica el trabajo, y a eso se le llama bits. Una palabra aporta 12,9 bits; un carácter de 94 aporta 6,6. Así de anchos están dibujados los bloques.",
+        "time_intro": "Cuánto dura depende del ladrón. Tiene una lista robada en la que, en vez de las contraseñas, están sus huellas digitales, y compara con ella cada intento.",
+        "time": "De media acierta tras la mitad de todas las posibilidades. Con el método SHA-256 y una tarjeta gráfica son 1,6 días para ocho caracteres de 94 y 20 años para cinco palabras.",
+        "habit_intro": "¿Y si uno mismo se inventa la contraseña? Muchos toman una palabra, quizá la escriben con mayúscula y añaden una cifra y un signo especial. El ladrón también conoce esa costumbre.",
+        "habit": "Una palabra de 7776, con mayúscula o minúscula, las cifras y uno de 32 signos especiales: con una cifra, 5 millones de posibilidades o 22,2 bits. Parece tan larga como ocho caracteres sorteados y en este modelo, contra SHA-256, se adivina en menos de un segundo."
+      },
+      "computed": {
+        "intro": "Aquí no se simula nada, solo se cuenta y se divide. Los tiempos valen de media; el ladrón también puede tener suerte antes.",
+        "rates": "Las tres velocidades las midió en 2022 el especialista en seguridad Sam Croley con una tarjeta gráfica RTX 4090: 164 mil millones de intentos por segundo contra MD5, 22 mil millones contra SHA-256, pero solo 184 000 contra bcrypt. Este método es lento a propósito: trabaja en muchas rondas, se midió con 32 y con más tarda más en la misma medida. Con 32 rondas, los mismos ocho caracteres aguantarían 525 años en vez de 1,6 días. Con más tarjetas o más nuevas va más rápido en la misma medida.",
+        "hashing": "Qué es una huella digital de este tipo lo muestra:",
+        "people": "Que en la costumbre todas las palabras sean igual de probables es una suposición nuestra, y la favorece. La gente real tiene preferidas, y el ladrón empieza por ellas. En 2012 Joseph Bonneau analizó casi 70 millones de contraseñas reales sin verlas. Frente a un ladrón así, estima que valen solo unos 20 bits.",
+        "login": "Quien prueba en la propia página de acceso no llega tan lejos. El instituto de normas estadounidense NIST permite allí como máximo 100 intentos fallidos seguidos. Así se acertaría la costumbre con una cifra en uno de cada 50 000 casos, si de verdad todas las palabras fueran igual de probables.",
+        "left_out": "Se deja fuera todo aquello contra lo que la longitud no ayuda: a quien escribe su contraseña en una página falsa no le sirven ni ocho palabras. Lo mismo vale si se usa en dos sitios y uno de ellos la pierde en texto legible. NIST escribe además que reglas como «al menos una cifra y un signo especial» aportan menos de lo que se creía."
+      },
+      "sweet": {
+        "answer": "Una contraseña no es fuerte por parecer complicada. Es fuerte si se ha sorteado entre muchísimas igual de probables. Entonces el ladrón puede conocer la receta e incluso la lista de palabras.",
+        "pieces": "Cada pieza sorteada multiplica el trabajo. Un signo especial al final lo hace 32 veces mayor; una palabra, 7776 veces.",
+        "longer": "Por eso la longitud gana a la variedad: doce minúsculas sorteadas dan 16 veces el trabajo de ocho de los 94 caracteres. Y dos palabras valen exactamente lo mismo que cinco caracteres entre minúsculas y cifras. Cuatro palabras aún no bastan del todo contra ocho caracteres de 94; cinco dan 4664 veces su trabajo.",
+        "lot": "Esto solo vale si de verdad decide el sorteo. Un verso de una canción también tiene cinco palabras, pero hay muchas menos canciones que sorteos.",
+        "entropy": "Cómo se mide cuánto hay en un mensaje lo muestra:",
+        "lock": "Y cómo es probar una cerradura entera:"
+      },
+      "symbols": {
+        "Z": "el número de contraseñas que puede dar la receta",
+        "N": "entre cuántas posibilidades se sortea una pieza: 94 caracteres o 7776 palabras",
+        "L": "el número de piezas",
+        "H": "la fuerza: cuántas veces se duplica el trabajo",
+        "t": "cuánto tarda de media el ladrón",
+        "v": "los intentos por segundo",
+        "d": "el número de cifras en la costumbre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "password": {
+          "letters": {
+            "title": "Diez minúsculas: 47,0 bits",
+            "setting": "Diez caracteres sorteados entre 26 minúsculas.",
+            "reads": "La fuerza de los caracteres sorteados.",
+            "why": "Comprueba si son correctos los bits con los que calcula esta página. La fuente da un decimal."
+          },
+          "five_words": {
+            "title": "Cinco palabras: 64,6 bits",
+            "setting": "Cinco palabras sorteadas entre 7776.",
+            "reads": "La fuerza de las palabras sorteadas.",
+            "why": "Comprueba el valor que da el propio inventor del método de los dados Diceware."
+          },
+          "alphanumeric": {
+            "title": "Ocho letras y cifras: 252 días",
+            "setting": "Ocho caracteres de 62, diez millones de intentos por segundo.",
+            "reads": "Cuánto se tarda en probarlos todos: el doble del tiempo medio.",
+            "why": "Comprueba el paso de las posibilidades al tiempo con un cálculo de 2012, que da días enteros."
+          },
+          "habit": {
+            "title": "La costumbre: unos 20 bits",
+            "setting": "La costumbre con una cifra.",
+            "reads": "La fuerza de la costumbre.",
+            "why": "Compara la costumbre que suponemos con una estimación a partir de casi 70 millones de contraseñas reales. Da 22,2 bits, así que es más bien demasiado favorable."
+          },
+          "four_words": {
+            "title": "Cuatro palabras contra ocho caracteres: 0,6",
+            "setting": "Cuatro palabras de 7776, ocho caracteres de 94.",
+            "reads": "Cuánto trabajo dan las palabras, comparado con los caracteres.",
+            "why": "Comprueba por qué el título dice cinco palabras y no cuatro. La fuente las llama más o menos iguales; el cálculo da a los caracteres una pequeña ventaja.",
+            "step": "7776 es 6⁵, así que cuatro palabras son 6²⁰ o 3,66·10¹⁵. Ocho caracteres son 94⁸ o 6,10·10¹⁵. Al dividir salen 0,60."
+          },
+          "six_words": {
+            "title": "Seis palabras contra SHA-256: 159 000 años",
+            "setting": "Seis palabras, una tarjeta gráfica de 2022.",
+            "reads": "Cuánto tarda de media el ladrón.",
+            "why": "Comprueba el tiempo medio con la velocidad medida que está puesta al abrir la página.",
+            "step": "7776⁶ son 2,21·10²³ contraseñas. La mitad, dividida entre 21,98 mil millones por segundo, son 5,03·10¹² segundos, y un año tiene 31,6 millones de segundos."
+          }
+        }
+      },
+      "symbols": {
+        "password_H": "la fuerza: cuántas veces se duplica el trabajo",
+        "password_T": "el tiempo para todas las posibilidades",
+        "password_Z": "el número de contraseñas que puede dar la receta",
+        "password_q": "cuánto trabajo dan las palabras, comparado con los caracteres",
+        "password_t": "cuánto tarda de media el ladrón"
+      }
+    }
+  }
+}

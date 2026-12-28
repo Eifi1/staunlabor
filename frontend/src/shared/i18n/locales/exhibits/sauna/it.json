@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "sauna": {
+      "at": {
+        "room": "In una sauna finlandese l’aria è a 80–100 °C, e ci si resta seduti per minuti. L’acqua a 60 °C, invece, ustiona la pelle in pochi secondi.",
+        "page": "Qui ci sono quattro zone della stessa pelle nuda, una accanto all’altra: nell’aria della sauna, in una tinozza di acqua calda, sotto un’asse e sotto una lastra d’acciaio, entrambe calde come l’aria. Un orologio corre per nove minuti, e sotto ogni zona si legge quanto è calda lì la pelle e quanto calore ha assorbito."
+      },
+      "view_skin": "Quattro zone di pelle in sezione, coperte da aria, acqua, legno e acciaio; più è rosso, più è caldo, e fin dove è arrivato il calore",
+      "view_chart": "Grafico: temperatura della pelle in nove minuti; acciaio, acqua e legno la scaldano subito, l’aria solo lentamente",
+      "view_flow": "Barre: il calore che l’aria porta alla pelle, prima e dopo un mestolo d’acqua; prima il sudore raffredda, dopo il vapore scalda",
+      "play": {
+        "title": "Quattro zone di pelle",
+        "hint": "Faccia scorrere il tempo e confronti aria e acqua. Poi versi un mestolo sulla stufa e osservi il quarto minuto.",
+        "ladles": "Mestoli d’acqua sulla stufa (dopo 4 minuti)",
+        "seconds": "Tempo",
+        "air_c": "Temperatura nella sauna",
+        "air_hint": "Vale anche per l’asse e per la lastra d’acciaio.",
+        "humidity_pct": "Umidità dell’aria",
+        "humidity_hint": "A 90 °C, il 10 % è già molta acqua: quest’aria è satura solo accanto a cose sotto i 39,5 °C.",
+        "water_c": "Temperatura nella tinozza",
+        "caption": "In grassetto sotto ogni zona: la temperatura della pelle in superficie; sotto, il calore assorbito finora. Il rosso scende fin dove è arrivato il calore (blu: raffreddata). Gocce sulla pelle: si deposita acqua dall’aria. Frecce verso l’alto: evapora sudore.",
+        "chart_caption": "Temperatura della pelle in °C. La linea rossa tratteggiata è a 44 °C: da lì in poi il calore danneggia la pelle, a quel livello dopo circa sei ore, più in alto molto prima. L’asse del tempo è allungato all’inizio.",
+        "time_s": "{{n}} s",
+        "time_min": "{{n}} min",
+        "not_reached": "non in nove minuti",
+        "status": {
+          "start": "La pelle è ovunque a {{skin}} °C. Quale delle quattro zone diventerà troppo calda per prima, e quale per ultima?",
+          "wet": "Dopo {{time}}: nell’aria la pelle è a {{air}} °C, nella tinozza a {{water}} °C. Sulla pelle all’aria si deposita acqua, che la scalda anch’essa.",
+          "sweat": "Dopo {{time}}: nell’aria la pelle è a {{air}} °C, nella tinozza a {{water}} °C. All’aria evapora sudore, che frena il riscaldamento.",
+          "cools": "Dopo {{time}}: nell’aria la pelle è a {{air}} °C, nella tinozza a {{water}} °C. All’aria si sta raffreddando: il sudore porta via più calore di quanto ne porti l’aria.",
+          "hot": "Dopo {{time}}: nell’aria la pelle è a {{air}} °C, nella tinozza a {{water}} °C. All’aria è ora alla soglia di {{harm}} °C o al di sopra; il sangue, che raffredda la pelle vera, nel modello manca."
+        },
+        "tiles": {
+          "air": "Dall’aria che passa",
+          "walls": "Radiazione delle pareti",
+          "water": "Dall’acqua: rugiada (+) o sudore (−)",
+          "total": "Aria, pareti e acqua insieme",
+          "dew": "Punto di rugiada dell’aria",
+          "harm": "La pelle all’aria raggiunge 44 °C dopo"
+        }
+      },
+      "scene": {
+        "air": "Aria",
+        "water": "Acqua",
+        "wood": "Legno",
+        "steel": "Acciaio",
+        "scale": "1 cm nella pelle"
+      },
+      "chart": {
+        "air": "nell’aria",
+        "water": "nell’acqua",
+        "wood": "sotto il legno",
+        "steel": "sotto l’acciaio",
+        "axis_x": "tempo in minuti, all’inizio in secondi"
+      },
+      "flow": {
+        "before": "prima del mestolo",
+        "after": "subito dopo",
+        "air": "aria che passa",
+        "walls": "radiazione delle pareti calde",
+        "water": "acqua: evapora (−) o si deposita (+)",
+        "caption": "Calore al secondo e per metro quadrato di pelle, a 90 °C e con il 10 % di umidità, quando dopo quattro minuti si versa un mestolo sulla stufa. Il termometro segna 90 °C tutte e due le volte."
+      },
+      "model": {
+        "intro": "Se la pelle diventa troppo calda dipende da quanto calore vi entra ogni secondo e da quanto in fretta il corpo lo porta via. L’aria calda porta calore in tre modi: passa lungo la pelle, le pareti irradiano e il suo vapore acqueo può depositarsi.",
+        "flow": "Questo è il calore che l’aria porta per metro quadrato: passando, per radiazione e con l’acqua. La terza parte è negativa finché il sudore può evaporare. Dopo dieci secondi, a 90 °C e con il 10 % di umidità, sono 236, 320 e 61 W/m².",
+        "sweat": "Il sudore evapora solo se la pressione di vapore sulla pelle è maggiore che nell’aria. All’inizio la pelle, a 35 °C, è più fredda del punto di rugiada dell’aria, 39,5 °C: allora vi si deposita acqua come su una bottiglia fredda. Dopo un minuto nel modello è più calda e il sudore comincia a raffreddare, con al massimo 200 W/m².",
+        "water": "L’acqua conduce il calore molto meglio dell’aria e ne contiene molto di più. Nella tinozza a 60 °C già il primo contatto porta la pelle a poco più di 50 °C, e poi continua ad arrivare acqua calda.",
+        "touch": "Legno e acciaio toccano la pelle in modo altrettanto diretto. Si stabilisce subito una temperatura comune, che dipende dal materiale:",
+        "contact": "Meglio un materiale rifornisce calore, più la temperatura comune è vicina alla sua. A 90 °C è di 51,7 °C sotto il legno e di 83,6 °C sotto l’acciaio.",
+        "bench": "Anche il legno sarebbe quindi troppo caldo, se lo fosse quanto l’aria in alto. In uno studio del 2026 c’erano in media solo 50,8 °C all’altezza della seduta e 69,0 °C a 1,73 m dal pavimento. E in sauna il metallo può diventare così caldo che ci si scotta.",
+        "blood": "Nel modello manca il sangue. In sauna porta molto calore dalla pelle verso l’interno. Per questo la pelle vera resta a 40–41 °C, mentre quella calcolata dopo nove minuti è a 44,7 °C. In compenso con il tempo si scalda tutto il corpo; per questo ogni seduta in sauna ha una fine.",
+        "link_contact": "Perché metallo e legno si sentono così diversi:"
+      },
+      "computed": {
+        "skin": "Qui la pelle è un corpo così spesso che il calore non ne raggiunge il fondo: dopo nove minuti è sceso di 19 mm. Per un corpo così si conosce la soluzione dell’equazione del calore:",
+        "integral": "Tutto il calore entrato prima conta ancora, ma tanto meno quanto più tempo ha avuto per scendere in profondità.",
+        "steps": "Poiché l’afflusso dipende a sua volta dalla temperatura della pelle, si calcola in 120 passi, il primo di 0,04 s, l’ultimo di 9 s. In ogni passo si cerca la temperatura che corrisponde al proprio afflusso.",
+        "still": "Questo è il calore che l’aria ferma porta a un corpo intero per ogni grado di differenza. La formula è adattata a misure fino a 50 °C; qui è prolungata fino a 100 °C. T è quella della pelle.",
+        "ladle": "La pressione di vapore nella sauna. Un mestolo di 0,2 kg in 10 m³ d’aria la alza di 3,4 kPa a 90 °C. Entrambe le grandezze sono ipotizzate, e così pure che tutto il vapore resti e che l’aria mantenga la sua temperatura.",
+        "tub": "Nella tinozza l’acqua cede dapprima il suo calore come un corpo solido. Dopo uno o due secondi ne porta di più la corrente lungo la pelle; per essa vale la formula di Churchill e Chu per una lastra verticale, qui alta 18 cm come una mano. Chi muove la mano riceve ancora più calore.",
+        "measured": "Secondo Leppäluoto (1988) una sauna finlandese porta alla pelle da 300 a 600 W/m², e il sudore ne porta via circa 200. Nel modello l’aria porta in media 503 W/m² nei nove minuti; tolto ciò che il sudore porta via, restano 406 W/m².",
+        "blagden": "Nel 1775 il medico Charles Blagden riferì alla Royal Society di una stanza riscaldata. Joseph Banks vi rimase sette minuti; all’inizio il termometro segnava circa 99 °C. Le catene degli orologi erano così calde che si potevano appena toccare. In una stanza normale i due provarono anche liquidi caldi: sopportavano l’acqua fino a 50,6 °C, ma il mercurio solo fino a 47,2 °C. Nel modello la pelle diventa quasi ugualmente calda in entrambi, 44,6 e 44,8 °C. L’accordo è buono, forse in parte per caso: olio e alcol, che sopportavano più caldi, non sono calcolati.",
+        "left_out": "Non calcolati: il sangue, gli strati della pelle, un asciugamano agitato nell’aria, il bagliore della stufa, il sudore che arriva solo a poco a poco, il vapore che se ne va. Con tanto vapore nell’aria la formula per l’acqua è solo un’approssimazione. Non si calcola alcuna ustione, e da qui non si può dedurre quanto a lungo qualcuno possa restare in sauna."
+      },
+      "sweet": {
+        "trick": "Un termometro dice quanto è calda una cosa, ma non quanto in fretta cede il suo calore. Nei primi dieci secondi un metro quadrato di pelle assorbe nel modello 6,4 kJ dall’aria a 90 °C e 63 kJ dall’acqua a 60 °C. Sudore e sangue portano via dalla pelle una parte del piccolo afflusso dall’aria, e il corpo si scalda solo lentamente. Per quello grande dall’acqua non basta.",
+        "ladle": "Per questo un mestolo d’acqua sulla stufa si sente come un’ondata di calore. Nel modello l’aria non diventa più calda, ma il suo punto di rugiada sale da 39,5 a 46,8 °C, e la pelle, con i suoi 42,8 °C, si trova di colpo al di sotto. Un attimo prima il sudore portava via 99 W/m²; ora si deposita acqua e porta 140 W/m². In tutto entra nella pelle il 60 % di calore in più.",
+        "drops": "Quello che in sauna gocciola dalla pelle non è quindi solo sudore. In due esperimenti con acqua marcata, in media circa la metà e circa un terzo veniva dall’aria.",
+        "link_steam": "Quanto calore contiene il vapore:",
+        "link_fog": "La stessa acqua dell’aria, sul vetro freddo:"
+      },
+      "symbols": {
+        "q": "Calore che entra al secondo in un metro quadrato di pelle",
+        "h": "Calore dell’aria che passa, per grado di differenza",
+        "TL": "Temperatura dell’aria e delle pareti della sauna",
+        "T": "Temperatura della pelle in superficie",
+        "F": "Parte della pelle rivolta alle pareti, 0,71",
+        "eps": "Emissività della pelle, 0,98",
+        "sigma": "Costante di Stefan-Boltzmann",
+        "lewis": "Conversione dal calore all’acqua, 16,5",
+        "p": "Pressione di vapore nell’aria della sauna",
+        "ps": "Pressione di vapore sulla pelle bagnata alla temperatura T",
+        "TK": "Temperatura comune nel punto di contatto",
+        "T0": "Pelle all’inizio, 35 °C",
+        "TB": "Temperatura del legno o dell’acciaio",
+        "eH": "Effusività termica della pelle, 1000",
+        "eB": "Effusività termica del corpo che la tocca: legno 437, acciaio 7630",
+        "Tt": "Temperatura della pelle al tempo t",
+        "qt": "Calore che entrava al secondo nell’istante precedente t′",
+        "t": "Tempo dall’inizio",
+        "tp": "Un istante precedente",
+        "phi": "Umidità relativa, 10 % = 0,1",
+        "psL": "Pressione di vapore massima nell’aria a questa temperatura",
+        "m": "Acqua che evapora sulla stufa",
+        "RW": "Costante di gas del vapore acqueo, 461,5",
+        "V": "Aria nella sauna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sauna": {
+          "load": {
+            "title": "Una sauna finlandese: da 300 a 600 W/m²",
+            "setting": "90 °C, 10 % di umidità, nessun mestolo, nove minuti.",
+            "reads": "Il calore dell’aria, della radiazione e dell’acqua che si deposita, diviso per 540 s. Ciò che il sudore porta via non è tolto.",
+            "why": "Verifica se la sauna del modello porta tanto calore quanto indica Leppäluoto; la perdita dovuta al sudore la dà a parte. Si confronta con il centro del suo intervallo, 450 W/m²; è ammesso tutto l’intervallo."
+          },
+          "dew": {
+            "title": "Punto di rugiada dell’aria della sauna: 39 °C",
+            "setting": "90 °C e 10 % di umidità.",
+            "reads": "Il punto di rugiada dell’aria.",
+            "why": "Verifica sotto quale temperatura si deposita acqua sulla pelle. Una tabella dell’acqua satura dà 7,014 kPa e 39,05 °C; è ammesso il 2 %."
+          },
+          "steel": {
+            "title": "Pelle contro acciaio a 90 °C: 83,6 °C",
+            "setting": "Acciaio a 90 °C su pelle a 35 °C.",
+            "reads": "La temperatura della pelle sotto l’acciaio.",
+            "why": "Verifica la temperatura comune di due corpi che si toccano, con i valori della pelle e dell’acciaio."
+          },
+          "ladle": {
+            "title": "Un mestolo d’acqua: 10,4 kPa di pressione di vapore",
+            "setting": "90 °C, 10 % di umidità, un mestolo, nove minuti.",
+            "reads": "La pressione di vapore nella sauna; da essa dipende il punto di rugiada.",
+            "why": "Verifica quanto vapore porta un mestolo. Le dimensioni del mestolo e della stanza sono ipotizzate.",
+            "step": "Prima 0,1 · 70,14 = 7,014 kPa. Si aggiungono 0,2 · 461,5 · 363,15 / 10 = 3352 Pa. In tutto 10,37 kPa."
+          },
+          "course": {
+            "title": "Nove minuti con un mestolo: 47 °C",
+            "setting": "90 °C, 10 % di umidità, un mestolo dopo quattro minuti.",
+            "reads": "La temperatura della pelle all’aria dopo nove minuti.",
+            "why": "Verifica il calcolo su tutti i passi con un secondo metodo. Questo valore non è misurato; la pelle vera resta più fresca.",
+            "step": "La pelle è divisa in strati di 0,25 mm. Ogni 0,15 s ciascuno passa calore ai vicini, e quello in alto riceve l’afflusso dall’aria."
+          },
+          "bearable": {
+            "title": "Appena sopportabili nel 1775: acqua e mercurio",
+            "setting": "Acqua a 50,6 °C, dopo un secondo.",
+            "reads": "La temperatura della pelle nell’acqua.",
+            "why": "Verifica se i due liquidi più caldi che Blagden e Banks ancora sopportavano scaldano la pelle allo stesso modo. È ammesso il 2 %.",
+            "step": "Il mercurio a 47,2 °C ha l’effusività √(8,30 · 13 546 · 139,5) = 3960. (1000 · 35 + 3960 · 47,22) / 4960 = 44,8 °C."
+          }
+        }
+      },
+      "symbols": {
+        "sauna_T0": "Pelle all’inizio, 35 °C",
+        "sauna_TK": "Temperatura comune nel punto di contatto",
+        "sauna_eH": "Effusività termica della pelle, 1000",
+        "sauna_eB": "Effusività termica del corpo che la tocca",
+        "sauna_TB": "Temperatura di quel corpo",
+        "sauna_t": "Tempo dall’inizio",
+        "sauna_phi": "Umidità relativa, 10 % = 0,1",
+        "sauna_qbar": "Afflusso medio di calore",
+        "sauna_Q": "Calore assorbito",
+        "sauna_Td": "Punto di rugiada",
+        "sauna_TL": "Temperatura dell’aria della sauna",
+        "sauna_ps": "Pressione di vapore massima a questa temperatura",
+        "sauna_p": "Pressione di vapore nella sauna",
+        "sauna_psL": "Pressione di vapore massima nell’aria della sauna",
+        "sauna_m": "Acqua del mestolo, 0,2 kg",
+        "sauna_RW": "Costante di gas del vapore acqueo, 461,5",
+        "sauna_TLK": "Temperatura assoluta dell’aria della sauna",
+        "sauna_V": "Aria nella sauna, 10 m³",
+        "sauna_T": "Temperatura nella pelle",
+        "sauna_z": "Profondità sotto la superficie",
+        "sauna_k": "Conducibilità termica della pelle, 0,40",
+        "sauna_rhoc": "Calore per metro cubo di pelle e grado, 2,5 milioni",
+        "sauna_q": "Calore che entra dall’aria"
+      }
+    }
+  }
+}

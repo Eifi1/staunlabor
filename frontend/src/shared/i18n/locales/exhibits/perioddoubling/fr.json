@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "perioddoubling": {
+      "at": {
+        "task": "Des insectes vivent dans un pré, chacun un seul été. S’ils sont peu nombreux, il en éclôt davantage l’année suivante. S’ils sont trop nombreux, ils mangent toute leur nourriture, et l’année suivante il y en a moins. Où cela mène-t-il à la longue ?",
+        "page": "Il n’y a ici qu’un seul bouton : la force avec laquelle les insectes se multiplient. Tournez-le lentement. D’abord toutes les années se ressemblent, puis deux nombres alternent, puis quatre, puis huit. Peu après, l’ordre a disparu."
+      },
+      "view_tree": "Graphique : pour chaque position du bouton, les nombres auxquels les insectes arrivent à la longue ; une ligne qui se divise en deux, quatre branches et plus, puis devient un nuage",
+      "view_years": "Graphique : combien d’insectes il y a pendant chacune des soixante premières années, un point par an",
+      "play": {
+        "title": "Tourner le bouton",
+        "hint": "Faites glisser la ligne colorée de l’image du haut, touchez à côté d’elle ou prenez le curseur. Vous pouvez aussi laisser le bouton tourner tout seul.",
+        "part": "Section",
+        "parts": {
+          "whole": "Tout",
+          "forks": "Bifurcations",
+          "window": "Fenêtre",
+          "branch": "Une de ses branches"
+        },
+        "growth": "Facteur de croissance r",
+        "growth_hint": "Combien d’insectes éclosent l’année suivante pour chacun qui vit aujourd’hui, tant que la place et la nourriture abondent. Dans une section, le bouton se tourne plus finement.",
+        "caption_tree": "Au-dessus de chaque position du bouton se trouvent les nombres qui reviennent encore après longtemps. Points sur la ligne : la cadence que donne le bouton en ce moment.",
+        "caption_forks": "Ici les bifurcations sont écartées ; chacune suit la précédente de plus près.",
+        "caption_window": "En plein chaos surgit une cadence de trois, qui bifurque à son tour.",
+        "caption_branch": "La branche du milieu, agrandie : elle ressemble à l’image entière, la tête en bas. Les deux autres branches sont hors du cadre.",
+        "caption_years": "Chaque point est une année, depuis le départ à 20 %. En couleur : une cadence, si elle dure au plus 30 ans. Près d’une bifurcation, il lui faut plus de soixante ans pour s’installer.",
+        "status": {
+          "one": "À la longue, les années se ressemblent : toujours {{high}} % du maximum.",
+          "two": "Cadence de deux : une année à {{high}} % est suivie d’une année à {{low}} %, toujours en alternance.",
+          "many": "Cadence de {{beat}} ans : ensuite les mêmes nombres reviennent, entre {{low}} % et {{high}} %.",
+          "long": "Pas de cadence de {{beat}} ans ou moins. Mais les petites différences diminuent, ce qui fait penser à une cadence plus longue.",
+          "none": "Pas de cadence de {{beat}} ans ou moins : les nombres sautent entre {{low}} % et {{high}} %, et les petites différences grandissent."
+        },
+        "tiles": {
+          "beat": "Cadence en années",
+          "spread": "Petite différence, multipliée par an par",
+          "low": "Plus petit nombre à la longue",
+          "high": "Plus grand nombre à la longue"
+        }
+      },
+      "chart": {
+        "settled": "Insectes à la longue, en % du maximum",
+        "growth": "Facteur de croissance r",
+        "share": "Insectes, en % du maximum",
+        "years": "Années depuis le départ"
+      },
+      "model": {
+        "intro": "On calcule avec une part : 100 %, ce sont tant d’insectes qu’ils dévorent tout et qu’aucun n’éclôt l’année suivante. Une seule règle fait du nombre de cette année celui de la suivante. Elle s’appelle l’application logistique.",
+        "map": "Le nombre d’aujourd’hui est multiplié par le facteur de croissance, puis par la part encore libre. Un exemple avec r = 2,8 : 20 % deviennent 2,8 · 0,2 · 0,8 = 44,8 %, l’année suivante 69,2 %, puis 59,6 %.",
+        "brake": "Pendant ces trois années, le nombre dépasse déjà son but et retombe. Le but est le nombre qui se redonne lui-même.",
+        "rest": "À cette part, il y a autant d’insectes l’année suivante. Pour r = 2,8, c’est 64,3 %.",
+        "slope": "Et s’il y en a un peu plus ? Alors l’écart est m fois aussi grand l’année suivante. Le signe moins veut dire qu’après trop d’insectes il y en a trop peu. Jusqu’à r = 3, l’écart diminue ainsi. Au-delà il grandit, et le nombre ne se stabilise plus.",
+        "pair": "Mais il ne peut pas non plus s’échapper, car avec beaucoup d’insectes la nourriture freine. Il reste donc pris entre deux valeurs qui alternent. Pour r = 3,2, ce sont 51,3 % et 79,9 %.",
+        "on": "À r = 3,4495, il arrive la même chose à ces deux valeurs : chacune se partage en deux. À r = 3,5, la cadence est 38,3, 82,7, 50,1 et 87,5 %, puis on recommence. Suivent huit, seize, trente-deux, à des distances toujours plus courtes. À r = 3,57, tous les doublements sont passés.",
+        "windows": "Au-delà, c’est le plus souvent le chaos, mais pas partout. Dès r = 3,8284 apparaît soudain une cadence de trois, qui double à six puis à douze. Nous avons essayé 431 positions du bouton de 3,57 à 4 : pour 41 d’entre elles, la page a trouvé une cadence de 64 ans au plus.",
+        "insects": "Est-ce que cela existe dans un vrai pré ? Le biologiste Robert May a fait connaître la règle en 1976. Il rapporte aussi une comparaison avec 24 populations naturelles, faite avec une formule apparentée : elles se trouvaient plutôt dans la zone calme. Les oscillations et le chaos se voyaient plutôt dans des populations de laboratoire. Il appelle lui-même à la prudence avec ce résultat.",
+        "tap": "Un robinet qui goutte connaît lui aussi de telles cadences. Dans une expérience, un réservoir s’est vidé en deux jours et demi environ, et 1,17 million de gouttes ont été comptées. Il y a eu des gouttes régulières, des cadences de deux, de quatre et du chaos, mais pas dans le bel ordre d’ici : le robinet est revenu plusieurs fois à des cadences plus simples. Cela tient-il au robinet ou à des perturbations extérieures ? L’expérience ne tranche pas.",
+        "link_yeast": "Une quantité qui croît sans cesse, et non d’année en année, ne dépasse pas son but. C’est ce que montre"
+      },
+      "computed": {
+        "settle": "Pour chaque position du bouton, la page calcule d’abord 10 000 années, pour que le départ soit oublié. Puis elle cherche, par la méthode de Newton, un nombre qui revient exactement après un, deux, trois ans et ainsi de suite jusqu’à 64.",
+        "cycle": "Une cadence ne compte que si elle ne laisse pas grandir les écarts : les pentes de toutes ses années, multipliées entre elles, doivent rester entre −1 et 1. Compter simplement quand les nombres se répètent échouerait, car près d’une bifurcation ils ne se stabilisent presque jamais tout à fait.",
+        "spread": "S’il n’y a pas de cadence, la page calcule sur 1000 ans par quel facteur moyen une différence minuscule est multipliée chaque année. En dessous de 1 elle disparaît, au-dessus de 1 elle grandit. À r = 4, elle double chaque année en moyenne.",
+        "tree": "L’image du haut est faite de 308 colonnes. Chacune contient les nombres de 1000 années, plus foncés là où il en tombe davantage.",
+        "left_out": "Ne sont pas calculés : la météo, les ennemis, les années avec plus ou moins de nourriture et plusieurs générations en un été. Il y a aussi des demi-insectes, car la part peut être n’importe quel nombre. Dans le chaos, même l’erreur d’arrondi de l’ordinateur grandit : après une cinquantaine d’années, la suite dessinée est une parmi beaucoup d’autres possibles.",
+        "euler": "La même règle apparaît quand on calcule une croissance limitée par pas de temps, avec la méthode d’Euler. Un pas de durée h correspond au bouton sur r = 1 + h : si les pas sont trop grands, là aussi une solution calme se met à osciller, et seul le calcul en est responsable."
+      },
+      "sweet": {
+        "trick": "La règle ne change jamais, et aucun hasard n’y entre. Le bouton ne fait qu’amplifier le dépassement. D’abord il s’éteint, puis il reste sous forme de cadence de deux. Si l’on ne regarde qu’une année sur deux, on revoit un seul nombre calme, et l’histoire recommence, plus petite et plus rapide.",
+        "stages": "Une bifurcation suit ainsi l’autre. Combien de fois plus vite ? La page a calculé où commence chaque cadence et de combien il faut tourner jusqu’à ce qu’elle double :",
+        "table": {
+          "caption": "Les étapes sur le chemin du chaos",
+          "beat": "Cadence",
+          "from": "commence à r",
+          "length": "Longueur de l’étape",
+          "shorter": "fois plus courte"
+        },
+        "delta": "Chaque étape est environ 4,67 fois plus courte que la précédente, et ce rapport s’approche d’un nombre fixe, la constante de Feigenbaum. C’est pourquoi une infinité de doublements tiennent sur un court tronçon, après quoi il ne reste plus de cadence de cette suite. Le chaos commence, avec quelques fenêtres où une cadence revient.",
+        "everywhere": "Le plus étonnant : ce nombre ne tient pas à nos insectes. Il apparaît pour toute règle d’une grande famille dont la courbe a une seule bosse, arrondie au sommet. Mitchell Feigenbaum, dont il porte le nom, l’a décrit dans les années 1970.",
+        "again": "Choisissez la section « Une de ses branches » : en plein chaos se cache encore une fois l’image entière, petite et la tête en bas.",
+        "link_chaos": "Dans le chaos, même des mesures précises aident peu : à r = 4, une différence d’un millionième dépasse un dixième après 17 ans dans le modèle. Pour regarder deux départs presque pareils, voyez"
+      },
+      "symbols": {
+        "xn": "part d’insectes l’année n, un nombre entre 0 et 1",
+        "xnext": "part l’année d’après",
+        "r": "facteur de croissance, le bouton",
+        "xstar": "part qui ne change plus",
+        "m": "facteur par lequel un petit écart est multiplié en un an",
+        "xpm": "les deux parts qui alternent",
+        "mp": "facteur d’un petit écart sur une cadence entière",
+        "xs": "les parts de la cadence, dans l’ordre",
+        "p": "durée de la cadence en années",
+        "q": "facteur d’un petit écart, en moyenne par an",
+        "N": "nombre d’années de la moyenne, ici 1000",
+        "delta": "constante de Feigenbaum",
+        "rk": "facteur de croissance à la bifurcation numéro k",
+        "k": "numéro de la bifurcation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perioddoubling": {
+          "first": {
+            "title": "Deux ans à la main : 69,24 %",
+            "setting": "Facteur de croissance 2,8, départ à 20 %.",
+            "reads": "Le troisième point de l’image du bas, deux ans après le départ.",
+            "why": "Vérifie la règle elle-même : 2,8 · 0,2 · 0,8 = 0,448, puis 2,8 · 0,448 · 0,552 = 0,6924."
+          },
+          "pair": {
+            "title": "La cadence de deux : 51,30 %",
+            "setting": "Facteur de croissance 3,2.",
+            "reads": "Le plus petit nombre à la longue.",
+            "why": "Vérifie où arrivent les années : pour deux valeurs qui alternent, il existe une formule."
+          },
+          "fork": {
+            "title": "De deux à quatre : r = 3,4495",
+            "setting": "Facteur de croissance 3,4495, juste après la bifurcation.",
+            "reads": "Où commence la cadence de quatre, dans le tableau de l’astuce.",
+            "why": "Vérifie la recherche des bifurcations : la deuxième se trouve exactement à 1 + √6."
+          },
+          "ratio": {
+            "title": "La constante de Feigenbaum : 4,669",
+            "setting": "Facteur de croissance 3,5698, près de la fin des bifurcations.",
+            "reads": "Le dernier nombre du tableau de l’astuce.",
+            "why": "Vérifie le rythme des doublements : le rapport des deux dernières étapes est déjà tout près de la limite connue."
+          },
+          "window": {
+            "title": "La cadence de trois en plein chaos : dès 3,8284",
+            "setting": "Facteur de croissance 3,8285, la première position de la fenêtre.",
+            "reads": "La cadence en années.",
+            "why": "Vérifie la recherche de la cadence là où règne le chaos tout autour : la fenêtre commence exactement à 1 + √8."
+          },
+          "chaos": {
+            "title": "Une différence double : facteur 2",
+            "setting": "Facteur de croissance 4, le bouton en butée.",
+            "reads": "Par combien une petite différence est multipliée chaque année.",
+            "why": "Vérifie la mesure du chaos au seul endroit où on la connaît exactement. La page fait la moyenne sur 1000 ans, d’où un écart minuscule."
+          }
+        }
+      },
+      "symbols": {
+        "perioddoubling_r": "facteur de croissance",
+        "perioddoubling_xn": "insectes l’année n, part du maximum",
+        "perioddoubling_xm": "la plus petite des deux valeurs",
+        "perioddoubling_r2": "facteur de croissance à la deuxième bifurcation",
+        "perioddoubling_delta": "constante de Feigenbaum",
+        "perioddoubling_rk": "facteur de croissance à la bifurcation numéro k",
+        "perioddoubling_r3": "facteur de croissance au début de la fenêtre",
+        "perioddoubling_q": "facteur d’une petite différence, en moyenne par an",
+        "perioddoubling_lambda": "exposant de Liapounov, le logarithme de ce facteur"
+      }
+    }
+  }
+}

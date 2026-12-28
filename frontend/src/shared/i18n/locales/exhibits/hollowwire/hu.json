@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hollowwire": {
+      "at": {
+        "bar": "Egy vastag rézrúdban váltakozó áram folyik. Folyton irányt vált, a hálózatban másodpercenként ötvenszer megy oda-vissza. Mellette ugyanaz a rúd fekszik, de a közepét kifúrták.",
+        "page": "Ön dönti el, milyen széles a lyuk, és milyen gyorsan váltakozik az áram. Alatta azt olvashatja, mennyi fém maradt, és mekkora az üreges rúd ellenállása a tömöréhez képest."
+      },
+      "view_bars": "Két keresztmetszet: balra a tömör, jobbra az üreges rúd, a pillanatnyi áram szerint színezve",
+      "view_chart": "Diagram: az üreges rúd ellenállása a tömöréhez képest a lyuk szélességének függvényében, az Ön frekvenciáján és egyenárammal",
+      "scene": {
+        "solid": "Tömör rúd",
+        "hollow": "Üreges rúd",
+        "resistance": "Ellenállás {{value}}",
+        "metal": "Fém {{value}}"
+      },
+      "chart": {
+        "now": "Az Ön frekvenciáján",
+        "steady": "Egyenárammal",
+        "axis": "Lyuk, az átmérő %-ában"
+      },
+      "play": {
+        "title": "Tömör vagy üreges",
+        "hint": "Fúrja ki a rudat, és figyelje az ellenállását. Aztán változtassa meg a frekvenciát.",
+        "presets": {
+          "mains": "Hálózat, 50 Hz",
+          "hob": "Indukciós főzőlap, 25 kHz",
+          "radio": "Rádió, 1 MHz"
+        },
+        "hole_pct": "Lyuk, az átmérő aránya",
+        "frequency_hz": "Frekvencia",
+        "frequency_hz_hint": "Hányszor folyik oda-vissza az áram másodpercenként. 1 Hz-en itt szinte úgy viselkedik, mint az egyenáram.",
+        "diameter_mm": "A rúd vastagsága",
+        "metals": {
+          "copper": "Réz",
+          "aluminium": "Alumínium"
+        },
+        "caption": "Az áram a keresztmetszetben: az egyik szín oda, a másik vissza; minél erősebb a szín, annál sűrűbb, mindkét rúd a saját legerősebb szélső áramához mérve. Egy periódus itt mindig 4 másodperc. A szaggatott vonal egy behatolási mélységgel van a felszín alatt. A két rúd mindig egyforma nagynak van rajzolva.",
+        "chart_caption": "Az üreges rúd ellenállása; 100 % a tömör rúd ugyanezen a frekvencián. A pont az Ön rúdja; a felső szélen álló háromszög azt jelenti: nagyobb, mint ameddig a diagram ér.",
+        "status": {
+          "solid_even": "Még nincs lyuk. Középen az áram majdnem olyan sűrű, mint a szélén: az ottani sűrűség {{middle}} %-a. Itt az egész fémre szükség van.",
+          "solid_less": "Még nincs lyuk. Középen az áramsűrűség csak {{middle}} %-a a szélen mértnek. Fúrja ki a közepét.",
+          "solid_empty": "Még nincs lyuk. Középen az áramsűrűség kevesebb, mint 1 %-a a szélen mértnek. Fúrja ki a közepét.",
+          "same": "A lyuk a fém {{saved}} %-át veszi el, az ellenállás pedig fél százaléknál kevesebbet változik.",
+          "falls": "A lyuk a fém {{saved}} %-át veszi el, az ellenállás pedig még csökken is, {{change}} %-kal.",
+          "cheap": "A lyuk a fém {{saved}} %-át veszi el, az ellenállás pedig {{change}} %-kal nő. Egyenárammal {{steady}} % lenne.",
+          "dear": "A lyuk a fém {{saved}} %-át veszi el, az ellenállás pedig {{change}} %-kal nő, egyenárammal {{steady}} %-kal. Az áramnak szüksége lett volna erre a fémre."
+        },
+        "tiles": {
+          "skin": "Behatolási mélység",
+          "wall": "Az üreges rúd fala",
+          "middle": "Áramsűrűség a tömör rúd közepén, a széléhez képest",
+          "times": "Tömör rúd: ellenállás az egyenáramhoz képest"
+        }
+      },
+      "model": {
+        "intro": "Az áramnak mágneses tere van a vezető körül és a belsejében is. Ha az áram változik, a tér is változik, és ez a fémben olyan feszültséget kelt, amely fékezi az áramot. Középen a legnagyobb, ezért az áram kifelé tér ki. Hogy milyen mélyre ér még, azt a behatolási mélység mondja meg.",
+        "skin": "A behatolási mélység: vastag rúdban ilyen mélyen a felszín alatt az áramsűrűség valamivel több mint harmadára csökkent.",
+        "sizes": "Rézben ez 50 Hz-en 9,2 mm, 25 kHz-en 0,41 mm, 1 MHz-en 0,065 mm. Négyszer olyan gyors váltakozás fele akkora mélységet jelent.",
+        "layer": "A behatolási mélységnél sokkal vastagabb rúd ellenállása nagyjából akkora, mint egy ilyen vastag falú csőé volna egyenárammal. 5 cm-nél és 25 kHz-nél ez a modellben 1 %-on belül igaz.",
+        "strands": "Egy csövet nehéz hajlítani. Ezért a tekercsekben sok vékony huzalt használnak, mindegyik külön szigetelt, és úgy fonják össze őket, hogy mindegyik hol kívül, hol belül legyen: ez a litze. Egyetlen 0,1 mm-es huzalt 25 kHz-en a közepéig kitölt az áram. A kötegben a huzalok zavarják egymást, és nem vezetnek olyan jól, mint külön-külön. A modell csak a rudat számolja."
+      },
+      "computed": {
+        "intro": "Behatolási mélységekben számolunk: x a tengelytől mért távolság osztva a behatolási mélységgel. Így az egyenletekben már sem a fém, sem a frekvencia nem szerepel. Az áramsűrűség komplex szám, a második része adja meg, mennyit késik ott az áram.",
+        "system": "Kifelé haladva az áramsűrűség annál gyorsabban nő, minél több áram folyik beljebb: Q ezt az áramot jelöli. A tengelyen vagy a lyuk szélén Q nulla.",
+        "steps": "Innen a számítás legfeljebb negyvenednyi behatolási mélységes lépésekben halad a felszínig, Runge és Kutta módszerével. 30 behatolási mélységnél mélyebben a fémet üresnek vesszük.",
+        "ratio": "Az ellenállás a tömör rúd egyenáramú ellenállásához képest. A feszültségnek az a része számít, amely a teljes árammal egy ütemben van; a másik nem termel hőt.",
+        "compared": "A számok egyeznek a nyomtatott táblázatokkal, de azok is számítottak. Méréssel nem hasonlítottuk össze. A Wikipédia által idézett kézikönyv szerint egy 10 cm²-es rézvezető ellenállása 60 Hz-en 23 %-kal nagyobb, mint egyenárammal. A modell 20 °C-on 32 %-ot, 75 °C-on 23 %-ot ad, mert a meleg réz rosszabbul vezet. Hogy a kézikönyv milyen hőmérsékletre és milyen felépítésű vezetőre érvényes, nem tudjuk.",
+        "left_out": "Kimaradt: a vezető, amelyben az áram visszafolyik, és minden más a közelben, mert egyik oldalra szorítják az áramot; a rúd melegedése; a mágneses fémek, például a vas, amelyekben a bőr sokkal vékonyabb."
+      },
+      "sweet": {
+        "answer": "A váltakozó áram önmagát fékezi, leginkább középen. Egy 5 cm vastag rézrúd közepén az áramsűrűség 50 Hz-en még 32 %-a a szélén lévőnek. 25 kHz-en a közepe a modellben üres marad, és a tömör rúd ellenállása 31-szerese az egyenáramúnak. Egy 2,5 mm falú cső, a fém 19 %-a, ekkor ugyanolyan jól vezet.",
+        "lag": "Ami 50 Hz-en még középen folyik, az késve érkezik: negyed periódussal a teljes áram után. Amikor az a legerősebb, középen szinte semmi sem folyik. A közép melegíti a fémet, és alig tesz hozzá az áramhoz. A modellben nélküle még jobb is: egy 2 cm-es lyuk a réz 16 %-át veszi el, az ellenállás pedig 4 %-kal csökken. Akkor a legkisebb, ha a fal körülbelül 15 mm, valamivel több másfél behatolási mélységnél. Sokkal vékonyabb fallal meredeken nő.",
+        "used": "Ezért használnak a kapcsolótelepeken nagyon nagy áramokhoz csöveket tömör rudak helyett. Az otthoni kábelben ez nem éri meg: egy 1,4 mm-es rézhuzalban 50 Hz-en az áram középen ugyanolyan sűrű, mint a szélén.",
+        "link_line": "A szabadvezetékeknek gyakran acélmagjuk van. Ez tartja a kábelt; az áramot szinte teljesen a sokkal jobban vezető alumínium viszi. Mennyi vész el útközben:",
+        "link_hob": "Az indukciós főzőlapnál az áram az edényfenék vékony bőrében fűt:",
+        "link_cellar": "Ugyanezen törvény szerint hatol a talajba a nyár és a tél, mélyebben gyengébben és később:"
+      },
+      "symbols": {
+        "delta": "behatolási mélység",
+        "rho": "a fém fajlagos ellenállása",
+        "f": "az áram frekvenciája",
+        "mu": "mágneses állandó",
+        "D": "a rúd átmérője",
+        "R": "ellenállás váltakozó árammal",
+        "i": "képzetes egység, negyed periódus előny",
+        "l": "a rúd hossza",
+        "J": "áramsűrűség, komplex",
+        "Q": "a beljebb folyó áram mértéke, komplex",
+        "x": "távolság a tengelytől, behatolási mélységekben",
+        "x0": "ahol a fém kezdődik: a tengelynél vagy a lyuk szélénél",
+        "X": "a rúd sugara, behatolási mélységekben",
+        "R0": "a tömör rúd ellenállása egyenárammal"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hollowwire_delta": "behatolási mélység",
+        "hollowwire_rho": "a fém fajlagos ellenállása",
+        "hollowwire_f": "az áram frekvenciája",
+        "hollowwire_mu": "mágneses állandó",
+        "hollowwire_D": "a rúd átmérője",
+        "hollowwire_R": "ellenállás váltakozó árammal",
+        "hollowwire_i": "képzetes egység, negyed periódus előny",
+        "hollowwire_R0": "ugyanazon vezető ellenállása egyenárammal",
+        "hollowwire_g": "a táblázat értéke x-nél",
+        "hollowwire_x": "a táblázat argumentuma, itt 4,2",
+        "hollowwire_z": "a rúd komplex sugara, behatolási mélységekben",
+        "hollowwire_J01": "nullad- és elsőrendű Bessel-függvények",
+        "hollowwire_beta": "falvastagság, behatolási mélységekben",
+        "hollowwire_tau": "a cső falvastagsága",
+        "hollowwire_Rinf": "ellenállás nagyon vastag fallal",
+        "hollowwire_RV": "a tömör rúd ellenállása",
+        "hollowwire_h": "a lyuk átmérője osztva a rúdéval"
+      },
+      "cases": {
+        "hollowwire": {
+          "depth": {
+            "title": "A bőr 1 MHz-en: 65,2 µm",
+            "setting": "10 mm vastag rézrúd, 1 MHz, tömör.",
+            "reads": "A behatolási mélység rézben.",
+            "why": "A behatolási mélységet ellenőrzi egy táblázaton."
+          },
+          "solid": {
+            "title": "A tömör rúd 60 Hz-en: 1,752-szeres",
+            "setting": "50 mm vastag rézrúd, 60 Hz, tömör.",
+            "reads": "Mennyivel nagyobb az ellenállás váltakozó árammal, mint egyenárammal.",
+            "why": "A tömör rúd ellenállását ellenőrzi az amerikai Bureau of Standards 1924-es táblázatán. Az argumentum itt 4,198, a táblázatban 4,2."
+          },
+          "bessel": {
+            "title": "Ugyanaz a rúd 50 Hz-en: 1,615-szörös",
+            "setting": "50 mm vastag rézrúd, 50 Hz, tömör.",
+            "reads": "Mennyivel nagyobb az ellenállás váltakozó árammal, mint egyenárammal.",
+            "why": "A lépésenkénti számítást ellenőrzi a Bessel-függvényes zárt képleten, itt kézzel összegzett sorként."
+          },
+          "thin_tube": {
+            "title": "Vékony cső: 1,898-szoros",
+            "setting": "60 mm vastag rézrúd, 7565 Hz, a lyuk az átmérő 95 %-a.",
+            "reads": "Mennyivel nagyobb az ellenállás váltakozó árammal, mint egyenárammal.",
+            "why": "A csövet ellenőrzi a két behatolási mélység vastag sík falra vonatkozó táblázaton. A modell 1,875-öt ad, mert a csöve kerek; 2 % megengedett."
+          },
+          "best_wall": {
+            "title": "A legjobb fal: a tömör rúd 0,917-szerese",
+            "setting": "60 mm vastag rézrúd, 4667 Hz, a lyuk az átmérő 95 %-a.",
+            "reads": "A cső ellenállása osztva a tömör rúdéval.",
+            "why": "Azt ellenőrzi, hogy egy cső jobban vezethet a tömör rúdnál. A modell 0,919-et ad, mert a csöve kerek; fél százalék megengedett.",
+            "step": "A sík fal képlete osztva a falvastagsággal megadja az ellenállást egy nagyon vastag falhoz képest. π/2 behatolási mélységnél a legkisebb: sinh π osztva (cosh π + 1)-gyel 0,917. A táblázat ugyanezt mutatja: 1,6-nál 1,468, osztva 1,6-tal."
+          },
+          "slow": {
+            "title": "Lassú áram: 1,333-szoros",
+            "setting": "10 mm vastag rézrúd, 1 Hz, a lyuk az átmérő 50 %-a.",
+            "reads": "Az üreges rúd ellenállása osztva a tömörével.",
+            "why": "Azt ellenőrzi, hogy lassú áramnál csak a megmaradt fém számít.",
+            "step": "1 Hz-en a behatolási mélység 65 mm, jóval több a rúd vastagságánál. Egy fele olyan széles lyuk a felület negyedét veszi el, háromnegyed marad: 1 osztva 0,75-tel 1,333."
+          }
+        }
+      }
+    }
+  }
+}

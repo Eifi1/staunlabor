@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "password": {
+      "at": {
+        "blocks": "Tre password stanno una sotto l’altra, tagliate nei loro pezzi: parole estratte a sorte, caratteri estratti a sorte e ciò che molti scelgono da sé. Più un blocco è largo, più lavoro dà a chi deve indovinare.",
+        "thief": "Aggiunga una parola o un carattere e legga a destra quanto ci mette il ladro. Può anche regolare la sua velocità.",
+        "private": "Questa pagina non chiede nessuna password e non invia nulla. Anche quelle mostrate sono solo esempi fissi."
+      },
+      "view": "Tre password come file di blocchi e, sotto, fin dove arriva un ladro in un secondo, un giorno e un anno",
+      "rows": {
+        "words": "Parole estratte a sorte",
+        "characters": "Caratteri estratti a sorte",
+        "habit": "La solita abitudine"
+      },
+      "examples": {
+        "words": "pane nebbia tazza corvo carta prato barca zebra",
+        "habit": "Estate"
+      },
+      "marks": {
+        "million": "1 milione di anni",
+        "universe": "Età dell’Universo"
+      },
+      "time": {
+        "under": "meno di 1 secondo",
+        "millions": "{{number}} milioni di anni",
+        "billions": "{{number}} miliardi di anni",
+        "years": "{{number}} anni"
+      },
+      "status": {
+        "times": "In media ci vogliono, per le parole, {{words}}; per i caratteri, {{characters}}.",
+        "words": "Le parole danno {{ratio}} volte il lavoro dei caratteri.",
+        "characters": "I caratteri danno {{ratio}} volte il lavoro delle parole.",
+        "even": "Entrambi danno praticamente lo stesso lavoro."
+      },
+      "play": {
+        "title": "Lasci indovinare il ladro",
+        "hint": "Prima tolga una parola, poi ne aggiunga una. Dopo passi al metodo lento, bcrypt.",
+        "more": "Una parola in più",
+        "caption": "Ogni blocco è un pezzo della password. La striscia sottile nell’abitudine indica maiuscola o minuscola all’inizio. Tratteggiato: fin dove arriva in media il ladro in quel tempo.",
+        "words": "Numero di parole",
+        "words_hint": "Ogni parola è estratta da una lista di 7776, per esempio con cinque dadi.",
+        "length": "Numero di caratteri",
+        "kind": "Caratteri estratti fra",
+        "digits": "Cifre nell’abitudine",
+        "digits_hint": "L’abitudine: una parola, maiuscola o minuscola all’inizio, poi cifre e alla fine un segno speciale.",
+        "rate": "Tentativi al secondo",
+        "rate_hint": "La velocità con cui il ladro prova le password su una lista rubata. I pulsanti impostano valori misurati su una scheda grafica del 2022, per bcrypt con 32 giri.",
+        "method": "Una scheda grafica contro"
+      },
+      "kinds": {
+        "digits": "cifre (10)",
+        "lower": "minuscole (26)",
+        "lower_digits": "minuscole e cifre (36)",
+        "letters_digits": "lettere e cifre (62)",
+        "all": "tutta la tastiera inglese (94)"
+      },
+      "methods": {
+        "bcrypt": "bcrypt",
+        "sha256": "SHA-256",
+        "md5": "MD5"
+      },
+      "tiles": {
+        "words": "Parole",
+        "characters": "Caratteri",
+        "habit": "Abitudine"
+      },
+      "pieces": {
+        "view": "Sei barre: per quanto un pezzo in più moltiplica il lavoro del ladro",
+        "capital": "Maiuscola o minuscola all’inizio",
+        "digit": "Una cifra",
+        "letter": "Una minuscola",
+        "sign": "Un segno speciale",
+        "character": "Uno qualsiasi dei 94 caratteri",
+        "word": "Una parola della lista",
+        "caption": "Per quanto un pezzo estratto a sorte moltiplica il lavoro. A pari lunghezza della barra, pari moltiplicazione."
+      },
+      "model": {
+        "intro": "Un ladro che deve indovinare prova tutte le possibilità. Supponiamo che conosca la ricetta: sa che le parole sono cinque e ha la lista. Non conosce solo il sorteggio. Allora conta soltanto quante password può dare la ricetta.",
+        "count": "Ogni pezzo è estratto fra altrettante possibilità, quindi ogni pezzo moltiplica. Otto caratteri su 94 danno 6 milioni di miliardi di password, cinque parole su 7776 ne danno 28 miliardi di miliardi.",
+        "bits": "Numeri così sono scomodi. Perciò si conta quante volte il lavoro raddoppia, e lo si chiama bit. Una parola porta 12,9 bit, un carattere su 94 ne porta 6,6. Così larghi sono disegnati i blocchi.",
+        "time_intro": "Quanto dura dipende dal ladro. Ha una lista rubata in cui, al posto delle password, ci sono le loro impronte, e confronta con essa ogni tentativo.",
+        "time": "In media indovina dopo metà di tutte le possibilità. Con il metodo SHA-256 e una scheda grafica sono 1,6 giorni per otto caratteri su 94 e 20 anni per cinque parole.",
+        "habit_intro": "E se la password la si inventa da sé? Molti prendono una parola, magari con la maiuscola, e aggiungono una cifra e un segno speciale. Il ladro conosce anche questa abitudine.",
+        "habit": "Una parola su 7776, maiuscola o minuscola, le cifre e uno di 32 segni speciali: con una cifra, 5 milioni di possibilità o 22,2 bit. Sembra lunga come otto caratteri estratti a sorte e in questo modello, contro SHA-256, è indovinata in meno di un secondo."
+      },
+      "computed": {
+        "intro": "Qui non si simula nulla, si conta e si divide soltanto. I tempi valgono in media; il ladro può anche avere fortuna prima.",
+        "rates": "Le tre velocità le ha misurate nel 2022 lo specialista di sicurezza Sam Croley su una scheda grafica RTX 4090: 164 miliardi di tentativi al secondo contro MD5, 22 miliardi contro SHA-256, ma solo 184 000 contro bcrypt. Questo metodo è lento apposta: lavora in molti giri, è stato misurato con 32 e con più giri impiega più tempo in proporzione. Con 32 giri gli stessi otto caratteri resisterebbero 525 anni invece di 1,6 giorni. Con più schede o schede più nuove si va più veloci in proporzione.",
+        "hashing": "Che cosa sia una tale impronta lo mostra:",
+        "people": "Che nell’abitudine ogni parola sia ugualmente probabile è una nostra ipotesi, e la favorisce. Le persone vere hanno le loro preferite, e il ladro comincia da quelle. Nel 2012 Joseph Bonneau ha analizzato quasi 70 milioni di password vere senza vederle. Contro un ladro così le stima solo a circa 20 bit.",
+        "login": "Chi tenta nella pagina di accesso stessa non arriva così lontano. L’istituto di normazione americano NIST vi ammette al massimo 100 tentativi falliti di seguito. Così si indovinerebbe l’abitudine con una cifra in un caso su 50 000, se davvero ogni parola fosse ugualmente probabile.",
+        "left_out": "È tralasciato tutto ciò contro cui la lunghezza non aiuta: a chi scrive la password in una pagina falsa non servono nemmeno otto parole. Lo stesso vale se la si usa in due posti e uno dei due la perde in chiaro. Il NIST scrive inoltre che regole come «almeno una cifra e un segno speciale» portano meno di quanto si credesse."
+      },
+      "sweet": {
+        "answer": "Una password non è forte perché sembra complicata. È forte se è stata estratta a sorte fra moltissime ugualmente probabili. Allora il ladro può conoscere la ricetta e perfino la lista delle parole.",
+        "pieces": "Ogni pezzo estratto a sorte moltiplica il lavoro. Un segno speciale alla fine lo rende 32 volte più grande, una parola 7776 volte.",
+        "longer": "Perciò la lunghezza batte la varietà: dodici minuscole estratte a sorte danno 16 volte il lavoro di otto caratteri presi fra tutti i 94. E due parole valgono esattamente quanto cinque caratteri presi fra minuscole e cifre. Quattro parole non bastano ancora del tutto contro otto caratteri su 94; cinque danno 4664 volte il loro lavoro.",
+        "lot": "Questo vale solo se decide davvero la sorte. Anche il verso di una canzone ha cinque parole, ma le canzoni sono molte meno delle estrazioni possibili.",
+        "entropy": "Come si misura quanto c’è in un messaggio lo mostra:",
+        "lock": "E com’è provare tutta una serratura:"
+      },
+      "symbols": {
+        "Z": "il numero di password che la ricetta può dare",
+        "N": "fra quante possibilità è estratto un pezzo: 94 caratteri o 7776 parole",
+        "L": "il numero di pezzi",
+        "H": "la forza: quante volte il lavoro raddoppia",
+        "t": "quanto ci mette in media il ladro",
+        "v": "i tentativi al secondo",
+        "d": "il numero di cifre nell’abitudine"
+      }
+    },
+    "checks": {
+      "cases": {
+        "password": {
+          "letters": {
+            "title": "Dieci minuscole: 47,0 bit",
+            "setting": "Dieci caratteri estratti fra 26 minuscole.",
+            "reads": "La forza dei caratteri estratti.",
+            "why": "Verifica se sono giusti i bit con cui calcola questa pagina. La fonte dà un decimale."
+          },
+          "five_words": {
+            "title": "Cinque parole: 64,6 bit",
+            "setting": "Cinque parole estratte fra 7776.",
+            "reads": "La forza delle parole estratte.",
+            "why": "Verifica il valore che dà lo stesso inventore del metodo dei dadi Diceware."
+          },
+          "alphanumeric": {
+            "title": "Otto lettere e cifre: 252 giorni",
+            "setting": "Otto caratteri su 62, dieci milioni di tentativi al secondo.",
+            "reads": "Quanto ci vuole a provarli tutti: il doppio del tempo medio.",
+            "why": "Verifica il passaggio dalle possibilità al tempo con un calcolo del 2012, che dà giorni interi."
+          },
+          "habit": {
+            "title": "La solita abitudine: circa 20 bit",
+            "setting": "L’abitudine con una cifra.",
+            "reads": "La forza dell’abitudine.",
+            "why": "Confronta l’abitudine che supponiamo con una stima da quasi 70 milioni di password vere. Arriva a 22,2 bit, quindi è piuttosto troppo favorevole."
+          },
+          "four_words": {
+            "title": "Quattro parole contro otto caratteri: 0,6",
+            "setting": "Quattro parole su 7776, otto caratteri su 94.",
+            "reads": "Quanto lavoro danno le parole, rispetto ai caratteri.",
+            "why": "Verifica perché nel titolo ci sono cinque parole e non quattro. La fonte le dice più o meno uguali; il calcolo dà ai caratteri un piccolo vantaggio.",
+            "step": "7776 è 6⁵, quindi quattro parole sono 6²⁰ o 3,66·10¹⁵. Otto caratteri sono 94⁸ o 6,10·10¹⁵. Dividendo si ottiene 0,60."
+          },
+          "six_words": {
+            "title": "Sei parole contro SHA-256: 159 000 anni",
+            "setting": "Sei parole, una scheda grafica del 2022.",
+            "reads": "Quanto ci mette in media il ladro.",
+            "why": "Verifica il tempo medio con la velocità misurata che è impostata all’apertura della pagina.",
+            "step": "7776⁶ sono 2,21·10²³ password. La metà, divisa per 21,98 miliardi al secondo, sono 5,03·10¹² secondi, e un anno ha 31,6 milioni di secondi."
+          }
+        }
+      },
+      "symbols": {
+        "password_H": "la forza: quante volte il lavoro raddoppia",
+        "password_T": "il tempo per tutte le possibilità",
+        "password_Z": "il numero di password che la ricetta può dare",
+        "password_q": "quanto lavoro danno le parole, rispetto ai caratteri",
+        "password_t": "quanto ci mette in media il ladro"
+      }
+    }
+  }
+}

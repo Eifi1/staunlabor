@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "enigma": {
+      "at": {
+        "task": "Con Enigma l’esercito tedesco cifrava i suoi messaggi radio prima e durante la Seconda guerra mondiale. Si preme un tasto e una lampada mostra un’altra lettera. Se si preme di nuovo lo stesso tasto, di solito si accende un’altra lampada, perché a ogni pressione un rotore gira.",
+        "page": "Battete A più e più volte e cercate la lampada che non si accende mai. Poi avrete davanti un messaggio intercettato e potrete indovinare dove si trova una parola."
+      },
+      "view_machine": "La macchina: tre finestrelle con le lettere dei rotori e sotto 26 lampade, una delle quali accesa",
+      "view_path": "Il percorso della corrente dal tasto, attraverso il pannello a spinotti e i rotori, fino al riflettore e ritorno alla lampada lungo altri fili",
+      "view_tally": "Diagramma: quante volte si accende ciascuna delle 26 lampade battendo mille volte la stessa lettera",
+      "view_crib": "Un tratto del messaggio, sotto la parola supposta, e una striscia con tutti i posti in cui potrebbe trovarsi",
+      "play": {
+        "title": "Alla macchina",
+        "hint": "Premete i tasti. Se la lasciate andare, la macchina batte di continuo l’ultima lettera.",
+        "caption_machine": "In alto le finestrelle dei tre rotori. In giallo: la lampada accesa. Con il bordo colorato: la lettera premuta. La sua lampada resta spenta.",
+        "caption_path": "Il percorso della corrente all’ultima pressione: entra a destra dal tasto, passa per il riflettore all’estrema sinistra e torna alla lampada lungo altri fili. I punti sono i contatti dalla A alla Z, dall’alto in basso.",
+        "status": {
+          "none": "Premete un tasto.",
+          "lit": "Tasto {{number}}: premuta {{typed}}, si accende {{lit}}.",
+          "full": "Il foglio è pieno. Per ultima: premuta {{typed}}, accesa {{lit}}."
+        },
+        "keys": "Tasti",
+        "text": "Testo battuto",
+        "text_hint": "Solo le lettere dalla A alla Z, al massimo {{most}}.",
+        "typed": "Battuto",
+        "lit": "Acceso",
+        "rotor": {
+          "left": "Rotore sinistro",
+          "middle": "Rotore centrale",
+          "right": "Rotore destro"
+        },
+        "start": {
+          "left": "Inizio sinistro",
+          "middle": "Inizio centrale",
+          "right": "Inizio destro"
+        },
+        "cables": "Cavi sul pannello",
+        "cables_hint": "Ogni cavo scambia due lettere, prima dei rotori e ancora una volta dopo. Le coppie le fissa la pagina.",
+        "count": "Tanti cavi si possono inserire in {{plugs}} modi. Con i rotori si arriva a {{total}} impostazioni."
+      },
+      "crib": {
+        "title": "Cercare una parola nel messaggio",
+        "hint": "Fate scorrere la parola supposta sotto il messaggio. Dove una lettera sta sotto sé stessa, la parola non può trovarsi.",
+        "caption": "Incorniciate: le lettere che incontrano sé stesse. La striscia in basso mostra tutti i posti: pieno vuol dire impossibile, vuoto vuol dire possibile. La freccia indica il posto scelto.",
+        "place": "Posto della parola",
+        "next": "Prossimo posto possibile",
+        "left": "Restano: {{left}} posti su {{places}}. Per puro caso sarebbero circa {{expected}}.",
+        "word": "Parola supposta",
+        "word_hint": "Solo dalla A alla Z, al massimo {{most}} lettere.",
+        "words": "Parole da provare",
+        "message": "Messaggio",
+        "messages": {
+          "own": "Di questa macchina",
+          "textbook": "Esempio di Wikipedia"
+        },
+        "notes": {
+          "own": "Il testo in chiaro l’ha inventato questa pagina, in tedesco: una postazione segnala che non è successo nulla («Keine besonderen Ereignisse»). È cifrato con l’impostazione qui sopra.",
+          "absent": "La pagina conosce il testo in chiaro, e questa parola non vi compare. Un posto possibile, quindi, non dimostra ancora nulla.",
+          "textbook": "L’esempio dell’articolo sulla forzatura di Enigma. Lì si provano tre posti, qui i posti da 3 a 5."
+        },
+        "verdict": {
+          "empty": "Scrivete una parola.",
+          "clash": "Posto {{at}}: impossibile. Incontra sé stessa: {{letters}}.",
+          "free": "Posto {{at}}: nessuna lettera incontra sé stessa. La parola può stare qui.",
+          "true": "Posto {{at}}: nessuna lettera incontra sé stessa, e la parola sta davvero qui."
+        }
+      },
+      "chart": {
+        "reflector": "Riflettore",
+        "board": "Spinotti",
+        "lit": "Quante volte si accende la lampada",
+        "lamp": "Lampada",
+        "message": "Messaggio",
+        "word": "Parola supposta",
+        "place": "Posto della parola"
+      },
+      "model": {
+        "intro": "Un rotore è un disco con 26 contatti su ogni faccia. All’interno 26 fili li collegano alla rinfusa, e così ogni rotore cambia una lettera in un’altra. Tre rotori stanno uno accanto all’altro, davanti il pannello a spinotti, dietro il riflettore, che rimanda la corrente attraverso tutti i rotori.",
+        "steps": "Prima di ogni lettera il rotore destro gira di un passo. In un certo punto trascina quello centrale, e questo allo stesso modo quello sinistro. Così tutto il cablaggio cambia da una lettera all’altra.",
+        "way": "La corrente entra, il riflettore la manda su un altro contatto, e torna attraverso le stesse parti.",
+        "twice": "È pratico: se G diventa P, nella stessa posizione P diventa G. Il destinatario regola la sua macchina allo stesso modo e batte semplicemente il testo cifrato. Ma ha un prezzo.",
+        "never": "Perché A uscisse come A, la corrente dovrebbe tornare lungo lo stesso filo da cui è arrivata. Il riflettore dovrebbe collegare un contatto a sé stesso. Ma ne collega sempre due diversi, 13 coppie.",
+        "keys": "Il numero delle impostazioni non c’entrava. Di cinque rotori se ne scelgono tre in un certo ordine: 60 possibilità. Ogni rotore ha 26 posizioni, insieme 17 576. A ciò si aggiunge il pannello a spinotti.",
+        "count": "Con dieci cavi le impostazioni sono circa 1,59 · 10²⁰. Provarle tutte era senza speranza.",
+        "chance": "Quanto aiuta che nessuna lettera incontri sé stessa? In un posto sbagliato le lettere stanno una sopra l’altra come a caso. Ognuna incontra allora sé stessa in un caso su 26.",
+        "left": "Su 100 posti sbagliati una parola di 4 lettere ne supera circa 85, una di 25 lettere circa 38. Le parole lunghe sono dunque quelle che aiutano di più. È una media; il singolo messaggio se ne scosta.",
+        "poles": "Enigma fu forzata per la prima volta in Polonia. Alla fine del 1932 il matematico Marian Rejewski ricostruì il cablaggio dei rotori senza aver visto la macchina militare: con la matematica delle permutazioni e con i documenti di una spia, forniti dai servizi segreti francesi. Nel luglio 1939 i polacchi mostrarono i loro metodi a francesi e britannici.",
+        "bombe": "A Bletchley Park si cercarono poi parole che dovevano trovarsi nel testo in chiaro. Trovato il posto, la macchina di Alan Turing, la «bombe», passava in rassegna tutte le 17 576 posizioni di un ordine di rotori. Una posizione che portava a una contraddizione era scartata. Ciò che restava lo esaminavano le persone.",
+        "habits": "Aiutò l’abitudine. Una postazione in Nordafrica segnalava regolarmente «Keine besonderen Ereignisse», niente da segnalare. Senza simili errori d’uso, secondo il crittologo Robert Churchhouse, quasi certamente Enigma non sarebbe stata forzata."
+      },
+      "computed": {
+        "tables": "La pagina calcola con il cablaggio pubblicato dei rotori da I a V e del riflettore B. Ciascuno è una tabella di 26 lettere. Quando un rotore ha girato, la sua tabella si sposta:",
+        "shift": "Si avanza della rotazione, si legge la tabella e si torna indietro di altrettanto. Al ritorno la tabella si legge al contrario.",
+        "stepping": "È compresa anche una stranezza del meccanismo: quando il rotore centrale si trova esso stesso al suo punto di trascinamento, alla pressione successiva avanza ancora, insieme a quello sinistro.",
+        "left_out": "Sono tralasciati gli anelli regolabili dei rotori (qui stanno tutti su A), la macchina della marina con quattro rotori e tutto ciò che seguiva dopo aver trovato il posto. Dal posto alla chiave del giorno c’era ancora molto lavoro."
+      },
+      "sweet": {
+        "answer": "Con la matematica, con i documenti di una spia, con macchine e con le abitudini dei radiotelegrafisti. E con un difetto di Enigma stessa: nessuna lettera diventa mai sé stessa.",
+        "trick": "Il trucco è cancellare l’impossibile. Si suppone una parola che deve stare nel messaggio e la si fa scorrere sotto. Se da qualche parte una lettera incontra sé stessa, la parola non è lì. Non servono né l’impostazione né la macchina, solo carta.",
+        "caption": "{{letter}} battuta mille volte, con la vostra impostazione qui sopra. Tratteggiato: 40, se tutto si distribuisse in modo uguale sulle altre 25 lampade. Sopra {{letter}} non c’è barra.",
+        "keys": "Un numero enorme di impostazioni, dunque, non protegge da solo. Un piccolo schema che vale sempre rivela qualcosa all’avversario a ogni messaggio.",
+        "link_caesar": "Come si forza una scrittura segreta molto più semplice:"
+      },
+      "symbols": {
+        "x": "lettera premuta",
+        "e": "lettera che si accende",
+        "w": "il percorso di andata: pannello a spinotti e tre rotori",
+        "wback": "lo stesso percorso al ritorno",
+        "u": "il riflettore",
+        "y": "il contatto in cui la corrente raggiunge il riflettore, W(x)",
+        "n": "numero di cavi",
+        "kn": "modi di inserire n cavi",
+        "z": "numero di tutte le impostazioni",
+        "f": "posti che restano in media",
+        "s": "numero di tutti i posti",
+        "m": "numero di lettere della parola",
+        "a": "contatto a cui arriva la corrente, da 0 a 25",
+        "aback": "contatto da cui lascia il rotore",
+        "wiring": "tabella del rotore",
+        "d": "rotazione del rotore, da 0 a 25 passi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enigma": {
+          "lamp": {
+            "title": "G diventa P",
+            "setting": "Rotori I, II, III, inizio AAZ, nessun cavo, G battuta.",
+            "reads": "La lampada gialla, come numero nell’alfabeto.",
+            "why": "Verifica tutto il percorso della corrente: Tony Sale, il primo curatore del museo di Bletchley Park, ha calcolato questo esempio rotore per rotore."
+          },
+          "double": {
+            "title": "Il doppio passo",
+            "setting": "Rotori I, II, III, inizio ADU, nessun cavo, A battuta tre volte.",
+            "reads": "Le tre finestrelle, BFX, come numeri nell’alfabeto uno dopo l’altro: 2, 06, 24.",
+            "why": "Verifica il meccanismo: il rotore centrale avanza due volte di seguito, da D a E e subito dopo a F."
+          },
+          "plugs": {
+            "title": "Dieci cavi sul pannello",
+            "setting": "Dieci cavi.",
+            "reads": "Il primo numero sotto il cursore dei cavi.",
+            "why": "Verifica in quanti modi si possono inserire dieci coppie di 26 lettere."
+          },
+          "orders": {
+            "title": "Senza cavi solo un milione",
+            "setting": "Nessun cavo.",
+            "reads": "Il secondo numero sotto il cursore dei cavi.",
+            "why": "Verifica la parte dei rotori: il loro ordine e le loro posizioni.",
+            "step": "60 ordini per 17 576 posizioni danno 1 054 560. Senza cavi non si aggiunge nulla."
+          },
+          "clashes": {
+            "title": "L’esempio di Wikipedia",
+            "setting": "Messaggio di Wikipedia, KEINEBESONDERENEREIGNISSE al posto 5.",
+            "reads": "Il numero delle lettere incorniciate.",
+            "why": "Verifica lo scorrimento: nell’articolo a questo posto tre lettere sono in rosso, O, E e S."
+          },
+          "never": {
+            "title": "A non si accende mai per A",
+            "setting": "L’impostazione iniziale, mille volte A.",
+            "reads": "La barra sopra la A nella parte sul trucco.",
+            "why": "Verifica la debolezza che aiutò a cercare parole supposte."
+          }
+        }
+      },
+      "symbols": {
+        "enigma_e": "lettera che si accende; P è la 16ª dell’alfabeto",
+        "enigma_windows": "le lettere nelle finestrelle, da sinistra a destra",
+        "enigma_n": "numero di cavi, qui 10",
+        "enigma_kn": "modi di inserire n cavi",
+        "enigma_z0": "numero di impostazioni senza cavi",
+        "enigma_c5": "lettere che incontrano sé stesse al posto 5",
+        "enigma_ha": "quante volte si accende la lampada A"
+      }
+    }
+  }
+}

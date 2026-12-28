@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "rowingboat": {
+      "at": {
+        "boat": "Un canottiere siede su un sedile con le rotelle, con i piedi fissati alla barca. Viaggia all’indietro: la prua è alle sue spalle. Tirando distende le gambe e scorre verso prua. Poi toglie i remi dall’acqua e, piegando le ginocchia, scorre di nuovo verso poppa per il colpo successivo.",
+        "watch": "Vista dalla riva, la barca sembra procedere a strappi. Ci si aspetterebbe che sia più veloce mentre i remi tirano. A ritmo di gara è il contrario."
+      },
+      "view_scene": "Una barca da canottaggio vista di lato con il canottiere sul sedile scorrevole; sopra, le velocità di barca e canottiere",
+      "view_stroke": "Le velocità di barca e canottiere durante un colpo",
+      "view_still": "La velocità della barca durante un colpo, con un canottiere che scorre e con uno che sta fermo",
+      "scene": {
+        "boat": "Barca",
+        "rower": "Canottiere",
+        "pull": "Remi in acqua: tirano",
+        "glide": "Remi in aria: nessuno tira"
+      },
+      "chart": {
+        "boat": "barca",
+        "rower": "canottiere",
+        "slides": "barca, il canottiere scorre",
+        "sits": "barca, il canottiere sta fermo",
+        "drive": "i remi tirano",
+        "axes": "velocità (m/s) nel tempo (s)",
+        "caption": "Un colpo, da un’entrata in acqua alla successiva, misurato rispetto all’acqua. Punteggiata: la velocità media. La linea verticale è l’istante dell’immagine."
+      },
+      "play": {
+        "title": "Remare",
+        "hint": "La barca avanza al rallentatore. Confronti le due barre mentre il canottiere va avanti e indietro. Poi lo faccia stare fermo, o prenda una barca pesante. La velocità media resta quella che imposta.",
+        "caption": "Lei viaggia a fianco alla velocità media: la linea tratteggiata è dove sarebbe una barca a velocità costante. Il triangolo sullo scafo mostra come la barca vera oscilla davanti e dietro. Anche nelle barre in alto il tratto è la velocità media. La barca è disegnata più corta di quanto sia.",
+        "starts": {
+          "slides": "Sedile scorrevole",
+          "still": "Canottiere fermo",
+          "heavy": "Barca pesante"
+        },
+        "travel_m": "Percorso del canottiere nella barca",
+        "travel_m_hint": "Quanto si sposta il suo baricentro; a 0 sta fermo",
+        "rate": "Colpi",
+        "rate_hint": "In gare misurate gli uomini nel singolo facevano circa 34 colpi al minuto",
+        "speed_m_s": "Velocità media",
+        "speed_m_s_hint": "La trazione dei remi si adegua",
+        "hull_kg": "Massa della barca",
+        "hull_kg_hint": "Un singolo da gara pesa almeno 14 kg",
+        "crew_kg": "Massa del canottiere",
+        "crew_kg_hint": "Qui la resistenza dell’acqua resta uguale, anche se la barca sarebbe più immersa",
+        "fastest": "Barca, massimo",
+        "slowest": "Barca, minimo",
+        "scatter": "Variazione della barca attorno alla media",
+        "crew_fastest": "Canottiere, massimo",
+        "crew_slowest": "Canottiere, minimo",
+        "cost": "Quanto costano gli strappi",
+        "drag": "Potenza contro l’acqua",
+        "steady": "A velocità costante",
+        "waste": "Parte degli strappi",
+        "loss": "Velocità persa",
+        "race": "Tempo perso su 2000 m",
+        "status": {
+          "glide": "La barca è più veloce {{when}} s dopo l’uscita dei remi dall’acqua, a {{fast}} m/s: nessuno tira. È più lenta durante la trazione, {{since}} s dopo l’entrata dei remi, a {{slow}} m/s.",
+          "drive": "Con questa impostazione la barca è più veloce ancora durante la trazione, {{when}} s prima dell’uscita dei remi: {{fast}} m/s. È più lenta {{since}} s dopo la loro entrata, a {{slow}} m/s."
+        }
+      },
+      "sweet": {
+        "answer": "Perché il canottiere in quel momento scorre verso poppa e con i piedi tira la barca in avanti sotto di sé. Poiché è molto più leggera di lui, la barca accelera molto, mentre lui rallenta appena. Così è più veloce anche se in quel momento nessuno rema e l’acqua frena l’insieme. Anche una barca di 100 kg, più pesante di lui, nel modello è più veloce solo tra un colpo e l’altro; varia soltanto di meno.",
+        "numbers": "Qui il canottiere pesa 84 kg e la barca 14 kg, un sesto. La velocità di lui resta tra 3,9 e 4,7 m/s, quella della barca va da 3,1 a 5,1 m/s. Nel modello è massima 0,47 s dopo l’uscita dei remi dall’acqua. Durante la trazione è il contrario: il canottiere si spinge verso prua e con i piedi respinge indietro la barca. Per questo allora è più lenta.",
+        "caption": "La stessa barca con la stessa velocità media (punteggiata). Se il canottiere scorre, il massimo sta tra un colpo e l’altro; se sta fermo, alla fine della trazione.",
+        "still": "La controprova: se il canottiere sta fermo, la barca è più veloce mentre i remi tirano ancora, 0,07 s prima che escano dall’acqua, e va solo da 4,0 a 4,6 m/s. Anche con colpi lenti lo scorrimento incide meno: con 20 colpi al minuto e la stessa velocità media, nel modello la barca è più veloce già alla fine della trazione.",
+        "cost": "Gli strappi costano fatica. Nel modello la barca ha bisogno di 270 W contro l’acqua invece dei 254 W che basterebbero a velocità costante. Con la stessa potenza e senza strappi finirebbe i 2000 m 9,7 s prima; con il canottiere fermo sono solo 1,2 s. Eppure nessuno sta fermo: in una misurazione su canottieri d’élite il 45 % della potenza veniva dalle gambe. Quanto si perderebbe senza, questa pagina non lo calcola."
+      },
+      "model": {
+        "intro": "Tra un colpo e l’altro, dall’esterno agisce quasi solo l’acqua, che frena lo scafo. Il baricentro comune di canottiere e barca quindi rallenta. All’interno però il canottiere tira la barca e la barca il canottiere, con la stessa forza e in verso opposto.",
+        "share": "La quantità di moto che il canottiere perde, la barca la guadagna. Più la barca è leggera, più cambia la sua velocità. Entrambe le velocità sono contate qui dal baricentro comune.",
+        "share_numbers": "Anu Dudhia dell’Università di Oxford lo calcola per un equipaggio che ha l’80 % della massa totale: se si muove verso poppa a 0,2 m/s, la barca va 0,8 m/s più veloce. Con 84 e 14 kg non è quattro volte, ma sei. Nel modello il ritorno porta così fino a 0,81 m/s.",
+        "to_boatwalk": "Lo stesso a piedi, in una barca ferma:",
+        "drag": "L’acqua frena lo scafo, quattro volte tanto a velocità doppia. In una barca da gara, secondo Dudhia, circa l’80 % è attrito sulla superficie dello scafo.",
+        "power": "La potenza contro l’acqua cresce con il cubo della velocità. Perciò i momenti veloci costano più di quanto i lenti facciano risparmiare: a parità di media, la barca regolare ne richiede meno di tutte.",
+        "power_numbers": "L’esempio di Dudhia, con k = 1 kg/m: metà del tempo a 4 m/s e metà a 6 m/s richiede in media 140 W, sempre a 5 m/s solo 125 W, e si arriva ugualmente lontano.",
+        "measured": "Concorda con le barche vere? Per uomini nel singolo, in gare di 2000 m, la velocità della barca variava del 14,1 %; con lo stesso ritmo e la stessa velocità questa pagina dà il 14,9 %. Dal momento più lento al più veloce di un colpo si misurarono 1,6 m/s; nel modello è di più, 2,0 m/s. Il risultato dipende da un’ipotesi: che il baricentro del canottiere percorra 50 cm nella barca. Con 40 cm sarebbe il 12,3 %, con 60 cm il 17,6 %.",
+        "robots": "Sarebbe meglio allora far remare uno dopo l’altro i canottieri di un otto? All’École polytechnique, vicino a Parigi, otto piccoli robot l’hanno provato in una barca modello. La barca andava più regolare ma in media più lenta: mancava la spinta comune del ritorno."
+      },
+      "computed": {
+        "intro": "Due masse, la barca e il canottiere. Dall’esterno la trazione dei remi e l’acqua agiscono su entrambi insieme; come si dividono questa velocità lo decide lo scorrimento.",
+        "system": "Sopra: trazione meno resistenza cambia la velocità del baricentro comune. Il punto significa: variazione al secondo. Sotto: la barca è più lenta della quota di massa del canottiere per la sua velocità nella barca; quando scorre verso poppa, w è negativa e la barca più veloce.",
+        "solved": "Si cerca il colpo che finisce come è cominciato. La velocità media è data. La pagina divide il colpo in 500 passi, calcola la resistenza dalla velocità, da essa la trazione necessaria e la nuova velocità, e ripete finché nulla cambia più.",
+        "chosen": "Sono misurati la resistenza (3,19 kg/m, la media di cinque singoli) e che i remi stanno in acqua circa il 40 % del tempo. Questa pagina ha scelto come la trazione cresce e cala (mezza onda sinusoidale), che il canottiere parte e frena dolcemente, e il suo percorso: il sedile di un canottiere misurato faceva 51 cm, qui il baricentro fa 50 cm.",
+        "left_out": "Tralasciati: il peso e lo slancio dei remi; vento e onde; il beccheggio della barca; che la resistenza può seguire la velocità con un po’ di ritardo; che un canottiere più pesante immerge di più la barca; e la potenza che le pale perdono nell’acqua."
+      },
+      "symbols": {
+        "mc": "massa del canottiere",
+        "mb": "massa della barca",
+        "vc": "velocità del canottiere rispetto al baricentro comune",
+        "vb": "velocità della barca rispetto al baricentro comune",
+        "v": "velocità della barca rispetto all’acqua",
+        "mean": "velocità media della barca",
+        "cubes": "media del cubo della velocità",
+        "V": "velocità del baricentro comune",
+        "w": "velocità del canottiere nella barca, positiva verso prua",
+        "k": "coefficiente di resistenza dello scafo",
+        "R": "resistenza dell’acqua",
+        "P": "potenza media contro l’acqua",
+        "F": "trazione dei remi in avanti"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rowingboat_mc": "massa del canottiere",
+        "rowingboat_mb": "massa della barca",
+        "rowingboat_vc": "velocità del canottiere rispetto al baricentro comune",
+        "rowingboat_vb": "velocità della barca rispetto al baricentro comune",
+        "rowingboat_v": "velocità della barca rispetto all’acqua",
+        "rowingboat_mean": "velocità media della barca",
+        "rowingboat_cubes": "media del cubo della velocità",
+        "rowingboat_s": "variazione attorno alla media",
+        "rowingboat_p": "parte della potenza che costano gli strappi",
+        "rowingboat_q": "parte della velocità che si perde",
+        "rowingboat_u": "massimo eccesso di velocità della barca sul baricentro comune",
+        "rowingboat_d": "percorso del canottiere nella barca",
+        "rowingboat_tg": "tempo tra due trazioni"
+      },
+      "cases": {
+        "rowingboat": {
+          "ratio": {
+            "title": "Quattro volte più pesante: quattro volte tanto",
+            "setting": "Canottiere 80 kg, barca 20 kg.",
+            "reads": "Dudhia: se l’equipaggio si muove verso poppa a 0,2 m/s, la barca va 0,8 m/s più veloce.",
+            "why": "Verifica come canottiere e barca si dividono il moto. Masse scambiate si noterebbero qui."
+          },
+          "scatter": {
+            "title": "Misurato in gara: 14,13 % di variazione",
+            "setting": "Uomini nel singolo: 33,65 colpi al minuto, 15,40 km/h in media; qui il canottiere pesa 84 kg, la barca 14 kg.",
+            "reads": "Leão e altri: in gare di 2000 m la velocità della barca variava del 14,13 % della media (deviazione standard), ± 2,02 % da un canottiere all’altro.",
+            "why": "Verifica l’intero colpo con una misurazione in acqua. È ammesso quanto differiscono i canottieri."
+          },
+          "waste": {
+            "title": "Misurato: si perde il 6,2 % della potenza",
+            "setting": "Singolo, 29,6 colpi al minuto (la media delle sue tre prove), 4,3 m/s.",
+            "reads": "Kleshnev: nel singolo il 93,8 % della potenza sullo scafo serve alla velocità media, ± 0,8 %; il resto va nella variazione.",
+            "why": "Verifica quanto costano gli strappi. Non è detto a che velocità andassero quelle barche, perciò è ammesso il 20 %."
+          },
+          "slow": {
+            "title": "20 colpi al minuto: 1,4 % più lenta",
+            "setting": "20 colpi al minuto, 4,3 m/s.",
+            "reads": "Kleshnev: in media, a 20 colpi al minuto si perdeva circa l’1,4 % della velocità per la variazione.",
+            "why": "Verifica la perdita a ritmo tranquillo. La media comprende barche dal singolo all’otto, perciò è ammesso il 15 %."
+          },
+          "fast": {
+            "title": "40 colpi al minuto: 2,4 % più lenta",
+            "setting": "40 colpi al minuto, 4,3 m/s.",
+            "reads": "Kleshnev: a 40 colpi al minuto era circa il 2,4 %.",
+            "why": "Verifica che la perdita cresce con il ritmo: il canottiere va avanti e indietro più in fretta. Anche qui la media è su tutte le barche."
+          },
+          "surge": {
+            "title": "Il ritorno dà alla barca 0,81 m/s",
+            "setting": "L’inizio della pagina: 84 kg e 14 kg, 50 cm di percorso, 34 colpi al minuto.",
+            "reads": "Dudhia: il movimento del canottiere verso poppa spinge avanti la barca, nel rapporto inverso delle masse.",
+            "why": "Verifica il vantaggio che rende la barca più veloce tra un colpo e l’altro.",
+            "step": "Un colpo dura 60 s / 34 = 1,76 s, il tempo tra due trazioni è il 60 %, 1,06 s. In esso il canottiere scorre 0,5 m, accelerando e frenando dolcemente, a metà strada al doppio della media: 0,94 m/s nella barca. Alla barca tocca la quota del canottiere nella massa totale, 84/98."
+          }
+        }
+      }
+    }
+  }
+}

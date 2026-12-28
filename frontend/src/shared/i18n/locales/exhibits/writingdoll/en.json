@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "writingdoll": {
+      "at": {
+        "doll": "At a small desk sits a doll, 70 cm tall, writing with a goose quill. Pierre Jaquet-Droz, his son Henri-Louis and Jean-Frédéric Leschot built it and two others between 1768 and 1774. In Neuchâtel it still writes today.",
+        "discs": "Inside it, discs with a wavy rim turn. On the rim rests a tip that rises and falls with it, and levers pass this on to the hand. Three discs are enough: one for left and right, one for up and down, and one lifts the quill off the paper.",
+        "page": "Here you cut such discs for a word, and for your own name in your own hand too. What you write stays on this page: nothing is stored or sent."
+      },
+      "view_scene": "The doll writing; below it the three discs with their tips",
+      "view_board": "An empty sheet to write on yourself",
+      "view_chart": "How far the three tips rise, from the start of the word to its end",
+      "view_trick": "The same word, written by discs with 1, 8 and 40 pieces of writing",
+      "discs": {
+        "across": "left and right",
+        "up": "up and down",
+        "lift": "pen lift"
+      },
+      "play": {
+        "title": "Let it write",
+        "hint": "The discs turn and the hand writes. Crowd more “pieces of writing on a disc” together and see what becomes of the word. With “Write yourself” you cut the discs for your own name.",
+        "caption": "Faint, the word as it is meant; in colour, what the quill writes. Below, the three discs, which really sit one above the other on one axle, each with its round tip; the line on the disc shows where the word begins. The levers from the tips to the hand are not drawn.",
+        "word": "Word",
+        "shape_hi": "hi",
+        "shape_a": "a",
+        "shape_w": "W",
+        "shape_own": "Yours",
+        "draw": "Write yourself",
+        "cut": "Cut the discs",
+        "wipe": "Clear the sheet",
+        "cancel": "Put the sheet away",
+        "write_here": "Write here, stroke by stroke",
+        "pieces": "Pieces of writing on a disc",
+        "pieces_hint": "each as long as this one, one after another in one turn",
+        "base_mm": "Smallest radius of the discs",
+        "base_hint": "from the axle to the middle of the tip at its lowest",
+        "tip_mm": "Roundness of the tip",
+        "tip_hint": "its radius; a file just as round cuts the rim",
+        "furthest": "Quill off by, at most",
+        "dragged": "Way in the air that still leaves ink",
+        "steepest": "Steepest climb of the tips",
+        "room": "Rim per piece of writing",
+        "largest": "Largest radius",
+        "way": "Way of the quill",
+        "status": {
+          "true": "The hand writes the word as it is meant, to within less than 0.1 mm.",
+          "rounded": "Tight turns are lost: the quill is off by up to {{far}} mm.",
+          "drags": "The quill is off by up to {{far}} mm, and on about {{share}} % of its way through the air it stays on the paper.",
+          "never": "The quill no longer comes off the paper, and is off by up to {{far}} mm.",
+          "draw": "Write on the sheet, as many strokes as you like. “Cut the discs” makes three discs of them."
+        }
+      },
+      "chart": {
+        "caption": "How far each tip rises above its lowest place: faint, as the hand needs it; in colour, what the round tip makes of it. At the right the greatest rise the hand needs; the upright line is the moment in the picture above.",
+        "axis": "way of the quill, from start to end"
+      },
+      "trick": {
+        "caption": "The same word three times, written by discs shared by n = 1, 8 and 40 pieces of writing; faint, as it is meant. Smallest radius 30 mm, tip 1 mm."
+      },
+      "model": {
+        "intro": "The model splits the way of the hand into two directions, and each gets its own disc. The hand goes equally fast everywhere, through the air too, and at the end back to the start. For the word “hi” that is 161 mm in all.",
+        "rim": "The rim is the writing: where the hand should be further right, the middle of the tip stands further from the axle. A lever makes the way of the hand three times that of the tip. For up and down the same holds with the height.",
+        "turn": "This is how far the disc has turned once the share u of the piece is written. If n pieces of writing share the disc, each has only the nth part of a turn.",
+        "lift": "The third disc has high and low stretches. On the high ones its tip stands 4 mm further out, and the quill is in the air. If the tip rises less than 1 mm, the quill touches the paper.",
+        "steep": "How steeply the tip must climb, compared with the way round. Twice as many pieces of writing on the disc means the same climb on half as much rim: the tangent doubles. A larger disc makes it smaller.",
+        "round": "The tip is round, and a file just as round has cut the rim; with this tip it cannot be done more exactly. The file fits into a valley. But a peak pointing outwards it files on the way up and again on the way down, and the topmost bit is gone.",
+        "loss": "This is roughly what the hand lacks at a peak with two equally steep flanks, such as the middle peak of a W. With gentle flanks it is almost nothing, with steep ones it grows fast.",
+        "numbers": "Alone on a disc of 30 mm smallest radius, the word “hi” has 188 mm of rim, measured there. The steepest climb is 34°, and with a tip of 1 mm the quill is nowhere off by 0.1 mm. With eight pieces of writing it is 24 mm of rim each, 80° and up to 3.5 mm off. With forty, 4.7 mm of rim remain, and the quill is off by up to 19 mm.",
+        "history": "According to Wikipedia, the doll in Neuchâtel has such a system for each letter and writes texts of up to 40 letters. Which one comes next is set by a wheel that can be fitted anew: another sentence needs no new discs. That is why it is counted among the remote ancestors of the computer. We did not find the size of its discs in the sources we read; those here are our choice."
+      },
+      "computed": {
+        "places": "The page works out the whole way at 600 evenly spaced places. There is no time step: first every rim is cut, then at every place the tip is set upon it. Your own writing goes the same way.",
+        "cut": "The rim: in every direction as much is left as the round file spares on its whole way, hence the smallest k. φ runs over the places from which the file still reaches this direction.",
+        "rest": "The tip: it rests on the point of the rim that pushes it furthest out, hence the largest r′. Where r′ is smaller than the r from before, the hand falls short.",
+        "left_out": "Left out: play, friction and wear; what presses the tips onto the rim; that a lever swings in an arc. Nor is it reckoned that the doll presses harder or less, dips the quill and shakes it, and how the wheel picks a letter."
+      },
+      "sweet": {
+        "answer": "The doll cannot write, it reads off. The movement of a writing hand is held in the rim of its discs; the tips feel along it, and the hand repeats the movement, the same every time.",
+        "room": "Such a rim is a memory, and at some point it is full. If more writing crowds onto the same disc, the peaks grow steeper, and the round tip no longer renders them. For the word “hi” and with our sizes the quill is already off by up to 3.5 mm with eight pieces of writing on a disc, and from 15 on it no longer comes off the paper.",
+        "letters": "A larger disc or a finer tip helps: with a radius of 60 mm and a tip of 0.2 mm it is still 2.4 mm at forty pieces of writing. Or one gives every letter discs of its own, as in the doll in Neuchâtel. Whether its makers did so for this reason, we do not know.",
+        "epicycles": "Circles sitting on circles can hold a line too:",
+        "robotarm": "A robot arm has no discs. It works out how its joints must stand:"
+      },
+      "symbols": {
+        "r": "distance of the middle of the tip from the axle",
+        "r0": "smallest radius: that distance at the lowest place",
+        "x": "how far right of the word’s left edge the hand is",
+        "L": "lever: how many times larger the way of the hand is, here 3",
+        "theta": "angle the disc has turned",
+        "n": "pieces of writing on a disc",
+        "u": "share of the piece of writing, 0 to 1",
+        "alpha": "climb of the tip against the way round",
+        "delta": "what the hand lacks at the peak",
+        "rho": "radius of the round tip and of the file",
+        "k": "distance of the rim from the axle",
+        "phi": "angle to a neighbouring place",
+        "felt": "where the middle of the tip really stands, from the axle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "writingdoll_r": "distance of the middle of the tip from the axle",
+        "writingdoll_r0": "smallest radius: that distance at the lowest place",
+        "writingdoll_L": "lever: how many times larger the way of the hand is, here 3",
+        "writingdoll_n": "pieces of writing on a disc",
+        "writingdoll_alpha": "climb of the tip against the way round",
+        "writingdoll_delta": "what the hand lacks at the peak",
+        "writingdoll_rho": "radius of the round tip and of the file",
+        "writingdoll_b": "width of the word",
+        "writingdoll_h": "climb of the tip on this stretch",
+        "writingdoll_u": "share of the piece of writing this stretch takes",
+        "writingdoll_a": "rim per piece of writing, measured at the smallest radius"
+      },
+      "cases": {
+        "writingdoll": {
+          "largest": {
+            "title": "The rim stands out furthest where the W ends: 40.7 mm",
+            "setting": "A W, 32 mm wide, alone on discs of 30 mm smallest radius.",
+            "reads": "Smallest radius plus the climb of the tip. The lever triples, so the tip climbs by a third of the width.",
+            "why": "Checks the rule every rim is made by, at its outermost place."
+          },
+          "steepest": {
+            "title": "The steepest climb: 14.9°",
+            "setting": "The W alone on the disc, smallest radius 30 mm.",
+            "reads": "The climb divided by the stretch of rim on which it happens.",
+            "why": "Steepest here is not the letter but the third disc, which lifts the quill.",
+            "step": "The W has four strokes of 17 mm and 32 mm of way back, 100 mm in all. In the first quarter of the way back, 8 % of the whole, the disc lifts by 4 mm: tan α = 4/30 divided by 2π · 0.08, which is 0.265."
+          },
+          "crowded": {
+            "title": "Eight Ws on the disc: 64.8°",
+            "setting": "The same W, but eight pieces of writing on a disc.",
+            "reads": "The climb divided by the stretch of rim on which it happens.",
+            "why": "Eight times less rim means a tangent eight times larger, not an angle eight times larger.",
+            "step": "The tangent from before times eight: 0.265 · 8 = 2.12, which is 64.8°."
+          },
+          "corner": {
+            "title": "What is missing at the middle peak of the W: 0.47 mm",
+            "setting": "Eight Ws on discs of 60 mm smallest radius, tip 1 mm.",
+            "reads": "A circle between two equally steep flanks does not get into their apex.",
+            "why": "The sum by hand takes the flanks as straight. On the disc they are bent, so a deviation of 3 % is allowed.",
+            "step": "Each flank climbs 5 mm on 17 % of the piece, 65 mm from the axle: tan α = 0.576. The circle stays ρ · (1/cos α − 1) = 0.154 mm below the apex, and the lever makes 0.46 mm of it."
+          },
+          "room": {
+            "title": "Forty letters on one disc: 4.7 mm of rim each",
+            "setting": "Forty Ws on discs of 30 mm smallest radius.",
+            "reads": "The circumference at the smallest radius, shared among all.",
+            "why": "That is the most letters the doll writes. On one single disc each would have less than half a centimetre.",
+            "step": "2π · 30 mm is 188.5 mm; divided by 40 that gives 4.71 mm. The radius is our choice, the 40 is Wikipedia’s."
+          }
+        }
+      }
+    }
+  }
+}

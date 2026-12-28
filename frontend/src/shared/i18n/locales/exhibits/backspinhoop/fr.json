@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "backspinhoop": {
+      "at": {
+        "throw": "Un cerceau de gymnastique de 80 cm de diamètre file au ras du sol à 3 m/s. En le lâchant, la main l’a fait tourner en arrière, deux fois par seconde. Il glisse, ralentit, s’immobilise un instant et revient tout seul en roulant.",
+        "page": "Vous choisissez la vitesse du lancer, la vitesse de la rotation en arrière et la rugosité du sol."
+      },
+      "view_scene": "Le cerceau au sol vu de côté, avec des flèches pour son avance, la rotation de son bord et le frottement",
+      "view_speed": "La vitesse d’avance et celle du bord au fil du temps",
+      "view_ways": "La distance au point de lancer au fil du temps, à la même vitesse avec quatre rotations différentes",
+      "scene": {
+        "speed": "Avance",
+        "rim": "Bord",
+        "friction": "Frottement"
+      },
+      "chart": {
+        "speed": "Vitesse (m/s), en arrière sous zéro",
+        "grips": "roule à partir d’ici",
+        "way": "Distance au lancer (m)",
+        "caption": "L’avance et le bord vont l’un vers l’autre. Là où ils se rejoignent, le glissement cesse ; s’ils se rejoignent sous zéro, il revient en roulant. S’ils ne se rejoignent pas, il est déjà rentré avant. Le trait vertical est l’instant de l’image."
+      },
+      "play": {
+        "title": "À vous de lancer",
+        "hint": "Lancez, puis changez la vitesse, la rotation et le sol. Essayez aussi le disque ou la boule avec le même lancer.",
+        "throw": "Lancer",
+        "caption": "Vu de côté, à l’échelle ; en pointillé, le lieu du lancer. Flèche au centre : la vitesse à laquelle il avance. Flèche en haut : la vitesse à laquelle le bord tourne. Quand les deux vont dans le même sens et sont de même longueur, il roule. Flèche au sol : le frottement, tant que ça glisse. Moins veut dire en arrière. La partie colorée montre la rotation. Une fois revenu, l’image s’arrête.",
+        "body": "Ce qu’on lance",
+        "hoop": "Cerceau",
+        "disc": "Disque plein",
+        "ball": "Boule pleine",
+        "speed_m_s": "Vitesse en avant",
+        "speed_m_s_hint": "La vitesse à laquelle le cerceau quitte la main ; à 0, il est seulement posé.",
+        "spin_per_s": "Rotation en arrière",
+        "spin_per_s_hint": "Tours par seconde, à l’inverse du sens dans lequel il tournerait s’il roulait.",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "La rugosité du sol ; on a mesuré environ 0,3 pour du PVC sur du bois.",
+        "needed": "Revient à partir de",
+        "out": "Point le plus éloigné",
+        "grips": "Glisse pendant",
+        "roll": "Roule ensuite à",
+        "home": "De retour après",
+        "home_speed": "Vitesse au retour",
+        "status": {
+          "nothing": "Sans vitesse et sans rotation, il ne se passe rien.",
+          "ready": "Prêt : {{v}} m/s en avant, {{n}} tours par seconde en arrière.",
+          "ready_down": "Prêt : pas lancé, seulement posé, avec {{n}} tours par seconde en arrière.",
+          "out": "Glisse vers l’avant, encore à {{v}} m/s. Le bord tourne en arrière à {{w}} m/s.",
+          "turned": "Glisse vers l’avant, encore à {{v}} m/s, sans rotation en arrière : le bord tourne en avant à {{w}} m/s.",
+          "back": "Va déjà en arrière, à {{v}} m/s, et glisse encore : le bord tourne à {{w}} m/s.",
+          "home_slipping": "De retour au lieu du lancer après {{time}} s, en glissant encore, et à {{v}} m/s, aussi vite qu’au lancer.",
+          "behind": "Pas lancé, seulement posé : part en arrière en roulant à {{v}} m/s.",
+          "stands": "Dans ce modèle, reste là-bas : l’avance et la rotation s’épuisent au même instant.",
+          "on": "Ne revient pas : continue de rouler en avant à {{v}} m/s. Il reviendrait à partir de {{n}} tours par seconde.",
+          "slow": "Revient en roulant, mais à {{v}} m/s seulement. Dans le modèle, le retour prend {{time}} s ; l’image s’arrête avant.",
+          "rolls_back": "Ne glisse plus : revient en roulant à {{v}} m/s.",
+          "home": "De retour au lieu du lancer après {{time}} s, après s’être éloigné de {{out}} m. Roule à {{v}} m/s."
+        }
+      },
+      "sweet": {
+        "answer": "Le sol ne pousse qu’au point le plus bas. Si le cerceau tourne en arrière, ce point glisse vers l’avant, même quand le cerceau lui-même s’est déjà arrêté. Le sol continue donc de pousser vers l’arrière, et le cerceau revient. L’avance et la rotation diminuent aussi vite l’une que l’autre : après 1,02 s, les 3 m/s d’avance sont épuisés, et des 5,03 m/s de rotation au bord il reste 2,03 m/s. La moitié devient le voyage de retour, 1,01 m/s.",
+        "same": "La distance qu’il atteint ne dépend pas de la rotation, du moment qu’il revient : avec ce lancer, toujours 1,53 m. La rotation décide seulement où le cerceau quitte la courbe commune et commence à rouler.",
+        "caption": "Le même lancer avec 0,5, 1,19, 2 et 4 tours par seconde en arrière. Avec 0,5, le cerceau s’éloigne en roulant ; avec 1,19, il reste là-bas dans le modèle ; avec 2, il revient en roulant. Avec 4, il est de retour avant d’avoir cessé de glisser. Dans le modèle, il ne revient jamais plus vite qu’il n’a été lancé.",
+        "mass": "Un disque plein de même taille, lancé de la même façon, ne revient pas. Il lui faut 2,39 tours par seconde, à une boule pleine 2,98, au cerceau seulement 1,19. La masse du cerceau est tout au bord ; le même sol épuise donc sa rotation le plus lentement."
+      },
+      "model": {
+        "intro": "Deux vitesses suffisent : v, à laquelle le cerceau avance, et w, à laquelle son bord tourne en arrière. Le point le plus bas glisse sur le sol à v + w, et le frottement s’y oppose : vers l’arrière.",
+        "floor": "Le frottement freine l’avance et, comme il agit au bord, la rotation aussi. Tant que ça glisse, les deux diminuent régulièrement, et pour le cerceau (k = 1) aussi vite l’une que l’autre.",
+        "share": "k dit à quel point la masse est loin du centre : 1 pour le cerceau, 1/2 pour le disque plein, 2/5 pour la boule pleine. Plus k est petit, plus vite la rotation est épuisée.",
+        "rolls": "Le glissement cesse quand le point le plus bas est immobile. Alors v = −w, et le cerceau roule.",
+        "roll": "C’est la vitesse à laquelle il roule alors ; un moins veut dire vers l’arrière. Le coefficient de frottement n’apparaît pas.",
+        "needed": "Il revient s’il reste de la rotation une fois l’avance épuisée. Pour le cerceau, cela veut dire : le bord doit tourner en arrière plus vite que le cerceau n’avance.",
+        "bodies": "À 3 m/s, cela fait 1,19 tour par seconde pour le cerceau, 2,39 pour le disque et 2,98 pour la boule. Avec 2 tours par seconde, le disque continue à 0,32 m/s et la boule à 0,71 m/s.",
+        "out": "C’est la distance qu’il atteint s’il revient : celle sur laquelle le frottement épuise l’avance. Lancé deux fois plus vite, il va quatre fois plus loin.",
+        "smooth": "Un sol plus rugueux ne fait que raccourcir le chemin et la durée. Avec un coefficient de frottement de 0,6 au lieu de 0,3, le cerceau fait demi-tour après 0,76 m au lieu de 1,53 m et revient aux mêmes 1,01 m/s.",
+        "cueball": "La même chose avec une boule de billard, à qui un choc enlève son avance d’un coup :"
+      },
+      "computed": {
+        "closed": "Tant que ça glisse, le frottement est toujours le même dans le modèle. Tout tient donc en formules toutes faites, sans pas de temps.",
+        "grips": "C’est la durée du glissement ; à partir de là, il roule à vitesse constante.",
+        "values": "Le rayon est de 40 cm ; les règles de Special Olympics admettent pour les cerceaux de gymnastique un diamètre intérieur de 60 à 90 cm. Le coefficient de frottement de 0,3 est arrondi : Akbar, Rizkiyah et Abdullah ont mesuré 0,296 pour du PVC sur du bois. La vitesse et la rotation sont le choix de cette page. Le disque et la boule ont le même rayon que le cerceau.",
+        "left_out": "Ce qui est laissé de côté : la résistance au roulement, qui peut arrêter avant la fin un cerceau qui revient lentement ; l’air ; le rebond quand il touche le sol ; le fait qu’un cerceau s’incline et roule en courbe ; l’épaisseur du tube ; le fait que le frottement peut dépendre de la vitesse."
+      },
+      "symbols": {
+        "v": "vitesse en avant",
+        "w": "vitesse du bord, tournant en arrière",
+        "v0": "vitesse en avant au lancer",
+        "w0": "vitesse du bord au lancer, tournant en arrière",
+        "mu": "coefficient de frottement de glissement",
+        "g": "accélération de la pesanteur",
+        "t": "temps depuis le lancer",
+        "k": "à quel point la masse est loin du centre",
+        "I": "moment d’inertie",
+        "m": "masse",
+        "R": "rayon",
+        "vr": "vitesse de roulement, négative en arrière",
+        "s": "distance jusqu’au demi-tour",
+        "tr": "temps jusqu’au roulement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "backspinhoop": {
+          "wheel": {
+            "title": "Seulement posé : 2,51 m/s",
+            "setting": "Le cerceau n’est pas lancé ; il fait 2 tours par seconde et on le pose sur le sol.",
+            "reads": "Singh : une roue qui tourne, la masse au bord, glisse d’abord puis roule à la moitié de la vitesse qu’avait son bord, quel que soit le frottement.",
+            "why": "Vérifie la vitesse de roulement sans lancer."
+          },
+          "grips": {
+            "title": "Jusqu’au roulement : 0,854 s",
+            "setting": "Le même cerceau posé, coefficient de frottement 0,3.",
+            "reads": "Singh : la roue roule après le temps ω₀·r/(2·µ·g).",
+            "why": "Vérifie la durée du glissement."
+          },
+          "disc": {
+            "title": "Un disque plein : 1,68 m/s",
+            "setting": "Un disque plein, pas lancé, posé en faisant 2 tours par seconde.",
+            "reads": "Singh : pour un moment d’inertie quelconque, la vitesse est ω₀·r divisé par 1 + m·r²/I. Wikipédia : le moment d’inertie du disque plein est ½·m·r².",
+            "why": "Vérifie comment intervient la répartition de la masse."
+          },
+          "ball": {
+            "title": "Une boule en rétro : 0,707 m/s",
+            "setting": "Une boule pleine, lancée à 3 m/s et faisant 2 tours par seconde en arrière.",
+            "reads": "Alciatore, pour une boule de billard : à la fin, elle roule à 5/7 de sa vitesse plus 2/7 de celle de son bord ; la rotation en arrière compte négativement.",
+            "why": "Vérifie le lancer et la rotation ensemble, sur un corps qui ne revient pas."
+          },
+          "out": {
+            "title": "Jusqu’au demi-tour : 1,53 m",
+            "setting": "Le cerceau, lancé à 3 m/s et faisant 2 tours par seconde en arrière, coefficient de frottement 0,3.",
+            "reads": "HyperPhysics, pour une voiture aux roues bloquées : la distance d’arrêt ne dépend pas de la masse et devient quatre fois plus longue à vitesse double.",
+            "why": "Vérifie jusqu’où glisse le cerceau : aussi loin que quelque chose qui ne tourne pas du tout."
+          },
+          "home": {
+            "title": "Le retour : −1,01 m/s",
+            "setting": "Le cerceau, lancé à 3 m/s et faisant 2 tours par seconde en arrière.",
+            "reads": "Emigh et ses collègues donnent exactement ce lancer en exercice. Singh : le moment cinétique par rapport au point où la roue touche le sol se conserve.",
+            "why": "Vérifie la vitesse du retour.",
+            "step": "Par rapport au point du sol, l’avance compte m·R·v₀ et la rotation en arrière −m·R²·ω₀. Quand le cerceau roule, les deux font ensemble 2·m·R·v. En les égalant, on obtient (3 − 5,03)/2 = −1,01 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "backspinhoop_v": "vitesse de roulement",
+        "backspinhoop_v0": "vitesse au lancer",
+        "backspinhoop_omega0": "vitesse angulaire au début",
+        "backspinhoop_R": "rayon",
+        "backspinhoop_mu": "coefficient de frottement de glissement",
+        "backspinhoop_g": "accélération de la pesanteur",
+        "backspinhoop_t": "temps jusqu’au roulement",
+        "backspinhoop_m": "masse",
+        "backspinhoop_I": "moment d’inertie",
+        "backspinhoop_s": "distance jusqu’au demi-tour"
+      }
+    }
+  }
+}

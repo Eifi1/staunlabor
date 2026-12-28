@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "vinegaregg": {
+      "at": {
+        "egg": "A raw egg lies in a glass of vinegar. At once bubbles rise from the shell. After one to three days the shell is gone, and only a thin, soft skin holds the egg together.",
+        "page": "Here time runs faster, and a balloon over the glass catches the gas. You decide how much vinegar is in the glass and how strong it is."
+      },
+      "view_egg": "An egg in a glass of vinegar under a balloon; beside it a piece of the shell, much enlarged",
+      "view_chart": "The chalk still on the shell, over the hours",
+      "view_split": "The shell’s chalk, split by mass into calcium, carbon dioxide and oxygen",
+      "scene": {
+        "gas": "Gas: {{gas}} L",
+        "vinegar": "Vinegar: {{acid}} g/100 mL",
+        "shell": "Shell: {{left}} % left",
+        "skin": "Skin",
+        "white": "Egg white"
+      },
+      "chart": {
+        "none": "the same vinegar throughout",
+        "day": "fresh vinegar after 24 h",
+        "axis_y": "Chalk of the shell, %",
+        "axis_x": "Hours in the vinegar"
+      },
+      "split": {
+        "calcium": "Calcium: stays dissolved in the vinegar",
+        "gas": "Carbon dioxide: rises as gas",
+        "oxygen": "Oxygen: becomes part of water",
+        "caption": "The shell’s chalk, split by mass."
+      },
+      "play": {
+        "title": "Acid against shell",
+        "hint": "Let the hours run and watch the shell and the balloon. Then take only 100 mL of vinegar, or change it after a day. Five days take fifteen seconds here.",
+        "change": "Change the vinegar",
+        "changes": {
+          "none": "Never",
+          "day": "After 24 h"
+        },
+        "hours": "Time in the vinegar",
+        "vinegar": "Amount of vinegar",
+        "vinegar_hint": "The egg is covered by any of these amounts: the glass is narrow.",
+        "strength": "Acid in the vinegar",
+        "strength_hint": "Grams of acetic acid in 100 mL. Vinegar from a shop mostly has 5 to 6 g.",
+        "shell": "Mass of the shell",
+        "shell_hint": "An eggshell weighs about 6 g. About 95 % of it is chalk.",
+        "caption": "On the left glass, egg and balloon to one scale, on the right a piece of the shell from the side, much enlarged. The bubbles are carbon dioxide; their number and size are drawn freely.",
+        "chart_caption": "How much of the shell’s chalk is still there. The thick line belongs to your glass, the upright one to the time the glass shows just now.",
+        "never": "never: too little acid",
+        "status": {
+          "start": "The egg has just gone into the vinegar. What will become of the shell?",
+          "start_short": "The egg has just gone into the vinegar. In the model there is too little acid for this shell.",
+          "works": "After {{hours}} h, {{left}} % of the shell’s chalk is still there. {{gas}} L of carbon dioxide have risen already.",
+          "short": "After {{hours}} h, {{left}} % of the shell’s chalk is still there. In the model the acid does not suffice: {{stays}} % will stay.",
+          "spent": "The acid is as good as used up. {{left}} % of the shell’s chalk is left over.",
+          "gone": "The shell is gone, in the model after {{done}} h. {{gas}} L of carbon dioxide have risen, {{salt}} g of calcium acetate have dissolved in the vinegar. Only the skin still holds the egg."
+        },
+        "tiles": {
+          "need": "Vinegar needed at least",
+          "takes": "Chalk one filling dissolves",
+          "done": "Shell gone after",
+          "chalk": "Chalk still on the shell",
+          "gas": "Carbon dioxide so far",
+          "salt": "Calcium acetate so far",
+          "calcium": "Calcium in it"
+        }
+      },
+      "model": {
+        "intro": "The shell is about 95 % chalk, in chemistry calcium carbonate. Acid takes it apart. That makes carbon dioxide, which rises in bubbles, and calcium acetate, a salt that dissolves in the vinegar like sugar in tea. So the shell goes two ways: part of it into the air, part of it into the vinegar.",
+        "reaction": "Each calcium carbonate takes two molecules of acetic acid. They become one calcium acetate, one molecule of water and one molecule of carbon dioxide.",
+        "skin": "Under the chalk lie two thin skins of protein fibres. They are not made of chalk, and the vinegar does not dissolve them. That is why the egg stays whole.",
+        "need": "The mass of the chalk tells how much vinegar is needed at least. A shell of 6 g holds 5.7 g of chalk. With 5 g of acid in 100 mL it takes 137 mL of vinegar.",
+        "least": "That is the lowest limit. The model uses up all the acid, but in reality the last of a weak acid hardly works any more. In a laboratory, pieces of eggshell were stirred with 1.2 times the acid that would have been needed. After four hours about 4 % of the chalk was still there, read off a chart.",
+        "fresh": "Dissolving takes time, and the less acid is left, the slower it goes. Several instructions change the vinegar after a day. In the model with 200 mL the shell is then gone after 51 h instead of 70.5 h.",
+        "link_osmosis": "In the vinegar the egg also grows, because water gets through the skin. That is not computed here, but there:",
+        "link_limescale": "Water with carbon dioxide in it dissolves chalk too, and there it even comes back:"
+      },
+      "symbols": {
+        "chalk": "Chalk: calcium carbonate",
+        "acid": "Acetic acid",
+        "salt": "Calcium acetate, the dissolved salt",
+        "water": "Water",
+        "gas": "Carbon dioxide, the gas",
+        "Vmin": "Vinegar needed at least",
+        "m": "Chalk of the shell",
+        "MK": "Mass of a mole of chalk, 100.09",
+        "MS": "Mass of a mole of acetic acid, 60.05",
+        "beta": "Acid in one millilitre of vinegar",
+        "n": "Acid still there",
+        "n0": "Acid at the start",
+        "K": "Pace: the vinegar the shell strips of its acid in an hour",
+        "t": "Time in the vinegar",
+        "V": "Amount of vinegar in the glass",
+        "T": "Time until the shell is gone",
+        "VG": "Carbon dioxide",
+        "R": "Gas constant, 8.314",
+        "Tk": "Temperature, 293.15",
+        "p": "Air pressure, 101.325"
+      },
+      "computed": {
+        "pace": "In the model the shell is equally thick all over, and the chalk dissolves the faster, the stronger the vinegar still is. So the vinegar loses the same share of its acid every hour.",
+        "decay": "The acid falls exponentially as long as there is chalk left. Every two molecules of acid used up mean one calcium carbonate less.",
+        "time": "From this follows the time until the shell is gone. With less vinegar than needed there is no such time. With fresh vinegar the reckoning starts again after 24 h, with the rest of the shell.",
+        "barely": "Barely enough means very slow: at the end there is hardly any acid left. With 137 mL it takes eleven days in the model, with 400 mL it takes 51 h.",
+        "fitted": "The pace does not follow from the model, it is fitted to an experiment. Students of the University of British Columbia put whole eggs into 200 mL of white vinegar; on average the shells were gone after 70.5 h. How strong the vinegar was and how heavy the shells, their report does not say. Here 5 g of acid in 100 mL and 6 g are assumed.",
+        "misses": "The students also thinned the vinegar. At three quarters vinegar it took 83.75 h, in the model 149 h. At one half it took 132.75 h, and in the model the acid does not suffice at all. So their vinegar was probably stronger, or their shells were lighter, than assumed here. At one quarter the shell was not fully dissolved in their time, in the model it never is.",
+        "left_out": "Not computed are the carbon dioxide that stays dissolved in the vinegar, the bubbles that shield the shell, the shell’s pores and thin spots, warmth, and the pressure of the balloon’s rubber."
+      },
+      "sweet": {
+        "trick": "Almost half of the chalk goes into the air. Of 100 g of chalk, 44 g rise as carbon dioxide. 40 g are calcium and stay dissolved in the vinegar. The other 16 g are oxygen, which joins the acid’s hydrogen to make water.",
+        "gas": "The gas takes up a lot of room. The 5.7 g of chalk in a shell of 6 g become 1.37 L of carbon dioxide at 20 °C and air pressure.",
+        "link_soda": "The same gas, pressed into water:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vinegaregg_m": "Chalk of the shell",
+        "vinegaregg_MK": "Mass of a mole of chalk, 100.09",
+        "vinegaregg_MS": "Mass of a mole of acetic acid, 60.05",
+        "vinegaregg_beta": "Acid in one millilitre of vinegar",
+        "vinegaregg_n": "Acid still there",
+        "vinegaregg_n0": "Acid at the start",
+        "vinegaregg_V": "Amount of vinegar in the glass",
+        "vinegaregg_Vmin": "Vinegar needed at least",
+        "vinegaregg_VG": "Carbon dioxide",
+        "vinegaregg_R": "Gas constant, 8.314",
+        "vinegaregg_p": "Air pressure, 101.325",
+        "vinegaregg_t": "Time in the vinegar",
+        "vinegaregg_T": "Temperature, 293.15",
+        "vinegaregg_a": "Share of the acid lost per hour, 0.01634",
+        "vinegaregg_mCa": "Calcium of the shell",
+        "vinegaregg_MCa": "Mass of a mole of calcium, 40.08",
+        "vinegaregg_mtakes": "Chalk the vinegar dissolves",
+        "vinegaregg_tdone": "Time until the shell is gone",
+        "vinegaregg_r": "Chalk still there after the first day"
+      },
+      "cases": {
+        "vinegaregg": {
+          "calcium": {
+            "title": "A shell of 6 g holds 2.28 g of calcium",
+            "setting": "Shell 6 g, 200 mL of vinegar with 5 g of acid in 100 mL, after 120 h.",
+            "reads": "The dissolved calcium once the shell is gone.",
+            "why": "Tests how much of the chalk stays in the vinegar. The source rounds calcium’s share to 0.4; a deviation of 0.2 % is allowed."
+          },
+          "litre": {
+            "title": "One mole of acetic acid in a litre dissolves 49.5 g of chalk, so 100 mL dissolve 4.95 g",
+            "setting": "100 mL of vinegar with 6.0052 g of acid in 100 mL: one mole in a litre.",
+            "reads": "The chalk one filling dissolves.",
+            "why": "Tests whether the acid is counted rightly. In the source’s table a little acid is left over, in the model none: it is 1.1 % higher; 1.5 % are allowed."
+          },
+          "need": {
+            "title": "At least 136.8 mL of vinegar for one shell",
+            "setting": "Shell 6 g, 200 mL of vinegar with 5 g of acid in 100 mL, at the start.",
+            "reads": "The vinegar needed at least.",
+            "why": "Tests the figure this page is about.",
+            "step": "5.7 / 100.0869 = 0.05695 mol of chalk take 0.1139 mol of acid. That is 0.1139 · 60.052 = 6.84 g. At 0.05 g in each millilitre: 136.8 mL."
+          },
+          "gas": {
+            "title": "One shell gives 1.37 L of carbon dioxide",
+            "setting": "Shell 6 g, 200 mL of vinegar with 5 g of acid in 100 mL, after 120 h.",
+            "reads": "The carbon dioxide once the shell is gone.",
+            "why": "Tests the size of the balloon, at 20 °C and air pressure.",
+            "step": "0.05695 mol of chalk give as many moles of gas. A mole fills 22.414 L at 0 °C, at 20 °C 22.414 · 293.15 / 273.15 = 24.055 L. 0.05695 · 24.055 = 1.37 L."
+          },
+          "day": {
+            "title": "After a day 3.00 g of chalk are still there",
+            "setting": "Shell 6 g, 200 mL of vinegar with 5 g of acid in 100 mL, after 24 h.",
+            "reads": "The chalk still on the shell.",
+            "why": "Tests the reckoning over the hours by small steps of our own. It does not test the pace itself: that is fitted to the experiment’s 70.5 h.",
+            "step": "For 68.4 % of the acid to be used up after 70.5 h, 0.01634 of it goes per hour. In small steps it falls from 0.1665 to 0.1125 mol in 24 h. Half as much chalk is dissolved, 0.0270 of 0.05695 mol. That leaves 0.02994 mol or 3.00 g."
+          },
+          "changed": {
+            "title": "With fresh vinegar after a day: shell gone after 51.3 h",
+            "setting": "Shell 6 g, 200 mL of vinegar with 5 g of acid in 100 mL, changed after 24 h.",
+            "reads": "The time until the shell is gone.",
+            "why": "Tests what changing the vinegar brings, again by small steps. The Exploratorium’s instructions allow 48 h for both vinegars together.",
+            "step": "After 24 h, 0.02994 mol of chalk are still there. Fresh vinegar again has 0.1665 mol of acid; the rest takes 0.0599 of it. ln(0.1665 / 0.1066) / 0.01634 = 27.3 h. 24 + 27.3 = 51.3 h."
+          }
+        }
+      }
+    }
+  }
+}

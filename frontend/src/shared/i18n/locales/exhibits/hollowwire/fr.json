@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hollowwire": {
+      "at": {
+        "bar": "Un courant alternatif parcourt une grosse barre de cuivre. Il change sans cesse de sens ; dans le réseau, il va et vient cinquante fois par seconde. À côté se trouve la même barre, mais son milieu est percé.",
+        "page": "Vous choisissez la largeur du trou et la vitesse à laquelle le courant change. En dessous, vous lisez combien de métal il reste et quelle est la résistance de la barre creuse, comparée à la pleine."
+      },
+      "view_bars": "Deux coupes : à gauche la barre pleine, à droite la creuse, colorées selon le courant à chaque instant",
+      "view_chart": "Graphique : résistance de la barre creuse comparée à la pleine selon la largeur du trou, à votre fréquence et en courant continu",
+      "scene": {
+        "solid": "Barre pleine",
+        "hollow": "Barre creuse",
+        "resistance": "Résistance {{value}}",
+        "metal": "Métal {{value}}"
+      },
+      "chart": {
+        "now": "À votre fréquence",
+        "steady": "En courant continu",
+        "axis": "Trou, en % du diamètre"
+      },
+      "play": {
+        "title": "Pleine ou creuse",
+        "hint": "Percez la barre et observez sa résistance. Changez ensuite la fréquence.",
+        "presets": {
+          "mains": "Réseau, 50 Hz",
+          "hob": "Plaque à induction, 25 kHz",
+          "radio": "Radio, 1 MHz"
+        },
+        "hole_pct": "Trou, part du diamètre",
+        "frequency_hz": "Fréquence",
+        "frequency_hz_hint": "Combien de fois par seconde le courant va et vient. À 1 Hz, il se comporte ici presque comme un courant continu.",
+        "diameter_mm": "Épaisseur de la barre",
+        "metals": {
+          "copper": "Cuivre",
+          "aluminium": "Aluminium"
+        },
+        "caption": "Le courant dans la coupe, une couleur à l’aller, l’autre au retour ; plus elle est vive, plus il est dense, chaque barre étant mesurée à son propre courant maximal au bord. Ici, un cycle dure toujours 4 secondes. La ligne pointillée se trouve à une épaisseur de peau sous la surface. Les deux barres sont toujours dessinées à la même taille.",
+        "chart_caption": "La résistance de la barre creuse ; 100 % est la barre pleine à la même fréquence. Le point est votre barre ; un triangle au bord supérieur signifie : plus haut que le graphique ne va.",
+        "status": {
+          "solid_even": "Pas encore de trou. Au milieu, le courant est presque aussi dense qu’au bord, à {{middle}} % de la densité de celui-ci. Ici, tout le métal est utile.",
+          "solid_less": "Pas encore de trou. Au milieu, la densité de courant n’est que de {{middle}} % de celle du bord. Percez le milieu.",
+          "solid_empty": "Pas encore de trou. Au milieu, la densité de courant est inférieure à 1 % de celle du bord. Percez le milieu.",
+          "same": "Le trou enlève {{saved}} % du métal, et la résistance change de moins d’un demi pour cent.",
+          "falls": "Le trou enlève {{saved}} % du métal, et la résistance baisse même, de {{change}} %.",
+          "cheap": "Le trou enlève {{saved}} % du métal, et la résistance augmente de {{change}} %. En courant continu, ce serait {{steady}} %.",
+          "dear": "Le trou enlève {{saved}} % du métal, et la résistance augmente de {{change}} %, en courant continu de {{steady}} %. Le courant avait besoin de ce métal."
+        },
+        "tiles": {
+          "skin": "Épaisseur de peau",
+          "wall": "Paroi de la barre creuse",
+          "middle": "Densité de courant au milieu de la pleine, par rapport au bord",
+          "times": "Barre pleine : résistance par rapport au courant continu"
+        }
+      },
+      "model": {
+        "intro": "Un courant a un champ magnétique, autour du conducteur et à l’intérieur. Quand le courant change, le champ change, et cela crée dans le métal une tension qui freine le courant. Elle est la plus forte au milieu, et le courant se déplace donc vers l’extérieur. L’épaisseur de peau dit jusqu’où il pénètre encore.",
+        "skin": "L’épaisseur de peau : dans une grosse barre, à cette profondeur sous la surface, la densité de courant est tombée à un peu plus d’un tiers.",
+        "sizes": "Dans le cuivre, cela fait 9,2 mm à 50 Hz, 0,41 mm à 25 kHz et 0,065 mm à 1 MHz. Quatre fois plus vite signifie deux fois moins profond.",
+        "layer": "Une barre bien plus épaisse que l’épaisseur de peau a à peu près la résistance qu’aurait en courant continu un tube dont la paroi a cette épaisseur. À 5 cm et 25 kHz, c’est vrai à 1 % près dans le modèle.",
+        "strands": "Un tube se plie mal. Dans les bobines, on prend donc beaucoup de fils fins, chacun isolé, tressés de sorte que chacun se trouve tantôt dehors, tantôt dedans : le fil de Litz. Un seul fil de 0,1 mm est rempli de courant jusqu’au milieu à 25 kHz. Dans le faisceau, les fils se gênent et ne conduisent pas aussi bien que séparément. Le modèle ne calcule que la barre."
+      },
+      "computed": {
+        "intro": "On calcule en épaisseurs de peau : x est la distance à l’axe divisée par l’épaisseur de peau. Il ne reste alors ni le métal ni la fréquence dans les équations. La densité de courant est un nombre complexe ; sa seconde partie indique le retard du courant à cet endroit.",
+        "system": "Vers l’extérieur, la densité de courant croît d’autant plus que le courant passant plus à l’intérieur est grand : Q représente ce courant. Sur l’axe, ou au bord du trou, Q est nul.",
+        "steps": "De là, le calcul va jusqu’à la surface par pas d’au plus un quarantième d’épaisseur de peau, avec la méthode de Runge et Kutta. Au-delà de 30 épaisseurs de peau, le métal est considéré comme vide.",
+        "ratio": "La résistance, comparée à la barre pleine en courant continu. Seule compte la partie de la tension en phase avec le courant total ; l’autre ne produit pas de chaleur.",
+        "compared": "Les chiffres concordent avec des tables imprimées, mais elles aussi sont calculées. Nous n’avons comparé aucune mesure. Wikipédia cite un manuel qui donne pour un conducteur en cuivre de 10 cm² à 60 Hz une résistance supérieure de 23 % à celle en courant continu. Le modèle donne 32 % à 20 °C et 23 % à 75 °C, car le cuivre chaud conduit moins bien. Nous ne savons pas pour quelle température ni pour quelle structure du conducteur le manuel est valable.",
+        "left_out": "Laissés de côté : le conducteur par lequel le courant revient et tous ceux à proximité, car ils poussent le courant d’un côté ; l’échauffement de la barre ; les métaux magnétiques comme le fer, où la peau est bien plus mince."
+      },
+      "sweet": {
+        "answer": "Le courant alternatif se freine lui-même, surtout au milieu. Dans une barre de cuivre de 5 cm, à 50 Hz, la densité de courant au milieu est encore de 32 % de celle du bord. À 25 kHz, le milieu reste vide dans le modèle, et la barre pleine a 31 fois la résistance qu’elle a en courant continu. Un tube à paroi de 2,5 mm, soit 19 % du métal, conduit alors aussi bien.",
+        "lag": "Ce qui passe encore au milieu à 50 Hz arrive trop tard : un quart de cycle après le courant total. Quand celui-ci est maximal, il ne passe presque rien au milieu. Le milieu chauffe le métal et n’ajoute presque rien au courant. Dans le modèle, on fait même mieux sans lui : un trou de 2 cm enlève 16 % du cuivre, et la résistance baisse de 4 %. Elle est minimale avec une paroi d’environ 15 mm, un peu plus d’une fois et demie l’épaisseur de peau. Avec une paroi bien plus mince, elle monte brusquement.",
+        "used": "C’est pourquoi, dans les postes électriques, on prend des tubes au lieu de barres pleines pour les très grands courants. Dans le câble à la maison, cela n’en vaut pas la peine : dans un fil de cuivre de 1,4 mm, à 50 Hz, le courant est aussi dense au milieu qu’au bord.",
+        "link_line": "Les lignes aériennes ont souvent une âme en acier. C’est elle qui porte le câble ; le courant, lui, passe presque entièrement dans l’aluminium, qui conduit bien mieux. Combien se perd en route :",
+        "link_hob": "Dans la plaque à induction, le courant chauffe dans la mince peau du fond de la casserole :",
+        "link_cellar": "Selon la même loi, l’été et l’hiver pénètrent dans le sol, plus faibles et plus tardifs en profondeur :"
+      },
+      "symbols": {
+        "delta": "épaisseur de peau",
+        "rho": "résistivité du métal",
+        "f": "fréquence du courant",
+        "mu": "constante magnétique",
+        "D": "diamètre de la barre",
+        "R": "résistance en courant alternatif",
+        "i": "unité imaginaire, un quart de cycle d’avance",
+        "l": "longueur de la barre",
+        "J": "densité de courant, complexe",
+        "Q": "mesure du courant qui passe plus à l’intérieur, complexe",
+        "x": "distance à l’axe, en épaisseurs de peau",
+        "x0": "là où commence le métal : sur l’axe ou au bord du trou",
+        "X": "rayon de la barre, en épaisseurs de peau",
+        "R0": "résistance de la barre pleine en courant continu"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hollowwire_delta": "épaisseur de peau",
+        "hollowwire_rho": "résistivité du métal",
+        "hollowwire_f": "fréquence du courant",
+        "hollowwire_mu": "constante magnétique",
+        "hollowwire_D": "diamètre de la barre",
+        "hollowwire_R": "résistance en courant alternatif",
+        "hollowwire_i": "unité imaginaire, un quart de cycle d’avance",
+        "hollowwire_R0": "résistance du même conducteur en courant continu",
+        "hollowwire_g": "valeur de la table en x",
+        "hollowwire_x": "argument de la table, ici 4,2",
+        "hollowwire_z": "rayon complexe de la barre, en épaisseurs de peau",
+        "hollowwire_J01": "fonctions de Bessel d’ordre zéro et un",
+        "hollowwire_beta": "épaisseur de la paroi, en épaisseurs de peau",
+        "hollowwire_tau": "épaisseur de la paroi du tube",
+        "hollowwire_Rinf": "résistance avec une paroi très épaisse",
+        "hollowwire_RV": "résistance de la barre pleine",
+        "hollowwire_h": "diamètre du trou divisé par celui de la barre"
+      },
+      "cases": {
+        "hollowwire": {
+          "depth": {
+            "title": "La peau à 1 MHz : 65,2 µm",
+            "setting": "Barre de cuivre de 10 mm d’épaisseur, 1 MHz, pleine.",
+            "reads": "L’épaisseur de peau dans le cuivre.",
+            "why": "Vérifie l’épaisseur de peau sur une table."
+          },
+          "solid": {
+            "title": "La barre pleine à 60 Hz : 1,752 fois",
+            "setting": "Barre de cuivre de 50 mm d’épaisseur, 60 Hz, pleine.",
+            "reads": "De combien la résistance est plus grande en courant alternatif qu’en courant continu.",
+            "why": "Vérifie la résistance de la barre pleine sur une table du Bureau of Standards américain de 1924. L’argument est ici 4,198, la table a 4,2."
+          },
+          "bessel": {
+            "title": "La même barre à 50 Hz : 1,615 fois",
+            "setting": "Barre de cuivre de 50 mm d’épaisseur, 50 Hz, pleine.",
+            "reads": "De combien la résistance est plus grande en courant alternatif qu’en courant continu.",
+            "why": "Vérifie le calcul pas à pas sur la formule fermée avec fonctions de Bessel, sommée ici à la main en série."
+          },
+          "thin_tube": {
+            "title": "Un tube mince : 1,898 fois",
+            "setting": "Barre de cuivre de 60 mm d’épaisseur, 7565 Hz, trou de 95 % du diamètre.",
+            "reads": "De combien la résistance est plus grande en courant alternatif qu’en courant continu.",
+            "why": "Vérifie le tube sur la table pour une paroi plane de deux épaisseurs de peau. Le modèle donne 1,875, car son tube est rond ; 2 % sont admis."
+          },
+          "best_wall": {
+            "title": "La meilleure paroi : 0,917 fois la barre pleine",
+            "setting": "Barre de cuivre de 60 mm d’épaisseur, 4667 Hz, trou de 95 % du diamètre.",
+            "reads": "La résistance du tube divisée par celle de la barre pleine.",
+            "why": "Vérifie qu’un tube peut conduire mieux que la barre pleine. Le modèle donne 0,919, car son tube est rond ; un demi pour cent est admis.",
+            "step": "La formule de la paroi plane, divisée par son épaisseur, donne la résistance par rapport à une paroi très épaisse. Elle est minimale à π/2 épaisseurs de peau : sinh π sur (cosh π + 1) donne 0,917. La table montre la même chose : 1,468 à 1,6, divisé par 1,6."
+          },
+          "slow": {
+            "title": "Un courant lent : 1,333 fois",
+            "setting": "Barre de cuivre de 10 mm d’épaisseur, 1 Hz, trou de 50 % du diamètre.",
+            "reads": "La résistance de la barre creuse divisée par celle de la pleine.",
+            "why": "Vérifie qu’avec un courant lent seul compte le métal qui reste.",
+            "step": "À 1 Hz, l’épaisseur de peau est de 65 mm, bien plus que l’épaisseur de la barre. Un trou deux fois moins large enlève un quart de la surface, il en reste trois quarts : 1 sur 0,75 donne 1,333."
+          }
+        }
+      }
+    }
+  }
+}

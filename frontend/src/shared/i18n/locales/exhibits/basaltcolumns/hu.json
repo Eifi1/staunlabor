@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "basaltcolumns": {
+      "at": {
+        "task": "Az észak-írországi Óriások útján mintegy 40 000 bazaltoszlop áll szorosan egymás mellett, a legtöbbnek hat sarka van. Senki sem faragta őket: a láva kihűlt, összehúzódott és megrepedt. Egy friss lávatavon azonban a repedések többnyire derékszögben találkoznak, mint a kiszáradt sárban. Honnan jön hát a hat sarok?",
+        "page": "Itt felülről látja a repedéseket. A lávafolyás alján indulnak, és lépésről lépésre nőnek felfelé a forró kőzetbe. A kép azt a metszetet mutatja, ahol a hegyük éppen tart; a darabokban álló szám a sarkokat számolja. Alatta egyetlen, kihúzott oszlop áll."
+      },
+      "view_ground": "A repedések felülről: 48 darab, mindegyikben a sarkainak száma, a hatsarkúak színezve",
+      "view_column": "Egyetlen oszlop a talajtól a repedések hegyéig, mellette magasságskála",
+      "view_chart": "Diagram: egy darab sarkainak átlaga a talajtól a tetőig, szaggatottan a szomszédok átlaga",
+      "corners": "{{corners}} sarok",
+      "play": {
+        "title": "Repedések növesztése",
+        "hint": "Hagyja emelkedni a repedéseket, vagy húzza a lépések csúszkáját. Koppintson egy darabra, hogy kihúzza az oszlopát.",
+        "again": "Új talaj",
+        "next_column": "Másik oszlop",
+        "material": "Mi reped",
+        "materials": {
+          "lava": "Bazaltláva",
+          "starch": "Keményítőpép"
+        },
+        "striae": "A repedések lépései",
+        "striae_hint": "A repedések rándulásokkal nőnek. A bazaltban minden lépés egy sávot hagy az oszlopokon.",
+        "width": "Oszlopszélesség",
+        "width_hint": "Egy ugyanekkora területű kör átmérője. A valóságban a hűlés üteme szabja meg a szélességet; itt Ön választja a szélességet, és abból adódik az ütem.",
+        "caption_ground": "Színezve: a hatsarkú darabok. Kerettel: a következő kép oszlopa. Saroknak a 150° alatti szög számít. Ami az egyik oldalon kilóg, a szemközti oldalon visszajön.",
+        "caption_column": "A keretezett oszlop, lent a talaj, fent a repedések hegye. A magasság nagyjából az ötödére van összenyomva, két vékony vonal között öt lépés van.",
+        "caption_starch": "A keményítőnél a kép fejjel lefelé áll: a pép felülről szárad, és a repedések lefelé nőnek.",
+        "caption_chart": "Egy darabnak már az első képtől fogva átlagosan hat szomszédja van. A sarkok fölfelé haladva zárkóznak fel.",
+        "status": {
+          "ground": "A talajon minden repedés derékszögben találkozik: mind a {{pieces}} darabnak négy sarka van.",
+          "lava": "{{height}} m-rel a talaj fölött egy darabnak átlagosan {{corners}} sarka van. Pontosan hat sarka {{pieces}} darab közül ennyinek van: {{six}}.",
+          "starch": "{{height}} mm mélyen a pépben egy darabnak átlagosan {{corners}} sarka van. Pontosan hat sarka {{pieces}} darab közül ennyinek van: {{six}}."
+        },
+        "tiles": {
+          "y_share": "105° és 135° közötti szögek",
+          "stria": "Egy lépés magassága",
+          "speed": "A repedések napi útja",
+          "days": "Eddig eltelt idő",
+          "hours": "Eddig eltelt idő"
+        }
+      },
+      "chart": {
+        "axis_y": "Átlagos szám",
+        "neighbours": "Szomszédok",
+        "corners": "Sarkok",
+        "axis_x": "Magasság, oszlopszélességben"
+      },
+      "model": {
+        "tension": "A hűlő bazalt össze akar húzódni, de a mellette lévő kőzet fogva tartja. Így feszültség alá kerül, amíg meg nem reped. Egy repedés főleg keresztben oldja a feszültséget, hosszában sokkal kevésbé.",
+        "tee": "Ezért egy későbbi repedés úgy kanyarodik, hogy derékszögben érjen egy korábbihoz, és ott véget ér. A csomópont T alakú. A modellben így tört össze a talaj: hat repedés végigfut rajta, az összes többi egy repedésnél ér véget.",
+        "euler": "Minden csomópontban három repedésszakasz találkozik, és minden szakasz két szomszédot választ el. Euler képlete ebből átlagosan hat szomszédot ad, akár derékszögűek a repedések, akár nem. A nulla a szegély nélküli talajra érvényes; sok darabnál egy szegély alig változtat az átlagon.",
+        "corners": "Minden darabra két csomópont jut. Egy T-nél a három darab közül csak kettőnek van ott sarka, a harmadiknak a széle egyenesen halad tovább: 2 · 2 = 4 sarok. Egy három hasonló szögű csillagnál mindháromnak van: 2 · 3 = 6.",
+        "climb": "A repedések minden lépése az előzőt követi, de nem pontosan. Hogy melyik repedés ér először egy csomóponthoz, újra meg újra változik. Hosszú távon a három közül egyiknek sincs elsőbbsége, és a csomópont addig mozdul, amíg a szögek egyenlők nem lesznek, egyenként 120°. Így magyarázza Lucas Goehring fizikus. Ezt az elmozdulást agyag repedésein mérte, amelyet újra meg újra megnedvesített és kiszárított.",
+        "width": "Hogy milyen szélesek lesznek az oszlopok, az ütemen múlik. Ha a hideg lassan hatol a lávába, vastag a feszültség alatt álló réteg, és a repedések messze vannak egymástól. Ha gyorsan, az oszlopok keskenyek.",
+        "speed": "Az ütem és az oszlop sugarának szorzata, osztva a hődiffuzivitással, keskeny és széles oszlopoknál nagyjából ugyanazt a számot adja: 0,3 ± 0,1 a Columbia folyó menti bazaltoszlopoknál. 50 cm széles oszlopoknál ez napi 6,7 cm.",
+        "kilauea": "Hogy mennyire durva a szabály, azt a hawaii Kilauea Iki lávatava mutatja: ott a front napi 0,6 cm-t haladt, és a környékbeli oszlopok sugara 1–2 m. Ezekre a számítás napi 1,7–0,8 cm-t ad.",
+        "starch": "A nedves kukoricakeményítő száradáskor ugyanilyen oszlopokra reped, csak itt nem a hideg, hanem a szárazság halad előre. Egy kísérletben az oszlopok körülbelül 2 mm szélesek voltak, és a repedések napi 1,6 cm-t haladtak. A 0,2-es számmal, amely ugyanebből a kísérletből való, és csak kettes szorzón belül biztos, a számítás 1,8 cm-t ad.",
+        "link_voronoi": "Egy másik, egyenes határú, pontok köré épített hálót mutat be:"
+      },
+      "computed": {
+        "start": "A talaj egy szegély nélküli négyzet. Hat repedés végigfut rajta, 24 közöttük áll, és további 24 mindig a legnagyobb darabot osztja ketté; hogy pontosan hol, azt a sorsolás dönti el. Ezután minden csomópont 130-szor mozdul el.",
+        "drift": "Minden csomópont arra mozdul, amerre a három repedése együtt mutat. Három egyenlő szögnél a három irány kiegyenlíti egymást. A második tag fékez: az ellen hat, hogy a nagy darabok nőjenek, a kicsik pedig zsugorodjanak.",
+        "height": "Egy lépés 0,14 oldalhossznyi magas, ahogy a Columbia folyó menti oszlopokon mérték. 130 lépés után a repedések nagyjából tíz oszlopszélesség magasan járnak: 50 cm széles oszlopoknál ez 5,0 m, mégpedig 74 nap után.",
+        "ours": "Az elmozdulás törvénye a miénk; a források az irányt és az okot írják le, képletet nem adnak. Az ütemét úgy választottuk, hogy a háló öt-tíz oszlopszélesség után rendezett legyen, mint a lávában és a keményítőben, a féket pedig úgy, hogy a területek fent nagyjából annyira szórjanak, mint az Óriások útján: sok talaj átlagában körülbelül 31 % a 32 %-kal szemben.",
+        "left_out": "Kimaradt maga a feszültség, a megálló repedések, az egyesülő vagy újonnan induló oszlopok és a helyet cserélő csomópontok. A talaj közelében a láva gyorsabban hűl, és a lépések alacsonyabbak; a modellben az ütem és a lépés mindenütt egyforma. A valódi lávában a darabok eleinte nagyon különböző méretűek, majd kiegyenlítődnek; itt már a talajon hasonló nagyságúak."
+      },
+      "sweet": {
+        "answer": "A láva nem törekszik hatszögekre. Egy darabnak már az első, derékszögű repedések után átlagosan hat szomszédja van, annyi, mint egy téglának a falban. Csak nem látszik: ahol egy repedés a darab szélénél véget ér, ott a széle egyenesen halad tovább.",
+        "count": "Továbbnövés közben minden csomópont három hasonló szöget kap. Az egyenes szél ott megtörik, és minden szomszédnak saját oldala lesz. Nem kell hozzá sok: azon a talajon, amellyel az oldal kezdődik, egy csomópont átlagosan 0,16, legfeljebb 0,26 oszlopszélességnyit mozdul el. Fent ott minden darabnak annyi sarka van, ahány szomszédja, és a 48 darabból 26-nak pontosan hat.",
+        "real": "A természetben sem lesz mind hatszög. Az Óriások útján a szögek 70 %-a esik 105° és 135° közé, a modell tetején körülbelül 80 %, talajonként kicsit több vagy kevesebb: többnyire rendezettebb lesz, mint a kő. Hawaiin, körülbelül 20 cm széles oszlopoknál a T-től a csillagig tartó átalakulás nagyjából 1 m-t igényelt, vagyis öt szélességnyit.",
+        "link_honeycomb": "Hogy a méhek miért építenek hatszögeket, azt megmutatja:"
+      },
+      "symbols": {
+        "V": "a csomópontok száma",
+        "E": "a csomópontok közötti repedésszakaszok száma",
+        "F": "a darabok száma",
+        "n": "egy darab szomszédai, átlagosan",
+        "e": "egy darab sarkai, átlagosan",
+        "t": "a T alakú csomópontok aránya",
+        "v": "a repedések hegyének sebessége",
+        "Pe": "Péclet-szám, lávában 0,3",
+        "kappa": "a bazalt hődiffuzivitása, 6,5 · 10⁻⁷",
+        "b": "oszlopszélesség",
+        "dx": "egy csomópont elmozdulása egy lépésben",
+        "u": "a három repedés iránya, mindegyik 1 hosszú",
+        "Ai": "a csomópontnál lévő i. darab területe; az átlagos terület 1",
+        "grad": "az elmozdulás, amellyel ez a terület a leggyorsabban nő",
+        "h": "a repedések hegyének magassága a talaj fölött",
+        "k": "a lépések száma",
+        "w": "az oszloppal azonos területű hatszög oldala"
+      }
+    },
+    "checks": {
+      "cases": {
+        "basaltcolumns": {
+          "tees": {
+            "title": "A talajon: négy sarok",
+            "setting": "A talaj az első lépés előtt.",
+            "reads": "Mind a 48 darab sarkai, átlagosan.",
+            "why": "Azt ellenőrzi, hogy a derékszögű repedések négysarkú darabokat adnak, bár mindegyiknek átlagosan hat szomszédja van.",
+            "step": "Euler képlete szerint csomópontonként három repedés darabonként két csomópontot ad. Egy T-nél a három darab közül kettőnek van sarka. Ez 2 · 2 = 4."
+          },
+          "neighbours": {
+            "title": "Kezdettől fogva: hat szomszéd",
+            "setting": "A talaj az első lépés előtt.",
+            "reads": "Mind a 48 darab szomszédai, átlagosan; a diagramon a szaggatott vonal.",
+            "why": "A hálót Euler képletével ellenőrzi: ahol mindig három repedés találkozik, ott egy darabnak átlagosan pontosan hat szomszédja van."
+          },
+          "causeway": {
+            "title": "Fent: szögek, mint az Óriások útján",
+            "setting": "Bazaltláva, 50 cm széles oszlopok, 130 lépés után.",
+            "reads": "A csomópontok összes szöge közül a 105° és 135° közöttiek aránya.",
+            "why": "A modellt a kővel veti össze. Rendezettebb lesz: hiányzik belőle, ami a természetben az oszlopokat megzavarja."
+          },
+          "speed": {
+            "title": "50 cm széles oszlopoknál: napi 6,7 cm",
+            "setting": "Bazaltláva, 50 cm széles oszlopok.",
+            "reads": "A repedések üteme az oszlopok szélességéből.",
+            "why": "A szélesség és az ütem összefüggését ellenőrzi.",
+            "step": "Pe = v·R/κ, a sebességre rendezve: 0,3 · 6,5 · 10⁻⁷ m²/s osztva 0,25 m-rel 7,8 · 10⁻⁷ m/s. Napi 86 400 s-mal szorozva ez 6,7 cm."
+          },
+          "height": {
+            "title": "130 lépés: körülbelül 10 m magas",
+            "setting": "Bazaltláva, 1 m széles oszlopok, 130 lépés után.",
+            "reads": "A magasság a lépések számából és a hatszög oldalából.",
+            "why": "A lépések magasságát ellenőrzi: az oszlopon egy sáv átlagosan 0,14 oldalhossznyi magas.",
+            "step": "Egy 1 m átmérőjű körrel azonos területű hatszög oldala 0,55 m. Ennek 0,14-szorosa 7,7 cm, és 130-szor ennyi 10,0 m."
+          },
+          "starch": {
+            "title": "Keményítőben: napi 1,6 cm-t mértek",
+            "setting": "Keményítőpép, 1,9 mm széles oszlopok, 130 lépés után.",
+            "reads": "A repedések üteme az oszlopok területéből.",
+            "why": "A számítást egy kukoricakeményítős kísérlettel veti össze: másodpercenként 0,18 µm, 2,9 mm² területű oszlopoknál. A Péclet-szám csak kettes szorzón belül biztos."
+          }
+        }
+      },
+      "symbols": {
+        "basaltcolumns_e": "egy darab sarkai, átlagosan",
+        "basaltcolumns_n": "egy darab szomszédai, átlagosan",
+        "basaltcolumns_E": "a csomópontok közötti repedésszakaszok száma",
+        "basaltcolumns_F": "a darabok száma",
+        "basaltcolumns_y": "a 105° és 135° közötti szögek aránya",
+        "basaltcolumns_Ny": "a 105° és 135° közötti szögek száma",
+        "basaltcolumns_N": "az összes szög száma",
+        "basaltcolumns_v": "a repedések napi útja",
+        "basaltcolumns_Pe": "Péclet-szám: lávában 0,3, keményítőben 0,2",
+        "basaltcolumns_kappa": "a bazalt hődiffuzivitása, 6,5 · 10⁻⁷",
+        "basaltcolumns_b": "oszlopszélesség",
+        "basaltcolumns_h": "magasság 130 lépés után",
+        "basaltcolumns_w": "az oszloppal azonos területű hatszög oldala",
+        "basaltcolumns_D": "milyen gyorsan oszlik el a víz a száradó keményítőben, 10⁻⁹",
+        "basaltcolumns_A": "egy oszlop területe, 2,9 · 10⁻⁶"
+      }
+    }
+  }
+}

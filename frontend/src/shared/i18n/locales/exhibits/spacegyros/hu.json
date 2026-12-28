@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "spacegyros": {
+      "at": {
+        "station": "A Nemzetközi Űrállomás laposan repül a Föld felett. Fejjel lefelé kell fordulnia, hajtóművek nélkül. A vázán négy nehéz kerék forog, a pörgettyűk, mindegyik percenként 6600 fordulattal. Motorok a tengelyüket bármely irányba meg tudják dönteni.",
+        "task": "Ha egy motor megdönti egy pörgettyű tengelyét, cserébe az állomás fordul el. Ez addig megy, amíg az összes pörgettyű egy irányba nem mutat. Próbálja ki, milyen gyorsan és milyen lassan fordulhat az állomás."
+      },
+      "view_scene": "Balra az űrállomás oldalról a Föld felett, jobbra a pörgettyűi a forgástengely körül",
+      "view_held": "A pörgettyűkben lévő perdület az idő során",
+      "view_parts": "Amit a gravitáció ad, ami a forduláshoz kell, és amit a pörgettyűk tartanak",
+      "view_need": "A legtöbb, amit a pörgettyűknek tartaniuk kell, a fordulás ideje szerint",
+      "scene": {
+        "earth": "Föld",
+        "flight": "Repülési irány",
+        "pull": "Gravitáció: {{torque}} N·m",
+        "gyros": "A pörgettyűk",
+        "tilt": "dőlésük {{tilt}}°",
+        "full": "telítettség: {{share}} %"
+      },
+      "chart": {
+        "held": "Perdület a pörgettyűkben (N·m·s)",
+        "full": "tele",
+        "minutes": "Percek az indulás óta",
+        "caption": "A görbe azt mutatja, mennyit tartanak a pörgettyűk; a szaggatott vonalaknál tele vannak. A szürke rész a fordulás utáni fél óra. A vékony folytatás az, amit még tartaniuk kellett volna; ez ki is futhat a képből. A függőleges vonal a fenti kép pillanata.",
+        "spin": "Perdület (N·m·s)",
+        "given": "a gravitációtól",
+        "turning": "a forduláshoz",
+        "rest": "a pörgettyűkben",
+        "need": "Legfeljebb a pörgettyűkben (N·m·s)",
+        "length": "A fordulás ideje percben"
+      },
+      "play": {
+        "title": "Fordítsa el az űrállomást",
+        "hint": "Állítsa be, mennyit és mennyi idő alatt forduljon az állomás, majd indítsa el. Egy másodperc alatt tíz perc telik el. Ha a pörgettyűk megtelnek, a futás véget ér.",
+        "caption": "Balra az állomás az orrával lefelé fordul; a hajlított nyíl a gravitáció forgatónyomatéka. Jobbra minden nyílon egy pörgettyű ül. A szaggatott vonal a forgástengely, itt állva rajzolva: balra Ön felé mutat. A pörgettyűk úgy csukódnak felé, mint egy esernyő.",
+        "minutes": "A fordulás ideje",
+        "minutes_hint": "ennyi idő kell az állomásnak nyugalomtól nyugalomig",
+        "angle_deg": "Szög",
+        "angle_deg_hint": "180° azt jelenti: fejjel lefelé",
+        "gyros": "Működő pörgettyűk",
+        "pull": "A gravitáció egyenlőtlenül húz",
+        "pull_hint": "Lent erősebben húz, mint fent, és ez forgatja az állomást. Kikapcsolva: mintha a Föld messze lenne.",
+        "most": "Az egész fordulás legfeljebb ennyit kíván",
+        "capacity": "A pörgettyűk ennyit bírnak",
+        "fastest": "Leggyorsabb fordulás",
+        "deg_min": "°/min",
+        "hold": "Gravitáció a végén (mínusszal: visszafelé)",
+        "status": {
+          "ready": "Az állomás laposan, egyensúlyban fekszik. Pörgettyűi körben kifelé mutatnak, és kiegyenlítik egymást.",
+          "turning": "{{min}} perc után az állomás {{angle}}°-ot fordult. A pörgettyűk dőlése {{tilt}}°, telítettségük {{share}} %.",
+          "full_turning": "{{min}} perc után, {{angle}}°-nál az összes pörgettyű egy irányba mutat: tele vannak. A fordulás több lendületet kíván, mint amennyit ők és a gravitáció adnak. Most hajtóműveknek kellene segíteniük.",
+          "full_pull": "{{min}} perc után, {{angle}}°-nál az összes pörgettyű egy irányba mutat: tele vannak. A gravitáció több lendületet ad, mint amennyi a forduláshoz kell. Most hajtóműveknek kellene segíteniük.",
+          "full_back": "{{min}} perc után, {{angle}}°-nál az összes pörgettyű egy irányba mutat: tele vannak. A gravitáció túl sokáig húzza vissza az állomást. Most hajtóműveknek kellene segíteniük.",
+          "full_holding": "Az állomás {{angle}}°-ot fordult, de nincs egyensúlyban. A megtartása megtöltötte a pörgettyűket: {{min}} perc után mind egy irányba mutatnak.",
+          "holding": "Az állomás {{angle}}°-ot fordult, de nincs egyensúlyban. A gravitáció {{torque}} N·m-rel forgatja, és a pörgettyűk ellentartanak, amíg {{min}} perc után meg nem telnek.",
+          "done": "{{min}} perc után az állomás {{angle}}°-ot fordult. A pörgettyűk megint üresek, és semmi sem forgatja az állomást: így maradhat."
+        }
+      },
+      "model": {
+        "intro": "A modell a 2007. márciusi űrállomás, 211 tonna, merev testként. A pályája síkjában fordul. Minden forgó keréknek perdülete van, forgási lendülete, és ez a tengelye mentén mutat. Kezdetben a pörgettyűk tengelyei körben kifelé mutatnak, és a perdületek kiegyenlítik egymást.",
+        "held": "Ennyi perdületet tartanak együtt a pörgettyűk a forgástengely mentén, ha mindegyik δ szöggel dől felé.",
+        "limit": "Minden pörgettyűnek 4760 N·m·s perdülete van. δ = 90°-nál mind a négy egy irányba mutat, és együtt 19 040 N·m·s-ot tartanak. Többet nem lehet: azt mondják, telítettek. A kiürítésükhöz külső forgatónyomaték kell: hajtóműveké vagy, mint a 2007. márciusi valódi fordulásnál, a gravitációé.",
+        "gravity": "A gravitáció forgatónyomatéka az állomáson. Laposan (0°), függőlegesen (90°) és fejjel lefelé (180°) nulla, 45°-nál a legnagyobb.",
+        "why": "A gravitáció az alsó végét kicsit erősebben húzza, mint a felsőt. 45°-nál ez 57,4 N·m, mintha egy egyméteres villáskulcsot csaknem 6 kg súlyával húznánk. De nem marad abba: ha az állomást ferdén, 45°-nál tartják, 5,5 perc alatt megtölti az üres pörgettyűket. Már 1°-kal az egyensúly mellett is 2,6 óra után tele vannak.",
+        "balance": "Amit a pörgettyűk tartanak: minden, amit a gravitáció addig adott, mínusz az, ami az állomás forgásához kell.",
+        "empty": "180°-nál a gravitáció a második félben visszaveszi, amit az elsőben adott. A végén a pörgettyűk üresek. 90°-nál hiányzik a második fél: ezen az úton a fordulás a modellben soha nem sikerül, bármeddig tart is (20-tól 240 percig).",
+        "real": "A valódi állomás nem feküdt egészen laposan: a tömegei ferdén ülnek, és e számok szerint egyensúlyban 8,2°-kal dől meg. 8,5°-kal és 8°-kal repült. Az oldal az egyensúlytól számítja a szöget.",
+        "to_wheel": "A tengely megdöntése helyett egy kereket gyorsabban is lehet forgatni. Így csinálja egy űrtávcső:",
+        "to_swivel": "Megdönteni egy forgó kereket, és közben elfordulni: ez egy széken is megy:"
+      },
+      "computed": {
+        "numbers": "A tömeg és a tehetetlenségi nyomatékok a 2007. márciusi repülésről szóló jelentésben állnak, egy pörgettyű perdülete egy 2010-es NASA-konferenciakötetben. A tehetetlenségi nyomaték azt mondja meg, milyen nehéz valamit elforgatni: a forgástengely körül 37,9 millió kg·m². Az állomás 91 perc alatt kerüli meg a Földet.",
+        "path": "Az út adott: a fordulás finoman kezdődik és végződik, és középen a leggyorsabb.",
+        "integral": "Az oldal az integrált a Simpson-szabállyal számolja 120 darabban, a pillanatot pedig, amikor a pörgettyűk megtelnek, ismételt felezéssel találja meg. Minden más zárt képlet.",
+        "without": "Gravitáció nélkül csak a fordulás számít, és ezen a lágy úton ennél gyorsabban nem megy. 180°-hoz négy pörgettyűvel 208,5 perc kell.",
+        "left_out": "Kimaradt: hogy egy ilyen fordulás az állomást kissé a síkjából is kibillenti, a ritka levegő nyomása, az elforduló napelemek, hogyan osztja el a valódi vezérlés a munkát a pörgettyűk között, és milyen gyorsan lehet megdönteni őket. A fordulás útját és az utána következő fél órát az oldal választotta."
+      },
+      "sweet": {
+        "answer": "Megdönti a pörgettyűi tengelyét. Amennyi forgási lendületet a pörgettyűk az egyik irányban kapnak, annyit kap az állomás a másikban. A döntést villanymotorok végzik, üzemanyag nem kell hozzá. De az állomás nehéz: még ha mind a négy egy irányba mutat is, a lendületük egymagában csak percenként 1,7°-ra elég.",
+        "gravity": "Egy 80 perces, 180°-os fordulás közepén mégis percenként 4,5°-kal fordul. Ez azért megy, mert a gravitáció segít: függőlegesre igyekszik állítani az állomást. Addig hajtja a fordulást, utána fékezi. A pörgettyűk csak a különbséget tartják.",
+        "parts": "A 180°-os fordulás 80 perc alatt: a gravitáció legfeljebb 60 400 N·m·s-ot ad, a forduláshoz legfeljebb 49 600 kell, és a pörgettyűkben legfeljebb 14 800 marad. Szaggatva: tele.",
+        "window": "Ezért nem lehet sem túl gyors, sem túl lassú. 60 perc alatt a fordulás túl sokat kíván, és a pörgettyűk már 12 perc után tele vannak. 120 perc alatt a gravitáció túl sokat ad, és 41 perc után vannak tele. A modellben 73–86 perc alatt sikerül, három pörgettyűvel csak 82 alatt, kettővel egyáltalán nem.",
+        "need": "A legtöbb, amit négy pörgettyűnek 180°-nál tartania kell, az idő szerint. Csak ott elegendők, ahol a görbe a szaggatott vonal alatt van.",
+        "flown": "A valódi állomás 2007. március 3-án fordult 180°-ot, üzemanyag nélkül és csak három pörgettyűvel. Másképp tette, mint itt: a függőleges tengelye körül, úgyhogy utána hátrafelé repült, egy előre kiszámított görbe úton, 10 000 másodperc, valamivel több mint 2,7 óra alatt. A pörgettyűk telítettsége sosem haladta meg a 76 %-ot. Ugyanez a fordulás hajtóművekkel két hónappal korábban mintegy 50 kg üzemanyagba került."
+      },
+      "symbols": {
+        "H": "a pörgettyűk által együtt tartott perdület",
+        "h": "egy pörgettyű perdülete",
+        "N": "a pörgettyűk száma",
+        "delta": "a szög, amellyel mindegyik a forgástengely felé dől",
+        "M": "a gravitáció forgatónyomatéka",
+        "n": "az állomás szögsebessége a pályáján",
+        "dJ": "a legnagyobb és a legkisebb tehetetlenségi nyomaték különbsége a fordulás síkjában",
+        "theta": "a szög, amennyit az állomás eddig fordult",
+        "J": "az állomás tehetetlenségi nyomatéka a forgástengely körül",
+        "t": "az indulás óta eltelt idő",
+        "dtheta": "a fordulás szögsebessége",
+        "Theta": "az egész fordulás szöge",
+        "T": "a fordulás ideje",
+        "Tmin": "a legrövidebb idő gravitáció nélkül, ezen az úton"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacegyros": {
+          "capacity": {
+            "title": "Négy pörgettyű 18 981 N·m·s-ot tart",
+            "setting": "Négy pörgettyű, mind egy irányba döntve.",
+            "reads": "NASA-jelentés 2003-ból: minden pörgettyűnek 4745 N·m·s perdülete van, négy együtt legfeljebb 18 981-et tart. Egy 2010-es konferenciacikk egy pörgettyűnek 4760-at ad; az oldal ezzel számol.",
+            "why": "Ellenőrzi, mikor vannak tele a pörgettyűk."
+          },
+          "torque": {
+            "title": "Egy pörgettyű 258 N·m-rel forgat",
+            "setting": "Egy pörgettyű, amelynek tengelyét másodpercenként 3,1°-kal döntik.",
+            "reads": "2010-es konferenciacikk: egy pörgettyű 258 N·m forgatónyomatékot adhat. NASA-jelentés 2003-ból: másodpercenként 3,1°-nál gyorsabban nem döntik.",
+            "why": "Egy pörgettyű perdületét ellenőrzi azon a forgatónyomatékon, amelyet döntéskor kifejt."
+          },
+          "balance": {
+            "title": "Az állomás 8,5°-kal megdőlve repül",
+            "setting": "A 2007. márciusi tehetetlenségi nyomatékok.",
+            "reads": "Jelentés a repülésről: a fordulás előtt az állomás 8,5°-kal dőlt, utána 8°-kal.",
+            "why": "Ellenőrzi az egyensúlyt, amelytől az oldal számol. A valódi állomás a ritka levegő nyomását is kiegyenlíti; ezért 5 % eltérés megengedett."
+          },
+          "hold": {
+            "title": "Ferdén, 45°-nál: 57,4 N·m",
+            "setting": "45° 30 perc alatt; a gravitáció a végén.",
+            "reads": "NASA-jelentés 2003-ból: a gravitáció forgatónyomatéka a 3n²-ből és a tehetetlenségi nyomatékokból következik; ezek a 2007-es repülésről szóló jelentésben állnak, az n egy ilyen fordulásokról szóló munkában.",
+            "why": "Ellenőrzi a gravitáció forgatónyomatékát.",
+            "step": "A fordulás síkjában a 3n² és a vektoriális szorzat szorzatából a fenti képlet lesz. ΔJ a fő tehetetlenségi nyomatékok másodfokú egyenletének két megoldása közti távolság, 29,1 millió kg·m²; sin 90° = 1 miatt 57,4 N·m marad."
+          },
+          "still": {
+            "title": "Gravitáció nélkül: 180° 209 perc alatt",
+            "setting": "180° 209 perc alatt, a gravitáció kikapcsolva.",
+            "reads": "Jelentés a repülésről: a tehetetlenségi nyomaték a kereszttengely körül.",
+            "why": "Ellenőrzi, mennyit kíván a fordulás egymagában.",
+            "step": "Ennek az oldalnak az útján a fordulás középen kétszer olyan gyors, mint átlagosan, vagyis 2Θ/T. A tehetetlenségi nyomatékkal szorozva ez 18 999 N·m·s, alig kevesebb, mint amennyit négy pörgettyű bír."
+          },
+          "back": {
+            "title": "Fejjel lefelé a pörgettyűk megint üresek",
+            "setting": "180° 80 perc alatt.",
+            "reads": "NASA-jelentés 2003-ból: a gravitáció forgatónyomatéka a 3n²-ből, a tehetetlenségi nyomatékokból és a Föld irányából következik. Tehát csak attól függ, hogyan áll az állomás a Földhöz képest.",
+            "why": "Ellenőrzi a forgatónyomaték integrálját.",
+            "step": "Minden 90° előtti szöghöz tartozik egy utána lévő, amelynél a gravitáció ugyanolyan erősen forgat a másik irányba, és amelyen az állomás ugyanolyan gyorsan halad át. Az egész fordulás során minden kiegyenlítődik: 0 N·m·s."
+          }
+        }
+      },
+      "symbols": {
+        "spacegyros_H": "a pörgettyűk által együtt tartott perdület",
+        "spacegyros_h": "egy pörgettyű perdülete",
+        "spacegyros_M": "a gravitáció forgatónyomatéka",
+        "spacegyros_n": "az állomás szögsebessége a pályáján",
+        "spacegyros_theta": "a szög, amennyit az állomás eddig fordult",
+        "spacegyros_dJ": "a legnagyobb és a legkisebb tehetetlenségi nyomaték különbsége a fordulás síkjában",
+        "spacegyros_J": "az állomás tehetetlenségi nyomatéka a forgástengely körül",
+        "spacegyros_Theta": "az egész fordulás szöge",
+        "spacegyros_t": "az indulás óta eltelt idő",
+        "spacegyros_ddelta": "szögsebesség, amellyel a tengelyt megdöntik",
+        "spacegyros_T": "egy pörgettyű forgatónyomatéka az állomáson",
+        "spacegyros_eps": "a szög, amellyel az állomás egyensúlyban megdől",
+        "spacegyros_Ixz": "deviációs nyomaték: mennyire ferdén ülnek a tömegek",
+        "spacegyros_Iz": "tehetetlenségi nyomaték a függőleges tengely körül",
+        "spacegyros_Ix": "tehetetlenségi nyomaték a hossztengely körül",
+        "spacegyros_time": "a fordulás ideje"
+      }
+    }
+  }
+}

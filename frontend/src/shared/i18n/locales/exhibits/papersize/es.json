@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "papersize": {
+      "at": {
+        "task": "Tome una hoja A4 y córtela por la mitad, a lo ancho. Tiene dos hojas más pequeñas, y cada una tiene la misma forma que la entera.",
+        "page": "Aquí se empieza con una hoja de un metro cuadrado que se corta por la mitad una y otra vez. Pruebe lo mismo con una hoja estadounidense o con una forma que elija usted."
+      },
+      "view_sheet": "Una hoja cortada por la mitad una y otra vez: las mitades apartadas con sus nombres y, en color, la hoja que queda",
+      "view_shape": "A la izquierda, la hoja de color ampliada hasta la superficie de la entera, con la forma de la entera en línea discontinua; a la derecha, dos páginas reducidas en una hoja y lo que queda vacío",
+      "play": {
+        "title": "Cortar la hoja por la mitad",
+        "hint": "Corte la hoja por la mitad y fíjese en su forma. Compárela después con la hoja estadounidense.",
+        "sheet": "La hoja",
+        "sheets": {
+          "a": "Serie A",
+          "letter": "EE. UU.",
+          "own": "propia"
+        },
+        "cuts": "Veces cortada por la mitad",
+        "ratio": "Lado largo entre lado corto, al principio",
+        "ratio_hint": "Al mover este control se elige una hoja propia de un metro cuadrado. 1 es un cuadrado; con 2 la hoja es el doble de larga que de ancha.",
+        "caption": "El corte siempre atraviesa el lado largo, y una mitad se aparta. El número dice cuántas veces se ha cortado la hoja por la mitad. Todas las hojas iniciales se dibujan aquí con la misma altura.",
+        "shape_caption": "Izquierda: la hoja de color, ampliada hasta tener tanta superficie como la entera. Línea discontinua: la forma de la entera. Derecha: dos páginas reducidas en una hoja del mismo tamaño; lo que queda vacío entre ellas y el borde tiene otro color.",
+        "status": {
+          "metre": "El A0 mide {{short}} por {{long}} mm, que es un metro cuadrado. ¿Qué pasa con su forma si lo corta por la mitad?",
+          "same": "El A{{n}} mide {{short}} por {{long}} mm. La forma es la misma que antes de cada corte: el lado largo es {{ratio}} veces el corto.",
+          "four": "Esto es un A4: {{short}} por {{long}} mm. Tras cuatro cortes, la hoja de color es un dieciseisavo del metro cuadrado, y su forma sigue siendo la del A0.",
+          "start": "La hoja entera mide {{short}} por {{long}} mm, el lado largo es {{ratio}} veces el corto. ¿Qué pasa si la corta por la mitad?",
+          "other": "Otra forma: el lado largo es ahora {{ratio}} veces el corto; antes del corte era {{before}} veces.",
+          "back": "La hoja mide {{short}} por {{long}} mm y ha vuelto la forma del principio: {{ratio}}. Con esta hoja eso solo ocurre cada dos cortes."
+        },
+        "tiles": {
+          "short": "Lado corto",
+          "long": "Lado largo",
+          "ratio": "Lado largo entre corto",
+          "blank": "Vacío con dos páginas en una hoja"
+        }
+      },
+      "scene": {
+        "size": "{{short}} × {{long}} mm",
+        "enlarged": "ampliada",
+        "shape": "largo : corto = {{ratio}}",
+        "two": "dos en una hoja",
+        "blank": "vacío: {{share}} %"
+      },
+      "model": {
+        "intro": "Si se corta una hoja por la mitad a través del lado largo, el antiguo lado corto pasa a ser el nuevo largo. El nuevo corto es la mitad del antiguo largo.",
+        "half": "Así, la proporción de la mitad es 2 dividido por la proporción de la hoja entera. De 1,5 sale 1,333, y de un cuadrado, una hoja el doble de larga que de ancha.",
+        "twice": "Si una hoja es como mucho el doble de larga que de ancha, al cortarla otra vez siempre vuelve la proporción antigua. Por eso una hoja así solo va y viene entre dos formas. La pregunta es cuándo son iguales las dos.",
+        "root": "Solo son iguales si la proporción multiplicada por sí misma da 2. Es la raíz cuadrada de 2, unos 1,414: la diagonal de un cuadrado dividida por su lado.",
+        "size": "Con eso queda fijada la forma, pero todavía no el tamaño. Para eso se tomó el metro cuadrado: el A0 tiene esa superficie, el A1 la mitad, y así sucesivamente.",
+        "answer": "Por eso el A4 tiene medidas tan raras. Es la dieciseisava parte de un metro cuadrado en la única forma que se conserva al cortar por la mitad: 210 por 297 mm. Las dos condiciones son sencillas; las longitudes que resultan, no."
+      },
+      "computed": {
+        "sides": "Así de largos son, en metros, los lados de la hoja A con el número n. Para el A4 resultan 210,2 por 297,3 mm.",
+        "rounding": "La norma trabaja con milímetros enteros: redondea el A0 y después redondea hacia abajo en cada corte. Así, dos mitades nunca son mayores que la hoja de la que salen. Por eso el A5 mide 148 mm de ancho y no 149. La forma deja entonces de ser exacta: en el A10, de 26 por 37 mm, la proporción es 1,423. Esta página da los lados como la norma y calcula la forma y la superficie vacía sin redondear.",
+        "factor": "Tanto hay que reducir dos páginas para que quepan una junto a otra en una hoja del mismo tamaño. El límite es la anchura o la altura; vale el menor.",
+        "blank": "Esta parte de la hoja queda entonces vacía. Es cero cuando los dos límites coinciden, y eso también ocurre solo con la raíz de 2. Con un cuadrado es la mitad.",
+        "left_out": "No se incluye: el margen que necesita una impresora, el grosor del papel ni que el papel real nunca está cortado con exactitud. En los lados del A4 la norma admite 2 mm más o menos."
+      },
+      "sweet": {
+        "trick": "Dos páginas A4 una junto a otra son un A3. Reducidas al 71 %, vuelven a llenar exactamente un A4, sin franja vacía. Con el 141 % se vuelve atrás. Por eso estos dos números figuran en muchas fotocopiadoras.",
+        "simple": "20 por 30 cm sería más fácil de recordar. Pero la mitad sería de 15 por 20 cm y tendría otra forma, y dos páginas en una hoja dejarían vacío el 11,1 %.",
+        "weight": "El metro cuadrado también es práctico. El peso del papel se indica por metro cuadrado. Si son 80 g, una hoja A4 pesa la dieciseisava parte, 5 g.",
+        "letter": "En Estados Unidos se escribe en «Letter», de 216 por 279 mm. Dos forman un «Tabloid», que con 1,545 es claramente más esbelto que el Letter con 1,294. Dos páginas Letter en una hoja dejan vacío el 16,3 %.",
+        "history": "La idea de la raíz de 2 es antigua: el físico Georg Christoph Lichtenberg la describió en una carta de 1786. Se la había puesto como ejercicio a un alumno y luego notó que su papel de escribir corriente ya tenía esa forma.",
+        "link_golden": "Otro rectángulo conserva su forma cuando se le corta un cuadrado:"
+      },
+      "symbols": {
+        "vnew": "proporción de la mitad, lado largo entre corto",
+        "a": "lado corto de la hoja entera",
+        "b": "lado largo de la hoja entera",
+        "v": "proporción de la hoja entera, lado largo entre corto",
+        "an": "lado corto de la hoja A con el número n",
+        "bn": "lado largo de la hoja A con el número n",
+        "n": "número de cortes desde el A0",
+        "f": "reducción de una página, 1 es el tamaño completo",
+        "blank": "parte vacía de la hoja, 1 es toda la hoja"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papersize": {
+          "a4": {
+            "title": "El A4 mide 297 mm de largo",
+            "setting": "Serie A, cortada 4 veces por la mitad.",
+            "reads": "El lado largo.",
+            "why": "Comprueba la respuesta a la pregunta de la página: un metro cuadrado, la raíz de 2 y cuatro cortes dan la medida de la norma."
+          },
+          "a5": {
+            "title": "El A5 mide 148 mm de ancho, no 149",
+            "setting": "Serie A, cortada 5 veces por la mitad.",
+            "reads": "El lado corto.",
+            "why": "Comprueba la regla de la norma de redondear hacia abajo en cada corte. Sin ella serían 148,65 mm, redondeados 149."
+          },
+          "area": {
+            "title": "El A4 tiene 625 cm²",
+            "setting": "Serie A, cortada 4 veces por la mitad.",
+            "reads": "La superficie de la hoja, calculada sin redondear.",
+            "why": "Comprueba que cuatro cortes dejan la dieciseisava parte de un metro cuadrado, como dice la fuente."
+          },
+          "tabloid": {
+            "title": "El Tabloid tiene otra forma que el Letter: 1,545",
+            "setting": "EE. UU., cortada 3 veces por la mitad.",
+            "reads": "Lado largo entre corto.",
+            "why": "Comprueba la hoja que no conserva su forma. Para las hojas estadounidenses la fuente da alternadamente 17/11 y 22/17."
+          },
+          "copier": {
+            "title": "Dos A4 en uno: 70,7 %",
+            "setting": "Serie A, cortada 4 veces por la mitad; el dibujo de la derecha.",
+            "reads": "Cuánto se reducen las dos páginas.",
+            "why": "Comprueba el número de la fotocopiadora. La fuente da el 71 % y, como valor exacto, la raíz de 0,5."
+          },
+          "blank": {
+            "title": "Dos Letter en uno: 16,3 % vacío",
+            "setting": "EE. UU., cortada 4 veces por la mitad.",
+            "reads": "La parte vacía de la hoja.",
+            "why": "Comprueba lo que cuesta la forma equivocada. La fuente solo dice que queda un margen vacío, no lo grande que es.",
+            "step": "Dos Letter uno junto a otro miden 17 pulgadas de ancho; la hoja apaisada, 11 pulgadas: reducción 11/17 = 0,647. Las dos páginas cubren 2 · 0,647² = 0,837 de la hoja; queda vacío el 16,3 %."
+          }
+        }
+      },
+      "symbols": {
+        "papersize_n": "número de cortes",
+        "papersize_v": "lado largo entre corto",
+        "papersize_vnew": "lado largo entre corto tras un corte",
+        "papersize_f": "reducción de una página",
+        "papersize_b": "lado largo, antes de redondear",
+        "papersize_a5": "lado corto del A5",
+        "papersize_b4": "lado largo del A4",
+        "papersize_floor": "redondeado hacia abajo a milímetros enteros",
+        "papersize_F": "superficie de la hoja",
+        "papersize_F0": "superficie del A0, 1",
+        "papersize_blank": "parte vacía de la hoja"
+      }
+    }
+  }
+}

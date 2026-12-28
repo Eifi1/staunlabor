@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "rocketequation": {
+      "at": {
+        "fuel": "Un cohete lanza gas caliente hacia atrás y así gana velocidad. El combustible para hacerlo lo lleva él mismo. Mientras está a bordo, también hay que acelerarlo. Aquí se llama combustible a todo lo que gasta el motor, incluido el oxígeno que lleva.",
+        "candle": "Aquí el cohete está dibujado como una vela que se quema por abajo. Cada rodaja es el combustible para un kilómetro por segundo más. Arriba del todo está lo que llega: carga útil, depósitos y motores. Elija un destino y deje arder la vela."
+      },
+      "view_rocket": "Un cohete de 100 t como una vela: a la izquierda la velocidad en pasos iguales, a la derecha el combustible para cada uno",
+      "view_planet": "Masa al despegar por cada tonelada que llega, según el radio del mundo que el cohete abandona",
+      "scene": {
+        "speed": "km/s",
+        "left": "Llega",
+        "fuel": "Combustible"
+      },
+      "chart": {
+        "up": "Masa al despegar por tonelada que llega (t)",
+        "along": "Radio del mundo (Tierra = 1)",
+        "limit": "queda el {{left}} %",
+        "earth": "Tierra"
+      },
+      "play": {
+        "title": "El cohete como una vela",
+        "hint": "Póngalo en marcha y mire qué despacio sube la velocidad al principio y qué deprisa al final. Cambie después el destino y los gases.",
+        "caption": "A la izquierda, la velocidad en pasos iguales; a la derecha, el cohete: su altura representa su masa, la punta no cuenta. La rodaja de combustible de más arriba puede valer por menos de 1 km/s. Pálido es lo ya gastado. En un cohete real los depósitos se vacían por dentro.",
+        "speed": "Velocidad deseada",
+        "speed_hint": "Los 9,7 km/s para la órbita incluyen lo que cuestan la gravedad y el aire por el camino. Los otros tres destinos son velocidades de escape sin esas pérdidas.",
+        "exhaust": "Velocidad de los gases",
+        "exhaust_hint": "Don Pettit (NASA) da 3,0 km/s para los combustibles sólidos, 3,1 km/s para el queroseno con oxígeno, 4,5 km/s para el hidrógeno con oxígeno y 8,3 km/s para un motor experimental con reactor nuclear.",
+        "goal": "Destino: escapar o quedar en órbita",
+        "launch": "Masa al despegar por tonelada que llega",
+        "more": "Más pesado por 1 km/s más",
+        "half": "Tras la mitad del combustible",
+        "jet": "Energía en cada kg de gas",
+        "fastest": "Como máximo, si queda el 4 %",
+        "widest": "Mayor mundo para el que basta (radios terrestres)",
+        "goals": {
+          "moon": "de la Luna",
+          "mars": "de Marte",
+          "orbit": "órbita",
+          "earth": "de la Tierra"
+        },
+        "status": {
+          "ready": "De las 100 t al despegar, {{fuel}} t son combustible. Para carga útil, depósitos y motores quedan {{left}} t.",
+          "ready_light": "De las 100 t al despegar, {{fuel}} t son combustible. Quedan solo {{left}} t; por debajo de {{least}} t aquí se considera que el cohete no se puede construir.",
+          "burning": "Combustible gastado: {{burnt}} t. Velocidad alcanzada: {{speed}} de {{goal}} km/s.",
+          "done": "Se han alcanzado {{goal}} km/s. De las 100 t quedan {{left}} t: carga útil, depósitos y motores.",
+          "done_light": "Se alcanzarían {{goal}} km/s, pero quedan solo {{left}} t. Por debajo de {{least}} t aquí se considera que el cohete no se puede construir."
+        }
+      },
+      "model": {
+        "intro": "En el espacio vacío no hay nada en lo que apoyarse para empujar. El cohete se empuja con sus propios gases: ellos vuelan hacia atrás y él gana velocidad hacia delante.",
+        "push": "Cada trozo lanzado da al cohete un pequeño aumento de velocidad. Cuanto más ligero es ya el cohete, mayor es el aumento. El signo menos está porque su masa disminuye.",
+        "equation": "Sumando todos los trozos sale la ecuación del cohete. Solo cuenta la relación entre las masas antes y después de la combustión, no el tamaño del cohete ni cuánto dura.",
+        "power": "Leída al revés, la velocidad está en el exponente. Cada km/s más multiplica la masa al despegar por el mismo número: con gases a 4,5 km/s, un 25 % más. Ese es el combustible para el combustible.",
+        "energy": "Unos gases más rápidos ayudarían mucho. Pero en los motores químicos la energía de la combustión pone un límite. Según Don Pettit, para cohetes tripulados no hay combustión con más energía que la del hidrógeno con oxígeno.",
+        "jet": "Esta es la energía de movimiento de cada kilogramo de gas, vista desde el cohete: 10,1 MJ a 4,5 km/s. Para unos gases el doble de rápidos hace falta cuatro veces más.",
+        "history": "La ecuación lleva el nombre de Konstantín Tsiolkovski, que la publicó en 1903. William Moore ya la había esbozado en 1810. Robert Goddard en 1912 y Hermann Oberth en 1920 llegaron al mismo resultado, cada uno por su cuenta."
+      },
+      "computed": {
+        "intro": "Aquí el cohete pesa siempre 100 t al despegar, así que una tonelada es justo un uno por ciento. Todo se calcula directamente con la ecuación, sin pasos de tiempo.",
+        "share": "Esta es la parte de la masa al despegar que es combustible.",
+        "burn": "Así de rápido va el cohete cuando solo se ha gastado una parte del combustible. En la animación fluye de manera uniforme y se acaba en 12 segundos; un cohete real tarda minutos.",
+        "left_out": "No se tienen en cuenta la gravedad ni el aire por el camino, salvo en los 9,7 km/s para la órbita. El cohete es de una sola pieza y no suelta depósitos vacíos. Sus gases salen siempre a la misma velocidad, y no se comprueba si el motor puede levantarlo del suelo."
+      },
+      "sweet": {
+        "answer": "Porque la mayor parte del combustible está para acelerar otro combustible. Con gases a 4,5 km/s, el primer km/s del camino a la órbita cuesta 19,9 t de 100 t. El noveno cuesta solo 3,4 t, porque entonces el cohete ya es ligero. La primera mitad del combustible da solo 2,6 km/s; la segunda, 7,1 km/s.",
+        "real": "Los cohetes reales se parecen. Según Don Pettit, el Saturno V en la plataforma era combustible en un 85 % y el Soyuz lo es en un 91 %. Una lata de refresco es un 94 % refresco. Del Saturno V llegó a la órbita como carga útil cerca del 4 % de la masa al despegar.",
+        "planet": "En una Tierra más grande sería más difícil. Con la misma densidad, la velocidad de escape crece con el radio, y la masa al despegar crece con ella en el exponente. Pettit supone que se puede construir como mucho un 96 % de combustible, como en el depósito externo del transbordador espacial. Un cohete de una sola pieza con gases a 4,5 km/s llegaría entonces como mucho a 14,5 km/s. En este modelo eso basta para un mundo con 1,3 veces el radio de la Tierra, sin carga útil y sin pérdidas.",
+        "caption": "Esto debe pesar el cohete al despegar para que llegue una tonelada, con los gases elegidos arriba. Por encima de la línea discontinua quedaría menos del 4 %. El punto naranja es el mayor mundo que todavía puede abandonar para siempre. Si un punto no cabe en la imagen, falta.",
+        "widest": "El mayor radio desde el que un cohete así se marcha para siempre, comparado con la Tierra.",
+        "others": "No es un límite para cualquier cohete: con etapas que sueltan los depósitos vacíos se llega más lejos. El propio Pettit pone el límite en una Tierra la mitad más grande, pero no dice con qué densidad; esta página no llega a su número. Michael Hippke cree imaginables los cohetes químicos hasta unas diez masas terrestres, pero serían gigantescos.",
+        "links": "Soltar depósitos vacíos, saltar de un mundo pequeño y un cohete de agua y aire:"
+      },
+      "symbols": {
+        "v": "la velocidad que gana el cohete",
+        "u": "la velocidad de los gases, vista desde el cohete",
+        "m": "la masa del cohete en ese instante",
+        "dv": "el pequeño aumento de velocidad",
+        "dm": "el pequeño cambio de la masa, negativo durante la combustión",
+        "m0": "la masa al despegar, con el combustible",
+        "m1": "la masa al final: carga útil, depósitos y motores",
+        "q": "la energía de movimiento en cada kilogramo de gas",
+        "phi": "la parte de la masa al despegar que es combustible",
+        "vs": "la velocidad cuando se ha gastado la parte s del combustible",
+        "s": "la parte gastada del combustible, de 0 a 1",
+        "R": "el radio del mayor mundo",
+        "RE": "el radio de la Tierra, 6371",
+        "vE": "la velocidad de escape de la Tierra, 11,186"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocketequation": {
+          "orbit": {
+            "title": "A la órbita: 88,4 % de combustible",
+            "setting": "9,7 km/s con gases a 4,5 km/s.",
+            "reads": "El combustible de 100 t.",
+            "why": "Comprueba la ecuación del cohete con un ejemplo de Wikipedia, que redondea a una décima de punto."
+          },
+          "stage": {
+            "title": "Una primera etapa: 67,1 % de combustible",
+            "setting": "5,0 km/s con gases a 4,5 km/s.",
+            "reads": "El combustible de 100 t.",
+            "why": "Comprueba una segunda velocidad. Wikipedia calcula así la primera de dos etapas."
+          },
+          "hydrogen": {
+            "title": "El cohete de hidrógeno de Pettit: 83 % de combustible",
+            "setting": "8,0 km/s con gases a 4,5 km/s.",
+            "reads": "El combustible de 100 t.",
+            "why": "Compara con la tabla de un astronauta de la NASA. Él redondea a enteros; la página tiene 83,1."
+          },
+          "away": {
+            "title": "Salir de la Tierra: unas 26 t por tonelada",
+            "setting": "11,2 km/s con gases a 3,43 km/s.",
+            "reads": "La masa al despegar por cada tonelada que llega.",
+            "why": "Compara con un artículo de Michael Hippke. Él redondea; la página tiene 26,1."
+          },
+          "half": {
+            "title": "Tras la mitad del combustible: 2,63 km/s",
+            "setting": "9,7 km/s con gases a 4,5 km/s.",
+            "reads": "La velocidad cuando se ha gastado la mitad del combustible.",
+            "why": "Comprueba el logaritmo sin usarlo: sumando muchos empujones pequeños.",
+            "step": "La mitad del combustible, 44,2 t, se lanza en 20 000 trozos iguales. Cada uno da 4,5 km/s por su parte de la masa que aún queda. La suma es 2,63 km/s."
+          },
+          "widest": {
+            "title": "El mayor mundo: 1,29 radios terrestres",
+            "setting": "Gases a 4,5 km/s; queda el 4 % de la masa al despegar.",
+            "reads": "El radio comparado con la Tierra, con la misma densidad.",
+            "why": "Comprueba el límite del gráfico.",
+            "step": "De 100 t quedan 4 t, una relación de 25. Eso da como mucho 4,5 · ln 25 = 14,48 km/s. La velocidad de escape crece con el radio, así que 14,48 / 11,186 = 1,29."
+          }
+        }
+      },
+      "symbols": {
+        "rocketequation_v": "la velocidad que gana el cohete",
+        "rocketequation_u": "la velocidad de los gases, vista desde el cohete",
+        "rocketequation_m0": "la masa al despegar, con el combustible",
+        "rocketequation_m1": "la masa al final: carga útil, depósitos y motores",
+        "rocketequation_phi": "la parte de la masa al despegar que es combustible",
+        "rocketequation_R": "el radio del mayor mundo",
+        "rocketequation_RE": "el radio de la Tierra, 6371",
+        "rocketequation_vE": "la velocidad de escape de la Tierra, 11,186",
+        "rocketequation_vh": "la velocidad tras la mitad del combustible"
+      }
+    }
+  }
+}

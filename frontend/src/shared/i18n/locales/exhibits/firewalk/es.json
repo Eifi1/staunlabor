@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "firewalk": {
+      "at": {
+        "beds": "Dos lechos están igual de calientes, a 500 °C: a la izquierda, carbón vegetal incandescente; a la derecha, un bloque macizo de acero inoxidable. Sobre cada uno hay un pie descalzo en el aire. Los dos pies se apoyan a la vez y se quedan medio segundo, lo que dura como mucho un paso ligero.",
+        "page": "La página muestra este único paso a cámara lenta y amplía los pocos milímetros que importan. Todo está calculado.",
+        "burns": "También sobre las ascuas hay personas que se queman los pies, algunas de gravedad. La página explica por qué el metal caliente sería aún peor. No es una guía ni dice que las ascuas sean inofensivas."
+      },
+      "view_beds": "Dos pies, uno sobre ascuas y otro sobre un bloque igual de caliente; debajo de cada uno, un corte de la piel y del lecho con los colores de su temperatura",
+      "view_profile": "Gráfico: temperatura a ambos lados de la superficie de contacto, para las ascuas y para el bloque",
+      "view_heat": "Gráfico: calor en la piel durante el paso; la curva del bloque sube mucho más que la de las ascuas",
+      "play": {
+        "title": "Un paso a cámara lenta",
+        "hint": "Ponga en marcha la cámara lenta y observe los cortes bajo los pies. Después elija otro bloque u otra temperatura.",
+        "caption": "Arriba, los pies se apoyan. Debajo, el lugar del contacto muy ampliado: por encima de la línea blanca, la piel; por debajo, el lecho. Los colores son temperaturas. Lo que se mueve es calor: avanza dentro de la piel, y el lecho se enfría a partir de la línea.",
+        "profile_caption": "Temperatura en °C a ambos lados de la superficie de contacto (línea vertical). Cuanto más empinada cae una línea a su izquierda, peor repone el lecho el calor.",
+        "block": "Bloque junto a las ascuas",
+        "embers": "Ascuas",
+        "time": "Tiempo desde el apoyo",
+        "step_s": "Duración del paso",
+        "step_s_hint": "Según el físico David Willey, un paso ligero dura medio segundo o menos.",
+        "bed_c": "Temperatura de ambos lechos",
+        "bed_c_hint": "Hasta 600 °C: el aluminio se funde a 660 °C.",
+        "wood_kg_m3": "Densidad de la madera antes del fuego",
+        "wood_kg_m3_hint": "450 kg/m³ es un supuesto nuestro. Una madera más pesada da ascuas más densas.",
+        "blocks": {
+          "steel": "Acero",
+          "granite": "Granito",
+          "aluminium": "Aluminio"
+        },
+        "status": {
+          "start": "Ambos lechos están a {{bed}} °C y ningún pie los toca todavía. ¿Cuánto calor da cada uno a la piel en un paso?",
+          "now": "Al cabo de {{ms}} ms. Ascuas: {{ember}} J/cm². {{block}}: {{other}} J/cm². Es {{times}} veces ese calor."
+        },
+        "tiles": {
+          "below": "{{name}}: piel a 0,1 mm",
+          "drawn": "{{name}}: el calor viene de",
+          "same_s": "{{name}}: tanto como las ascuas en",
+          "same_c": "{{name}}: mismo efecto a"
+        }
+      },
+      "scene": {
+        "skin": "Piel",
+        "surface": "Superficie de la piel",
+        "axis_depth": "Profundidad en mm: izq. lecho, der. piel",
+        "axis_time": "Tiempo desde el apoyo, en ms"
+      },
+      "model": {
+        "intro": "Donde dos cuerpos se tocan se establece al instante una temperatura entre las de ambos. Está más cerca de la del cuerpo que toma o repone calor en su superficie con más facilidad. Con cuánta facilidad lo dice su efusividad térmica e.",
+        "effusivity": "La efusividad es la raíz cuadrada del producto de la conductividad térmica, la densidad y la capacidad calorífica.",
+        "poor": "Las ascuas conducen el calor 163 veces peor que el acero, y la madera carbonizada está llena de poros y es por eso 53 veces menos densa. Que un kilogramo de ascuas guarde más calor que uno de acero no lo compensa. En W·s½/(m²·K), las ascuas tienen 127, la piel 1000 y el acero 7630.",
+        "touching": "La temperatura en la superficie de contacto es la media de las dos, ponderada con las efusividades. No cambia mientras ambos cuerpos sean lo bastante gruesos.",
+        "numbers": "Para una piel a 32 °C sobre lechos a 500 °C resultan 85 °C sobre las ascuas y 446 °C sobre el acero. La piel enfría la superficie de las ascuas. El acero, en cambio, calienta la piel casi hasta su propia temperatura.",
+        "heat": "El calor que ha entrado en la piel hasta el tiempo t crece con la raíz cuadrada del tiempo: en cuatro veces el tiempo es el doble.",
+        "share": "En medio segundo son 4,2 J por centímetro cuadrado sobre las ascuas y 33,0 J sobre el acero, 7,9 veces más. Si ambos lechos están igual de calientes, esta proporción no depende en el modelo ni de su temperatura ni del tiempo. El granito da 6,2 veces lo que dan las ascuas; el aluminio, 8,5 veces.",
+        "depth": "Las ascuas solo dan calor de su milímetro exterior; lo que hay más adentro apenas llega en ese tiempo. En el acero el calor viene de 2,7 mm de profundidad; en el aluminio, de 13 mm."
+      },
+      "computed": {
+        "intro": "La piel y el lecho se consideran tan gruesos que un paso no cambia nada en su lado lejano. Entonces la ecuación del calor tiene una solución cerrada, y la página solo introduce el tiempo y el material.",
+        "profile": "La temperatura en la piel a la profundidad x. En el lecho vale lo mismo, con su temperatura y su α.",
+        "reach": "Hasta dónde ha llegado más o menos el cambio en el tiempo t.",
+        "ember": "No hemos encontrado valores medidos para un lecho de ascuas. En su lugar está la madera carbonizada a 500 °C tal como la da el Eurocódigo 5 para la madera en un incendio: 0,090 W/(m·K), 1200 J/(kg·K) y el 33 % de la densidad de la madera seca. Que esta pese 450 kg/m³ es un supuesto nuestro. Con 300 kg/m³ la superficie de la piel llega a 76 °C y el acero da 9,4 veces lo que las ascuas; con 900 kg/m³ son 103 °C y 5,8 veces. Las propiedades son las mismas a cualquier temperatura. Con las que la misma tabla da para 600 °C, unas ascuas a 500 °C darían 102 en vez de 85 °C.",
+        "others": "Los valores del acero, el granito y el aluminio proceden de la base de datos de materiales de Thermtest; los de la piel, de una tabla de Lasance (Electronics Cooling, 2007). La piel empieza a 32 °C.",
+        "left_out": "No se calculan la ceniza sobre las ascuas ni los huecos entre ellas, por los que solo se apoya una parte de la planta; la gruesa capa córnea de la planta, el sudor y la sangre; que las ascuas siguen ardiendo y pueden pegarse a la piel; ni los pasos anteriores. Tampoco la radiación. Donde la piel solo está frente a una superficie negra a 500 °C, medio segundo traería 1,0 J por centímetro cuadrado, más o menos la cuarta parte de lo que trae el contacto. La página no calcula si alguien se quema.",
+        "tested": "Las pruebas de la página calculan por segunda vez los primeros 50 ms sobre las ascuas, en capas de una centésima de milímetro, y hallan el mismo calor con un margen del uno por ciento. David Willey, de la Universidad de Pittsburgh en Johnstown, escribe que la piel conduce solo unas cuatro veces mejor que el carbón vegetal grueso; aquí son 4,4 veces."
+      },
+      "sweet": {
+        "answer": "Las ascuas están calientes, pero tienen poco calor disponible en su superficie y lo reponen despacio. Por eso, en el modelo, dan a la piel solo un octavo de lo que da en el mismo tiempo un acero igual de caliente. Dicho de otro modo: a los 8 ms el acero ya ha dado tanto como las ascuas en todo el medio segundo. Y un acero a solo 92 °C calentaría la piel igual que las ascuas a 500 °C.",
+        "caption": "Calor en J sobre cada centímetro cuadrado de piel durante su paso. La línea de puntos es lo que dan las ascuas en todo el paso. El punto señala cuándo el bloque ha dado lo mismo.",
+        "burns": "Inofensivo no es. En el modelo, la piel sobre las ascuas está a 74 °C a una décima de milímetro de profundidad al cabo de medio segundo. El daño empieza a 44 °C según un informe del National Bureau of Standards estadounidense (1981). Su gravedad depende de cuánto supere la piel ese valor y durante cuánto tiempo; justo a 44 °C hacen falta horas. En una ceremonia en Keelung, Taiwán, doce personas se quemaron las plantas de los pies. Ocho de ellas tenían quemaduras de al menos segundo grado en más del uno por ciento de la superficie corporal.",
+        "london": "Otros salieron mejor parados. En 1935 y 1937 un consejo de la Universidad de Londres hizo examinar caminatas sobre el fuego, la de 1935 sobre ascuas de roble a unos 430 °C. Según Willey, tres de los caminantes quedaron ilesos y los demás tuvieron, en el peor de los casos, pequeñas ampollas. El consejo lo atribuyó a la baja conductividad térmica de la madera incandescente y a lo breve del contacto, no a la fe ni a poderes sobrenaturales. Que fuera más suave que en el modelo encaja con lo que este omite: ceniza, huecos y capa córnea.",
+        "link_contact": "El mismo cálculo a temperatura ambiente explica por qué el metal se siente frío:",
+        "link_sauna": "Qué poco calor da a la piel el aire caliente lo muestra"
+      },
+      "symbols": {
+        "e": "efusividad térmica",
+        "k": "conductividad térmica",
+        "rho": "densidad",
+        "c": "capacidad calorífica específica",
+        "Tm": "temperatura en la superficie de contacto",
+        "T1": "temperatura del lecho",
+        "T2": "temperatura de la piel antes del paso",
+        "e1": "efusividad del lecho",
+        "e2": "efusividad de la piel",
+        "Q": "calor que ha entrado en la piel por unidad de área",
+        "t": "tiempo desde el apoyo",
+        "T": "temperatura a la profundidad x",
+        "erfc": "función error complementaria: cae de 1 en la superficie a 0 en el interior",
+        "x": "profundidad bajo la superficie",
+        "alpha": "difusividad térmica",
+        "delta": "profundidad a la que ha llegado el cambio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firewalk": {
+          "conducts": {
+            "title": "Piel contra carbón vegetal",
+            "setting": "La piel de la página y madera carbonizada a 500 °C.",
+            "reads": "La piel o la carne conducen el calor solo unas cuatro veces mejor que el carbón vegetal grueso.",
+            "why": "Comprueba la propiedad más importante de las ascuas con una fuente ajena a la tabla: 0,40 entre 0,090 son 4,4. La fuente dice «unas», por eso se admite un 12 % de desviación."
+          },
+          "touching": {
+            "title": "La piel sobre las ascuas",
+            "setting": "Ascuas a 500 °C de madera de 450 kg/m³, piel a 32 °C.",
+            "reads": "Dos cuerpos gruesos que se tocan se encuentran en la media de sus temperaturas, ponderada con sus efusividades.",
+            "why": "Comprueba el número bajo el corte izquierdo: 84,6 °C. Sin los pesos serían 266 °C."
+          },
+          "drawn": {
+            "title": "El milímetro exterior",
+            "setting": "Las mismas ascuas al cabo de 0,5 s.",
+            "reads": "La profundidad de penetración es aproximadamente 2√(α·t).",
+            "why": "Comprueba de qué profundidad sacan las ascuas su calor: 1,005 mm. Solo porque es mucho menos que el grosor de un carbón puede el cálculo tratarlo como infinitamente grueso."
+          },
+          "heat": {
+            "title": "El calor de un paso",
+            "setting": "Piel a 32 °C, 0,5 s sobre ascuas a 500 °C.",
+            "reads": "Si la superficie de un cuerpo grueso se mantiene a temperatura fija, el flujo medio de calor que entra hasta el tiempo t₁ es (2/√π)·k·(T₀ − Tᵢ)/√(α·t₁).",
+            "why": "Comprueba el calor en la piel: 41 974 J/m², es decir, 4,2 J/cm². La página lo calcula desde las ascuas; la fuente, desde la piel; ambos deben coincidir.",
+            "step": "El contacto mantiene la superficie de la piel a Tₘ. Con T₀ = Tₘ y multiplicando por el tiempo, el flujo medio da el calor Q = 2·e₂·(Tₘ − T₂)·√(t/π)."
+          },
+          "below": {
+            "title": "A una décima de milímetro",
+            "setting": "La misma piel al cabo de 0,5 s, 0,1 mm bajo la superficie.",
+            "reads": "En un cuerpo grueso con temperatura fija en la superficie, T = Tᵢ + (T₀ − Tᵢ)·erfc(x/(2√(α·t))).",
+            "why": "Comprueba la temperatura dentro de la piel, 74,2 °C, y con ella los colores y las líneas de los dibujos.",
+            "step": "T₀ es la temperatura en la superficie de contacto según la fórmula ponderada; Tᵢ, los 32 °C de la piel."
+          },
+          "steel": {
+            "title": "Acero contra ascuas",
+            "setting": "Ambos a 500 °C, 0,5 s cada uno.",
+            "reads": "El calor que entra en la piel crece con la diferencia entre la temperatura de contacto y la de la piel.",
+            "why": "Comprueba la respuesta de la página: 7,87 veces más calor. Comparar solo las conductividades daría 163.",
+            "step": "Al poner la temperatura de contacto en Q se cancelan el tiempo y las temperaturas. Queda una proporción de las tres efusividades."
+          }
+        }
+      },
+      "symbols": {
+        "firewalk_k1": "conductividad térmica de las ascuas",
+        "firewalk_k2": "conductividad térmica de la piel",
+        "firewalk_Tm": "temperatura en la superficie de contacto",
+        "firewalk_T1": "temperatura del lecho",
+        "firewalk_T2": "temperatura de la piel antes del paso",
+        "firewalk_e1": "efusividad del lecho",
+        "firewalk_e2": "efusividad de la piel",
+        "firewalk_delta": "profundidad a la que ha llegado el cambio",
+        "firewalk_alpha": "difusividad térmica",
+        "firewalk_t": "tiempo desde el apoyo",
+        "firewalk_Q": "calor que ha entrado en la piel por unidad de área",
+        "firewalk_T": "temperatura a la profundidad x",
+        "firewalk_erfc": "función error complementaria: cae de 1 en la superficie a 0 en el interior",
+        "firewalk_x": "profundidad bajo la superficie",
+        "firewalk_alpha2": "difusividad térmica de la piel",
+        "firewalk_QS": "calor del acero",
+        "firewalk_QG": "calor de las ascuas",
+        "firewalk_eS": "efusividad del acero",
+        "firewalk_eG": "efusividad de las ascuas"
+      }
+    }
+  }
+}

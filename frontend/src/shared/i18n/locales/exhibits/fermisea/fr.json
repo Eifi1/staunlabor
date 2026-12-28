@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "fermisea": {
+      "at": {
+        "metal": "Devant vous, un morceau de cuivre, dur et immobile. Pourtant, quelque chose y bouge : de chaque atome, un électron s’est détaché et vole à travers tout le métal.",
+        "cool": "Refroidissez en pensée le cuivre jusqu’à 0 kelvin, le zéro absolu, à −273,15 °C. Il ne peut pas faire plus froid. Selon la physique classique, un gaz n’y aurait plus aucun mouvement. Et les électrons ?"
+      },
+      "view_scene": "À gauche, les électrons selon leur énergie dans un récipient ; à droite, les mêmes électrons volant dans le métal",
+      "view_chart": "Part des places occupées près du bord",
+      "view_trick": "Vitesse moyenne des électrons du cuivre selon la température, avec la règle et sans elle",
+      "metals": {
+        "gold": "Or",
+        "copper": "Cuivre",
+        "aluminium": "Aluminium",
+        "beryllium": "Béryllium"
+      },
+      "scene": {
+        "energy": "Énergie des électrons"
+      },
+      "chart": {
+        "axis_energy": "énergie, à partir du bord (eV)",
+        "axis_filled": "places occupées (%)",
+        "caption": "Le bord à la loupe, toujours avec la règle : combien de places sont occupées à chaque énergie. En tirets, à 0 K. La chaleur ne fait qu’arrondir le bord."
+      },
+      "trick": {
+        "exclusion": "avec la règle",
+        "none": "sans la règle",
+        "axis_kelvin": "température (K)",
+        "axis_speed": "vitesse moyenne (km/s)",
+        "caption": "La vitesse moyenne des électrons du cuivre selon la température, dans le modèle. Sans la règle, elle tomberait à zéro ; avec elle, la ligne est presque horizontale."
+      },
+      "play": {
+        "title": "Refroidir jusqu’au zéro absolu",
+        "hint": "Refroidissez le métal à 0 K et observez les électrons à droite. Désactivez ensuite la règle selon laquelle chaque niveau n’accueille que deux électrons.",
+        "caption": "À gauche, chaque point est aussi haut que l’énergie de son électron ; le récipient est aussi large qu’il y a de places. À droite, les mêmes 60 électrons traversent 10 nm de métal : une seconde ici vaut 2 millionièmes de milliardième de seconde là-bas, et la traînée montre la vitesse. Ils représentent tous les autres ; un cube de cuivre de cette largeur en contient environ 85 000. Leurs vols sont ramenés dans le plan de l’image.",
+        "cool": "Refroidir à 0 K",
+        "rule": "Deux électrons par niveau",
+        "rules": {
+          "exclusion": "Avec la règle",
+          "none": "Sans la règle"
+        },
+        "metal": "Métal",
+        "temperature": "Température",
+        "temperature_hint": "0 K, c’est −273 °C ; 300 K, une pièce chaude",
+        "mean": "Vitesse moyenne",
+        "heat": "Chaleur par degré, par rapport à un gaz",
+        "edge": "Bord (énergie de Fermi)",
+        "top": "Vitesse au bord",
+        "status": {
+          "sea_cold": "0 K, il ne peut pas faire plus froid : les électrons volent quand même, à {{mean}} km/s en moyenne, les plus rapides à {{top}} km/s.",
+          "sea_warm": "{{kelvin}} K : {{mean}} km/s en moyenne, presque comme à 0 K. Sur 1000 électrons, {{above}} sont au-dessus du bord.",
+          "gas_cold": "0 K sans la règle : tous les électrons sont tout au fond, aucun ne bouge.",
+          "gas_warm": "{{kelvin}} K sans la règle : {{mean}} km/s seulement en moyenne, comme un gaz ordinaire. Refroidi, il ralentit."
+        }
+      },
+      "model": {
+        "intro": "Le modèle est le gaz d’électrons décrit par Arnold Sommerfeld en 1927. Les électrons extérieurs volent librement dans le métal sans se sentir les uns les autres, à une règle près, trouvée par Wolfgang Pauli en 1925 : deux électrons ne peuvent pas être dans le même état. Un état est ici un niveau de mouvement avec l’une des deux directions du spin, le moment cinétique propre. Chaque niveau accueille donc deux électrons.",
+        "edge": "Les électrons remplissent les niveaux par le bas. La hauteur atteinte à 0 K ne dépend que de leur densité. Cette énergie la plus haute est le bord ; on l’appelle énergie de Fermi.",
+        "speed": "Dans le modèle, toute l’énergie est du mouvement. Le bord donne donc la vitesse des électrons les plus rapides.",
+        "numbers": "Le cuivre compte 8,47·10²⁸ électrons libres par mètre cube. Le bord se trouve ainsi à 7,03 eV (1 eV est l’énergie qu’un électron reçoit sous 1 volt), et les électrons les plus rapides volent à 1573 km/s, un demi pour cent de la vitesse de la lumière. La moitié dépasse 1248 km/s ; seuls les quelques-uns tout au fond sont lents. Un gaz ordinaire d’autant d’électrons devrait être à environ 32 600 K pour avoir autant d’énergie de mouvement.",
+        "filling": "La chaleur adoucit le bord. Voici la probabilité qu’une place d’énergie E soit occupée, d’après Enrico Fermi et Paul Dirac : loin sous μ, à coup sûr ; loin au-dessus, jamais ; à μ, une fois sur deux.",
+        "softened": "À 300 K, la chaleur distribue des portions d’environ kT, soit 0,026 eV. Face à 7,03 eV, c’est peu : dans le cuivre, 3,8 électrons sur 1000 sont alors au-dessus du bord, et 11,5 à 900 K. Parmi les 60 dessinés, il n’y en a donc aucun.",
+        "heat": "La chaleur qu’un électron absorbe en moyenne par degré. Tout en bas, aucun n’en absorbe, car toutes les places à portée sont occupées. Il n’y a de place qu’au bord, et plus il fait chaud, plus d’électrons en profitent.",
+        "heat_numbers": "Cela a résolu une vieille énigme : si les électrons étaient un gaz ordinaire, ils devraient absorber 12,5 J par mole et par degré. Or, à température ambiante, le cuivre n’absorbe que 24,4 J en tout, et les atomes qui vibrent l’expliquent déjà presque à eux seuls. Dans le modèle, la part des électrons à 300 K est de 0,15 J, soit 1,2 % de celle d’un gaz.",
+        "real": "Les vrais métaux ne sont pas une boîte vide. Les électrons sentent les atomes et se sentent entre eux. À basse température, où l’on peut mesurer leur part, ils absorbent dans le cuivre 1,38 fois la chaleur du modèle, dans le béryllium un tiers seulement. Et aucun appareil ne refroidit tout à fait jusqu’à 0 K.",
+        "current": "Que les électrons filent ne fait pas encore un courant : il en vole autant dans chaque direction. Un courant ne passe que si une tension déplace un tout petit peu cet équilibre. Il faut pour cela des places libres à portée :",
+        "to_bandgap": "À voir aussi"
+      },
+      "computed": {
+        "closed": "Pas de pas de temps : le bord, la vitesse et la chaleur ont une formule directe. Le μ où la moitié des places est occupée descend un peu sous le bord quand il fait plus chaud ; la page prend pour lui la série de Sommerfeld jusqu’à la quatrième puissance de la température, et pour la chaleur son premier terme seulement.",
+        "mean": "La vitesse moyenne, rapportée à celle du bord. À 0 K, il en reste exactement les trois quarts.",
+        "levels": "Pour les 60 électrons dessinés, la page répartit tous les électrons en 30 groupes égaux et prend le milieu de chacun, deux électrons par groupe. Au bord adouci, elle additionne les électrons en 400 pas. Les directions et les points de départ sont inventés, pas les vitesses.",
+        "gas": "Sans la règle, la page calcule avec les vitesses d’un gaz ordinaire d’après Maxwell et Boltzmann. Un tel métal n’existe pas ; ce n’est qu’une comparaison.",
+        "left_out": "Laissés de côté : le réseau des atomes et ses bandes, la répulsion des électrons, leurs chocs, la supraconductivité, et le fait que le métal se contracte un peu au froid."
+      },
+      "sweet": {
+        "answer": "Un électron ne peut ralentir que si une place plus lente est libre. Au zéro absolu, il n’y en a pas : les niveaux du bas sont tous occupés, par deux électrons chacun. Aux autres, il ne reste que les plus rapides. Froid ne veut donc pas dire immobile, mais qu’on ne peut plus en tirer d’énergie. Comme l’eau dans un récipient, les électrons remplissent les niveaux jusqu’au bord ; on les appelle la mer de Fermi.",
+        "numbers": "Si l’on refroidit le cuivre de 900 K à 0 K, la vitesse moyenne ne baisse dans le modèle que de 0,24 km/s, de 1179,88 à 1179,64. Sans la règle, elle tomberait de 186 km/s à zéro.",
+        "to_periodic": "La même règle ordonne les électrons dans un seul atome :",
+        "to_whitedwarf": "Et elle soutient une étoile éteinte :"
+      },
+      "symbols": {
+        "edge": "énergie de Fermi, le bord",
+        "density": "électrons libres par mètre cube",
+        "mass": "masse de l’électron",
+        "hbar": "constante de Planck réduite",
+        "top": "vitesse au bord, vitesse de Fermi",
+        "boltzmann": "constante de Boltzmann",
+        "kelvin": "température depuis le zéro absolu",
+        "filled": "probabilité qu’une place soit occupée, de 0 à 1",
+        "energy": "énergie de la place",
+        "middle": "énergie où la moitié des places est occupée",
+        "heat": "chaleur par électron et par degré",
+        "mean": "vitesse moyenne des électrons"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fermisea_edge": "énergie de Fermi, le bord",
+        "fermisea_density": "électrons libres par mètre cube",
+        "fermisea_mass": "masse de l’électron",
+        "fermisea_hbar": "constante de Planck réduite",
+        "fermisea_top": "vitesse au bord, vitesse de Fermi",
+        "fermisea_boltzmann": "constante de Boltzmann",
+        "fermisea_kelvin": "température depuis le zéro absolu",
+        "fermisea_edge_kelvin": "température de Fermi : le bord exprimé en température",
+        "fermisea_average": "énergie moyenne des électrons à 0 K",
+        "fermisea_gamma": "chaleur des électrons par mole et par degré, divisée par la température",
+        "fermisea_gas": "constante des gaz",
+        "fermisea_above": "part des électrons au-dessus du bord"
+      },
+      "cases": {
+        "fermisea": {
+          "edge": {
+            "title": "Le bord du cuivre : 7,03 eV contre 7,00",
+            "setting": "Cuivre à 0 K.",
+            "reads": "HyperPhysics, d’après Ashcroft et Mermin : le cuivre a 8,47·10²⁸ électrons libres par mètre cube et une énergie de Fermi de 7,00 eV. Wikipédia donne la formule.",
+            "why": "Vérifie la hauteur du bord avec une table. On admet 0,6 %, car la densité de la même table et les constantes actuelles donnent 7,03 eV."
+          },
+          "speed": {
+            "title": "Le béryllium, le plus rapide : 2247 km/s",
+            "setting": "Béryllium à 0 K.",
+            "reads": "HyperPhysics, d’après Ashcroft et Mermin : 24,7·10²⁸ électrons libres par mètre cube, vitesse de Fermi 2,25·10⁶ m/s.",
+            "why": "Vérifie la vitesse au bord pour la plus grande densité de la page. On admet 0,25 %, car la table donne trois chiffres."
+          },
+          "kelvin": {
+            "title": "Le bord de l’aluminium en température : 135 400 K",
+            "setting": "Aluminium à 0 K.",
+            "reads": "HyperPhysics, d’après Ashcroft et Mermin : 18,1·10²⁸ électrons libres par mètre cube, température de Fermi 13,6·10⁴ K. Wikipédia : la température de Fermi est l’énergie de Fermi divisée par la constante de Boltzmann.",
+            "why": "Vérifie l’échelle à laquelle la page rapporte chaque température : il faudrait autant de chaleur pour effacer tout à fait le bord. On admet 0,5 %, car la table donne trois chiffres."
+          },
+          "average": {
+            "title": "Énergie moyenne à 0 K : trois cinquièmes du bord",
+            "setting": "Cuivre à 0 K, les électrons dessinés.",
+            "reads": "Wikipédia : l’énergie moyenne par particule vaut trois cinquièmes de l’énergie de Fermi, mesurée depuis l’état le plus bas.",
+            "why": "Vérifie que les électrons dessinés sont bien répartis selon l’énergie. On admet 0,1 %, car 30 niveaux représentent tous les autres."
+          },
+          "heat": {
+            "title": "La chaleur des électrons du cuivre : 0,503 contre 0,505",
+            "setting": "Cuivre à 300 K.",
+            "reads": "Wikipédia, d’après Kittel : pour des électrons libres, γ vaut 0,505 mJ/(mol·K²) dans le cuivre ; mesuré, 0,695.",
+            "why": "Vérifie combien peu de chaleur les électrons absorbent, avec la valeur pour des électrons libres, non avec la mesure. On admet 0,6 %, car sa densité n’est pas tout à fait celle de la page."
+          },
+          "above": {
+            "title": "Au-dessus du bord : 3,8 électrons sur 1000",
+            "setting": "Cuivre à 300 K.",
+            "reads": "Wikipédia donne la probabilité qu’un état d’énergie E soit occupé. HyperPhysics : la température de Fermi du cuivre est de 8,16·10⁴ K.",
+            "why": "Vérifie la somme par laquelle la page compte les électrons au bord adouci avec un calcul à la main. On admet 0,1 %, car celui-ci est une approximation pour des températures bien inférieures à celle de Fermi, et la table donne trois chiffres.",
+            "step": "Le nombre de places jusqu’à l’énergie E croît comme E puissance 3/2. Au bord s’ajoutent donc, par unité d’énergie, 3/2 divisé par l’énergie de Fermi, rapporté à tous les électrons. La somme de la probabilité 1/(eˣ + 1) sur tous les x au-dessus de zéro y donne ln 2, x étant l’énergie en kT. En tout, 3/2 · ln 2 fois la température, divisé par la température de Fermi."
+          }
+        }
+      }
+    }
+  }
+}

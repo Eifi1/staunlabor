@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "ollie": {
+      "at": {
+        "jump": "Ein Skateboard springt mit seinem Fahrer in die Luft, und er hält es nirgends fest. Es sieht aus, als klebte es an seinen Füssen. Dabei tritt er es zuerst nach unten: Das hintere Ende schlägt auf den Boden.",
+        "act": "Lassen Sie springen, in Zeitlupe. Stellen Sie ein, wie schnell das hintere Ende aufschlägt und wie stark der vordere Fuss danach drückt. Wird das Brett waagrecht, solange der Fahrer noch in der Luft ist?",
+        "history": "Der Sprung heisst Ollie, nach dem Spitznamen von Alan Gelfand, der ihn 1978 in ausgerundeten Becken zeigte. Rodney Mullen führte ihn 1982 auf ebenem Boden vor. Diese Seite rechnet nach, warum er gelingt; eine Anleitung ist sie nicht."
+      },
+      "view_scene": "Skateboard und Fahrer im Sprung, von der Seite",
+      "view_heights": "Wie hoch Brett und Fahrer steigen, über der Zeit",
+      "view_trick": "Höhe des waagrechten Bretts, je nach Druck des vorderen Fusses",
+      "heights": {
+        "axis": "Schwerpunkt gestiegen, cm",
+        "time": "Sekunden seit dem Schlag",
+        "board": "Brett",
+        "rider": "Fahrer",
+        "caption": "Im Sprung vom Anfang der Seite steigt das Brett weiter als der Schwerpunkt des Fahrers: Dazwischen falten sich die Beine. Die Höhe des Bretts zählt vom Rollen an, die des Fahrers vom Absprung. An der gepunkteten Linie ist das Brett waagrecht."
+      },
+      "trick": {
+        "axis": "Räder über dem Boden, wenn waagrecht, cm",
+        "force": "Druck des vorderen Fusses, N",
+        "taped": "mit Griffband",
+        "bare": "ohne Reibung",
+        "caption": "Für den Schlag vom Anfang der Seite. Links von jeder Kurve drückt der Fuss zu schwach: Das Brett kommt herunter, bevor es waagrecht ist. Der Punkt ist der Sprung der Seite."
+      },
+      "play": {
+        "title": "Aufschlagen und ausrichten",
+        "hint": "Jeder Regler gilt für den nächsten Sprung. Wer in den Einstellungen des Geräts weniger Bewegung verlangt, sieht gleich den Moment, in dem das Brett waagrecht ist.",
+        "jump": "Springen",
+        "caption": "Massstäblich, von jemandem gesehen, der mitfährt. Der Punkt im Fahrer ist sein Schwerpunkt. Pfeile: der Schlag des Bodens hinten, dann der Druck des vorderen Fusses und die Reibung, die das Brett zur Spitze zieht. Der Körper und der Anlauf bis zum Schlag sind Skizzen.",
+        "tail_m_s": "Schlag des hinteren Endes",
+        "tail_m_s_hint": "so schnell trifft es auf den Boden",
+        "foot_n": "Druck des vorderen Fusses",
+        "foot_n_hint": "senkrecht auf das Brett, bis es waagrecht ist; 10 N sind etwa das Gewicht von 1 kg",
+        "foot_m": "Vorderer Fuss vor der Mitte",
+        "foot_m_hint": "weiter vorn dreht derselbe Druck stärker",
+        "grip": "Reibungszahl",
+        "grip_hint": "Schuh auf Griffband; 0: ganz glatt",
+        "jump_m": "Sprung des Fahrers",
+        "jump_m_hint": "so viel steigt sein Schwerpunkt",
+        "blow": "Schlag des Bodens",
+        "rise": "Brett steigt danach mit",
+        "turn": "Drehung danach",
+        "level": "Waagrecht nach",
+        "height": "Höhe der Räder dann",
+        "bare": "Höhe ohne Reibung",
+        "status": {
+          "ready": "Das Brett rollt, beide Füsse stehen darauf.",
+          "popping": "Der hintere Fuss tritt das Ende hinunter: Das Brett kippt um die Hinterräder.",
+          "pressed": "{{t}} s nach dem Schlag, die Spitze auf {{tilt}}°. Der vordere Fuss drückt sie hinunter, der hintere ist in der Luft.",
+          "free": "{{t}} s nach dem Schlag, die Spitze auf {{tilt}}°. Kein Fuss drückt, das Brett dreht sich weiter.",
+          "fits": "Waagrecht nach {{t}} s, die Räder {{height}} cm über dem Boden. Vom Schwerpunkt des Fahrers bis zum Brett sind es {{legs}} cm: In diesem Moment reichen die Beine bis dorthin.",
+          "tight": "Waagrecht nach {{t}} s, die Räder {{height}} cm über dem Boden. Dem Fahrer bleiben {{legs}} cm bis zum Schwerpunkt: So weit lassen sich die Beine nicht falten. Er müsste höher springen.",
+          "far": "Waagrecht nach {{t}} s, die Räder {{height}} cm über dem Boden. Bis zum Schwerpunkt des Fahrers sind es {{legs}} cm: So lang sind die Beine nicht, die Füsse verlieren das Brett.",
+          "late": "Waagrecht nach {{t}} s, die Räder {{height}} cm über dem Boden. Zu spät: Der Fahrer ist schon wieder unten.",
+          "fell": "Nach {{t}} s wieder am Boden, die Spitze auf {{tilt}}°: Der vordere Fuss hat das Brett nicht rechtzeitig waagrecht gedreht.",
+          "untouched": "Nach {{t}} s wieder am Boden, die Spitze auf {{tilt}}°: Ohne vorderen Fuss wird das Brett nicht waagrecht."
+        }
+      },
+      "model": {
+        "intro": "Der hintere Fuss kippt das Brett um die Hinterräder. Trifft das Ende auf den Boden, stösst der Boden zurück. Dieser Schlag greift hinter dem Schwerpunkt an und tut darum zweierlei: Er wirft das ganze Brett nach oben, und er bremst seine Drehung.",
+        "shares": "Der Schlag P gibt dem Schwerpunkt Tempo nach oben, einem leichten Brett mehr als einem schweren. Weil er um L hinter dem Schwerpunkt angreift, nimmt er zugleich Drehung weg.",
+        "blow": "So stark ist der Schlag, wenn das Ende mit dem Anteil e seines Tempos zurückspringt. Für e nimmt die Seite 0.8, wie die Studie, auf die sie sich stützt.",
+        "numbers": "Im Sprung dieser Seite trifft das Ende mit 2.3 m/s auf. Das Brett steht dann 34° steil, und sein Schwerpunkt steigt schon mit 1.8 m/s, weil es sich dreht. Der Schlag von 2.7 N·s macht daraus 2.9 m/s. Von 634° Drehung in der Sekunde bleiben 167.",
+        "foot": "Nun fliegt das Brett, aber es dreht sich weiter. Drückt kein Fuss darauf, kommt es im Modell mit der Spitze auf 121° herunter, über die Senkrechte hinaus. Der vordere Fuss dreht es zurück, denn er steht vor der Mitte und drückt. Dabei rutscht er nach vorn, und das raue Griffband zieht das Brett mit.",
+        "force": "So viel Kraft nach oben kommt vom vorderen Fuss. Sein Druck zeigt zum Teil nach unten, die Reibung zum Teil nach oben. Ist F negativ, kostet das Ausrichten Höhe.",
+        "grip": "Bei der Reibungszahl 0.8 hebt der Fuss das Brett erst, wenn es steiler als 51° steht. Im Sprung dieser Seite kommt es auf höchstens 40°. Die Reibung hebt es also nicht, sie macht das Drücken billiger: Von 100 N Druck zeigen dort 76 nach unten, und die Reibung gibt 52 zurück.",
+        "rider": "Der Fahrer springt für sich. Sein Schwerpunkt steigt hier 20 cm, das Brett ist 45 cm über dem Boden waagrecht. Das geht, weil er die Beine anzieht: Vom Schwerpunkt bis zum Brett sind es dann noch 82 cm. Die Füsse steigen mit dem Brett, sie tragen es nicht.",
+        "chosen": "Masse (2.377 kg), Trägheitsmoment (0.122 kg·m²) und Form des Bretts, die Reibungszahl und die Grenzen der Beine (46.6 cm bis 1.13 m) stammen aus einer Studie der Technischen Universität Delft von 2023 und ihrem Programm. Das Tempo des Schlags, Druck und Platz des vorderen Fusses und den Sprung des Fahrers haben wir gewählt."
+      },
+      "computed": {
+        "tilt": "Der vordere Fuss bremst die Drehung gleichmässig und kehrt sie um. Waagrecht ist das Brett, wenn θ null ist, im Sprung dieser Seite nach 0.26 s.",
+        "height": "Die Höhe des Schwerpunkts: ein Wurf, dazu, was der Fuss gibt oder nimmt. Das Integral zählt jede Kraft mit der Zeit, die ihr danach noch bleibt; gerechnet wird es in 40 Streifen.",
+        "catch": "Ist das Brett waagrecht, setzt der hintere Fuss auf und hält die Drehung an. Auch das drückt es etwas nach unten; danach fliegt es im Modell frei. Der Fahrer ist gelandet, wenn sein Schwerpunkt wieder so tief ist wie beim Absprung.",
+        "left_out": "Weggelassen: alles vor und zurück, das Brett bleibt hier immer unter dem Fahrer; das Biegen des Holzes; dass ein wirklicher Fuss einmal mehr, einmal weniger drückt und dabei wandert; dass die Reibung oben am Brett angreift, 1.5 cm über dem Schwerpunkt.",
+        "study": "Die Studie sucht mit einer viel vollständigeren Rechnung den höchsten Ollie: 88 cm das Brett, 27 cm der Schwerpunkt des Fahrers. Ihr Schlag, 1082° in der Sekunde, brächte das Brett dieser Seite auf 116 cm, mehr, als die Beine zulassen. Beides ist gerechnet, nicht gemessen."
+      },
+      "sweet": {
+        "answer": "Tritt und Boden werfen es hoch. Der hintere Fuss kippt das Brett um die Hinterräder, dabei steigt seine Mitte schon. Schlägt das Ende auf den Boden, gibt der Rückstoss weiteres Tempo nach oben und bremst die Drehung. Der vordere Fuss dreht es waagrecht, und die angezogenen Füsse steigen mit. Kleben muss nichts.",
+        "force": "Auf den vorderen Fuss kommt es an. Drückt er im Sprung dieser Seite schwächer als mit 6.2 N, kommt das Brett herunter, bevor es waagrecht ist. Am höchsten kommt es mit rund 16 N, auf 46 cm. Mit 50 N ist es schneller waagrecht, aber nur 35 cm hoch: Der Fuss drückt es hinunter.",
+        "glue": "Ohne jede Reibung käme das Brett dieser Seite auf 32 statt 45 cm. Das Griffband hält es also nicht am Fuss, es spart Höhe.",
+        "sweetspot": "Was ein Schlag mit einem Stab macht, je nachdem, wo er trifft:",
+        "wheelie": "Auch ein Motorrad richtet sich um sein Hinterrad auf:"
+      },
+      "symbols": {
+        "P": "Schlag des Bodens, ein Kraftstoss: Kraft mal Dauer",
+        "m": "Masse des Bretts",
+        "L": "Abstand vom hinteren Ende zum Schwerpunkt, dem Boden entlang",
+        "I": "Trägheitsmoment des Bretts um seine Querachse",
+        "u": "Tempo des Schwerpunkts nach oben, vor und nach dem Schlag",
+        "omega": "Drehung des Bretts, Spitze nach oben, vor und nach dem Schlag",
+        "e": "Anteil des Tempos, mit dem das Ende zurückspringt",
+        "v": "Tempo des hinteren Endes beim Aufschlag",
+        "F": "Kraft des vorderen Fusses nach oben",
+        "N": "Druck des vorderen Fusses, senkrecht auf das Brett",
+        "mu": "Reibungszahl zwischen Schuh und Brett",
+        "theta": "Neigung des Bretts, Spitze nach oben",
+        "theta1": "Neigung beim Schlag",
+        "omega1": "Drehung nach dem Schlag",
+        "s": "Abstand des vorderen Fusses von der Mitte",
+        "t": "Zeit seit dem Schlag",
+        "y": "Höhe des Schwerpunkts",
+        "y1": "Höhe des Schwerpunkts beim Schlag",
+        "u1": "Tempo nach oben nach dem Schlag",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "tau": "Zeitpunkt, zu dem die Kraft wirkt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ollie": {
+          "turning": {
+            "title": "Was der Schlag von der Drehung übrig lässt: 286° in der Sekunde",
+            "setting": "Der Schlag der Studie: Das Brett dreht sich mit 1082° in der Sekunde.",
+            "reads": "Studie: Beim Aufschlag sinkt die Drehung von 1082 auf 286° in der Sekunde, gerechnet mit dem Stossgesetz von Newton und e = 0.8.",
+            "why": "Prüft den Schlag an einer fremden Rechnung für dasselbe Brett. Erlaubt: 0.5 %."
+          },
+          "rise": {
+            "title": "Das Tempo nach oben: 5 m/s",
+            "setting": "Derselbe Schlag.",
+            "reads": "Studie: Das Tempo nach oben wächst von 3 auf 5 m/s.",
+            "why": "Prüft den Wurf. Die Studie nennt nur ganze Meter in der Sekunde. Erlaubt: 1 %."
+          },
+          "loss": {
+            "title": "Was der Schlag verschluckt: 1.8 J",
+            "setting": "Derselbe Schlag.",
+            "reads": "Studie, Tabelle 1: 2.377 kg, 0.122 kg·m², Verlust beim Aufschlag 1.778 J.",
+            "why": "Prüft die Energie, die im Boden und im Holz bleibt. Masse, Trägheitsmoment und Drehung der Studie sind gerundet, die Seite kommt 1.4 % höher. Erlaubt: 2 %."
+          },
+          "rider": {
+            "title": "Der Fahrer beim Absprung: 2.26 m/s",
+            "setting": "Der Fahrer der Studie: Sein Schwerpunkt steigt 26.6 cm.",
+            "reads": "Studie, Tabelle 1: Sprunghöhe 0.266 m, grösstes Tempo 2.261 m/s.",
+            "why": "Prüft, wie schnell der Fahrer startet, um so hoch zu kommen. Erlaubt: 1.5 %."
+          },
+          "kept": {
+            "title": "Was der Schlag nicht ändern kann: 2.92 kg·m²/s",
+            "setting": "Der Sprung der Seite.",
+            "reads": "Wikipedia: Der Drehimpuls bleibt erhalten, wenn kein Drehmoment von aussen wirkt.",
+            "why": "Prüft den Drehimpuls um das hintere Ende vor und nach dem Schlag. Erlaubt: 10⁻⁹.",
+            "step": "Der Schlag trifft genau das hintere Ende, um diesen Punkt hat er keinen Hebel. Der Drehimpuls um ihn ist die Drehung mal das Trägheitsmoment, dazu Masse mal Abstand mal Tempo nach oben; von Hand vor dem Schlag gerechnet, im Modell nach ihm."
+          },
+          "level": {
+            "title": "Die Höhe in kleinen Schritten: 45 cm",
+            "setting": "Der Sprung der Seite.",
+            "reads": "Studie: Die Reibung lässt die Kraft des Fusses steiler nach oben zeigen als der Druck allein; so sinkt das Brett weniger, während es waagrecht wird.",
+            "why": "Prüft Formel und Integral gegen eine Rechnung in Schritten von einem Hunderttausendstel einer Sekunde. Erlaubt: 0.1 %.",
+            "step": "In jedem Schritt nimmt der Fuss der Drehung 20 · 0.25/0.122 rad/s² weg. Das Tempo nach oben ändert sich um 20 · (0.8 · sin θ − cos θ)/2.377 − 9.81 m/s². Beides wird zusammengezählt, bis das Brett waagrecht ist; abgezogen wird die Höhe des Schwerpunkts beim Rollen."
+          }
+        }
+      },
+      "symbols": {
+        "ollie_L": "Abstand vom hinteren Ende zum Schwerpunkt",
+        "ollie_m": "Masse des Bretts",
+        "ollie_I": "Trägheitsmoment des Bretts",
+        "ollie_P": "Schlag des Bodens",
+        "ollie_v": "Tempo des hinteren Endes beim Aufschlag",
+        "ollie_g": "Fallbeschleunigung",
+        "ollie_omega1": "Drehung nach dem Schlag",
+        "ollie_omega0": "Drehung vor dem Schlag",
+        "ollie_u0": "Tempo nach oben vor dem Schlag",
+        "ollie_u1": "Tempo nach oben nach dem Schlag",
+        "ollie_W": "verlorene Energie",
+        "ollie_e": "Anteil des Tempos, mit dem das Ende zurückspringt",
+        "ollie_uR": "Tempo des Fahrers beim Absprung",
+        "ollie_h": "so weit steigt sein Schwerpunkt",
+        "ollie_y": "Höhe des Schwerpunkts",
+        "ollie_N": "Druck des vorderen Fusses",
+        "ollie_mu": "Reibungszahl",
+        "ollie_theta": "Neigung des Bretts"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "shortestflight": {
+      "at": {
+        "globe": "Vor Ihnen steht ein Globus. Eine Nadel steckt in Zürich, eine in Tokio, und dazwischen läuft ein Faden. Auf halbem Weg hält ihn Ihr Finger fest. Daneben liegt eine Weltkarte, auf der Sie denselben Faden sehen.",
+        "you": "Schieben Sie den Finger nach Norden oder nach Süden und suchen Sie die Stelle, an der der Faden am kürzesten ist. Schauen Sie dann auf die Karte: Was ist dort aus dem kürzesten Weg geworden?"
+      },
+      "view_flight": "Links eine Weltkarte, rechts ein Globus, auf beiden derselbe Faden zwischen zwei Städten, ein Ring, der ihn festhält, und gestrichelt die gerade Linie der Karte",
+      "view_chart": "Ein Diagramm: die Länge des Fadens gegen die Breite, auf der der Finger ihn hält, eine Kurve mit einem tiefsten Punkt",
+      "towns": {
+        "zurich": "Zürich",
+        "tokyo": "Tokio",
+        "san_francisco": "San Francisco",
+        "new_york": "New York",
+        "sydney": "Sydney",
+        "valparaiso": "Valparaíso",
+        "shanghai": "Shanghai",
+        "a": "A",
+        "b": "B"
+      },
+      "scene": {
+        "map": "Karte",
+        "globe": "Globus"
+      },
+      "play": {
+        "title": "Den Faden spannen",
+        "hint": "Der farbige Faden ist auf der Karte und auf dem Globus derselbe. Der Ring ist Ihr Finger: Ziehen Sie ihn nach oben oder unten, auf der Karte oder auf dem Globus.",
+        "start": "Von",
+        "goal": "Nach",
+        "tighten": "Faden spannen",
+        "to_line": "Kartenlinie",
+        "caption": "Der Globus ist von genau über der Mitte des kürzesten Wegs gesehen. Gestrichelt ist auf beiden Bildern die Linie, die auf der Karte gerade ist: der Weg mit immer gleichem Kompasskurs.",
+        "finger": "Breite des Fingers",
+        "finger_hint": "Wie weit nördlich (plus) oder südlich (minus) vom Äquator der Finger den Faden hält. Er bleibt auf dem Meridian in der Mitte zwischen den beiden Längen.",
+        "string": "Ihr Faden",
+        "great": "Kürzester Weg",
+        "line": "Gerade Linie der Karte",
+        "furthest": "Kürzester Weg: Breite am weitesten vom Äquator",
+        "leave": "Kürzester Weg: Kurs beim Start",
+        "arrive": "Kürzester Weg: Kurs am Ziel",
+        "course": "Gerade Linie der Karte: Kurs",
+        "status": {
+          "tight": "{{start}}–{{goal}}: Der Faden ist gespannt und {{km}} km lang. Kürzer geht es auf der Kugel nicht.",
+          "slack": "{{start}}–{{goal}}: Ihr Faden ist {{km}} km lang, {{more}} km länger als nötig.",
+          "line": "Die gerade Linie der Karte ist {{extra}} km länger als der kürzeste Weg.",
+          "line_same": "Die gerade Linie der Karte ist hier praktisch gleich lang wie der kürzeste Weg."
+        }
+      },
+      "chart": {
+        "km": "Länge des Fadens, km",
+        "lat": "Breite des Fingers, Nord",
+        "on_line": "Kartenlinie: {{km}} km",
+        "tight": "gespannt: {{km}} km"
+      },
+      "sweet": {
+        "trick": "Der Bogen ist keiner. Schaut man genau von oben auf den gespannten Faden, liegt er gerade da, und krumm ist die Linie, die auf der Karte gerade war. Die Karte täuscht, weil sie den Norden und den Süden auseinanderzieht: Auf 60° Breite zeichnet Mercators Karte jeden Kilometer doppelt so lang wie am Äquator. Ein Weg durch den hohen Norden sieht darum lang aus und ist kurz.",
+        "caption": "Wie lang der Faden von Zürich nach Tokio ist, je nachdem, auf welcher Breite der Finger ihn hält. Am tiefsten Punkt ist er gespannt.",
+        "why": "Darum fliegen Flugzeuge solche Bögen: Es sind die kürzesten Wege. Von Zürich nach Tokio sind es 9595 km. Die gerade Linie der Karte wäre 10 988 km lang, also 1393 km oder rund 15 % länger.",
+        "greenland": "Und Grönland? Der kürzeste Weg nach Tokio führt nicht darüber, sondern über Sibirien, bis auf 65.8° Nord. Über Grönland führt der kürzeste Weg von Zürich nach San Francisco. Trotzdem gibt es Flüge nach Tokio über Grönland. Im Kalten Krieg war die Sowjetunion für die meisten gesperrt, und viele Gesellschaften flogen über Anchorage in Alaska und tankten dort. Ab Zürich wären das 13 296 km. Auch heute dürfen viele Gesellschaften nicht über Russland fliegen, und eine Route von London nach Tokio führt deshalb wieder über Grönland."
+      },
+      "model": {
+        "intro": "Die Erde ist hier eine Kugel mit 6371 km Radius. Ein Faden, der straff auf ihr liegt, folgt einem Grosskreis: einem Kreis, dessen Mitte die Mitte der Erde ist. Schneidet man die Erde entlang des Fadens durch, geht der Schnitt durch ihr Zentrum.",
+        "great": "So lang ist der kürzeste Weg. Zuerst kommt der Winkel zwischen den beiden Städten, von der Erdmitte aus gesehen. Mal den Erdradius gibt er die Strecke.",
+        "line": "So lang ist die gerade Linie der Karte. Mercators Karte zeichnet jede Breite in der Höhe y. Aus den beiden Höhen folgt der Kurs β, der auf dem ganzen Weg derselbe bleibt, und daraus die Länge. Man nennt diese Linie Loxodrome.",
+        "numbers": "Entlang eines Breitenkreises genau nach Osten oder Westen wird der Bruch zu null durch null. Dann ist die Linie einfach R · cos φ · Δλ lang.",
+        "course": "Auf dem kürzesten Weg dreht der Kurs ständig, ausser am Äquator und entlang eines Meridians. Dieses Produkt aber bleibt gleich. Je näher am Pol, desto kleiner ist cos φ, und desto weiter zeigt der Kurs nach Osten oder Westen. Wo er genau nach Osten oder Westen zeigt, ist der Weg am weitesten vom Äquator weg.",
+        "course_numbers": "Von Zürich nach Tokio startet man mit Kurs 37°, also nach Nordosten, und kommt mit 150° an, also aus Nordnordwesten. Die gerade Linie der Karte hält die ganze Zeit 97°. Ein Kurs zählt von Norden im Uhrzeigersinn: 90° ist Osten, 180° Süden.",
+        "when": "Nicht jeder Bogen spart viel. Von Zürich nach New York sind es 302 km. Von Tokio nach Sydney ist es weniger als 1 km, weil der Weg fast genau nach Süden geht. Am Äquator und entlang der Meridiane sind beide Linien dieselbe. Viel spart man weit weg vom Äquator und bei langen Wegen nach Osten oder Westen: Auf 60° Breite ist ein Viertel um die Erde auf der Kartenlinie 8.7 % länger.",
+        "real": "Wirkliche Flüge folgen dem Faden nur ungefähr. Sie weichen gesperrten Lufträumen aus und nutzen den Wind: Zwischen Tokio und Los Angeles etwa lohnt es sich, ostwärts mit dem Strahlstrom zu fliegen, auch wenn der Weg länger ist, und westwärts eher auf dem Grosskreis.",
+        "map": "Warum keine flache Karte alle Wege richtig zeigen kann, steht hier:"
+      },
+      "computed": {
+        "string": "Ihr Finger teilt den Faden in zwei Stücke. Jedes liegt straff und ist für sich ein Stück eines Grosskreises. Die Seite rechnet beide Winkel aus und zählt sie zusammen.",
+        "length": "So lang ist der Faden, vom Start zum Finger und vom Finger zum Ziel.",
+        "best": "Hier ist der Faden gespannt: Auf dieser Breite schneidet der Grosskreis den Meridian des Fingers. Zwischen Zürich und Tokio sind es 65.7°. Der Knopf «Faden spannen» schiebt den Finger dorthin.",
+        "way": "So findet die Seite jeden Punkt eines Fadenstücks. Die Pfeile gehen von der Erdmitte zu den beiden Enden und werden so gemischt, dass der neue Pfeil wieder auf der Oberfläche endet.",
+        "left_out": "Die Städte sind ihre Flughäfen, nur Valparaíso und Shanghai liegen, wo das Rechenbeispiel der Quelle sie hat. Es fehlt die Abplattung der Erde: Die Quelle gibt an, dass die Strecken auf der Kugel weniger als 1 % danebenliegen. Es fehlen auch der Wind, die Luftstrassen, gesperrte Lufträume und die Flughöhe. Die Küsten stammen aus den gemeinfreien Daten von Natural Earth und sind grob."
+      },
+      "symbols": {
+        "d": "Länge des kürzesten Wegs",
+        "c": "Winkel zwischen den beiden Städten, von der Erdmitte aus gesehen",
+        "phi12": "Breiten von Start und Ziel",
+        "dlam": "Unterschied der beiden Längen",
+        "R": "Radius der Erde, 6371 km",
+        "phi": "Breite",
+        "l": "Länge der geraden Linie der Karte",
+        "alpha1": "Kurs beim Start, von Norden im Uhrzeigersinn",
+        "L": "Länge des Fadens",
+        "c12": "Winkel der beiden Fadenstücke, von der Erdmitte aus gesehen",
+        "y": "Höhe einer Breite auf Mercators Karte, in Radien der gezeichneten Erde",
+        "beta": "Kurs der geraden Linie, gegen Norden",
+        "alpha": "Kurs an diesem Ort, von Norden im Uhrzeigersinn",
+        "phi1": "Breite des Starts",
+        "phimax": "Breite, auf der der ganze Kreis am weitesten vom Äquator weg ist",
+        "phim": "Breite, auf der der Finger den gespannten Faden berührt",
+        "p": "Pfeil von der Erdmitte zu einem Punkt des Fadens, einen Erdradius lang",
+        "s": "Anteil des Stücks, der schon zurückgelegt ist, 0 bis 1",
+        "ab": "Pfeile von der Erdmitte zu den beiden Enden des Stücks"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "shortestflight_d": "Länge des kürzesten Wegs",
+        "shortestflight_c": "Winkel zwischen den beiden Städten, von der Erdmitte aus gesehen",
+        "shortestflight_phi12": "Breiten von Start und Ziel",
+        "shortestflight_dlam": "Unterschied der beiden Längen",
+        "shortestflight_R": "Radius der Erde, 6371 km",
+        "shortestflight_phi": "Breite",
+        "shortestflight_l": "Länge der geraden Linie der Karte",
+        "shortestflight_alpha1": "Kurs beim Start, von Norden im Uhrzeigersinn",
+        "shortestflight_L": "Länge des Fadens",
+        "shortestflight_c12": "Winkel der beiden Fadenstücke, von der Erdmitte aus gesehen",
+        "shortestflight_z": "Anteil des Kurses nach Osten",
+        "shortestflight_n": "Anteil des Kurses nach Norden",
+        "shortestflight_alpha0": "Kurs, mit dem der Kreis den Äquator schneidet",
+        "shortestflight_sigma": "Weg auf dem Kreis ab dem Äquator, als Winkel",
+        "shortestflight_phif": "Breite des Fingers, 60°"
+      },
+      "cases": {
+        "shortestflight": {
+          "distance": {
+            "title": "Fast um die halbe Erde",
+            "setting": "Von Valparaíso nach Shanghai.",
+            "reads": "168.56° · π / 180° · 6371 km = 18 743 km.",
+            "why": "Prüft den kürzesten Weg am durchgerechneten Beispiel der Quelle."
+          },
+          "course": {
+            "title": "Der Kurs beim Start",
+            "setting": "Von Valparaíso nach Shanghai.",
+            "reads": "360° − 94.41° = 265.59°, fast genau nach Westen.",
+            "why": "Prüft, in welche Richtung der gespannte Faden losläuft. Die Quelle zählt nach Westen negativ, die Seite im Uhrzeigersinn von Norden."
+          },
+          "sixty_great": {
+            "title": "Ein Viertel herum auf 60° Nord, gespannt",
+            "setting": "Von A auf 60° Nord, 0° Länge, nach B auf 60° Nord, 90° Ost.",
+            "reads": "2485 Seemeilen · 1.852 km = 4602 km. Die Seite hat 4605 km.",
+            "why": "Prüft den kürzesten Weg zwischen zwei Orten auf derselben Breite. Die Erde der Quelle ist etwas kleiner, darum sind 0.1 % erlaubt."
+          },
+          "sixty_line": {
+            "title": "Dasselbe Viertel, auf der Karte gerade",
+            "setting": "Von A auf 60° Nord, 0° Länge, nach B auf 60° Nord, 90° Ost.",
+            "reads": "2700 Seemeilen · 1.852 km = 5000 km. Die Seite hat 5004 km.",
+            "why": "Prüft die gerade Linie der Karte, hier den Breitenkreis selbst. Er ist 8.7 % länger als der kürzeste Weg. Die Quelle schreibt 8.5 %, ihre eigenen beiden Längen geben aber 8.7 %."
+          },
+          "furthest": {
+            "title": "Der Wendepunkt im Süden",
+            "setting": "Von Valparaíso nach Shanghai.",
+            "reads": "sin φ = −cos 56.74° = −0.5484, also φ = −33.26°.",
+            "why": "Prüft die Breite, die am weitesten vom Äquator weg ist. Der Weg geht von Valparaíso aus zuerst noch ein wenig nach Süden.",
+            "step": "Die Quelle zählt den Weg auf dem Kreis ab dem Äquator: Er beginnt bei σ = −96.76° und endet bei 71.8°. Dazwischen liegt −90°, der südlichste Punkt. Dort setzt man die Formel der Quelle an."
+          },
+          "string": {
+            "title": "Der Faden mit einem Knick",
+            "setting": "Von Zürich nach Tokio, der Finger auf 60° Nord.",
+            "reads": "4348 km + 5315 km = 9663 km.",
+            "why": "Prüft die Länge des Fadens, wenn der Finger ihn festhält, mit einer zweiten Formel.",
+            "step": "Die Quelle gibt den Winkel zwischen zwei Orten an. Hier wird er zweimal gerechnet, von Zürich zum Finger und vom Finger nach Tokio, jeweils über den halben Längenunterschied von 65.92°. Die Seite selbst rechnet mit einer anderen Formel."
+          }
+        }
+      }
+    }
+  }
+}

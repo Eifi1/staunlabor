@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "revolvingdoor": {
+      "at": {
+        "doors": "Két ajtó vezet ugyanabba a meleg házba: balra egy hagyományos ajtó oldalról nézve, jobbra egy forgóajtó felülről nézve. Mindegyiken egy ember megy be.",
+        "page": "Az alsó sávok azt számlálják, mennyi hideg levegő jön be közben. Ugyanennyi meleg levegő hagyja el a házat, a hideget pedig fel kell fűteni. Mozgassa a csúszkákat: a legtöbbet a lépcsőház tetején nyitott ablak változtat."
+      },
+      "view_doors": "Balra egy ház metszete hagyományos ajtóval, amelynek résén levegő áramlik át, jobbra egy forgóajtó felülről négy rekesszel; mindkettő alatt egy sáv a bejött hideg levegőről",
+      "view_chart": "Diagram: a két ajtó levegőjéhez szükséges fűtőteljesítmény; minél hidegebb van kint, annál több",
+      "view_measured": "Diagram: egy forgóajtón átvitt levegő a hőmérséklet-különbség szerint; a számított érték vonal, a mért pontok",
+      "play": {
+        "title": "Két ajtó, egy ember",
+        "hint": "Hasonlítsa össze a két sávot. Aztán csukja be a lépcsőház ablakát (0 m), és hagyja tovább nyitva a hagyományos ajtót.",
+        "shaft_m": "Nyitott ablak a lépcsőházban, magasság",
+        "shaft_hint": "0 m: fent minden légtömör. Egyébként ott egy 0,5 m²-es nyílás áll nyitva, 3 m magasságtól kezdve.",
+        "outside_c": "Külső hőmérséklet",
+        "people_min": "Emberek száma percenként",
+        "hold_s": "A hagyományos ajtó teljesen nyitva",
+        "hold_hint": "Minden embernél. Ehhez jön 3,7 s a nyitáshoz és 3,7 s a csukáshoz.",
+        "rpm": "A forgóajtó fordulatszáma",
+        "rpm_hint": "Fordulat percenként. Minden embernek fél fordulat kell.",
+        "caption": "Kék nyilak: hideg levegő jön be; narancssárgák: meleg megy ki; minél hosszabbak, annál gyorsabban. A szaggatott vonal fölött kifelé, alatta befelé áramlik. Jobbra az egyes rekeszek színe mutatja, milyen meleg a levegőjük; a pont az ember. A számok: az eddig bejött hideg levegő.",
+        "chart_caption": "A bejött levegő 20 °C-ra melegítéséhez szükséges fűtőteljesítmény kW-ban, a fent beállított emberekkel, ajtókkal és ablakkal.",
+        "status": {
+          "saves": "Emberek száma percenként: {{people}}. A hagyományos ajtón bejövő levegő {{swing}} kW fűtésbe kerül, a forgóajtón bejövő {{revolving}} kW-ba. A forgóajtó megtakarítása: {{difference}} kW.",
+          "alike": "Emberek száma percenként: {{people}}. A hagyományos ajtón bejövő levegő {{swing}} kW fűtésbe kerül, a forgóajtón bejövő {{revolving}} kW-ba. Itt a kettő nagyjából egyformán jó.",
+          "costs": "Emberek száma percenként: {{people}}. A hagyományos ajtón bejövő levegő {{swing}} kW fűtésbe kerül, a forgóajtón bejövő {{revolving}} kW-ba. Itt a forgóajtó többlete: {{difference}} kW.",
+          "queue": "Nem férnek be mind: percenként {{people}} ember menne be, de a forgóajtó ennél a fordulatszámnál legfeljebb {{capacity}} embert fogad, rekeszenként egyet. A többiek várnak."
+        },
+        "tiles": {
+          "swing_m3": "Hideg levegő egy embernél, hagyományos ajtó",
+          "revolving_m3": "Hideg levegő egyetlen embernél, forgóajtó",
+          "swing_kw": "Fűtés, hagyományos ajtó",
+          "revolving_kw": "Fűtés, forgóajtó",
+          "swing_min": "Mindenki együtt, hagyományos ajtó",
+          "revolving_min": "Mindenki együtt, forgóajtó",
+          "open": "Hideg levegő a teljesen nyitott hagyományos ajtón",
+          "neutral": "Itt vált irányt: magasság a padló fölött",
+          "share": "A rekeszek levegőjének ekkora részét viszi át a forgóajtó",
+          "capacity": "Legfeljebb ennyi embert fogad a forgóajtó"
+        }
+      },
+      "scene": {
+        "swing": "Hagyományos ajtó",
+        "revolving": "Forgóajtó",
+        "outside": "kint",
+        "inside": "bent"
+      },
+      "chart": {
+        "swing": "a hagyományos ajtón át",
+        "revolving": "a forgóajtón át",
+        "axis_x": "külső hőmérséklet, °C"
+      },
+      "measured": {
+        "model": "számított, saját modellünk",
+        "points": "mért, Schutrum 1961",
+        "axis_x": "hőmérséklet-különbség fokban",
+        "caption": "Az a levegő, liter per másodpercben, amelyet egy 2,1 m átmérőjű forgóajtó percenként 5 fordulatnál átvisz. A pontokat egy diagramról olvastuk le."
+      },
+      "model": {
+        "intro": "A meleg levegő könnyebb a hidegnél. Ha nyitva áll egy ajtó, a nehéz hideg levegő alul beáramlik, a meleg felül távozik. Légtömör házban ugyanannyinak kell kimennie, amennyi bejön; ekkor az ajtó fele magasságában vált irányt az áramlás.",
+        "open": "Ennyi hideg levegő jön be egy nyitott ajtón. Kint 0 °C, bent 20 °C mellett ez másodpercenként 0,42 m³, vagyis egy perc alatt 25 m³: egy 10 m² alapterületű, 2,5 m magas szoba.",
+        "stairwell": "Ha a lépcsőház tetején is nyitva van egy ablak, a ház kéménnyé válik: a meleg levegő fent elillan, az ajtón pedig szinte csak hideg jön be. Ha az ablak 20 m magasan van, a teljes ajtón át beáramlik, másodpercenként 1,48 m³, három és félszer annyi, mint a légtömör házban.",
+        "drum": "A forgóajtó soha nem köti össze közvetlenül a kintet és a bentet: mindig áll közöttük egy szárny, a kémény nem húz. De mind a négy rekesze levegőt visz át, ahogy a vödör vizet. Kint a meleg levegő kiáramlik a rekeszből, a hideg be; bent fordítva.",
+        "half_turn": "Ennyi hideg levegő jön be fél fordulattal, vagyis egyetlen embernél. Az egész ajtóban 6,9 m³ fér el. Percenként 5 fordulatnál és 0 °C-nál a modellben a levegőjének 59 %-át viszi át, ez fél fordulatra 2,0 m³.",
+        "speed": "Ha lassan forog, a rekeszeknek van idejük megtelni: percenként 2 fordulatnál személyenként 3,2 m³ jön be. 10-nél már csak 1,1 m³, mert a levegő alig tud lépést tartani.",
+        "link_draft": "Hogy miért húz egy magas ház, azt ez mutatja meg:"
+      },
+      "computed": {
+        "level": "A súlykülönbség minden magasságban más erővel hajtja a levegőt. Egy bizonyos magasságban a padló fölött, a semleges szinten, a levegő áll. Alatta befelé, fölötte kifelé áramlik.",
+        "speed": "Ilyen gyors a levegő az y magasságban. A semleges szintet addig keressük, amíg az ajtón és az ablakon együtt ugyanannyi megy ki, amennyi bejön. A 20 m magasan lévő ablaknál ez 2,4 m-rel a padló fölött van, tehát az ajtó fölött.",
+        "passage": "A szárny 3,7 s alatt kinyílik, nyitva marad, majd 3,7 s alatt becsukódik. Minden pillanatban kiszámítjuk a résen átmenő levegőt, és összeadjuk. Ha sokan jönnek, az ajtó nyitva marad; soha nem jön be több, mint egy nyitott ajtón.",
+        "bay": "A rekesz levegőjének ekkora része cserélődik ki mindkét oldalon. Eleinte a levegő úgy áramlik, mint egy akkora nyitott ajtón, amekkora a rekesz szája, aztán egyre lassabban, minél több cserélődött már ki. Ez a megközelítés a sajátunk.",
+        "heat": "A beáramló levegő 20 °C-ra melegítéséhez szükséges fűtőteljesítmény. 0 °C-nál, percenként 5 embernél és 20 m magasan lévő ablaknál ez 26,8 kW a hagyományos ajtónál és 4,4 kW a forgóajtónál, −10 °C-nál már 51,5 és 7,9 kW.",
+        "measured": "Schutrum és mások 1961-ben egy ekkora forgóajtón mértek, kint gyenge szélben (0,9 m/s), bent mozgó levegőben (0,18 m/s); a modell mindkettőt elhagyja. 5 fok különbség fölött a modell 5 %-kal kevesebb és 26 %-kal több között ad. Azonos hőmérsékletnél az igazi ajtó még mindig 70 L/s levegőt vitt át, a modellben semmit: a szárnyak és a szél hőmérséklet-különbség nélkül is kavarják a levegőt. Egy 2009-es munka egy 1:10 méretarányú modellen más következtetésre jutott: amit a forgás átvisz, egyáltalán nem függ a hőmérséklet-különbségtől.",
+        "ours": "Feltételezésünk: 20 °C az egész házban, 0,9 m × 2 m-es ajtószárny, 0,5 m²-es nyílás fent, egy forgóajtó, amely csak akkor forog, ha jön valaki, és hogy az emberek csak akkor osztoznak fél fordulaton, ha az ajtó már folyamatosan forog.",
+        "left_out": "Nem számoltuk: a szelet; a szárny és az ember által magával ragadott levegőt (Kiel és Wilson szerint a szárny 3–5 fok különbségtől már nem számít); hogy a rekeszek tovább cserélik a levegőt, amíg a forgóajtó áll; hogy a helyiség lehűl. A csukott ajtók sem egészen légtömörek: egy modern forgóajtón 20–23 L/s-ot mértek, 75 Pa nyomásnál."
+      },
+      "sweet": {
+        "trick": "A forgóajtó mindig nyitva van, és mindig csukva. A modellben ott segít a legtöbbet, ahol a ház úgy húz, mint egy kémény, mert ezt a huzatot megszakítja. Ha a lépcsőházban 20 m magasan nyitva van egy ablak, egy ember a hagyományos ajtón 12,4 m³ hideg levegőt enged be, a forgóajtón 2,0 m³-t, hatodannyit.",
+        "tight": "Ha a ház egyébként légtömör, az előny összezsugorodik: 2,8 m³ a 2,0 m³-rel szemben. Egy rögtön visszacsukódó hagyományos ajtó pedig a modellben éppoly jó, mint a forgóajtó. Akkor lesz rossz, ha nyitva marad.",
+        "crowd": "A forgóajtónak jót tesz a tömeg: ha percenként 5 fordulatnál mind a négy rekesz foglalt, percenként 20 emberrel, a modellben egy emberre már csak 1,0 m³ hideg levegő jut.",
+        "mit": "Az MIT plakátokon népszerűsítette forgóajtóit: a hagyományos ajtókon szerintük nyolcszor annyi levegő cserélődik ki. E modell szerint ilyen állandó szám nincs. Attól függ, milyen magas és mennyire légtömör a ház, meddig áll nyitva az ajtó, és hányan jönnek.",
+        "history": "Már a feltalálók is a huzatra gondoltak. A berlini H. Bockhacker 1881-ben kapott szabadalmat egy „huzat nélküli ajtóra”, a philadelphiai Theophilus Van Kannel 1888-ban egy háromszárnyú „viharajtó-szerkezetre”.",
+        "link_bridge": "Hogy hol veszít még hőt egy ház, azt ez mutatja meg:"
+      },
+      "symbols": {
+        "Q": "Másodpercenként bejövő hideg levegő",
+        "C": "Levonás a súrlódás és az áramlás összeszűkülése miatt, 0,6",
+        "W": "Az ajtó szélessége, 0,9",
+        "H": "Az ajtó magassága, 2",
+        "gp": "Nehézségi gyorsulás, a súlykülönbségre csökkentve",
+        "g": "Nehézségi gyorsulás, 9,81",
+        "dT": "Hőmérséklet-különbség a bent és a kint között",
+        "T": "A bent és a kint közepes hőmérséklete, abszolút",
+        "V": "Fél fordulattal bejövő hideg levegő",
+        "VD": "Az egész forgóajtóban lévő levegő",
+        "eps": "A rekesz levegőjének egy oldalon kicserélt része",
+        "v": "A levegő sebessége az y magasságban",
+        "z": "A semleges szint magassága a padló fölött",
+        "y": "Magasság a padló fölött",
+        "QK": "A rekesz száján eleinte másodpercenként átáramló levegő",
+        "t": "Ennyi ideig nyitott a rekesz az egyik oldal felé",
+        "VK": "Egy rekesz levegője, a forgóajtó negyede",
+        "P": "Fűtőteljesítmény",
+        "rho": "A külső levegő sűrűsége",
+        "cp": "Egy kilogramm levegőhöz fokonként szükséges hő, 1003,5",
+        "Vdot": "Másodpercenként átlagosan bejövő hideg levegő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "revolvingdoor": {
+          "open": {
+            "title": "Nyitott ajtó: 0,42 m³ másodpercenként",
+            "setting": "Légtömör ház, kint 0 °C, a hagyományos ajtó teljesen nyitva.",
+            "reads": "A teljesen nyitott hagyományos ajtón másodpercenként bejövő hideg levegő.",
+            "why": "Ellenőrzi, hogy a semleges szinttel végzett számítás légtömör házban ugyanazt adja-e, mint a szakirodalom képlete a nyitott ajtókra."
+          },
+          "passage": {
+            "title": "Egyszer nyitni és csukni: 2,2 m³",
+            "setting": "Légtömör ház, kint 0 °C, az ajtó 0,5 s-ig áll teljesen nyitva.",
+            "reads": "Az egy emberre jutó hideg levegő a hagyományos ajtón át.",
+            "why": "A nyitás, a nyitva állás és a csukás összegzését ellenőrzi Kiel és Wilson képletével, akik ehhez egy házon mértek."
+          },
+          "stairwell": {
+            "title": "Ablak 20 m magasan: 1,48 m³ másodpercenként",
+            "setting": "Kint 0 °C, a lépcsőház ablaka 20 m-en, a hagyományos ajtó teljesen nyitva.",
+            "reads": "A teljesen nyitott hagyományos ajtón másodpercenként bejövő hideg levegő.",
+            "why": "A semleges szint keresését ellenőrzi egy második módszerrel. Ezt az értéket nem mérték.",
+            "step": "Az ajtót 20 000 vízszintes csíkra osztjuk, mindegyiknek megvan a maga sebessége. z = 2,42 m-nél az összesen együtt annyi jön be, amennyi fent 0,5 m²-en át távozik."
+          },
+          "measured": {
+            "title": "Schutrum 1961: 306 L/s 22 fok különbségnél",
+            "setting": "Kint −2,2 °C, percenként 5 fordulat és 20 ember, hogy a forgóajtó folyamatosan forogjon.",
+            "reads": "Az összes emberrel egy perc alatt a forgóajtón bejövő hideg levegő.",
+            "why": "Saját rekeszmodellünket ellenőrzi egy ekkora valódi forgóajtón. Itt 15 %-kal többet ad; 20 % a megengedett. A mért értéket egy diagramról olvastuk le."
+          },
+          "capacity": {
+            "title": "Óránként 1200 ember",
+            "setting": "Percenként 5 fordulat, négy rekesz, percenként 20 ember.",
+            "reads": "Legfeljebb hány embert fogad a forgóajtó percenként.",
+            "why": "Azt ellenőrzi, mikortól nem fogad már mindenkit a forgóajtó: rekeszenként egy ember, mint a Chalmers Műszaki Egyetem egyik dolgozatában."
+          },
+          "heat": {
+            "title": "Fűtés a hagyományos ajtóhoz: 6,1 kW",
+            "setting": "Légtömör ház, kint 0 °C, percenként 5 ember, az ajtó mindig 2 s-ig áll teljesen nyitva.",
+            "reads": "A hagyományos ajtón bejövő levegőhöz szükséges fűtőteljesítmény.",
+            "why": "A köbmétertől a kilowattig vezető utat ellenőrzi: a levegő tömege szorozva a kilogrammonkénti és fokonkénti hővel és a különbséggel.",
+            "step": "5 · 2,844 m³ 60 s alatt 0,2370 m³/s. A levegő tömege 101 325 / (287,05 · 273,15) = 1,2923 kg/m³. Szorozva 1003,5-del és 20-szal: 6147 W."
+          }
+        }
+      },
+      "symbols": {
+        "revolvingdoor_q": "A nyitott ajtón másodpercenként bejövő hideg levegő",
+        "revolvingdoor_Cd": "Levonás a súrlódás és az áramlás összeszűkülése miatt, 0,6",
+        "revolvingdoor_A": "Az ajtó felülete",
+        "revolvingdoor_gp": "Nehézségi gyorsulás, a súlykülönbségre csökkentve, 0,693",
+        "revolvingdoor_H": "Az ajtó magassága, 2",
+        "revolvingdoor_V": "Az egy emberre jutó hideg levegő",
+        "revolvingdoor_th": "Ennyi ideig áll teljesen nyitva az ajtó",
+        "revolvingdoor_to": "A nyitás ideje",
+        "revolvingdoor_tc": "A csukás ideje",
+        "revolvingdoor_W": "Az ajtó szélessége, 0,9",
+        "revolvingdoor_v": "Sebesség az y magasságban, kifelé negatív",
+        "revolvingdoor_At": "Nyílás a lépcsőház tetején, 0,5",
+        "revolvingdoor_Z": "E nyílás magassága",
+        "revolvingdoor_z": "A semleges szint magassága",
+        "revolvingdoor_Vdot": "A forgóajtó által percenként átvitt levegő",
+        "revolvingdoor_dT": "Hőmérséklet-különbség a bent és a kint között",
+        "revolvingdoor_N": "Emberek száma percenként",
+        "revolvingdoor_P": "Fűtőteljesítmény",
+        "revolvingdoor_p": "Légnyomás, 101 325",
+        "revolvingdoor_R": "A száraz levegő gázállandója, 287,05",
+        "revolvingdoor_Ta": "Külső hőmérséklet, abszolút, 273,15",
+        "revolvingdoor_cp": "Egy kilogramm levegőhöz fokonként szükséges hő",
+        "revolvingdoor_Vsec": "Levegő másodpercenként, átlagosan"
+      }
+    }
+  }
+}

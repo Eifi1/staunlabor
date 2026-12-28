@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "missingsquare": {
+      "at": {
+        "task": "Sobre la mesa hay cuatro piezas de cartón cuadriculado: dos triángulos y dos piezas en forma de L. Juntas parecen un gran triángulo de 13 cuadrados de ancho y 5 de alto.",
+        "page": "Si las mismas piezas se colocan de otro modo, aparece otra vez el mismo triángulo, pero ahora hay un cuadrado vacío. Cambie las piezas de sitio y busque la diferencia."
+      },
+      "view_pieces": "Dos triángulos y los cuadrados sobre un fondo cuadriculado, juntos un gran triángulo; tras el cambio, un cuadrado está vacío y tiene el borde grueso",
+      "view_edge": "El borde inclinado de las dos posiciones frente a una línea recta discontinua, muy estirado: un quiebre por encima y otro por debajo, con medio cuadrado en cada caso",
+      "play": {
+        "title": "Cambiar las piezas de sitio",
+        "hint": "Cambie las piezas de sitio y cuente los cuadrados. Pruebe después una figura más pequeña y otra más grande.",
+        "size": "Ancho × alto en cuadrados",
+        "moved": "Cambio de sitio",
+        "width": "Ancho en el papel",
+        "width_hint": "Este sería el ancho de toda la figura en el papel. Solo decide cuántos milímetros mide un cuadrado.",
+        "caption": "Los números del borde cuentan los cuadrados. Hasta 13 × 5 los cuadrados forman dos piezas; en las figuras mayores cada uno se mueve solo.",
+        "answer": "El cuadrado está escondido en el borde inclinado. En ninguna de las dos posiciones es recto: en la primera se hunde un poco, en la otra sobresale un poco.",
+        "edge_caption": "El borde inclinado de las dos posiciones comparado con una línea recta (discontinua). Las alturas están muy estiradas. Cada una de las dos superficies es medio cuadrado; juntas son el vacío.",
+        "status": {
+          "full": "Dos triángulos y {{squares}} cuadrados parecen juntos un gran triángulo. ¿Qué pasa si se cambian de sitio?",
+          "moving": "Las mismas piezas van hacia la otra posición.",
+          "gap": "Las mismas piezas, pero un cuadrado está vacío: hay {{places}} lugares para {{squares}} cuadrados."
+        },
+        "tiles": {
+          "pieces": "Todas las piezas, en cuadrados",
+          "triangle": "Triángulo verdadero, en cuadrados",
+          "outline": "La figura tal como está, en cuadrados",
+          "strip": "Ancho de la franja"
+        }
+      },
+      "scene": {
+        "above": "otra posición: 1/{{wide}} de cuadrado de más",
+        "below": "primera: 1/{{wide}} de cuadrado de menos",
+        "stretched": "alturas estiradas {{times}} veces"
+      },
+      "model": {
+        "intro": "Los dos triángulos parecen igual de inclinados. Eso se puede calcular con el ejemplo conocido de 13 por 5 cuadrados.",
+        "slopes": "La pendiente es la altura dividida por el ancho. Un triángulo tiene 3/8 = 0,375 y el otro 2/5 = 0,4. Es casi lo mismo, pero no del todo. Aquí se llaman el plano y el empinado.",
+        "kink": "Por eso, donde se juntan, el borde inclinado tiene un quiebre de 1,245 grados. Con el triángulo plano en la esquina aguda, el borde pasa por debajo de la línea recta. Con el empinado allí, pasa por encima.",
+        "area": "Esto miden todas las piezas juntas: 12 y 5 cuadrados los triángulos y 15 el rectángulo, en total 32. Un triángulo verdadero de 13 por 5 tendría 32,5. Así que ya a la primera figura le falta medio cuadrado.",
+        "rectangles": "Debajo del triángulo superior queda siempre un rectángulo. Al principio mide 5 por 3 cuadrados, que son 15. Tras el cambio mide 8 por 2, que son 16. Pero para llenarlo solo hay 15.",
+        "answer": "Así que no ha desaparecido nada. Las piezas conservan su tamaño, pero la segunda figura es un cuadrado mayor que la primera: su borde inclinado queda un poco más afuera."
+      },
+      "computed": {
+        "off": "A esta distancia está el quiebre de la línea recta entre las esquinas, medida en vertical. Con 13 por 5 es un treceavo de cuadrado, por debajo en la primera posición y por encima en la otra.",
+        "strip": "Entre la línea recta y cada uno de los dos bordes hay un triángulo muy plano, tan largo como ancha es la figura. Cada uno tiene medio cuadrado de superficie, así que toda la franja tiene uno. Vale para las seis figuras.",
+        "width": "Este es el ancho de la franja, medido de través: la superficie de un cuadrado repartida por el lado largo de la franja. Ese lado es el borde inclinado del triángulo mayor. Con cuadrados de 20 mm, 13 por 5 da solo 2,3 mm.",
+        "left_out": "No se incluye: el grosor de las líneas, la exactitud del corte ni cuándo nota el ojo el quiebre. En las figuras a partir de 21 por 8 los cuadrados están sueltos, porque no tenemos ninguna fuente para un corte en dos piezas."
+      },
+      "sweet": {
+        "trick": "Las dos figuras parecen el mismo triángulo, pero ninguna lo es. Entre sus bordes inclinados hay una franja larga y delgada que tiene exactamente la superficie del cuadrado vacío. Un hueco se ve enseguida; una franja de 2,3 mm de ancho pasa fácilmente inadvertida.",
+        "fibonacci": "Los lados de las piezas miden 2, 3, 5, 8 y 13 cuadrados. Son números de Fibonacci: cada uno es la suma de los dos anteriores. Con los siguientes de la serie, los dos rectángulos vuelven a diferenciarse en exactamente un cuadrado.",
+        "larger": "Las figuras grandes lo esconden mejor. Con 5 por 2 el quiebre es de 8,13 grados. Con 55 por 21 es de solo 0,07 grados, y en un papel de 26 cm de ancho la franja mide entonces 0,13 mm. El propio cuadrado mide allí 4,7 mm.",
+        "history": "Según Martin Gardner, el rompecabezas lo inventó en 1953 el mago aficionado neoyorquino Paul Curry. Otro parecido, con un tablero de ajedrez cortado, lo publicó el matemático Oskar Schlömilch ya en 1868.",
+        "golden": "Cuanto mayor es la figura, más se acercan las dos pendientes a 0,382. Ese número pertenece a la proporción áurea. Con sus longitudes las pendientes serían iguales y no quedaría ningún cuadrado vacío. Más sobre ella:"
+      },
+      "symbols": {
+        "m1": "pendiente del triángulo plano",
+        "m2": "pendiente del triángulo empinado",
+        "b1": "ancho del triángulo plano, en cuadrados",
+        "h1": "altura del triángulo plano, en cuadrados",
+        "b2": "ancho del triángulo empinado, en cuadrados",
+        "h2": "altura del triángulo empinado, en cuadrados",
+        "A": "superficie de todas las piezas, en cuadrados",
+        "d": "distancia del quiebre a la línea recta, en cuadrados",
+        "B": "ancho de toda la figura, en cuadrados",
+        "H": "altura de toda la figura, en cuadrados",
+        "S": "superficie de la franja, en cuadrados",
+        "w": "ancho de la franja",
+        "k": "lado de un cuadrado",
+        "b": "ancho del triángulo mayor, en cuadrados",
+        "h": "altura del triángulo mayor, en cuadrados"
+      }
+    },
+    "checks": {
+      "cases": {
+        "missingsquare": {
+          "pieces": {
+            "title": "Todas las piezas suman 32 cuadrados",
+            "setting": "13 × 5, 26 cm de ancho, sin cambiar.",
+            "reads": "La superficie de todas las piezas, en cuadrados.",
+            "why": "Comprueba que ya la primera figura no es un triángulo verdadero. Este tendría 32,5 cuadrados."
+          },
+          "hole": {
+            "title": "Con el hueco son 33",
+            "setting": "13 × 5, 26 cm de ancho, piezas cambiadas.",
+            "reads": "La superficie de la figura con el cuadrado vacío incluido.",
+            "why": "Comprueba que la segunda figura es exactamente un cuadrado mayor que la primera."
+          },
+          "angle": {
+            "title": "El quiebre: 1,245 grados",
+            "setting": "13 × 5, 26 cm de ancho, sin cambiar.",
+            "reads": "El ángulo entre las pendientes de los dos triángulos.",
+            "why": "Comprueba cuánto se dobla el borde inclinado. La fuente lo calcula para el tablero de ajedrez, que tiene las mismas dos pendientes."
+          },
+          "strip": {
+            "title": "La franja mide un cuadrado",
+            "setting": "13 × 5, 26 cm de ancho, piezas cambiadas.",
+            "reads": "La superficie entre los bordes inclinados de las dos posiciones, en cuadrados.",
+            "why": "Comprueba la respuesta a la pregunta de la página. Se calcula con las cuatro esquinas de la franja."
+          },
+          "width": {
+            "title": "La franja tiene 2,34 mm de ancho",
+            "setting": "13 × 5, 26 cm de ancho, piezas cambiadas.",
+            "reads": "El ancho de la franja, medido de través.",
+            "why": "Comprueba lo fino que queda extendido el cuadrado. Las fuentes dan la superficie y los lados de la franja, no su ancho.",
+            "step": "Un cuadrado mide 260/13 = 20 mm. El lado largo de la franja mide √73 = 8,544 cuadrados. Una superficie de 1 dividida por 8,544, por 20 mm, da 2,341 mm."
+          },
+          "larger": {
+            "title": "También a 34 × 13 le sobra un cuadrado",
+            "setting": "34 × 13, 26 cm de ancho, piezas cambiadas.",
+            "reads": "La superficie de la figura con el cuadrado vacío incluido.",
+            "why": "Comprueba la regla de los números de Fibonacci en una figura mayor. La fuente dice que los dos rectángulos siempre se diferencian en 1.",
+            "step": "Los triángulos tienen 21 · 8/2 = 84 y 13 · 5/2 = 32,5 cuadrados; el rectángulo mayor, 21 · 5 = 105. En total son 221,5. El rectángulo menor tiene 13 · 8 = 104, uno menos."
+          }
+        }
+      },
+      "symbols": {
+        "missingsquare_A": "superficie de todas las piezas, en cuadrados",
+        "missingsquare_Agap": "superficie de la figura con su hueco, en cuadrados",
+        "missingsquare_b1": "ancho del triángulo plano",
+        "missingsquare_h1": "altura del triángulo plano",
+        "missingsquare_b2": "ancho del triángulo empinado",
+        "missingsquare_h2": "altura del triángulo empinado",
+        "missingsquare_delta": "ángulo del quiebre",
+        "missingsquare_S": "superficie de la franja, en cuadrados",
+        "missingsquare_w": "ancho de la franja",
+        "missingsquare_k": "lado de un cuadrado",
+        "missingsquare_b": "ancho del triángulo mayor",
+        "missingsquare_h": "altura del triángulo mayor"
+      }
+    }
+  }
+}

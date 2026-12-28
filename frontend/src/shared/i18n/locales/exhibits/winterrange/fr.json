@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "winterrange": {
+      "view_road": "Deux voitures identiques, l’une en été, l’autre dans le froid, et jusqu’où vont leurs batteries",
+      "view_chart": "Graphique : énergie pour 100 km selon la longueur d’un trajet",
+      "at": {
+        "cars": "Deux voitures identiques partent avec des batteries aussi pleines, de 60 kWh : celle du haut un jour d’été, celle du bas dans le froid. Chacune roule jusqu’à ce que sa batterie soit vide. Celle du bas s’arrête plus tôt.",
+        "set": "Vous choisissez le froid, la vitesse et la longueur d’un seul trajet. Entre deux trajets, la voiture refroidit entièrement. Les barres du bas montrent où va l’énergie pour 100 km."
+      },
+      "play": {
+        "title": "Jusqu’où va la batterie",
+        "hint": "Faites d’abord des trajets courts, puis longs. Baissez ensuite la vitesse : la voiture chauffe alors plus longtemps pour chaque kilomètre.",
+        "caption": "La barre de couleur dans la voiture est ce qui reste dans la batterie. Les traits sous la route sont les fins des trajets ; trop serrés, ils manquent.",
+        "outside_c": "Dehors",
+        "outside_c_hint": "On compare toujours avec un jour d’été à 20 °C sans chauffage ni climatisation.",
+        "trip_km": "Longueur d’un trajet",
+        "trip_km_hint": "Après chaque trajet, la voiture est de nouveau aussi froide que l’air du dehors.",
+        "speed_km_h": "Vitesse",
+        "speed_km_h_hint": "La voiture roule régulièrement sur une route plate, à la même vitesse en été et en hiver.",
+        "cabin_c": "Chaleur dans la voiture",
+        "cabin_c_hint": "Ce que vise le chauffage. Le jour d’été reste sans chauffage.",
+        "heating": "Chauffage",
+        "plain": "Résistance",
+        "pump": "Pompe à chaleur",
+        "preheated": "Préchauffée à la prise",
+        "preheated_hint": "La voiture est déjà chaude au départ, avec l’électricité du réseau.",
+        "warming": "Réchauffer, par trajet",
+        "holding": "Garder au chaud",
+        "minutes": "Chaude après",
+        "end": "Dans la voiture à l’arrivée",
+        "status": {
+          "less": "À {{temperature}} °C, la batterie suffit pour {{range}} km au lieu de {{summer}} km, soit {{percent}} % de moins.",
+          "same": "La batterie suffit pour {{range}} km, comme le jour d’été.",
+          "heating": "100 km demandent {{more}} kWh de plus qu’en été ; le chauffage prend {{heating}} kWh.",
+          "unheated": "On ne chauffe pas.",
+          "one_go": "Un trajet est plus long que ce que permet la batterie.",
+          "cold": "À l’arrivée, il ne fait encore que {{cabin}} °C dans la voiture."
+        }
+      },
+      "scene": {
+        "outside": "Dehors {{temperature}} °C",
+        "summer": "Été, {{temperature}} °C",
+        "per_100": "Énergie pour 100 km",
+        "tyres": "Pneus",
+        "air": "Air",
+        "aux": "Éclairage, appareils",
+        "holding": "Garder au chaud",
+        "warming": "Réchauffer"
+      },
+      "chart": {
+        "up": "kWh pour 100 km",
+        "along": "Longueur d’un trajet en km",
+        "caption": "Ce que demandent 100 km avec votre réglage si chaque trajet a cette longueur. Seul le réchauffement dépend de la longueur. En tirets : le jour d’été. Trait vertical : votre trajet. Les kilomètres avancent par pas qui se multiplient."
+      },
+      "model": {
+        "intro": "Dans ce modèle, le froid coûte de trois façons : les pneus et l’air freinent davantage, l’habitacle chaud perd de la chaleur, et il faut d’abord le réchauffer.",
+        "tyres": "Le caoutchouc froid reprend moins bien sa forme et roule plus difficilement. La formule est la correction qui ramène les mesures des pneus à 25 °C. Elle n’y vaut que de 20 à 30 °C ; qu’elle continue jusque dans le gel est supposé ici. À −10 °C, le pneu résiste ainsi un tiers de plus qu’à 20 °C.",
+        "air": "L’air froid est plus dense : à −10 °C, un mètre cube a 11 % de masse de plus qu’à 20 °C, et il freine la voiture d’autant plus.",
+        "cabin": "L’habitacle est ici une seule réserve de chaleur. Ce que donne le chauffage le réchauffe ou se perd dehors, d’autant plus que l’écart avec l’air extérieur est grand.",
+        "numbers": "La perte vient de mesures du club automobile allemand ADAC : à −10 °C, sept voitures à l’arrêt demandaient 1,5 à 2 kW pour garder 20 °C ; ici, c’est 1,75 kW. Le chauffage donne 4,5 kW, le milieu de ce qu’une mesure canadienne a trouvé lors de départs à froid. La réserve de chaleur est choisie pour que le réchauffement prenne 1,8 kWh, le milieu des quatre voitures de l’ADAC qui sont devenues chaudes partout. Seul ce qui dépasse le maintien au chaud, 1,1 kWh au plus, compte sur cette page comme réchauffement. La réserve contient autant de chaleur que 41 litres d’eau.",
+        "pump": "Une pompe à chaleur prend une partie de la chaleur dans l’air extérieur. En comparant deux voitures, les Canadiens ont estimé, selon le trajet, 1,5 à 3,3 fois l’électricité sous forme de chaleur à 0 °C, et 0,8 à 1,9 fois à −10 °C. La page prend les milieux. L’ADAC n’a pas vu d’avantage net à −10 °C.",
+        "measured": "Les vraies voitures demandent plus que celle-ci, déjà en été. 15 voitures ont parcouru 23 km en 30 minutes au laboratoire, à 23 et à −7 °C, pertes de charge comprises : en moyenne 18,3 et 30,9 kWh pour 100 km, et l’autonomie a baissé d’environ 40 %. La page donne 9,3 et 20,0 kWh. L’écart est semblable ; la part est plus grande ici, 54 %, parce que cette voiture demande très peu en été."
+      },
+      "computed": {
+        "intro": "L’équation de l’habitacle est une équation différentielle du premier ordre. Tant que le chauffage tourne à pleine puissance, on peut écrire sa solution ; rien n’est à calculer pas à pas.",
+        "warm": "Le chauffage tourne à pleine puissance pendant ce temps, jusqu’à ce que l’habitacle soit chaud : 24 minutes avec −10 °C dehors et 20 °C dans la voiture. Ensuite, il ne fait que compenser la perte.",
+        "trip": "L’énergie pour chaque mètre d’un trajet a trois parts. La première ne dépend que du chemin, la deuxième du temps, la troisième revient une fois par trajet. Si le trajet finit avant que l’habitacle soit chaud, c’est le temps jusque-là qui compte.",
+        "range": "60 kWh divisés par cette énergie donnent l’autonomie. Si la batterie ne suffit même pas pour un trajet, seul compte le chemin que la voiture parvient à faire.",
+        "left_out": "Sont laissés de côté les accélérations et les freinages, le réchauffement de la batterie, ce qu’une batterie froide ne rend pas, la chaleur perdue, le soleil, la neige, les pneus d’hiver et la charge. Une batterie froide reprend aussi moins d’énergie au freinage ; sur des trajets autour de Munich, cela a coûté jusqu’à 21,7 % de l’autonomie. Sur 100 km, les testeurs de l’ADAC ont mesuré à 0 °C 5,5 à 7,6 kWh de plus qu’à 20 °C ; cette page calcule 4,1."
+      },
+      "sweet": {
+        "answer": "Parce qu’en hiver la batterie doit aussi chauffer, et que la voiture avance plus difficilement. Un moteur à essence a de la chaleur en trop pour le chauffage ; un moteur électrique est trop économe pour cela.",
+        "km": "Au kilomètre : l’air plus dense et les pneus plus raides freinent autant sur chaque kilomètre, que le trajet soit court ou long.",
+        "hour": "À l’heure : garder l’habitacle chaud demande 1,75 kW à −10 °C. À 80 km/h, cela se répartit sur beaucoup de kilomètres, à 40 km/h sur deux fois moins. Rouler lentement épargne la résistance de l’air et coûte du chauffage.",
+        "trip": "Au trajet : réchauffer d’abord la voiture coûte de nouveau chaque fois. À −10 °C et 80 km/h, la batterie de cette voiture suffit pour 276 km au lieu de 450 par trajets de 30 km, et pour 318 par trajets de 200 km. En dessous de 32 km, la voiture n’est pas tout à fait chaude à l’arrivée et le chauffage tourne toujours à pleine puissance : un trajet plus court ne coûte plus davantage au kilomètre.",
+        "levers": "Dans ce modèle, chacune des trois parts a son propre levier. Préchauffer à la prise supprime la part au trajet : 328 km au lieu de 276. Une pompe à chaleur réduit les deux parts du chauffage : 296 km. Ni l’un ni l’autre ne change rien à l’air et aux pneus.",
+        "links": "Pour en savoir plus :"
+      },
+      "symbols": {
+        "FR": "la force avec laquelle les pneus freinent",
+        "cR": "la résistance au roulement à 25 °C en part du poids, ici 0,010",
+        "m": "la masse de la voiture, 1800 kg",
+        "g": "l’accélération de la pesanteur",
+        "K": "l’effet de la température sur le pneu, 0,008 par degré",
+        "T": "la température dehors",
+        "T0": "la température pour laquelle la résistance au roulement est donnée, 25 °C",
+        "FL": "la force avec laquelle l’air freine",
+        "rho": "la masse volumique de l’air",
+        "cwA": "la grandeur de la voiture pour l’air, 0,65 m²",
+        "v": "la vitesse",
+        "p": "la pression de l’air au niveau de la mer",
+        "Rs": "la constante de l’air sec, 287,05",
+        "C": "la chaleur que l’habitacle prend pour chaque degré",
+        "Ti": "la température dans la voiture",
+        "t": "le temps",
+        "P": "la chaleur que donne le chauffage à pleine puissance",
+        "k": "ce que l’habitacle perd par degré d’écart",
+        "tw": "le temps jusqu’à ce que l’habitacle soit chaud",
+        "Ph": "ce que perd l’habitacle chaud",
+        "Tz": "la température voulue dans la voiture",
+        "E": "l’énergie pour un trajet",
+        "L": "la longueur d’un trajet",
+        "eta": "ce qui arrive aux roues de l’énergie de la batterie, 0,825",
+        "Pn": "la puissance pour l’éclairage et l’électronique, 500 W",
+        "eps": "la chaleur par électricité : 1 pour la résistance, plus pour la pompe à chaleur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "winterrange": {
+          "minutes": {
+            "title": "Chaude en 25 minutes",
+            "setting": "−10 °C dehors, 20 °C voulus, chauffage à pleine puissance.",
+            "reads": "Le temps jusqu’à ce que l’habitacle soit chaud.",
+            "why": "Compare avec deux voitures dans la chambre froide de l’ADAC, qui ont mis environ 25 minutes. La page donne 23,9. Parmi les autres, une était chaude après 12,5 minutes, une après un peu plus de 30 et trois ne l’ont jamais été partout."
+          },
+          "heat": {
+            "title": "La chaleur pour réchauffer : 1,8 kWh",
+            "setting": "−10 °C dehors, 20 °C voulus, un trajet de 100 km.",
+            "reads": "Ce que donne le chauffage jusqu’à ce que l’habitacle soit chaud.",
+            "why": "Vérifie la solution de l’équation par un calcul à petits pas.",
+            "step": "L’habitacle est calculé par pas d’un dixième de seconde : 4500 W entrent, 58,3 W par degré sortent, 170 000 J pour chaque degré de plus. Après 23,9 minutes, 20 °C sont atteints ; 4,5 kW fois ce temps font 1,79 kWh."
+          },
+          "night": {
+            "title": "Une nuit de gel dans la voiture arrêtée : 2,5 kW",
+            "setting": "−11,5 °C dehors, 22 °C dans la voiture.",
+            "reads": "Garder au chaud et l’électronique, ensemble.",
+            "why": "Compare avec deux voitures que l’ADAC a laissées chauffées à l’arrêt pendant douze heures, entre −9 et −14 °C. Elles demandaient environ 2 et 3 kW ; on vérifie avec le milieu. La page donne 2,45."
+          },
+          "short": {
+            "title": "Court et froid : 12,5 kWh de plus pour 100 km",
+            "setting": "−7 °C dehors, 23 km à 46 km/h, 23 °C dans la voiture.",
+            "reads": "L’énergie pour 100 km à −7 °C, moins celle à 23 °C.",
+            "why": "Compare avec la moyenne de 15 voitures mesurées. La page donne 10,8. La mesure contient aussi les pertes de la charge et le plus souvent le réchauffement de la batterie."
+          },
+          "air": {
+            "title": "L’air plus dense freine 11 % de plus",
+            "setting": "−10 °C dehors, comparé à 20 °C.",
+            "reads": "L’énergie pour l’air, divisée par celle de l’été.",
+            "why": "Vérifie la masse volumique de l’air sur un tableau."
+          },
+          "tyres": {
+            "title": "Les pneus froids résistent un tiers de plus",
+            "setting": "−10 °C dehors, comparé à 20 °C.",
+            "reads": "L’énergie pour les pneus, divisée par celle de l’été.",
+            "why": "Vérifie la correction des essais de pneus, bien en dessous des 20 °C jusqu’auxquels elle y vaut.",
+            "step": "À 20 °C, le dénominateur est 1 − 0,008 · 5 = 0,96, à −10 °C il est 1 − 0,008 · 35 = 0,72. Le pneu freine 0,96 / 0,72 = 1,33 fois plus fort."
+          }
+        }
+      },
+      "symbols": {
+        "winterrange_C": "la chaleur que l’habitacle prend pour chaque degré",
+        "winterrange_k": "ce que l’habitacle perd par degré d’écart",
+        "winterrange_P": "la chaleur que donne le chauffage à pleine puissance",
+        "winterrange_T": "la température dehors",
+        "winterrange_Tz": "la température voulue dans la voiture",
+        "winterrange_tw": "le temps jusqu’à ce que l’habitacle soit chaud",
+        "winterrange_Ph": "ce que perd l’habitacle chaud",
+        "winterrange_Ti": "la température dans la voiture",
+        "winterrange_Pn": "la puissance pour l’éclairage et l’électronique, 500 W",
+        "winterrange_K": "l’effet de la température sur le pneu, 0,008 par degré",
+        "winterrange_dE": "ce que le froid coûte en plus",
+        "winterrange_ET": "l’énergie pour 100 km à cette température dehors",
+        "winterrange_FL": "la force de l’air à cette température",
+        "winterrange_rho": "la masse volumique de l’air à cette température",
+        "winterrange_FR": "la force des pneus à cette température"
+      }
+    }
+  }
+}

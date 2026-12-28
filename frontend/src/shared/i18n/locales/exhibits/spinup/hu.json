@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "spinup": {
+      "at": {
+        "discs": "Két egyforma acéltárcsa ül ugyanazon a tengelyen, mindkettő 30 cm átmérőjű és 2 kg tömegű. Az 1. tárcsa percenként 600-at fordul, a 2. tárcsa áll.",
+        "press": "Ön összeszorítja őket. Csúsznak egymáson, az 1. tárcsa lassul, a 2. tárcsa megindul, amíg mindkettő egyformán gyorsan nem forog. Így fog meg a súrlódó tengelykapcsoló is."
+      },
+      "view_scene": "A két tárcsa elölről, közöttük mindkettő oldalról a tengelyén, alattuk egy sáv: hol van a mozgási energia",
+      "view_speed": "A két tárcsa fordulatszáma az idő függvényében",
+      "view_power": "A súrlódás teljesítménye az idő függvényében, három különböző erővel szorítva",
+      "scene": {
+        "first": "1. tárcsa",
+        "second": "2. tárcsa",
+        "heat": "Hő"
+      },
+      "chart": {
+        "speed": "Fordulatszám (ford./perc)",
+        "time": "ennyi ideig súrlódnak",
+        "power": "Hő másodpercenként (W)",
+        "caption": "A két fordulatszám egyenesen tart egymás felé, amíg eggyé nem válik. A színes ék közöttük a csúszás: ennyivel fordul többet az egyik tárcsa a másiknál. A függőleges vonal a képen látható pillanat."
+      },
+      "play": {
+        "title": "Összeszorítás",
+        "hint": "A „Szorítás” lassítva összehozza a két tárcsát. Állítsa be, milyen erősen szorítja, milyen nehéz a második tárcsa, és milyen gyorsan forognak előtte; változtatás után a tárcsák újra külön vannak.",
+        "press": "Szorítás",
+        "caption": "Balra és jobbra a tárcsák, mindkettő ugyanarról az oldalról nézve; a színes negyeden látszik, hogy forognak. Középen mindkettő oldalról: összeérnek, a nyilak szorítanak, és ahol súrlódnak, az illesztés színes. A sáv mutatja, hol van most a kezdeti energia. A nehezebb tárcsa vastagabbra van rajzolva, nem méretarányosan.",
+        "rpm": "ford./perc",
+        "starts": {
+          "still": "A 2. tárcsa áll",
+          "along": "Fele sebességgel együtt forog",
+          "against": "Ellenkező irányban forog"
+        },
+        "press_n": "Szorítóerő",
+        "press_n_hint": "súrlódási együttható 0,25: 20 N nyomatéka 0,5 N·m",
+        "second_kg": "A 2. tárcsa tömege",
+        "second_kg_hint": "az 1. tárcsa 2 kg; mindkettő ugyanakkora",
+        "first_rpm": "Az 1. tárcsa fordulatszáma",
+        "first_rpm_hint": "a szorítás előtt",
+        "second_rpm": "A 2. tárcsa fordulatszáma",
+        "second_rpm_hint": "a szorítás előtt; mínuszjellel ellenkező irányban forog",
+        "common": "A végén mindkettő fordulatszáma",
+        "time": "A súrlódás ideje",
+        "slipped": "Csúszás fordulatokban",
+        "heat": "Hő",
+        "first_change": "Az 1. tárcsa energiájának változása",
+        "second_change": "A 2. tárcsa energiájának változása",
+        "warming": "Az acél melegedése",
+        "status": {
+          "ready_still": "Az 1. tárcsa fordulatszáma {{n1}} ford./perc, a 2. tárcsa áll. Még nem érnek össze.",
+          "ready": "Az 1. tárcsa fordulatszáma {{n1}} ford./perc, a 2. tárcsáé {{n2}} ford./perc. Még nem érnek össze.",
+          "same": "Mindkettő már egyformán gyorsan forog, {{n}} ford./perc. A szorítás nem változtat semmin: semmi sem csúszik, semmi sem melegszik.",
+          "apart": "Még nem érnek össze: mindkettő úgy forog, ahogy addig.",
+          "rubbing": "Súrlódnak: az 1. tárcsa {{n1}} ford./perc, a 2. tárcsa {{n2}} ford./perc, és {{heat}} J már hő.",
+          "stopped": "{{time}} s után mindkettő áll. Az egész mozgási energia, {{heat}} J, hő.",
+          "done": "{{time}} s után mindkettő fordulatszáma {{n}} ford./perc. A mozgási energia {{share}} %-a hő: {{heat}} J."
+        }
+      },
+      "model": {
+        "intro": "A modellben mindkettő tömör, 15 cm sugarú acéltárcsa. Teljes felületükkel érintkeznek, és semmi más nem fékezi őket: sem csapágy, sem levegő, sem motor.",
+        "inertia": "A tehetetlenségi nyomaték megmondja, milyen nehéz egy tárcsát forgásba hozni: tömör tárcsánál a tömeg fele szorozva a sugár négyzetével.",
+        "common": "A súrlódás az egyik tárcsát éppen olyan erősen fékezi, mint amilyen erősen a másikat hajtja. Ezért a kettő együttes perdülete, a tehetetlenségi nyomaték és a szögsebesség szorzata, ugyanaz marad. Ebből következik, milyen gyorsan forog a végén mindkettő.",
+        "lost": "A perdület megmarad, a mozgási energia nem. Az a fordulatszám négyzetével nő, és két tárcsának fele fordulatszámon együtt csak feleannyi van belőle, mint egynek a teljesen.",
+        "heat": "A hő: csak a két tehetetlenségi nyomaték és a szögsebességek különbségének négyzete számít. A szorítóerő nem szerepel benne.",
+        "share": "Ha a 2. tárcsa állt, a hő aránya akkora, mint a 2. tárcsa része a teljes tehetetlenségi nyomatékból.",
+        "numbers": "Egyforma tárcsák: 50 %. 6 kg tömegű második tárcsával 75 %, 0,2 kg tömegűvel 9,1 %. Még ekkor is több válik hővé, mint amennyi mozgási energiát az álló tárcsa kap: 4,0 J szemben 3,7 J-lal.",
+        "torque": "A súrlódás nyomatéka két tömör tárcsa között, amelyek mindenütt egyformán szorulnak egymáshoz.",
+        "time": "Ennyi ideig súrlódnak: minél nagyobb a nyomaték, annál rövidebb ideig.",
+        "grip": "Kétszer olyan erősen szorítva 1,41 s helyett 0,71 s után forognak egyformán, és 7,1 helyett 3,5 fordulatot csúsznak. Kétszeres nyomaték fele úton ugyanannyi hőt ad, 22,2 J-t.",
+        "engine": "Egy motor, amely tartja a fordulatszámát, úgy hat, mint egy nagyon nehéz 1. tárcsa. A modellben ekkor éppen annyi válik hővé, amennyi mozgási energiát az álló tárcsa kap: megint a fele annak, amit a motor ezért lead.",
+        "warm": "22,2 J kevés: egyenletesen elosztva a két tárcsán az acélt csak 0,012 °C-kal melegíti. Kézzel ez nem érezhető. Eleinte azonban a hő a súrlódó felületekben van, és azok rövid időre jobban felmelegednek; hogy mennyire, azt az oldal nem számolja ki."
+      },
+      "computed": {
+        "closed": "Amíg a tárcsák csúsznak, a nyomaték a modellben mindig ugyanakkora. Ezért mindkét fordulatszám egyenletesen változik, és minden zárt alakban írható fel, időlépések nélkül.",
+        "system": "Ugyanaz a nyomaték fékezi az egyik tárcsát és hajtja a másikat, amíg a két szögsebesség egyenlő nem lesz. Ha a 2. tárcsa a gyorsabb, az előjelek megfordulnak.",
+        "speeds": "a két tárcsa szögsebessége",
+        "slip": "A hő a nyomaték szorozva azzal a szöggel, amennyit a tárcsák egymáson elcsúsznak.",
+        "left_out": "Kimaradt: a csapágyak és a levegő súrlódása; hogy a súrlódási együttható a sebességgel és a melegedéssel változik (a számítás 0,25-dal készült), és hogy a szorítóerőnek előbb fel kell épülnie; a kopás és a zaj; hogy a tárcsákban hol van a hő. A változó súrlódási együttható a súrlódás idejét megváltoztatná, de azt az energiát nem, amelyet a mozgás elveszít."
+      },
+      "sweet": {
+        "answer": "A súrlódó felületekbe megy, és ott hővé válik. A nyomaték mindkét tárcsán ugyanakkora, de közben az 1. tárcsa többet fordul, mint a 2.: 10,6 fordulatot 3,5 ellenében. Ezért az 1. tárcsa háromszor annyi energiát ad le, mint amennyit a 2. kap: 33,3 J áll szemben 11,1 J-lal. A többi, 22,2 J, a súrlódásban marad.",
+        "grip": "Az erősebb szorítás nem segít. Másodpercenként több hő keletkezik, de hamarabb vége:",
+        "caption": "A másodpercenként keletkező hő, ha a két egyforma tárcsát 10, 20 vagy 40 N erővel szorítják. Magas és rövid vagy lapos és hosszú: minden háromszög területe ugyanakkora, 22,2 J.",
+        "less": "Ugyanezzel a két tárcsával csak az veszít kevesebbet, aki kicsin tartja a fordulatszámok különbségét. Ha a 2. tárcsa már fele sebességgel együtt forog, a hő negyede keletkezik, 5,6 J. Ha az egyforma tárcsák egyforma gyorsan egymással szemben forognak, minden hővé válik, és mindkettő megáll.",
+        "ballistic": "Ugyanez egyenes vonalban: egy labda megáll egy homokkal teli ládában, a lendület megmarad, a mozgási energia nem."
+      },
+      "symbols": {
+        "I": "tehetetlenségi nyomaték",
+        "m": "a tárcsa tömege",
+        "R": "a tárcsák sugara",
+        "I1": "az 1. tárcsa tehetetlenségi nyomatéka",
+        "I2": "a 2. tárcsa tehetetlenségi nyomatéka",
+        "w1": "az 1. tárcsa szögsebessége a szorítás előtt",
+        "w2": "a 2. tárcsa szögsebessége a szorítás előtt",
+        "w": "közös szögsebesség a végén",
+        "Q": "hő",
+        "E": "mozgási energia a szorítás előtt",
+        "T": "a súrlódás nyomatéka",
+        "mu": "súrlódási együttható",
+        "F": "szorítóerő",
+        "t": "a súrlódás ideje",
+        "phi": "szög, amennyit a tárcsák egymáson elcsúsznak"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinup": {
+          "common": {
+            "title": "Két lendkerék: 150 ford./perc",
+            "setting": "Az 1. tárcsa 600 ford./perc, a 2. tárcsa áll és 6 kg, vagyis háromszoros tehetetlenségi nyomatékú.",
+            "reads": "OpenStax: egy lendkerék súrlódás nélkül forog 600 ford./perc fordulatszámmal; egy második, álló, háromszoros tehetetlenségi nyomatékú kerék ráesik. A perdületmegmaradás szerint mindkettő fordulatszáma 150 ford./perc.",
+            "why": "A közös fordulatszámot ellenőrzi egy tankönyv példájával."
+          },
+          "lost": {
+            "title": "Ugyanezek a kerekek: ¾ elvész",
+            "setting": "Az 1. tárcsa 600 ford./perc, a 2. tárcsa áll és 6 kg.",
+            "reads": "OpenStax: a kezdeti mozgási energia háromnegyede elvész a két lendkerék összekapcsolásakor.",
+            "why": "A hő arányát ellenőrzi ugyanezzel a példával."
+          },
+          "time": {
+            "title": "Amíg egyformán nem forognak: 0,707 s",
+            "setting": "Két egyforma, 2 kg tömegű tárcsa, 600 ford./perc egy állóval szemben, 40 N erővel szorítva: 1 N·m.",
+            "reads": "Gopinath és Mayuram: a kapcsolás akkor fejeződik be, amikor a két szögsebesség egyenlő; az ehhez szükséges időt a képlet adja. Wikipedia: a tömör tárcsa tehetetlenségi nyomatéka ½·m·r².",
+            "why": "A súrlódás idejét ellenőrzi egy géptervezési előadás képletével."
+          },
+          "heat": {
+            "title": "Fele sebességgel együtt forogva: 5,55 J",
+            "setting": "Két egyforma, 2 kg tömegű tárcsa, 600 és 300 ford./perc.",
+            "reads": "Gopinath és Mayuram: az energia, amelyet a tengelykapcsoló csúszás közben elnyel, csak a tehetetlenségi nyomatékoktól és a szögsebességektől függ.",
+            "why": "A hőt ellenőrzi, amikor már mindkét tárcsa forog."
+          },
+          "torque": {
+            "title": "Súrlódási nyomaték 20 N-nál: 0,5 N·m",
+            "setting": "15 cm sugarú tárcsák, 20 N erővel szorítva.",
+            "reads": "Mechanics Map: egy teljes körfelület súrlódási nyomatéka kétharmad szorozva a súrlódási együtthatóval, az erővel és a sugárral. Gopinath és Mayuram egy tengelykapcsolót 0,25 súrlódási együtthatóval számol.",
+            "why": "A súrlódás nyomatékát ellenőrzi."
+          },
+          "against": {
+            "title": "Egymással szemben: minden hő, 88,8 J",
+            "setting": "Két egyforma, 2 kg tömegű tárcsa, mindkettő 600 ford./perc, de ellenkező irányban.",
+            "reads": "Wikipedia: ha két test ütközéskor összetapad, ½·mₐ·m_b/(mₐ + m_b)·|uₐ − u_b|² mozgási energiát veszít.",
+            "why": "A hőt ellenőrzi az olyan ütközés képletével, amelyben két test összetapad.",
+            "step": "Forgásnál a tömegek helyére tehetetlenségi nyomatékok, a sebességek helyére szögsebességek lépnek. +600 és −600 ford./perc között 1200 ford./perc van, ez 125,7 rad/s; tárcsánként 0,0225 kg·m² értékkel ez 88,8 J, annyi, amennyi előtte a kettőnek együtt volt."
+          }
+        }
+      },
+      "symbols": {
+        "spinup_I1": "az 1. tárcsa tehetetlenségi nyomatéka",
+        "spinup_I2": "a 2. tárcsa tehetetlenségi nyomatéka",
+        "spinup_w1": "az 1. tárcsa szögsebessége",
+        "spinup_w2": "a 2. tárcsa szögsebessége",
+        "spinup_T": "a súrlódás nyomatéka",
+        "spinup_Q": "hő",
+        "spinup_n": "közös fordulatszám",
+        "spinup_n1": "az 1. tárcsa fordulatszáma",
+        "spinup_E": "mozgási energia a szorítás előtt",
+        "spinup_t": "a súrlódás ideje",
+        "spinup_mu": "súrlódási együttható",
+        "spinup_F": "szorítóerő",
+        "spinup_R": "a tárcsák sugara"
+      }
+    }
+  }
+}

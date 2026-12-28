@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "diabolo": {
+      "at": {
+        "spool": "Un diabolo est une bobine faite de deux coupes réunies pointe à pointe par un axe. Il ne repose que par cet axe sur une ficelle, tendue entre deux baguettes, une dans chaque main. S’il ne tourne pas, il bascule aussitôt.",
+        "sticks": "Tirez encore et encore la baguette droite vers le haut : la ficelle entraîne l’axe et le diabolo se met à tourner. Maintenant, il tient. Si l’axe penche quand même, on ne déplace pas la baguette vers le haut ou vers le bas, mais vers soi ou loin de soi."
+      },
+      "view_scene": "Le diabolo sur la ficelle, vu de derrière, par-dessus l’épaule de la personne qui joue",
+      "view_top": "La même chose vue d’en haut : le diabolo, la ficelle en travers et la personne avec les baguettes",
+      "view_rate": "La vitesse à laquelle le diabolo pivote selon sa vitesse de rotation, pour trois tailles",
+      "scene": {
+        "near": "la coupe de votre côté"
+      },
+      "top": {
+        "you": "Vous",
+        "caption": "Vu d’en haut. En pointillé : la direction de l’axe au début. La ficelle est dessinée cinq fois plus loin du milieu qu’elle ne l’est ; son inclinaison est exacte. Le modèle suppose que vous marchez autour du diabolo et restez toujours juste derrière lui."
+      },
+      "play": {
+        "title": "Garder l’équilibre",
+        "hint": "Choisissez un exemple ou réglez vous-même. La baguette, la ficelle et la vitesse de rotation peuvent changer pendant que le diabolo tourne : essayez de garder l’axe à l’horizontale.",
+        "caption": "Le trait épais est l’axe, prolongé ; le trait pointillé, l’horizontale. Entre les deux, on voit l’inclinaison. La ficelle et les baguettes sont raccourcies, et les bandes claires tournent 30 fois moins vite que le diabolo.",
+        "rpm": "tr/min",
+        "examples": {
+          "still": "Sans rotation",
+          "beside": "Ficelle décentrée",
+          "stick": "Baguette en arrière",
+          "level": "Penché : redressez-le"
+        },
+        "back_cm": "Baguette droite vers vous",
+        "back_cm_hint": "de combien elle est plus près de vous que la gauche ; avec un moins, plus loin",
+        "off_mm": "Ficelle hors du milieu",
+        "off_mm_hint": "de combien elle est plus près de vous que le milieu de l’axe ; avec un moins, plus loin",
+        "spin_rpm": "Vitesse de rotation",
+        "spin_rpm_hint": "vu par vous, dans le sens inverse des aiguilles d’une montre, comme quand la baguette droite entraîne ; avec un moins, dans le sens des aiguilles",
+        "tilt_deg": "Inclinaison au début",
+        "tilt_deg_hint": "de combien votre bout est plus haut ; avec un moins, plus bas",
+        "size": "Diamètre",
+        "sizes": {
+          "big": "12,7 cm",
+          "middle": "9,7 cm",
+          "small": "8,2 cm"
+        },
+        "turn": "La ficelle le fait pivoter à gauche de",
+        "lift": "La baguette lève votre bout de",
+        "least": "Rotation minimale qui le tient",
+        "touch": "La ficelle touche une coupe dès",
+        "status": {
+          "ready_still": "Le diabolo est immobile sur la ficelle. Vous le tenez encore.",
+          "ready_right": "Le diabolo tourne à {{rpm}} tr/min, dans le sens inverse des aiguilles d’une montre vu par vous. Rien ne l’a encore dérangé.",
+          "ready_left": "Le diabolo tourne à {{rpm}} tr/min, dans le sens des aiguilles d’une montre vu par vous. Rien ne l’a encore dérangé.",
+          "level": "L’axe est à l’horizontale, à 1° près.",
+          "up": "Votre bout est {{tilt}}° au-dessus de l’horizontale.",
+          "down": "Votre bout est {{tilt}}° au-dessous de l’horizontale.",
+          "straight": "Il n’a pas pivoté.",
+          "left": "Votre bout a pivoté de {{turn}}° vers la gauche.",
+          "right": "Votre bout a pivoté de {{turn}}° vers la droite.",
+          "touches": "Après {{s}} s, l’axe penche tant qu’une coupe touche la ficelle. Le modèle s’arrête ici.",
+          "fell": "Après {{s}} s, le diabolo a basculé jusqu’à ce qu’une coupe touche la ficelle : il tourne trop lentement pour se tenir.",
+          "lost": "Après {{s}} s, le diabolo pivote plus vite que vous ne pouvez le suivre : plus d’un demi-tour par seconde. Le modèle s’arrête ici."
+        }
+      },
+      "model": {
+        "intro": "Le modèle prend un diabolo fait de deux cônes minces dont la masse est répartie également dans la paroi. Le moment d’inertie dit combien il est difficile à faire tourner. Il y en a deux : autour de l’axe et en travers.",
+        "inertia": "Les moments d’inertie de deux cônes minces, pointe à pointe. Autour de l’axe, il vaut ici un peu plus de la moitié de celui en travers.",
+        "quarter": "Si la ficelle n’est pas exactement sous le milieu, le poids tire le côté le plus long vers le bas. Un diabolo immobile bascule. Celui qui tourne a déjà son élan dans une direction, celle de l’axe, et le basculement n’y ajoute qu’un petit morceau en travers. L’axe tourne donc de côté et non vers le bas : il cède un quart de tour plus loin. C’est ce qu’on appelle la précession.",
+        "turn": "Voici à quelle vitesse l’axe pivote quand la ficelle est hors du milieu. Plus le diabolo tourne vite, plus c’est lent.",
+        "slant": "Si vous ramenez vers vous la baguette droite, la ficelle croise l’axe en biais : à droite elle tire l’axe vers vous, à gauche loin de vous. Elle ferait pivoter un diabolo immobile. Celui qui tourne cède de nouveau un quart de tour plus loin, et votre bout descend. C’est ainsi qu’on redresse un diabolo dont le bout proche est trop haut.",
+        "stick": "Voici à quelle vitesse votre bout descend quand la baguette est en arrière et que le diabolo tourne dans le sens inverse des aiguilles d’une montre.",
+        "weight": "La masse se simplifie. Dans le modèle, un diabolo plus lourd de même forme ne s’incline pas plus lentement. Ce qui compte, c’est le diamètre et la vitesse de rotation.",
+        "least": "Voici la rotation minimale qu’il lui faut pour rester à l’horizontale. Le milieu du diabolo se trouve au-dessus de la ficelle, à une demi-épaisseur d’axe ; il tend donc à basculer même quand la ficelle est exactement au milieu.",
+        "nod": "Pour le plus grand diabolo, ce ne sont dans le modèle que 61 tr/min. Mais juste au-dessus, l’axe hoche fortement dès que quelque chose le dérange. À partir de quelques centaines de tours par minute, on n’en voit presque plus rien."
+      },
+      "computed": {
+        "motion": "La page ne calcule pas seulement les pivotements réguliers, mais tout le mouvement d’un axe qui peut pencher et pivoter.",
+        "height": "L’inclinaison : le poids fait basculer, et le moment cinétique autour de l’axe s’y oppose dès que celui-ci pivote. Des points sur une lettre indiquent à quelle vitesse elle change.",
+        "swing": "Le moment cinétique autour de la verticale ne change que par la ficelle en biais.",
+        "steps": "Le calcul se fait par pas de 1 ms au plus. La main et la ficelle ne sont pas tout de suite à leur nouvelle place, il leur faut environ 0,3 s ; c’est une hypothèse, comme les 50 cm de ficelle jusqu’à chaque baguette. Les dimensions des trois diabolos viennent de mesures faites avec des robots, l’axe épais de 9,5 mm d’un dessin d’un autre modèle.",
+        "left_out": "Laissé de côté : le diabolo ne perd pas de rotation et n’est pas entraîné ; quand on tire fort, la ficelle se tend davantage et la baguette agit plus vite qu’ici. Il manque aussi le frottement, qui met vite fin au hochement, le glissement de la ficelle le long de l’axe, les roulements et les bords épais. Si l’on ne suit pas le diabolo et qu’on se tient de biais derrière lui, on met la ficelle de travers sans le vouloir."
+      },
+      "sweet": {
+        "answer": "Parce qu’il tourne. Ce qui renverse un diabolo immobile ne fait que pivoter lentement un diabolo qui tourne. À 400 tr/min et avec la ficelle à 2 mm du milieu, c’est 13° par seconde, et l’axe reste à l’horizontale. Sans rotation, dans le modèle, il touche la ficelle après 0,7 s. Mais il lui faut de l’aide : une ficelle en biais incline aussi un diabolo qui tourne, et il faut donc le redresser sans cesse.",
+        "advice": "Les modes d’emploi semblent se contredire. Si le bout de votre côté descend, l’un dit de pousser la baguette droite vers l’avant, l’autre de ramener la gauche vers soi. Les deux mettent la ficelle en travers de l’axe avec le même biais et lèvent votre bout. Si le diabolo tourne dans l’autre sens, tout s’inverse : c’est pourquoi la règle est en miroir pour les gauchers.",
+        "faster": "Plus de rotation rend le diabolo plus calme, mais aussi plus lent à répondre : il s’incline plus lentement et se redresse plus lentement. Avec la baguette 20 cm en arrière, votre bout descend de 6,3° par seconde à 400 tr/min, et de 1,3° seulement à 2000 tr/min. Dans une mesure d’étudiants au MIT, de simples petits coups ont fait passer un diabolo de 300 à environ 380 tr/min en une demi-seconde ; la technique la plus rapide a atteint 5700 tr/min.",
+        "gyroscope": "Le même écart avec une roue suspendue à un fil, qui tourne lentement en rond :",
+        "frisbee": "Un disque que sa rotation garde droit dans l’air :"
+      },
+      "chart": {
+        "rate": "pivote (°/s)",
+        "spin": "rotation (tr/min)",
+        "caption": "La vitesse à laquelle le diabolo pivote quand la ficelle est à 2 mm du milieu, pour trois diamètres. Les petits diabolos ont besoin de plus de rotation pour être aussi calmes."
+      },
+      "symbols": {
+        "C": "moment d’inertie autour de l’axe",
+        "A": "moment d’inertie en travers de l’axe",
+        "m": "masse du diabolo",
+        "r": "rayon au bord",
+        "h": "demi-longueur du diabolo",
+        "g": "accélération de la pesanteur",
+        "e": "distance de la ficelle au milieu, vers vous",
+        "a": "demi-épaisseur de l’axe",
+        "b": "recul de la baguette droite",
+        "l": "longueur de la ficelle du diabolo à chaque baguette",
+        "omega": "vitesse angulaire de la rotation",
+        "omega0": "plus petite vitesse angulaire qui tient le diabolo",
+        "Omega": "vitesse angulaire à laquelle l’axe pivote",
+        "Lambda": "vitesse angulaire à laquelle votre bout descend",
+        "theta": "inclinaison de l’axe, positive quand votre bout est plus haut",
+        "phi": "angle dont l’axe a pivoté"
+      }
+    },
+    "checks": {
+      "cases": {
+        "diabolo": {
+          "turn": {
+            "title": "Ficelle à 2 mm : 2,66° par seconde",
+            "setting": "Diabolo de 12,7 cm, 2000 tr/min, la ficelle 2 mm plus près de vous que le milieu.",
+            "reads": "Wikipedia : la vitesse angulaire de la précession est le moment du poids divisé par le produit du moment d’inertie et de la vitesse angulaire de la rotation. La taille du diabolo : von Drigalski et autres, tableau I.",
+            "why": "Vérifie le mouvement calculé par petits pas, en moyenne sur dix secondes, avec la formule connue. La formule vaut pour un pivotement lent ; d’où le petit écart."
+          },
+          "pull": {
+            "title": "Baguette droite en arrière : votre bout descend",
+            "setting": "400 tr/min dans le sens inverse des aiguilles, votre bout est 12° trop haut, la baguette droite est ramenée de 20 cm. −1 veut dire : il descend.",
+            "reads": "Crabtree, 1909 : quand le bout proche d’un diabolo entraîné de la main droite se lève, il faut ramener la main droite pour le remettre à l’horizontale.",
+            "why": "Vérifie que la baguette agit dans le bon sens dans le modèle."
+          },
+          "push": {
+            "title": "Baguette droite en avant : votre bout monte",
+            "setting": "400 tr/min dans le sens inverse des aiguilles, votre bout est 12° trop bas, la baguette droite est poussée de 20 cm vers l’avant. +1 veut dire : il monte.",
+            "reads": "University of Oregon : si la coupe proche penche vers vous, mettez la baguette droite en avant.",
+            "why": "Vérifie le sens contraire avec une leçon de sport scolaire."
+          },
+          "nearer": {
+            "title": "Ficelle plus près de vous : pivot à gauche",
+            "setting": "400 tr/min dans le sens inverse des aiguilles, la ficelle 2 mm plus près de vous que le milieu. +1 veut dire : votre bout pivote vers la gauche, dans le sens des aiguilles vu d’en haut.",
+            "reads": "Crabtree, 1909 : pour que le diabolo tourne vers la droite, on rapproche un peu de soi le point d’appui.",
+            "why": "Vérifie le sens du pivotement. Quand le diabolo entier tourne vers la droite, le bout de votre côté va vers la gauche."
+          },
+          "sphere": {
+            "title": "Une forme sans axe à elle : C = A",
+            "setting": "Deux cônes minces d’un demi-angle de 54,7°, plus larges que les diabolos d’ici.",
+            "reads": "Crabtree, 1909 : deux feuilles coniques égales dont le demi-angle a pour tangente √2 se comportent en tournant comme une sphère. Un tel diabolo est presque impossible à lancer.",
+            "why": "Vérifie les deux moments d’inertie sur la seule forme où ils doivent être égaux."
+          },
+          "least": {
+            "title": "Juste assez de rotation : 61,0 tr/min",
+            "setting": "Diabolo de 12,7 cm, la ficelle exactement au milieu. Pour essayer, 70 tr/min sont réglés.",
+            "reads": "Wikipedia : le moment de force est le moment d’inertie fois la vitesse angulaire fois la précession. Les dimensions : von Drigalski et autres, et Jia pour l’épaisseur de l’axe.",
+            "why": "Vérifie la limite sous laquelle le diabolo bascule même si personne ne le dérange.",
+            "step": "Si l’axe penche du petit angle θ, il pivote à C·ω·θ/A. Cela donne un moment (C·ω)²·θ/A qui le ramène. Le poids le fait basculer avec m·g·a·θ. Les deux sont égaux pour ω = √(A·m·g·a)/C ; avec A/m = 0,003564 m², C/m = 0,002016 m² et a = 4,75 mm, cela fait 6,39 rad/s ou 61,0 tr/min."
+          }
+        }
+      },
+      "symbols": {
+        "diabolo_Omega": "vitesse angulaire à laquelle l’axe pivote vers la gauche",
+        "diabolo_K": "moment du poids",
+        "diabolo_C": "moment d’inertie autour de l’axe",
+        "diabolo_A": "moment d’inertie en travers de l’axe",
+        "diabolo_omega": "vitesse angulaire de la rotation, positive dans le sens inverse des aiguilles",
+        "diabolo_theta": "vitesse à laquelle votre bout monte",
+        "diabolo_b": "recul de la baguette droite",
+        "diabolo_m": "masse du diabolo",
+        "diabolo_g": "accélération de la pesanteur",
+        "diabolo_e": "distance de la ficelle au milieu, vers vous",
+        "diabolo_alpha": "demi-angle des cônes",
+        "diabolo_omega0": "plus petite vitesse angulaire qui tient le diabolo",
+        "diabolo_a": "demi-épaisseur de l’axe"
+      }
+    }
+  }
+}

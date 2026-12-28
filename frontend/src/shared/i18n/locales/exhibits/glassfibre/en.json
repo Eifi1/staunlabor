@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "glassfibre": {
+      "at": {
+        "cable": "A cable lies on the sea floor between two continents. Inside are fibres of glass. A short flash of light, a pulse, runs through one of them. Many such pulses in a row make a message.",
+        "page": "On every kilometre the glass takes some light from the pulse. Amplifiers in the cable can refresh it. Send a pulse off and see how far it gets. Then find out how few amplifiers are enough for the ocean."
+      },
+      "view_scene": "The sea between two shores, on its floor a cable with amplifiers; a pulse of light runs through it from left to right",
+      "view_level": "Chart: the photons of the pulse along the way, fewer on every stretch and as many as at the start again at every amplifier; beside it the amplifiers’ own light",
+      "view_loss": "Chart: the loss per kilometre over the wavelength of the light; it falls until close to 1570 nm and rises again after that",
+      "scene": {
+        "time": "{{ms}} ms on its way",
+        "photons": "Photons in the pulse: {{n}}",
+        "noise": "Amplifiers’ own light: {{n}}"
+      },
+      "level": {
+        "pulse": "Photons in the pulse",
+        "noise": "Amplifiers’ own light, in photons",
+        "axis": "Way in km"
+      },
+      "loss": {
+        "up": "Loss in dB/km",
+        "least": "dashed: clearest at {{nm}} nm",
+        "axis": "Wavelength in nm"
+      },
+      "play": {
+        "title": "Send a pulse through the cable",
+        "hint": "Let the pulse run without amplifiers first. Then add some until it arrives on the other side.",
+        "amplifiers": "Amplifiers in the cable",
+        "amplifiers_hint": "They stand at even distances. In the model each makes good exactly what the stretch before it took, for any colour. Real ones with erbium can do so only near 1550 nm.",
+        "length": "Length of the cable",
+        "length_hint": "Mark at 6600 km: this is about how long the MAREA cable between Spain and the USA is.",
+        "wave": "Wavelength of the light",
+        "wave_hint": "Marks at 650 nm (red light) and at 1310 and 1550 nm (invisible infrared, common in glass fibres).",
+        "caption": "The dot is the pulse: the larger, the more photons. The strokes on the cable are the amplifiers, those already passed in colour. The dashed circle shows where the pulse is lost. The slow motion is set so that every run takes six seconds; the real time stands in the picture, in ms.",
+        "level_caption": "Each line upwards is a hundred times the one before. Pale is the whole way of the pulse, strong what it has covered. Where the dashed line reaches the height of the peaks, the pulse is lost in the amplifiers’ own light.",
+        "loss_caption": "The dot is your light. On the left the glass scatters strongly, on the right it swallows the light. One line higher means ten times as many decibels per kilometre.",
+        "tiles": {
+          "loss": "Loss of the fibre",
+          "kilometre": "Left after one kilometre",
+          "hundredth": "One hundredth left after",
+          "photon": "Last photon without amplifiers after",
+          "span": "One stretch without an amplifier",
+          "delay": "Time to the other shore"
+        },
+        "status": {
+          "ready": "A pulse of {{photons}} photons is ready. The other shore is {{km}} km away.",
+          "way": "After {{km}} km the pulse has {{photons}} photons. Amplifiers so far: {{passed}}.",
+          "dark_shore": "After {{km}} km a single photon is left on average. The other shore is at {{span}} km.",
+          "dark_amplifier": "After {{km}} km a single photon is left on average. The first amplifier stands only at {{span}} km.",
+          "drowned": "After {{km}} km, at amplifier number {{passed}}, the amplifiers’ own light is as strong as the pulse. The pulse is lost in it.",
+          "alone": "Arrived after {{ms}} ms, with no amplifier at all: of {{sent}} photons {{photons}} are left.",
+          "arrives": "Arrived after {{ms}} ms. The pulse is {{times}} times as strong as the amplifiers’ own light."
+        }
+      },
+      "model": {
+        "guided": "The fibre has a thin core and a cladding of slightly different glass. Where the light meets the border at a shallow angle, all of it is thrown back. So it follows every gentle bend. The same happens in a jet of water:",
+        "share": "Each kilometre takes not the same amount of light but the same share. At 1550 nm, in the model, 95.5 % are left after one kilometre, one hundredth after 100 km, and one hundredth of that after 200 km, a ten-thousandth:",
+        "falls": "This is how the power falls along the way. The loss α is given in decibels per kilometre: 10 dB leave one tenth, 20 dB one hundredth.",
+        "why": "Why does pure glass lose light at all? It is not equally dense everywhere. These tiny fluctuations scatter light sideways, short waves far more than long ones. At very long waves the glass itself swallows the light. Between the two lies a window:",
+        "window": "The first part is the scattering, the second comes from flaws in the fibre, the third is the absorption. The model is clearest at 1573 nm, close to the 1550 nm common in long cables.",
+        "link_sky": "Red light of 650 nm scatters 32 times as strongly as light of 1550 nm. In the model it is down to one hundredth after only 3.7 km. The same scattering colours the sky:",
+        "history": "Glass was not always this clear. In the first fibres one hundredth of the light was left after 20 metres. Charles Kao and George Hockham set themselves the goal that one hundredth should get a whole kilometre far. In 1966 Kao showed that above all the glass had to be purer. For this he received a Nobel Prize in 2009."
+      },
+      "computed": {
+        "pulse": "Light comes in single portions, the photons. Assumed is a pulse of a thousandth of a watt that lasts a tenth of a billionth of a second. This is how many photons it has:",
+        "photons": "At 1550 nm that is about 780,000. Without amplifiers one of them is left on average after 295 km. A pulse twice as bright would get only 15 km further.",
+        "amplifier": "Inside the amplifier is a piece of fibre with erbium. A laser excites the erbium atoms, and each passing photon can draw an identical one out of them. But some atoms also shine by themselves. This own light runs on with the pulse and is amplified with it:",
+        "noise": "G is how many times an amplifier multiplies the light. R is the own light behind the last one, in photons per pulse. The least own light an amplifier can have is assumed; real ones often have two to three times as much.",
+        "delay": "In glass a pulse is 1.468 times slower than in empty space. Over 6600 km it takes 32 ms, there and back 65 ms. In empty space one way would take 22 ms.",
+        "assumed": "A and B are chosen so that at 1310 and 1550 nm the curve meets the greatest losses a maker allows for its ordinary fibre: 0.35 and 0.20 dB/km. Fibres for the deep sea are clearer; the best one of solid glass measured came to 0.14 dB/km.",
+        "left_out": "Not worked out are plugs and joints, the water in the glass of older fibres, which swallows light near 1383 nm, and that pulses grow wider on the way. Strong light also changes the glass it runs through, so pulses cannot be made as bright as one likes. And a receiver needs more than a draw with the own light to read a message safely."
+      },
+      "sweet": {
+        "answer": "So how far does light get in a glass fibre? In this model about 300 km without help; then one photon is left on average. In reality there were, in 2014, sea cables up to 380 km long without powered amplifiers. But they too had help every 100 km, from an amplifier that needs no electricity. An ocean is much wider.",
+        "trick": "The trick is to refresh the light early. In the model 29 amplifiers just carry the pulse across 6600 km. Each then has to multiply the light about 25,000 times, and its own glow is as strong accordingly. With 58, 170 times is enough. Twice as many amplifiers, and the pulse stands out 73 times more clearly.",
+        "real": "In the real MAREA cable there is an amplifier every 56 km. Over 6600 km that would be 117, and in the model the pulse would be 552 times as strong as the own light. Amplifiers on the sea floor get their power through the cable itself, from the shores.",
+        "link_decibel": "What a decibel is can also be heard:"
+      },
+      "symbols": {
+        "PL": "power after the way L",
+        "P0": "power of the pulse at the start, 0.001",
+        "alpha": "loss of the fibre",
+        "L": "length of the way",
+        "lambda": "wavelength of the light",
+        "A": "strength of the scattering, 0.97",
+        "B": "loss through flaws of the fibre, 0.02",
+        "C": "strength of the absorption in the glass, 6.65 trillion",
+        "D": "how fast the absorption rises with the wavelength, 52.67",
+        "N0": "photons in the pulse at the start",
+        "G": "how many times an amplifier multiplies the light",
+        "ell": "way from one amplifier to the next",
+        "m": "number of amplifiers",
+        "t": "time on the way",
+        "n": "how many times slower a pulse is in glass than in empty space, 1.4679",
+        "ckm": "speed of light in empty space, 299,792",
+        "tau": "length of the pulse, a tenth of a billionth",
+        "h": "Planck constant, 6.626·10⁻³⁴",
+        "c": "speed of light in empty space, 2.998·10⁸",
+        "R": "the amplifiers’ own light, in photons per pulse"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glassfibre_alpha": "loss of the fibre",
+        "glassfibre_L": "length of the way",
+        "glassfibre_lambda": "wavelength of the light",
+        "glassfibre_A": "strength of the scattering, 0.97",
+        "glassfibre_B": "loss through flaws of the fibre, 0.02",
+        "glassfibre_C": "strength of the absorption in the glass, 6.65 trillion",
+        "glassfibre_D": "how fast the absorption rises with the wavelength, 52.67",
+        "glassfibre_N0": "photons in the pulse at the start",
+        "glassfibre_G": "how many times an amplifier multiplies the light",
+        "glassfibre_ell": "way from one amplifier to the next",
+        "glassfibre_m": "number of amplifiers",
+        "glassfibre_t": "time on the way",
+        "glassfibre_n": "how many times slower a pulse is in glass than in empty space, 1.4679",
+        "glassfibre_ckm": "speed of light in empty space, 299,792",
+        "glassfibre_q": "share of the light that is left",
+        "glassfibre_L1": "way after which one photon is left on average",
+        "glassfibre_S": "how many times as strong as the own light the pulse is"
+      },
+      "cases": {
+        "glassfibre": {
+          "kilometre": {
+            "title": "Left after one kilometre: 95 %",
+            "setting": "1550 nm, 6600 km, no amplifiers.",
+            "reads": "The share left after one kilometre.",
+            "why": "Tests the loss at 1550 nm. The Swedish Academy of Sciences gives 95 percent."
+          },
+          "window": {
+            "title": "Clearest near 1560 nm",
+            "setting": "1560 nm, 6600 km, no amplifiers.",
+            "reads": "The dashed line in the chart of the loss.",
+            "why": "Tests where absorption rises as fast as scattering falls. The value was measured on another, clearer fibre, so a deviation of 1 % is allowed."
+          },
+          "infrared": {
+            "title": "Loss at 1625 nm: at most 0.23 dB/km",
+            "setting": "1625 nm, 6600 km, no amplifiers.",
+            "reads": "The loss of the fibre.",
+            "why": "Tests the rise beyond the window, to which A and B were not fitted. The data sheet gives the greatest loss allowed; the model may lie up to 7 % below it."
+          },
+          "delay": {
+            "title": "From Sydney to New York: 80 ms",
+            "setting": "1550 nm, 16 000 km, no amplifiers.",
+            "reads": "The time to the other shore.",
+            "why": "Tests the pace of the pulse. The rule of thumb of 200,000 km a second is rounded, so a deviation of 3 % is allowed."
+          },
+          "photon": {
+            "title": "The last photon: after 295 km",
+            "setting": "1550 nm, 6600 km, no amplifiers.",
+            "reads": "How far the pulse gets.",
+            "why": "Tests the chain from the number of photons through the loss to the way. It hangs on the pulse assumed.",
+            "step": "The pulse carries 10⁻¹³ J, a photon 1.28·10⁻¹⁹ J: that makes 780,000 photons. Down to one it is 58.9 dB. At 0.1997 dB/km this gives 295 km."
+          },
+          "clear": {
+            "title": "65 amplifiers: 122 times as strong as the own light",
+            "setting": "1550 nm, 6600 km, 65 amplifiers, to the other shore.",
+            "reads": "The sentence beside the drawing: how many times as strong the pulse is.",
+            "why": "Tests how the own light of the chain adds up. Real amplifiers glow more.",
+            "step": "65 amplifiers divide 6600 km into 66 stretches of 100 km. Each takes 19.97 dB, so each amplifier multiplies the light 99.25 times and adds 98.25 photons. 65 times that is 6386. The pulse has 780,000 photons, 122 times as many."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "chairoplane": {
+      "view_scene": "A láncos körhinta kissé felülről nézve: egy gyerek és egy felnőtt egymással szemben, láncaik egyformán kidőlve",
+      "view_forces": "A két utas súlya és a befelé húzó erő: két pont ugyanazon a félegyenesen",
+      "view_chart": "A láncok dőlése a percenkénti fordulatok függvényében",
+      "at": {
+        "ride": "A vidámparkban ülések lógnak hosszú láncokon egy koszorúról. Amint forogni kezd, kilendülnek, és minél gyorsabban forog, annál messzebbre.",
+        "riders": "Az egyik ülésen egy gyerek utazik, a szemköztin egy felnőtt. Előbb tippeljen: ki repül messzebbre?"
+      },
+      "play": {
+        "title": "Forgatni, áthelyezni, súlyt változtatni",
+        "hint": "Forgassa a körhintát, és tegye nehezebbé az egyik utast. Aztán változtasson azon, ami tényleg számít: a fordulatszámon és a felfüggesztésen.",
+        "caption": "Méretarányos, kissé felülről nézve, nyolc üléssel. Színes a gyerek és a felnőtt, szürkék az üres ülések. Szaggatva: a láncok felfelé meghosszabbítva, amíg a tengelyen találkoznak vagy kifutnak a képből.",
+        "turns_min": "Fordulat percenként",
+        "turns_min_hint": "Hányszor fordul körbe a koszorú egy perc alatt. Mindig a már beállt helyzet látszik.",
+        "arm_m": "Felfüggesztés a tengelytől",
+        "arm_m_hint": "Milyen messze vannak a láncok beakasztva a tengelytől. 0-nál mind ugyanabból a pontból lóg.",
+        "chain_m": "A láncok hossza",
+        "chain_m_hint": "A kampótól az ülésig.",
+        "child_kg": "Gyerek üléssel",
+        "child_kg_hint": "Az a tömeg, amely ezen az oldalon a láncon lóg.",
+        "adult_kg": "Felnőtt üléssel",
+        "adult_kg_hint": "Az a tömeg, amely a másik oldalon a láncon lóg.",
+        "angle": "A láncok dőlése",
+        "turn": "Egy kör ideje",
+        "speed": "Az ülések sebessége",
+        "felt": "Érzett súly",
+        "child_pull": "A lánc húzása, gyerek",
+        "adult_pull": "A lánc húzása, felnőtt",
+        "status": {
+          "still": "A körhinta áll: mindketten függőlegesen lógnak.",
+          "straight": "Ilyen fordulatnál mindketten gyakorlatilag függőlegesen lógnak.",
+          "lean": "Mindkét lánc dőlése {{angle}}°: a gyereké {{child}} kg-mal ugyanannyi, mint a felnőtté {{adult}} kg-mal."
+        }
+      },
+      "scene": {
+        "child": "Gyerek",
+        "adult": "Felnőtt"
+      },
+      "forces": {
+        "weight": "Súly, N",
+        "inward": "A lánc befelé húzó ereje, N",
+        "caption": "A nagyobb pont a nehezebb utasé. Mindkét pont ugyanazon a félegyenesen van, és a lánc úgy dől, ahogy a félegyenes. A nagyobb súly kijjebb tolja a pontot a félegyenesen, de nem fordítja el azt."
+      },
+      "chart": {
+        "lean": "A láncok dőlése",
+        "turns": "Fordulat percenként",
+        "caption": "Az a körhinta, amellyel az oldal indul. Csak egy görbe van, mert a tömeg nem szerepel a számításban."
+      },
+      "sweet": {
+        "trick": "Nem. A nehezebb ember erősebben húz lefelé, ettől meredekebb lenne a lánc. De ugyanilyen arányban több befelé húzó erő is kell neki, hogy a körön maradjon, ettől laposabb lenne. A kettő pontosan egyformán nő a tömeggel, és kiejti egymást.",
+        "numbers": "Percenként 11 fordulatnál a modellben mindkét lánc dőlése 51,5°. A 30 kg-os gyerek súlya 294 N, és 370 N kell neki befelé; a 90 kg-os felnőtt súlya 883 N, és 1111 N kell neki. Az arány mindkétszer 1,26. A felfüggesztés viszont számít: 1 m-rel közelebb a tengelyhez csak 47,5° a dőlés.",
+        "seen": "Két göteborgi kutató indulás előtt tippeltetett csoportokat egy vidámparkban. A legtöbben a legjobban megterhelt ülésekre fogadtak, aztán látták, hogy a tengelytől azonos távolságra lévők mind ugyanolyan szögben lógnak."
+      },
+      "model": {
+        "intro": "Itt minden utas az ülésével együtt egy pont egy súlytalan láncon. Csak két erő hat rá: a súlya és a lánc húzása. A pont vízszintes körön fut, ehhez valaminek folyton befelé kell húznia.",
+        "forces": "A lánc húzásának két része van. A függőleges a súlyt tartja, a vízszintes a körön tartja az utast. A tömeg mindkét jobb oldalon ott áll.",
+        "angle": "A második egyenlet osztva az elsővel: a tömeg kiesik. Marad a sebesség, a kör és a nehézségi gyorsulás.",
+        "to_bankedcurve": "Ugyanekkora dőlés kell az útnak, hogy egy autó oldalirányú súrlódás nélkül vegye be a kanyart:",
+        "turn_intro": "Ahogy az ülés kilendül, a köre megnő. Így minden dőléshez pontosan egy köridő tartozik.",
+        "turn": "A kör a kampóig tartó szakaszból és abból áll, amit a ferde lánc hozzátesz. A sebességből és a körből adódik egy kör ideje.",
+        "turn_numbers": "Azon a körhintán, amellyel az oldal indul, 28,7° dőléshez 7,5 s köridő tartozik, 51,5°-hoz 5,5 s, 65,5°-hoz pedig 4,3 s.",
+        "meet_intro": "Felfelé meghosszabbítva a ferde láncok a tengelyen találkoznak. Ez a pont sem kérdezi a súlyt.",
+        "meet": "Hogy a találkozási pont milyen magasan van az ülések fölött, azt egyedül a forgás szabja meg, sem a lánc, sem a felfüggesztés.",
+        "meet_numbers": "Percenként 11 fordulatnál 7,4 m-rel van az ülések fölött, 8-nál 14,0 m-rel. Kétszer olyan gyors forgásnál a magasság negyedére süllyed.",
+        "to_governor": "Két golyó, amely ugyanígy lendül ki, és ezzel egy gőzgépet szabályoz:",
+        "left_out": "Mindenekelőtt a levegő hiányzik. A szél az üres üléseket jobban zavarja, mint a foglaltakat, ezért azok láthatóan másképp lenghetnek. Hiányzik a láncok súlya, az indulás utáni beállás, sok körhinta megdöntött teteje, amely fel-le viszi az üléseket, és az is, hogy a magas emberek tömegközéppontja kicsit magasabban van az ülés fölött."
+      },
+      "computed": {
+        "intro": "Adott a forgás, keressük a dőlést. Mindkét oldalon szerepel, mert maga a kör is tőle függ; rövid képlet nincs rá.",
+        "root": "Bal oldalt az áll, ami az ülést még kifelé hajtja, mínusz az, ami visszahúzza. A keresett dőlésnél a különbség nulla.",
+        "solved": "Ehhez a böngésző 60-szor felezi a függőleges és a vízszintes közötti tartományt, és mindig azt a felét tartja meg, ahol az előjel vált. A két tömeg csak ezután jön be, az erőknél."
+      },
+      "symbols": {
+        "S": "a lánc húzóereje",
+        "theta": "a lánc dőlése a függőlegeshez képest",
+        "m": "az utas tömege az üléssel",
+        "g": "nehézségi gyorsulás",
+        "v": "az ülés sebessége",
+        "r": "az ülés körpályájának sugara",
+        "T": "egy kör ideje",
+        "R": "a kampó távolsága a tengelytől",
+        "L": "a lánc hossza",
+        "h": "a találkozási pont magassága az ülések fölött",
+        "omega": "szögsebesség"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chairoplane": {
+          "pendulum": {
+            "title": "Minden egy pontból: 45°",
+            "setting": "8 m lánc, magán a tengelyen beakasztva, percenként 12,57 fordulat.",
+            "reads": "Wikipédia, „Conical pendulum”: egy kör ideje 2π-szer L·cos θ per g gyöke.",
+            "why": "A dőlést az egyszerű kúpingával veti össze. 45°-ból 4,77 s adódik; ezzel az oldalnak újra 45°-ot kell találnia. Megengedett eltérés: 10⁻⁹."
+          },
+          "copenhagen": {
+            "title": "A koppenhágai Himmelskibet: 53°",
+            "setting": "A kampók 7 m-re a tengelytől, 8 m lánc, egy kör 6,3 s alatt.",
+            "reads": "Pendrill, 1. táblázat: átmérő nyugalomban 14 m, lánc 8 m, mért terhelés 1,67; ebből 53° és 6,3 s.",
+            "why": "A dőlést egy valódi körhintán ellenőrzi. A szerző a szöget és az időt a mért terhelésből számolta. Megengedett eltérés: 2 %, mert a táblázat kerekített."
+          },
+          "gothenburg": {
+            "title": "A göteborgi Slänggungan: 50°",
+            "setting": "A kampók 5 m-re a tengelytől, 5,5 m lánc, egy kör 5,6 s alatt.",
+            "reads": "Pendrill, 1. táblázat: átmérő nyugalomban 10 m, lánc 5,5 m, mért terhelés 1,54; ebből 50° és 5,6 s.",
+            "why": "Ugyanezt egy kisebb körhintán ellenőrzi. Megengedett eltérés: 2 %, mert a táblázat kerekített."
+          },
+          "timed": {
+            "title": "Kézzel mérve: a súly 1,54-szerese",
+            "setting": "A göteborgi körhinta méretei, a földről mért 5,5 s-mal. Hogy melyik ilyen típusú körhintán mérték, azt a cikk nem írja.",
+            "reads": "Pendrill: a földről 5,5 s-ot mértek egy körre; az utason viselt gyorsulásmérő átlagosan 1,54-ot mutatott.",
+            "why": "Az érzett súlyt két külön mérésen ellenőrzi. Az oldal 1,59-ot ad, 3 %-kal többet. Megengedett eltérés: 4 %."
+          },
+          "turn": {
+            "title": "Egy kör 6,19 s alatt: 30°",
+            "setting": "A kampók 3 m-re a tengelytől, 5 m lánc.",
+            "reads": "Pendrill, 2. egyenlet: egy kör ideje 2π-szer a körsugár per g·tan θ gyöke.",
+            "why": "Azt ellenőrzi, hogy az oldal az időből visszatalál a dőléshez. Megengedett eltérés: 10⁻⁹.",
+            "step": "30°-nál a lánc 2,5 m-t tesz hozzá, a kör sugara 5,5 m, és tan 30° egyenlő 1 per √3. Ez 6,19 s-ot ad."
+          },
+          "riders": {
+            "title": "Ötször olyan nehéz: ötszörös húzás",
+            "setting": "Az oldal körhintája, 20 kg és 100 kg.",
+            "reads": "Bagge és Pendrill: az azonos sugáron lévő ülések mind ugyanolyan szögben lógnak, a terheléstől függetlenül. Wikipédia: a húzás függőleges része tartja a súlyt.",
+            "why": "Azt ellenőrzi, hogy a tömeggel csak a húzás változik. Megengedett eltérés: 10⁻⁹.",
+            "step": "Azonos dőlésnél a húzás a súly osztva ugyanazzal a koszinusszal. Az arány tehát a tömegeké, 100 per 20."
+          }
+        }
+      },
+      "symbols": {
+        "chairoplane_theta": "a lánc dőlése a függőlegeshez képest",
+        "chairoplane_T": "egy kör ideje",
+        "chairoplane_R": "a kampó távolsága a tengelytől",
+        "chairoplane_L": "a lánc hossza",
+        "chairoplane_g": "nehézségi gyorsulás",
+        "chairoplane_n": "az érzett súly a valódi többszöröseként",
+        "chairoplane_S": "a lánc húzóereje a könnyebb és a nehezebb utasnál",
+        "chairoplane_m": "a könnyebb és a nehezebb utas tömege az üléssel"
+      }
+    }
+  }
+}

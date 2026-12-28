@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tumbledryer": {
+      "at": {
+        "wash": "Fünf Kilogramm Wäsche kommen tropfnass aus dem Spülgang, mit fast sieben Litern Wasser. Zuerst schleudert die Maschine: Das Wasser fliegt in Tropfen hinaus. Was dann noch in den Fasern sitzt, muss verdampfen, im Trockner oder an der Leine.",
+        "set": "Der linke Krug fängt das geschleuderte Wasser auf, der rechte steht für den Dampf. Darunter wachsen zwei Balken: der Strom für das eine und für das andere. Wählen Sie, wie getrocknet wird, und stellen Sie die Drehzahl ein."
+      },
+      "view_scene": "Eine Ladung Wäsche verliert ihr Wasser, erst beim Schleudern, dann beim Trocknen; zwei Balken zeigen den Strom dafür",
+      "view_chart": "Strom je Liter Wasser: Schleudern, Wärmepumpentrockner, Ablufttrockner, Kondensationstrockner",
+      "scene": {
+        "wet": "Tropfnass",
+        "spin": "Schleudern",
+        "dry": "Trocknen",
+        "done": "Trocken",
+        "left": "In der Wäsche: {{water}}",
+        "liquid": "flüssig",
+        "vapour": "als Dampf",
+        "heat": "gestrichelt: Wärme zum Verdampfen, {{energy}}"
+      },
+      "ways": {
+        "spin": "Schleudern",
+        "condenser": "Kondensationstrockner",
+        "vented": "Ablufttrockner",
+        "heatpump": "Wärmepumpentrockner",
+        "line": "Wäscheleine"
+      },
+      "dryers": {
+        "condenser": "Kondensation",
+        "vented": "Abluft",
+        "heatpump": "Wärmepumpe",
+        "line": "Leine"
+      },
+      "play": {
+        "title": "Erst schleudern, dann trocknen",
+        "hint": "Lassen Sie die Wäsche trocknen und vergleichen Sie die beiden Krüge mit den beiden Balken. Wechseln Sie dann den Trockner.",
+        "caption": "Die Krüge zeigen, wohin das Wasser geht. Der gestrichelte steht für den Dampf, als wäre er wieder Wasser. Die Balken zeigen den Strom, beide im selben Massstab. Die Zeit ist gerafft, und das Wasser verschwindet hier gleichmässig.",
+        "rpm": "Schleuderdrehzahl",
+        "rpm_unit": "U/min",
+        "rpm_hint": "Zurück bleibt bei 1000 U/min Wasser im Umfang von 60 % des Trockengewichts, bei 1400 sind es 50 % und bei 1600 noch 45 %. So steht es in der deutschen Wikipedia. Dazwischen rechnet die Seite mit geraden Linien.",
+        "load": "Trockene Wäsche",
+        "dryer": "Getrocknet wird mit",
+        "spin_litre": "Strom je Liter, Schleudern",
+        "dry_litre": "Strom je Liter, Trocknen",
+        "less": "Weniger Restwasser als bei 1000 U/min",
+        "saved": "Strom gespart gegenüber 1000 U/min",
+        "status": {
+          "wet": "Tropfnass: In {{load}} kg Wäsche stecken {{wet}} Wasser.",
+          "spin": "Schleudern: {{spun}} sind draussen, mit {{spin}} Strom.",
+          "dry": "Trocknen: {{dried}} sind verdampft, mit {{dry}} Strom.",
+          "dry_line": "An der Leine: {{dried}} sind verdampft, ohne Strom. Die Luft gab {{heat}} Wärme.",
+          "done": "Trocken. Schleudern: {{spun}} für {{spin}}. Trocknen: {{dried}} für {{dry}}, je Liter {{times}}-mal so viel.",
+          "done_line": "Trocken. Schleudern: {{spun}} für {{spin}}. Die Leine: {{dried}} ohne Strom, mit {{heat}} Wärme aus der Luft."
+        }
+      },
+      "model": {
+        "intro": "Beim Schleudern bleibt das Wasser flüssig. Es wird nur aus dem Stoff gedrückt und fliegt davon. Beim Trocknen wird es zu Dampf, und dafür muss sich jedes Teilchen von seinen Nachbarn losreissen. Das kostet Wärme, auch wenn das Wasser nie kocht.",
+        "vapour": "So viel Wärme braucht das Wasser, um zu verdampfen. Bei 25 °C sind es für jeden Liter 0.68 kWh.",
+        "fling": "So viel Bewegungsenergie nimmt jedes Kilogramm Wasser mit, das vom Rand der Trommel fliegt. Bei 1400 U/min und einer Trommel von 50 cm sind es 37 m/s und nur 0.19 Wh, weniger als ein Dreitausendstel der Wärme zum Verdampfen.",
+        "motor": "Eine wirkliche Maschine braucht zum Schleudern viel mehr als das: Der Motor bringt Trommel und Wäsche in Schwung und dreht sie minutenlang gegen Reibung und Luft. Eine amerikanische Studie von 1981 rechnet mit 50 Wh für gut zwei Liter. Das sind 22 Wh je Liter, und immer noch wenig.",
+        "dryers": "Ein Ablufttrockner heizt Luft, bläst sie durch die Wäsche und dann ins Freie. Ein Kondensationstrockner kühlt die feuchte Luft, bis das Wasser wieder flüssig wird, und heizt sie von Neuem. Beide brauchen etwa das Anderthalbfache der Wärme zum Verdampfen, weil auch Wärme verloren geht.",
+        "pump": "Wird Dampf wieder zu Wasser, gibt er die ganze Wärme zurück. Eine Wärmepumpe fängt sie auf der kalten Seite auf und heizt damit auf der warmen Seite die Luft. Darum kommt sie mit weniger Strom aus, als das Verdampfen an Wärme braucht: mit 48 %. Das beste Gerät brauchte dafür 134 statt 76 Minuten. Neu auf den Markt kommen in der EU seit dem 1. Juli 2025 nur noch Trockner mit Wärmepumpe."
+      },
+      "computed": {
+        "water": "Tropfnass hält die Wäsche in der Studie von 1981 das 1.36-Fache ihres Trockengewichts an Wasser. Sie bestand halb aus Baumwolle, halb aus Polyester. Reine Baumwolle hält mehr; bliebe nach dem Schleudern gleich viel darin, hätte es einen grösseren Anteil herausgeholt. Ein Kilogramm Wasser zählt auf dieser Seite als ein Liter.",
+        "left": "So viel Wasser bleibt nach dem Schleudern übrig. Bei 1400 U/min ist es halb so schwer wie die trockene Wäsche.",
+        "spin": "Für das Schleudern gilt bei jeder Drehzahl derselbe Wert: 22 Wh je Liter. Er stammt von einer Maschine mit 525 U/min, und die 50 Wh sind schon in der Studie geschätzt, als ein Fünftel des Stroms der Maschine. Eine schnelle Maschine von heute kann mehr oder weniger brauchen. Am Vergleich ändert das wenig: Selbst der fünffache Wert wäre noch ein Neuntel dessen, was ein Ablufttrockner braucht.",
+        "cycle": "Für die Trockner nimmt die Seite die besten Geräte für 7 kg aus dem Anhang einer EU-Verordnung von 2023. Deren Verbrauch ist ein Mittel aus voller und halber Ladung. Geteilt durch das Wasser, das dabei verschwindet, ergibt er den Strom je Kilogramm.",
+        "heat": "Die Wärme zum Verdampfen folgt dieser Formel, die an Messwerte angepasst ist. Je wärmer das Wasser, desto weniger braucht es. Die Seite rechnet mit 25 °C.",
+        "left_out": "Weggelassen ist der Strom fürs Waschen selbst, der vor allem Wasser heizt. Auch kleine Ladungen, ältere Geräte und die letzten Tropfen, welche die Fasern fester halten, brauchen je Liter mehr. Wie lange alles dauert, rechnet die Seite nicht, am wenigsten an der Leine: Dort entscheiden Wind, Sonne und Luftfeuchtigkeit."
+      },
+      "sweet": {
+        "answer": "Schleudern wirft das Wasser hinaus, Trocknen verwandelt es in Dampf. Hinauswerfen kostet hier 22 Wh je Liter, Verdampfen mit einem Heizstab rund 1000 Wh. Von den fast sieben Litern in fünf Kilogramm Wäsche holt das Schleudern 63 % heraus und braucht 95 Wh. Für die übrigen zweieinhalb Liter braucht der Kondensationstrockner 2.62 kWh.",
+        "caption": "Strom für einen Liter Wasser. Die gestrichelte Linie ist die Wärme, die das Verdampfen braucht. Nur die Wärmepumpe bleibt darunter, weil sie diese Wärme zurückholt.",
+        "half": "Darum lohnt sich der halbe Liter: Mit 1400 statt 1000 U/min bleibt in fünf Kilogramm Wäsche ein halber Liter weniger zurück. Der Kondensationstrockner spart dadurch 513 Wh, der mit Wärmepumpe 152 Wh. Das zusätzliche Schleudern ist schon abgezogen.",
+        "saved": "Gespart wird das Wasser, das der Trockner nicht mehr verdampfen muss, mal dem Unterschied der beiden Wege.",
+        "line": "Und die Leine? Auch dort braucht der Rest 1.70 kWh Wärme, so viel wie in jedem Trockner. Nur kommt sie aus der Luft und von der Sonne statt aus der Steckdose. Darum fühlt sich nasse Wäsche im Wind kalt an.",
+        "links": "Was beim Schleudern an der Maschine zerrt, wie Wärme bergauf fliesst, und wie Verdunsten kühlt:"
+      },
+      "symbols": {
+        "Q": "die Wärme zum Verdampfen",
+        "m": "das Wasser, das nach dem Schleudern noch in der Wäsche ist",
+        "h": "die Wärme, die ein Kilogramm Wasser zum Verdampfen braucht",
+        "Ek": "die Bewegungsenergie des Wassers",
+        "m_out": "das Wasser, das hinausfliegt",
+        "v": "die Geschwindigkeit am Rand der Trommel",
+        "w": "das Restwasser als Anteil der trockenen Wäsche",
+        "M": "die trockene Wäsche",
+        "e": "der Strom für ein Kilogramm Wasser",
+        "E": "der Strom für einen Trockengang, im Mittel",
+        "w_cycle": "das Wasser zu Beginn als Anteil der trockenen Wäsche, 0.6",
+        "M_rated": "die volle Ladung, 7 kg",
+        "g1": "das Gewicht der vollen Ladung im Mittel, 0.24",
+        "g2": "das Gewicht der halben Ladung im Mittel, 0.76",
+        "mu": "die molare Masse von Wasser, 18.02",
+        "tau": "die absolute Temperatur in tausend Kelvin, hier 0.298",
+        "dE": "der gesparte Strom",
+        "dm": "das Wasser, das der Trockner nicht mehr verdampfen muss",
+        "ed": "der Strom des Trockners je Kilogramm Wasser",
+        "es": "der Strom des Schleuderns je Kilogramm Wasser"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tumbledryer": {
+          "vapour": {
+            "title": "Ein Kilogramm Wasser verdampfen: 678 Wh",
+            "setting": "Wasser bei 25 °C.",
+            "reads": "Die Wärme zum Verdampfen je Kilogramm.",
+            "why": "Vergleicht die Formel mit der Tabelle daneben: 2441 kJ. Die Seite rechnet 2443 kJ, also 679 Wh."
+          },
+          "old": {
+            "title": "Ein Trockner von 1981: 970 Wh je Kilogramm",
+            "setting": "Ein Ablufttrockner. In der Studie: 7 lb Wäsche, einmal mit 77 %, einmal mit 40 % Wasser getrocknet.",
+            "reads": "Der Strom des Ablufttrockners je Kilogramm Wasser.",
+            "why": "Vergleicht den heutigen Wert mit einer Messung, die über vierzig Jahre älter ist. Die Seite rechnet 991, gut 2 % mehr. Es sind zwei verschiedene Geräte, und die Studie trocknete ein Gewebe aus Baumwolle und Polyester, nur bis auf etwa 5 % Wasser. Heute wird Baumwolle bis auf 0 % getrocknet. Die gute Übereinstimmung ist also zum Teil Zufall."
+          },
+          "condenser": {
+            "title": "Der Kondensationstrockner: 1048 Wh je Kilogramm",
+            "setting": "Das beste Gerät für 7 kg nach der EU-Verordnung.",
+            "reads": "Der Strom des Trockners je Kilogramm Wasser.",
+            "why": "Prüft, wie aus dem Verbrauch eines Trockengangs der Strom je Kilogramm Wasser wird.",
+            "step": "Volle Ladung: 60 % von 7 kg sind 4.2 kg Wasser, halbe Ladung: 2.1 kg. Im Mittel 0.24 · 4.2 + 0.76 · 2.1 = 2.604 kg. 2730 Wh / 2.604 kg = 1048 Wh je Kilogramm."
+          },
+          "spin": {
+            "title": "Schleudern: 22 Wh je Kilogramm",
+            "setting": "Die Maschine der Studie von 1981.",
+            "reads": "Der Strom des Schleuderns je Kilogramm Wasser.",
+            "why": "Prüft den Wert, mit dem die Seite das Schleudern rechnet. Der Text der Studie teilt durch alle 9.5 lb Wasser, auch durch die, die in der Wäsche bleiben; ihr Bild 1 zeigt, dass nur 4.95 hinausgehen.",
+            "step": "4.95 lb sind 2.245 kg. 50 Wh / 2.245 kg = 22.3 Wh je Kilogramm."
+          },
+          "half": {
+            "title": "Der halbe Liter: 0.5 kg weniger Wasser",
+            "setting": "5 kg Wäsche, 1400 statt 1000 U/min.",
+            "reads": "Das Wasser, das dem Trockner erspart bleibt.",
+            "why": "Prüft das Beispiel, das der Seite den Namen gibt.",
+            "step": "Bei 1000 U/min bleiben 60 % von 5 kg, also 3 kg, bei 1400 noch 50 %, also 2.5 kg. Der Unterschied ist 0.5 kg."
+          },
+          "heatpump": {
+            "title": "Mit Wärmepumpe: 0.82 kWh für den Rest",
+            "setting": "5 kg Wäsche, mit 1400 U/min geschleudert, Wärmepumpentrockner.",
+            "reads": "Der Strom fürs Trocknen.",
+            "why": "Prüft den Weg vom Verbrauch in der EU-Verordnung bis zum Balken in der Zeichnung.",
+            "step": "Ein Trockengang braucht im Mittel 0.85 kWh für 2.604 kg Wasser. In der Wäsche sind noch 2.5 kg: 2.5 · 0.85 / 2.604 = 0.816 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "tumbledryer_e": "der Strom für ein Kilogramm Wasser",
+        "tumbledryer_E": "der Strom für einen Gang",
+        "tumbledryer_m": "das Wasser",
+        "tumbledryer_M": "die trockene Wäsche; bei den Trocknern die volle Ladung, 7 kg",
+        "tumbledryer_w": "das Wasser zu Beginn als Anteil der trockenen Wäsche, 0.6",
+        "tumbledryer_g1": "das Gewicht der vollen Ladung im Mittel, 0.24",
+        "tumbledryer_g2": "das Gewicht der halben Ladung im Mittel, 0.76",
+        "tumbledryer_h": "die Wärme, die ein Gramm Wasser zum Verdampfen braucht",
+        "tumbledryer_mu": "die molare Masse von Wasser, 18.02",
+        "tumbledryer_tau": "die absolute Temperatur in tausend Kelvin, hier 0.298",
+        "tumbledryer_E12": "der Strom für die nassere und die trockenere Ladung",
+        "tumbledryer_w12": "das Wasser zu Beginn als Anteil der trockenen Wäsche, in den beiden Fällen",
+        "tumbledryer_dm": "das Wasser, das dem Trockner erspart bleibt",
+        "tumbledryer_Q": "der Strom fürs Trocknen"
+      }
+    }
+  }
+}

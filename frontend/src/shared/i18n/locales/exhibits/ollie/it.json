@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "ollie": {
+      "at": {
+        "jump": "Uno skateboard balza in aria con il suo skater, che non lo tiene da nessuna parte. Sembra incollato ai suoi piedi. Eppure prima lo spinge in giù: l’estremità posteriore batte sul suolo.",
+        "act": "Lo faccia saltare, al rallentatore. Regoli quanto è veloce il colpo dell’estremità posteriore e quanto preme poi il piede davanti. La tavola è in piano finché lo skater è ancora in aria?",
+        "history": "Il salto si chiama ollie, dal soprannome di Alan Gelfand, che lo mostrò nel 1978 in vasche dai bordi arrotondati. Rodney Mullen lo presentò sul piano nel 1982. Questa pagina calcola perché riesce; non è un manuale."
+      },
+      "view_scene": "Skateboard e skater durante il salto, di lato",
+      "view_heights": "Quanto salgono tavola e skater nel tempo",
+      "view_trick": "Altezza della tavola in piano secondo la pressione del piede davanti",
+      "heights": {
+        "axis": "Salita del centro di massa, cm",
+        "time": "secondi dal colpo",
+        "board": "tavola",
+        "rider": "skater",
+        "caption": "Nel salto con cui comincia la pagina, la tavola sale più del centro di massa dello skater: in mezzo si piegano le gambe. L’altezza della tavola si conta da quando rotola, quella dello skater dallo stacco. Alla linea punteggiata la tavola è in piano."
+      },
+      "trick": {
+        "axis": "Ruote sopra il suolo, tavola in piano, cm",
+        "force": "pressione del piede davanti, N",
+        "taped": "con grip",
+        "bare": "senza attrito",
+        "caption": "Per il colpo con cui comincia la pagina. A sinistra di ogni curva il piede preme troppo poco: la tavola ricade prima di essere in piano. Il punto è il salto della pagina."
+      },
+      "play": {
+        "title": "Battere e raddrizzare",
+        "hint": "Ogni cursore vale per il salto successivo. Se il Suo dispositivo chiede meno movimento, vede subito il momento in cui la tavola è in piano.",
+        "jump": "Saltare",
+        "caption": "In scala, visto da chi corre accanto. Il punto nello skater è il suo centro di massa. Frecce: il colpo del suolo dietro, poi la pressione del piede davanti e l’attrito che trascina la tavola verso la punta. Il corpo e la preparazione fino al colpo sono schizzi.",
+        "tail_m_s": "Colpo dell’estremità posteriore",
+        "tail_m_s_hint": "la velocità con cui tocca il suolo",
+        "foot_n": "Pressione del piede davanti",
+        "foot_n_hint": "perpendicolare alla tavola, finché è in piano; 10 N sono circa il peso di 1 kg",
+        "foot_m": "Piede davanti oltre il centro",
+        "foot_m_hint": "più avanti, la stessa pressione fa girare di più",
+        "grip": "Coefficiente di attrito",
+        "grip_hint": "scarpa sul grip; 0: del tutto liscio",
+        "jump_m": "Salto dello skater",
+        "jump_m_hint": "quanto sale il suo centro di massa",
+        "blow": "Colpo del suolo",
+        "rise": "La tavola sale poi a",
+        "turn": "Rotazione dopo",
+        "level": "In piano dopo",
+        "height": "Altezza delle ruote allora",
+        "bare": "Altezza senza attrito",
+        "status": {
+          "ready": "La tavola rotola, con entrambi i piedi sopra.",
+          "popping": "Il piede dietro spinge giù l’estremità: la tavola si inclina attorno alle ruote posteriori.",
+          "pressed": "{{t}} s dopo il colpo, la punta a {{tilt}}°. Il piede davanti la spinge in giù, quello dietro è in aria.",
+          "free": "{{t}} s dopo il colpo, la punta a {{tilt}}°. Nessun piede preme, la tavola continua a girare.",
+          "fits": "In piano dopo {{t}} s, le ruote a {{height}} cm dal suolo. Dal centro di massa dello skater alla tavola ci sono {{legs}} cm: in questo momento le gambe arrivano fin lì.",
+          "tight": "In piano dopo {{t}} s, le ruote a {{height}} cm dal suolo. Allo skater restano {{legs}} cm fino al centro di massa: le gambe non si piegano tanto. Dovrebbe saltare più in alto.",
+          "far": "In piano dopo {{t}} s, le ruote a {{height}} cm dal suolo. Fino al centro di massa dello skater ci sono {{legs}} cm: le gambe non sono così lunghe, i piedi perdono la tavola.",
+          "late": "In piano dopo {{t}} s, le ruote a {{height}} cm dal suolo. Troppo tardi: lo skater è già tornato giù.",
+          "fell": "Di nuovo a terra dopo {{t}} s, la punta a {{tilt}}°: il piede davanti non ha messo in piano la tavola in tempo.",
+          "untouched": "Di nuovo a terra dopo {{t}} s, la punta a {{tilt}}°: senza il piede davanti la tavola non va in piano."
+        }
+      },
+      "model": {
+        "intro": "Il piede dietro inclina la tavola attorno alle ruote posteriori. Quando l’estremità tocca il suolo, il suolo risponde con una spinta. Questo colpo agisce dietro il centro di massa e fa quindi due cose: lancia in alto tutta la tavola e ne frena la rotazione.",
+        "shares": "Il colpo P dà al centro di massa velocità verso l’alto, più a una tavola leggera che a una pesante. Poiché agisce a distanza L dietro il centro di massa, toglie allo stesso tempo rotazione.",
+        "blow": "Tanto è forte il colpo se l’estremità rimbalza con la frazione e della sua velocità. Per e la pagina prende 0,8, come lo studio su cui si basa.",
+        "numbers": "Nel salto di questa pagina l’estremità batte a 2,3 m/s. La tavola è allora a 34°, e il suo centro di massa sale già a 1,8 m/s perché la tavola gira. Il colpo di 2,7 N·s li porta a 2,9 m/s. Dei 634° di rotazione al secondo ne restano 167.",
+        "foot": "Ora la tavola vola, ma continua a girare. Se nessun piede la preme, in questo modello ricade con la punta a 121°, oltre la verticale. Il piede davanti la riporta indietro, perché sta davanti al centro e preme. Intanto scivola in avanti, e il grip ruvido trascina la tavola.",
+        "force": "Questa è la forza verso l’alto che viene dal piede davanti. La sua pressione è diretta in parte verso il basso, l’attrito in parte verso l’alto. Se F è negativa, raddrizzare costa altezza.",
+        "grip": "Con un coefficiente di attrito di 0,8 il piede solleva la tavola solo se è inclinata più di 51°. Nel salto di questa pagina arriva al massimo a 40°. L’attrito quindi non la solleva, rende meno costosa la pressione: di 100 N di pressione, lì 76 sono diretti verso il basso, e l’attrito ne restituisce 52.",
+        "rider": "Lo skater salta per conto suo. Qui il suo centro di massa sale di 20 cm, e la tavola è in piano a 45 cm dal suolo. È possibile perché raccoglie le gambe: dal centro di massa alla tavola restano allora 82 cm. I piedi salgono con la tavola, non la portano.",
+        "chosen": "La massa (2,377 kg), il momento d’inerzia (0,122 kg·m²) e la forma della tavola, il coefficiente di attrito e i limiti delle gambe (da 46,6 cm a 1,13 m) vengono da uno studio dell’Università tecnica di Delft del 2023 e dal suo programma. La velocità del colpo, la pressione e il posto del piede davanti e il salto dello skater li abbiamo scelti noi."
+      },
+      "computed": {
+        "tilt": "Il piede davanti frena la rotazione in modo uniforme e la inverte. La tavola è in piano quando θ è zero, nel salto di questa pagina dopo 0,26 s.",
+        "height": "L’altezza del centro di massa: un lancio, più ciò che il piede dà o toglie. L’integrale conta ogni forza con il tempo che le resta; è calcolato in 40 strisce.",
+        "catch": "Quando la tavola è in piano, il piede dietro si appoggia e ferma la rotazione. Anche questo la spinge un po’ in giù; poi in questo modello vola libera. Lo skater è atterrato quando il suo centro di massa è di nuovo basso come allo stacco.",
+        "left_out": "Tralasciati: tutto ciò che accade avanti e indietro, qui la tavola resta sempre sotto lo skater; la flessione del legno; il fatto che un piede vero preme ora di più, ora di meno, e si sposta; il fatto che l’attrito agisce sopra la tavola, 1,5 cm sopra il centro di massa.",
+        "study": "Con un calcolo molto più completo lo studio cerca l’ollie più alto: 88 cm la tavola, 27 cm il centro di massa dello skater. Il suo colpo, 1082° al secondo, porterebbe la tavola di questa pagina a 116 cm, più di quanto permettano le gambe. Entrambe le cose sono calcolate, non misurate."
+      },
+      "sweet": {
+        "answer": "Lo lanciano in alto la spinta del piede e il suolo. Il piede dietro inclina la tavola attorno alle ruote posteriori, e il suo centro sale già. Quando l’estremità batte sul suolo, il rimbalzo aggiunge velocità verso l’alto e frena la rotazione. Il piede davanti la mette in piano, e i piedi raccolti salgono con lei. Non serve che niente sia incollato.",
+        "force": "Conta il piede davanti. Se nel salto di questa pagina preme con meno di 6,2 N, la tavola ricade prima di essere in piano. Arriva più in alto con circa 16 N, a 46 cm. Con 50 N è in piano prima, ma solo a 35 cm: il piede la spinge in giù.",
+        "glue": "Senza alcun attrito la tavola di questa pagina arriverebbe a 32 invece che a 45 cm. Il grip quindi non la tiene attaccata al piede, fa risparmiare altezza.",
+        "sweetspot": "Che cosa fa un colpo a un’asta, secondo il punto in cui cade:",
+        "wheelie": "Anche una moto si impenna attorno alla ruota posteriore:"
+      },
+      "symbols": {
+        "P": "colpo del suolo, un impulso: forza per durata",
+        "m": "massa della tavola",
+        "L": "distanza dall’estremità posteriore al centro di massa, lungo il suolo",
+        "I": "momento d’inerzia della tavola attorno al suo asse trasversale",
+        "u": "velocità del centro di massa verso l’alto, prima e dopo il colpo",
+        "omega": "rotazione della tavola, punta verso l’alto, prima e dopo il colpo",
+        "e": "frazione della velocità con cui l’estremità rimbalza",
+        "v": "velocità dell’estremità posteriore nel colpo",
+        "F": "forza del piede davanti verso l’alto",
+        "N": "pressione del piede davanti, perpendicolare alla tavola",
+        "mu": "coefficiente di attrito tra scarpa e tavola",
+        "theta": "inclinazione della tavola, punta verso l’alto",
+        "theta1": "inclinazione al momento del colpo",
+        "omega1": "rotazione dopo il colpo",
+        "s": "distanza del piede davanti dal centro",
+        "t": "tempo dal colpo",
+        "y": "altezza del centro di massa",
+        "y1": "altezza del centro di massa al momento del colpo",
+        "u1": "velocità verso l’alto dopo il colpo",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "tau": "momento in cui agisce la forza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ollie": {
+          "turning": {
+            "title": "Quanta rotazione lascia il colpo: 286° al secondo",
+            "setting": "Il colpo dello studio: la tavola gira a 1082° al secondo.",
+            "reads": "Studio: nell’urto la rotazione scende da 1082 a 286° al secondo, calcolata con la legge dell’urto di Newton ed e = 0,8.",
+            "why": "Verifica il colpo con un calcolo altrui per la stessa tavola. Ammesso: 0,5 %."
+          },
+          "rise": {
+            "title": "La velocità verso l’alto: 5 m/s",
+            "setting": "Lo stesso colpo.",
+            "reads": "Studio: la velocità verso l’alto cresce da 3 a 5 m/s.",
+            "why": "Verifica il lancio. Lo studio dà solo metri al secondo interi. Ammesso: 1 %."
+          },
+          "loss": {
+            "title": "Che cosa inghiotte il colpo: 1,8 J",
+            "setting": "Lo stesso colpo.",
+            "reads": "Studio, tabella 1: 2,377 kg, 0,122 kg·m², perdita nell’urto 1,778 J.",
+            "why": "Verifica l’energia che resta nel suolo e nel legno. Massa, momento d’inerzia e rotazione dello studio sono arrotondati; la pagina dà l’1,4 % in più. Ammesso: 2 %."
+          },
+          "rider": {
+            "title": "Lo skater allo stacco: 2,26 m/s",
+            "setting": "Lo skater dello studio: il suo centro di massa sale di 26,6 cm.",
+            "reads": "Studio, tabella 1: altezza del salto 0,266 m, velocità massima 2,261 m/s.",
+            "why": "Verifica quanto veloce parte lo skater per arrivare così in alto. Ammesso: 1,5 %."
+          },
+          "kept": {
+            "title": "Che cosa il colpo non può cambiare: 2,92 kg·m²/s",
+            "setting": "Il salto della pagina.",
+            "reads": "Wikipedia: il momento angolare si conserva se non c’è un momento di forza esterno.",
+            "why": "Verifica il momento angolare attorno all’estremità posteriore prima e dopo il colpo. Ammesso: 10⁻⁹.",
+            "step": "Il colpo cade proprio sull’estremità posteriore, quindi attorno a quel punto non ha braccio. Il momento angolare attorno a esso è la rotazione per il momento d’inerzia, più massa per distanza per velocità verso l’alto; calcolato a mano prima del colpo, nel modello dopo."
+          },
+          "level": {
+            "title": "L’altezza a piccoli passi: 45 cm",
+            "setting": "Il salto della pagina.",
+            "reads": "Studio: l’attrito fa puntare la forza del piede più verso l’alto della sola pressione; così la tavola scende meno mentre viene messa in piano.",
+            "why": "Verifica formula e integrale con un calcolo a passi di un centomillesimo di secondo. Ammesso: 0,1 %.",
+            "step": "A ogni passo il piede toglie alla rotazione 20 · 0,25/0,122 rad/s². La velocità verso l’alto cambia di 20 · (0,8 · sin θ − cos θ)/2,377 − 9,81 m/s². Si sommano entrambe finché la tavola è in piano; si toglie l’altezza del centro di massa mentre rotola."
+          }
+        }
+      },
+      "symbols": {
+        "ollie_L": "distanza dall’estremità posteriore al centro di massa",
+        "ollie_m": "massa della tavola",
+        "ollie_I": "momento d’inerzia della tavola",
+        "ollie_P": "colpo del suolo",
+        "ollie_v": "velocità dell’estremità posteriore nel colpo",
+        "ollie_g": "accelerazione di gravità",
+        "ollie_omega1": "rotazione dopo il colpo",
+        "ollie_omega0": "rotazione prima del colpo",
+        "ollie_u0": "velocità verso l’alto prima del colpo",
+        "ollie_u1": "velocità verso l’alto dopo il colpo",
+        "ollie_W": "energia persa",
+        "ollie_e": "frazione della velocità con cui l’estremità rimbalza",
+        "ollie_uR": "velocità dello skater allo stacco",
+        "ollie_h": "quanto sale il suo centro di massa",
+        "ollie_y": "altezza del centro di massa",
+        "ollie_N": "pressione del piede davanti",
+        "ollie_mu": "coefficiente di attrito",
+        "ollie_theta": "inclinazione della tavola"
+      }
+    }
+  }
+}

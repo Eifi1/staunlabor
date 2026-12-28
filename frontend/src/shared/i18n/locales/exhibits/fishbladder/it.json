@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "fishbladder": {
+      "at": {
+        "fish": "Un merluzzo di 2 kg sta a 30 m di profondità nel mare. La sua carne è più densa dell’acqua; per non affondare porta nel ventre una vescica con 99 ml di gas, la vescica natatoria. Non ha uscita.",
+        "page": "Lei tira il pesce su o giù. Più in alto l’acqua preme meno, quindi la vescica cresce e lo tira ancora più su; più in basso accade il contrario. Poi lascia scorrere le ore in cui il pesce elimina gas o ne aggiunge."
+      },
+      "view_scene": "A sinistra l’acqua con il pesce alla sua profondità e la profondità in cui il suo gas lo equilibra; a destra il pesce in grande con la vescica e la freccia che lo tira su o giù",
+      "view_size": "La grandezza della vescica secondo la profondità, con il pesce come punto",
+      "view_two": "La grandezza della vescica secondo la profondità per due pesci, in equilibrio a 10 m e a 60 m",
+      "scene": {
+        "balance": "equilibrio a",
+        "sizes": "vescica {{now}} ml, giusta {{right}} ml"
+      },
+      "chart": {
+        "depth": "Profondità (m)",
+        "size": "Grandezza della vescica (% della giusta)"
+      },
+      "play": {
+        "title": "Tirare su il pesce",
+        "hint": "Porti il pesce a un’altra profondità e poi lasci scorrere il tempo: un secondo vale 2 ore. Intanto il pesce adatta il suo gas alla profondità in cui si trova.",
+        "up": "In fretta a 10 m",
+        "down": "In fretta a 30 m",
+        "caption": "A sinistra il mare: il pesce alla sua profondità e, tratteggiata, quella per cui il suo gas è giusto. Nella fascia attorno nuota senza sforzo in più; nella zona sopra, un persico non nuoterebbe più liberamente. A destra la sua vescica; tratteggiata la grandezza giusta, e la freccia mostra con quale peso è tirato su o giù. La vescica è disegnata al massimo quattro volte quella giusta.",
+        "chart_caption": "La curva mostra quanto spazio occupa lo stesso gas a ogni profondità; il punto è il pesce. La retta continua è la grandezza giusta, quella tratteggiata la grandezza con cui un persico nuota ancora liberamente. Oltre il 300 % il punto resta al bordo superiore.",
+        "depth": "Profondità del pesce",
+        "depth_hint": "Lei lo tiene fermo lì; il gas resta nella vescica",
+        "balance": "Gas giusto per la profondità",
+        "balance_hint": "Tanto gas c’è nella vescica: a questa profondità il pesce si libra. Cambia mentre il tempo scorre",
+        "status": {
+          "balanced": "In equilibrio a {{depth}} m: la vescica ha proprio la grandezza giusta, {{right}} ml. Il pesce si libra.",
+          "easy": "La vescica ha il {{percent}} % della grandezza giusta. In questo modello il pesce lo compensa nuotando, senza sforzo in più.",
+          "light": "La vescica ha il {{percent}} % della grandezza giusta e tira verso l’alto con il peso di {{lift}} g. Così un persico nuota ancora liberamente. Se il pesce resta qui, il gas sarà giusto tra {{hours}} h.",
+          "stranded": "La vescica ha il {{percent}} % della grandezza giusta e tira verso l’alto con il peso di {{lift}} g: più di quanto un persico compensi nuotando liberamente. Più grande è la vescica, più il pesce fatica a scendere con le proprie forze. Tenuto qui, il suo gas sarà giusto tra {{hours}} h.",
+          "heavy": "La vescica ha solo il {{percent}} % della grandezza giusta: il pesce è troppo pesante del peso di {{lift}} g e affonda se non nuota per evitarlo. Per aggiungere qui abbastanza gas gli servono {{hours}} h."
+        },
+        "tiles": {
+          "pressure": "Pressione dell’acqua e dell’aria",
+          "size": "Vescica, della grandezza giusta",
+          "push": "Trazione verso l’alto",
+          "hours": "Finché il gas è giusto qui",
+          "slow": "Salita con il gas sempre giusto",
+          "no_rise": "solo per un pesce con troppo gas",
+          "clock": "Trascorso"
+        }
+      },
+      "sweet": {
+        "answer": "Con una vescica piena di gas che lo sostiene esattamente, ma a una sola profondità. Lì vicino aiutano le pinne. Se il pesce si sposta, regola la quantità di gas, e ci vogliono ore.",
+        "away": "Questo equilibrio non si mantiene da sé. Se il pesce sale un poco, l’acqua preme meno, la vescica cresce e lo tira ancora più su. Se scende, si restringe e lui diventa più pesante. Deve sempre contrastarlo un po’.",
+        "caption": "Due pesci, in equilibrio a 10 m e a 60 m. Ogni curva incontra la grandezza giusta, la retta continua, una sola volta. Tratteggiato: fino a questa grandezza un persico nuota liberamente.",
+        "shallow": "Vicino alla superficie la cosa è più delicata, perché lì la pressione cambia più in fretta in proporzione. Con la misura del persico, un pesce in equilibrio a 10 m potrebbe ancora nuotare liberamente solo fino a 3,2 m più in alto, uno a 60 m fino a 11,2 m.",
+        "asymmetry": "Liberarsi del gas è molto più rapido che aggiungerne. Nel modello il pesce che Lei tira da 30 m a 10 m e tiene lì è in equilibrio dopo 6,3 h. Se poi torna a 30 m, lì gli servono 41 h.",
+        "rockfish": "L’ente americano per la pesca NOAA lo descrive per gli scorfani del genere Sebastes portati su dal fondo: la spinta eccessiva rende difficile a molte specie immergersi di nuovo con le proprie forze, e spesso restano a galla in superficie.",
+        "diver": "Lo stesso con un tubicino di vetro e la pressione della mano:"
+      },
+      "model": {
+        "intro": "Il pesce del modello è un merluzzo di 2 kg. Per librarsi deve spostare tanta acqua quanto pesa.",
+        "right": "La grandezza giusta della vescica: il volume dell’acqua spostata meno quello della carne. La profondità non compare.",
+        "numbers": "Con 1026 kg/m³ per l’acqua di mare e 1081 kg/m³ per la carne si ottengono 99 ml, il 5,1 % del volume del pesce intero.",
+        "pressure": "La pressione in profondità: un’atmosfera d’aria e un’altra ogni 10 m d’acqua.",
+        "boyle": "La legge di Boyle: a metà pressione la stessa quantità di gas occupa il doppio dello spazio. Da 30 m a 10 m la pressione scende da 4 a 2 atmosfere, e 99 ml diventano 198 ml.",
+        "push": "Ciò che la vescica ha di troppo sostiene quanto pesa l’acqua spostata in più. Con 198 ml sono 1,0 N, il peso di 102 g.",
+        "gas": "Il gas arriva e se ne va con il sangue. In un punto della parete, l’ovale, il sangue porta via gas; in un altro, la ghiandola del gas, ne cede. Le formule vengono da un modello di Strand, Jørgensen e Huse (2005) e danno il massimo di cui il pesce è capace, come volume alla pressione della superficie.",
+        "taken": "Tanto gas se ne va: sciolto nel sangue, tanto più quanto più il pesce è in profondità, un po’ legato al pigmento del sangue, e la perdita della parete.",
+        "brought": "Tanto ne arriva: lo stesso a ogni profondità, meno la perdita.",
+        "rates": "A 10 m il pesce può eliminare 0,52 ml al minuto, ma a 30 m può aggiungerne solo 0,08 ml al minuto. In superficie anche eliminarlo è lento, perché nel sangue si scioglie pochissimo gas: portato su da 30 m, lì gli servirebbero 50 h.",
+        "fins": "Ciò che le pinne trattengono è preso da altri lavori. Senza sforzo in più, il merluzzo del modello del 2005 compensa una vescica dall’89 al 106 % della grandezza giusta. Il limite più in alto viene dai persici (1952): nuotano liberamente solo fin dove la pressione è calata del 16 %; le escursioni oltre arrivano al massimo al 33 %. Per i merluzzi grandi il lavoro del 2005 indica di più: nuotando liberamente compensano con le pinne pettorali dal 70 al 90 % della spinta della vescica.",
+        "nature": "Nel mare del Nord si sono seguiti merluzzi con trasmettitori. Un terzo scendeva con regolarità, da 0,3 a 0,8 m all’ora, il che si accorda con il riempimento; nel modello sono 0,48 m a 30 m. La maggior parte era probabilmente in equilibrio solo in cima alla propria zona e troppo pesante più in basso. In salite rapide la pressione calò dal 30 al 70 %; in due casi ciò avrebbe fatto scoppiare una vescica piena."
+      },
+      "computed": {
+        "one_depth": "Finché il pesce resta a una profondità, ogni minuto se ne va o arriva la stessa quantità di gas. Il tempo è quindi una semplice divisione; la pagina calcola senza passi di tempo.",
+        "time": "I minuti finché il gas è giusto: quanto ce n’è di troppo o di meno, diviso per ciò che se ne va o arriva in un minuto.",
+        "either": "ciò che se ne va o arriva in un minuto",
+        "slow": "Una salita con la vescica sempre giusta: la pressione può calare solo con la rapidità con cui il gas se ne va. È un’equazione lineare del primo ordine, risolta esattamente. Da 30 m a 10 m sono 3,8 h nel modello.",
+        "blood": "Il modello del 2005 non dà in cifre quanto sangue pompa il cuore di un merluzzo di 2 kg. Si suppongono 26,6 ml al minuto: così il pesce può aggiungere gas, come là, fino a 533 m di profondità. Tutti i tempi dipendono da questa ipotesi.",
+        "left_out": "Non compresi: la parete della vescica e il ventre, che resistono allo stiramento e possono lacerarsi. In realtà la vescica cresce quindi meno di quanto indicato qui, oppure scoppia. Nel modello la parete perde sempre come alla grandezza giusta. Il pesce poi non nuota da sé: la profondità la stabilisce Lei. Pesci come la carpa hanno un condotto dalla vescica all’intestino e possono espellere gas."
+      },
+      "symbols": {
+        "Vn": "grandezza giusta della vescica",
+        "V": "grandezza della vescica",
+        "M": "massa del pesce",
+        "rw": "densità dell’acqua di mare",
+        "rf": "densità della carne",
+        "P": "pressione alla profondità del pesce",
+        "P0": "pressione a cui il gas è giusto",
+        "z": "profondità",
+        "taken": "gas che se ne va",
+        "brought": "gas che arriva",
+        "t": "tempo",
+        "B": "forza verso l’alto",
+        "g": "gravità, 9,81",
+        "Q": "sangue pompato dal cuore, 26,6",
+        "k": "parte del sangue attraverso l’ovale, 0,25",
+        "r": "parte del sangue alla ghiandola del gas, 0,10",
+        "s": "ossigeno che si scioglie nel sangue, 0,04",
+        "c": "ossigeno nel sangue, 0,10 del suo volume",
+        "h": "posti liberi sul pigmento del sangue, 0,15",
+        "delta": "parte di ossigeno nel gas, 0,63",
+        "e": "rendimento della ghiandola del gas, 0,20",
+        "G": "perdita della parete, 0,0016"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fishbladder": {
+          "right": {
+            "title": "La grandezza giusta: 99,2 ml",
+            "setting": "Un merluzzo di 2 kg, in equilibrio a 30 m.",
+            "reads": "Strand, Jørgensen e Huse: un pesce si libra quando l’acqua che sposta ha la sua stessa massa; per la carne del merluzzo prendono 1081 kg/m³, per l’acqua 1026 kg/m³.",
+            "why": "Verifica la grandezza della vescica che sostiene il pesce."
+          },
+          "doubled": {
+            "title": "Da 30 m a 10 m: 198 ml",
+            "setting": "Lo stesso pesce, tirato in fretta a 10 m: da 4 a 2 atmosfere.",
+            "reads": "Wikipedia: a temperatura costante il prodotto di pressione e volume di un gas racchiuso è costante.",
+            "why": "Verifica la vescica gonfiata con la legge di Boyle."
+          },
+          "easy": {
+            "title": "Senza sforzo in più fino a 114 m",
+            "setting": "Un merluzzo in equilibrio a 100 m.",
+            "reads": "Strand, Jørgensen e Huse: senza più energia il merluzzo di 2 kg si arrangia con l’89–106 % della grandezza giusta; adattato a 100 m, significa tra 93 e 114 m.",
+            "why": "Verifica il bordo inferiore della fascia con i metri interi dell’articolo."
+          },
+          "sinking": {
+            "title": "Piano più giù: da 0,3 a 0,8 m all’ora",
+            "setting": "Gas per 20 m, il pesce a 30 m: ne aggiunge.",
+            "reads": "Arnold e Greer Walker seguirono merluzzi nel sud del mare del Nord: un terzo scendeva con regolarità, da 0,3 a 0,8 m all’ora, il che si accorda con un equilibrio con riempimento continuo.",
+            "why": "Verifica il riempimento con pesci in mare; si confronta con il centro, è ammesso tutto l’intervallo."
+          },
+          "perch": {
+            "title": "Fin dove un persico nuoterebbe libero: 23,6 m",
+            "setting": "Un pesce in equilibrio a 30 m, cioè a 4 atmosfere.",
+            "reads": "Harden Jones: sopra il loro piano di equilibrio i persici nuotano liberamente solo in una zona stretta che corrisponde al 16 % di pressione in meno; le escursioni oltre arrivano al massimo al 33 %.",
+            "why": "Verifica il limite superiore della zona in cui i persici nuotano liberamente.",
+            "step": "Il 16 % in meno di 4 atmosfere fa 3,36. Una è l’aria, 2,36 sono acqua: 23,6 m."
+          },
+          "hours": {
+            "title": "Finché il gas è giusto a 10 m: 6,31 h",
+            "setting": "Gas per 30 m, il pesce è tenuto a 10 m.",
+            "reads": "Strand, Jørgensen e Huse: la differenza di pressione tra vescica e sangue stabilisce quanto gas si scioglie; anche il pigmento del sangue prende ossigeno. Un merluzzo di 2 kg può aggiungere gas fino a circa 533 m.",
+            "why": "Verifica le ore che servono al pesce per adattarsi.",
+            "step": "Di troppo c’è gas per 2 atmosfere, 198 ml. Per l’ovale passa un quarto dei 26,6 ml di sangue al minuto; con un’atmosfera di differenza porta via 0,04/0,63 e 0,10 · 0,15 del suo volume in gas, con la perdita 0,52 ml al minuto. Risultano 379 min."
+          }
+        }
+      },
+      "symbols": {
+        "fishbladder_Vn": "grandezza giusta della vescica",
+        "fishbladder_V": "grandezza della vescica",
+        "fishbladder_M": "massa del pesce",
+        "fishbladder_rw": "densità dell’acqua di mare",
+        "fishbladder_rf": "densità della carne",
+        "fishbladder_P": "pressione alla profondità del pesce",
+        "fishbladder_P0": "pressione a cui il gas è giusto",
+        "fishbladder_z": "profondità",
+        "fishbladder_taken": "gas che se ne va",
+        "fishbladder_brought": "gas che arriva",
+        "fishbladder_t": "tempo",
+        "fishbladder_v": "rapidità con cui il pesce scende in equilibrio"
+      }
+    }
+  }
+}

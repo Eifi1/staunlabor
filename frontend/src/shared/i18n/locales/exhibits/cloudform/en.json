@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "cloudform": {
+      "at": {
+        "see": "Bubbles of warm air rise from fields and a lake, cooling as they go. At first they are invisible, orange in the drawing. Where it turns white, their water vapour has become a cloud of droplets.",
+        "set": "Set how warm the air at the ground is and where its dew point lies, and let the bubbles rise. The dew point is the temperature at which the air can only just hold its vapour: the damper the air, the higher it is. Then make the air over the lake damper."
+      },
+      "view_sky": "Fields and a lake, with bubbles of air rising above them that turn to clouds at the height of their base",
+      "view_chart": "Chart: the bubble’s temperature and dew point against height; where the lines meet, the cloud begins",
+      "scene": {
+        "fields": "Fields",
+        "lake": "Lake",
+        "base": "Base {{height}}"
+      },
+      "chart": {
+        "temp": "Temperature",
+        "dew": "Dew point",
+        "lake": "Lake",
+        "axis": "°C, with height upwards"
+      },
+      "play": {
+        "title": "Let clouds grow",
+        "hint": "Start the climb and watch where the clouds begin. Then change the air at the ground.",
+        "caption": "The dashed lines show where the clouds begin. Heights are to scale, the clouds’ width and shape are not. Everything runs in fast motion.",
+        "chart_caption": "A bubble from the fields: its temperature falls faster than its dew point. Where the two meet, the cloud begins, and above that the bubble cools more slowly. If the air over the lake is damper, the lake’s lines join in.",
+        "humid": "Muggy air",
+        "dry": "Dry air",
+        "temp": "Temperature at the ground",
+        "dew": "Dew point at the ground",
+        "dew_hint": "It never lies above the temperature. If the two are equal, the air is saturated.",
+        "lake": "Dew point over the lake higher by",
+        "lake_hint": "The air over the lake is as warm as over the fields, but damper. It gets no more than saturated.",
+        "height": "Height of the bubbles",
+        "height_hint": "The bubbles have risen this far; in a cloud, it is the cloud’s top. How high real bubbles get, the model does not say.",
+        "status": {
+          "fog": "The air over the fields is saturated right at the ground: the cloud lies on it, as fog.",
+          "clear": "At a height of {{height}} m the bubble from the fields is at {{temp}} °C, its dew point at {{dew}} °C. It is still invisible.",
+          "cloud": "At a height of {{height}} m the bubble from the fields is at {{temp}} °C. Its cloud begins at a height of {{base}} m."
+        },
+        "tiles": {
+          "base": "Base over the fields",
+          "rule": "By the rule of thumb",
+          "base_c": "Temperature at the base",
+          "lower": "Lower over the lake by",
+          "spread": "Temperature minus dew point",
+          "humidity": "Humidity at the ground"
+        }
+      },
+      "model": {
+        "intro": "As air rises it comes under lower pressure. It expands and cools, though nobody takes any heat from it.",
+        "lapse": "That is 9.8 °C for every kilometre, as long as the air stays clear. A bubble that sets out at 25 °C is down to 15.2 °C at a height of 1000 m.",
+        "dew": "The bubble takes its water vapour along. That too spreads over more space, so the dew point falls as well, but only by about 1.8 °C a kilometre. The temperature catches up with it.",
+        "meet": "The cloud begins where the air can only just hold the vapour it brings. On the left is the highest pressure the vapour can have at the base’s temperature, on the right the pressure it still has after the climb. With 25 °C and a dew point of 15 °C that happens at a height of 1255 m, at 12.7 °C.",
+        "above": "In the cloud, vapour turns to droplets and gives off heat. That is why the bubble cools more slowly there; the chart shows the bend. How that is computed stands here:"
+      },
+      "computed": {
+        "intro": "The model knows only the air at the ground: its temperature and its dew point. From these it finds the base by halving the stretch between 0 and 5000 m again and again. Heights count from the ground, however far above the sea that lies.",
+        "magnus": "This is the highest pressure water vapour can have at a temperature, by the Magnus formula: 1702 Pa at 15 °C, 3162 Pa at 25 °C. Warm air holds far more vapour than cold air.",
+        "cloud": "Above the base the temperature is carried on in steps of at most 50 m, by the method of Runge and Kutta and with the air pressure over ground at sea level.",
+        "top": "Where a cloud ends at the top the model does not say. For that it would have to know how warm the air around it is. So on this page it is you who decide how high the bubbles rise. Real clouds end at quite different heights.",
+        "left_out": "Also left out is that the bubbles mix with the air around them. Real air gets slightly oversaturated before a cloud forms, which makes some 10 m. And damp air takes a little more heat than dry air: with that, the base this page starts with would lie about 1 % higher."
+      },
+      "sweet": {
+        "answer": "A cloud is flat below because its bubbles set out almost alike. Air that is equally warm and equally damp reaches its dew point at the same height everywhere, and below that it stays invisible. Small differences show at once: if the dew point at the ground is 16 instead of 15 °C, the base in the model hangs 124 m lower at 25 °C.",
+        "rule": "This is how to work out the height in your head: temperature minus dew point, times 125 m. For with every kilometre the temperature gets about 8 °C closer to the dew point. A gap of 10 °C makes 1250 m. Within the sliders’ range the rule is at most 2.2 % off the model.",
+        "measured": "And real clouds? Researchers compared about 400 measured cloud heights in the USA with such sums. Reckoned from the air right at the ground, the base came out consistently too low, with a mean error of about 260 m. With the mean air of the lowest 100 hPa, about a kilometre, it was about 45 m. This suggests that the bubbles bring air from a deep layer.",
+        "edge": "The base is no sharp boundary: whoever flies through it in a plane sees that from close by. And the rule holds for heap clouds, made of such bubbles, not for layer clouds.",
+        "links": "What becomes of the air when it has to cross a mountain, and where the dew point lies in the bathroom:"
+      },
+      "symbols": {
+        "T": "the bubble’s temperature at the height z",
+        "T0": "the temperature of the air at the ground",
+        "Gd": "how much clear air cools as it rises; 9.8 a kilometre",
+        "z": "the height above the ground",
+        "g": "the acceleration of gravity, 9.81",
+        "cp": "the heat 1 kg of dry air takes for one degree at constant pressure; 1003.5",
+        "es": "the highest pressure water vapour can have at a temperature",
+        "Tb": "the temperature at the cloud’s base",
+        "Td": "the dew point of the air at the ground",
+        "R": "the gas constant of dry air, 287",
+        "x": "the exponent, a shorthand",
+        "theta": "the vapour’s temperature",
+        "h": "the height of the base above the ground",
+        "Gt": "how much the rising air’s dew point falls; about 1.8 a kilometre"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cloudform_W": "the lower branch of Lambert’s W function: the number w below −1 for which w times e to the w gives the value in the brackets",
+        "cloudform_phi": "the relative humidity at the ground, as a share",
+        "cloudform_ac": "two numbers made of the heat capacities of air, vapour and water and the heat of vaporization, after Romps",
+        "cloudform_dh": "how much lower the base hangs over the lake",
+        "cloudform_TbS": "the temperature at the base over the lake",
+        "cloudform_h": "the height of the base above the ground",
+        "cloudform_T0": "the temperature of the air at the ground",
+        "cloudform_Td": "the dew point of the air at the ground",
+        "cloudform_Tb": "the temperature at the cloud’s base",
+        "cloudform_es": "the highest pressure water vapour can have at a temperature",
+        "cloudform_g": "the acceleration of gravity, 9.81",
+        "cloudform_cp": "the heat 1 kg of dry air takes for one degree at constant pressure; 1003.5",
+        "cloudform_R": "the gas constant of dry air, 287",
+        "cloudform_Gt": "how much the rising air’s dew point falls; about 1.8 a kilometre"
+      },
+      "cases": {
+        "cloudform": {
+          "ten": {
+            "title": "A gap of ten degrees: 1250 m",
+            "setting": "Air at the ground: 20 °C, dew point 10 °C.",
+            "reads": "The height of the base over the fields.",
+            "why": "Checks the height against a solved example from a textbook of meteorology. It uses the rule, good to about 1 %; the page finds 1248.7 m."
+          },
+          "six": {
+            "title": "A gap of six degrees: 750 m",
+            "setting": "Air at the ground: 20 °C, dew point 14 °C.",
+            "reads": "The height of the base over the fields.",
+            "why": "Checks damper air against a problem from a course on flying weather. It uses the rule too; the page finds 753.6 m."
+          },
+          "dewfall": {
+            "title": "The dew point falls too: about 1.8 K a kilometre",
+            "setting": "Air at the ground: 25 °C, dew point 15 °C.",
+            "reads": "How much the dew point falls from the ground to the base, divided by the height.",
+            "why": "Checks that the vapour thins out on the way up. If the dew point stayed the same, every cloud would hang too low. The source gives 1.6 to 1.9 K; the page finds 1.803 K."
+          },
+          "exact": {
+            "title": "The base after Romps: 1270 m",
+            "setting": "Air at the ground: 25 °C, dew point 15 °C.",
+            "reads": "The height of the base over the fields.",
+            "why": "Compares with the exact formula David Romps found in 2017, with his own numbers for vapour and water. He counts that damp air takes a little more heat; the page leaves that out. That makes about 1 %. His slightly different numbers add to it: together the page lies 1.2 % lower."
+          },
+          "warmth": {
+            "title": "At the base it is 12.74 °C",
+            "setting": "Air at the ground: 25 °C, dew point 15 °C.",
+            "reads": "The temperature at the base.",
+            "why": "Checks the page’s halving in another way: put in, work out, put in again.",
+            "step": "The dew point at the ground is the first guess for the base. With 15 °C put in on the right, the equation gives 13.16 °C on the left, with 13.16 °C then 12.82 °C, then 12.75 °C, and in the end it stays at 12.737 °C."
+          },
+          "lake": {
+            "title": "Two degrees damper over the lake: 248 m lower",
+            "setting": "Air at the ground: 25 °C, dew point 15 °C over the fields, 17 °C over the lake.",
+            "reads": "How much lower the base hangs over the lake.",
+            "why": "Checks that the clouds begin at one height only where the air at the ground is the same.",
+            "step": "Put in as in the case before until nothing changes any more: 15.161 °C over the lake, 12.737 °C over the fields. The difference of 2.4235 K times 102.33 m a kelvin gives 248.0 m."
+          }
+        }
+      }
+    }
+  }
+}

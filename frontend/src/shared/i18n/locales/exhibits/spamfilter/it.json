@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "spamfilter": {
+      "view_balance": "Una bilancia con le parole dell’e-mail e, sotto, tutte le parole con il loro peso e la somma",
+      "view_all": "Quanto spesso la posta buona e lo spam raggiungono quale somma, con il limite in mezzo",
+      "at": {
+        "balance": "Sulla bilancia ci sono le parole di un’e-mail. Ognuna ha un peso che il filtro ha imparato da vecchi messaggi: le parole dello spam stanno a destra, quelle della posta buona a sinistra. Se la bilancia pende abbastanza a destra, l’e-mail finisce nella cartella dello spam.",
+        "try": "Aggiunga o tolga delle parole. Poi mandi la stessa e-mail a una casella in una banca. Lì «conto» compare in molte e-mail buone."
+      },
+      "words": {
+        "prize": "premio",
+        "free": "gratis",
+        "click": "clicca",
+        "now": "adesso",
+        "account": "conto",
+        "invoice": "fattura",
+        "regards": "saluti",
+        "photos": "foto",
+        "meeting": "riunione",
+        "lunch": "pranzo"
+      },
+      "view": {
+        "good": "posta buona",
+        "spam": "spam",
+        "sum": "somma",
+        "limit": "limite {{limit}} %",
+        "chance": "Spam: {{chance}} %",
+        "spam_folder": "Cartella spam",
+        "inbox": "Posta in arrivo",
+        "caption": "Le barre piene sono delle parole di questa e-mail. Il numero accanto è la frequenza della parola nello spam divisa per quella nella posta buona; sotto 1 significa: meno spesso. Se un lato pesa molto di più, la bilancia è a fine corsa, ma la somma continua a contare."
+      },
+      "all": {
+        "arrives": "arriva",
+        "sorted_out": "scartata",
+        "axis": "somma dei pesi",
+        "caption": "Tutte le e-mail possibili in questo modello: sopra lo spam, sotto la posta buona; più alta è la barra, più sono frequenti. Il punto è la Sua e-mail. La posta buona a destra della linea tratteggiata va persa, lo spam a sinistra passa."
+      },
+      "play": {
+        "title": "Un’e-mail sulla bilancia",
+        "hint": "Quali parole rendono insospettabile un’e-mail di spam? E che cosa cambia con un’altra casella?",
+        "words": "Parole nell’e-mail",
+        "mailbox": "Casella",
+        "mailbox_private": "privata",
+        "mailbox_bank": "in banca",
+        "learned": "Il filtro ha imparato da",
+        "learned_own": "questa casella",
+        "learned_other": "l’altra",
+        "limit": "Scartare se lo spam è più probabile del",
+        "lost_tile": "posta buona che va persa",
+        "missed_tile": "spam che passa",
+        "status": {
+          "nothing": "Nessuna parola nota: la bilancia è in equilibrio e l’e-mail arriva.",
+          "spam": "Secondo queste parole l’e-mail è spam con una probabilità del {{chance}} %. È più del limite del {{limit}} %, quindi viene scartata.",
+          "good": "Secondo queste parole l’e-mail è spam con una probabilità del {{chance}} %. Non è più del limite del {{limit}} %, quindi arriva."
+        }
+      },
+      "sweet": {
+        "answer": "Dalla mescolanza delle parole. Nessuna parola da sola tradisce lo spam con certezza, ma ognuna sposta un po’ le probabilità. Il filtro ha letto vecchi messaggi e contato quanto spesso una parola compare nello spam e nella posta buona. Poi moltiplica questi rapporti.",
+        "odds": "Nella prima e-mail della pagina «clicca», «adesso» e «conto» parlano per lo spam, «saluti» parla contro. Insieme fa circa 19 a 1 per lo spam, cioè il 95,0 %.",
+        "own": "Nella casella della banca le stesse quattro parole non sono spam: il 66,3 % non basta per il limite del 90 %. Lì «conto» compare in 65 e-mail buone su 100, in quella privata solo in 6. Perciò un filtro deve imparare dalla posta che smista. Se il filtro privato smista la posta della banca, in questo modello perde un’e-mail buona su 14, quello della banca solo una su 154.",
+        "limit": "Ogni filtro sbaglia, e il limite decide come. Nella casella privata con il 50 % va perso quasi il 20 % della posta buona, con il 99 % solo lo 0,09 %. In cambio passa allora il 67,4 % dello spam invece del 7,6 %. Perdere un’e-mail buona è di solito peggio che ricevere spam, perciò il limite è alto.",
+        "naive": "Il filtro si chiama ingenuo perché fa come se le parole non avessero nulla a che fare tra loro. Ma due parole che compaiono sempre insieme non dicono più di una sola. Se ognuna è dieci volte più frequente nello spam che nella posta buona, sarebbe giusto il 90,9 %. Il filtro le conta entrambe e arriva al 99,0 %. Spesso è dunque troppo sicuro di sé."
+      },
+      "model": {
+        "intro": "Prima il filtro impara. Qui ha letto 100 e-mail per tipo e contato in quante compare una parola.",
+        "share": "La quota delle e-mail con questa parola. L’1 e il 2 impediscono che una parola decida tutto da sola: «premio» non compariva in nessuna e-mail buona privata e in 40 di spam. Senza di loro ogni e-mail con quella parola sarebbe spam di sicuro, con loro la parola pesa 41 a 1.",
+        "sum": "Il peso di una parola è il logaritmo del suo rapporto. Così la moltiplicazione diventa una somma, come su una bilancia. Una parola ugualmente frequente nei due tipi non pesa nulla.",
+        "chance": "Dalla somma si ricava la probabilità di spam. A zero è del 50 %: in partenza il filtro suppone che ci sia tanto spam quanta posta buona.",
+        "history": "Filtri così esistevano già nel 1996. Paul Graham descrisse il suo nel 2002: conosceva circa 4000 e-mail per tipo, lasciava passare meno di 5 e-mail di spam su 1000 e non ne scartava nessuna buona. Questo valeva per la sua posta.",
+        "bayestest_link": "Quanto vale un allarme quando lo spam è raro lo mostra:",
+        "perceptron_link": "Anche un neurone artificiale può imparare dei pesi:"
+      },
+      "computed": {
+        "counts": "I conteggi sono inventati, in modo che possano adattarsi a una casella privata e a quella di una banca. Non è stata letta la posta di nessuno. Ciò che imposta resta nel Suo browser.",
+        "errors": "Quanto spesso il filtro sbaglia non è provato, ma contato. Con dieci parole ci sono 1024 e-mail diverse. Per ognuna la pagina calcola quanto spesso si presenta e se supera il limite. Qui ogni parola compare indipendentemente dalle altre. La posta vera non si attiene a questo, e i filtri veri conoscono molte più parole.",
+        "left_out": "È tralasciato che cosa significa l’assenza di una parola, quante volte compare in un’e-mail, chi la manda e dove portano i suoi link. Inoltre lo spam cambia: chi lo manda può mescolarvi parole innocue.",
+        "table": {
+          "word": "Parola",
+          "spam": "Spam",
+          "private": "Posta buona, privata",
+          "bank": "Posta buona, banca",
+          "caption": "In quante e-mail su 100 compariva la parola. Numeri inventati."
+        }
+      },
+      "symbols": {
+        "share": "quota delle e-mail con questa parola",
+        "n": "e-mail lette in cui compariva",
+        "N": "e-mail lette di questo tipo, qui 100",
+        "W": "somma dei pesi",
+        "pS": "quota delle e-mail di spam con la parola i",
+        "pG": "quota delle e-mail buone con la parola i",
+        "P": "probabilità che l’e-mail sia spam",
+        "e": "numero di Eulero, 2,718",
+        "i": "numero di una parola presente nell’e-mail"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spamfilter": {
+          "fifteen": {
+            "title": "Quindici parole danno il 90,27 %",
+            "setting": "Niente da impostare: sono le parole di Paul Graham, non quelle della pagina.",
+            "reads": "Tutte le probabilità moltiplicate, divise per lo stesso prodotto più quello dei loro contrari.",
+            "why": "Verifica la somma su una vera e-mail di spam. Vi si mescolano parole buone e cattive, e il risultato supera di poco il 90 %."
+          },
+          "two": {
+            "title": "Due parole sospette: 99,97 %",
+            "setting": "Niente da impostare: sono le parole di Paul Graham, non quelle della pagina.",
+            "reads": "La stessa formula con 0,97 e 0,99.",
+            "why": "Verifica come due forti indizi si rafforzano."
+          },
+          "unseen": {
+            "title": "Mai nella posta buona: 41 a 1",
+            "setting": "Solo «premio», casella privata.",
+            "reads": "40 e-mail di spam e nessuna buona, ciascuna aumentata di 1.",
+            "why": "Verifica quanto pesa una parola che non compariva in nessuna e-mail buona.",
+            "step": "La fonte dà la quota come (s + 1)/(n + 2). Con 100 e-mail per tipo il 102 si semplifica: 41/1 = 41."
+          },
+          "private": {
+            "title": "La prima e-mail, privata: 95,0 %",
+            "setting": "«clicca», «adesso», «conto» e «saluti», casella privata.",
+            "reads": "Quattro rapporti moltiplicati, poi convertiti in probabilità.",
+            "why": "Verifica l’intero calcolo sulla prima e-mail.",
+            "step": "A mano: 51/13 · 56/26 · 36/7 · 31/71 = 18,97, e 18,97/19,97 = 95,0 %."
+          },
+          "bank": {
+            "title": "La stessa e-mail in banca: 66,3 %",
+            "setting": "Le stesse quattro parole, casella in banca.",
+            "reads": "Lo stesso calcolo con i conteggi della banca.",
+            "why": "Verifica che altra posta dà altri pesi.",
+            "step": "A mano: 51/11 · 56/26 · 36/66 · 31/86 = 1,96, e 1,96/2,96 = 66,3 %."
+          },
+          "lost": {
+            "title": "Posta buona persa: 1,87 %",
+            "setting": "Casella privata, limite 90 %.",
+            "reads": "Tutte le e-mail il cui rapporto supera 9 a 1, con la loro frequenza nella posta buona.",
+            "why": "Verifica il conteggio di tutte le 1024 e-mail.",
+            "step": "La fonte moltiplica le quote delle parole. Qui lo si fa per tutte le 1024 e-mail con frazioni invece che con logaritmi arrotondati."
+          }
+        }
+      },
+      "symbols": {
+        "spamfilter_P": "probabilità che l’e-mail sia spam",
+        "spamfilter_p": "probabilità di spam di una singola parola",
+        "spamfilter_F": "quante volte più spesso la parola compare nello spam",
+        "spamfilter_pS": "quota delle e-mail di spam con la parola",
+        "spamfilter_pG": "quota delle e-mail buone con la parola",
+        "spamfilter_R": "spam rispetto a posta buona, come rapporto",
+        "spamfilter_nS": "e-mail di spam con la parola, su 100",
+        "spamfilter_nG": "e-mail buone con la parola, su 100",
+        "spamfilter_L": "quota della posta buona che va persa",
+        "spamfilter_W": "somma dei pesi di un’e-mail",
+        "spamfilter_q": "quota della parola; se manca, il resto fino a 1"
+      }
+    }
+  }
+}

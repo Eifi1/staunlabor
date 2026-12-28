@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "freereturn": {
+      "at": {
+        "apollo": "En abril de 1970, camino de la Luna, falló un tanque de oxígeno del Apolo 13. Ya no se podía alunizar. Pero la nave iba ya con rumbo de alunizaje, y desde ahí ningún camino lleva solo a casa. Cinco horas y media después, la tripulación encendió 34 segundos el motor del módulo lunar.",
+        "picture": "Aquí vuela usted ese camino. La imagen gira con la Luna, por eso la Tierra y la Luna están quietas en ella y la trayectoria parece un ocho. Al principio la nave no acierta en la Tierra. ¿Encuentra el empujón que la lleva a casa?"
+      },
+      "view_scene": "El camino de la nave desde la Tierra alrededor de la Luna y de vuelta; debajo, la Tierra y la Luna de cerca",
+      "view_chart": "Distancia a la que la nave llega a la Tierra, según el empujón",
+      "view_mirror": "El retorno libre con la línea de la Tierra a la Luna como espejo y, a trazos, el rumbo de alunizaje",
+      "scene": {
+        "earth": "Tierra",
+        "moon": "Luna",
+        "turn": "Rumbo de alunizaje",
+        "push": "Empujón",
+        "hour": "{{hour}} h tras la salida",
+        "moon_struck": "Luna: choque",
+        "moon_height": "Luna: a {{height}} km",
+        "earth_never": "Tierra: nunca",
+        "earth_height": "Tierra: a {{height}} km",
+        "earth_angle": "Tierra: ángulo {{angle}}°",
+        "out": "ida",
+        "back": "vuelta",
+        "caption": "Arriba, todo el camino, con la Tierra y la Luna dibujadas más grandes de lo que son. Abajo, los dos extremos de cerca, a escala. El reloj va más lento cerca de la Tierra y de la Luna."
+      },
+      "chart": {
+        "height": "Altura sobre la Tierra, 1000 km",
+        "push": "Empujón, m/s",
+        "caption": "A qué altura llega la nave a la Tierra. La línea vertical marca el empujón que la lleva a casa; el punto, el suyo. Por debajo de la línea a trazos apunta al suelo. Donde falta la curva, la nave choca con la Luna."
+      },
+      "play": {
+        "title": "Lleve la nave a casa",
+        "hint": "Deje volar la nave y ajuste el empujón. Unos pocos centímetros por segundo deciden.",
+        "home": "Rumbo a casa",
+        "course": "Rumbo",
+        "courses": {
+          "landing": "Alunizaje",
+          "free": "Retorno libre"
+        },
+        "push": "Empujón hacia delante",
+        "push_hint": "Por debajo de cero, el empujón frena.",
+        "push_at": "Hora del empujón",
+        "push_at_hint": "En el Apolo 13 fue a las 58,8 h del inicio del cálculo.",
+        "distance": "Distancia de la Luna",
+        "distance_hint": "De media 384 400 km; en el Apolo 13, unos 404 400 km.",
+        "aim": "Altura del retorno libre sobre la Luna",
+        "aim_hint": "De este camino se desvía el rumbo de alunizaje.",
+        "needed_tile": "Empujón necesario",
+        "needed_none": "ningún empujón en esta escala",
+        "window_tile": "Margen",
+        "flight_tile": "Tiempo de vuelo",
+        "alone_tile": "Sin Luna, de vuelta tras",
+        "launch_tile": "Velocidad de salida",
+        "status": {
+          "home": "En casa: tras {{hours}} h la nave llega al aire con {{angle}}°, dentro del margen seguro.",
+          "steep": "Demasiado empinado: tras {{hours}} h la nave llega al aire con {{angle}}°. Frenaría con demasiada fuerza.",
+          "shallow": "Demasiado plano: tras {{hours}} h la nave roza el aire con {{angle}}°. Quizá no la retenga.",
+          "miss": "Falla: tras {{hours}} h la nave pasa de largo a {{height}} km de altura sobre la Tierra.",
+          "moon": "Choque: tras {{hours}} h la nave se estrella contra la Luna."
+        }
+      },
+      "model": {
+        "intro": "Con el motor apagado solo la Tierra y la Luna tiran de la nave. La página calcula en una imagen que gira con las dos. En ella se añaden dos fuerzas aparentes, la centrífuga y la de Coriolis.",
+        "forces": "La aceleración de la nave: primero la fuerza de Coriolis y la centrífuga, luego la atracción de la Tierra y la de la Luna.",
+        "mirror_intro": "Estas ecuaciones tienen una simetría. Si se refleja un camino en la línea de la Tierra a la Luna y se invierte el tiempo, sale otro camino posible. En 1963, A. J. Schwaniger, de la NASA, basó en ello sus tablas de retornos libres.",
+        "mirror": "A cada camino le corresponde su reflejo, recorrido al revés.",
+        "air_intro": "Cerca de la Tierra casi solo cuenta su atracción. Del punto más bajo del camino se deduce con qué inclinación y a qué velocidad llega la nave al aire, a 122 km de altura.",
+        "air": "El momento angular y la energía se conservan: unen el punto más bajo con el borde del aire.",
+        "corridor": "En esta página es seguro un ángulo de 5,25° a 7,34°, el margen de un informe de la NASA sobre el Apolo 11. Más plano, la nave puede volver a salir del aire; más empinado, frena con más de doce veces la gravedad terrestre.",
+        "alone_intro": "Sin la Luna, la nave seguiría una elipse larga alrededor de la Tierra.",
+        "alone": "La velocidad de salida da el semieje mayor, y este, el período: aquí 386 h, es decir, 16 días en vez de 6,4.",
+        "real": "En este modelo la nave necesita 12,1 m/s; el Apolo 13 necesitó 11,5 m/s. No pueden coincidir del todo, pues el camino real no estaba en un plano. También cuenta la distancia de la Luna: a su distancia media, el modelo pediría 15,3 m/s.",
+        "to_lagrange": "En una imagen así, que gira con dos cuerpos, hay también sitios donde quedarse quieto:",
+        "to_moonlanding": "Para qué se construyó en realidad el motor del módulo lunar:"
+      },
+      "computed": {
+        "steps": "La trayectoria se construye paso a paso según Runge y Kutta. Los pasos son cortos cerca de la Tierra y de la Luna y largos entre ambas. La salida está a 6555 km del centro de la Tierra. A las 28 h, un pequeño empujón pone la nave en rumbo de alunizaje, que pasa a 117 km sobre la Luna.",
+        "newton": "El método de Newton halla el empujón necesario. Vuela el camino hasta el final, mide cuánto se aparta la llegada de 6,5° y corrige el empujón.",
+        "left_out": "Se omiten el Sol, el achatamiento de la Tierra y la elipse de la órbita lunar. Todo está en un plano y cada empujón actúa en un instante, en la dirección del vuelo. El Apolo 13 encendió el motor otra vez detrás de la Luna y así llegó unas nueve horas antes."
+      },
+      "sweet": {
+        "mirror": "El truco es un espejo. Quien cruza en ángulo recto, detrás de la Luna, la línea que viene de la Tierra, vuelve por el reflejo del camino de ida hasta la Tierra. Para dar con el aire y no pasar justo por encima, el retorno libre la cruza torcido menos de 0,1°. El rumbo de alunizaje la cruza torcido solo 3°, y ya pasa a 14 500 km de la Tierra.",
+        "caption": "El retorno libre, reflejado en la línea de la Tierra a la Luna. A trazos, el rumbo de alunizaje.",
+        "early": "Basta un empujón pequeño porque quedan días para que haga efecto. Cuanto más se espera, más cuesta: en este modelo, 5 m/s a las 28 h, 12 m/s a las 58,8 h y 47 m/s a las 76 h, justo antes de la Luna. El empujón a las 58,8 h debe acertar dentro de 7 cm/s.",
+        "moon": "La Luna no retiene la nave, solo la desvía. Sin ella también volvería, pero solo al cabo de 16 días."
+      },
+      "symbols": {
+        "place": "posición de la nave desde el centro común, la Luna a la derecha",
+        "omega": "velocidad angular con que giran la Tierra y la Luna",
+        "mu": "constante de gravitación por masa, de la Tierra y la Luna",
+        "mu_earth": "constante de gravitación por la masa de la Tierra",
+        "bodies": "posiciones de la Tierra y la Luna en la línea",
+        "r": "distancia de la nave a la Tierra y a la Luna",
+        "t": "tiempo, contado desde el cruce de la línea",
+        "gamma": "ángulo con que la nave llega al aire, respecto a la horizontal",
+        "air": "distancia al centro de la Tierra y velocidad en el borde del aire",
+        "lowest": "distancia al centro de la Tierra y velocidad en el punto más bajo",
+        "a": "semieje mayor de la elipse",
+        "start": "distancia al centro de la Tierra y velocidad en la salida",
+        "T": "período en la elipse",
+        "push": "empujón, antes y después de una corrección",
+        "off": "cuánto se aparta la llegada del objetivo, como momento angular por masa"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "freereturn_flight": "tiempo de vuelo desde la Tierra hasta la Tierra",
+        "freereturn_start_speed": "velocidad al inicio del cálculo",
+        "freereturn_burnt_speed": "velocidad del Apolo 13 al final del encendido hacia la Luna",
+        "freereturn_burnt_far": "distancia al centro de la Tierra al final del encendido",
+        "freereturn_start_far": "distancia al centro de la Tierra al inicio del cálculo, 6555 km",
+        "freereturn_mu": "constante de gravitación por la masa de la Tierra",
+        "freereturn_push": "empujón que lleva la nave a casa",
+        "freereturn_air_speed": "velocidad en el borde del aire, a 122 km de altura",
+        "freereturn_half": "semieje mayor de la elipse",
+        "freereturn_alone": "período sin la Luna"
+      },
+      "cases": {
+        "freereturn": {
+          "transit": {
+            "title": "Retorno libre: unas 139 h",
+            "setting": "Retorno libre a 200 km sobre la Luna, Luna a 384 400 km.",
+            "reads": "Schwaniger: si el camino pasa a pocos cientos de kilómetros de la Luna, el vuelo dura entre 138 y 140 horas.",
+            "why": "Comprueba todo el camino con el cálculo que dio a conocer el retorno libre. Se admite el margen de la fuente."
+          },
+          "start_speed": {
+            "title": "Velocidad de salida: 10,97 km/s",
+            "setting": "Rumbo de alunizaje sin otro empujón, Luna a 404 400 km.",
+            "reads": "Tabla de la NASA: al final del encendido hacia la Luna, el Apolo 13 iba a 182,445 millas náuticas de altura y a 35 538,4 ft/s.",
+            "why": "Comprueba si la nave parte con el impulso correcto. La página da 10,96 km/s.",
+            "step": "Al final del encendido, el Apolo 13 ya estaba más alto que el inicio del cálculo. Con la conservación de la energía se lleva su velocidad a 6555 km del centro de la Tierra."
+          },
+          "rescue": {
+            "title": "El empujón a casa: 11,5 m/s",
+            "setting": "Rumbo de alunizaje sin otro empujón, Luna a 404 400 km.",
+            "reads": "Informe de la NASA: 61 horas y 29 minutos después del despegue, el motor del módulo lunar devolvió la nave al retorno libre con 38 ft/s. La tabla indica 37,8 ft/s.",
+            "why": "Comprueba el corazón de la página. El modelo pide 12,05 m/s, un 5 % más. Se admite un 6 %, pues el empujón real también sacó el camino del plano. Lo cerca que quedan depende de la distancia de la Luna."
+          },
+          "coast_home": {
+            "title": "De vuelta a las 149 h",
+            "setting": "Rumbo de alunizaje, empujón de 12,05 m/s a las 58,8 h.",
+            "reads": "Informe de la NASA: solo con este empujón, la nave habría caído en el océano Índico a las 152 horas. Ese tiempo cuenta desde el despegue; el encendido hacia la Luna acabó a las 2 h 41 min 47 s.",
+            "why": "Comprueba todo el camino de vuelta. El modelo tarda 154,5 h, un 3 % más: pasa más alto sobre la Luna, cuya órbita es en él un círculo. Se admite un 5 %."
+          },
+          "air_speed": {
+            "title": "En el borde del aire: 11,04 km/s",
+            "setting": "Rumbo de alunizaje, empujón de 12,05 m/s a las 58,8 h.",
+            "reads": "Tabla de la NASA: la cápsula entró en el aire a 400 000 pies de altura con 36 210,6 ft/s.",
+            "why": "Comprueba el final del camino. La página da 11,01 km/s. Se admite medio por ciento, pues el Apolo 13 había acelerado otra vez detrás de la Luna."
+          },
+          "no_moon": {
+            "title": "A mano: 16 días sin la Luna",
+            "setting": "Rumbo de alunizaje sin otro empujón, Luna a 404 400 km.",
+            "reads": "Dos fórmulas: v² = GM (2/r − 1/a) para la elipse y T = 2π √(a³/GM) para su período.",
+            "why": "Comprueba el tiempo sin la Luna: 386,1 h. Eso tardaría la nave, con el mismo impulso, si no hubiera Luna.",
+            "step": "De la velocidad de salida de la página, a 6555 km del centro de la Tierra, sale el semieje de 269 200 km, y de él el período."
+          }
+        }
+      }
+    }
+  }
+}

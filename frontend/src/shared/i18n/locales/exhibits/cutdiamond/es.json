@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cutdiamond": {
+      "at": {
+        "stone": "Un brillante visto de lado y cortado por la mitad: arriba una tabla plana, a cada lado una cara inclinada y, debajo, dos más empinadas que se juntan en una punta. Una lámpara lejana lo ilumina desde arriba.",
+        "page": "Cambie el ángulo de las caras inferiores y vea adónde va la luz. Balancee la lámpara. Cambie después el diamante por vidrio."
+      },
+      "view_stone": "Una piedra tallada en sección; los rayos de luz entran por arriba, rebotan en las caras y salen en colores",
+      "view_curve": "Gráfico: la parte de la luz que sale por arriba según el ángulo de las caras inferiores; en el diamante es alta entre 33 y 43 grados y después cae con fuerza",
+      "curve": {
+        "up": "Sale por arriba, en % de la luz",
+        "axis": "Ángulo de las caras inferiores en grados",
+        "tolkowsky": "Tolkowsky"
+      },
+      "stones": {
+        "diamond": "Diamante",
+        "zirconia": "Circonita",
+        "glass": "Vidrio crown"
+      },
+      "play": {
+        "title": "Tallar la piedra",
+        "hint": "Ponga las caras inferiores primero planas y luego empinadas. Busque la zona en la que menos luz se escapa por abajo.",
+        "pavilion": "Ángulo de las caras inferiores",
+        "pavilion_hint": "Medido desde la horizontal. Marca en 40,75°: la elección de Marcel Tolkowsky en 1919.",
+        "lamp": "Lámpara respecto a la vertical",
+        "lamp_hint": "0° es justo desde arriba. Un signo menos indica que la lámpara está a la izquierda.",
+        "stone": "La piedra es de",
+        "caption": "En gris, la luz blanca; la línea gruesa es el rayo marcado. Los números dicen con qué inclinación llega a una cara las dos primeras veces; 0° sería de frente. Fuera, tres líneas representan el rojo, el amarillo y el violeta: cuanto más pálidas, menos luz. Se dibujan 13 de los rayos calculados.",
+        "curve_caption": "Aquí cuentan juntas todas las lámparas hasta 20° de la vertical, esté donde esté la suya. El punto es su ángulo. Los picos se deben a que la sección solo tiene cinco caras.",
+        "tiles": {
+          "critical": "Todo rebota a partir de",
+          "first": "Primer impacto",
+          "second": "Segundo impacto",
+          "out": "El rayo sale a",
+          "spread": "Separación entre rojo y violeta",
+          "height": "Altura de la piedra, respecto a su anchura"
+        },
+        "status": {
+          "front": "Por arriba sale el {{front}} % de la luz, por abajo se pierde el {{bottom}} % y la superficie devuelve enseguida el {{gloss}} %. Donde más luz pierde de una vez el rayo marcado es arriba: el {{share}} % en el impacto {{hit}}.",
+          "bottom": "Por arriba sale el {{front}} % de la luz, por abajo se pierde el {{bottom}} % y la superficie devuelve enseguida el {{gloss}} %. Donde más luz pierde de una vez el rayo marcado es abajo: el {{share}} % en el impacto {{hit}}."
+        }
+      },
+      "model": {
+        "limit": "Al pasar de la piedra al aire, la luz se aparta de la perpendicular a la cara. Si llega demasiado inclinada, ya no queda ningún ángulo con el que pueda salir. Entonces rebota toda. Lo mismo retiene la luz en un chorro de agua:",
+        "critical": "A partir de este ángulo con la perpendicular a la cara, toda la luz se queda dentro. Cuanto más desvía la luz un material, menor es: 24,4° en el diamante, 27,7° en la circonita, 41,1° en el vidrio crown.",
+        "twice": "Tomemos luz que llega justo desde arriba. Atraviesa recta la tabla y da en una de las caras inferiores, y después casi siempre en la opuesta:",
+        "angles": "Con 40,75° son 40,75° y 57,75°, ambos muy por encima de 24,4°: el diamante no deja salir nada. Más allá de 51,9° el segundo ángulo baja de 24,4° y la luz se escapa por ahí.",
+        "back": "Tras dos impactos la luz vuelve hacia arriba. Si pasa por la tabla, se desvía al salir:",
+        "leaves": "Vale entre 38,9° y 45°; con caras inferiores algo más planas, también la tabla devuelve la luz. Con 40,75° llega a 17° y sale a 45°. Esa era la salida que buscaba Tolkowsky: la consideraba el mejor equilibrio entre mucha luz y mucho color.",
+        "fire": "El diamante desvía la luz violeta más que la roja. Por eso los colores salen de la piedra en direcciones algo distintas. Es su «fuego». Con luz justo desde arriba y 40,75°, el rojo y el violeta del rayo marcado se separan 1,05°; en la circonita, incluso 1,30°. Cómo separa el vidrio los colores:"
+      },
+      "computed": {
+        "section": "Se calcula la sección que dibujó Tolkowsky en 1919: la tabla mide el 53 % de la anchura de la piedra, las caras superiores tienen una inclinación de 34,5°, no hay borde y la punta es afilada.",
+        "follow": "Sobre cada cara superior iluminada caen 40 rayos paralelos. Cada uno se sigue de cara en cara hasta que queda como mucho una diezmilésima parte, y no más de 60 impactos. Cuánta luz devuelve una cara depende de cómo oscila la luz:",
+        "fresnel": "Son las partes devueltas de la luz que oscila en perpendicular al plano del dibujo y de la que oscila en él. El resto sale. Al entrar vale lo mismo con 1/n en lugar de n: de frente a la tabla, el diamante devuelve enseguida el 17 % y el vidrio crown el 4 %.",
+        "colours": "Cada rayo dibujado se calcula para tres colores: rojo a 686,7 nm, amarillo a 589,3 nm y violeta a 430,8 nm.",
+        "cauchy": "B se elige de modo que el rojo y el violeta difieran en el valor conocido: 0,044 en el diamante, 0,060 en la circonita, 0,019 en el vidrio crown.",
+        "curve": "Para la curva hay once lámparas igual de brillantes, de 20° a la izquierda a 20° a la derecha, una cada 4°. Esta elección es un supuesto.",
+        "left_out": "Un brillante de verdad tiene 57 o 58 caras, y la luz se sale del plano de la sección. Tampoco se calculan el borde de la piedra, la luz de lado o desde abajo, la que absorbe la piedra, la suciedad y la grasa en las caras inferiores ni la cabeza de quien mira, que tapa luz."
+      },
+      "sweet": {
+        "answer": "¿Qué hace destellar al diamante? La luz que entra por arriba rebota abajo y vuelve a salir por arriba, separada en sus colores. Funciona porque el diamante devuelve toda la luz ya a partir de 24,4° y porque las caras inferiores tienen la inclinación adecuada. Cuando se mueve la piedra o la lámpara, la luz toma otros caminos y los destellos saltan.",
+        "window": "Con lámparas cerca de la vertical, en este modelo sale por arriba de media el 71 % a 40,75°. A 30° es el 50 %, a 50° todavía el 43 %, a 55° solo el 22 %. Demasiado plano, a 30°: la luz que entra con 15° de inclinación da en la primera cara a 23,9° y sale en su mayor parte. Demasiado empinado, a 52°: la luz de arriba supera la primera cara, pero da en la segunda a 24,0°.",
+        "glass": "El vidrio solo retiene la luz a partir de 41,1°. Con la misma talla sale por arriba de media solo el 45 %. Iluminado justo desde arriba aún aguanta: 67 % frente al 75 % del diamante. Con la lámpara inclinada 20° son 25 % frente a 64 %.",
+        "real": "En la realidad el límite es menos nítido. Si llega la misma luz de todas las direcciones de arriba, el modelo da 45 % a 40,75° y 34 % a 50°. Y no hay un único ángulo mejor: unas caras inferiores algo empinadas se compensan a veces con otras superiores más planas.",
+        "link_hard": "Por qué el mismo carbono es una vez duro y claro y otra blando y gris:"
+      },
+      "symbols": {
+        "critical": "ángulo a partir del cual rebota toda la luz",
+        "n": "índice de refracción de la piedra",
+        "first": "ángulo en el primer impacto, con la perpendicular a la cara",
+        "second": "ángulo en el segundo impacto, con la perpendicular a la cara",
+        "alpha": "ángulo de las caras inferiores",
+        "out": "ángulo fuera, con la perpendicular a la cara",
+        "Rs": "parte devuelta, oscilación perpendicular al plano del dibujo",
+        "Rp": "parte devuelta, oscilación en el plano del dibujo",
+        "theta": "ángulo en la piedra, con la perpendicular a la cara",
+        "nl": "índice de refracción con la longitud de onda λ",
+        "nD": "índice de refracción para la luz amarilla",
+        "B": "cuánto depende el índice del color",
+        "lambda": "longitud de onda de la luz",
+        "lambdaD": "longitud de onda de la luz amarilla, 589,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cutdiamond": {
+          "critical": {
+            "title": "Todo rebota a partir de 24° 26′",
+            "setting": "Diamante, 40,75°, lámpara justo encima.",
+            "reads": "El ángulo a partir del cual rebota toda la luz.",
+            "why": "Comprueba el índice de refracción y el ángulo límite. Tolkowsky redondeó al minuto de arco."
+          },
+          "height": {
+            "title": "Altura de la piedra: 59,3 % de la anchura",
+            "setting": "Diamante, 40,75°, lámpara justo encima.",
+            "reads": "La altura de la piedra.",
+            "why": "Comprueba la forma de la sección. El valor de Tolkowsky es la suma de dos partes redondeadas."
+          },
+          "second": {
+            "title": "El segundo impacto: 57,75°",
+            "setting": "Diamante, 40,75°, lámpara justo encima.",
+            "reads": "El ángulo en el segundo impacto.",
+            "why": "Comprueba el rebote en la primera cara. Tolkowsky mide el ángulo con la cara, 32,25°; la página, lo que falta hasta el ángulo recto."
+          },
+          "leaving": {
+            "title": "Salida a 45°",
+            "setting": "Diamante, 40,75°, lámpara justo encima.",
+            "reads": "El ángulo al que sale el rayo.",
+            "why": "Comprueba todo el camino hasta fuera. Tolkowsky redondeó a 17° el ángulo dentro de la piedra."
+          },
+          "leak": {
+            "title": "Aquí empieza la fuga: lámpara a 42,75°",
+            "setting": "Diamante, 40,75°, lámpara 42,75° a la derecha.",
+            "reads": "El ángulo en el primer impacto; es igual a aquel a partir del cual rebota toda la luz.",
+            "why": "Comprueba la refracción al entrar. Con la lámpara aún más inclinada, la luz ya se escapa por la primera cara."
+          },
+          "spread": {
+            "title": "Rojo y violeta: separados 1,05°",
+            "setting": "Diamante, 40,75°, lámpara justo encima.",
+            "reads": "Cuánto se separan el rojo y el violeta.",
+            "why": "Comprueba los colores desde el índice de refracción hasta la salida.",
+            "step": "Los dos colores llegan a la tabla a 17°. El violeta, con índice 2,451, sale a 45,8°; el rojo, con 2,407, a 44,7°. Sin redondear, los separan 1,05°."
+          }
+        }
+      },
+      "symbols": {
+        "cutdiamond_critical": "ángulo a partir del cual rebota toda la luz",
+        "cutdiamond_n": "índice de refracción de la piedra",
+        "cutdiamond_alpha": "ángulo de las caras inferiores",
+        "cutdiamond_out": "ángulo fuera, con la perpendicular a la cara",
+        "cutdiamond_first": "ángulo en el primer impacto, con la perpendicular a la cara",
+        "cutdiamond_second": "ángulo en el segundo impacto, con la perpendicular a la cara",
+        "cutdiamond_h": "altura de la piedra, en partes de su anchura",
+        "cutdiamond_t": "anchura de la tabla, en partes de la de la piedra, 0,53",
+        "cutdiamond_beta": "ángulo de las caras superiores inclinadas, 34,5",
+        "cutdiamond_phi": "ángulo de la lámpara con la vertical",
+        "cutdiamond_delta": "ángulo entre rojo y violeta",
+        "cutdiamond_nv": "índice de refracción para el violeta, 2,451",
+        "cutdiamond_nr": "índice de refracción para el rojo, 2,407"
+      }
+    }
+  }
+}

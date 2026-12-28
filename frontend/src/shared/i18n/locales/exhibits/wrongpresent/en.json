@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "wrongpresent": {
+      "at": {
+        "hat": "Twelve guests want to give one another presents. Each writes their name on a slip, all the slips go into a hat, and everyone draws one: the person named on it gets a present from them. It goes wrong if somebody draws themselves. Then the draw has failed, and everyone starts again.",
+        "try": "Invite more guests, and guess first: will the draw then work more often or less often? After that, draw a hundred times."
+      },
+      "view_draw": "The guests with the slips they have drawn; whoever drew their own name is highlighted",
+      "view_chart": "Chart: how likely it is that so many guests draw their own name",
+      "view_guests": "Chart: the chance that nobody draws their own name, for two to twelve guests",
+      "chart": {
+        "axis": "So many guests draw their own name",
+        "chance": "calculated chance",
+        "played": "your draws",
+        "caption": "On the far left are the draws that work: nobody draws their own name. The diamonds appear as soon as you draw again."
+      },
+      "guests": {
+        "axis": "number of guests",
+        "caption": "The chance that nobody draws their own name. It swings to and fro and has almost settled by six guests. The axis starts at 30%, not at zero."
+      },
+      "play": {
+        "title": "One draw",
+        "hint": "Let the guests draw one after another, draw anew, or draw a hundred times at once.",
+        "caption_numbers": "Each circle is a guest with a number, and below it is the slip that guest drew. Framed: guest and slip have the same number.",
+        "caption_dots": "Each dot is a guest. Grey: has not drawn yet. Large and outlined: has drawn their own name.",
+        "guests": "Guests",
+        "guests_hint": "From 2 to 10,000, with as many slips as guests. Another number clears the draws counted so far.",
+        "again": "Draw again",
+        "series": "{{rounds}} draws",
+        "tally": "Draws that worked: {{worked}} of {{made}}. Own names per draw, on average: {{average}}.",
+        "nobody_tile": "Chance that nobody draws themselves",
+        "each_tile": "One guest’s chance of drawing themselves",
+        "average_tile": "Own names per draw, on average",
+        "draws_tile": "Draws until one works, on average",
+        "status": {
+          "running": "{{drawn}} of {{guests}} guests have drawn. Own names so far: {{own}}.",
+          "nobody": "It worked: of {{guests}} guests, nobody has drawn their own name.",
+          "one": "It failed: of {{guests}} guests, one has drawn their own name, no. {{who}}.",
+          "several": "It failed: of {{guests}} guests, {{own}} have drawn their own names."
+        }
+      },
+      "model": {
+        "intro": "The calculation assumes well-mixed slips: every possible way of handing out the names is equally likely. The guests draw until the hat is empty, and nobody puts a slip back.",
+        "sum": "The chance of a draw that works, step by step. From 100% take away every guest’s chance of drawing themselves: together, another 100%. That takes away draws with two own names twice, so 50% comes back. For three own names that is again too much: 16.7% goes, then 4.2% is added, and so on. Each further guest adds a step, but the steps soon become tiny.",
+        "limit": "This is the value the chance approaches. Between ten guests and ten thousand it changes by less than one hundred-thousandth of a percentage point.",
+        "law": "This is how likely it is that exactly k guests draw their own name when there are many guests. It is the law that rare events follow when one happens on average: the Poisson distribution.",
+        "until": "This is how many draws it takes on average until nobody draws themselves. After ten tries there is a 99% chance that at least one has worked.",
+        "circle": "It can be done without repeating: lay the shuffled slips in a circle, and everyone gives to the next in the circle. That way nobody ever gets themselves. In return, not every way of giving can occur: for instance, never two people giving to each other (unless there are only two guests).",
+        "history": "The question is old. Pierre Rémond de Montmort raised it in 1708 in a book on games of chance and solved it in 1713, at about the same time as Nicolaus Bernoulli. It is often told with hats handed back at random by a cloakroom.",
+        "more": "The same number 1/e, another game of luck for many, and the same distribution in a year of accidents:"
+      },
+      "computed": {
+        "draw": "For each draw the browser shuffles the slips with a random generator and compares guest by guest. The diamonds in the chart are such draws. The bars and the tiles, by contrast, come from a calculation over all possible ways of handing out the names.",
+        "exact": "The exact chance of k own names: k guests get themselves, and among the other n − k nobody does. With many guests the first 26 terms of the sum are enough; the later ones no longer change the number in the computer.",
+        "left_out": "Left out is what happens at real parties: somebody who draws themselves puts the slip straight back and draws again, couples are not to give to each other, slips stick together. All that changes the chances."
+      },
+      "sweet": {
+        "balance": "With ten thousand guests somebody is bound to be hit, one would think: so many could draw themselves! But with every guest there is also one more slip in the hat. With ten guests each has a chance of 1/10 of drawing themselves, with ten thousand only 1/10,000.",
+        "average": "More guests times a smaller chance: the two cancel exactly. Averaged over many draws, one guest always draws themselves, however many take part.",
+        "spread": "One on average does not mean one every time. With twelve guests, 36.8% of the draws hit nobody, another 36.8% exactly one, and the remaining 26.4% several. These shares, too, stay almost the same when more guests come.",
+        "answer": "So how likely is it that nobody draws their own name? It happens in 36.8% of the draws, a good third, and from six guests on that holds for any number. Only in very small groups does it vary: with two guests it is 50%, with three 33.3%."
+      },
+      "symbols": {
+        "p0": "chance that nobody draws their own name",
+        "n": "number of guests and of slips",
+        "e": "Euler’s number, 2.718",
+        "W": "number of draws up to the first that works, on average",
+        "A": "number of guests who draw themselves, on average",
+        "i": "number of the step, counted from zero",
+        "pk": "chance that exactly k guests draw their own name",
+        "k": "number of guests who draw their own name"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wrongpresent_p0": "chance that nobody draws their own name",
+        "wrongpresent_n": "number of guests and of slips",
+        "wrongpresent_e": "Euler’s number, 2.718",
+        "wrongpresent_W": "number of draws up to the first that works, on average",
+        "wrongpresent_A": "number of guests who draw themselves, on average",
+        "wrongpresent_D": "number of ways in which nobody has their own name",
+        "wrongpresent_p2": "chance that exactly two draw their own name",
+        "wrongpresent_D2": "number of ways in which exactly two have their own name"
+      },
+      "cases": {
+        "wrongpresent": {
+          "four": {
+            "title": "Four guests, counted by hand",
+            "setting": "4 guests.",
+            "reads": "Wikipedia, “Derangement”: of 24 ways, 9 leave nobody with their own, which is 37.50%.",
+            "why": "Checks the chance on a group small enough to be written out in full on a sheet of paper."
+          },
+          "ten": {
+            "title": "Ten guests",
+            "setting": "10 guests.",
+            "reads": "Wikipedia, “Derangement”: 1,334,961 ways that work, out of 10! = 3,628,800 in all. That is 36.79%.",
+            "why": "Checks the smaller of the title’s two numbers against a published table."
+          },
+          "two": {
+            "title": "Seven presents, two in the right place",
+            "setting": "7 guests.",
+            "reads": "Wikipedia, “Rencontres numbers”: 924 ways, out of 7! = 5040. That is 18.33%, the bar at 2.",
+            "why": "Checks another bar of the chart than the first."
+          },
+          "crowd": {
+            "title": "Ten thousand guests",
+            "setting": "10,000 guests.",
+            "reads": "Wikipedia, “Rencontres numbers”: with very many, the chance approaches 1/e, which is 36.79%.",
+            "why": "Checks that it is no harder with ten thousand guests than with ten."
+          },
+          "average": {
+            "title": "One on average",
+            "setting": "100 guests.",
+            "reads": "Wikipedia, “Rencontres numbers”: on average exactly 1 stays in its own place, however many there are.",
+            "why": "Checks whether the bars together give this average. The page works it out from the chances, not from the shortcut n · 1/n."
+          },
+          "until": {
+            "title": "Draws until one works",
+            "setting": "4 guests.",
+            "reads": "From Wikipedia, “Derangement” and “Geometric distribution”: 24/9 draws on average, which is 2.67.",
+            "why": "Checks how much patience a small group needs.",
+            "step": "A draw among four guests works with a chance of 9/24. The draws know nothing of one another, so on average it takes one divided by that chance: 24/9."
+          }
+        }
+      }
+    }
+  }
+}

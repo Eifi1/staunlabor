@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "firewalk": {
+      "at": {
+        "beds": "Két felület egyformán forró, 500 °C-os: balra izzó faszén, jobbra egy tömör rozsdamentes acéltömb. Mindkettő fölött egy csupasz láb. A két láb egyszerre lép le, és fél másodpercig marad ott, legfeljebb ennyi ideig tart egy fürge lépés.",
+        "page": "Az oldal ezt az egy lépést lassítva mutatja, és felnagyítja azt a néhány millimétert, amelyen a dolog múlik. Mindez számítás.",
+        "burns": "A parázson is megégetik az emberek a lábukat, néha súlyosan. Az oldal azt magyarázza el, miért volna a forró fém még rosszabb. Nem útmutató, és nem állítja, hogy a parázs veszélytelen."
+      },
+      "view_beds": "Két láb, az egyik parázson, a másik ugyanolyan forró tömbön; mindkettő alatt a bőr és az alap metszete a hőmérsékletük színeiben",
+      "view_profile": "Diagram: a hőmérséklet az érintkezési felület két oldalán, a parázsnál és a tömbnél",
+      "view_heat": "Diagram: a bőrbe jutott hő a lépés alatt; a tömb görbéje sokkal meredekebben emelkedik, mint a parázsé",
+      "play": {
+        "title": "Egy lépés lassítva",
+        "hint": "Indítsa el a lassítást, és figyelje a lábak alatti metszeteket. Utána válasszon másik tömböt vagy másik hőmérsékletet.",
+        "caption": "Felül a lábak lelépnek. Alattuk az érintkezés helye erősen nagyítva: a fehér vonal fölött a bőr, alatta a forró alap. A színek hőmérsékletek. Ami mozog, az a hő: behatol a bőrbe, az alap pedig a vonaltól kezdve lehűl.",
+        "profile_caption": "Hőmérséklet °C-ban az érintkezési felület (függőleges vonal) két oldalán. Minél meredekebben esik egy görbe ettől balra, annál rosszabbul pótolja az alap a hőt.",
+        "block": "Tömb a parázs mellett",
+        "embers": "Parázs",
+        "time": "A lelépés óta eltelt idő",
+        "step_s": "A lépés hossza",
+        "step_s_hint": "David Willey fizikus szerint egy fürge lépés fél másodpercig vagy rövidebb ideig tart.",
+        "bed_c": "A két alap hőmérséklete",
+        "bed_c_hint": "Legfeljebb 600 °C: az alumínium 660 °C-on megolvad.",
+        "wood_kg_m3": "A fa sűrűsége a tűz előtt",
+        "wood_kg_m3_hint": "A 450 kg/m³ a mi feltevésünk. Nehezebb fából sűrűbb parázs lesz.",
+        "blocks": {
+          "steel": "Acél",
+          "granite": "Gránit",
+          "aluminium": "Alumínium"
+        },
+        "status": {
+          "start": "Mindkét alap {{bed}} °C-os, és még egyik láb sem ér hozzájuk. Mennyi hőt ad a bőrnek egy lépés alatt az egyik és a másik?",
+          "now": "Eltelt idő: {{ms}} ms. Parázs: {{ember}} J/cm². {{block}}: {{other}} J/cm². Az arány {{times}}."
+        },
+        "tiles": {
+          "below": "{{name}}: bőr 0,1 mm mélyen",
+          "drawn": "{{name}}: a hő innen jön",
+          "same_s": "{{name}}: ennyi idő a parázs hőjéhez",
+          "same_c": "{{name}}: azonos hatás ennyinél"
+        }
+      },
+      "scene": {
+        "skin": "Bőr",
+        "surface": "A bőr felszíne",
+        "axis_depth": "Mélység mm-ben: balra az alap, jobbra a bőr",
+        "axis_time": "A lelépés óta eltelt idő ms-ban"
+      },
+      "model": {
+        "intro": "Ahol két test összeér, azonnal kialakul egy hőmérséklet a kettőjüké között. Ahhoz a testhez van közelebb, amelyik a felszínén könnyebben vesz fel vagy pótol hőt. Hogy mennyire könnyen, azt a hőbehatolási tényezője, e mondja meg.",
+        "effusivity": "A hőbehatolási tényező a hővezetési tényező, a sűrűség és a hőkapacitás szorzatának négyzetgyöke.",
+        "poor": "A parázs 163-szor rosszabbul vezeti a hőt, mint az acél, az elszenesedett fa pedig tele van pórusokkal, ezért 53-szor kisebb a sűrűsége. Hogy egy kilogramm parázsban több hő fér el, mint egy kilogramm acélban, ezt nem egyenlíti ki. W·s½/(m²·K) egységben a parázsé 127, a bőré 1000, az acélé 7630.",
+        "touching": "Az érintkezési felület hőmérséklete a kettő átlaga, a hőbehatolási tényezőkkel súlyozva. Addig marad ugyanaz, amíg mindkét test elég vastag.",
+        "numbers": "32 °C-os bőrnél és 500 °C-os alapoknál ez 85 °C a parázson és 446 °C az acélon. A bőr lehűti a parázs felszínét. Az acél viszont majdnem a saját hőmérsékletére hevíti a bőrt.",
+        "heat": "A t időig a bőrbe jutott hő az idő négyzetgyökével nő: négyszer annyi idő alatt kétszer annyi.",
+        "share": "Fél másodperc alatt ez a parázson négyzetcentiméterenként 4,2 J, az acélon 33,0 J, vagyis 7,9-szer annyi. Ha a két alap egyformán forró, ez az arány a modellben sem a hőmérsékletüktől, sem az időtől nem függ. A gránit 6,2-szer, az alumínium 8,5-szer annyi hőt ad, mint a parázs.",
+        "depth": "A parázs csak a legkülső milliméteréből ad hőt; ami mélyebben van, ennyi idő alatt alig ér oda. Az acélban a hő 2,7 mm mélyről jön, az alumíniumban 13 mm-ről."
+      },
+      "computed": {
+        "intro": "A bőrt és az alapot olyan vastagnak vesszük, hogy egy lépés a túlsó oldalukon semmit sem változtat. Ekkor a hővezetési egyenletnek zárt megoldása van, és az oldal csak az időt és az anyagot helyettesíti be.",
+        "profile": "A bőr hőmérséklete x mélységben. Az alapban ugyanez érvényes a saját hőmérsékletével és a saját α értékével.",
+        "reach": "Nagyjából ilyen mélyre jutott a változás a t időig.",
+        "ember": "Parázságyra mért értékeket nem találtunk. A helyén 500 °C-os elszenesedett fa áll, ahogyan az Eurocode 5 a tűzben lévő fára megadja: 0,090 W/(m·K), 1200 J/(kg·K) és a száraz fa sűrűségének 33 %-a. Hogy a fa 450 kg/m³ sűrűségű, a mi feltevésünk. 300 kg/m³ mellett a bőr felszíne 76 °C-os lesz, és az acél 9,4-szer annyi hőt ad, mint a parázs; 900 kg/m³ mellett 103 °C-os, és 5,8-szer annyit. Az anyagjellemzők minden hőmérsékleten ugyanazok maradnak. Azokkal, amelyeket ugyanez a táblázat 600 °C-ra ad, az 500 °C-os parázson 85 helyett 102 °C lenne.",
+        "others": "Az acél, a gránit és az alumínium értékei a Thermtest anyagadatbázisából valók, a bőréi Lasance egyik táblázatából (Electronics Cooling, 2007). A bőr kezdetben 32 °C-os.",
+        "left_out": "Nem számoljuk a parázson lévő hamut és a széndarabok közti hézagokat, amelyek miatt a talpnak csak egy része fekszik fel; a talp vastag szarurétegét, a verejtéket és a vért; azt, hogy a parázs tovább ég és a bőrre tapadhat; sem a korábbi lépéseket. A sugárzás is hiányzik. Ahol a bőr csak szemben van egy 500 °C-os fekete felülettel, ott fél másodperc négyzetcentiméterenként 1,0 J hőt hozna, nagyjából a negyedét annak, amit az érintkezés. Hogy valaki megég-e, azt az oldal nem számolja ki.",
+        "tested": "Az oldal tesztjei a parázson töltött első 50 ms-ot másodszor is kiszámolják, századmilliméteres rétegekben, és egy százalékon belül ugyanannyi hőt kapnak. David Willey, a Pittsburghi Egyetem johnstowni karáról, azt írja, hogy a bőr csak körülbelül négyszer jobban vezet, mint a durva faszén; itt ez 4,4-szeres."
+      },
+      "sweet": {
+        "answer": "A parázs forró, de a felszínén kevés hő áll készen, és lassan pótolja. Ezért a modellben csak nyolcadannyi hőt ad a bőrnek, mint amennyit az ugyanolyan forró acél ugyanannyi idő alatt. Másképp: az acél már 8 ms alatt annyit ad le, mint a parázs az egész fél másodperc alatt. És egy mindössze 92 °C-os acél ugyanúgy melegítené a bőrt, mint az 500 °C-os parázs.",
+        "caption": "Hő J-ban a bőr minden négyzetcentiméterén az Ön lépése alatt. A pontozott vonal az, amit a parázs az egész lépés alatt ad. A pont mutatja, mikor adott ugyanennyit a tömb.",
+        "burns": "Ez nem ártalmatlan. A modellben a parázson a bőr fél másodperc után egy tizedmilliméter mélyen 74 °C-os. Az amerikai National Bureau of Standards egyik jelentése (1981) szerint a károsodás 44 °C-on kezdődik. Hogy mennyire súlyos, attól függ, mennyivel és mennyi ideig van a bőr e fölött; pontosan 44 °C-on órákig tart. A tajvani Keelungban egy szertartáson tizenkét ember égette meg a talpát. Nyolcuknak legalább másodfokú égése volt a testfelület több mint egy százalékán.",
+        "london": "Mások jobban megúszták. 1935-ben és 1937-ben a Londoni Egyetem egyik tanácsa tűzönjárásokat vizsgáltatott, az 1935-öst körülbelül 430 °C-os tölgyfaparázson. Willey szerint a járók közül hárman sértetlenek maradtak, a többieknek legfeljebb kis hólyagjaik lettek. A tanács az izzó fa rossz hővezetésével és a rövid érintkezéssel magyarázta ezt, nem hittel vagy természetfeletti erőkkel. Hogy enyhébben végződött, mint a modellben, összefér azzal, amit a modell elhagy: a hamuval, a hézagokkal és a szaruréteggel.",
+        "link_contact": "Ugyanez a számítás szobahőmérsékleten megmagyarázza, miért érezzük hidegnek a fémet:",
+        "link_sauna": "Hogy a forró levegő milyen kevés hőt ad a bőrnek, itt látható:"
+      },
+      "symbols": {
+        "e": "hőbehatolási tényező (effuzivitás)",
+        "k": "hővezetési tényező",
+        "rho": "sűrűség",
+        "c": "fajlagos hőkapacitás",
+        "Tm": "hőmérséklet az érintkezési felületen",
+        "T1": "az alap hőmérséklete",
+        "T2": "a bőr hőmérséklete a lépés előtt",
+        "e1": "az alap hőbehatolási tényezője",
+        "e2": "a bőr hőbehatolási tényezője",
+        "Q": "a bőrbe jutott hő felületegységenként",
+        "t": "a lelépés óta eltelt idő",
+        "T": "hőmérséklet x mélységben",
+        "erfc": "komplementer hibafüggvény: a felszíni 1-ről a mélyben 0-ra csökken",
+        "x": "mélység a felszín alatt",
+        "alpha": "hőmérséklet-vezetési tényező",
+        "delta": "a mélység, ameddig a változás eljutott"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firewalk": {
+          "conducts": {
+            "title": "Bőr és faszén",
+            "setting": "Az oldal bőre és 500 °C-os elszenesedett fa.",
+            "reads": "A bőr vagy a hús csak körülbelül négyszer jobban vezeti a hőt, mint a durva faszén.",
+            "why": "A parázs legfontosabb jellemzőjét egy olyan forráson ellenőrzi, amelynek nincs köze a táblázathoz: 0,40 osztva 0,090-nel 4,4. A forrás „körülbelül”-t ír, ezért 12 % eltérés megengedett."
+          },
+          "touching": {
+            "title": "A bőr a parázson",
+            "setting": "450 kg/m³ sűrűségű fa 500 °C-os parazsa, 32 °C-os bőr.",
+            "reads": "Két vastag, egymáshoz érő test a hőmérsékleteik átlagánál találkozik, a hőbehatolási tényezőkkel súlyozva.",
+            "why": "A bal oldali metszet alatti számot ellenőrzi: 84,6 °C. Súlyok nélkül 266 °C volna."
+          },
+          "drawn": {
+            "title": "A legkülső milliméter",
+            "setting": "Ugyanaz a parázs 0,5 s után.",
+            "reads": "A behatolási mélység körülbelül 2√(α·t).",
+            "why": "Azt ellenőrzi, milyen mélyről veszi a parázs a hőjét: 1,005 mm. Csak azért kezelheti a számítás végtelen vastagnak a széndarabot, mert ez sokkal kevesebb a vastagságánál."
+          },
+          "heat": {
+            "title": "Egy lépés hője",
+            "setting": "32 °C-os bőr 0,5 s-ig 500 °C-os parázson.",
+            "reads": "Ha egy vastag test felszínét állandó hőmérsékleten tartják, a t₁ időig átlagosan (2/√π)·k·(T₀ − Tᵢ)/√(α·t₁) hőáram folyik bele.",
+            "why": "A bőrbe jutott hőt ellenőrzi: 41 974 J/m², vagyis 4,2 J/cm². Az oldal a parázs felől számolja, a forrás itt a bőr felől; a kettőnek egyeznie kell.",
+            "step": "Az érintkezés Tₘ-en tartja a bőr felszínét. T₀ = Tₘ behelyettesítésével és az idővel szorozva az átlagos hőáramból Q = 2·e₂·(Tₘ − T₂)·√(t/π) lesz."
+          },
+          "below": {
+            "title": "Egy tizedmilliméter mélyen",
+            "setting": "Ugyanaz a bőr 0,5 s után, 0,1 mm-rel a felszín alatt.",
+            "reads": "Állandó felszíni hőmérsékletű vastag testben T = Tᵢ + (T₀ − Tᵢ)·erfc(x/(2√(α·t))).",
+            "why": "A bőr belső hőmérsékletét ellenőrzi, 74,2 °C, és vele a rajzok színeit és vonalait.",
+            "step": "T₀ az érintkezési felület hőmérséklete a súlyozott képletből, Tᵢ a bőr 32 °C-a."
+          },
+          "steel": {
+            "title": "Acél és parázs",
+            "setting": "Mindkettő 500 °C-os, 0,5 s-ig.",
+            "reads": "A bőrbe jutó hő azzal nő, amennyivel az érintkezési hőmérséklet a bőré fölött van.",
+            "why": "Az oldal válaszát ellenőrzi: 7,87-szer annyi hő. Csak a hővezetési tényezőket összevetve 163 jönne ki.",
+            "step": "Ha az érintkezési hőmérsékletet Q-ba helyettesítjük, az idő és a hőmérsékletek kiesnek. A három hőbehatolási tényező egy aránya marad."
+          }
+        }
+      },
+      "symbols": {
+        "firewalk_k1": "a parázs hővezetési tényezője",
+        "firewalk_k2": "a bőr hővezetési tényezője",
+        "firewalk_Tm": "hőmérséklet az érintkezési felületen",
+        "firewalk_T1": "az alap hőmérséklete",
+        "firewalk_T2": "a bőr hőmérséklete a lépés előtt",
+        "firewalk_e1": "az alap hőbehatolási tényezője",
+        "firewalk_e2": "a bőr hőbehatolási tényezője",
+        "firewalk_delta": "a mélység, ameddig a változás eljutott",
+        "firewalk_alpha": "hőmérséklet-vezetési tényező",
+        "firewalk_t": "a lelépés óta eltelt idő",
+        "firewalk_Q": "a bőrbe jutott hő felületegységenként",
+        "firewalk_T": "hőmérséklet x mélységben",
+        "firewalk_erfc": "komplementer hibafüggvény: a felszíni 1-ről a mélyben 0-ra csökken",
+        "firewalk_x": "mélység a felszín alatt",
+        "firewalk_alpha2": "a bőr hőmérséklet-vezetési tényezője",
+        "firewalk_QS": "az acéltól kapott hő",
+        "firewalk_QG": "a parázstól kapott hő",
+        "firewalk_eS": "az acél hőbehatolási tényezője",
+        "firewalk_eG": "a parázs hőbehatolási tényezője"
+      }
+    }
+  }
+}

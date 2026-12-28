@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lightmill": {
+      "at": {
+        "bulb": "Une ampoule de verre dont on a retiré presque tout l’air. À l’intérieur, une petite roue repose sur une pointe : quatre ailettes, chacune noire d’un côté et miroir de l’autre. Quand la lumière entre, elle tourne, et les faces noires reculent.",
+        "page": "À côté de l’ampoule, le dessin montre une seule ailette vue par la tranche, avec les deux forces qui la poussent. En dessous, vous voyez sa face noire de front. Laissez entrer l’air ou pompez-le, et observez quand la roue tourne."
+      },
+      "view_scene": "Une ampoule de verre avec une roue à quatre ailettes ; à côté, une ailette vue par la tranche, que le gaz pousse du côté noir et la lumière du côté du miroir",
+      "view_chart": "Graphique : la poussée du gaz croît avec la pression, est la plus forte à quelques pascals, puis diminue ; celle de la lumière est la même à toute pression",
+      "view_rim": "Trois ailettes noires : à 100 Pa le gaz ne pousse que sur un bord mince, à 3 Pa sur un bord large, à 0,1 Pa sur toute la face",
+      "scene": {
+        "gas": "Gaz : {{n}} nN",
+        "light": "Lumière : {{n}} nN",
+        "rim": "Il pousse ici :",
+        "rpm": "tours/min"
+      },
+      "chart": {
+        "gas": "poussée du gaz sur une ailette, en nN",
+        "light": "poussée de la lumière, en sens inverse",
+        "needed": "ce que retient le pivot",
+        "axis": "pression dans l’ampoule en Pa"
+      },
+      "rim": {
+        "caption": "En couleur : où le gaz pousse à peu près, et avec quelle force, en plein soleil. À 100 Pa le bord n’a que 0,09 mm de large ; il est dessiné plus épais ici."
+      },
+      "play": {
+        "title": "Videz l’ampoule",
+        "hint": "Changez la pression et voyez avec combien d’air la roue tourne. Mettez ensuite le frottement à 0 et pompez le plus possible.",
+        "pressure": "Pression dans l’ampoule",
+        "pressure_hint": "L’air du dehors a environ 100 000 Pa.",
+        "light": "Lumière",
+        "light_hint": "1000 W/m², c’est le plein soleil. Ici il vient également de tous les côtés.",
+        "gap": "Noir plus chaud que le miroir, en plein soleil",
+        "gap_hint": "On a mesuré de 0,1 à 0,5 K. Mieux l’ailette isole, plus l’écart est grand.",
+        "vane": "Diamètre d’une ailette",
+        "vane_hint": "Les 15 mm sont notre choix. Des plaquettes d’environ 1 cm² sont courantes ; rondes, elles feraient 11 mm.",
+        "friction": "Frottement du pivot",
+        "friction_hint": "1 nN·m est supposé. À 0, la roue tourne sans aucun frottement.",
+        "to_end": "Vitesse finale",
+        "caption": "La flèche du gaz vise la face noire, celle de la lumière le miroir. Une force dix fois plus grande n’allonge la flèche que d’un morceau. Les points représentent le gaz, ils ne sont pas comptés. La roue n’est jamais dessinée à plus de 45 tours par minute, mais le nombre est juste.",
+        "chart_caption": "Le point est votre moulin. Les faces noires fuient là où le gaz pousse plus fort que la lumière et le pivot réunis. Là où la lumière pousse plus fort que le gaz et le pivot réunis, la roue tourne dans l’autre sens. Chaque trait vaut dix fois le précédent.",
+        "tiles": {
+          "gas": "Poussée du gaz",
+          "light": "Poussée de la lumière",
+          "end": "Vitesse à la fin",
+          "settle": "Temps pour en atteindre deux tiers",
+          "path": "Trajet entre deux chocs",
+          "best": "Pression où le gaz pousse le plus"
+        },
+        "status": {
+          "flees": "Le gaz pousse {{times}} fois plus que la lumière. Les faces noires fuient, à la fin à {{rpm}} tours par minute.",
+          "light_wins": "Ici la lumière pousse plus que le reste de gaz. Les faces noires vont devant, à la fin à {{rpm}} tours par minute.",
+          "dark": "Dans le noir, aucune face ne chauffe plus que l’autre, et la roue finit par s’arrêter.",
+          "too_thin": "La roue finit par s’arrêter : il y a trop peu de gaz pour vaincre le frottement.",
+          "too_dense": "La roue finit par s’arrêter : dans un gaz aussi dense, seul le bord des ailettes est poussé, et cela ne suffit pas contre le frottement.",
+          "too_weak": "La roue finit par s’arrêter, et aucune autre pression n’y change rien. Il faut plus de lumière, des ailettes plus chaudes ou plus grandes, ou moins de frottement."
+        }
+      },
+      "model": {
+        "intro": "La lumière pousse vraiment. Mais elle pousse le miroir plus fort que la face noire, car elle rebondit sur le miroir et reste prise dans le noir. Si la lumière entraînait le moulin, les faces noires devraient aller devant :",
+        "light": "Sur le miroir, la lumière appuie deux fois plus ; il reste une fois I/c. En plein soleil, cela fait 3,3 μPa, et 0,59 nN sur une ailette de 15 mm. Ce ne peut pas être plus : ici le noir avale tout et le miroir renvoie tout.",
+        "link_lightsail": "Là où la lumière sert bien de moteur :",
+        "warm": "Qu’est-ce qui pousse, alors ? Le noir absorbe la lumière et devient un peu plus chaud que le miroir. Les molécules qui le touchent repartent plus vite et lui donnent un recul plus fort. Mais cela ne suffit pas : devant la face chaude, le gaz est moins dense et moins de molécules la frappent. Dans un gaz dense, les deux se compensent au milieu de l’ailette.",
+        "rim": "Au bord, le compte n’y est pas. Des molécules des deux côtés s’y rencontrent, et le gaz se glisse autour de la tranche, du côté froid vers le côté chaud. Sur une bande à peu près aussi large que le trajet d’une molécule entre deux chocs, il reste une pression sur la face noire.",
+        "gas": "Voilà avec quelle force le gaz pousse une ailette, du côté chaud vers le côté froid. Le nombre f croît quand l’air se raréfie, de presque rien à 1,57. À 3 Pa et 0,5 K, cela fait 62 nN, environ cent fois la poussée de la lumière.",
+        "between": "C’est pourquoi il y a une meilleure pression. Dans un gaz dense, seul le bord est poussé ; dans un gaz raréfié, toute la face l’est, mais il ne reste presque plus de molécules. Dans le modèle, la poussée est la plus forte vers 3 Pa, environ 34 000 fois moins qu’au dehors. La roue est la plus rapide dès 1,5 Pa, car un air plus rare freine aussi moins. Au-dessous de 0,2 Pa et au-dessus d’environ 200 Pa, elle est immobile ; ces limites dépendent du frottement que nous avons supposé.",
+        "history": "William Crookes construisit le moulin en 1873 et crut que la lumière l’entraînait. En 1876, Arthur Schuster observa sur l’ampoule une force en sens contraire. Le moteur devait donc se trouver dans l’ampoule. En 1901, Piotr Lebedev montra que les ailettes restent immobiles dans un très bon vide. La même année, des appareils plus fins mesurèrent aussi la pression de la lumière."
+      },
+      "computed": {
+        "source": "Des chercheurs de l’université de Kyoto ont calculé en 2025 et 2026 avec quelle force un gaz pousse et freine un disque mince et rond, de l’air dense jusqu’au presque vide. Le modèle prend leurs tables pour chacune des quatre ailettes. Tout dépend d’un nombre, qui dit à quel point l’air est rare pour l’ailette :",
+        "thin": "κ est grand quand les molécules volent loin avant de se heurter. À 3 Pa, cela fait 2,2 mm.",
+        "end": "La roue accélère jusqu’à ce que l’air la freine autant que le gaz la pousse, une fois retirés la lumière et le pivot. Le nombre h est la résistance de l’air, tirée des mêmes tables. Écrite ainsi, la formule vaut quand les faces noires fuient. À 3 Pa, elle donne 14 tours par minute.",
+        "settles": "La vitesse s’approche de sa fin de plus en plus lentement. Après le temps τ, il en manque encore un bon tiers ; à 3 Pa, c’est au bout de 31 s.",
+        "assumed": "Trois choses sont supposées : l’écart de température croît en proportion de la lumière ; le pivot freine autant à toute vitesse ; et une ailette pèse autant qu’une feuille de mica de 0,1 mm.",
+        "real": "Une mesure de 1876 ne concorde qu’en partie : à 200 tours par minute, environ 2 μN agissaient sur les quatre ailettes. Avec 0,5 K, le modèle ne dépasse 21 tours à aucune pression, même sans frottement. Avec 5 K, il en fait environ 200 à 1 Pa, pour 1,8 μN. Force et vitesse vont donc ensemble, mais seulement si ces ailettes ont chauffé bien plus que celles qu’on a mesurées plus tard.",
+        "left_out": "Ne sont pas calculés : l’épaisseur des ailettes, la paroi de verre toute proche, l’air qu’une ailette envoie à la suivante, les ailettes carrées et la lumière venant d’un seul côté. Le calcul de Kyoto n’a qu’un nombre pour la viscosité de l’air et sa conduction de la chaleur. Nous avons pris la viscosité ; avec la conduction, toutes les pressions seraient environ 1,4 fois plus élevées. Et si l’on refroidit vite un moulin, il tourne un moment à rebours, car les faces noires sont alors les plus froides. La page ne le montre pas."
+      },
+      "sweet": {
+        "trick": "L’astuce, c’est l’ampoule presque vide. Trop d’air, et seul un bord très mince est poussé. Trop peu, et il ne reste presque personne pour pousser. Entre les deux, un demi-degré d’écart suffit à faire tourner la roue :",
+        "light_wins": "Et la lumière ? Mettez le frottement à 0 et pompez jusqu’à 0,001 Pa. Au-dessous de 0,008 Pa, la lumière pousse dans le modèle plus fort que le gaz, et la roue tourne dans l’autre sens. Mais elle démarre à peine : à 0,001 Pa, il lui faut huit heures pour atteindre deux tiers de sa vitesse finale. Avec le frottement supposé, elle resterait immobile, car il retient 21 fois ce que pousse la lumière.",
+        "link_gasspeeds": "À quelle vitesse vont les molécules qui poussent :"
+      },
+      "symbols": {
+        "FL": "poussée de la lumière sur une ailette, vers la face noire",
+        "I": "lumière sur chaque face, au plus 1000",
+        "c": "vitesse de la lumière, 299 792 458",
+        "A": "surface d’une ailette",
+        "FG": "poussée du gaz sur une ailette, à l’opposé de la face noire",
+        "p": "pression dans l’ampoule",
+        "L": "rayon d’une ailette, 0,0075",
+        "dT": "ce que la face noire a de plus chaud",
+        "T": "température du gaz, 293,15",
+        "f": "nombre de la table, selon κ",
+        "kappa": "à quel point l’air est rare pour l’ailette",
+        "mu": "viscosité de l’air, 0,0000182",
+        "v": "mesure de la vitesse des molécules, 410",
+        "Rs": "constante de l’air, 287",
+        "ne": "vitesse à la fin",
+        "a": "bras de l’axe au milieu d’une ailette, 0,02",
+        "FB": "ce que le pivot retient par ailette",
+        "h": "résistance de l’air, d’après les tables",
+        "M": "couple de frottement du pivot",
+        "n": "vitesse de la roue",
+        "t": "temps",
+        "n0": "vitesse au début",
+        "tau": "temps après lequel il manque un bon tiers"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightmill": {
+          "light": {
+            "title": "Poussée de la lumière sur une ailette : 0,59 nN",
+            "setting": "Plein soleil de tous les côtés, ailettes de 15 mm.",
+            "reads": "La poussée de la lumière.",
+            "why": "Vérifie ce que la lumière peut pousser au plus, et dans quel sens.",
+            "step": "La lumière appuie sur le miroir avec 2 I/c, sur le noir avec I/c. Il reste I/c : 1000 W/m² divisés par la vitesse de la lumière, fois 1,77 cm²."
+          },
+          "push": {
+            "title": "Poussée du gaz à κ = 1 : 45,4 nN",
+            "setting": "0,996 Pa, plein soleil, 0,5 K.",
+            "reads": "La poussée du gaz.",
+            "why": "Vérifie la force sur une ligne de la table de Kyoto, où f = 0,95034."
+          },
+          "thin": {
+            "title": "Presque pas d’air : 0,075 nN",
+            "setting": "0,001 Pa, plein soleil, 0,5 K.",
+            "reads": "La poussée du gaz.",
+            "why": "Vérifie le cas limite où les molécules ne se heurtent pas entre elles. f y vaut exactement π/2, et toute la face est poussée. À 0,001 Pa, il en manque encore un demi-millième."
+          },
+          "speed": {
+            "title": "Vitesse finale sans frottement : 18,8 tours/min",
+            "setting": "1,99 Pa, plein soleil, 0,5 K, frottement 0.",
+            "reads": "La vitesse à la fin.",
+            "why": "Vérifie la résistance de l’air sur un second article : le modèle la prend dans la table des vitesses de 2026, la valeur attendue vient de la table des forces de 2025.",
+            "step": "À κ = 0,5, le gaz pousse avec 58,6 nN et la lumière avec 0,59 nN en sens contraire. La résistance h = 5,3814 l’équilibre à 3,9 cm/s, et sur un bras de 2 cm cela fait 18,8 tours par minute."
+          },
+          "dense": {
+            "title": "Démarrage dans un gaz dense : 23,4 s",
+            "setting": "300 Pa, ailettes de 15 mm.",
+            "reads": "Le temps pour atteindre deux tiers de la vitesse finale.",
+            "why": "Vérifie le cas limite de l’air dense, qui freine un disque avec 16 μ L U, d’après Stokes. Le modèle prolonge la table, qui à son extrémité est encore 1,2 % au-dessous."
+          },
+          "best": {
+            "title": "Où le gaz pousse le plus : ℓ/2L ≈ 0,1",
+            "setting": "3,26 Pa, ailettes de 15 mm.",
+            "reads": "Le trajet entre deux chocs, divisé par le diamètre de l’ailette.",
+            "why": "Vérifie le modèle sur des plaques mesurées dans l’argon et l’hélium. Il donne 0,14. Le sommet est plat : à 0,1, le gaz pousse encore à 98 %. C’est pourquoi 40 % d’écart sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "lightmill_FG": "poussée du gaz sur une ailette, à l’opposé de la face noire",
+        "lightmill_FL": "poussée de la lumière sur une ailette, vers la face noire",
+        "lightmill_p": "pression dans l’ampoule",
+        "lightmill_L": "rayon d’une ailette, 0,0075",
+        "lightmill_dT": "ce que la face noire a de plus chaud",
+        "lightmill_T": "température du gaz, 293,15",
+        "lightmill_a": "bras de l’axe au milieu d’une ailette, 0,02",
+        "lightmill_mu": "viscosité de l’air, 0,0000182",
+        "lightmill_I": "lumière sur chaque face, au plus 1000",
+        "lightmill_c": "vitesse de la lumière, 299 792 458",
+        "lightmill_f": "nombre de la table, selon κ",
+        "lightmill_n": "vitesse de la roue",
+        "lightmill_h": "résistance de l’air, d’après les tables",
+        "lightmill_v": "mesure de la vitesse des molécules, 410",
+        "lightmill_tau": "temps après lequel il manque un bon tiers",
+        "lightmill_sigma": "masse d’une ailette par surface, 0,28",
+        "lightmill_l": "trajet d’une molécule entre deux chocs"
+      }
+    }
+  }
+}

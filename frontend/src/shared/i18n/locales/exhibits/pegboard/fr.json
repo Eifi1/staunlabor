@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "pegboard": {
+      "at": {
+        "board": "Sur une planche, 9 fois 9 clous forment un quadrillage. Un élastique est tendu autour de quelques-uns. Quelle aire entoure-t-il ? L’unité est le carré entre quatre clous voisins.",
+        "you": "Ici, vous tirez l’élastique de clou en clou et vous comptez : combien de clous à l’intérieur, combien sur l’élastique ? Vous pouvez ensuite découper l’aire en petits triangles, ou donner à chaque clou son morceau de disque. Les deux images montrent pourquoi il suffit de compter."
+      },
+      "views": {
+        "nails": "Planche à clous : un élastique autour de quelques clous, ceux de l’intérieur pleins, ceux de l’élastique en anneaux",
+        "halves": "Planche à clous : l’aire dans l’élastique, découpée en triangles qui n’ont de clous qu’à leurs sommets",
+        "turns": "Planche à clous : autour de chaque clou intérieur un disque entier, à chaque clou de l’élastique seulement le morceau situé dans l’aire"
+      },
+      "play": {
+        "title": "Tendre l’élastique",
+        "hint": "Faites glisser un sommet numéroté vers un autre clou, ou tirez un nouveau sommet du milieu de l’élastique ; un élastique n’en accepte pas plus de 20. Un sommet que vous mettez en ligne droite disparaît quand vous le lâchez.",
+        "shapes": "Commencer par cette forme",
+        "shape": {
+          "fish": "Poisson",
+          "star": "Étoile",
+          "splinter": "Écharde",
+          "frame": "Cadre",
+          "round": "Forme ronde"
+        },
+        "look": "Dessiné dans l’aire",
+        "looks": {
+          "nails": "Clous",
+          "halves": "Triangles",
+          "turns": "Morceaux de disque"
+        },
+        "corner": "Sommet numéro",
+        "corner_hint": "Vous déplacez ce sommet avec les deux curseurs ci-dessous. L’élastique ne doit pas se toucher lui-même, et un trou doit rester dans l’élastique extérieur : là où ce ne serait pas le cas, le sommet ne bouge pas.",
+        "column": "Sa colonne, depuis la gauche",
+        "row": "Sa ligne, depuis le bas",
+        "again": "Tirer une forme au sort",
+        "caption": {
+          "nails": "Pleins : les clous à l’intérieur. Anneaux : les clous sur l’élastique, même ceux devant lesquels il ne fait que passer. Cercles avec un numéro : ses sommets, qui comptent aussi comme clous de l’élastique.",
+          "halves": "Chaque triangle n’a de clous qu’à ses sommets, aucun à l’intérieur et aucun sur ses côtés. Aussi différents qu’ils paraissent, chacun a l’aire d’un demi-carré.",
+          "turns": "Un disque entier vaut un carré entier, un demi-disque un demi-carré. Tous les morceaux ensemble donnent l’aire."
+        },
+        "circle": "En tirets : le cercle de rayon 4. Il entoure 50,3 carrés, l’élastique autour de tous les clous qu’il contient seulement 42.",
+        "status": {
+          "nails": "À l’intérieur {{inside}}, sur l’élastique {{band}} : {{inside}} + {{half}} − 1 = {{area}} carrés.",
+          "hole": "À l’intérieur {{inside}}, sur les deux élastiques {{band}} : {{inside}} + {{half}} − 1 + 1 = {{area}} carrés. Le trou rend le un.",
+          "halves": "Nombre de petits triangles : {{triangles}}. Chacun fait un demi-carré, ensemble cela donne {{area}}.",
+          "turns": "Disques entiers : {{inside}}. Avec les morceaux aux {{band}} clous de l’élastique, cela fait {{area}} disques, autant que de carrés."
+        },
+        "tiles": {
+          "inside": "Clous à l’intérieur",
+          "on_band": "Clous sur l’élastique",
+          "counted": "Aire, comptée",
+          "measured": "Aire, calculée avec les sommets"
+        }
+      },
+      "model": {
+        "intro": "L’élastique est ici un polygone dont les sommets sont sur des clous et qui ne se touche nulle part. Il n’en faut pas plus, sa forme est libre. On mesure en carrés entre quatre clous.",
+        "rule": "La règle : comptez les clous à l’intérieur, ajoutez la moitié des clous sur l’élastique et retirez 1.",
+        "fish": "Le poisson du début a 23 clous à l’intérieur et 14 sur l’élastique. Cela donne 23 + 7 − 1 = 29 carrés.",
+        "cut": "Le découpage montre pourquoi. On relie des clous par des lignes droites qui ne se croisent pas, jusqu’à ce qu’aucune n’ait plus de place. Il reste des triangles qui n’ont de clous qu’à leurs sommets.",
+        "half": "Chacun de ces triangles a exactement l’aire d’un demi-carré. L’aire est donc la moitié du nombre de triangles.",
+        "why": "Cela vaut aussi pour l’écharde, longue de 10,6 espacements de clous. Un tel triangle, assemblé à sa copie tournée de 180°, forme un parallélogramme. Avec lui, on peut paver tout le quadrillage sans trou, un par clou. Or il y a aussi un carré par clou : parallélogramme et carré ont la même aire, et le triangle en est la moitié.",
+        "link_voronoi": "Une autre façon de donner à chaque point son morceau de terrain se trouve dans",
+        "hole": "Avec un trou, la règle change. Le trou est un second élastique à l’intérieur du premier, et les clous des deux élastiques comptent comme bord.",
+        "holes": "Chaque trou ajoute un. Avec un trou, les deux uns s’annulent donc.",
+        "frame": "Le cadre a 12 clous dans l’aire et 32 sur les deux élastiques : 12 + 16 − 1 + 1 = 28. Pour vérifier : le grand carré mesure 36, le trou 8.",
+        "pick": "Georg Pick a décrit la règle en 1899. Les planches à clous et à élastiques, appelées géoplans, ont été introduites dans l’enseignement par Caleb Gattegno dans les années 1950."
+      },
+      "computed": {
+        "count": "La page passe en revue les 81 clous : le clou est-il sur l’élastique ? Sinon, est-il à l’intérieur ? Pour le savoir, elle compte combien de fois une ligne partant du clou vers la droite croise l’élastique. Si le nombre est impair, le clou est à l’intérieur.",
+        "shoelace": "Pour contrôler, elle calcule l’aire une seconde fois sans compter un seul clou, avec les seules colonnes et lignes des sommets. Cette formule vaut aussi pour des sommets qui ne sont pas sur des clous. S’il y a un trou, on retire son aire.",
+        "both": "Les deux chemins mènent toujours au même nombre. Les deux dernières valeurs près de la planche le montrent, quoi que vous fassiez de l’élastique.",
+        "lines": "Pour les triangles, la page prend d’abord les lignes les plus courtes. Dans un autre ordre, le découpage serait différent, mais il y aurait autant de triangles.",
+        "band": "L’élastique est ici une ligne qui passe par le milieu des clous. Un vrai est épais et passe à l’extérieur de clous épais, il entoure donc un peu plus. Et la règle demande des sommets sur des clous : pour un cercle, compter ne donne qu’une estimation. Dans le cercle de rayon 4 autour d’un clou, il y a 49 clous, ceux de son bord compris ; son aire est 50,3.",
+        "solid": "Pour les solides dans l’espace, une telle règle n’existe pas. John Reeve l’a montré en 1957 avec des solides à quatre faces qui n’ont de points du quadrillage qu’à leurs quatre sommets et qui deviennent pourtant aussi grands qu’on veut.",
+        "link_needle": "Comment compter rapproche même du nombre π se voit dans"
+      },
+      "sweet": {
+        "turn": "Que vaut un clou ? Imaginez-vous debout dessus, faisant un tour sur vous-même. À l’intérieur, vous voyez de l’aire tout autour : c’est un tour entier. Sur un côté droit de l’élastique, c’est un demi-tour, à un sommet l’angle de ce sommet.",
+        "sum": "En additionnant tous les angles et en divisant par 360°, on obtient l’aire.",
+        "triangle": "La raison en est les petits triangles : les trois angles d’un triangle font 180°, un demi-tour, et le triangle a l’aire d’un demi-carré. Un demi-tour et un demi-carré vont ensemble dans chaque triangle, donc aussi dans toute l’aire.",
+        "band": "On voit maintenant d’où vient le 1. Si chaque clou de l’élastique valait un demi-tour, on trouverait la moitié de leur nombre. Mais l’élastique doit faire un tour complet, et pour cela il manque à ses sommets, ensemble, exactement un tour entier.",
+        "hole": "Autour d’un trou, c’est l’inverse : ses sommets voient plus d’aire qu’un demi-tour, ensemble exactement un tour entier de trop. C’est pourquoi chaque trou ajoute un.",
+        "caption": "Le poisson avec ses morceaux de disque : 23 disques entiers, et aux 14 clous de l’élastique six en tout."
+      },
+      "symbols": {
+        "A": "aire, en carrés entre quatre clous",
+        "i": "nombre de clous à l’intérieur",
+        "b": "nombre de clous sur l’élastique ; avec un trou, sur les deux élastiques",
+        "T": "nombre de petits triangles",
+        "h": "nombre de trous",
+        "xk": "colonne et ligne du sommet numéro k ; après le dernier revient le premier",
+        "p": "un clou à l’intérieur ou sur l’élastique",
+        "alpha": "angle sous lequel le clou p voit l’aire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pegboard": {
+          "fish": {
+            "title": "Le poisson : 29 carrés",
+            "setting": "Poisson, avec les clous dessinés.",
+            "reads": "L’aire : 23 clous à l’intérieur, 14 sur l’élastique.",
+            "why": "Vérifie la règle par l’aire calculée avec les sommets, qui ne compte aucun clou."
+          },
+          "splinter": {
+            "title": "L’écharde : un demi-carré",
+            "setting": "Écharde, avec les triangles dessinés.",
+            "reads": "L’aire d’un triangle qui n’a de clous qu’à ses sommets.",
+            "why": "Vérifie qu’un tel triangle fait un demi-carré même s’il est long et mince."
+          },
+          "star": {
+            "title": "L’étoile : 32 triangles",
+            "setting": "Étoile, avec les triangles dessinés.",
+            "reads": "Le nombre de petits triangles pour une aire de 16 carrés : le carré du milieu en a 4, chacune des quatre pointes 3.",
+            "why": "Vérifie le découpage : aucun triangle ne manque et aucun n’est en double."
+          },
+          "frame": {
+            "title": "Le cadre : 28 carrés malgré le trou",
+            "setting": "Cadre, avec les clous dessinés.",
+            "reads": "L’aire entre les deux élastiques : 12 clous à l’intérieur, 32 sur les élastiques, un trou.",
+            "why": "Vérifie la règle avec un trou par l’aire calculée avec les sommets des deux élastiques."
+          },
+          "round": {
+            "title": "La forme ronde : 42 disques",
+            "setting": "Forme ronde, avec les morceaux de disque dessinés.",
+            "reads": "Tous les morceaux ensemble : 37 disques entiers et les angles à douze sommets.",
+            "why": "Vérifie les angles dessinés : ensemble, ils doivent donner l’aire.",
+            "step": "Les angles d’un polygone à n sommets font ensemble (n − 2) · 180°. Cela fait (n − 2)/2 tours, cinq pour douze sommets. 37 + 5 = 42."
+          },
+          "hole": {
+            "title": "Le cadre en morceaux de disque : 28 disques",
+            "setting": "Cadre, avec les morceaux de disque dessinés.",
+            "reads": "Tous les morceaux ensemble : 12 disques entiers, 24 clous sur l’élastique extérieur et 8 au trou.",
+            "why": "Vérifie que le trou ajoute juste ce qui manque à l’élastique extérieur.",
+            "step": "Sur l’élastique extérieur, les angles font 24/2 − 1 = 11 tours. Au trou, c’est l’autre côté de l’élastique qui compte : au lieu de 8/2 − 1, on a 8 − (8/2 − 1) = 8/2 + 1 = 5. Ensemble 12 + 11 + 5 = 28."
+          }
+        }
+      },
+      "symbols": {
+        "pegboard_A": "aire, en carrés entre quatre clous",
+        "pegboard_i": "nombre de clous à l’intérieur",
+        "pegboard_b": "nombre de clous sur l’élastique ; avec un trou, sur les deux élastiques",
+        "pegboard_h": "nombre de trous",
+        "pegboard_T": "nombre de petits triangles",
+        "pegboard_n": "nombre de sommets ; il y en a un à chaque clou de l’élastique",
+        "pegboard_b1": "nombre de clous sur l’élastique extérieur",
+        "pegboard_b2": "nombre de clous au bord du trou"
+      }
+    }
+  }
+}

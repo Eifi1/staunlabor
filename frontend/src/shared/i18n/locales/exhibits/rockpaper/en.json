@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "rockpaper": {
+      "view_game": "The last throw of both, and the computer’s notebook below",
+      "view_lead": "The computer’s lead round by round, with the range of chance",
+      "view_habit": "Mean lead after 30 rounds, by strength of habit",
+      "at": {
+        "game": "Rock beats scissors, scissors beat paper, paper beats rock. Here you play against a computer. It always chooses before you do and sees your throw only afterwards.",
+        "try": "Play thirty rounds, as fast as you like. The computer keeps a notebook: what do you throw after a win, after a draw, after a loss? Your throws stay on this page. Nothing is stored or sent."
+      },
+      "items": {
+        "rock": "Rock",
+        "paper": "Paper",
+        "scissors": "Scissors"
+      },
+      "view": {
+        "you": "You",
+        "computer": "Computer",
+        "next": "next",
+        "round": "Round {{round}}",
+        "draw": "a draw",
+        "win": "you win",
+        "loss": "you lose",
+        "notebook": "Notebook: your throw after the last",
+        "steps": {
+          "same": "same",
+          "up": "stronger",
+          "down": "weaker"
+        },
+        "after": {
+          "draw": "after a draw",
+          "win": "after your win",
+          "loss": "after your loss"
+        },
+        "caption": "“Stronger” is the throw that would have beaten your last one, “weaker” the one it would have beaten. The numbers count how often you did so; the larger the circle, the larger its share of the row. The framed row applies to your next throw."
+      },
+      "lead": {
+        "computer": "computer ahead",
+        "you": "you ahead",
+        "axis": "rounds",
+        "caption": "The lead after every round. Pure chance mostly stays in the grey band too: after 30 rounds it ends outside in about 6 games of 100. Whoever looks after every round sees it outside more often, at least once in about 24 games of 100."
+      },
+      "habit": {
+        "known": "habit known",
+        "learnt": "learnt on the way",
+        "luck": "within the range of chance",
+        "axis": "rounds by habit, %",
+        "caption": "The computer’s mean lead after 30 rounds. Dots: it learns the habit only as it plays, 2000 drawn games each. Dashed: it knows it from the start. A single game without any habit mostly ends in the grey range too."
+      },
+      "play": {
+        "title": "Thirty rounds",
+        "hint": "Who leads after thirty rounds? And how far does the computer get if you draw lots for your throws?",
+        "open": "Look at its cards",
+        "open_hint": "Shows the computer’s next throw. It is already settled.",
+        "habit": "The stand-in’s habit",
+        "habit_hint": "So often it throws the same after a win, stronger after a draw, weaker after a loss. Otherwise it draws lots. At 0 % it always does.",
+        "ten": "Stand-in: 10 rounds",
+        "often": "The stand-in in 2000 games of 30 rounds",
+        "lead_tile": "mean lead of the computer",
+        "computer_tile": "the computer ends ahead",
+        "you_tile": "the stand-in ends ahead",
+        "status": {
+          "start": "The computer has already chosen its first throw, by lot. Your turn.",
+          "round": "Round {{round}}: you {{you}}, computer {{computer}}, {{result}}.",
+          "draw": "a draw",
+          "win": "you win",
+          "loss": "you lose",
+          "level": "The score is level.",
+          "computer_within": "The computer’s lead: {{lead}}. That is still within the range of chance.",
+          "computer_beyond": "The computer’s lead: {{lead}}. That is more than pure chance mostly does.",
+          "you_within": "Your lead: {{lead}}. That is still within the range of chance.",
+          "you_beyond": "Your lead: {{lead}}. That is more than pure chance mostly does.",
+          "full": "A game here goes no further than 300 rounds."
+        }
+      },
+      "sweet": {
+        "answer": "Yes, as soon as you have habits. All the computer knows of you is what you threw after a win, a draw and a loss. If something repeats itself there, it throws what wins most against it.",
+        "people": "Such leanings exist. In an experiment of 2016, 31 students played 225 rounds each against a computer that threw in random order. Whoever draws lots stays with the same throw in a third of the rounds. After losses and draws they stayed less often, and after draws they mostly took the stronger one. That they rather stayed after a win was not certain, and some of the leanings were small. Even so, in 2020 a program that remembered several throws back beat more than 95 % of 52 people, over 300 rounds each.",
+        "known": "If someone follows a habit in a share h of the rounds and draws lots otherwise, they lose h points a round on the average to an opponent who knows it. At 50 % that is 15 points in 30 rounds.",
+        "learnt": "This page’s computer has to learn the habit first. Against the stand-in at 50 % it therefore gets only 9.6 points on the average, yet ends ahead in 95 % of the games. At 20 % it is 1.8 points, and it ends ahead in 60 %. Thirty rounds, then, give a strong habit away, a weak one seldom.",
+        "safe": "The only one who cannot be read is the one who draws lots, with a die for example. But then neither side wins on the average. And whoever reads can be read: look at the computer’s cards, and you can win every round."
+      },
+      "model": {
+        "intro": "The three throws stand in a circle: paper beats rock, scissors beat paper, rock beats scissors. So it is enough to note the step from one throw to the next.",
+        "step": "Rock counts 0, paper 1, scissors 2, and after scissors comes rock again. Step 0 means the same, 1 stronger, 2 weaker.",
+        "chain": "The notebook is a Markov chain: in it, what comes next depends only on the present state. Here the state is how the last round ended. This computer looks no further back.",
+        "reply": "The computer tests each of its three throws on the row that applies: how often would it have won, how often lost? It takes the one with the greatest difference; ties are settled by lot. That is not always the throw against your most frequent step.",
+        "luck": "Without a habit every round brings +1, 0 or −1 with a third each. The variance is 2/3 a round, and variances add up. After 30 rounds two standard deviations are 8.9 points: the edge of the grey band.",
+        "nature": "The same circle exists in nature. Male side-blotched lizards have three throat colours, and in competition for females orange beats blue, blue beats yellow and yellow beats orange. Strains of gut bacteria displace one another in a circle too: poison makers the sensitive, resistant ones the poison makers, sensitive ones the resistant.",
+        "dice_link": "Four dice, each beaten by another, stand in:",
+        "dilemma_link": "A game in which both can win or lose:",
+        "pagerank_link": "A Markov chain ranks web pages too:"
+      },
+      "computed": {
+        "lots": "It counts and does not estimate: nine numbers, three rows of three steps. Your browser works out the computer’s throw from the rounds so far, before you throw. Where lots decide, they come from a random generator that begins differently at every restart.",
+        "stand_in": "The stand-in is an invented player with exactly one habit, whose strength you set. It follows the leanings of the 2016 experiment but is no measurement. Its figures come from 2000 drawn games and scatter: the mean lead without a habit by about 0.1 points.",
+        "left_out": "Much that gives people away is left out: patterns over several rounds, a liking for rock, a change of habit in mid-game. An old round counts as much as the last. If the computer does not beat you, you are not unreadable, only so to this notebook."
+      },
+      "symbols": {
+        "s": "step from one throw to the next: 0, 1 or 2",
+        "a": "your throw in round i: 0, 1 or 2",
+        "i": "number of the round",
+        "G": "points that throw k would have won",
+        "won": "how often the row has the step that k beats",
+        "lost": "how often the row has the step that beats k",
+        "k": "the computer’s throw, as a step from your last one; 3 counts as 0 again",
+        "sigma": "standard deviation of the lead, points",
+        "n": "rounds played",
+        "D": "mean lead of the one who knows, points",
+        "h": "share of rounds by habit, 0 to 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rockpaper": {
+          "score": {
+            "title": "The score: 151",
+            "setting": "Nothing to set: it is another program’s game.",
+            "reads": "Rounds won less rounds lost; draws do not count.",
+            "why": "Checks the counting on a game of 300 rounds from the 2020 experiment."
+          },
+          "nogain": {
+            "title": "Nobody gains against lots",
+            "setting": "Stand-in with 0 % habit, 30 rounds.",
+            "reads": "Wins and losses are equally frequent, the mean lead is naught.",
+            "why": "Checks that the computer reads nothing out of pure chance. The mean of 2000 drawn games scatters by about 0.1."
+          },
+          "ahead": {
+            "title": "Ahead by chance: 45.6 %",
+            "setting": "Stand-in with 0 % habit, 30 rounds.",
+            "reads": "All courses of 30 rounds without those that end level; half of these.",
+            "why": "Checks how often the computer leads without any reading: in almost half of the games.",
+            "step": "The source gives each throw a third. So a round brings +1, 0 or −1 with a third each. In 8.9 % of the courses the end is level, and the rest is shared."
+          },
+          "luck": {
+            "title": "How far chance carries: 8.9 points",
+            "setting": "Stand-in with 0 % habit, 30 rounds.",
+            "reads": "Two standard deviations of 30 rounds.",
+            "why": "Checks the edge of the grey band, by which the page tells reading from luck.",
+            "step": "A round brings +1, 0 or −1 with a third each: the variance is (1 + 0 + 1)/3 = 2/3. By the source variances add up: 30 · 2/3 = 20, and 2 · √20 = 8.94."
+          },
+          "known": {
+            "title": "Half a habit costs half a point",
+            "setting": "Stand-in with 50 % habit, 30 rounds.",
+            "reads": "Share of rounds won less share lost, when the computer knows the habit.",
+            "why": "Checks the best reply to a row of the notebook. In the game itself the computer gets less, because it has to learn first.",
+            "step": "Half habit, half lots: of six throws 3 + 1 = 4 take the habitual step, one each the two others. The best reply wins against 4 and loses against 1: (4 − 1)/6 = 0.5."
+          },
+          "allhabit": {
+            "title": "All habit: 26.7 of 30 points",
+            "setting": "Stand-in with 100 % habit, 30 rounds.",
+            "reads": "All 30 rounds less those in which the computer still draws lots: the first and 7/3 more on the average.",
+            "why": "Checks the learning itself: after each of the three results, once is enough for the computer.",
+            "step": "A round by lot brings naught on the average, every other one the computer wins. It draws lots where it has never seen the situation. Once it wins, it stays in the situation “after a loss”. Counting the ways there with a third each gives 1 + 7/3 rounds by lot: 30 − 10/3 = 26.7."
+          }
+        }
+      },
+      "symbols": {
+        "rockpaper_D": "lead, points",
+        "rockpaper_W": "rounds won",
+        "rockpaper_L": "rounds lost",
+        "rockpaper_mean": "mean lead of the computer, points",
+        "rockpaper_n": "rounds played, 30",
+        "rockpaper_A": "share of games in which the computer ends ahead",
+        "rockpaper_T": "courses that end level",
+        "rockpaper_sigma": "standard deviation of the lead, points",
+        "rockpaper_g": "gain a round, points",
+        "rockpaper_won": "share of rounds the computer wins",
+        "rockpaper_lost": "share of rounds it loses"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gunshot": {
+      "at": {
+        "shot": "Uno sparo di fucile visto dall’alto. A sinistra c’è l’arma, a destra, accanto alla traiettoria, un microfono. Un proiettile di fucile vola quasi sempre più veloce del suono. Perciò i rumori sono due: il botto dell’arma alla bocca della canna e lo schiocco del proiettile, un piccolo boom sonico che si trascina dietro lungo tutta la traiettoria.",
+        "page": "Il cerchio è il botto dell’arma, il cuneo dietro il proiettile è il suo schiocco. Osservi quale dei due arriva prima al microfono e poi le linee tratteggiate: mostrano da dove è venuto ciascun rumore."
+      },
+      "view_scene": "Uno sparo dall’alto: a sinistra il botto dell’arma si allarga in cerchio, il proiettile trascina un cuneo, a destra c’è il microfono",
+      "view_chart": "Grafico: le attese dal lampo al botto e dal primo rumore al secondo, secondo la distanza dell’arma",
+      "view_lead": "Tre barre: quanto impiegano il suono e il proiettile per 100 m, e il vantaggio del proiettile",
+      "scene": {
+        "mic": "microfono",
+        "gun": "arma",
+        "crack": "schiocco del proiettile",
+        "blast": "botto dell’arma"
+      },
+      "chart": {
+        "flash": "Dal lampo al botto dell’arma, in s",
+        "assumed": "Tra i due rumori, a {{v}} m/s costanti",
+        "bullet": "Tra i due rumori, con questo proiettile",
+        "axis": "Distanza lungo la traiettoria, in m"
+      },
+      "lead": {
+        "sound": "Suono: {{ms}} ms per 100 m",
+        "bullet": "Proiettile a 800 m/s: {{ms}} ms",
+        "lead": "Vantaggio: {{ms}} ms"
+      },
+      "play": {
+        "title": "Due rumori, uno sparo",
+        "hint": "Avvii l’orologio. Poi allontani il microfono e confronti il tempo tra i due rumori.",
+        "caption": "Visto dall’alto, distanze e onde in scala. Le linee tratteggiate riportano al punto da cui è partito ciascun rumore.",
+        "chart_caption": "A chi vede il lampo basta la velocità del suono. A chi sente solo i due rumori serve anche la velocità del proiettile. I punti sono il Suo microfono.",
+        "along_m": "Distanza lungo la traiettoria",
+        "along_m_hint": "Dall’arma al microfono, misurata nella direzione dello sparo.",
+        "beside_m": "Distanza a lato della traiettoria",
+        "beside_m_hint": "A 0 m il proiettile passa vicinissimo al microfono.",
+        "muzzle_m_s": "Velocità alla bocca della canna",
+        "muzzle_m_s_hint": "A 20 °C, sotto i 343 m/s il proiettile è più lento del suono.",
+        "temperature_c": "Temperatura dell’aria",
+        "temperature_c_hint": "Nell’aria più calda il suono è più veloce.",
+        "air": "Aria",
+        "air_brakes": "frena il proiettile",
+        "air_even": "non frena",
+        "status": {
+          "ready": "Lo sparo non è ancora partito.",
+          "flying": "Dopo {{s}} s il proiettile ha percorso {{m}} m. Al microfono non si sente ancora nulla.",
+          "cracked": "Dopo {{s}} s è arrivato lo schiocco del proiettile. Il botto dell’arma è ancora in viaggio.",
+          "done": "Prima ha schioccato il proiettile, {{gap}} ms dopo l’arma. Si trova a {{m}} m.",
+          "done_far": "Prima ha schioccato il proiettile, {{gap}} ms dopo l’arma. Si trova a {{m}} m. Qui il proiettile era già più lento del suono, perciò il vantaggio non cresce quasi più.",
+          "done_slow": "Dopo {{s}} s ha sparato l’arma, nient’altro. Questo proiettile è più lento del suono e non schiocca.",
+          "done_aside": "Dopo {{s}} s ha sparato l’arma, nient’altro. Il microfono è troppo di lato: lo schiocco del proiettile non lo raggiunge."
+        },
+        "tiles": {
+          "gap": "Tempo tra i due rumori",
+          "estimate": "Distanza ricavata, supponendo 800 m/s",
+          "shortcut": "Calcolo sbagliato: tempo per velocità del suono",
+          "crack": "Schiocco del proiettile dopo",
+          "sent": "È nato a questa distanza dall’arma",
+          "apart": "Angolo tra le direzioni dei rumori",
+          "cone": "Semiangolo del cuneo alla bocca della canna",
+          "passing": "Velocità presso il microfono",
+          "reach": "Più veloce del suono fino a",
+          "none": "nessuno schiocco del proiettile",
+          "slower": "più lento del suono",
+          "all_the_way": "tutta la traiettoria"
+        }
+      },
+      "model": {
+        "intro": "Per un microfono vicinissimo alla traiettoria è una gara: il botto dell’arma e il proiettile partono insieme, il proiettile è più veloce e il suo schiocco arriva con lui. A ogni metro il vantaggio cresce della stessa quantità, finché la velocità resta uguale.",
+        "gap": "Il tempo tra i rumori è il tempo del suono meno il tempo di volo del proiettile. Viceversa, dal tempo misurato si ricava la distanza.",
+        "speed": "Con 800 m/s in media e aria a 20 °C, ogni secondo tra i rumori vale 601 m. Ma bisogna conoscere la velocità: su una registrazione del 2024 un perito del suono misurò 217 ms. Supponendo 800 m/s erano 135 m; con 600 m/s sarebbero stati 182 m, con 900 m/s 124 m.",
+        "cone_intro": "Se il microfono sta di lato, lo schiocco deve ancora arrivare fino a lui. Non parte in tutte le direzioni, ma di sbieco in avanti:",
+        "cone": "Con questo angolo rispetto alla traiettoria lo schiocco lascia il proiettile; il cuneo che si vede gli è perpendicolare. A 840 m/s sono 66°, e il semiangolo del cuneo 24°.",
+        "aside": "Per questo accanto e dietro l’arma si sente solo l’arma. A 840 m/s e 20 °C lo schiocco arriva solo nei punti che, visti dall’arma, si scostano meno di 66° dalla direzione dello sparo.",
+        "link_boom": "Lo stesso boom, molto più grande e dall’alto:"
+      },
+      "computed": {
+        "sound_intro": "La velocità del suono dipende dalla temperatura:",
+        "sound": "A 20 °C sono 343 m/s.",
+        "brake_intro": "L’aria frena il proiettile. Finché è nettamente più veloce del suono, la resistenza cresce circa con la potenza 3/2 della velocità. Allora la radice della velocità cala in modo uniforme:",
+        "brake": "Così si ottengono velocità e tempo di volo in ogni punto. Il numero κ viene da un solo proiettile, che parte a 841 m/s e dopo 135 m ne ha ancora 749,5. Altri proiettili vengono frenati diversamente.",
+        "first_intro": "Da ogni punto della traiettoria parte un pezzo di schiocco. Si sente per primo quello che arriva prima al microfono:",
+        "first": "Tempo di volo fino al punto x e suono da lì al microfono, insieme il più breve possibile. Il computer trova il punto dimezzando più volte; lì vale cos θ = c/v.",
+        "limit": "Con 840 m/s alla bocca della canna, nel modello il proiettile è lento quanto il suono dopo 870 m. Vicino alla traiettoria il tempo tra i rumori cresce fin lì a 914 ms e poi resta uguale. Più lontano, quindi, non rivela più la distanza. La legge di frenata è documentata solo fino a 1,2 volte la velocità del suono; l’ultimo tratto è perciò incerto. Dopo, la pagina disegna il proiettile alla velocità del suono. Disegna senza frenata anche un proiettile che parte già più lento del suono; per ciò che si sente non cambia nulla.",
+        "left_out": "Non calcolati: gli echi del suolo e dei muri, il vento, gli strati d’aria più caldi e più freddi, la caduta del proiettile e l’intensità dei rumori. Lontano dalla traiettoria lo schiocco può perdersi nel rumore."
+      },
+      "sweet": {
+        "trick": "Nel temporale si conta dal lampo al tuono; la luce arriva praticamente subito e il suono impiega circa 3 s per 1 km. Qui il primo messaggero non è la luce ma il proiettile, che a sua volta ha bisogno di tempo. Chi moltiplica semplicemente il tempo tra i rumori per la velocità del suono finisce troppo vicino: 188 m invece di 400 m nell’esempio sopra. Bisogna chiedersi quanto vantaggio guadagna il proiettile a ogni metro.",
+        "caption": "Quanto costano 100 m, a 20 °C: il vantaggio è il tempo tra i rumori, vicino alla traiettoria.",
+        "unknown": "Neppure così il risultato è esatto. Nell’esempio sopra, supporre 800 m/s porta a 330 m invece di 400 m: il proiettile ha rallentato per strada e il microfono è a 20 m dalla traiettoria. Chi vede la vampa dell’arma sta meglio: dal lampo al botto conta solo il suono.",
+        "direction": "Il primo rumore inganna anche sulla direzione. Non viene dall’arma, ma dal punto della traiettoria in cui è nato. Nell’esempio si trova 386 m davanti all’arma, quasi accanto al microfono, e le due direzioni distano 52°. Solo il secondo rumore indica l’arma.",
+        "link_thunder": "Come il tuono rivela la distanza di un fulmine:"
+      },
+      "symbols": {
+        "dt": "tempo tra i due rumori",
+        "L": "distanza dell’arma lungo la traiettoria",
+        "c": "velocità del suono",
+        "v": "velocità del proiettile, media lungo la traiettoria",
+        "mu": "semiangolo del cuneo dietro il proiettile",
+        "v0": "velocità alla bocca della canna",
+        "kappa": "quanto frena l’aria, qui 0,0120",
+        "b": "distanza del microfono dalla traiettoria",
+        "theta": "angolo tra la traiettoria e il cammino dello schiocco",
+        "temperature": "temperatura dell’aria",
+        "vx": "velocità del proiettile dopo il tratto x",
+        "x": "tratto dalla bocca della canna",
+        "tx": "tempo di volo fin lì",
+        "tK": "arrivo dello schiocco al microfono",
+        "rho": "tratto dal punto x al microfono"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gunshot_dt": "tempo tra i due rumori",
+        "gunshot_L": "distanza dell’arma lungo la traiettoria",
+        "gunshot_c": "velocità del suono",
+        "gunshot_v": "velocità del proiettile, media lungo la traiettoria",
+        "gunshot_mu": "semiangolo del cuneo dietro il proiettile",
+        "gunshot_v0": "velocità alla bocca della canna",
+        "gunshot_kappa": "quanto frena l’aria, qui 0,0120",
+        "gunshot_b": "distanza del microfono dalla traiettoria",
+        "gunshot_xK": "punto della traiettoria in cui è nato lo schiocco",
+        "gunshot_t": "tempo di volo fino al microfono",
+        "gunshot_vL": "velocità presso il microfono",
+        "gunshot_s": "tratto in cui il proiettile è più veloce del suono"
+      },
+      "cases": {
+        "gunshot": {
+          "cone": {
+            "title": "Semiangolo del cuneo: 23,2°",
+            "setting": "6,3 m avanti, 3,7 m a lato della traiettoria, 831,5 m/s, −5,4 °C, senza frenata.",
+            "reads": "Il semiangolo del cuneo alla bocca della canna.",
+            "why": "Verifica come il cuneo segue dalle due velocità. La fonte dà 831,5 e 328 m/s."
+          },
+          "recorded": {
+            "title": "Misurato: 4,39 ms tra i rumori",
+            "setting": "6,3 m avanti, 3,7 m a lato della traiettoria, 831,5 m/s, −5,4 °C, senza frenata.",
+            "reads": "Il tempo tra i rumori.",
+            "why": "Verifica i due arrivi su uno sparo registrato. Le distanze sono date solo ai 10 cm, perciò è ammesso uno scarto del 2 %."
+          },
+          "sent": {
+            "title": "Dove è nato lo schiocco: 4,75 m",
+            "setting": "6,3 m avanti, 3,7 m a lato della traiettoria, 831,5 m/s, −5,4 °C, senza frenata.",
+            "reads": "A che distanza dall’arma è nato lo schiocco.",
+            "why": "Verifica da quale punto della traiettoria viene il primo rumore. Anche qui le distanze sono arrotondate a 10 cm; è ammesso l’1 %."
+          },
+          "estimate": {
+            "title": "Distanza da 217 ms: 135 m",
+            "setting": "182 m avanti, vicino alla traiettoria, 600 m/s senza frenata, 31,7 °C.",
+            "reads": "La distanza supponendo 800 m/s.",
+            "why": "Verifica insieme i due numeri della fonte: se il proiettile andasse solo a 600 m/s e l’arma fosse a 182 m, con 800 m/s si otterrebbe la stessa stima di 135 m."
+          },
+          "brake": {
+            "title": "135 m a 795 m/s in media: 169,8 ms",
+            "setting": "135 m avanti, vicino alla traiettoria, 841 m/s, con frenata.",
+            "reads": "Quando arriva lo schiocco del proiettile.",
+            "why": "Verifica il tempo di volo del proiettile frenato. L’entità della frenata è ricavata dalle stesse due velocità; il caso non verifica quindi la legge stessa."
+          },
+          "longest": {
+            "title": "Tempo massimo tra i rumori: 914 ms",
+            "setting": "1000 m avanti, vicino alla traiettoria, 840 m/s, 20 °C, con frenata.",
+            "reads": "Il tempo tra i rumori.",
+            "why": "Verifica che il vantaggio smetta di crescere quando il proiettile è lento quanto il suono. Non ne abbiamo trovato misure.",
+            "step": "Le radici delle tre velocità danno 870 m finché il proiettile rallenta a 343 m/s. Il suono impiega 2534 ms, il proiettile 1620 ms."
+          }
+        }
+      }
+    }
+  }
+}

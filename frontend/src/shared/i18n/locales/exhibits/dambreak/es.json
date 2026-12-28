@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dambreak": {
+      "at": {
+        "lake": "Detrás de un muro hay un lago; delante, un suelo llano y seco. De repente el muro ya no está. ¿Qué hace el agua?",
+        "page": "Aquí ve el lago y el suelo de perfil. Dos pequeñas puntas de flecha señalan lo que se mueve: una corre hacia delante con el agua, la otra hacia atrás, lago adentro, con una depresión. Una mira roja y blanca mide cuándo le llega el agua y qué profundidad alcanza allí."
+      },
+      "view_scene": "Un lago de perfil después de desaparecer su muro: delante, el agua corre por el suelo hacia una mira; detrás, el lago baja",
+      "view_chart": "Diagrama: la profundidad del agua desde la rotura, donde estaba el muro y en la mira",
+      "view_trick": "El agua sin rozamiento en tres momentos superpuestos: las tres curvas pasan por el mismo punto, donde estaba el muro",
+      "scene": {
+        "dip": "Depresión: {{value}} m/s",
+        "front": "Frente: {{value}} m/s",
+        "wall": "Antiguo muro: {{value}} m",
+        "pole": "Mira: {{value}} m de agua",
+        "axis": "Distancia al muro en m"
+      },
+      "chart": {
+        "axis": "Segundos desde la rotura",
+        "wall": "Profundidad donde estaba el muro, en m",
+        "pole": "Profundidad en la mira, en m"
+      },
+      "trick": {
+        "after": "{{value}} s",
+        "depth": "{{value}} m de agua",
+        "wall": "Aquí estaba el muro",
+        "caption": "El lago del principio, 3, 6 y 9 s después de la rotura, sin rozamiento. Las alturas están muy ampliadas. La depresión va hacia la izquierda, el frente hacia la derecha, el punto se queda."
+      },
+      "play": {
+        "title": "Quite el muro",
+        "hint": "Póngalo en marcha. Después mire solo el punto donde estaba el muro.",
+        "caption": "Las alturas están dibujadas cuatro veces más grandes que las anchuras. Cada campo de la mira mide 5 m. A trazos finos: el lago y el muro antes de la rotura y, delante, el agua tal como correría sin rozamiento.",
+        "chart_caption": "Esto es lo que anotan dos medidores. Uno salta a su valor en el primer instante y se queda ahí. El otro solo sube cuando el frente llega a la mira.",
+        "time": "Tiempo desde la rotura",
+        "time_hint": "La marcha termina cuando el frente sin rozamiento estaría a 400 m. Con un lago más profundo, eso ocurre antes.",
+        "depth": "Profundidad del lago",
+        "depth_hint": "Es la profundidad del agua detrás del muro. Cuatro veces más profundo significa el doble de rápido.",
+        "drag": "Coeficiente de rozamiento del suelo",
+        "drag_hint": "Cuánto frena el suelo al agua. Lo habitual son valores de 0,002 a 0,01. Con 0 nada la frena.",
+        "place": "Distancia de la mira",
+        "place_hint": "A esta distancia delante del muro está la mira.",
+        "without_drag": "Sin rozamiento",
+        "with_drag": "Con rozamiento",
+        "tiles": {
+          "arrival": "El agua llega a la mira a los",
+          "ideal_arrival": "Sin rozamiento serían",
+          "ideal_front": "Velocidad del frente sin rozamiento",
+          "place_speed": "Velocidad del agua en la mira",
+          "wall_speed": "Velocidad donde estaba el muro",
+          "flow": "Salida por metro de anchura",
+          "front": "Frente ahora a"
+        },
+        "status": {
+          "ready": "El muro sigue en pie. Detrás, el agua tiene {{depth}} m de profundidad.",
+          "coming": "{{time}} s después de la rotura: el frente ha avanzado {{front}} m y la depresión ha entrado {{dip}} m en el lago. El agua llega a la mira a los {{arrival}} s.",
+          "there": "{{time}} s después de la rotura: en la mira el agua tiene {{depth}} m de profundidad; llegó a los {{arrival}} s. Donde estaba el muro sigue teniendo {{wall}} m."
+        }
+      },
+      "model": {
+        "intro": "El agua junto al muro pierde su apoyo y echa a correr. Ahora le falta apoyo al agua de detrás, que también echa a correr, y así sucesivamente. Esta noticia vuelve lago adentro en forma de depresión, tan rápido como cualquier onda larga en él. Con 20 m de profundidad son 14 m/s. Más atrás, el lago aún no ha notado nada.",
+        "sum": "Sin rozamiento, el agua tiene la misma suma en todas partes entre la depresión y el frente: su velocidad más dos veces la velocidad de las olas pequeñas sobre ella. Donde es menos profunda, tiene que ir más rápido. A la derecha está el valor en el lago en reposo.",
+        "front": "En la punta la profundidad es cero, así que allí el agua va el doble de rápido que la depresión: 28 m/s, unos 100 km/h. Una piedra que cae desde la altura de la superficie del lago llega abajo a solo 20 m/s. El frente es más rápido porque lo empuja el agua de detrás.",
+        "ritter": "Entre la depresión y el frente, la superficie es un trozo de parábola que se ensancha cada vez más. A. Ritter publicó esta solución en 1892. Donde estaba el muro, x es cero, y quedan cuatro novenos de la profundidad anterior y dos tercios de c.",
+        "flow": "Es el producto de ambas cosas: con el lago del principio, por cada metro de anchura pasan 83 m³ por segundo. En el modelo sigue siendo así, porque su lago no tiene final por detrás.",
+        "friction": "La punta es delgada, y el suelo frena con facilidad una capa delgada de agua. Se amontona y forma una nariz roma. Con el rozamiento que hemos elegido para empezar, el agua llega a la mira, a 150 m, a los 8,2 s en lugar de a los 5,4 s. El frente va entonces, de media, a 18 m/s.",
+        "measured": "Los experimentos muestran que el frente de Ritter es demasiado rápido. En canales de ensayo avanzó de media entre 1,14 y 1,74 veces c, no el doble. Experimentos más antiguos lo encontraron hasta en un 40 % del valor de Ritter. Con el lago del principio la media es 1,3 veces c. Con otro coeficiente de rozamiento sería otro valor.",
+        "link_dam": "Cómo empujaba antes el lago contra el muro:"
+      },
+      "computed": {
+        "shallow": "Se calcula con las ecuaciones de aguas someras. Suponen que el agua se extiende mucho más de lo que tiene de profundidad y que en cada lugar fluye igual de rápido desde el suelo hasta la superficie.",
+        "equations": "La primera línea dice que no se pierde agua. La segunda dice que una superficie inclinada impulsa el agua y que el suelo la frena, tanto más cuanto más delgada es.",
+        "chanson": "Sin rozamiento, la fórmula de Ritter resuelve estas ecuaciones con exactitud. Con rozamiento, la página sigue una aproximación de Hubert Chanson de 2009. Detrás de la punta todo queda como en Ritter. En la punta el agua fluye igual de rápido en todas partes, y la inclinación de la superficie equilibra el rozamiento.",
+        "tip": "Así de redonda es la punta: una parábola tumbada.",
+        "speed": "La punta redonda debe contener tanta agua como la punta afilada de Ritter. De ahí sale v, que el ordenador encuentra partiendo el intervalo por la mitad una y otra vez. Al principio v es 2, después baja. La segunda línea dice dónde está el frente.",
+        "assumed": "Se supone un lago de 20 m de profundidad, un coeficiente de rozamiento de 0,005 dentro del margen habitual y que el muro desaparece en un instante.",
+        "left_out": "No se calcula: el primerísimo instante, en el que el agua más que fluir cae; un muro que se rompe despacio o solo en parte; un valle con pendiente, curvas y orillas; la tierra, los árboles y las casas que arrastra el agua; el final del lago. La página no predice nada para una presa real.",
+        "link_jump": "Si delante del muro ya hay agua, avanza un escalón en lugar de una punta. Un escalón así se ve también en el fregadero:",
+        "link_tsunami": "Una ola muy larga en el mar tiene la misma velocidad √(g·h):"
+      },
+      "sweet": {
+        "trick": "El frente se aleja, la depresión se aleja, el lago se vacía. Solo donde estaba el muro no cambia nada. Desde el primer instante, allí el agua tiene cuatro novenos de la profundidad anterior, aquí 8,9 de 20 m.",
+        "why": "Sin rozamiento, la imagen del agua conserva su forma y solo se ensancha: pasado el doble de tiempo, todo está el doble de lejos. Únicamente el lugar a distancia cero se queda donde está. El rozamiento no cambia eso aquí, porque en el modelo solo frena la punta.",
+        "critical": "Hay algo más que es especial allí. El agua fluye a 9,3 m/s, exactamente tan rápido como las olas pequeñas sobre ella. Por eso ninguna ola de abajo logra volver al lago contra el agua. Lo que ocurre delante del muro no cambia la salida en este modelo.",
+        "johnstown": "Lo distinto que es un valle real lo muestra la rotura de la presa de South Fork, en Pensilvania, en 1889, tres años antes del trabajo de Ritter. Murieron más de 2000 personas. Junto a la presa el agua tenía unos 18 m de profundidad. En suelo llano y sin rozamiento eso daría 96 km/h. Hasta Johnstown, 22,5 km más abajo, la riada tardó 57 minutos, de media 24 km/h. Por el camino arrastró árboles y casas y quedó retenida un tiempo en un viaducto."
+      },
+      "symbols": {
+        "u": "velocidad del agua",
+        "h": "profundidad del agua",
+        "g": "aceleración de la gravedad, 9,81",
+        "c": "velocidad de la depresión, √(g·h₀)",
+        "h0": "profundidad del lago antes de la rotura",
+        "x": "distancia al muro, positiva hacia delante",
+        "t": "tiempo desde la rotura",
+        "q": "salida por segundo y metro de anchura",
+        "cD": "coeficiente de rozamiento del suelo",
+        "xs": "lugar del frente",
+        "v": "velocidad del agua en la punta, dividida por c",
+        "us": "velocidad del agua en la punta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dambreak": {
+          "front": {
+            "title": "Velocidad del frente sin rozamiento: 28,0 m/s",
+            "setting": "Lago de 20 m, coeficiente de rozamiento 0, 10 s después de la rotura.",
+            "reads": "La velocidad del frente en el dibujo.",
+            "why": "Comprueba el doble de √(g·h₀). Así lo dan Robert Dressler y el Coastal Wiki para la solución de Ritter."
+          },
+          "dip": {
+            "title": "La depresión a los 5 s: 70 m lago adentro",
+            "setting": "Lago de 20 m, coeficiente de rozamiento 0, 5 s después de la rotura.",
+            "reads": "El lugar de la depresión; la línea de estado muestra 70 m. El signo menos significa: detrás del muro.",
+            "why": "Comprueba hasta dónde sabe ya el lago de la rotura. La depresión corre a √(g·h₀)."
+          },
+          "wall": {
+            "title": "Profundidad donde estaba el muro: 8,89 m",
+            "setting": "Lago de 20 m, coeficiente de rozamiento 0, 10 s después de la rotura.",
+            "reads": "La profundidad en el antiguo muro; la página muestra 8,9 m.",
+            "why": "Comprueba los cuatro novenos en los que se basa el truco. Valen en cualquier momento después de la rotura."
+          },
+          "flow": {
+            "title": "Salida por metro de anchura: 83,0 m²/s",
+            "setting": "Lago de 20 m, coeficiente de rozamiento 0, 10 s después de la rotura.",
+            "reads": "La salida por metro de anchura; la página muestra 83 m²/s.",
+            "why": "Comprueba cuánta agua sale: 83 m³ por segundo en cada metro de anchura."
+          },
+          "pole": {
+            "title": "Profundidad 100 m delante del muro a los 5 s: 0,73 m",
+            "setting": "Lago de 20 m, coeficiente de rozamiento 0, mira a 100 m, 5 s después de la rotura.",
+            "reads": "La profundidad en la mira; la página muestra 0,7 m.",
+            "why": "Comprueba la forma de la superficie en un lugar entre el muro y el frente."
+          },
+          "friction": {
+            "title": "El frente con rozamiento a los 11,9 s: a 208 m",
+            "setting": "Lago de 20 m, coeficiente de rozamiento 0,005, 11,9 s después de la rotura.",
+            "reads": "El lugar del frente; la página muestra 208 m.",
+            "why": "Comprueba la punta frenada en un momento que se puede calcular a mano: entonces el agua de la punta va exactamente tan rápido como la depresión, es decir, v = 1."
+          }
+        }
+      },
+      "symbols": {
+        "dambreak_uF": "velocidad del frente",
+        "dambreak_xD": "lugar de la depresión, negativo detrás del muro",
+        "dambreak_hW": "profundidad donde estaba el muro",
+        "dambreak_g": "aceleración de la gravedad, 9,81",
+        "dambreak_h0": "profundidad del lago antes de la rotura",
+        "dambreak_t": "tiempo desde la rotura",
+        "dambreak_q": "salida por segundo y metro de anchura",
+        "dambreak_h": "profundidad del agua en la mira",
+        "dambreak_x": "distancia de la mira al muro",
+        "dambreak_c": "velocidad de la depresión",
+        "dambreak_v": "velocidad del agua en la punta, dividida por c",
+        "dambreak_cD": "coeficiente de rozamiento del suelo",
+        "dambreak_xs": "lugar del frente",
+        "dambreak_T": "tiempo en unidades de √(h₀/g)"
+      }
+    }
+  }
+}

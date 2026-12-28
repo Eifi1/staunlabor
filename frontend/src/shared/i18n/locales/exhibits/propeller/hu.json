@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "propeller": {
+      "view_scene": "Egy légcsavar oldalról: az áramlás szélesen és lassan érkezik, keskenyen és gyorsan távozik",
+      "view_chart": "A legkisebb teljesítmény a csavar átmérője szerint, állva és 20 m/s-nál",
+      "at": {
+        "scales": "Egy légcsavar egy mérlegnek feszül, és egy műszer mutatja a teljesítményét. Aztán egy nagyobb következik. A mérleg ugyanazt a tolóerőt mutatja, a műszer viszont kevesebbet, és a szél mögötte szelídebb lett.",
+        "page": "Ezen az oldalon Ön választja meg, mekkora kört súroljanak a lapátok, mekkora erővel toljon a csavar, és milyen gyors legyen a haladás, levegőben vagy vízben. A rajz pontjai az átáramló levegőt vagy vizet mutatják."
+      },
+      "play": {
+        "title": "Ugyanaz a tolóerő, másik kör",
+        "hint": "Növelje meg a kört, és figyelje a teljesítményt meg a csavar mögötti sebességet.",
+        "caption": "A pontok balról jobbra futnak, lassabban, mint a valóságban, és soha nem gyorsabban, mint 40 m/s-nál. Messze elöl, ahol szinte minden áll, hiányoznak. A nyíl a tolóerő. A kör mérete nem méretarányos.",
+        "enlarge": "Négyszeres kör",
+        "medium": "A csavar itt forog",
+        "media": {
+          "air": "Levegő",
+          "water": "Tengervíz"
+        },
+        "diameter_m": "Átmérő",
+        "diameter_m_hint": "A kör, amelyet a lapátok súrolnak. Kétszeres átmérő négyszeres területet jelent.",
+        "thrust_n": "Tolóerő",
+        "thrust_n_hint": "Az erő, amellyel a csavar tol. A Földön 1000 N körülbelül 100 kg-ot tart meg.",
+        "speed_m_s": "Haladás",
+        "speed_m_s_hint": "Milyen gyorsan halad a jármű. 0-nál egy helyben lebeg, vagy ki van kötve.",
+        "tiles": {
+          "power": "Legkisebb teljesítmény",
+          "fourfold": "Négyszeres körrel",
+          "useful": "Ebből tol",
+          "flow": "Átáramlik",
+          "area": "A kör területe",
+          "density": "Sűrűség"
+        },
+        "status": {
+          "rest": "Álló helyzetben ez a tolóerő legalább {{power}} teljesítményt kíván. Négyszeres körrel a fele lenne: {{four}}.",
+          "moving": "{{speed}} m/s-nál ez a tolóerő legalább {{power}} teljesítményt kíván. Ennek {{useful}} %-a mozgatja a járművet, a többi a sugárban marad hátra.",
+          "fourfold": "Négyszeres körrel {{four}} lenne.",
+          "spent": "Még nagyobb kör itt már szinte semmit sem hozna.",
+          "rough": "A sugár gyorsabb 100 m/s-nál: ilyen gyors levegőnél a modell pontatlanná válik.",
+          "nearly_all": "{{speed}} m/s-nál ez a tolóerő legalább {{power}} teljesítményt kíván. Ennek szinte egésze a járművet mozgatja."
+        }
+      },
+      "scene": {
+        "thrust": "Tolóerő",
+        "power": "legalább",
+        "ahead": "messze elöl",
+        "disc": "a körben",
+        "behind": "messze hátul"
+      },
+      "chart": {
+        "power": "legkisebb teljesítmény, kW",
+        "size": "átmérő, m",
+        "rest": "állva",
+        "cruise": "20 m/s-nál",
+        "caption": "1000 N-ra levegőben, mindkét tengely logaritmikus. A pontok a 2 m-es és a 4 m-es átmérőhöz tartoznak, vagyis a négyszeres körhöz."
+      },
+      "sweet": {
+        "air": "A légcsavar úgy tol, hogy levegőt vagy vizet dob hátra. A tolóerőhöz a másodpercenkénti tömeg szorozva a sebességével számít. A sugárral távozó energiánál a sebesség négyzete számít. Kétszer annyi levegő fele sebességgel tehát ugyanolyan erősen tol, és csak feleannyiba kerül. Álló helyzetben ehhez négyszeres kör kell, mert a levegő ilyenkor lassabban is halad át rajta.",
+        "rest": "Álló helyzetben a legkisebb teljesítmény a terület gyökével csökken. A sűrűbb közeg ugyanígy segít. 2 m átmérővel 1000 N levegőben 11,4 kW-ba kerül, tengervízben csak 0,39 kW-ba.",
+        "moving": "Menet közben kisebb a nyereség. 20 m/s-nál 20 kW csak a haladásra megy el, ezen semmilyen kör nem változtat. 2 m-rel összesen legalább 25,2 kW kell, 4 m-rel még mindig 21,5 kW.",
+        "ship": "A hajók lassúak, és nagy tolóerő kell nekik, ezért náluk megéri a méret. A MAN motorgyártó egy 80 000 tonna hordképességű olajszállítóra számolja ki, amely 14,5 csomóval halad: a legnagyobb csavar, amely elfér, 7,2 m átmérőjű, és 8820 kW-ot kíván. 7,4 m-rel 8690 kW lenne. A határt a hajótest szabja meg: a csavarnak távolság kell tőle, és üres hajónál is teljesen a víz alatt kell maradnia."
+      },
+      "model": {
+        "intro": "A modell a légcsavart vékony tárcsával helyettesíti, amely egyenletesen nyom mindent, ami átáramlik rajta. Hogy hány lapát van és milyen gyorsan forognak, az nem szerepel benne. Ezért az eredmény alsó határ minden ekkora, szabadon forgó csavarra.",
+        "thrust": "Fent: ami egy másodperc alatt átmegy a körön, az a sűrűség szorozva a területtel és a sebességgel. Lent: a tolóerő ez a tömeg szorozva a teljes sebességgel, amelyet nyer. Ennek fele, v, már a körben megvan, a másik fele mögötte adódik hozzá.",
+        "power": "A teljesítménynek két része van. Az első a járművet mozgatja, a második sugárként marad hátra. A nagyobb kör csak a másodikat csökkenti.",
+        "numbers": "Az oldal megnyitásakor, 2 m-rel és 1000 N-nal álló helyzetben, másodpercenként 44 kg levegő megy át. A körben 11,4 m/s a sebessége, messze mögötte 22,8 m/s. 4 m-rel másodpercenként 88 kg, és messze mögötte 11,4 m/s marad.",
+        "helicopters": "A helikoptereknél az számít, mekkora súly jut a rotor körének minden négyzetméterére. Teljes terheléssel a könnyű Robinson R22-nél 14 kg, a nehéz Mil Mi-26-nál 71 kg. A lebegéshez az R22 a modellben kilogrammonként legalább 73 W-ot kíván, a Mi-26 165 W-ot.",
+        "atlas": "Az Atlas helikopter 2013-ban pusztán izomerővel repült, négy, egyenként 20,4 m átmérőjű rotorral. 55 kg volt, ehhez jött a pilóta. Ha ő 80 kg, a modell 851 W-ot ad. A csapat átlagosan 550 W-ot számolt ki előre, és repülés közben valamivel több mint 700 W kellett. Hogy kevesebb is lehet, mint a modellben, az a közeli talaj miatt van: segíti a rotort, és ezzel ez az oldal nem számol.",
+        "to_helicopter": "Miért kell a helikopternek hátul még egy kis rotor:",
+        "to_jetengine": "Ugyanez az ötlet a repülőgépnél, légcsavar helyett ventilátorral:",
+        "to_windturbine": "A szélkerék azért nagy, mert teljesítményt vesz ki a szélből, nem pedig beletesz:",
+        "left_out": "Minden valódi légcsavar többet kíván. A lapátoknak van ellenállásuk, a sugár együtt forog velük, és a végeknél is elvész valami. A nagyobb lapátok nehezebbek, és nagyobb az ellenállásuk, ezért minden célra van egy legjobb méret. Hiányzik a nagyon gyors levegő, a gőzbuborékok a vízben és a hajótest is, amelynek a nyomvizében a hajócsavar forog."
+      },
+      "computed": {
+        "system": "Adott a tolóerő, a terület, a haladás és a sűrűség. A tömeg és a tolóerő két egyenlete együtt v-ben másodfokú, és csak az egyik megoldás pozitív.",
+        "solved": "A sebesség, amely a körig hozzáadódik. Álló helyzetben V nulla, és csak a gyök marad. Minél gyorsabb a haladás, annál kisebb v.",
+        "browser": "Az oldal ezzel a képlettel számol a böngészőben. Az áramlás két vége és a körben mért sebesség a modellből származik. A kettő közötti átmenet rajz: így nő a sebesség egy egyenletes örvénycső tengelyén."
+      },
+      "symbols": {
+        "flow": "a körön egy másodperc alatt átmenő tömeg",
+        "rho": "a levegő vagy a víz sűrűsége",
+        "A": "a kör területe",
+        "V": "a haladás sebessége",
+        "v": "a körig hozzáadódó sebesség",
+        "T": "tolóerő",
+        "P": "legkisebb teljesítmény"
+      }
+    },
+    "checks": {
+      "cases": {
+        "propeller": {
+          "static": {
+            "title": "80 N álló helyzetben legalább 860 W",
+            "setting": "0,6 m átmérőjű légcsavar, 80 N, állva, tengerszinti levegő",
+            "reads": "A teljesítmény a tolóerő szorozva a körbeli sebességgel.",
+            "why": "Az álló helyzet teljesítményét ellenőrzi egy tankönyv kidolgozott példáján. Az ott mért légcsavar 1,35 kW-ot kíván, jóval többet ennél a minimumnál."
+          },
+          "flight": {
+            "title": "Egy repülőgép légcsavarja 55 m/s-nál",
+            "setting": "2 m átmérő, 1800 N, 55 m/s, 1,18 kg/m³ sűrűségű levegő",
+            "reads": "A teljesítmény a tolóerő szorozva a haladással, plusz a tolóerő szorozva a körig hozzáadódó sebességgel.",
+            "why": "A menet közbeni teljesítményt ellenőrzi. A 106,4 kW-ból 99 kW mozgatja a repülőgépet."
+          },
+          "small": {
+            "title": "Két méret: a kis légcsavar",
+            "setting": "1,5 m átmérő, 2000 N, 45 m/s, 1,10 kg/m³ sűrűségű levegő",
+            "reads": "A teljesítmény a tolóerő szorozva a haladással, plusz a tolóerő szorozva a körig hozzáadódó sebességgel.",
+            "why": "A méret hatását ellenőrzi a következő példával együtt."
+          },
+          "large": {
+            "title": "Két méret: a nagy légcsavar",
+            "setting": "2,2 m átmérő, különben mint a kicsi",
+            "reads": "A teljesítmény a tolóerő szorozva a haladással, plusz a tolóerő szorozva a körig hozzáadódó sebességgel.",
+            "why": "Azt ellenőrzi, hogy a nagyobb légcsavar 9,3 kW-tal kevesebbet kíván. A tankönyv azt is megnevezi, ami ellene szól: a lapátok ellenállása, a végek sebessége, a súly és a talajtól való távolság."
+          },
+          "boat": {
+            "title": "Mennyit hasznosít egy kis csónak csavarja",
+            "setting": "0,3 m átmérő, 1000 N, 4 m/s, tengervíz",
+            "reads": "A csónakot mozgató rész csak attól függ, mekkora a tolóerő a területhez, a sűrűséghez és a haladás négyzetéhez képest.",
+            "why": "A hasznos részt ellenőrzi vízben, az MIT egyik jegyzetének képletével. A csónak számai a mieink."
+          },
+          "fourfold": {
+            "title": "Négyszeres kör, fele teljesítmény",
+            "setting": "4 m átmérő 2 m helyett, 1000 N, állva",
+            "reads": "A gyök alatt négyszeres terület a felére csökkenti a teljesítményt.",
+            "why": "Azt a mondatot ellenőrzi, amelyről az oldal szól.",
+            "step": "Álló helyzetben a sebesség messze hátul kétszer akkora, mint a körben. Ebből 2 m-re 11,4 kW teljesítmény adódik. A négyszeres terület ezt 5,7 kW-ra felezi."
+          }
+        }
+      },
+      "symbols": {
+        "propeller_P": "legkisebb teljesítmény",
+        "propeller_T": "tolóerő",
+        "propeller_rho": "a levegő vagy a víz sűrűsége",
+        "propeller_A": "a kör területe",
+        "propeller_V": "a haladás sebessége",
+        "propeller_v": "a körig hozzáadódó sebesség",
+        "propeller_eta": "a teljesítmény járművet mozgató része",
+        "propeller_P4": "legkisebb teljesítmény négyszeres körrel"
+      }
+    }
+  }
+}

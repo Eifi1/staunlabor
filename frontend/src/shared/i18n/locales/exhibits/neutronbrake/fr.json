@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "neutronbrake": {
+      "at": {
+        "neutron": "Un neutron, une brique des noyaux atomiques sans charge électrique, traverse une matière et heurte un noyau après l’autre. Tout juste sorti d’une fission nucléaire, il file à environ 20 000 km/s.",
+        "page": "Ici, vous choisissez le noyau et regardez choc après choc. Sur le plomb, le neutron rebondit presque aussi vite qu’il est venu. Le noyau de l’hydrogène ordinaire pèse presque exactement autant que le neutron : touché en plein centre, il s’envole à sa place, et le neutron s’arrête."
+      },
+      "view_hit": "Un neutron heurte un noyau atomique",
+      "view_journey": "Énergie du neutron après chaque choc",
+      "view_transfer": "Part de l’énergie cédée selon la masse du noyau",
+      "play": {
+        "title": "Choc après choc",
+        "hint": "Faites buter le neutron contre l’hydrogène, puis contre le plomb. Ensuite, visez vous-même : en plein centre.",
+        "again": "Nouveau neutron",
+        "end": "À la fin",
+        "nucleus": "Noyau (masse, neutron = 1)",
+        "nuclei": {
+          "hydrogen": "Hydrogène (1)",
+          "deuterium": "Hydrogène lourd (2)",
+          "carbon": "Carbone (12)",
+          "oxygen": "Oxygène (16)",
+          "lead": "Plomb (207)"
+        },
+        "way": "Comment le neutron touche",
+        "way_chance": "Au hasard",
+        "way_aimed": "En visant",
+        "offset": "Écart au centre",
+        "offset_hint": "0 touche en plein centre ; à 1, les deux billes ne feraient plus que se frôler. En visant, tous les chocs sont pareils, ce que personne ne peut faire en réalité.",
+        "hits": "Chocs jusqu’ici",
+        "hits_hint": "Glissez pour sauter des chocs.",
+        "loss_tile": "Perte par choc, en moyenne",
+        "loss_aimed_tile": "Perte par choc",
+        "total_tile": "Chocs de ce neutron jusqu’à la fin",
+        "mean_tile": "Chocs, moyenne de nombreux neutrons",
+        "status": {
+          "start": "Encore aucun choc : {{energy}}, {{speed}} km/s. Chocs qu’il faut encore à ce neutron jusqu’à la fin : {{total}}.",
+          "flying": "Après le choc {{hits}} sur {{total}} : {{energy}}, {{speed}} km/s. C’est {{share}} % de la vitesse du début.",
+          "thermal": "Après le choc {{hits}}, le dernier : {{energy}}, {{speed}} km/s. Le neutron compte maintenant comme freiné : il n’a pas plus d’énergie que n’en veut la chaleur d’une pièce.",
+          "stopped": "Un seul choc, et le neutron s’arrête. Toute son énergie est maintenant au noyau, tout aussi lourd."
+        }
+      },
+      "scene": {
+        "before": "Avant",
+        "after": "Après",
+        "neutron": "Neutron",
+        "nucleus": "Noyau :",
+        "caption": "En pointillé, le chemin du neutron avant le choc ; en trait plein, les chemins d’après, tous montrés pendant la même durée : plus une trace est courte, plus c’est lent. Avant chaque choc, le neutron est de nouveau dessiné aussi rapide, si lent soit-il déjà. Plus le noyau est lourd, plus la bille est grande ; les noyaux n’ont pas cet aspect."
+      },
+      "journey": {
+        "hits": "Chocs",
+        "warm": "Chaleur d’une pièce : 0,025 eV",
+        "caption": "L’énergie de ce neutron après chaque choc ; chaque ligne vers le haut vaut mille fois plus. En pâle, ce qui vient encore. En tirets, la descente moyenne de nombreux neutrons. L’échelle s’arrête à 0,001 eV ; ce qui est en dessous est posé sur sa base.",
+        "caption_aimed": "L’énergie de ce neutron après chaque choc ; chaque ligne vers le haut vaut mille fois plus. En pâle, ce qui vient encore. En visant, chaque choc prend la même part. L’échelle s’arrête à 0,001 eV ; un neutron à l’arrêt y est aussi."
+      },
+      "transfer": {
+        "lost": "Énergie cédée en un choc",
+        "mass": "Masse du noyau (neutron = 1)",
+        "caption": "Trait plein : touché au centre. Tirets : en moyenne, au hasard. H hydrogène, D hydrogène lourd, C carbone, O oxygène, Pb plomb. Aucun noyau n’est plus léger que celui de l’hydrogène ; la partie gauche vaut pour des billes."
+      },
+      "sweet": {
+        "equal": "L’important n’est pas que le noyau soit lourd, mais qu’il soit aussi lourd. Alors seulement, un choc peut tout prendre au neutron. Un partenaire cent fois plus lourd lui prend aussi peu qu’un partenaire cent fois plus léger, 4 % au plus.",
+        "why": "Un noyau très lourd ne recule guère ; le neutron rebondit comme une balle contre un mur. Un partenaire très léger est projeté au loin et n’emporte que peu. À poids égal, les deux échangent leurs rôles, comme deux boules de billard : l’une s’arrête, l’autre roule.",
+        "count": "Dans ce modèle, il faut en moyenne à un neutron ce nombre de chocs pour être freiné : 19 sur l’hydrogène, 26 sur l’hydrogène lourd, 116 sur le carbone, 152 sur l’oxygène, 1890 sur le plomb."
+      },
+      "model": {
+        "push": "Dans un choc élastique, la quantité de mouvement et l’énergie cinétique des deux ensemble ne changent pas. Ce qu’en cède le neutron ne dépend que de deux choses : le poids du noyau et la distance au centre où il le touche.",
+        "kept": "Voici la part de son énergie que garde le neutron : la plus petite s’il touche le centre (b = 0), toute s’il ne fait que frôler (b = 1). À masse égale, α est nul ; pour le plomb, il vaut 0,98.",
+        "chance": "Dans une matière, personne ne vise. Le neutron touche chaque endroit du disque du noyau avec la même probabilité ; ainsi, toute perte entre zéro et la plus grande possible est également probable.",
+        "mean": "En moyenne, la moitié de la plus grande perte possible s’en va : 50 % de l’énergie sur l’hydrogène, 14 % sur le carbone, un peu moins de 1 % sur le plomb.",
+        "water": "L’eau freine donc grâce à son hydrogène : deux de ses atomes sur trois en sont. Les noyaux d’oxygène ne prennent au neutron que 11 % par choc en moyenne. La paraffine et beaucoup de plastiques contiennent aussi beaucoup d’hydrogène.",
+        "real": "En réalité, un noyau lourd n’est pas tout à fait aussi impuissant qu’ici. Un neutron rapide peut l’exciter et y perdre bien plus d’énergie qu’en rebondissant simplement. Devenu trop lent pour cela, il ne lui reste que le rebond.",
+        "caught": "Freiné ne veut pas dire disparu : même lent, un neutron vole encore jusqu’à ce qu’un noyau le capture. Et cette page compte des chocs, pas des centimètres ; la distance entre deux chocs dépend de la matière.",
+        "to_cradle": "Des billes de même poids qui se transmettent tout :",
+        "to_reactor": "Ce que font les neutrons dans un réacteur :",
+        "to_shielding": "Contre d’autres rayonnements, le plomb est bien utile :"
+      },
+      "computed": {
+        "system": "Pas d’équation différentielle ici, juste un calcul après l’autre : chaque choc multiplie l’énergie par la part qui reste. Le hasard tire b² uniformément entre 0 et 1. On compte de 2 MeV à 0,025 eV au plus, soit un quatre-vingt-millionième.",
+        "decrement": "Comme les parts se multiplient, on compte en logarithmes : ξ est la baisse moyenne du logarithme de l’énergie par choc. Pour l’hydrogène (α = 0), ξ = 1 ; pour le plomb, 0,0096.",
+        "count": "N est la formule habituelle ; pour l’hydrogène, elle donne 18,2. En moyenne, c’est un peu plus, car le dernier choc dépasse le plus souvent le but : 19,2. Ici, le supplément n’est jamais plus grand qu’un choc.",
+        "halving": "Un piège : sur l’hydrogène, un choc divise l’énergie par deux en moyenne, et en la divisant quelque 26 fois on y est. Pourtant, 19 chocs suffisent en moyenne, car quelques coups en plein centre prennent presque tout et en épargnent beaucoup d’autres.",
+        "drawn": "Les billes lisses sont l’image. Pour de vrais noyaux, toute perte jusqu’à la plus grande est également probable tant que le neutron, vu du centre de masse commun, rebondit aussi souvent dans toutes les directions. La page le suppose à toute énergie. Les masses sont arrondies à des masses entières de neutron.",
+        "left_out": "Laissé de côté : qu’un neutron peut exciter des noyaux lourds et être capturé, que les noyaux bougent eux-mêmes, ce qui compte en fin de parcours, et que l’hydrogène de l’eau est lié dans des molécules."
+      },
+      "symbols": {
+        "energies": "énergie du neutron avant et après le choc",
+        "E": "énergie du neutron avant le choc",
+        "b": "écart au centre, de 0 à 1 (1 : frôlé)",
+        "alpha": "plus petite part de l’énergie qui peut rester",
+        "A": "masse du noyau en masses de neutron",
+        "loss": "énergie perdue par choc, en moyenne",
+        "xi": "baisse moyenne de ln E par choc",
+        "N": "nombre de chocs selon la formule habituelle",
+        "mean": "nombre de chocs, moyenne de nombreux neutrons",
+        "ends": "énergie au départ et au but"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "neutronbrake_E": "énergie du neutron avant le choc",
+        "neutronbrake_A": "masse du noyau en masses de neutron",
+        "neutronbrake_loss": "énergie perdue par choc, en moyenne",
+        "neutronbrake_xi": "baisse moyenne de ln E par choc",
+        "neutronbrake_N": "nombre de chocs selon la formule habituelle",
+        "neutronbrake_mean": "nombre de chocs, moyenne de nombreux neutrons",
+        "neutronbrake_ends": "énergie au départ et au but",
+        "neutronbrake_v": "vitesse du neutron avant et après le choc",
+        "neutronbrake_speed": "vitesse du neutron",
+        "neutronbrake_joule": "énergie du neutron (0,025 eV = 4,0·10⁻²¹ J)",
+        "neutronbrake_m": "masse du neutron"
+      },
+      "cases": {
+        "neutronbrake": {
+          "kick": {
+            "title": "Retour du plomb",
+            "setting": "Plomb, en visant le centre, un choc.",
+            "reads": "Le noyau est 207 fois plus lourd. Le neutron garde 206/208 de sa vitesse, 99 %, et repart en arrière.",
+            "why": "Vérifie le choc avec la formule pour deux billes qui se heurtent de front. La valeur absolue seulement : le neutron fait demi-tour."
+          },
+          "half": {
+            "title": "La moitié sur l’hydrogène",
+            "setting": "Hydrogène, au hasard.",
+            "reads": "En moyenne, le neutron perd la moitié de son énergie.",
+            "why": "Vérifie la perte moyenne avec le cours du MIT, qui la tire de la répartition uniforme."
+          },
+          "hydrogen": {
+            "title": "18 chocs sur l’hydrogène",
+            "setting": "Hydrogène, au hasard ; la formule habituelle.",
+            "reads": "De 2 MeV à 0,025 eV : ln 80 000 000 = 18,2, divisé par ξ = 1.",
+            "why": "Vérifie le nombre habituel de chocs avec le tableau de Wikipédia, qui donne des chocs entiers."
+          },
+          "carbon": {
+            "title": "114 chocs sur le carbone",
+            "setting": "Carbone, au hasard ; la formule habituelle.",
+            "reads": "Avec A = 12, ξ = 0,158, et 18,2 divisé par 0,158 donne 115,3.",
+            "why": "Vérifie la formule de ξ. Le tableau prend ξ = 0,1589 et arrive donc à un bon choc de moins."
+          },
+          "slow": {
+            "title": "Le but en vitesse",
+            "setting": "Un neutron d’exactement 0,025 eV. Rien à régler.",
+            "reads": "L’énergie et la masse donnent la vitesse : 2,19 km/s.",
+            "why": "Vérifie le passage de l’énergie à la vitesse qu’affiche la ligne d’état."
+          },
+          "mean": {
+            "title": "Un choc de plus que d’habitude",
+            "setting": "Hydrogène, au hasard, moyenne de nombreux neutrons.",
+            "reads": "À ln 80 000 000 = 18,2 s’ajoute exactement un choc : 19,2.",
+            "why": "Vérifie le supplément à la formule habituelle là où il se calcule à la main.",
+            "step": "À masse égale, E′/E est réparti uniformément entre 0 et 1. Les chocs, reportés l’un après l’autre sur ln E, tombent alors comme des événements au hasard, un par unité en moyenne. Au-dessus du but, il y en a donc 18,2 en moyenne, auxquels s’ajoute le choc qui le franchit."
+          }
+        }
+      }
+    }
+  }
+}

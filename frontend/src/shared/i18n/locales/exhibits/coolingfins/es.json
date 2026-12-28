@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "coolingfins": {
+      "at": {
+        "chip": "El chip de un procesador es más o menos como la uña del pulgar. Toda la electricidad que consume se convierte en calor, aquí 65 W. Por eso lleva encima una placa de aluminio de 5 por 5 cm con aletas finas, y un pequeño ventilador sopla aire entre ellas.",
+        "page": "Usted decide cuántas aletas hay, qué altura y qué grosor tienen. Debajo lee cuánto se calienta la placa y cuánto aire pasa todavía."
+      },
+      "view_comb": "El disipador: a la izquierda de frente, con aletas, placa y chip; a la derecha desde arriba, con el aire en los huecos",
+      "view_chart": "Gráfico: calentamiento de la placa según el número de aletas. Con el ventilador baja hasta un número óptimo y luego vuelve a subir; con viento constante baja casi en todas partes.",
+      "play": {
+        "title": "El peine sobre el chip",
+        "hint": "Ponga más aletas sobre el chip hasta que la placa ya no se enfríe más. Compare después con el viento constante.",
+        "winds": {
+          "fan": "Ventilador pequeño",
+          "steady": "Viento constante, 2 m/s"
+        },
+        "fins": "Número de aletas",
+        "height_mm": "Altura de las aletas",
+        "thick_mm": "Grosor de una aleta",
+        "power_w": "Calor del chip",
+        "power_w_hint": "En el modelo, el doble de calor calienta la placa el doble por encima del aire.",
+        "caption": "A escala; cuanto más rojo, más caliente. Abajo a la izquierda, la temperatura de la placa; a la derecha, el aire que pasa. Los trazos son el aire, doscientas veces más lento. Los procesadores reales se frenan si se calientan demasiado; el modelo, no.",
+        "chart_caption": "Cuántos grados está la placa por encima del aire. El punto es su disipador; un triángulo en el borde superior significa: más caliente de lo que abarca el gráfico.",
+        "status": {
+          "few": "{{fins}} aletas: la placa llega a {{plate}} °C. Cada segundo pasan {{flow}} L de aire, pero encuentran poca superficie. Más aletas enfriarían mejor.",
+          "good": "{{fins}} aletas: la placa llega a {{plate}} °C. Con este ventilador y aletas de esta altura y grosor no se logra mucho menos.",
+          "many": "{{fins}} aletas: la placa llega a {{plate}} °C. Los huecos miden solo {{gap}} mm y el ventilador hace pasar {{flow}} L de aire por segundo. Menos aletas enfriarían mejor.",
+          "steady": "{{fins}} aletas con viento constante: la placa llega a {{plate}} °C. Empujar el aire por los huecos requiere {{drop}} Pa; el ventilador pequeño daría como máximo {{most}} Pa.",
+          "steady_strong": "{{fins}} aletas con viento constante: la placa llega a {{plate}} °C. Para ello hace falta una presión de {{drop}} Pa. El ventilador pequeño nunca lo logra: da como máximo {{most}} Pa."
+        },
+        "tiles": {
+          "plates": "Superficie de las aletas frente a la placa",
+          "bare": "Lo que cedería la placa igual de caliente sin aletas",
+          "gap": "Hueco entre dos aletas",
+          "drop": "Presión que necesita el aire",
+          "tip": "Punta de las aletas",
+          "efficiency": "Eficiencia de las aletas"
+        }
+      },
+      "scene": {
+        "front": "de frente",
+        "above": "desde arriba",
+        "chip": "chip: {{value}} W",
+        "speed": "en el hueco {{value}} m/s"
+      },
+      "chart": {
+        "fan": "con el ventilador pequeño",
+        "steady": "con viento constante de 2 m/s",
+        "axis": "número de aletas (vertical: °C sobre el aire)"
+      },
+      "model": {
+        "intro": "El aire absorbe mal el calor. Con veinte aletas, cada metro cuadrado de este disipador pasa al aire solo unos 23 W por grado de diferencia. Para que baste una diferencia pequeña hace falta mucha superficie.",
+        "warming": "Esto se calienta el disipador por encima del aire al pie de las aletas. Mucha superficie ayuda mientras h también siga siendo grande.",
+        "surface": "Veinte aletas de 5 cm de altura tienen cuarenta veces la superficie de la placa.",
+        "choke": "Pero cada aleta estrecha los huecos. El aire roza con las paredes y el ventilador apenas puede con esa resistencia. En huecos muy estrechos, el poco aire pronto está tan caliente como las aletas y ya no absorbe nada.",
+        "fin": "La eficiencia dice cuánto cede una aleta comparada con otra que estuviera tan caliente en la punta como en la base.",
+        "thin": "Las aletas finas dejan más sitio al aire, pero conducen peor el calor hacia arriba. Veinte aletas de 0,2 mm tienen una eficiencia del 55 %: sus puntas están a solo 43 °C y la placa llega a 75 °C. Con 1 mm son 84 % y 58 °C. Un buen término medio en el modelo son 26 aletas de 0,5 mm: 59 °C con un tercio menos de metal en las aletas."
+      },
+      "computed": {
+        "intro": "Todo está en equilibrio: el disipador cede tanto como aporta el chip. Cuánto calor pasa al aire lo dice una fórmula que Teertstra y sus colegas establecieron en 1999 para el aire entre dos placas:",
+        "nusselt": "La fórmula une dos casos límite: huecos estrechos, en los que el aire se calienta tanto como las aletas, y anchos, en los que solo se calienta una capa fina junto a la pared.",
+        "fan": "Culham y Muzychka reunieron el resto en 2001: la presión que pierde el aire en el peine y lo que aún logra un ventilador de 4 cm. Cuanto más aire mueve, menos presión le queda. El aire se ajusta donde ambas presiones son iguales; la página busca ese punto por bisección.",
+        "pressure": "Esta presión le cuesta el peine al aire: roce con las paredes, más estrecharse al entrar y ensancharse al salir.",
+        "measured": "Teertstra y sus colegas midieron un disipador de 15 aletas. Su fórmula, con la eficiencia, acertó con un error medio del 2,1 % y como máximo del 6 %. En un ensayo posterior del mismo laboratorio, la fuente calentaba solo el 5 % de la placa. Esta se calentó mucho más en el centro que en el borde, y la fórmula falló hasta en un 19 %.",
+        "assumed": "Se supone aire a 25 °C con los valores de tabla para esa temperatura y aluminio que conduce 200 W por metro y grado. Con aletas de 5 cm de altura y 1 mm de grosor, la fórmula de Teertstra vale con el ventilador de 7 a 39 aletas; con menos se usa fuera de su intervalo.",
+        "left_out": "No se incluye: que el chip es mucho más pequeño que la placa ni la pasta entre ambos, por lo que el propio chip está más caliente que la placa; la radiación térmica; los remolinos; el aire que pasa de largo."
+      },
+      "sweet": {
+        "answer": "Muchas aletas dan mucha superficie. Con veinte, la placa llega a 58 °C; sin aletas cedería a esa temperatura solo 1,5 en vez de 65 W. Pero también puede haber demasiadas: con cuarenta, los huecos miden 0,26 mm, pasan solo 0,5 en vez de 2,1 L de aire por segundo y la placa llega a 144 °C. Para este ventilador y aletas de 1 mm, en el modelo lo mejor son veinte. ¿Y por qué finas? Las aletas finas dejan más sitio al aire y necesitan menos metal. Pero si son demasiado finas, conducen mal el calor hasta sus puntas.",
+        "steady": "Si soplara constantemente a 2 m/s, lo mejor serían cuarenta, con 38 °C. Harían falta unos 420 Pa, y el ventilador pequeño logra como máximo 44.",
+        "hob": "Cuánto es eso: si suponemos 1,5 cm² para el chip, cada centímetro cuadrado cede 43 W. En una placa de cocina de 18 cm con 1500 W son 6 W, así que el chip calienta por superficie unas siete veces más.",
+        "link_pipe": "Donde no hay sitio para aletas, un tubo se lleva primero el calor:",
+        "link_lung": "También el cuerpo necesita mucha superficie en poco espacio:"
+      },
+      "symbols": {
+        "dT": "Calentamiento por encima del aire",
+        "P": "Calor del chip por segundo",
+        "h": "Calor que pasa al aire por superficie y grado",
+        "eta": "Eficiencia de las aletas",
+        "AR": "Superficie de todas las aletas",
+        "AG": "Superficie de la placa entre las aletas",
+        "m": "Rapidez con que la aleta se enfría hacia arriba",
+        "lambda": "Conductividad térmica del aluminio, 200",
+        "L": "Longitud de las aletas en el sentido del aire",
+        "nu": "Viscosidad cinemática del aire",
+        "Pr": "Número de Prandtl del aire, 0,73",
+        "v": "Velocidad del aire en el hueco",
+        "lambdaL": "Conductividad térmica del aire",
+        "pV": "Presión que el aire pierde en el peine",
+        "Q": "Aire por segundo",
+        "rho": "Densidad del aire",
+        "f": "Factor de fricción, mayor en huecos estrechos",
+        "AW": "Superficie de las paredes que roza el aire",
+        "F": "Sección delante del peine",
+        "K": "Pérdida al entrar y al salir",
+        "H": "Altura de las aletas",
+        "t": "Grosor de una aleta",
+        "b": "Anchura del hueco",
+        "N1": "Caso límite de huecos estrechos",
+        "N2": "Caso límite de huecos anchos",
+        "R": "Número de Reynolds del hueco, por anchura entre longitud"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingfins_dT": "Calentamiento por encima del aire",
+        "coolingfins_P": "Calor del chip por segundo",
+        "coolingfins_h": "Calor que pasa al aire por superficie y grado",
+        "coolingfins_eta": "Eficiencia de las aletas",
+        "coolingfins_AR": "Superficie de todas las aletas",
+        "coolingfins_AG": "Superficie de la placa entre las aletas",
+        "coolingfins_m": "Rapidez con que la aleta se enfría hacia arriba",
+        "coolingfins_lambda": "Conductividad térmica del aluminio, 200",
+        "coolingfins_L": "Longitud de las aletas en el sentido del aire",
+        "coolingfins_nu": "Viscosidad cinemática del aire",
+        "coolingfins_Pr": "Número de Prandtl del aire, 0,73",
+        "coolingfins_v": "Velocidad del aire en el hueco",
+        "coolingfins_lambdaL": "Conductividad térmica del aire",
+        "coolingfins_pV": "Presión que el aire pierde en el peine",
+        "coolingfins_Q": "Aire por segundo",
+        "coolingfins_rho": "Densidad del aire",
+        "coolingfins_f": "Factor de fricción, mayor en huecos estrechos",
+        "coolingfins_AW": "Superficie de las paredes que roza el aire",
+        "coolingfins_F": "Sección delante del peine",
+        "coolingfins_K": "Pérdida al entrar y al salir",
+        "coolingfins_d": "Grosor de la placa",
+        "coolingfins_A": "Superficie de la placa",
+        "coolingfins_pL": "Presión que aún da el ventilador",
+        "coolingfins_Theta": "Temperatura de la aleta sobre el aire, a la altura y",
+        "coolingfins_y": "Altura sobre la base de la aleta",
+        "coolingfins_P0": "Calor que cede la placa sin aletas",
+        "coolingfins_h0": "Calor que pasa en la placa lisa por superficie y grado",
+        "coolingfins_V": "Velocidad del viento delante del disipador"
+      },
+      "cases": {
+        "coolingfins": {
+          "ten_fins": {
+            "title": "Diez aletas con viento constante: 36,2 K",
+            "setting": "10 aletas de 25 mm de altura y 1 mm de grosor, 30 W, viento constante de 2 m/s.",
+            "reads": "Cuánto se calienta la placa por encima del aire.",
+            "why": "Comprueba la transmisión de calor y la eficiencia con un ejemplo calculado por Culham y Muzychka. No indican sus valores para el aire; el modelo da 35,8 K, se permite un 2 %."
+          },
+          "pressure": {
+            "title": "25 aletas con viento constante: 33,4 Pa",
+            "setting": "25 aletas de 25 mm de altura y 1 mm de grosor, 30 W, viento constante de 2 m/s.",
+            "reads": "La presión que necesita el aire.",
+            "why": "Comprueba la resistencia del peine con el mismo trabajo, que da 3,41 mm de columna de agua. El modelo da 32,7 Pa, se permite un 3 %."
+          },
+          "fan_flow": {
+            "title": "Ventilador y 20 aletas: 2,09 L de aire por segundo",
+            "setting": "20 aletas de 50 mm de altura y 1 mm de grosor, 30 W, ventilador pequeño.",
+            "reads": "El aire que pasa por el peine.",
+            "why": "Comprueba dónde se equilibran ventilador y peine. El trabajo da para ello una curva por sus puntos: 0,835 m/s en 25 cm². El modelo da 2,11 L/s, se permite un 2 %."
+          },
+          "fan_warm": {
+            "title": "Ventilador y 15 aletas: 17,96 K",
+            "setting": "15 aletas de 50 mm de altura y 1 mm de grosor, 30 W, ventilador pequeño.",
+            "reads": "Cuánto se calienta la placa por encima del aire.",
+            "why": "Comprueba todo junto: ventilador, resistencia y calor. El modelo da 17,75 K, se permite un 2 %."
+          },
+          "tip": {
+            "title": "La punta de la aleta: 57,3 °C",
+            "setting": "10 aletas de 25 mm de altura y 1 mm de grosor, 30 W, viento constante de 2 m/s.",
+            "reads": "La temperatura en la punta de las aletas.",
+            "why": "Comprueba la fórmula cerrada de la aleta con un cálculo por rebanadas.",
+            "step": "La aleta se corta en 2000 rebanadas y se calcula desde la punta, por la que no sale calor. Luego se escala para que diez bases y la placa entre ellas lleven juntas 30 W."
+          },
+          "bare": {
+            "title": "La misma placa sin aletas: 2,18 W",
+            "setting": "10 aletas de 25 mm de altura y 1 mm de grosor, 30 W, viento constante de 2 m/s.",
+            "reads": "El calor que cedería la placa sin aletas, igual de caliente.",
+            "why": "Comprueba la comparación con la placa lisa, calculada a mano.",
+            "step": "A 2 m/s sobre 5 cm, h₀ = 24,4 W/(m²·K). Por 25 cm² y 35,7 K da 2,18 W."
+          }
+        }
+      }
+    }
+  }
+}

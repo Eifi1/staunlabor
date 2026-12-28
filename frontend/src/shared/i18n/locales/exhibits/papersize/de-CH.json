@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "papersize": {
+      "at": {
+        "task": "Nehmen Sie ein A4-Blatt und schneiden Sie es quer in der Mitte durch. Sie haben zwei kleinere Blätter, und jedes hat wieder dieselbe Form wie das ganze.",
+        "page": "Hier beginnt es mit einem Blatt von einem Quadratmeter, das immer wieder halbiert wird. Versuchen Sie dasselbe mit einem amerikanischen Blatt oder mit einer Form, die Sie selbst wählen."
+      },
+      "view_sheet": "Ein Blatt, immer wieder halbiert: die weggelegten Hälften mit ihren Namen, farbig das Blatt, das übrig bleibt",
+      "view_shape": "Links das farbige Blatt, auf die Fläche des ganzen Blatts vergrössert, gestrichelt die Form des ganzen; rechts zwei Seiten, auf ein Blatt verkleinert, und was davon leer bleibt",
+      "play": {
+        "title": "Das Blatt halbieren",
+        "hint": "Halbieren Sie das Blatt und achten Sie auf seine Form. Vergleichen Sie dann mit dem amerikanischen Blatt.",
+        "sheet": "Das Blatt",
+        "sheets": {
+          "a": "A-Reihe",
+          "letter": "USA",
+          "own": "eigenes"
+        },
+        "cuts": "Wie oft halbiert",
+        "ratio": "Lange Seite durch kurze Seite, am Anfang",
+        "ratio_hint": "Wer hier zieht, wählt ein eigenes Blatt von einem Quadratmeter. 1 ist ein Quadrat, bei 2 ist das Blatt doppelt so lang wie breit.",
+        "caption": "Geschnitten wird immer quer durch die lange Seite, eine Hälfte wird weggelegt. Die Zahl sagt, wie oft das Blatt halbiert ist. Jedes Anfangsblatt ist hier gleich hoch gezeichnet.",
+        "shape_caption": "Links: das farbige Blatt, vergrössert, bis es so viel Fläche hat wie das ganze. Gestrichelt: die Form des ganzen. Rechts: zwei Seiten, verkleinert auf ein Blatt derselben Grösse; was zwischen ihnen und dem Rand leer bleibt, hat eine andere Farbe.",
+        "status": {
+          "metre": "A0 misst {{short}} auf {{long}} mm, das ist ein Quadratmeter. Was wird aus der Form, wenn Sie es halbieren?",
+          "same": "A{{n}} misst {{short}} auf {{long}} mm. Die Form ist dieselbe wie vor jedem Schnitt: Die lange Seite ist {{ratio}}-mal so lang wie die kurze.",
+          "four": "Das ist A4: {{short}} auf {{long}} mm. Nach vier Schnitten ist das farbige Blatt ein Sechzehntel des Quadratmeters, und seine Form ist noch immer die von A0.",
+          "start": "Das ganze Blatt misst {{short}} auf {{long}} mm, die lange Seite ist {{ratio}}-mal so lang wie die kurze. Was wird daraus, wenn Sie es halbieren?",
+          "other": "Eine andere Form: Die lange Seite ist jetzt {{ratio}}-mal so lang wie die kurze, vor dem Schnitt war sie {{before}}-mal so lang.",
+          "back": "Das Blatt misst {{short}} auf {{long}} mm, und die Form vom Anfang ist wieder da: {{ratio}}. Bei diesem Blatt gelingt das nur mit jedem zweiten Schnitt."
+        },
+        "tiles": {
+          "short": "Kurze Seite",
+          "long": "Lange Seite",
+          "ratio": "Lange durch kurze Seite",
+          "blank": "Leer bei zwei Seiten auf einem Blatt"
+        }
+      },
+      "scene": {
+        "size": "{{short}} × {{long}} mm",
+        "enlarged": "vergrössert",
+        "shape": "lang : kurz = {{ratio}}",
+        "two": "zwei auf einem Blatt",
+        "blank": "leer: {{share}} %"
+      },
+      "model": {
+        "intro": "Halbiert man ein Blatt quer durch die lange Seite, wird die alte kurze Seite zur neuen langen. Die neue kurze ist die Hälfte der alten langen.",
+        "half": "Das Verhältnis der Hälfte ist also 2 geteilt durch das Verhältnis des ganzen Blatts. Aus 1.5 wird 1.333, aus einem Quadrat ein Blatt, das doppelt so lang ist wie breit.",
+        "twice": "Ist ein Blatt höchstens doppelt so lang wie breit, kommt beim nächsten Halbieren immer das alte Verhältnis zurück. Ein solches Blatt wechselt darum nur zwischen zwei Formen hin und her. Die Frage ist, wann die beiden gleich sind.",
+        "root": "Gleich sind sie nur, wenn das Verhältnis mit sich selbst malgenommen 2 ergibt. Das ist die Wurzel aus 2, etwa 1.414: die Diagonale eines Quadrats, geteilt durch seine Seite.",
+        "size": "Damit steht die Form fest, aber noch nicht die Grösse. Dafür hat man den Quadratmeter genommen: A0 hat diese Fläche, A1 die Hälfte davon und so weiter.",
+        "answer": "Darum misst A4 so krumm. Es ist ein Sechzehntel eines Quadratmeters in der einzigen Form, die beim Halbieren bleibt: 210 auf 297 mm. Beide Bedingungen sind einfach, nur die Längen, die daraus folgen, sind es nicht."
+      },
+      "computed": {
+        "sides": "So lang sind die Seiten des Blatts A mit der Nummer n in Metern. Für A4 ergibt das 210.2 auf 297.3 mm.",
+        "rounding": "Die Norm rechnet in ganzen Millimetern: Sie rundet A0 und rundet danach bei jedem Halbieren ab. So sind zwei Hälften nie grösser als das Blatt, aus dem sie geschnitten sind. A5 ist darum 148 mm breit und nicht 149. Die Form stimmt dann nicht mehr ganz: Bei A10, 26 auf 37 mm, ist das Verhältnis 1.423. Diese Seite zeigt die Seiten so, wie die Norm sie angibt, und rechnet Form und leere Fläche ohne Rundung.",
+        "factor": "So stark muss man zwei Seiten verkleinern, damit sie nebeneinander auf ein Blatt derselben Grösse passen. Entweder ist die Breite die Grenze oder die Höhe; das Kleinere gilt.",
+        "blank": "Dieser Teil des Blatts bleibt dann leer. Er ist null, wenn beide Grenzen zusammenfallen, und das ist wieder nur bei der Wurzel aus 2 so. Bei einem Quadrat ist es die Hälfte.",
+        "left_out": "Nicht gerechnet: der Rand, den ein Drucker braucht, die Dicke des Papiers und dass echtes Papier nie genau geschnitten ist. Die Norm erlaubt bei den Seiten von A4 2 mm mehr oder weniger."
+      },
+      "sweet": {
+        "trick": "Zwei Seiten A4 nebeneinander sind ein A3. Auf 71 % verkleinert, füllen sie wieder genau ein A4, ohne leeren Streifen. Zurück geht es mit 141 %. Darum stehen diese beiden Zahlen auf vielen Kopiergeräten.",
+        "simple": "20 auf 30 cm wäre leichter zu merken. Aber die Hälfte wäre 15 auf 20 cm und hätte eine andere Form, und zwei Seiten auf einem Blatt liessen 11.1 % davon leer.",
+        "weight": "Auch der Quadratmeter ist praktisch. Das Gewicht von Papier wird pro Quadratmeter angegeben. Sind es 80 g, dann wiegt ein A4-Blatt ein Sechzehntel davon, also 5 g.",
+        "letter": "In den USA schreibt man auf «Letter», 216 auf 279 mm. Zwei davon ergeben «Tabloid», und das ist mit 1.545 deutlich schlanker als Letter mit 1.294. Zwei Seiten Letter auf einem Blatt lassen 16.3 % leer.",
+        "history": "Die Idee mit der Wurzel aus 2 ist alt: Der Physiker Georg Christoph Lichtenberg beschrieb sie 1786 in einem Brief. Er hatte sie einem Schüler als Aufgabe gestellt und merkte dann, dass sein gewöhnliches Schreibpapier die Form schon hatte.",
+        "link_golden": "Ein anderes Rechteck behält seine Form, wenn man ein Quadrat davon abschneidet:"
+      },
+      "symbols": {
+        "vnew": "Verhältnis der Hälfte, lange durch kurze Seite",
+        "a": "kurze Seite des ganzen Blatts",
+        "b": "lange Seite des ganzen Blatts",
+        "v": "Verhältnis des ganzen Blatts, lange durch kurze Seite",
+        "an": "kurze Seite von A mit der Nummer n",
+        "bn": "lange Seite von A mit der Nummer n",
+        "n": "Zahl der Schnitte ab A0",
+        "f": "Verkleinerung einer Seite, 1 ist die volle Grösse",
+        "blank": "leerer Teil des Blatts, 1 ist das ganze"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papersize": {
+          "a4": {
+            "title": "A4 ist 297 mm lang",
+            "setting": "A-Reihe, 4-mal halbiert.",
+            "reads": "Die lange Seite.",
+            "why": "Prüft die Antwort auf die Frage der Seite: ein Quadratmeter, die Wurzel aus 2 und vier Schnitte ergeben das Mass aus der Norm."
+          },
+          "a5": {
+            "title": "A5 ist 148 mm breit, nicht 149",
+            "setting": "A-Reihe, 5-mal halbiert.",
+            "reads": "Die kurze Seite.",
+            "why": "Prüft die Regel der Norm, bei jedem Halbieren abzurunden. Ohne sie wären es 148.65 mm, gerundet 149."
+          },
+          "area": {
+            "title": "A4 hat 625 cm²",
+            "setting": "A-Reihe, 4-mal halbiert.",
+            "reads": "Die Fläche des Blatts, ungerundet gerechnet.",
+            "why": "Prüft, dass vier Schnitte ein Sechzehntel eines Quadratmeters übrig lassen, wie die Quelle sagt."
+          },
+          "tabloid": {
+            "title": "Tabloid hat eine andere Form als Letter: 1.545",
+            "setting": "USA, 3-mal halbiert.",
+            "reads": "Lange durch kurze Seite.",
+            "why": "Prüft das Blatt, das seine Form nicht behält. Die Quelle nennt für die amerikanischen Blätter abwechselnd 17/11 und 22/17."
+          },
+          "copier": {
+            "title": "Zwei A4 auf einem: 70.7 %",
+            "setting": "A-Reihe, 4-mal halbiert; die Zeichnung rechts.",
+            "reads": "Wie stark die beiden Seiten verkleinert sind.",
+            "why": "Prüft die Zahl auf dem Kopiergerät. Die Quelle nennt 71 % und als genauen Wert die Wurzel aus 0.5."
+          },
+          "blank": {
+            "title": "Zwei Letter auf einem: 16.3 % leer",
+            "setting": "USA, 4-mal halbiert.",
+            "reads": "Der leere Teil des Blatts.",
+            "why": "Prüft, was die falsche Form kostet. Die Quelle sagt nur, dass ein leerer Rand bleibt, nicht wie gross er ist.",
+            "step": "Zwei Letter nebeneinander sind 17 Zoll breit, das quer gelegte Blatt ist 11 Zoll breit: Verkleinerung 11/17 = 0.647. Die zwei Seiten bedecken 2 · 0.647² = 0.837 des Blatts, 16.3 % bleiben leer."
+          }
+        }
+      },
+      "symbols": {
+        "papersize_n": "Zahl der Schnitte",
+        "papersize_v": "lange durch kurze Seite",
+        "papersize_vnew": "lange durch kurze Seite nach einem Schnitt",
+        "papersize_f": "Verkleinerung einer Seite",
+        "papersize_b": "lange Seite, vor dem Runden",
+        "papersize_a5": "kurze Seite von A5",
+        "papersize_b4": "lange Seite von A4",
+        "papersize_floor": "auf ganze Millimeter abgerundet",
+        "papersize_F": "Fläche des Blatts",
+        "papersize_F0": "Fläche von A0, 1",
+        "papersize_blank": "leerer Teil des Blatts"
+      }
+    }
+  }
+}

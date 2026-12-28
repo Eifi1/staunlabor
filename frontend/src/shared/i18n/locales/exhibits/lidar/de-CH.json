@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lidar": {
+      "at": {
+        "robot": "Mancher Saugroboter trägt oben ein rundes Türmchen. Darin dreht sich ein Laser. Er schickt in jede Richtung einen kurzen Lichtblitz und wartet, bis das Echo zurück ist.",
+        "dots": "Aus jeder Zeit wird ein Punkt: so weit in diese Richtung, dort steht etwas. Nach einer Umdrehung zeichnen die Punkte die Wände nach, soweit das Licht sie erreicht hat."
+      },
+      "view_room": "Das Zimmer von oben mit dem Scanner, dem Blitz auf seinem Weg und den Punkten, die er gemessen hat",
+      "view_times": "Für jede Richtung die Zeit, bis das Echo zurück war",
+      "view_trip": "Wo drei Blitze im Lauf der Zeit sind, auf dem Weg zu drei verschieden weit entfernten Wänden und zurück",
+      "view_reach": "Von wie weit weg eine Fläche noch zu sehen ist, je nachdem, wie viel Licht sie zurückwirft",
+      "scene": {
+        "scanner": "Der Scanner im Zimmer"
+      },
+      "chart": {
+        "time": "Zeit hin und zurück (ns)",
+        "direction": "Richtung (°)",
+        "caption": "Mehr hat der Scanner nicht: zu jeder Richtung eine Zeit. 0° ist im Bild rechts, 90° unten. Wo kein Echo kam, ist eine Lücke.",
+        "away": "Abstand des Blitzes vom Scanner (m)",
+        "since": "Zeit seit dem Blitz (ns)",
+        "reach": "Noch zu sehen aus (m)",
+        "share": "Zurückgeworfenes Licht (%)"
+      },
+      "play": {
+        "title": "Umsehen",
+        "hint": "«Abtasten» schickt den Laser einmal rundherum. Hier dauert das 12 s, ein echter Scanner braucht eine Zehntelsekunde. Danach stellen Sie den Scanner anderswohin und tasten wieder ab: Die Punkte der letzten 6 Standorte bleiben. Finden Sie Plätze, von denen aus alles bekannt ist? Drei können genügen.",
+        "scan": "Abtasten",
+        "wipe": "Punkte löschen",
+        "caption": "Das Zimmer von oben, 8 m auf 5 m, mit zwei Schränken und einer Trennwand in der Mitte. Ziehen Sie den Scanner, oder tippen Sie ins Zimmer. Punkte: Hier kam ein Echo her. Kreuze: Punkte, wo nichts steht. Kleine Ringe: frühere Standorte. Bei grossem Fehler der Uhr fallen einzelne Punkte aus dem Bild.",
+        "walls": "Wände zeigen",
+        "walls_hint": "Aus: Sie sehen nur, was der Scanner weiss",
+        "pane": "Die Trennwand ist",
+        "panes": {
+          "white": "weiss",
+          "black": "schwarz",
+          "glass": "aus Glas",
+          "mirror": "ein Spiegel"
+        },
+        "x_m": "Abstand von der linken Wand",
+        "x_m_hint": "Wo der Scanner steht",
+        "y_m": "Abstand von der oberen Wand",
+        "y_m_hint": "Oben im Bild",
+        "error_ns": "Fehler der Uhr",
+        "error_ns_hint": "So weit liegt eine Messung üblicherweise daneben (Standardabweichung)",
+        "reach_m": "Reichweite auf Weiss",
+        "reach_m_hint": "Aus dieser Entfernung sieht der Scanner eine weisse Wand noch, wenn er sie gerade trifft",
+        "tiles": {
+          "known": "Bekannte Wände und Möbel",
+          "dots": "Punkte aus einer Runde hier",
+          "lost": "Blitze ohne Punkt",
+          "ghosts": "Punkte, wo nichts steht",
+          "error": "Fehler im Abstand",
+          "black": "Schwarz noch zu sehen aus"
+        },
+        "status": {
+          "ready": "Noch kein Punkt. Der Scanner weiss nichts vom Zimmer.",
+          "wall": "Richtung {{angle}}°: Das Echo ist nach {{time}} ns da, also {{m}} m.",
+          "behind": "Richtung {{angle}}°, durch das Glas: Das Echo ist nach {{time}} ns da, also {{m}} m.",
+          "ghost": "Richtung {{angle}}°, über den Spiegel: Das Echo ist nach {{time}} ns da. Der Scanner glaubt an {{m}} m geradeaus.",
+          "faint": "Richtung {{angle}}°: Das Echo ist zu schwach, es gibt keinen Punkt.",
+          "known": "Abgetastete Standorte: {{places}}. Bekannt sind {{share}} % der Wände und Möbel.",
+          "all": "Beim letzten Mal kam jeder Blitz zurück.",
+          "lost": "Beim letzten Mal ohne Punkt geblieben: {{lost}} von 360 Blitzen.",
+          "ghosts": "Punkte vom letzten Mal, wo nichts steht: {{ghosts}}.",
+          "own": "Punkte vom letzten Mal auf dem Glas selbst: {{own}}."
+        }
+      },
+      "model": {
+        "time": "Der Blitz läuft hin und zurück, also zweimal den Abstand. Darum zählt vom ganzen Weg nur die Hälfte.",
+        "time_numbers": "Licht kommt in einer Nanosekunde, einer Milliardstelsekunde, 30 cm weit. Ist das Echo nach 10 ns da, steht die Wand in 1.5 m Abstand, nach 100 ns in 15 m.",
+        "error": "Geht die Uhr falsch, wird auch der Abstand falsch, wieder um den halben Weg.",
+        "error_numbers": "1 ns daneben sind 15 cm daneben. Ein Datenblatt nennt ±3 cm. Dafür muss die Zeit auf 0.2 ns stimmen, und damit beginnt die Seite.",
+        "reach": "Eine matte Fläche streut das Licht nach allen Seiten. Doppelt so weit weg kommt nur ein Viertel davon zurück. Daraus folgt, von wie weit weg der Scanner eine Fläche noch sieht. Verglichen wird mit einer weissen Wand, die 90 % zurückwirft und gerade getroffen wird.",
+        "caption": "Durchgezogen: gerade getroffen. Gestrichelt: 60° schräg. Die Punkte sind Schwarz (10 %) und Weiss (90 %), bei der Reichweite, die Sie eingestellt haben.",
+        "black": "Schwarz wirft hier 10 % zurück, ein Neuntel von Weiss. Zu sehen ist es darum nur auf ein Drittel der Entfernung: bei 9 m auf Weiss noch aus 3 m. Vom Platz am Anfang aus bleiben bei schwarzer Trennwand 47 von 360 Blitzen ohne Punkt. Das Datenblatt eines echten Scanners zeigt dasselbe Verhältnis: Weiss bis 30 m, Schwarz bis 10 m.",
+        "glass": "Glas lässt das meiste Licht durch. Selbst antwortet es nur, wenn der Blitz fast gerade auftrifft: In einem Versuch mit einer Wand dahinter war es über einen Winkel von 2° zu sehen. Hier sind das 2 von 360 Blitzen. Die übrigen messen, was hinter dem Glas steht, und ein Roboter kann die Scheibe übersehen.",
+        "mirror": "Ein Spiegel wirft den Blitz weiter. Davon weiss der Scanner nichts, er setzt den Punkt geradeaus, hinter den Spiegel. Steht er links, erscheint die linke Wand ein zweites Mal, 10.1 m von der echten entfernt und ausserhalb des Zimmers.",
+        "places": "Vom Platz am Anfang aus bekommen bei weisser Trennwand 69 % der Wände und Möbel einen Punkt. Der Rest liegt im Schatten der Trennwand und der Schränke. Kommt ein Standort in der anderen Hälfte dazu, 6.5 m von links, sind es 94 %.",
+        "slam": "Diese Seite weiss, wo der Scanner steht. Ein Roboter weiss es nicht. Er muss aus denselben Punkten den Plan zeichnen und zugleich seinen Platz darin finden. Die Aufgabe heisst SLAM, nach dem Englischen für Ortung und Kartierung zur gleichen Zeit.",
+        "to_bat": "Dasselbe mit Schall statt Licht:",
+        "to_moon": "Dasselbe über die weiteste Strecke:",
+        "to_cable": "Und in einem Kabel:"
+      },
+      "computed": {
+        "rays": "Für jeden der 360 Blitze sucht die Seite die erste Fläche auf seinem Weg. Zur Zeit kommt ein zufälliger Fehler dazu, aus einer Normalverteilung mit der Breite, die Sie einstellen.",
+        "dot": "Aus Abstand und Richtung wird der Punkt im Plan. x zählt nach rechts, y im Bild nach unten.",
+        "strength": "So viel stärker als das schwächste Echo, das der Scanner bemerkt, ist dieses. Unter 1 gibt es keinen Punkt.",
+        "pane": "Das Glas lässt 92 % durch, hin und zurück je einmal. Der Spiegel wirft den Blitz im gleichen Winkel weiter. Dass er selbst nur bis 1° neben gerade antwortet, wie das Glas, nimmt die Seite an.",
+        "known": "Für den bekannten Anteil sind Wände, Trennwand und Schränke in Stücke von rund 25 cm geteilt. Ein Stück ist bekannt, sobald ein Blitz von dort einen Punkt gibt. Was nur im Spiegel zu sehen war, zählt nicht.",
+        "left_out": "Weggelassen: dass der Roboter seinen Platz selbst finden muss, die Breite des Strahls, Kanten, die zwei Echos geben, Tageslicht, die Länge des Blitzes, dass Glas schräg mehr Licht zurückwirft, und alles über und unter der Ebene, in der sich der Laser dreht."
+      },
+      "sweet": {
+        "answer": "Er misst Zeiten. In jede Richtung geht ein Lichtblitz, und eine Uhr stoppt, bis das Echo zurück ist. Zeit und Richtung geben zusammen einen Punkt, alle Punkte zusammen den Grundriss. Farben und Dinge kennt er so nicht, nur Abstände.",
+        "fast": "Schwer ist daran die Uhr. Für 3 m hin und zurück braucht Licht 20 ns. Steht die Wand 1 cm weiter weg, ändert das die Zeit um 0.07 ns.",
+        "caption": "Drei Blitze starten zugleich. Die Balken sind Wände in 1.5 m, 3 m und 4.5 m Abstand. Je weiter die Wand, desto später ist der Blitz wieder bei null.",
+        "still": "Und warum darf sich der Laser dabei drehen? Weil Licht so schnell ist. Ein Scanner mit 32 000 Messungen in der Sekunde hat 31 Mikrosekunden von einem Blitz zum nächsten. Für 10 m hin und zurück braucht das Licht 67 ns, über 400-mal weniger.",
+        "other": "Nicht jeder Saugroboter misst so. Der Laserscanner, den Neato 2008 vorstellte und später auf einen Saugroboter setzte, stoppt keine Zeit. Er sieht den Laserpunkt von der Seite und rechnet den Abstand aus dem Winkel. Andere Roboter benutzen Kameras."
+      },
+      "symbols": {
+        "d": "Abstand der Fläche",
+        "c": "Lichtgeschwindigkeit, 0.2998 m/ns",
+        "t": "Zeit vom Blitz bis zum Echo",
+        "dd": "Fehler des Abstands",
+        "dt": "Fehler der Zeit",
+        "R": "Entfernung, aus der diese Fläche noch zu sehen ist",
+        "Rw": "Reichweite auf Weiss",
+        "rho": "Anteil des Lichts, den die Fläche zurückwirft",
+        "theta": "wie schräg der Blitz auftrifft, 0° ist gerade",
+        "xy": "Ort des Punkts",
+        "x0": "Ort des Scanners",
+        "phi": "Richtung des Blitzes",
+        "S": "Stärke des Echos, das schwächste bemerkte ist 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lidar": {
+          "time": {
+            "title": "2.5 m hin und zurück: 16.66 ns",
+            "setting": "Ein Gegenstand in 2.5 m Abstand.",
+            "reads": "Wikipedia: Ein Gegenstand in 2.5 m Abstand verzögert das Licht um 16.66 ns.",
+            "why": "Prüft die Zeit, aus der jeder Punkt wird. Die Quelle rechnet mit 300 000 km/s und schneidet nach zwei Stellen ab, daher 0.15 % Spielraum."
+          },
+          "black": {
+            "title": "Weiss bis 30 m, Schwarz bis 10 m",
+            "setting": "Schwarze Trennwand, Reichweite 30 m auf Weiss.",
+            "reads": "Datenblatt des RPLIDAR S2: weisser Gegenstand (90 % zurückgeworfen) bis 30 m, schwarzer (10 %) bis 10 m.",
+            "why": "Prüft, wie die Reichweite von der Helligkeit abhängt. Eingegeben sind die 30 m und die beiden Helligkeiten; die 10 m folgen daraus."
+          },
+          "glass": {
+            "title": "Glas zeigt sich über 2°",
+            "setting": "Trennwand aus Glas, der Scanner am Platz des Anfangs.",
+            "reads": "Foster und andere: Mit einer Wand in ähnlichem Abstand sollte Glas über 2° zu sehen sein, und so war es im Versuch.",
+            "why": "Prüft, dass von einem Blitz je Grad genau zwei vom Glas selbst zurückkommen. Die Grenze von 1° nach jeder Seite stammt aus derselben Quelle."
+          },
+          "clock": {
+            "title": "Für 3 cm muss die Uhr auf 0.2 ns stimmen",
+            "setting": "Der Anfang der Seite.",
+            "reads": "Datenblatt des RPLIDAR S2: Genauigkeit ±30 mm.",
+            "why": "Prüft, was ein Fehler der Uhr im Abstand ausmacht.",
+            "step": "Der Weg geht hin und zurück. 3 cm Abstand sind 6 cm Weg, und die durchläuft Licht mit 0.2998 m/ns in 0.2001 ns."
+          },
+          "mirror": {
+            "title": "Die Wand im Spiegel: bei 10.1 m",
+            "setting": "Trennwand als Spiegel, eine Uhr ohne Fehler.",
+            "reads": "Zhao und andere: Der Sensor weiss nichts von der Spiegelung und meldet den Punkt hinter dem Glas.",
+            "why": "Prüft den Umweg über den Spiegel. Alle Punkte der linken Wand müssen im Plan auf einer Linie liegen.",
+            "step": "Ein Spiegelbild steht so weit hinter dem Spiegel wie das Ding davor. Der Spiegel steht 5.05 m von der linken Wand, ihr Bild also bei zweimal 5.05 m."
+          },
+          "slant": {
+            "title": "60° schräg: 21.2 m statt 30 m",
+            "setting": "Reichweite 30 m auf Weiss.",
+            "reads": "Guo: Nach dem Gesetz von Lambert nimmt das Echo mit dem Kosinus des Winkels ab, und mit dem Quadrat des Abstands.",
+            "why": "Prüft, wie die Reichweite sinkt, wenn die Wand schräg steht.",
+            "step": "Der Kosinus von 60° ist ein Halb. Das halbe Echo ist gleich stark wie das volle, wenn der Abstand um die Wurzel aus 2 kleiner ist: 30 m durch 1.414."
+          }
+        }
+      },
+      "symbols": {
+        "lidar_t": "Zeit vom Blitz bis zum Echo",
+        "lidar_d": "Abstand",
+        "lidar_c": "Lichtgeschwindigkeit, 0.2998 m/ns",
+        "lidar_R": "Entfernung, aus der die Fläche noch zu sehen ist",
+        "lidar_Rw": "Reichweite auf Weiss",
+        "lidar_beta": "Winkel, über den das Glas selbst antwortet",
+        "lidar_dt": "Fehler der Zeit",
+        "lidar_dd": "Fehler des Abstands",
+        "lidar_x": "Ort der gespiegelten Wand, von der linken Wand aus",
+        "lidar_xm": "Ort des Spiegels, von der linken Wand aus"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spidersilk": {
+      "at": {
+        "web": "Ein Insekt fliegt mitten in ein Radnetz. Links sehen Sie das Netz von vorn, rechts von der Seite. Farbig ist der Faden, den es trifft: einer der Fäden, die wie Speichen von der Mitte zum Rand laufen.",
+        "thread": "Der Speichenfaden dehnt sich, bis das Insekt steht, und zieht es dann zurück. Der Balken unten zeigt, wo die Energie steckt: in der Bewegung, im gedehnten Faden oder in der Wärme.",
+        "real": "Machen Sie das Insekt schwerer oder schneller, bis der Faden reisst. Ein echtes Netz hat mehr zu bieten als dieser eine Faden: Nachbarfäden, den nachgiebigen Rahmen, die klebrige Fangspirale und die Luft."
+      },
+      "view_scene": "Radnetz von vorn und von der Seite; ein Insekt dehnt den getroffenen Speichenfaden; darunter ein Balken mit der Energie",
+      "view_chart": "Spannung im Faden über seiner Dehnung, auf dem Hinweg und auf dem Rückweg",
+      "view_trick": "Ausschlag des Insekts über der Zeit, in Spinnenseide und in einem Faden, der federt wie Gummi",
+      "scene": {
+        "motion": "Bewegung",
+        "stretch": "Dehnung",
+        "heat": "Wärme"
+      },
+      "chart": {
+        "up": "Spannung (MPa)",
+        "across": "Dehnung (%)",
+        "caption": "Der Punkt ist der Faden. Ausgezogen der Hinweg bis zum Riss (Kreuz), gestrichelt der Rückweg des ersten Zugs. Die Fläche dazwischen behält der Faden als Wärme; reisst er, ist es die ganze Fläche."
+      },
+      "trick": {
+        "up": "aus dem Netz (cm)",
+        "across": "Zeit (s)",
+        "silk": "Spinnenseide",
+        "rubber": "federt wie Gummi",
+        "caption": "Dasselbe Insekt in zwei Fäden, die auf dem Hinweg gleich stark ziehen. Der eine behält je Zug die Hälfte der Energie als Wärme, der andere nur 5 %."
+      },
+      "play": {
+        "title": "Ein Insekt fliegt ins Netz",
+        "hint": "«Losfliegen» schickt das Insekt ins Netz, in Zeitlupe. Ändern Sie dann Masse, Tempo oder den Faden, und schicken Sie es noch einmal los.",
+        "fly": "Losfliegen",
+        "caption": "Links das Netz von vorn, die Spirale mit weniger Windungen als in Wirklichkeit. Rechts der getroffene Speichenfaden von der Seite, massstäblich, oben der Rahmen, unten die Nabe; das Insekt ist grösser gezeichnet.",
+        "places": {
+          "start": "Wie am Anfang",
+          "heavy": "Schweres Insekt",
+          "two": "Schwer, zwei Fäden",
+          "rubber": "Federt wie Gummi"
+        },
+        "mass_mg": "Masse des Insekts",
+        "mass_mg_hint": "91 mg wogen Insekten im Mittel, die Forscher neben Radnetzen fingen",
+        "speed_m_s": "Tempo",
+        "speed_m_s_hint": "dieselben Insekten flogen im Mittel 1.3 m/s",
+        "threads": "Getroffene Speichenfäden",
+        "threads_hint": "ein grosses Insekt, oder eines nahe der Mitte, trifft mehrere",
+        "diameter_um": "Dicke des Fadens",
+        "diameter_um_hint": "ein Mikrometer ist ein Tausendstel eines Millimeters",
+        "loss_pct": "Anteil, der zu Wärme wird",
+        "loss_pct_hint": "Spinnenseide bis 70 %, Gummi weniger als 5 % je Zug",
+        "energy": "Energie des Insekts",
+        "capacity": "Riss erst bei",
+        "needed": "Fäden, die es braucht",
+        "reach": "So weit gibt das Netz nach",
+        "strain": "Dehnung des Fadens",
+        "stop": "Zeit bis zum Stillstand",
+        "stop_torn": "Zeit bis zum Riss",
+        "force": "Grösste Kraft aufs Insekt",
+        "weights": "Diese Kraft, mal sein Gewicht",
+        "after": "Tempo beim Rückschwung",
+        "after_torn": "Tempo nach dem Riss",
+        "status": {
+          "ready": "Das Insekt bringt {{energy}} µJ mit. Zum Zerreissen braucht es {{capacity}} µJ.",
+          "coming": "Das Insekt fliegt mit {{v}} m/s auf das Netz zu.",
+          "out": "{{cm}} cm, {{v}} m/s: Der Faden dehnt sich und bremst das Insekt.",
+          "back": "{{cm}} cm, {{v}} m/s: Der Faden zieht das Insekt zurück, gibt aber nicht alles her. Wärme bisher: {{heat}} %.",
+          "through": "{{cm}} cm, {{v}} m/s: Das Insekt klebt, schwingt durch und dehnt den Faden von neuem. Wärme bisher: {{heat}} %.",
+          "torn": "Nach {{most}} cm gerissen. Das Insekt fliegt mit {{v}} m/s weiter. Zum Halten nötige Fäden: {{needed}}.",
+          "caught": "Gefangen. Nach {{pulls}} Zügen ist höchstens noch ein Hundertstel der Energie übrig. Am weitesten gab das Netz {{most}} cm nach."
+        }
+      },
+      "model": {
+        "intro": "Im Modell trifft das Insekt einen Speichenfaden in seiner Mitte, senkrecht zum Netz. Der Faden ist an der Nabe und am Rahmen fest. Das Insekt zieht ihn zu einem V aus, und je weiter es kommt, desto stärker zieht der Faden zurück.",
+        "energy": "Das Insekt steht, wenn der Faden seine ganze Bewegungsenergie aufgenommen hat. Wie viel er aufnimmt, sagt die Fläche unter seiner Kurve im Diagramm.",
+        "strain": "So stark ist der Faden gedehnt, wenn das Insekt um y aus dem Netz gezogen hat. Schon im ruhenden Netz ist er leicht gespannt.",
+        "force": "Beide Hälften des Fadens ziehen das Insekt zurück, jede schräg. Am Anfang ziehen sie fast nur quer und bremsen kaum; mit der Auslenkung wächst die Kraft rasch.",
+        "numbers": "Am Anfang bringt ein Insekt von 91 mg mit 2 m/s eine Energie von 182 µJ mit. Der Faden dehnt sich um 19.4 % und gibt 5.9 cm nach. Nach 38 ms steht das Insekt. Die Kraft bleibt klein: höchstens 13.7 mN, etwa das 15-Fache seines Gewichts.",
+        "silk": "Dann zieht der Faden das Insekt zurück. Eine Feder oder ein Gummiband gäbe fast alles wieder her, und das Insekt flöge fast so schnell hinaus, wie es kam. Spinnenseide behält einen grossen Teil als Wärme.",
+        "back": "So schnell schwingt das Insekt durch das Netz zurück. Behält der Faden die Hälfte, sind es 1.41 statt 2 m/s.",
+        "glue": "Zurückgeschwungen wird es also doch, nur schwächer. Den Rest erledigt der Klebstoff: Er hält das Insekt am Netz, und jeder weitere Zug kostet wieder die Hälfte. Nach 7 Zügen ist höchstens ein Hundertstel übrig, mit einem Faden, der nur 5 % behält, erst nach 90.",
+        "tear": "Ein Insekt von 300 mg bringt 600 µJ mit, der Faden hält im Modell nur 371 µJ aus. Er reisst, wenn das Netz 7.1 cm nachgegeben hat, und das Insekt fliegt mit 1.24 m/s weiter. Zwei Fäden zusammen halten es.",
+        "whole": "Der Rest des Netzes bleibt dabei ganz. In einer Rechnung mit einem vollständigen Netz blieb der Schaden bei dem Faden, an dem gezogen wurde, und Versuche am Netz einer Gartenkreuzspinne bestätigten es. Fehlte bis zu einem Zehntel der Fäden, trug das Netz fast unverändert."
+      },
+      "computed": {
+        "curve": "Die Kurve der Seide in drei Stücken: steif bis 2 % Dehnung, dann weich und immer steifer bis 17 %, dann steil bis zum Riss bei 27 %. Forscher passten sie an Zugversuche mit der Seide der Gartenkreuzspinne an.",
+        "motion": "Oben der Hinweg, unten der Rückweg: Dort zieht der Faden bei gleicher Dehnung schwächer, genau um den Anteil, der zu Wärme wird.",
+        "steps": "Die weiteste Stelle folgt allein aus der Energie, durch Halbieren gesucht. Die Zeit dazu wird aus 48 Stücken je Zug zusammengezählt; auf dem Rückweg vergeht sie langsamer, weil die Kraft kleiner ist.",
+        "chosen": "Zusammengesetzt ist das Netz aus zwei Arten: die Kurve der Seide von der Gartenkreuzspinne, die Länge des Fadens (18.3 cm) und seine Vorspannung von einer anderen Radnetzspinne, Argiope radon. Die 50 % Wärme setzten Forscher in ihrer Rechnung für alle Netze ein; gemessen wurden bis zu 70 %.",
+        "left_out": "Weggelassen: die Nachbarfäden, die mithelfen, und das Nachgeben von Rahmen und Nabe; die Fangspirale und die Luft, die nach den Messungen selten mehr als 30 % und 10 % beitragen; dass ein einmal stark gedehnter Faden länger und weicher bleibt; Gewicht und Zappeln des Insekts. Der Klebstoff hält hier immer."
+      },
+      "sweet": {
+        "answer": "Weil die Seide nur einen Teil der Energie zurückgibt. Sie dehnt sich weit, bremst das Insekt über mehrere Zentimeter und macht im Modell bei jedem Zug die Hälfte seiner Energie zu Wärme. Es schwingt also jedes Mal schwächer zurück, und der Klebstoff hält es dabei im Netz fest.",
+        "why": "Stark und zugleich dehnbar: Erst beides zusammen schluckt viel Energie. Ein starker, aber starrer Faden stünde nach einem kurzen Weg unter grosser Kraft, ein weicher gäbe zu wenig Widerstand.",
+        "one": "Die Arbeit machen dabei die Speichenfäden, nicht die klebrige Spirale. Reisst einer, fehlt dem Netz nur dieser Faden, und es fängt weiter.",
+        "eggcatch": "Auch hier hilft ein langer Bremsweg gegen die grosse Kraft:",
+        "shockabsorber": "Auch ein Auto braucht etwas, das den Schwung zu Wärme macht:",
+        "rubber": "Der Faden, der fast alles zurückgibt:"
+      },
+      "symbols": {
+        "m": "Masse des Insekts",
+        "v": "Tempo beim Aufprall",
+        "n": "Zahl der getroffenen Fäden",
+        "V": "Volumen eines Fadens",
+        "w": "Arbeit je Kubikmeter Seide bis zu dieser Dehnung",
+        "epsilon": "Dehnung des Fadens, als Anteil seiner Länge",
+        "epsilon0": "Dehnung im ruhenden Netz",
+        "y": "Weg des Insekts aus dem Netz",
+        "a": "halbe Länge des Fadens",
+        "F": "Kraft auf das Insekt",
+        "A": "Querschnitt eines Fadens",
+        "sigma": "Spannung im Faden",
+        "v1": "Tempo beim Rückschwung",
+        "H": "Anteil, der zu Wärme wird",
+        "sigma_n": "Spannung im ersten, zweiten und dritten Stück",
+        "x": "Dehnung über 0.02 hinaus",
+        "z": "Dehnung über 0.17 hinaus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spidersilk": {
+          "strength": {
+            "title": "Der Faden reisst bei 1200 MPa",
+            "setting": "Die Seide vom Anfang, bis zum Riss bei 27 % gedehnt.",
+            "reads": "Cranford und andere geben für die Seide der Gartenkreuzspinne 1200 MPa Spannung beim Riss an, dazu alle Werte der Kurve.",
+            "why": "Prüft, dass die drei Stücke der Kurve richtig aneinanderstossen und am richtigen Ort enden. Erlaubt ist ein Zehntausendstel, weil die gedruckten Werte gerundet sind."
+          },
+          "toughness": {
+            "title": "Bis zum Riss nimmt die Seide 168 MJ/m³ auf",
+            "setting": "Die Seide vom Anfang, bis zum Riss bei 27 % gedehnt.",
+            "reads": "Agnarsson und andere nennen für Spinnenseide dieser Art rund 150 MJ/m³, mehr als Stahl und Kevlar.",
+            "why": "Prüft die Fläche unter der Kurve, aus der alles Weitere folgt. Der Vergleichswert ist gerundet und gilt für Spinnen allgemein, nicht für diese Seide; erlaubt sind 15 %."
+          },
+          "impact": {
+            "title": "Ein schweres Insekt bringt 1500 µJ mit",
+            "setting": "750 mg mit 2 m/s, das grösste Insekt in der Rechnung der Forscher.",
+            "reads": "Harmer und andere: Massen von 50 bis 750 mg entsprechen bei 2 m/s Energien von 100 bis 1500 µJ.",
+            "why": "Prüft die Energie und ihre Einheiten, von Milligramm zu Mikrojoule. Erlaubt sind 10⁻⁹."
+          },
+          "reach": {
+            "title": "Der Faden gibt 5.9 cm nach",
+            "setting": "Die Werte vom Anfang: 91 mg, 2 m/s, ein Faden.",
+            "reads": "Cranford und andere: die Kurve der Seide. Harmer und andere: Die Speichenfäden nehmen den grössten Teil der Energie auf.",
+            "why": "Prüft die Suche nach der weitesten Stelle auf einem zweiten Weg, aus der Kraft statt aus der Fläche. Erlaubt ist ein Millionstel, der Fehler der kleinen Schritte.",
+            "step": "Die Kraft der beiden Fadenhälften wird alle Hundertstelmillimeter neu berechnet und mit dem Schritt malgenommen. Das Insekt steht, wo die Summe seine 182 µJ erreicht: bei 5.9 cm."
+          },
+          "back": {
+            "title": "Zurück mit 1.41 statt 2 m/s",
+            "setting": "Die Werte vom Anfang; die Seide behält die Hälfte der Energie.",
+            "reads": "Sensenig und andere rechneten für alle Netze mit einem Anteil von 0.5, der im Faden verloren geht.",
+            "why": "Prüft, dass vom Tempo mehr übrig bleibt als von der Energie. Erlaubt sind 10⁻⁹.",
+            "step": "Von der Energie bleibt die Hälfte. Sie wächst mit dem Quadrat des Tempos, also bleibt vom Tempo die Wurzel aus der Hälfte: 2 · √0.5 = 1.41 m/s."
+          },
+          "rubber": {
+            "title": "Wie Gummi: 90 Züge statt 7",
+            "setting": "Dasselbe Insekt, der Faden behält je Zug nur 5 %.",
+            "reads": "Sensenig und andere: Gummi verliert je Zug weniger als 5 % der Energie.",
+            "why": "Prüft, dass jeder Zug denselben Anteil kostet. Verglichen wird eine ganze Zahl.",
+            "step": "Nach k Zügen bleibt der Anteil 0.95 hoch k. Er sinkt unter ein Hundertstel, sobald k grösser ist als ln 0.01 / ln 0.95 = 89.8, also nach 90 Zügen."
+          }
+        }
+      },
+      "symbols": {
+        "spidersilk_epsilon": "Dehnung des Fadens, als Anteil seiner Länge",
+        "spidersilk_m": "Masse des Insekts",
+        "spidersilk_v": "Tempo beim Aufprall",
+        "spidersilk_H": "Anteil, der zu Wärme wird",
+        "spidersilk_sigma": "Spannung im Faden",
+        "spidersilk_w": "Arbeit je Kubikmeter Seide bis zum Riss",
+        "spidersilk_E": "Bewegungsenergie des Insekts",
+        "spidersilk_y": "Weg bis zum Stillstand",
+        "spidersilk_y1": "Weg auf dem Hinweg, von 0 bis y",
+        "spidersilk_F": "Kraft der gedehnten Fäden auf das Insekt",
+        "spidersilk_v1": "Tempo beim Rückschwung",
+        "spidersilk_k": "Zahl der Züge, bis ein Hundertstel übrig ist"
+      }
+    }
+  }
+}

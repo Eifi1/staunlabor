@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "electromagnet": {
+      "at": {
+        "crane": "Ein Kran senkt eine runde Eisenscheibe auf ein Autodach. Strom ein, und das Auto hängt daran. Strom aus, und es fällt. In der Scheibe steckt eine Spule: viele Windungen Kupferdraht, in Eisen eingepackt. Nur solange Strom fliesst, ist sie ein starker Magnet.",
+        "see": "Links hebt der Kran das Auto. Rechts sehen Sie den Magneten aufgeschnitten: in der Mitte der Eisenkern, darum die Spule, aussen die Eisenwand, darunter ein Stück Dach. Die Drähte sind farbig, solange Strom fliesst. Die Linien zeigen das Magnetfeld, das durch Eisen und Dach im Kreis läuft."
+      },
+      "view_scene": "Ein Kranmagnet über einem Auto oder mit dem Auto daran, daneben der Magnet aufgeschnitten mit Kern, Spule und Feldlinien",
+      "view_pull": "Die Zugkraft in Tonnen über dem Strom, beim eingestellten Luftspalt und ohne Luftspalt, mit der Grenze des Eisens",
+      "scene": {
+        "cut": "Aufgeschnitten",
+        "gap": "Luftspalt: {{gap}} mm",
+        "field": "Feld: {{field}} T"
+      },
+      "chart": {
+        "along": "Strom in Ampere",
+        "limit": "Grenze des Eisens, in Tonnen",
+        "flat": "ohne Luftspalt, in Tonnen",
+        "yours": "Ihr Luftspalt, in Tonnen"
+      },
+      "play": {
+        "title": "Strom ein, Strom aus",
+        "hint": "Heben Sie das Auto an und lassen Sie es fallen. Ändern Sie dann den Luftspalt, während es hängt.",
+        "caption": "Je mehr Linien, desto stärker das Feld; vier auf jeder Seite heissen, das Eisen ist fast voll. Das Dach ist rechts viel dicker gezeichnet, als es ist. Der Kran hebt 3 m hoch, der freie Fall von dort dauert 0.78 s.",
+        "current": "Strom",
+        "turns": "Windungen",
+        "turns_hint": "Der Platz für die Spule bleibt gleich. Mehr Windungen heisst darum: dünnerer Draht.",
+        "gap": "Luftspalt",
+        "gap_hint": "Lack, Rost, Schmutz und die Wölbung des Dachs, an beiden Polen gleich dick gerechnet.",
+        "car": "Auto",
+        "turn_on": "Strom ein",
+        "turn_off": "Strom aus",
+        "carries": "Kann tragen",
+        "field": "Magnetfeld",
+        "heat": "Wärme in der Spule",
+        "status": {
+          "off": "Kein Strom: Der Magnet zieht in diesem Modell gar nicht.",
+          "holds": "Strom ein: Der Magnet kann {{pull}} kg tragen. Für das Auto mit {{car}} kg reicht das.",
+          "weak": "Strom ein, aber zu schwach: Der Magnet kann nur {{pull}} kg tragen, das Auto wiegt {{car}} kg. Mit {{turns}} Windungen und diesem Luftspalt bräuchte es {{least}} A."
+        }
+      },
+      "model": {
+        "intro": "Strom erzeugt rund um den Draht ein Magnetfeld. In einer Spule addieren sich die Felder aller Windungen. Eisen im Innern verstärkt das Feld stark: Seine winzigen magnetischen Bezirke richten sich aus und helfen mit.",
+        "loop": "Links steht, was die Spule antreibt: Windungen mal Strom. Rechts steht, was das Feld auf seinem Rundweg verbraucht, zuerst im Eisen, dann in den zwei Luftspalten.",
+        "gap": "Luft ist teuer. Mit den Werten vom Anfang der Seite gehen 99 % des Antriebs in die beiden Luftspalte von je 20 mm. Ohne Luftspalt trüge derselbe Magnet in diesem Modell 27.6 t statt 2.2 t, mit 40 mm nur noch 0.56 t.",
+        "steel": "So antwortet der Stahl, hier kohlenstoffarmer Stahl der Sorte 1010. Zuerst wächst das Feld rasch. Sind fast alle Bezirke ausgerichtet, kommt kaum noch etwas dazu. Man sagt: Das Eisen ist gesättigt. Die angepasste Kurve endet bei 1.69 T; in wirklichem Stahl steigt das Feld langsam weiter.",
+        "pull": "Das Feld zieht an zwei Polen, dem Kern und dem Rand. Doppeltes Feld zieht viermal so stark.",
+        "real": "Ein wirkliches Autodach ist nur ein dünnes Blech. Es ist viel früher gesättigt als der Magnet und lässt sich darum schlechter halten als die dicke Platte, mit der hier gerechnet wird. Auch sonst kommt es auf die Last an, wie die Tabelle eines Herstellers zeigt: Ein Kranmagnet von 1.65 m Durchmesser mit 12.2 kW hebt eine Stahlkugel von 12.5 t, aber nur 1.3 t losen Schrott, zwischen dessen Stücken viel Luft ist."
+      },
+      "computed": {
+        "intro": "Gerechnet wird ein magnetischer Kreis mit überall gleichem Feld. Der Rundweg und die Stahlkurve zusammen geben eine quadratische Gleichung für das Feld. Sie wird direkt gelöst, ohne Zeitschritte.",
+        "body": "Die Masse sind angenommen: ein Kern von 40 cm Durchmesser, die Spule bis 80 cm, 20 cm hoch, der Weg im Eisen 1.2 m. Vom Platz der Spule sind 60 % Kupfer. Die Stahlkurve haben zwei Forscher an veröffentlichte Messwerte angepasst.",
+        "left_out": "Weggelassen sind das dünne Blech, das Feld, das neben den Spalten ausbeult oder den Weg abkürzt, die Erwärmung der Spule und dass das Feld in wirklichem Stahl über 1.69 T hinaus langsam weiter steigt. Auch der Strom braucht in Wirklichkeit Zeit, bis er da und wieder weg ist. Und ganz unmagnetisch wird Eisen ohne Strom nicht: Ein kleiner Rest bleibt."
+      },
+      "sweet": {
+        "answer": "Solange das Eisen nicht voll ist, lohnt sich Strom sehr: Mit den Werten vom Anfang der Seite steigt die Tragkraft von 2.2 t auf 8.8 t, wenn man den Strom von 30 A auf 60 A verdoppelt. Liegt das Dach dagegen satt an, ist das Eisen schon bei 30 A fast gesättigt. Dann bringt doppelter Strom nur noch 2.8 %.",
+        "pressure": "So stark zieht jeder Quadratmeter Pol. Weil das Eisen das Feld begrenzt, begrenzt es auch diesen Zug: In diesem Modell sind es höchstens 11.6 kg auf jeden Quadratzentimeter. Guter Kernstahl kommt auf 1.6 bis 2 T, bei 2 T wären es 16 kg.",
+        "beyond": "Wie stark kann ein Elektromagnet also werden? Mit Eisen so stark, wie seine Polfläche gross ist: Doppelte Fläche trägt doppelt so viel. In diesem Modell kommt dieser Magnet nie über 29.1 t. Wer ein viel stärkeres Feld will, muss das Eisen weglassen und sehr viel Strom fliessen lassen, zum Beispiel in supraleitenden Spulen.",
+        "pull_caption": "Der Punkt ist Ihre Einstellung. Die gestrichelte Kurve steigt steil und wird dann flach: Das Eisen ist voll. Mit Luftspalt kommt dieselbe Grenze erst bei viel mehr Strom.",
+        "heat": "Der Strom hält das Auto, ohne Arbeit zu leisten, denn es bewegt sich ja nicht. Trotzdem kostet er: Alles, was hineinfliesst, wird im Draht zu Wärme.",
+        "heat_reads": "Bei 30 A sind es 304 W, bei 60 A viermal so viel, 1216 W. Mehr Windungen mit entsprechend weniger Strom sparen nichts, wenn der Platz für die Spule voll ist: Der Draht wird dann dünner und länger.",
+        "links": "Warum Eisen mithilft, wie ein Dauermagnet einen Schalter bekommt, und was eine Spule mit einem fallenden Magneten macht:"
+      },
+      "symbols": {
+        "N": "die Zahl der Windungen",
+        "I": "der Strom",
+        "H": "wie stark der Strom das Eisen auf jedem Meter antreibt",
+        "L": "der Weg des Felds im Eisen",
+        "g": "die Dicke eines Luftspalts",
+        "B": "das Magnetfeld",
+        "mu0": "die magnetische Feldkonstante, sie gilt für Luft",
+        "alpha": "wie viel Antrieb das Eisen am Anfang braucht",
+        "beta": "wie früh das Eisen voll ist: 1/β ist die Grenze des Felds",
+        "F": "die Kraft, die das Auto hält",
+        "A": "die Fläche eines Pols",
+        "P": "die Wärme, die jede Sekunde entsteht",
+        "rho": "der spezifische Widerstand von Kupfer",
+        "l": "die mittlere Länge einer Windung",
+        "ACu": "der Querschnitt des Kupfers aller Windungen zusammen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electromagnet": {
+          "gap": {
+            "title": "Ein Tesla über einen Millimeter: 796 A",
+            "setting": "Zwei Luftspalte von 0.5 mm, zusammen 1 mm.",
+            "reads": "Der Antrieb für die Luftspalte, geteilt durch das Feld.",
+            "why": "Prüft, was die Luft kostet. Die Quelle rundet; die Seite rechnet 795.8."
+          },
+          "pressure": {
+            "title": "Der Zug bei einem Tesla: rund 4 Atmosphären",
+            "setting": "Die Werte vom Anfang der Seite, auf 1 T umgerechnet.",
+            "reads": "Die Zugkraft auf jeden Quadratmeter Pol.",
+            "why": "Prüft, wie die Kraft aus dem Feld folgt. 4 Atmosphären sind 405 kPa, die Quelle sagt «ungefähr»; die Seite rechnet 398."
+          },
+          "steel": {
+            "title": "Stahl 1010 bei 1500 A/m: 1.37 T",
+            "setting": "18 A in 100 Windungen, kein Luftspalt, 1.2 m Eisen.",
+            "reads": "Das Feld im Eisen.",
+            "why": "Prüft die Stahlkurve im magnetischen Kreis.",
+            "step": "18 · 100 / 1.2 = 1500 A/m. In die Kurve eingesetzt: 1500 / (206.42 + 0.59148 · 1500) = 1.372 T."
+          },
+          "doubled": {
+            "title": "Doppelter Strom, wenn das Eisen voll ist: nur 2.8 % mehr",
+            "setting": "Kein Luftspalt, 60 A statt 30 A.",
+            "reads": "Um wie viel die Zugkraft wächst.",
+            "why": "Prüft die Antwort in «Der Trick». Die Quelle sagt, weiterer Strom bringe nur noch wenig.",
+            "step": "Ohne Luftspalt geht der ganze Antrieb ins Eisen: 12500 und 25000 A/m. Die Kurve gibt 1.645 und 1.667 T. Die Kraft geht mit dem Quadrat: (1.6674 / 1.6448)² = 1.028."
+          },
+          "heat": {
+            "title": "Halber Strom, doppelt so viele Windungen: gleich viel Wärme",
+            "setting": "15 A in 1000 Windungen statt 30 A in 500.",
+            "reads": "Die Wärme in der Spule.",
+            "why": "Prüft, dass sich der Vorteil aufhebt, wenn der Platz voll ist.",
+            "step": "Für 500 Windungen: Jeder Draht hat 0.6 · 0.04 m² / 500 = 48 mm² Kupfer. Er ist 500 · 1.885 m = 942 m lang und hat 0.338 Ω. 30² · 0.338 = 304 W."
+          },
+          "least": {
+            "title": "Der kleinste Strom, der das Auto hält: 22.05 A",
+            "setting": "Die Werte vom Anfang der Seite. Eingestellt wird der nächste Schritt darüber, 22.5 A.",
+            "reads": "Die Zugkraft bei genau diesem Strom.",
+            "why": "Prüft den Strom, den die Statuszeile nennt, wenn die Kraft nicht reicht.",
+            "step": "Das Auto wiegt 1200 kg · 9.80665 m/s² = 11.77 kN. Aus dieser Kraft folgt das Feld, 0.343 T, und aus dem Rundweg der Strom. Mit ihm gerechnet, muss wieder 11.77 kN herauskommen."
+          }
+        }
+      },
+      "symbols": {
+        "electromagnet_N": "die Zahl der Windungen",
+        "electromagnet_I": "der Strom",
+        "electromagnet_H": "wie stark der Strom das Eisen auf jedem Meter antreibt",
+        "electromagnet_L": "der Weg des Felds im Eisen",
+        "electromagnet_g": "die Dicke eines Luftspalts",
+        "electromagnet_B": "das Magnetfeld",
+        "electromagnet_mu0": "die magnetische Feldkonstante, sie gilt für Luft",
+        "electromagnet_alpha": "wie viel Antrieb das Eisen am Anfang braucht",
+        "electromagnet_beta": "wie früh das Eisen voll ist: 1/β ist die Grenze des Felds",
+        "electromagnet_F": "die Kraft, die das Auto hält",
+        "electromagnet_A": "die Fläche eines Pols",
+        "electromagnet_P": "die Wärme, die jede Sekunde entsteht",
+        "electromagnet_rho": "der spezifische Widerstand von Kupfer",
+        "electromagnet_l": "die mittlere Länge einer Windung",
+        "electromagnet_ACu": "der Querschnitt des Kupfers aller Windungen zusammen",
+        "electromagnet_Theta": "der Teil des Antriebs, den die beiden Luftspalte brauchen"
+      }
+    }
+  }
+}

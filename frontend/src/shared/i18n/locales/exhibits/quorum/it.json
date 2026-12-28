@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "quorum": {
+      "at": {
+        "see": "Davanti a lei c’è un minuscolo cubo d’acqua, largo 0,1 mm, con dentro batteri luminosi. I bastoncini sono i batteri, i punti arancioni una sostanza segnale che ognuno di loro rilascia. All’inizio l’acqua si cambia una volta all’ora, e uno da solo resta buio. Quando sono abbastanza, nel giro di poche ore si accendono tutti.",
+        "set": "Lasci scorrere il tempo: un secondo vale un’ora, e i batteri si moltiplicano. Poi ne butti fuori nove su dieci, oppure regoli quante volte cambia l’acqua."
+      },
+      "view_cube": "Un cubo d’acqua con batteri e punti per il loro segnale, accanto una colonna per la luce",
+      "view_chart": "Grafico: la luce finale secondo il numero di batteri, una S coricata, e un punto per il cubo adesso",
+      "view_trick": "Tre cubi: un batterio da solo resta buio, tredici brillano, e uno da solo in acqua quasi ferma brilla anche lui",
+      "scene": {
+        "light": "Luce"
+      },
+      "chart": {
+        "light": "Luce, %",
+        "cells": "Batteri nel cubo"
+      },
+      "play": {
+        "title": "Faccia accendere le luci",
+        "hint": "Avvii il tempo e osservi quando si accendono le luci. Un secondo è un’ora.",
+        "caption": "I batteri sono disegnati un po’ troppo grandi e sparsi in modo uniforme, il loro numero è arrotondato all’intero. Da 40 nmol/l in su non si aggiungono altri punti.",
+        "chart_caption": "Ecco quanta luce c’è alla fine se il numero resta com’è. Sul tratto tratteggiato nulla si mantiene: sotto si spegne, sopra si accende. Il punto è il cubo adesso.",
+        "out": "Fuori 9 su 10",
+        "number": "Numero di batteri",
+        "grow": "cresce",
+        "stay": "resta uguale",
+        "settle": "Aspettare",
+        "cells": "Batteri nel cubo",
+        "cells_hint": "È una media, perciò sono possibili anche le frazioni. Uno nel cubo vuol dire un milione in ogni millilitro. Il cursore ferma il tempo.",
+        "loss": "Quante volte cambia l’acqua",
+        "loss_hint": "L’acqua porta via il segnale, ma in questo modello non i batteri.",
+        "feedback": "Amplificazione",
+        "feedback_hint": "Un batterio acceso rilascia in più tante volte la quantità di base. Con 0 tutti rilasciano sempre lo stesso.",
+        "status": {
+          "dark": "Batteri nel cubo: {{cells}}. Segnale: {{signal}} nmol/l. È buio, al {{light}} % della luce piena.",
+          "dim": "Batteri nel cubo: {{cells}}. Segnale: {{signal}} nmol/l. C’è un barlume, al {{light}} % della luce piena.",
+          "bright": "Batteri nel cubo: {{cells}}. Segnale: {{signal}} nmol/l. Brillano, al {{light}} % della luce piena.",
+          "closed": "L’acqua non cambia mai: il segnale continua ad accumularsi.",
+          "will_light": "Se il numero resta questo, le luci si accenderanno ancora.",
+          "will_dark": "Se il numero resta questo, le luci si spegneranno di nuovo.",
+          "either": "Con questo numero sono possibili entrambe le cose: chi è buio resta buio, chi brilla continua a brillare."
+        },
+        "tiles": {
+          "on": "Si accendono a partire da",
+          "off": "Si spengono sotto",
+          "making": "Segnale per batterio, in volte la quantità di base",
+          "rest": "Luce finale con questo numero",
+          "room": "Cubo per ognuno quando si accendono",
+          "alone": "Uno da solo brilla se l’acqua cambia meno di"
+        }
+      },
+      "model": {
+        "intro": "Ogni batterio rilascia una sostanza che sentono anche gli altri. I biologi lo chiamano quorum sensing, dal numero minimo perché un voto sia valido. In questo modello il cubo è ben mescolato: tutti sentono lo stesso.",
+        "balance": "Ecco quanto in fretta cambia il segnale: ciò che rilasciano tutti insieme meno ciò che l’acqua porta via. Un batterio buio aggiunge 0,178 nmol/l all’ora, uno del tutto acceso dieci volte tanto.",
+        "switch": "Ecco quanta della luce piena è accesa: il 9 % a 4 nmol/l, la metà a 10 nmol/l, il 91 % a 25 nmol/l.",
+        "loop": "La luce e ciò che produce il segnale stanno sullo stesso tratto di geni. Chi brilla rilascia quindi anche più segnale, e così tutti brillano di più. Una salita lenta diventa quasi un salto: in questa pagina dopo 9 ore è acceso solo il 4 % della luce, due ore dopo il 92 %.",
+        "memory": "Il ritorno è diverso. Se l’acqua cambia una volta all’ora, le luci si accendono a partire da 12,3 batteri, ma si spengono solo sotto 10,2. In mezzo conta ciò che c’era prima. Una memoria così è stata misurata, in batteri intestinali con geni di quelli luminosi: fino a 50 nmol/l si comportavano in modo diverso a seconda che fossero già accesi o no. Lì però nasce per un’altra via, che questo modello tralascia.",
+        "source": "I numeri sono di Burkhard Hense e colleghi, per il batterio marino Vibrio fischeri. Non sono esatti: la soglia è di circa 10 nmol/l, e il fattore dieci l’hanno preso da un’altra specie. Il cubo è un’idea di questa pagina."
+      },
+      "computed": {
+        "steps": "Il tempo avanza a passi di 0,01 h al massimo, con il metodo di Runge e Kutta. I batteri raddoppiano ogni 2,2 h, come nella coltura da cui vengono i numeri. A 1000 nel cubo il modello li ferma.",
+        "folds": "A ogni quantità di segnale corrisponde un numero di batteri che la mantiene appena. Con più segnale questo numero prima sale, poi scende, poi risale. Dove inverte la rotta, la luce salta. Sono le due soluzioni di questa equazione.",
+        "jump": "Un salto c’è solo se l’amplificazione supera 4,4. Al di sotto la luce cresce con continuità insieme al numero.",
+        "left_out": "Manca molto. I batteri veri sono diversi tra loro: con lo stesso segnale alcuni brillano forte e altri appena. Hanno anche un secondo segnale, e dal segnale alla luce passa del tempo. E fuori da un cubo ben mescolato la sostanza deve prima diffondersi."
+      },
+      "sweet": {
+        "answer": "Non lo sanno, e nessuno conta. Ognuno sente solo quanto segnale ha intorno. Molti batteri ne rilasciano molto. Ma anche intorno a uno solo può accumularsene abbastanza, se l’acqua non ne porta via quasi niente.",
+        "rule": "Con un’amplificazione di 9, il numero a partire dal quale brillano tutti cresce nella stessa misura del ricambio d’acqua. Con un ricambio all’ora sono 12,3 batteri; ognuno ha allora un cubo di 43 µm tutto per sé. Se l’acqua cambia meno spesso di ogni 12 ore circa, ne basta uno.",
+        "single": "Alcuni ricercatori l’hanno provato con un’altra specie, Pseudomonas aeruginosa. Hanno chiuso le cellule in goccioline di circa 100 µm³, grandi come un cubo di 4,6 µm. Dopo 10 h si era acceso il 20 % dei gruppi partiti da una sola cellula. Già nel 2002 la biologa Rosemary Redfield propose che i batteri non verifichino così quanti sono, ma se ciò che rilasciano sparisce subito.",
+        "squid": "In mare aperto i batteri luminosi sono così radi che restano bui. Nell’organo luminoso di un piccolo calamaro, Euprymna scolopes, possono essercene da 1000 a 10 000 per ogni cubo come questo. Ogni mattina ne espelle circa il 90 %, e per la notte sono ricresciuti. La loro luce lo mimetizza: visto dal basso fa meno ombra.",
+        "links": "Altri che si accendono insieme, e un’altra luce con una soglia:"
+      },
+      "trick": {
+        "alone": "1 batterio",
+        "company": "13 batteri",
+        "still": "1 batterio",
+        "water": "Ricambio {{rate}}/h",
+        "light": "Luce {{light}} %",
+        "caption": "Ecco quanta luce c’è alla fine nel modello se il numero resta uguale. A destra l’acqua cambia solo ogni 20 ore."
+      },
+      "symbols": {
+        "x": "la concentrazione del segnale nel cubo",
+        "t": "il tempo",
+        "a": "quanto rilascia nel cubo un batterio buio; 0,178",
+        "N": "il numero di batteri nel cubo",
+        "b": "l’amplificazione; 9 all’inizio della pagina",
+        "h": "la parte della luce piena, da 0 a 1",
+        "g": "quante volte cambia l’acqua",
+        "K": "la soglia: con questo segnale è accesa metà della luce; 10",
+        "n": "quanto è ripido l’interruttore; 2,5",
+        "u": "un’abbreviazione per il segnale, misurato sulla soglia",
+        "Non": "quanti batteri nel cubo servono perché si accendano tutti"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quorum": {
+          "culture": {
+            "title": "Alla soglia dopo 12 ore: 10 nmol/l",
+            "setting": "0,39 batteri nel cubo, che si moltiplicano. Nessun ricambio d’acqua, amplificazione 0, 12 h.",
+            "reads": "Il segnale dopo 12 h.",
+            "why": "Verifica crescita e rilascio sulla coltura da cui viene la quantità di base: dopo 12 h c’erano 18 batteri per nanolitro. La fonte tralascia quelli dell’inizio; la pagina li conta e ottiene 9,79 nmol/l."
+          },
+          "tenfold": {
+            "title": "Accesi: dieci volte tanto",
+            "setting": "1000 batteri nel cubo, il numero resta uguale. L’acqua cambia una volta all’ora, amplificazione 9.",
+            "reads": "Il segnale finale, diviso per quello finale senza amplificazione.",
+            "why": "Verifica che i batteri del tutto accesi rilascino dieci volte il segnale di quelli bui. Così hanno stabilito gli autori del modello."
+          },
+          "on": {
+            "title": "Da 12,32 batteri in su le luci si accendono",
+            "setting": "L’acqua cambia una volta all’ora, amplificazione 9. Sono impostati 13 batteri partiti dal buio, dopo 24 h.",
+            "reads": "Il numero oltre il quale non si può restare al buio.",
+            "why": "Verifica il punto di svolta per un’altra via: si cerca il numero più grande che si mantiene al buio, senza l’equazione della pagina.",
+            "step": "A 3,90 nmol/l è acceso l’8,66 % della luce, e ogni batterio rilascia 1,779 volte la quantità di base. 3,90 diviso per 0,1778 per 1,779 dà 12,32. Con un po’ più o un po’ meno segnale il numero è più piccolo."
+          },
+          "off": {
+            "title": "Si spengono solo sotto 10,22",
+            "setting": "L’acqua cambia una volta all’ora, amplificazione 9. Sono impostati 11 batteri che già brillavano, dopo 24 h.",
+            "reads": "Il numero sotto il quale non si può restare accesi.",
+            "why": "Verifica la memoria: con 11 batteri continuano a brillare solo quelli che già brillavano.",
+            "step": "A 10,22 nmol/l è acceso il 51,3 % della luce, e ogni batterio rilascia 5,621 volte la quantità di base. 10,22 diviso per 0,1778 per 5,621 dà 10,22. Con un po’ più o un po’ meno segnale il numero è più grande."
+          },
+          "room": {
+            "title": "Spazio per ognuno: un cubo di 43,3 µm",
+            "setting": "L’inizio della pagina: l’acqua cambia una volta all’ora, amplificazione 9.",
+            "reads": "Lo spigolo del cubo che ogni batterio ha per sé quando si accendono le luci.",
+            "why": "Verifica il passaggio dal numero alla distanza. Un batterio è lungo solo qualche micrometro: non serve la ressa.",
+            "step": "La radice cubica di 12,32 è 2,310. 100 µm divisi per 2,310 danno 43,3 µm."
+          },
+          "fill": {
+            "title": "Un’ora senza amplificazione: 1,124 nmol/l",
+            "setting": "10 batteri, il numero resta uguale. L’acqua cambia una volta all’ora, amplificazione 0, 1 h.",
+            "reads": "Il segnale dopo 1 h.",
+            "why": "Verifica i passi di tempo su un caso che si risolve a mano: un recipiente che si riempie in modo costante mentre perde.",
+            "step": "Alla fine sarebbero 10 per 0,1778, cioè 1,778 nmol/l. Dopo il tempo di un ricambio ce n’è il 63,2 %: 1,124 nmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "quorum_x": "la concentrazione del segnale nel cubo",
+        "quorum_a": "quanto rilascia nel cubo un batterio buio; 0,178",
+        "quorum_N": "il numero di batteri nel cubo",
+        "quorum_g": "quante volte cambia l’acqua",
+        "quorum_b": "l’amplificazione; 9 all’inizio della pagina",
+        "quorum_h": "la parte della luce piena, da 0 a 1",
+        "quorum_t": "il tempo",
+        "quorum_Non": "quanti batteri nel cubo servono perché si accendano tutti",
+        "quorum_r": "quanto in fretta si moltiplicano i batteri; 0,32",
+        "quorum_Noff": "sotto questo numero di batteri nel cubo le luci si spengono",
+        "quorum_Nx": "quanti batteri mantengono appena il segnale x",
+        "quorum_d": "lo spigolo del cubo che ognuno ha per sé"
+      }
+    }
+  }
+}

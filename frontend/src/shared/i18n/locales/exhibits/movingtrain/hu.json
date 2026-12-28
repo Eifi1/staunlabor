@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "movingtrain": {
+      "at": {
+        "car": "Egy vasúti kocsiban a mennyezet alatt egy fogó labdát tart. A vonat halad, a fogó kinyílik, a labda leesik. Itt mindez számítás; igazi vonaton elég egy kis puha labda a saját kezünkből.",
+        "watch": "Miközben a labda esik, a vonat sok métert halad tovább. Lemarad közben a labda? A felső kép azt mutatja, ahogyan a kocsiban látszik az esés, az alsó ugyanazt az esést a peronról."
+      },
+      "view_car": "Az eső labda a kocsiban nézve: fogó, függőleges és beosztásos padló, az ablakok előtt fák",
+      "view_platform": "Ugyanaz az esés a peronról: a kocsi jobbra halad, a labda parabolán esik",
+      "scene": {
+        "inside": "A vonaton",
+        "outside": "A peronról",
+        "direction": "menetirány →",
+        "time": "{{time}} s",
+        "foot": "pontosan alatta",
+        "ahead": "{{way}} cm-rel előrébb",
+        "behind": "{{way}} cm-rel hátrébb",
+        "axis": "út az elengedés óta, m"
+      },
+      "play": {
+        "title": "Elengedni a labdát",
+        "hint": "Ejtse le a labdát bármilyen sebességnél, fékező vonaton is. Minden beállítás az egész esésre érvényes.",
+        "caption": "A kocsiban minden áll, csak a labda esik, és kint elvonul a táj. {{slower}}-szoros lassítás; halvány labdák 0,1 s-onként, jelek a padlón 10 cm-enként. A fák csak képek.",
+        "caption_platform": "A peronról: a mozgó kocsirészlet a fogóval. Szaggatottan a fogó alatti függőleges, most és 0,1 s-onként; rajta vagy mellette a labda. Minél hosszabb az út, annál jobban össze van nyomva a kép a menetirányban.",
+        "ride": "A vonat az elengedéstől",
+        "rides": {
+          "steady": "egyenletesen halad",
+          "brakes": "fékez",
+          "gains": "gyorsít"
+        },
+        "speed_km_h": "A vonat sebessége",
+        "speed_km_h_hint": "Abban a pillanatban, amikor elengedik a labdát",
+        "change_m_s2": "A fékezés vagy gyorsítás mértéke",
+        "change_m_s2_hint": "Ennyivel változik a sebesség másodpercenként; egyenletes haladásnál hatástalan",
+        "height_m": "Magasság a padló felett",
+        "height_m_hint": "Ennyit esik a labda",
+        "fall": "Esési idő",
+        "train": "A vonat útja közben",
+        "ball": "A labda útja előre",
+        "ahead": "Ennyivel előrébb ér le",
+        "end": "A vonat sebessége földet éréskor",
+        "status": {
+          "ready": "A fogó még tartja a labdát.",
+          "below": "{{time}} s után: a labda pontosan a fogó alatt van.",
+          "ahead": "{{time}} s után: a labda {{way}} cm-rel a fogó előtt van.",
+          "behind": "{{time}} s után: a labda {{way}} cm-rel a fogó mögött van.",
+          "landed_below": "{{time}} s után földet ért, pontosan a fogó alatt.",
+          "landed_ahead": "{{time}} s után földet ért, {{way}} cm-rel a fogó előtt: a vonat fékezett, a labda nem.",
+          "landed_behind": "{{time}} s után földet ért, {{way}} cm-rel a fogó mögött: a vonat gyorsított, a labda nem."
+        }
+      },
+      "model": {
+        "keeps": "Amíg a fogó tartja a labdát, az együtt halad a vonattal. Elengedéskor nem veszíti el ezt a sebességet: semmi sem fékezi, a nehézségi erő csak lefelé húzza. Tehát esik, és közben halad is tovább.",
+        "fall": "A peronról: előre egyenletesen, lefelé egyre gyorsabban. A kettő együtt egy fél parabola.",
+        "inside": "Az egyenletesen haladó vonaton: a vonat ugyanakkora utat tesz meg, mint a labda. Ha ezt levonjuk, csak az esés marad, függőlegesen lefelé.",
+        "both": "Függőleges vagy parabola: mindkét kép helyes, ugyanazt az esést mutatják két nézőpontból. Ebben a modellben semmilyen kísérlet eső labdákkal nem árulja el, hogy egy zárt kocsi áll-e vagy egyenletesen halad.",
+        "brake": "Ha a vonat az elengedéstől fékez, lemarad egyenletes haladásához képest, a labda nem. Ennyivel jár előrébb a labda. Ha a vonat gyorsít, a labda ugyanennyivel marad le.",
+        "line": "Az előny és az esés útja egyaránt az idő négyzetével nő. Ezért a fékező vonaton nem ívet látunk, hanem egyenes, ferde pályát, amíg a vonat meg nem áll."
+      },
+      "computed": {
+        "closed": "Itt minden zárt képlet, időlépések nélkül: a vonat útja, a labda útja és a különbségük minden pillanatban.",
+        "time": "Ennyi ideig esik a labda, akár halad a vonat, akár áll. 1,5 m magasból ez 0,55 s.",
+        "stands": "Ha egy lassú vonat olyan erősen fékez, hogy a földet érés előtt megáll, akkor ott marad, a labda pedig régi sebességével repül tovább. Ezt is számoljuk.",
+        "figures": "A nehézségi gyorsulás a szabványos érték, 9,80665 m/s². A kezdő fékezés, 1,15 m/s², a Wikipédia szerint a londoni metró S Stock vonatainak szokásos fékezése; vészfékezéskor 1,4 m/s². A sebesség, a magasság és a kocsi a mi választásunk.",
+        "left_out": "Kimaradt: a levegő, amely kissé fékezi a labdát, a kanyarok és rázkódások, a visszapattanás és a Föld forgása. Ez utóbbi az oldal kezdő beállításánál, 100 km/h-nál és 1,5 m-nél, egy milliméternél kevesebbel tolja el a labdát."
+      },
+      "sweet": {
+        "answer": "Nem, amíg a vonat egyenletesen halad. 100 km/h-nál ugyan 15,4 m-t tesz meg, míg a labda 0,55 s-ig esik. Csakhogy a labdának már a kézben megvolt a vonat sebessége, és meg is tartja: szintén 15,4 m-t halad előre, és pontosan a kéz alatt ér földet. 300 km/h-nál sincs másképp.",
+        "ship": "Galilei egy vitorláshajóval magyarázta: az árboc tetején elengedett kő az árboc tövében ér le. Ezzel felelt arra az ellenvetésre, hogy mozgó Földön az eső testeknek le kellene maradniuk. Egy 1624-es levelében azt írta, hogy elvégezte a kísérletet; az 1632-es „Párbeszédben” ezt nem állítja, csak leírja. Később Pierre Gassendi valóban súlyokat ejtetett le egy haladó hajó árbocáról.",
+        "brake": "A vonat csak akkor árulja el magát, ha változik a sebessége. Ha az elengedéstől 1,15 m/s²-tel fékez, a labda 1,5 m magasból 17,6 cm-rel előrébb ér le; 1,4 m/s²-nél 21,4 cm-rel. A sebesség itt sem számít, amíg a vonat a földet érés előtt meg nem áll. És az is mindegy, hogy fékezett-e már korábban: elengedéskor a labda és a vonat sebessége még azonos.",
+        "landing": "A földet éréskori előny úgy aránylik a magassághoz, mint a fékezés a nehézségi gyorsuláshoz. A sebesség nem szerepel benne.",
+        "tilt": "A fékező vonaton a „lent” mintha megdőlne, 1,15 m/s²-nél 6,7°-kal előre. Ebben az irányban esik a labda, és a modellben ugyanekkora szögben lógna ferdén egy zsinóron függő lámpa is, miután kilengett.",
+        "air": "Zárt kocsiban a levegő is együtt halad a vonattal. Nyitott kocsin más lenne: ott a menetszél hátrafújja a labdát. Ez a levegő műve, nem az, hogy a labda elengedéskor elveszítené a sebességét.",
+        "to_fallingapple": "Az esés és a repülés itt sem zavarja egymást:",
+        "to_spinhabitat": "Forgó gyűrűben az elengedett labda mellé esik, noha a gyűrű egyenletesen forog:",
+        "to_coriolis": "Két nézőpont, két pálya, ezúttal a körhintán:"
+      },
+      "symbols": {
+        "v": "a vonat sebessége elengedéskor",
+        "g": "nehézségi gyorsulás",
+        "h": "a magasság, ahonnan a labda esik",
+        "a": "a sebesség másodpercenkénti változása fékezéskor vagy gyorsításkor",
+        "d": "a labda távolsága a fogó alatti ponttól",
+        "T": "esési idő a földet érésig",
+        "x": "a labda útja előre, a peronról nézve",
+        "y": "a labda magassága a padló felett",
+        "t": "az elengedés óta eltelt idő",
+        "xin": "a labda helye a menetirányban, a kocsiban a fogótól mérve"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "movingtrain_v": "a vonat sebessége elengedéskor",
+        "movingtrain_g": "nehézségi gyorsulás",
+        "movingtrain_h": "a magasság, ahonnan a labda esik",
+        "movingtrain_a": "a sebesség másodpercenkénti változása fékezéskor vagy gyorsításkor",
+        "movingtrain_d": "a labda távolsága a fogó alatti ponttól",
+        "movingtrain_T": "esési idő a földet érésig",
+        "movingtrain_x": "a labda útja előre, a peronról nézve",
+        "movingtrain_y": "a labda magassága a padló felett"
+      },
+      "cases": {
+        "movingtrain": {
+          "fall": {
+            "title": "Esési idő 1,5 m-ről: 0,55 s",
+            "setting": "1,5 m magasság, 100 km/h, egyenletes haladás.",
+            "reads": "Az idő csak a magasságból és a nehézségi gyorsulásból adódik.",
+            "why": "Azt az órát ellenőrzi, amelytől az oldal minden útja függ."
+          },
+          "foot": {
+            "title": "Galilei árboca: pontosan a tövénél",
+            "setting": "300 km/h, 2 m magasság, egyenletes haladás.",
+            "reads": "A vonat és a labda ugyanakkora utat tesz meg az esés alatt; a távolság nulla.",
+            "why": "Az oldal válaszát ellenőrzi a legnagyobb sebességnél: Galilei az árboc tövét jósolja."
+          },
+          "way": {
+            "title": "Az út előre: 15,4 m",
+            "setting": "100 km/h, 1,5 m magasság, egyenletes haladás.",
+            "reads": "A peronról nézve a labda az esés alatt a vonat sebességével repül előre.",
+            "why": "Azt ellenőrzi, hogy az esés nem változtat az előre megtett úton."
+          },
+          "quarter": {
+            "title": "Fél út, negyednyi esés",
+            "setting": "100 km/h, 1,5 m magasság; a fél esési idő utáni magasságot hasonlítjuk össze.",
+            "reads": "Fél idő után a magasságnak még csak a negyede hiányzik.",
+            "why": "A parabola alakját ellenőrzi a két vége között.",
+            "step": "Az esés útja az idő négyzetével nő: fél idő egynegyedet ad, marad az 1,5 m háromnegyede."
+          },
+          "brake": {
+            "title": "A fékező vonaton: 17,6 cm-rel előrébb",
+            "setting": "100 km/h, 1,5 m magasság; az elengedéstől a vonat 1,15 m/s²-tel fékez.",
+            "reads": "Az előny a magasság szorozva a fékezés és a nehézségi gyorsulás arányával.",
+            "why": "Azt ellenőrzi, ami elárulja a vonatot, egy valódi metró fékezésével.",
+            "step": "Az egyenletes haladáshoz képest a vonat T idő alatt a·T²/2 utat veszít; a labda semmit. T² = 2h/g miatt ez a·h/g."
+          },
+          "stands": {
+            "title": "A vonat megáll a földet érés előtt",
+            "setting": "3,6 km/h, azaz 1 m/s, 1,5 m magasság; fékezés 2,5 m/s²-tel.",
+            "reads": "A labda az esés teljes ideje alatt halad; a vonat csak a megállásáig jut.",
+            "why": "Azt az esetet ellenőrzi, amikor az egyszerű képlet már nem érvényes, mert az álló vonat nem fékez tovább.",
+            "step": "A fékút v²/(2a) = 0,2 m, a labda 0,553 m-t halad. A különbség 0,353 m."
+          }
+        }
+      }
+    }
+  }
+}

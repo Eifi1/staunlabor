@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "firewheel": {
+      "at": {
+        "wheel": "Ein Holzstab dreht sich um einen Zapfen in seiner Mitte. An jedem Ende sitzt eine kleine Rakete, die quer zum Stab bläst, beide im selben Drehsinn. So sieht ein einfaches Feuerrad aus, hier als Rechenmodell und nicht als Bauanleitung.",
+        "watch": "Die Raketen schieben die ganze Zeit gleich stark. Trotzdem wird das Rad nur in den ersten Sekunden merklich schneller. Was hält es auf?"
+      },
+      "view_wheel": "Das Feuerrad von vorn: ein Stab mit zwei Raketen, ihre Funken und Lichtspuren",
+      "view_run": "Die Umdrehungen pro Sekunde vom Zünden an",
+      "view_balance": "Das Drehmoment einer und zweier Raketen gegen das von Luft und Reibung, für jede Drehzahl",
+      "scene": {
+        "turns": "{{turns}} Umdrehungen/s",
+        "rim": "aussen {{speed}} km/h"
+      },
+      "chart": {
+        "time": "Zeit nach dem Zünden, s",
+        "turns": "Umdrehungen pro Sekunde",
+        "caption": "Die ganze Fahrt; der Punkt ist dieser Augenblick. Hinterlegt ist die Zeit, in der die Raketen brennen. Gestrichelt, wenn es in die Nähe kommt: das Tempo, bei dem Luft und Reibung das Rad halten."
+      },
+      "balance": {
+        "torque": "Drehmoment, mN·m",
+        "one": "eine Rakete",
+        "two": "zwei Raketen",
+        "against": "Luft und Reibung",
+        "caption": "Waagrecht das Drehmoment der Raketen, bei jedem Tempo gleich gross. Ansteigend das von Luft und Reibung. Wo sich die Linien treffen, wird das Rad nicht mehr schneller."
+      },
+      "play": {
+        "title": "Zünden und zuschauen",
+        "hint": "Lassen Sie eine Rakete versagen, oder nehmen Sie die Luft weg. Jede Einstellung gilt für die ganze Fahrt vom Zünden an.",
+        "caption": "Gelb ist die Lichtspur, die eine Rakete in einer Zwanzigstelsekunde zieht: Bei 10 Umdrehungen pro Sekunde schliessen sich zwei Spuren zum Ring. Die Zeichnung dreht {{slower}}-mal langsamer als das Rad und höchstens einmal pro Sekunde. Grösse und Funken sind nicht massstäblich.",
+        "second": "Zweite Rakete brennt",
+        "second_hint": "Ausgeschaltet fliegt sie ungezündet mit",
+        "air": "Luft",
+        "air_hint": "Ausgeschaltet dreht das Rad im luftleeren Raum",
+        "thrust_n": "Schub einer Rakete",
+        "thrust_n_hint": "Mehr Schub braucht hier auch mehr Pulver",
+        "burn_s": "Brenndauer",
+        "burn_s_hint": "So lange schieben die Raketen, immer gleich stark",
+        "radius_m": "Abstand der Raketen vom Zapfen",
+        "radius_m_hint": "Die halbe Länge des Stabs",
+        "bar_mm": "Dicke des Stabs",
+        "bar_mm_hint": "Bei 0 hat der Stab weder Gewicht noch Luftwiderstand",
+        "friction_mnm": "Reibung am Zapfen",
+        "friction_mnm_hint": "Bei jedem Tempo gleich gross",
+        "push": "Raketen treiben an",
+        "drag": "Luft bremst",
+        "pin": "Reibung bremst",
+        "top": "Schneller geht es nicht",
+        "out": "Beim Erlöschen der Raketen",
+        "work": "Arbeit der Raketen dabei",
+        "powder": "Pulver in einer Rakete",
+        "status": {
+          "ready": "Die Raketen zünden gerade, das Rad steht noch.",
+          "stuck": "Nach {{time}} s: Das Rad steht. Der Schub kommt gegen die Reibung am Zapfen nicht an.",
+          "stuck_out": "Die Raketen sind aus, und das Rad hat sich nie gedreht: Die Reibung am Zapfen war zu gross.",
+          "faster": "Nach {{time}} s: {{turns}} Umdrehungen pro Sekunde, aussen {{speed}} km/h. Das Rad wird schneller.",
+          "held": "Nach {{time}} s: {{turns}} Umdrehungen pro Sekunde, aussen {{speed}} km/h. Luft und Reibung bremsen jetzt fast so stark, wie die Raketen schieben.",
+          "held_air": "Nach {{time}} s: {{turns}} Umdrehungen pro Sekunde, aussen {{speed}} km/h. Die Luft bremst jetzt fast so stark, wie die Raketen schieben.",
+          "airless": "Nach {{time}} s: {{turns}} Umdrehungen pro Sekunde, aussen {{speed}} km/h. Keine Luft bremst; das Rad wird schneller, solange die Raketen brennen.",
+          "slower": "Nach {{time}} s: {{turns}} Umdrehungen pro Sekunde, aussen {{speed}} km/h. Die Raketen sind aus, das Rad wird langsamer.",
+          "free": "Nach {{time}} s: {{turns}} Umdrehungen pro Sekunde, aussen {{speed}} km/h. Die Raketen sind aus, und nichts bremst das Rad.",
+          "stands": "Nach {{time}} s steht das Rad wieder still."
+        }
+      },
+      "model": {
+        "push": "Eine Rakete stösst Gas nach hinten aus und wird dafür nach vorn geschoben. Am Ende des Stabs wirkt dieser Schub als Drehmoment: Schub mal Abstand vom Zapfen. Zwei Raketen mit je 0.3 N in 30 cm Abstand geben zusammen 0.18 N·m, also 180 mN·m.",
+        "balance": "Was vom Drehmoment der Raketen nach Reibung und Luft übrig bleibt, macht das Rad schneller. Das Trägheitsmoment I wird kleiner, während das Pulver verbrennt.",
+        "air": "Der Luftwiderstand wächst mit dem Quadrat des Tempos. Die beiden Raketen sind ganz aussen; beim Stab ist jedes Stück anders schnell. Alle Stücke zusammengezählt geben den zweiten Teil mit dem Viertel.",
+        "bar": "Vom Drehmoment der Luft entfallen hier rund drei Viertel auf den 10 mm dicken Stab. Hätte er weder Luftwiderstand noch Gewicht, käme das Rad auf 21.6 Umdrehungen pro Sekunde.",
+        "gas": "Das Gas verlässt eine Rakete, die schon mit dem Rand mitfliegt, und nimmt dessen Schwung mit. Deshalb steht in der Gleichung nur der Schub, und er ist bei jedem Tempo gleich gross.",
+        "vacuum": "Ohne Luft und Reibung und mit einem Stab ohne Gewicht wird der Rand so schnell wie eine Rakete, die geradeaus fliegt. Das ist die Raketengleichung."
+      },
+      "computed": {
+        "solved": "Weil Schub und Reibung gleich bleiben, lässt sich die Gleichung genau lösen, ohne Zeitschritte. Statt der Zeit zählt man s: jedes Stück Zeit, geteilt durch das Trägheitsmoment in diesem Augenblick.",
+        "course": "So wird das Rad schneller, solange die Raketen brennen und es Luft gibt. Danach bremsen Luft und Reibung allein; auch dafür gibt es eine Formel, mit dem Arkustangens.",
+        "figures": "Für die Raketen eines Feuerrads fand sich keine Messung. Eingesetzt sind darum die Werte eines geprüften Modellraketenmotors mit Schwarzpulver: 8.82 N·s Kraftstoss aus 10.8 g Pulver, also 817 m/s Gastempo; 9.4 g Hülse, 18 mm Durchmesser. Unsere Wahl sind 0.3 N Schub, 8 s Brenndauer, der Holzstab, die Reibung und der Widerstandsbeiwert 1.15 für Stab und Raketen. Mit zwei solchen Motoren (4.74 N, 1.86 s) käme dieses Rad im Modell auf 44 Umdrehungen pro Sekunde.",
+        "left_out": "Nicht gerechnet ist, dass echter Schub schwankt, dass die Raketen durch Luft fliegen, die sie schon mitgerissen haben, dass der Luftwiderstand in der Nähe der Schallgeschwindigkeit stark zunimmt und wie eine einzelne Rakete am Zapfen zerrt. Auch ob Stab und Raketen halten, sagt das Modell nicht."
+      },
+      "sweet": {
+        "answer": "So schnell, bis die Luft gleich stark bremst, wie die Raketen schieben. Ihr Schub ist bei jedem Tempo gleich gross, der Luftwiderstand aber wächst mit dem Quadrat des Tempos. Dieses Rad kommt so auf 10.9 Umdrehungen pro Sekunde, aussen 74 km/h. Schon nach 2 s hat es über neun Zehntel davon. Ein schwereres Rad bräuchte in diesem Modell nur länger bis dahin, sofern die Raketen so lange brennen.",
+        "top": "Beim höchsten Tempo sind beide Seiten gleich gross. Die Masse des Rads kommt darin nicht vor. Die Reibung am Zapfen ist hier aber fest vorgegeben; bei einem schwereren Rad wäre sie in Wirklichkeit grösser und das Tempo etwas kleiner.",
+        "half": "Brennt nur eine Rakete, ist das Drehmoment halb so gross, das Tempo aber nicht: Es bleiben 7.6 Umdrehungen pro Sekunde, gut zwei Drittel. Umgekehrt braucht doppeltes Tempo rund den vierfachen Schub.",
+        "size": "Ein doppelt so grosses Rad mit denselben Raketen und gleich dickem Stab schafft nur 4.1 Umdrehungen pro Sekunde und aussen 56 km/h, denn mehr Stab steht im Wind. Das grösste Feuerrad mass laut Guinness 32 m; 2011 drehte es sich in Malta viermal.",
+        "work": "Ist das höchste Tempo erreicht, geht alles, was die Raketen am Rad leisten, hier 12 W, in die Luft und in die Reibung. Ohne Luft wäre das Rad beim Erlöschen der Raketen auf 84 Umdrehungen pro Sekunde, aussen 570 km/h.",
+        "to_sprinkler": "Beim Rasensprenger kommt das Wasser aus der Mitte, und sein Antrieb lässt nach, je schneller er dreht. Das Feuerrad trägt sein Pulver aussen mit:",
+        "to_rocketequation": "Dieselbe Rechnung für eine Rakete, die geradeaus fliegt:",
+        "to_fireworks": "Noch ein Feuerwerk, das die Luft formt:"
+      },
+      "symbols": {
+        "I": "Trägheitsmoment des Rads in diesem Augenblick",
+        "omega": "Winkelgeschwindigkeit des Rads",
+        "t": "Zeit nach dem Zünden",
+        "n": "Zahl der brennenden Raketen",
+        "F": "Schub einer Rakete",
+        "R": "Abstand der Raketen vom Zapfen",
+        "MZ": "Drehmoment der Reibung am Zapfen",
+        "k": "Bremswirkung der Luft: ihr Drehmoment geteilt durch ω²",
+        "rho": "Dichte der Luft",
+        "C": "Widerstandsbeiwert von Stab und Raketen",
+        "A": "Stirnfläche einer Rakete",
+        "d": "Dicke des Stabs",
+        "v": "Geschwindigkeit des Rands",
+        "u": "Geschwindigkeit des Gases, von der Rakete aus gesehen",
+        "m0": "Masse einer Rakete mit dem Pulver",
+        "m1": "Masse einer ausgebrannten Rakete",
+        "omegamax": "höchste Winkelgeschwindigkeit",
+        "s": "Zeit, geteilt durch das Trägheitsmoment",
+        "q": "Gas, das eine Rakete pro Sekunde ausstösst",
+        "I0": "Trägheitsmoment beim Zünden"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firewheel_n": "Zahl der brennenden Raketen",
+        "firewheel_F": "Schub einer Rakete",
+        "firewheel_R": "Abstand der Raketen vom Zapfen",
+        "firewheel_C": "Widerstandsbeiwert von Stab und Raketen",
+        "firewheel_A": "Stirnfläche einer Rakete",
+        "firewheel_rho": "Dichte der Luft",
+        "firewheel_u": "Geschwindigkeit des Gases, von der Rakete aus gesehen",
+        "firewheel_m0": "Masse einer Rakete mit dem Pulver",
+        "firewheel_m1": "Masse einer ausgebrannten Rakete",
+        "firewheel_d": "Dicke des Stabs",
+        "firewheel_v": "Geschwindigkeit des Rands",
+        "firewheel_MZ": "Drehmoment der Reibung am Zapfen",
+        "firewheel_M": "Drehmoment der Raketen",
+        "firewheel_q": "Verhältnis der höchsten Drehzahlen",
+        "firewheel_omega1": "höchste Winkelgeschwindigkeit mit einer Rakete",
+        "firewheel_omega2": "höchste Winkelgeschwindigkeit mit zwei Raketen",
+        "firewheel_omega": "Winkelgeschwindigkeit beim Erlöschen der Raketen",
+        "firewheel_t": "Zeit vom Zünden bis zum Stillstand",
+        "firewheel_tB": "Brenndauer"
+      },
+      "cases": {
+        "firewheel": {
+          "torque": {
+            "title": "Das Drehmoment zweier Raketenmotoren",
+            "setting": "Zwei Motoren mit je 4.74 N, 30 cm vom Zapfen; Stab ohne Gewicht und Luftwiderstand, keine Reibung.",
+            "reads": "Das Drehmoment ist der Schub mal der Abstand, für jede Rakete einmal.",
+            "why": "Prüft den Antrieb des Rads. Der Schub ist der eines geprüften Modellraketenmotors."
+          },
+          "air": {
+            "title": "Von der Luft gehalten: 164 m/s",
+            "setting": "Dieselben zwei Motoren am selben Stab, in Luft mit 1.2 kg/m³.",
+            "reads": "Beim höchsten Tempo ist der Luftwiderstand jeder Rakete so gross wie ihr Schub.",
+            "why": "Prüft die Antwort dieser Seite an der bekannten Formel für den Luftwiderstand. Der Abstand vom Zapfen fällt heraus."
+          },
+          "vacuum": {
+            "title": "Ohne Luft: die Raketengleichung",
+            "setting": "Dieselben zwei Motoren, keine Luft, keine Reibung; verglichen wird das Tempo des Rands beim Erlöschen.",
+            "reads": "Der Rand wird so schnell wie die Rakete im freien Flug: Gastempo mal Logarithmus des Massenverhältnisses.",
+            "why": "Prüft, dass das Rad leichter wird, während das Pulver verbrennt. Schub mal Brenndauer ist im Prüfblatt leicht gerundet, darum ist 0.1 % erlaubt."
+          },
+          "one": {
+            "title": "Eine Rakete statt zwei: 71 % des Tempos",
+            "setting": "Das Rad der Seite, ohne Reibung; nur eine Rakete brennt.",
+            "reads": "Das Verhältnis der höchsten Drehzahlen ist die Wurzel aus dem Verhältnis der Drehmomente.",
+            "why": "Prüft, dass halber Antrieb nicht halbes Tempo heisst.",
+            "step": "Das Drehmoment der Luft ist k·ω². Gehalten wird das Rad, wo es dem der Raketen gleicht; halbiert sich dieses, halbiert sich ω², und ω sinkt auf 1/√2."
+          },
+          "bar": {
+            "title": "Der Stab bremst mit: halbes Tempo",
+            "setting": "Ein Rad ohne Reibung mit 10 mm dickem Stab, 30.5 cm Abstand; verglichen mit demselben Rad ohne Luftwiderstand des Stabs.",
+            "reads": "Ein Viertel der Fläche des halben Stabs zählt so, als stünde es ganz aussen.",
+            "why": "Prüft, wie der Luftwiderstand über den Stab zusammengezählt wird.",
+            "step": "Ein Stück im Abstand r bremst mit r², sein Hebel ist r: zusammen r³. Von 0 bis R aufsummiert gibt das R⁴/4. Der Abstand ist so gewählt, dass dieser Teil dreimal der einer Rakete ist: vierfache Bremsung, halbes Tempo."
+          },
+          "coast": {
+            "title": "Bis zum Stillstand: 71 s",
+            "setting": "Zwei Motoren mit 4.74 N und 1.86 s, keine Luft, 50 mN·m Reibung; Stab ohne Gewicht.",
+            "reads": "Zur Brenndauer kommt die Zeit, in der die Reibung den ganzen Drehimpuls wegnimmt.",
+            "why": "Prüft das Auslaufen: Das Drehmoment gibt an, wie schnell sich der Drehimpuls ändert.",
+            "step": "Beim Brennen nimmt die Reibung einen festen Anteil des Antriebs weg, 0.05 von 2.844 N·m; um so viel kleiner ist das Tempo der Raketengleichung. Danach sinkt der Drehimpuls jede Sekunde um 0.05 N·m·s."
+          }
+        }
+      }
+    }
+  }
+}

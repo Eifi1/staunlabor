@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "fourweights": {
+      "view_scene": "Waage mit zwei Schalen: links die Last, dazu die Gewichte links, rechts und beiseite; darunter die Lasten von 1 bis 40 kg",
+      "view_stair": "Vier Balken über einer Achse von 0 bis 40 kg: die Lasten, die jedes neue Gewicht dazubringt, ohne Lücke",
+      "at": {
+        "balance": "Auf der linken Schale liegt eine Last, eine ganze Zahl von Kilogramm. Sie haben vier Gewichte. Jedes darf rechts stehen, links neben der Last oder beiseite.",
+        "places": "Bringen Sie die Waage ins Gleichgewicht. Bei 4 kg reicht es, 1 und 3 nach rechts zu stellen. Bei 5 kg müssen Sie anders denken."
+      },
+      "play": {
+        "title": "Last wählen, Gewichte stellen",
+        "hint": "Tippen Sie auf ein Gewicht, um es umzustellen, und auf eine Zahl unten, um diese Last aufzulegen. Die Animation wägt von der eingestellten Last an eine nach der anderen.",
+        "caption": "Alle Zahlen in Kilogramm. Der Sack ist die Last. Die Waage neigt sich zur schwereren Seite; wie weit, ist nur angedeutet.",
+        "lay": "Lösung auflegen",
+        "set": "Gewichte in kg",
+        "load": "Last",
+        "load_hint": "Was auf der linken Schale liegt, in ganzen Kilogramm.",
+        "weight": "Gewicht {{kg}} kg",
+        "place": {
+          "left": "links",
+          "aside": "weg",
+          "right": "rechts"
+        },
+        "left": "Linke Schale",
+        "right": "Rechte Schale",
+        "right_only_to": "Jede Last bis, Gewichte nur rechts",
+        "both_to": "Jede Last bis, Gewichte links und rechts",
+        "status": {
+          "level": "Im Gleichgewicht: {{left}} = {{right}}.",
+          "left_heavy": "Die linke Schale ist um {{over}} kg zu schwer: {{left}} kg gegen {{right}} kg.",
+          "right_heavy": "Die rechte Schale ist um {{over}} kg zu schwer: {{right}} kg gegen {{left}} kg.",
+          "can_right": "Für diese Last genügen Gewichte auf der rechten Schale.",
+          "can_both": "Diese Last geht nur, wenn auch Gewichte neben ihr stehen.",
+          "cannot": "Mit diesen vier Gewichten lässt sich diese Last nicht wägen."
+        }
+      },
+      "scene": {
+        "aside": "beiseite"
+      },
+      "key": {
+        "right": "Gewichte rechts genügen",
+        "both": "nur mit Gewichten auch links",
+        "none": "geht nicht"
+      },
+      "stair": {
+        "axis": "Lasten in kg",
+        "caption": "Der Punkt ist das neue Gewicht, der Balken sind die Lasten, die es dazubringt: vom Gewicht weniger allem, was vorher ging, bis zum Gewicht mit allem."
+      },
+      "sweet": {
+        "answer": "Man stellt Gewichte auch neben die Last. Dort zählen sie ab. Bei 5 kg kommt das 9er nach rechts, das 1er und das 3er kommen links zur Last: 5 + 1 + 3 = 9. So wägen 1, 3, 9 und 27 kg jede ganze Zahl von Kilogramm bis 40.",
+        "grow": "Warum gerade diese vier? Mit 1 und 3 geht alles bis 4 kg. Ein neues Gewicht von 9 kg reicht damit 4 kg nach unten und 4 kg nach oben: von 5 bis 13. Das schliesst genau an. Mit 10 kg bliebe eine Lücke bei 5, mit 8 kg wären die 4 kg doppelt abgedeckt. Nach 13 kommt darum 27, und das reicht von 14 bis 40.",
+        "right_only": "Stehen dieselben vier Gewichte nur rechts, gehen bloss 15 der 40 Lasten, und schon 2 kg fehlt. Wer nur eine Schale benutzen will, nimmt besser 1, 2, 4 und 8 kg: Damit geht jede Last bis 15 kg, mehr aber nicht."
+      },
+      "model": {
+        "intro": "Eine Waage mit zwei gleich langen Armen vergleicht: Sie steht im Gleichgewicht, wenn beide Schalen gleich viel tragen. Ein Gewicht rechts zieht gegen die Last, ein Gewicht links hilft ihr.",
+        "balance": "Im Gleichgewicht ist die Last die Summe der Gewichte rechts, weniger die Summe der Gewichte links. Jedes Gewicht hat dabei eine von drei Rollen.",
+        "balance_numbers": "Bei 20 kg stehen 27 und 3 rechts, 9 und 1 links: 20 = 27 − 9 + 3 − 1. Auf beiden Schalen liegen dann 30 kg.",
+        "next": "Geht schon jede Last bis R, so deckt ein neues Gewicht w alles von w − R bis w + R ab. Ohne Lücke geht es weiter, wenn w − R höchstens R + 1 ist.",
+        "next_numbers": "Aus R = 0 wird so w = 1, aus 1 wird 3, aus 4 wird 9, aus 13 wird 27. Mit einem fünften Gewicht von 81 kg käme man bis 121 kg.",
+        "count": "So viele verschiedene Lasten sind mit n Gewichten höchstens möglich: oben mit einer Schale, wo jedes Gewicht steht oder fehlt, unten mit beiden. Von den drei Möglichkeiten je Gewicht fällt der Fall weg, dass alles beiseite steht, und vom Rest ist die Hälfte bloss links und rechts vertauscht.",
+        "count_numbers": "Für vier Gewichte sind das 15 und 40, für fünf 31 und 121. Der dritte Satz der Seite, 1, 2, 5 und 10 kg, kommt mit beiden Schalen nur bis 18 kg, weil viele Lasten auf mehrere Arten gehen.",
+        "unique": "Für 40 kg gibt es keinen anderen Satz von vier Gewichten, und mit dreien geht es nicht. Das Rätsel heisst nach Bachet, der es im frühen 17. Jahrhundert aufschrieb; nach dem Mathematiker Edwin O’Shea steht es schon 1202 bei Fibonacci.",
+        "to_cards": "Die Zweierpotenzen 1, 2, 4, 8 stecken auch hinter diesem Kartentrick:",
+        "left_out": "Weggelassen: die Fehler einer echten Waage und echter Gewichte, ungleich lange Arme und alles zwischen den ganzen Kilogramm."
+      },
+      "computed": {
+        "trial": "Der Browser probiert alle 81 Möglichkeiten durch, vier Gewichte zu stellen, und behält für jede Last eine. Gibt es mehrere, nimmt er die mit den wenigsten Gewichten neben der Last, dann die mit den wenigsten Gewichten überhaupt.",
+        "division": "Für 1, 3, 9 und 27 geht es auch von Hand: Teilen Sie die Last immer wieder durch 3, und lassen Sie als Rest nur −1, 0 oder 1 zu. Hier für 20 kg.",
+        "digits": "Die Reste, von oben gelesen, sagen, wohin 1, 3, 9 und 27 gehören: −1 heisst links, 0 weg, 1 rechts. Es sind die Ziffern der Last im «balancierten Dreiersystem», das statt 0, 1, 2 die Ziffern −1, 0, 1 hat.",
+        "to_coins": "Auch hier hat die Waage drei Antworten, und wieder zählen Potenzen von drei:"
+      },
+      "symbols": {
+        "L": "Last",
+        "d": "Rolle eines Gewichts: 1 rechts, −1 links neben der Last, 0 weg",
+        "wi": "die einzelnen Gewichte",
+        "w": "neues Gewicht",
+        "R": "jede Last bis dahin geht schon",
+        "N1": "Lasten, Gewichte nur rechts",
+        "N2": "Lasten, Gewichte auf beiden Schalen",
+        "n": "Zahl der Gewichte",
+        "q": "ganze Zahl, die beim Teilen durch 3 herauskommt",
+        "r": "Rest: −1, 0 oder 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourweights": {
+          "forty": {
+            "title": "Vier Gewichte reichen bis 40 kg",
+            "setting": "1, 3, 9 und 27 kg, Last 40 kg.",
+            "reads": "O’Shea (2010): Mehr als die vier Gewichte 1, 3, 9 und 27 braucht es für 1 bis 40 nicht.",
+            "why": "Prüft die Antwort auf die Frage der Seite: Jede ganze Last von 1 bis 40 kg muss gehen. Erlaubt sind 10⁻⁹."
+          },
+          "twenty": {
+            "title": "20 kg: rechts 30 kg",
+            "setting": "1, 3, 9 und 27 kg, Last 20 kg.",
+            "reads": "O’Shea (2010): 20 = −1 + 3 − 9 + 27.",
+            "why": "Prüft, ob die Seite die Gewichte gleich stellt wie die Quelle. Erlaubt sind 10⁻⁹."
+          },
+          "fifteen": {
+            "title": "Eine Schale, vier Gewichte: 15 kg",
+            "setting": "1, 2, 4 und 8 kg, Last 15 kg, Gewichte nur rechts.",
+            "reads": "O’Shea (2010): Für eine einzige Schale und 15 ist 1 + 2 + 4 + 8 die einzige Lösung.",
+            "why": "Prüft, wie weit man mit einer Schale kommt. Erlaubt sind 10⁻⁹."
+          },
+          "sixty": {
+            "title": "60 mit fünf Gewichten: rechts 90",
+            "setting": "1, 3, 9, 27 und 81; die Seite selbst hat kein fünftes Gewicht, darum gibt es hier nichts einzustellen.",
+            "reads": "Wikipedia: 81 und 9 in der anderen Schale, 27 und 3 bei der Last von 60 g, 1 beiseite.",
+            "why": "Prüft das Stellen der Gewichte an einem Fall ausserhalb der Seite. Gramm oder Kilogramm macht keinen Unterschied. Erlaubt sind 10⁻⁹."
+          },
+          "five": {
+            "title": "Fünf Gewichte reichen bis 121 kg",
+            "setting": "Fünfmal das schwerste Gewicht, das keine Lücke lässt; auf der Seite nichts einzustellen.",
+            "reads": "O’Shea (2010): Die Dreierpotenzen sind die einzige Lösung für ½(3ⁿ⁺¹ − 1), mit n + 1 Gewichten.",
+            "why": "Prüft die Regel «doppelt so viel wie bisher und eins dazu» gegen die Formel. Erlaubt sind 10⁻⁹."
+          },
+          "alone": {
+            "title": "Dieselben Gewichte nur rechts: 15 Lasten",
+            "setting": "1, 3, 9 und 27 kg, Last 13 kg.",
+            "reads": "O’Shea (2010): Mit 1, 3, 9 und 27 geht jede Last von 1 bis 40 auf genau eine Art.",
+            "why": "Prüft, wie viel die linke Schale ausmacht: 15 Lasten statt 40. Erlaubt sind 10⁻⁹.",
+            "step": "Jedes der vier Gewichte steht rechts oder nicht, das sind 2⁴ = 16 Möglichkeiten. Weil jede Last nur eine Art hat, sind alle verschieden. Ohne die leere Schale bleiben 15."
+          }
+        }
+      },
+      "symbols": {
+        "fourweights_R": "jede Last bis dahin geht",
+        "fourweights_R1": "jede Last bis dahin geht, Gewichte nur rechts",
+        "fourweights_S": "Gewichte auf der rechten Schale",
+        "fourweights_n": "Zahl der Gewichte",
+        "fourweights_N1": "Lasten, Gewichte nur rechts"
+      }
+    }
+  }
+}

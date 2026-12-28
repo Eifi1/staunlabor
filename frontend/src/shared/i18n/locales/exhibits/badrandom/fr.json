@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "badrandom": {
+      "view_cloud": "Un cube rempli de points, vu en biais d’en haut ; ses trois arêtes portent les chiffres 1, 2 et 3",
+      "view_slice": "Deux carrés avec des points : pour RANDU en rayures obliques, pour MINSTD dispersés partout",
+      "at": {
+        "cube": "Un ordinateur calcule des nombres entre 0 et 1 qui doivent sembler aléatoires. Trois nombres de suite donnent un point : le premier dit de combien vers la droite, le deuxième de combien vers l’arrière, le troisième de combien vers le haut. Un cube se remplit ainsi de points.",
+        "turn": "Tournez le cube. Vu de presque partout, il est plein de brouillard. De quelques directions seulement, les points se rangent en rayures : ils sont tous sur quelques plans, et vous voyez ceux-ci par la tranche."
+      },
+      "cloud": {
+        "caption": "Chaque point représente trois nombres de suite ; les chiffres 1, 2 et 3 désignent leurs arêtes. Le dessin est sans perspective : ce qui est derrière est aussi grand."
+      },
+      "play": {
+        "title": "Tourner le nuage de points",
+        "hint": "Laissez le cube tourner, tirez-le vous-même ou placez-le sur la tranche des plans. Puis prenez une autre machine.",
+        "again": "Nouveau départ",
+        "to_edge": "Sur la tranche",
+        "machine": "Machine à hasard",
+        "machine_randu": "RANDU",
+        "machine_minstd": "MINSTD",
+        "machine_tiny": "Mini",
+        "about_randu": "RANDU a surtout servi dans les années 1960 et 1970. Il prend le dernier nombre fois 65539 et garde le reste de la division par 2147483648.",
+        "about_minstd": "MINSTD a été proposé en 1988 comme standard minimal. La recette est la même, avec d’autres nombres : fois 16807, reste de la division par 2147483647.",
+        "about_tiny": "Mini multiplie par 37, ajoute 1 et garde le reste de la division par 128. Après 128 nombres il recommence, et chaque nouveau point tombe sur un ancien.",
+        "yaw": "Rotation",
+        "tilt": "Inclinaison",
+        "tilt_hint": "À 90°, vous regardez exactement d’en haut.",
+        "points": "Points",
+        "planes_tile": "Plans portant des points",
+        "gap_tile": "Écart entre les plans, part de l’arête",
+        "most_tile": "Nombre maximal de plans possible",
+        "sixes_tile": "Part de six, 16,7 % serait équitable",
+        "different_tile": "Points différents",
+        "period_tile": "Nombres avant de recommencer",
+        "status": {
+          "striped": "Vu par la tranche : {{points}} points différents sur {{planes}} plans.",
+          "off": "Le regard passe à {{off}}° des plans. Continuez à tourner.",
+          "steep": "Le regard passe à {{off}}° des plans. D’aussi haut, tourner ne sert à rien, il faut moins d’inclinaison.",
+          "fine": "Ces points sont aussi sur des plans, {{planes}} au plus. Leur écart est de {{gap}} % de l’arête : trop serré pour les voir."
+        }
+      },
+      "sweet": {
+        "answer": "Par le seul calcul, non. Même départ, mêmes nombres : qui connaît la recette et le dernier nombre connaît tous les suivants. Une bonne recette cache cet ordre, une mauvaise le montre dès qu’on regarde de la bonne direction.",
+        "third": "Chez RANDU, l’ordre est dans trois nombres de suite : le troisième vaut six fois le deuxième moins neuf fois le premier, dont on ne garde que la partie après la virgule. L’image ci-dessous ne montre que les points dont le deuxième nombre vaut presque exactement un demi. Si l’on connaît alors aussi le premier, il ne reste presque pas de choix pour le troisième.",
+        "caption": "Une fine tranche du nuage : vers la droite le premier nombre, vers le haut le troisième. Sur 30 000 points, on voit ceux dont le deuxième nombre est entre 0,49 et 0,51.",
+        "why_hidden": "Pourquoi ne le remarque-t-on pas ? Comptés un à un, les nombres n’ont rien de spécial : environ un sixième seraient des six. Et les rayures n’apparaissent que dans une plage étroite : si l’on regarde environ 5° à côté, chaque plan s’étale déjà jusqu’au suivant.",
+        "good": "MINSTD a aussi des plans, comme toute machine de ce genre. Mais ils sont 59 fois plus serrés. Dans le cube on ne les voit plus, et pourtant les nombres restent prévisibles."
+      },
+      "model": {
+        "intro": "Les trois machines suivent une même recette, le générateur congruentiel linéaire : multiplier, ajouter, garder le reste. Il ne se passe rien d’autre, et rien n’y est dû au hasard.",
+        "recipe": "C’est ainsi qu’un nombre donne le suivant. Divisé par m, il est entre 0 et 1.",
+        "three": "Le facteur de RANDU est 65539, soit 2¹⁶ + 3. Pour un ordinateur, c’est commode. Le prix apparaît quand on l’applique deux fois de suite :",
+        "square": "Deux pas sont une multiplication par a². Dedans, 2³² est un multiple de 2³¹ et disparaît du reste. Il reste une règle courte pour trois nombres de suite.",
+        "planes": "Divisée par m, la règle dit : pour chaque point, cette somme est un nombre entier. Chaque entier donne un plan. Dans le cube, il n’y a de place que pour les quinze de −5 à 9.",
+        "gap": "Voilà la distance d’un plan au suivant, mesurée en arêtes du cube : un peu plus d’un onzième.",
+        "bound": "Les points de toute machine de ce genre tiennent sur ce nombre de plans au plus. La limite est de George Marsaglia. Pour RANDU, ce serait 2344 au lieu de 15.",
+        "left_out": "Laissé de côté : il existe bien d’autres recettes, et des appareils qui mesurent leur hasard au lieu de le calculer. Une recette réussit ou rate bien d’autres tests ; il ne s’agit ici que des plans dans l’espace.",
+        "quantumdice_link": "Un hasard que personne ne peut calculer, même en connaissant la recette :",
+        "runs_link": "À quoi l’on reconnaît une suite aléatoire inventée :",
+        "poissonrain_link": "Pourquoi le vrai hasard forme des grumeaux :"
+      },
+      "computed": {
+        "exact": "La page calcule avec des nombres entiers, donc sans erreur d’arrondi. Pour les plans, elle compte combien d’entiers k différents apparaissent parmi les points montrés.",
+        "edge": "Avec cette rotation et cette inclinaison, le regard est exactement dans les plans de RANDU. Sans inclinaison, c’est à 56,3°. Le bouton résout la même équation pour chaque machine.",
+        "others": "Chaque machine a sa propre règle avec de petits entiers : 9, −6, 1 pour RANDU, 90, −44, 631 pour MINSTD, 2, 1, 1 pour Mini. C’est celle dont les plans sont les plus écartés. La page parle de rayures dès qu’un plan s’étale, sur la profondeur du cube, de moins de la moitié de l’écart ; ce seuil est notre choix.",
+        "sources": "La base est Wikipédia, la suite A096555 de l’OEIS et un article de Guy Steele et Sebastiano Vigna (2020), d’où vient aussi Mini. Le 1 qu’on lui ajoute est notre choix. L’article de Marsaglia de 1968, « Random Numbers Fall Mainly in the Planes », n’a pas été lu dans l’original."
+      },
+      "symbols": {
+        "x": "n-ième nombre de la machine, un entier",
+        "u": "le même nombre divisé par m, entre 0 et 1",
+        "a": "facteur de la machine",
+        "c": "ce que l’on ajoute : 1 pour Mini, sinon 0",
+        "m": "nombre par lequel on divise",
+        "mod": "reste de la division",
+        "a_randu": "facteur de RANDU, 65539",
+        "k": "numéro du plan, un entier",
+        "d": "distance de plan à plan, en arêtes du cube",
+        "N": "nombre de plans dans le cube",
+        "phi": "rotation en degrés",
+        "theta": "inclinaison en degrés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "badrandom": {
+          "sequence": {
+            "title": "Le 25ᵉ nombre de RANDU",
+            "setting": "RANDU avec le départ 1.",
+            "reads": "Multiplier 24 fois et garder le reste.",
+            "why": "Vérifie le calcul nombre par nombre avec la suite publiée."
+          },
+          "planes": {
+            "title": "RANDU : 15 plans",
+            "setting": "RANDU, 2000 points.",
+            "reads": "Les entiers qui ont leur place dans le cube.",
+            "why": "Vérifie sur combien de plans se trouvent vraiment les points montrés."
+          },
+          "bound": {
+            "title": "Au plus 2344 plans possibles",
+            "setting": "RANDU, m = 2³¹.",
+            "reads": "La racine cubique de 6 fois m, arrondie vers le bas.",
+            "why": "Vérifie la limite de Marsaglia avec la valeur de la source."
+          },
+          "round": {
+            "title": "Mini se répète après 128 nombres",
+            "setting": "Mini, 2000 points.",
+            "reads": "Le tour est aussi long que m.",
+            "why": "Vérifie que parmi 2000 points, seuls 128 sont différents. 37 et 1 remplissent les trois conditions de la source."
+          },
+          "gap": {
+            "title": "De plan à plan, 9,2 % de l’arête",
+            "setting": "RANDU.",
+            "reads": "Un divisé par la longueur de la flèche (9, −6, 1).",
+            "why": "Vérifie la distance entre les plans.",
+            "step": "La règle de la source, 9 fois le premier nombre moins 6 fois le deuxième plus le troisième, donne la flèche (9, −6, 1), perpendiculaire aux plans. Sa longueur est la racine de 81 + 36 + 1 = 118, la distance un divisé par cette longueur."
+          },
+          "edge": {
+            "title": "Sans inclinaison, sur la tranche à 56,31°",
+            "setting": "RANDU, rotation 56,31°, inclinaison 0°.",
+            "reads": "La tangente de la rotation vaut 9 sur 6.",
+            "why": "Vérifie la direction d’où apparaissent les rayures.",
+            "step": "Le regard est dans les plans quand il est perpendiculaire à la flèche (9, −6, 1). À l’horizontale, sa direction est (cos φ, sin φ, 0). Donc 9 cos φ − 6 sin φ = 0."
+          }
+        }
+      },
+      "symbols": {
+        "badrandom_x": "n-ième nombre de la machine, un entier",
+        "badrandom_u": "le même nombre divisé par m, entre 0 et 1",
+        "badrandom_m": "nombre par lequel on divise",
+        "badrandom_k": "numéro du plan, un entier",
+        "badrandom_d": "distance de plan à plan, en arêtes du cube",
+        "badrandom_N": "nombre de plans dans le cube",
+        "badrandom_phi": "rotation en degrés",
+        "badrandom_P": "nombres avant que la machine recommence"
+      }
+    }
+  }
+}

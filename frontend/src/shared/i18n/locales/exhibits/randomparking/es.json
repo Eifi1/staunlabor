@@ -1,0 +1,137 @@
+{
+  "experiments": {
+    "randomparking": {
+      "view_street": "Una calle vista desde arriba en hasta cuatro filas, con coches aparcados junto al bordillo y los huecos entre ellos",
+      "view_gaps": "Todos los huecos como barras, primero el más largo, junto a la longitud de un coche",
+      "view_filling": "Qué parte de una calle larga está ocupada a medida que pasan más coches",
+      "at": {
+        "street": "En este bordillo no hay plazas pintadas. Cada coche llega a un punto al azar. Si hay sitio, se queda para siempre. Si no, sigue su camino y no vuelve.",
+        "compare": "En algún momento ya no cabe ningún coche, aunque queda mucha calle libre. Compare con coches que se pegan unos a otros y con plazas pintadas."
+      },
+      "street": {
+        "caption": "La calle sigue en la fila siguiente, como las líneas de un texto. Sombreados: huecos en los que aún cabe un coche. Mientras la calle no está llena, el último coche en llegar tiene un color propio."
+      },
+      "gaps": {
+        "open": "hueco en el que cabe un coche",
+        "short": "hueco demasiado corto",
+        "car": "longitud de un coche",
+        "axis": "huecos, primero el más largo",
+        "caption": "A la izquierda, en longitudes de coche. Los huecos de más de dos longitudes están cortados por arriba. Donde los coches están pegados no hay barras."
+      },
+      "filling": {
+        "axis": "coches que llegan por longitud de coche",
+        "percent": "{{value}} %",
+        "caption": "De marca a marca hay diez veces más coches. A trazos: hasta dónde se llena al final, en promedio, una calle larga."
+      },
+      "play": {
+        "title": "Aparcar hasta que no quepa nada",
+        "hint": "Deje venir los coches o sortee una calle nueva. ¿Se llena alguna del todo?",
+        "again": "Calle nueva",
+        "way": "Cómo aparcan los coches",
+        "way_random": "Al azar",
+        "way_close": "Pegados",
+        "way_bays": "En plazas",
+        "street": "Calle, en longitudes de coche",
+        "street_hint": "Todos los coches son igual de largos.",
+        "bay": "Plaza, en longitudes de coche",
+        "bay_hint": "Con 1, la plaza es exactamente tan larga como el coche.",
+        "cars_tile": "Coches aparcados",
+        "average_tile": "Coches en promedio, aparcados al azar",
+        "longest_tile": "Hueco más largo, en longitudes de coche",
+        "away_tile": "Buscaron en vano",
+        "status": {
+          "empty": "La calle está vacía.",
+          "so": "Coches: {{cars}}. Ocupado: {{covered}} %.",
+          "looking": "Buscaron en vano: {{away}}. Huecos en los que aún cabe un coche: {{open}}.",
+          "full": "Buscaron en vano: {{away}}. Ahora ya no cabe ninguno, pues el hueco más largo mide {{gap}} longitudes de coche.",
+          "close": "Cada coche se pega al anterior.",
+          "close_full": "Más llena no puede estar. Pero ningún coche del medio podría salir.",
+          "bays": "Plazas libres: {{open}}.",
+          "bays_full": "Todas las plazas están ocupadas. Aparcando al azar habría en promedio {{average}} coches."
+        }
+      },
+      "sweet": {
+        "answer": "Unas tres cuartas partes de los que cabrían pegados unos a otros. En 40 longitudes de coche son, en este modelo, 29,7 coches en promedio, y entre 28 y 31 en nueve de cada diez calles. Una cuarta parte de la calle queda libre, pero a trozos: cada hueco es más corto que un coche. Ningún coche se mueve, así que el espacio no se puede juntar.",
+        "slow": "Al principio va rápido. Cuando ha llegado un coche por longitud de coche, una calle larga ya está ocupada en promedio al 47,1 %; tras diez, al 71,6 %, y tras cien, al 74,4 %. Los últimos huecos apenas son más largos que un coche y casi nadie acierta con ellos. Hasta que se llenan 40 longitudes de coche, en la mitad de los casos unos 700 coches o más han buscado en vano.",
+        "bays": "¿Vale la pena pintar plazas? En este modelo sí, en una calle larga, mientras una plaza mida como mucho unas 1,34 longitudes de coche. Las plazas más largas desperdician más espacio que el azar. En una calle corta depende de cuántas plazas enteras quepan: en 10 longitudes de coche son 7 plazas de 1,3, frente a 7,2 coches de media aparcados al azar.",
+        "london": "Las calles de verdad son distintas. En Londres se midieron {{gaps}} huecos entre coches aparcados, de {{width}} cm en promedio. El modelo sencillo del azar no encajaba con ellos: en él los huecos más pequeños son los más frecuentes, y en Londres los muy pequeños eran raros. Y es que nadie aparca a ciegas, y hace falta sitio para maniobrar.",
+        "molecules": "La idea encaja mejor con partículas que chocan con una superficie y se quedan pegadas, por ejemplo proteínas. En el modelo más sencillo tampoco se apartan. Con discos redondos sobre una superficie, todo acaba ya en el {{discs}} %."
+      },
+      "model": {
+        "intro": "El modelo es del matemático húngaro Alfréd Rényi (1958). Todos los coches son igual de largos y cada punto del bordillo es igual de probable. Quien tocaría un coche aparcado sigue su camino.",
+        "average": "Estos son los coches que hay al final, en promedio, en una calle de L longitudes de coche. La parte m de una calle muy larga es 0,7476. En una corta es algo menos: el 74,1 % con 40 longitudes.",
+        "late": "Esto es lo que falta todavía cuando han llegado a coches por longitud de coche. Vale para a grande: diez veces más coches dejan una décima parte de lo que faltaba.",
+        "left_out": "Se deja fuera que los coches tienen longitudes distintas, que aparcar exige más sitio que la longitud del coche, que los conductores buscan un buen lugar y que los coches vuelven a irse.",
+        "packing_link": "Las bolas que pueden deslizarse se empaquetan mucho mejor:",
+        "parking_link": "Cuánto sitio hace falta de verdad para aparcar:",
+        "poissonrain_link": "Tampoco allí el azar reparte por igual:"
+      },
+      "computed": {
+        "draws": "La página no prueba un punto tras otro, pues hacia el final fallarían a menudo cientos de intentos. Sortea el punto directamente entre los que aún son posibles. También sortea cuántos coches llegaron antes en vano. Así salen calles con las mismas probabilidades. La primera calle lleva el número 1958, por el trabajo de Rényi. Con 28 coches queda por debajo del promedio.",
+        "filling": "Así de llena está en promedio una calle larga cuando han llegado a coches por longitud de coche. Con a cada vez mayor se convierte en m, la constante de Rényi. La página lo calcula en 200 pasos.",
+        "others": "Pegados significa que cada coche se acerca hasta tocar al anterior. En plazas, cada coche está en el centro de la suya, y las plazas se llenan en un orden al azar. Ambas son comparaciones de esta página, no mediciones.",
+        "sources": "El trabajo de Rényi no se ha leído. Sus fórmulas están en MathWorld, en Wikipedia y en una reseña de Julian Talbot y otros (1999). Las cifras de Londres son de S. Rawal y G. J. Rodgers (2005), tomadas aquí de artículos de A. Y. Abul-Magd y M. Girardi."
+      },
+      "symbols": {
+        "M": "coches al final, en promedio",
+        "L": "longitud de la calle en longitudes de coche",
+        "m": "constante de Rényi, 0,7476: parte ocupada al final en una calle muy larga",
+        "theta": "parte ocupada cuando han llegado a coches por longitud de coche",
+        "a": "coches llegados por longitud de coche",
+        "f": "integral interior: cuenta lo rápido que se acortan los huecos",
+        "u": "coches por longitud de coche llegados hasta entonces",
+        "v": "variable de la suma de 0 a u"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomparking": {
+          "limit": {
+            "title": "Calle larga: 74,76 % ocupada",
+            "setting": "Nada que ajustar: el número vale para una calle sin fin.",
+            "reads": "La integral tal como está en la fuente.",
+            "why": "Comprueba el cálculo de la página con la constante de Rényi. La fuente da 0,7475979."
+          },
+          "average": {
+            "title": "40 longitudes de coche: 29,65 coches en promedio",
+            "setting": "40 longitudes de coche, aparcando al azar.",
+            "reads": "La constante de Rényi por 41, menos 1.",
+            "why": "Comprueba las calles sorteadas con el promedio. Se cuentan 1000 calles, así que queda una pequeña diferencia."
+          },
+          "late": {
+            "title": "Tras 100 coches por longitud de coche falta el 0,32 %",
+            "setting": "Nada que ajustar: el número pertenece a la curva de «El truco».",
+            "reads": "La fórmula para tiempos tardíos, con a = 100.",
+            "why": "Comprueba lo despacio que se llenan los últimos huecos."
+          },
+          "three": {
+            "title": "Tres longitudes de coche: siempre dos coches",
+            "setting": "3 longitudes de coche, aparcando al azar.",
+            "reads": "1 más 2/2 por la integral de los promedios de 0 a 2.",
+            "why": "Comprueba las calles sorteadas en un caso sin azar. Un tercer coche solo cabría si el primero estuviera en el punto exacto.",
+            "step": "Por debajo de una longitud no cabe ningún coche; de 1 a 2, exactamente uno. La integral de los promedios de 0 a 2 es, pues, 1. La regla de la fuente da 1 + 2/2 · 1 = 2."
+          },
+          "four": {
+            "title": "Cuatro longitudes de coche: 2,74 coches en promedio",
+            "setting": "4 longitudes de coche, aparcando al azar.",
+            "reads": "1 más 2/3 por la integral de los promedios de 0 a 3.",
+            "why": "Comprueba las calles sorteadas donde el azar decide entre dos y tres coches. Se cuentan 1000 calles.",
+            "step": "Entre 2 y 3 longitudes, la regla de la fuente da 3 − 2/(x − 1). Su integral es 3 − 2 ln 2, y de 0 a 2 se añade 1. En total: 1 + 2/3 · (4 − 1,386) = 2,742."
+          }
+        }
+      },
+      "symbols": {
+        "randomparking_m": "parte ocupada al final en una calle sin fin",
+        "randomparking_f": "integral interior",
+        "randomparking_x": "coches llegados por longitud de coche",
+        "randomparking_y": "variable de la suma de 0 a x",
+        "randomparking_M": "coches al final, en promedio",
+        "randomparking_L": "longitud de la calle en longitudes de coche",
+        "randomparking_theta": "parte ocupada cuando han llegado a coches por longitud de coche",
+        "randomparking_a": "coches llegados por longitud de coche",
+        "randomparking_gamma": "constante de Euler, 0,5772",
+        "randomparking_ln": "logaritmo natural de 2, 0,693"
+      }
+    }
+  }
+}

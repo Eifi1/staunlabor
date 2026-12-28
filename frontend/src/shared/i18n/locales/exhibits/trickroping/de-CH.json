@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "trickroping": {
+      "at": {
+        "rope": "Ein Seil läuft am einen Ende durch eine kleine Öse und bildet so eine Schlaufe. Das Stück von der Öse hinauf zur Hand heisst bei den Seilkünstlern Speiche.",
+        "spin": "Die Hand zieht einen kleinen Kreis. Dreht sie schnell genug, schwebt die Schlaufe rund und fast waagrecht unter ihr. Dreht sie zu langsam, fällt die Schlaufe zu."
+      },
+      "view_scene": "Das Lasso von schräg oben: oben die Hand auf ihrem kleinen Kreis, von ihr die Speiche hinunter zur Öse, darunter die drehende Schlaufe",
+      "view_map": "Wie viel vom Seil in der Schlaufe ist, über dem Tempo der Hand",
+      "view_pull": "Der Zug in der drehenden Schlaufe und der Zug, den die Speiche braucht, über der Grösse der Schlaufe",
+      "scene": {
+        "hand": "Hand"
+      },
+      "chart": {
+        "share": "Seil in der Schlaufe (%)",
+        "speed": "Umdrehungen pro Sekunde",
+        "grows": "wächst",
+        "shuts": "fällt zu",
+        "pull": "Zug (N)",
+        "spin": "so stark zieht das Drehen",
+        "carry": "so viel braucht die Last",
+        "caption": "Der Punkt ist die Schlaufe jetzt. Auf der ausgezogenen Linie bleibt sie, im gefärbten Feld wächst sie dorthin. Unter der gestrichelten Linie und links vom Feld fällt sie zu."
+      },
+      "play": {
+        "title": "Das Lasso drehen",
+        "hint": "«Andrehen» beginnt mit der eingestellten Schlaufe. Das Tempo der Hand lässt sich ändern, während sich das Lasso dreht.",
+        "begin": "Andrehen",
+        "caption": "Der dunkle Punkt oben ist die Hand, der farbige an der Speiche die Öse; die Marke gegenüber zeigt, wie sich das Seil dreht. Die Hand ist der Öse eine Vierteldrehung voraus. Hängt die Schlaufe tiefer, als das Bild reicht, hat die Speiche eine Lücke.",
+        "per_second": "/s",
+        "starts": {
+          "large": "Grosse Schlaufe (75 %)",
+          "small": "Kleine Schlaufe (45 %)"
+        },
+        "hand_hz": "Tempo der Hand",
+        "hand_hz_hint": "Umdrehungen pro Sekunde",
+        "start_share": "Seil in der Schlaufe am Anfang",
+        "start_share_hint": "der Rest ist die Speiche",
+        "rope_m": "Länge des Seils",
+        "rope_m_hint": "Schlaufe und Speiche zusammen",
+        "gram_per_m": "Gewicht des Seils",
+        "gram_per_m_hint": "ändert nur, wie stark es an der Hand zieht",
+        "least": "Mindesttempo für dieses Seil",
+        "open": "Offen bleibt sie mit",
+        "edge": "Zu fällt sie unter",
+        "angle": "Speiche, schräg um",
+        "spin_n": "Zug durch das Drehen",
+        "carry_n": "Zug, den die Last braucht",
+        "rope_speed": "Tempo des Seils",
+        "status": {
+          "ready": "In der Schlaufe sind {{share}} % des Seils. Noch dreht die Hand nicht.",
+          "grows": "Das Drehen zieht stärker, als die Last braucht: Die Schlaufe wächst, {{share}} % des Seils sind in ihr.",
+          "shrinks": "Die Last braucht mehr Zug, als das Drehen gibt: Die Schlaufe wird kleiner, {{share}} % des Seils sind in ihr.",
+          "open": "Die Schlaufe steht offen: {{share}} % des Seils, {{across}} m im Durchmesser, die Speiche um {{angle}}° schräg.",
+          "shut_slow": "Zugefallen: Die Hand dreht zu langsam. Dieses Seil braucht mindestens {{least}} Umdrehungen pro Sekunde.",
+          "shut_small": "Zugefallen: Die Schlaufe war zu klein. Bei diesem Tempo müssen mehr als {{edge}} % des Seils in ihr sein."
+        }
+      },
+      "model": {
+        "intro": "Im Modell ist die Schlaufe ein waagrechter Kreis, und die Hand steht genau über seiner Mitte. Das Seil gleitet ohne Reibung durch die Öse. So rechnen Chris Tully und Kirk McDonald von der Universität Princeton.",
+        "spin": "Jedes Stück der drehenden Schlaufe will geradeaus weiter und wird vom Seil auf den Kreis gezwungen. Dafür braucht es diesen Zug im Seil.",
+        "carry": "Derselbe Zug wirkt in der Speiche. Sein Anteil nach oben trägt die Schlaufe und die Öse.",
+        "size": "Beides zusammen ergibt, wie gross eine Schlaufe ist, die offen bleibt.",
+        "mass": "Das Gewicht des Seils kürzt sich dabei weg: Ein schweres Seil bildet dieselbe Schlaufe wie ein leichtes, es zieht nur stärker an der Hand.",
+        "rope": "Das ganze Seil steckt im Umfang der Schlaufe und in der Speiche. Damit folgen Grösse und Neigung aus dem Tempo der Hand.",
+        "least": "So oft pro Sekunde muss sich die Hand mindestens drehen. Die 8.0 ist der kleinste Wert, den die Rechnung über alle Neigungen der Speiche ergibt.",
+        "numbers": "Für 4.6 m Seil sind das 1.86 Umdrehungen pro Sekunde, für 8 m genügen 1.41. Bei 2 Umdrehungen pro Sekunde bleibt die Schlaufe aus 4.6 m Seil mit 81 % des Seils offen: 1.19 m im Durchmesser, die Speiche um 43° schräg. Bei 2.5 sind es 85 % und 63°.",
+        "tilt": "Ganz waagrecht liegt sie nicht. Tully und McDonald rechnen für eine Speiche, die um 45° schräg steht, mit rund 7° Neigung.",
+        "hand": "Der kleine Kreis der Hand kommt im Modell nicht vor. In Wirklichkeit treibt er die Schlaufe an, denn die Luft bremst sie: Die Hand geht der Öse um eine Vierteldrehung voraus und zieht sie so mit. Diese Vierteldrehung beschreibt Carey Bunks in seinem Buch über das Lasso.",
+        "dent": "Eine Delle in der drehenden Schlaufe läuft im Seil genau so schnell zurück, wie sich das Seil dreht. Von aussen gesehen bleibt sie stehen, wie bei einer laufenden Kette:"
+      },
+      "computed": {
+        "balance": "Wo die Schlaufe offen bleibt und wo sie kippt, sucht der Rechner durch Halbieren: Er grenzt die Grösse ein, bei der beide Züge gleich sind.",
+        "way": "Dazwischen wächst oder schrumpft die Schlaufe. Die Richtung kommt aus dem Unterschied der beiden Züge. Wie schnell es geht, ist angenommen: τ ist 0.5 s.",
+        "steps": "Diese Gleichung löst der Rechner in Schritten von höchstens 5 ms nach Runge und Kutta. Eine Schlaufe mit weniger als 10 % des Seils gilt als zugefallen.",
+        "left_out": "Weggelassen sind: die Luft und damit der Antrieb durch die Hand; die Reibung in der Öse, die eine Schlaufe auch neben dem Gleichgewicht festhalten kann; das Gewicht der Speiche; die Steifheit des Seils und dass es sich verdrillt. Die Öse ist gerade so schwer, dass die Schlaufe rund bleibt. Auch der Boden fehlt: Eine Schlaufe an langer Speiche läge in Wirklichkeit bald auf ihm."
+      },
+      "sweet": {
+        "answer": "Das Drehen hält sie offen. Jedes Stück der Schlaufe drängt nach aussen und spannt das Seil. Das Gewicht wirkt dagegen: Es zieht Seil durch die Öse in die Speiche und damit die Schlaufe zu.",
+        "twice": "Mit der Grösse der Schlaufe wächst beides, aber nicht gleich. Bei 2 Umdrehungen pro Sekunde und 4.6 m Seil sind die beiden Züge zweimal gleich:",
+        "caption": "Der Zug über der Grösse der Schlaufe. Unter 56 % des Seils siegt die Last, und die Schlaufe fällt zu. Zwischen 56 % und 81 % siegt das Drehen, und sie wächst. Bei 81 % bleibt sie, denn darüber steht die Speiche so flach, dass sie die Last kaum noch trägt.",
+        "large": "Darum beginnt man im Modell besser gross als klein. Dreht die Hand langsamer, rücken die beiden Punkte zusammen. Bei 1.86 Umdrehungen pro Sekunde treffen sie sich, mit 72 % des Seils in der Schlaufe. Noch langsamer hält keine mehr.",
+        "ropers": "Die Seilkünstler kennen ähnliche Zahlen: ein Seil von etwa 4.6 m, die Speiche um etwa 45° schräg und so lang wie ein Viertel bis ein Fünftel des Umfangs. Der Physiker Pierre-Thomas Brun, der das Lasso mit einem genaueren Modell und einem Roboter untersucht hat, rät zu etwa zwei Umdrehungen pro Sekunde und zu 70 bis 75 % des Seils in der Schlaufe. Es sind Faustregeln; auf ein Prozent genau darf man den Vergleich nicht nehmen.",
+        "whirl": "Eine Schnur ohne Schlaufe fliegt beim Drehen auch aus, aber nur in bestimmten Formen:"
+      },
+      "symbols": {
+        "T": "Zug im Seil",
+        "mu": "Masse des Seils pro Meter",
+        "omega": "Winkelgeschwindigkeit der Schlaufe",
+        "r": "Radius der Schlaufe",
+        "theta": "Winkel der Speiche zur Senkrechten",
+        "g": "Fallbeschleunigung",
+        "S": "Länge des ganzen Seils",
+        "n0": "kleinste Drehzahl der Hand",
+        "q": "Anteil des Seils, der in der Schlaufe ist",
+        "t": "Zeit",
+        "tau": "angenommene Zeit, die das Tempo der Änderung bestimmt",
+        "T1": "Zug durch das Drehen",
+        "T2": "Zug, den die Last braucht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trickroping": {
+          "radius": {
+            "title": "Speiche um 45° schräg: 0.614 m Radius",
+            "setting": "4.73 m Seil, 2 Umdrehungen pro Sekunde.",
+            "reads": "Tully und McDonald: Die Grösse der Schlaufe hängt von der Winkelgeschwindigkeit und vom Winkel der Speiche ab, nach ihrer Gleichung (4).",
+            "why": "Prüft die Grösse der offenen Schlaufe gegen die Formel. Das Seil ist so lang gewählt, dass die Speiche um 45° schräg steht."
+          },
+          "pull": {
+            "title": "Zug im Seil: 3.57 N",
+            "setting": "4.73 m Seil mit 60 g pro Meter, 2 Umdrehungen pro Sekunde.",
+            "reads": "Tully und McDonald: Der Zug in der Schlaufe ist die Masse pro Meter mal das Quadrat der Geschwindigkeit des Seils, und in der Speiche ist er gleich gross.",
+            "why": "Prüft den Zug, den die Speiche für die Last braucht, gegen den Zug durch das Drehen."
+          },
+          "tilt": {
+            "title": "Fast waagrecht: rund 7° Neigung",
+            "setting": "4.73 m Seil, 2 Umdrehungen pro Sekunde, die Speiche um 45° schräg.",
+            "reads": "Tully und McDonald nennen für 45° als Beispiel rund 7°.",
+            "why": "Prüft die Neigung der Schlaufe gegen das Beispiel der Quelle. Diese rundet auf ganze Grad, daher die Toleranz von einem halben Grad."
+          },
+          "spoke": {
+            "title": "Die Speiche: ein Viertel bis ein Fünftel des Umfangs",
+            "setting": "4.6 m Seil, 2 Umdrehungen pro Sekunde.",
+            "reads": "Bunks: Ein Lasso für den Anfang ist etwa 4.6 m lang, und die Speiche misst zwischen einem Viertel und einem Fünftel des Umfangs der Schlaufe. Brun: etwa zwei Umdrehungen pro Sekunde.",
+            "why": "Prüft das Verhältnis von Speiche und Schlaufe gegen die Faustregel eines Seilkünstlers. Die Toleranz reicht vom Fünftel bis zum Viertel."
+          },
+          "share": {
+            "title": "70 bis 75 % des Seils in der Schlaufe",
+            "setting": "4.6 m Seil, 1.9 Umdrehungen pro Sekunde, knapp über dem Mindesttempo; am Anfang 75 % des Seils in der Schlaufe.",
+            "reads": "Live Science über die Arbeit von Brun, Audoly und Ribe: Das ideale Lasso hat eine grosse Schlaufe mit 70 bis 75 % der ganzen Seillänge.",
+            "why": "Vergleicht den Anteil beim Mindesttempo mit dem Rat der Forscher. Sie rechnen mit einem genaueren Modell, und ihr Rat gilt nicht ausdrücklich dem Mindesttempo; die Toleranz reicht von 70 bis 75 %."
+          },
+          "slowest": {
+            "title": "Mindesttempo: 1.86 Umdrehungen pro Sekunde",
+            "setting": "4.6 m Seil.",
+            "reads": "Tully und McDonald geben den Radius der Schlaufe für jeden Winkel der Speiche an; Bunks nennt 4.6 m für ein Lasso.",
+            "why": "Prüft das kleinste Tempo, bei dem eine Schlaufe offen bleibt.",
+            "step": "Umfang und Speiche zusammen ergeben das ganze Seil. Mit Gleichung (4) für den Radius folgt für jeden Winkel das Tempo, das er verlangt. Der kleinste Wert unter 10 000 Winkeln zwischen 20° und 30° liegt bei rund 25°."
+          }
+        }
+      },
+      "symbols": {
+        "trickroping_T": "Zug im Seil",
+        "trickroping_mu": "Masse des Seils pro Meter",
+        "trickroping_omega": "Winkelgeschwindigkeit der Schlaufe",
+        "trickroping_r": "Radius der Schlaufe",
+        "trickroping_theta": "Winkel der Speiche zur Senkrechten",
+        "trickroping_g": "Fallbeschleunigung",
+        "trickroping_S": "Länge des ganzen Seils",
+        "trickroping_n0": "kleinste Drehzahl der Hand",
+        "trickroping_q": "Anteil des Seils, der in der Schlaufe ist",
+        "trickroping_L": "Länge der Speiche",
+        "trickroping_alpha": "Neigung der Schlaufe",
+        "trickroping_e": "Masse der Öse, geteilt durch die der Schlaufe",
+        "trickroping_l": "Masse der Speiche, geteilt durch die der Schlaufe"
+      }
+    }
+  }
+}

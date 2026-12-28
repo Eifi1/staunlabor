@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "brokenline": {
+      "at": {
+        "figure": "Une ligne oblique disparaît derrière une barre verticale et ressort de l’autre côté. Même tracée à la règle, elle semble le plus souvent ressortir trop haut. Le physicien Johann Christian Poggendorff l’a signalé en 1860, d’où le nom d’illusion de Poggendorff.",
+        "do": "Glissez le morceau de droite jusqu’à ce que les deux semblent former une seule droite, puis levez la barre. Recommencez quelques fois, puis aussi sans barre, et comparez.",
+        "private": "Vos réglages restent sur cette page : rien n’est enregistré, rien n’est envoyé. C’est un jeu avec le coup d’œil, pas un test de la vue."
+      },
+      "view": {
+        "bar": "Deux morceaux d’une ligne oblique, séparés par une barre verticale",
+        "open": "Deux morceaux d’une ligne oblique, séparés par un vide",
+        "tries": "Tous les essais sur un axe de la rotation allant de −10° à +20°, une ligne par figure",
+        "model": "Une droite oblique derrière une barre transparente et, en couleur, la suite que l’œil attend"
+      },
+      "run": {
+        "title": "Faites-en une seule droite",
+        "hint": "Le morceau de gauche est fixe ; vous montez ou descendez celui de droite avec le curseur. L’angle et la largeur changent d’un essai à l’autre.",
+        "figure": "Figure",
+        "pick_bar": "Avec barre",
+        "pick_open": "Sans barre",
+        "tell": "Dévoiler",
+        "next": "Essai suivant",
+        "clear": "Effacer les essais",
+        "height": "Hauteur du morceau de droite",
+        "height_hint": "Comptée depuis la fin du morceau de gauche, en unités du dessin. Au départ, il est tour à tour trop haut et trop bas.",
+        "caption_set": "Le morceau de gauche est fixe, celui de droite se déplace.",
+        "caption_told": "En tirets : la vraie suite de la ligne de gauche. En trait plein : le morceau qui relie vos deux bouts.",
+        "caption_tries": "Chaque point est un essai : de combien le morceau caché est tourné par rapport à la droite ; plus veut dire trop bas à droite. La bande claire est l’intervalle à 95 % de la moyenne. Ce qui dépasse est placé au bord.",
+        "status": {
+          "set": "Glissez le morceau de droite jusqu’à ce que les deux semblent former une seule droite.",
+          "low": "Trop bas de {{offset}} : le morceau caché est tourné de {{turn}}°, plus couché que la droite.",
+          "high": "Trop haut de {{offset}} : le morceau caché est tourné de {{turn}}°, plus raide que la droite.",
+          "exact": "Presque exactement juste.",
+          "again": "Un seul essai peut être dû au hasard : faites-en un autre.",
+          "directed": "Moyenne de {{n}} essais : {{mean}}° ± {{band}}°. Zéro est en dehors : votre erreur a un sens.",
+          "chance": "Moyenne de {{n}} essais : {{mean}}° ± {{band}}°. Zéro n’est pas en dehors : cela peut encore être le hasard.",
+          "full": "Dix essais avec cette figure suffisent. Choisissez l’autre ou effacez les essais."
+        }
+      },
+      "play": {
+        "title": "Où la ligne paraît juste",
+        "hint": "Une règle avec un seul nombre mesuré : l’œil tourne toujours d’autant le morceau caché. Toutes les longueurs sont en unités du dessin.",
+        "own": "Prendre ma rotation",
+        "caption": "En gris : la droite. En couleur : où la règle la fait continuer pour l’œil. Le nombre est l’écart entre les deux au bord de la barre.",
+        "angle": "Angle avec le bord de la barre",
+        "angle_hint": "Petit veut dire raide. La règle ne va pas au-delà de 70°, voir plus bas.",
+        "width": "Largeur de la barre",
+        "width_hint": "En unités du dessin. Deux fois plus large, deux fois plus d’écart.",
+        "turn": "Rotation du morceau caché",
+        "turn_hint": "L’illusion mesurée était de 6 à 8° ; nous la lisons comme cette rotation. Avec un moins, le morceau caché est plus raide au lieu d’être plus couché.",
+        "height_tile": "La droite ressort à",
+        "expected_tile": "Paraît juste à",
+        "offset_tile": "Différence",
+        "share_tile": "Part de la largeur de la barre",
+        "status": {
+          "none": "Sans rotation, la vraie droite paraît droite aussi.",
+          "lower": "Pour que la ligne paraisse droite, il faut selon cette règle que le morceau de droite soit trop bas de {{offset}} : {{share}} % de la largeur de la barre.",
+          "higher": "Pour que la ligne paraisse droite, il faut selon cette règle que le morceau de droite soit trop haut de {{offset}} : {{share}} % de la largeur de la barre."
+        }
+      },
+      "chart": {
+        "share": "Différence, % de la largeur",
+        "angle": "Angle avec le bord, °",
+        "caption": "La différence selon la règle, pour la rotation choisie. Plus la ligne est raide, donc plus l’angle est petit, plus la même rotation compte."
+      },
+      "model": {
+        "answer": "Derrière la barre, il n’y a rien à voir : le morceau manquant, il faut l’imaginer. Il en sort trop couché, un peu tourné vers le chemin le plus court à travers la barre. On attend donc la ligne plus bas qu’elle ne ressort vraiment, et le bon morceau semble trop haut. De combien, cette rotation le dit.",
+        "heights": "Derrière la barre, la droite monte selon la largeur et son angle. Le morceau imaginé s’écarte du bord d’un angle fixe de plus et monte moins.",
+        "offset": "La différence des deux hauteurs : elle croît avec la largeur de la barre et augmente quand la ligne est plus raide.",
+        "numbers": "Michael Morgan et Barbara Dillenburger ont mesuré en 2016 une illusion d’environ 6 à 8°. Nous la lisons comme la rotation du morceau caché ; nous n’avons lu que le résumé. La page part du milieu, 7°. Une ligne à 45° doit alors être décalée de 21,9 % de la largeur de la barre pour paraître droite, une à 30° de 40,5 %, une à 60° de 15,3 %. Que la rotation soit la même à tous les angles est notre hypothèse.",
+        "measured": "D’autres ont trouvé d’autres valeurs. En 2015, des étudiants d’Ankara ont mis en place le morceau de droite derrière l’image d’un mur large de 70 mm : 16,6 mm trop bas avec de petites briques, 22,7 mm avec de grandes. Le morceau y partait toujours de très bas, ce qui peut augmenter les valeurs. Avec 7°, la règle donne 15,3 mm. Convertis, les deux murs correspondent à 7,7° et 11,0°, une expérience de Londres de 2009 à 5,5° seulement. Quand, à Londres, le bord de la barre manquait du côté de la ligne, le jugement était presque juste.",
+        "limits": "Pour une ligne perpendiculaire à la barre, rien ne peut être décalé, par symétrie ; la règle y donnerait pourtant 12,3 % de la largeur. C’est pourquoi elle s’arrête ici à 70°. Si l’on tourne toute la figure jusqu’à ce que la ligne soit horizontale, l’illusion faiblit, ce que la règle ignore. Et les gens diffèrent : votre propre rotation peut être plus grande, plus petite ou inverse.",
+        "debate": "Pourquoi le morceau imaginé est tourné, on ne s’accorde pas. On a longtemps dit que l’œil voit les angles aigus trop grands. Morgan et Dillenburger l’ont mesuré aussi, mais n’ont trouvé qu’environ 1° et n’y voient pas, à lui seul, une explication suffisante. Catherine Howe et ses collègues cherchent la cause dans l’expérience des lignes dans la nature. Le groupe d’Ankara pense que la barre paraît plus proche et donc plus étroite ; un travail de 2022 n’en a pas trouvé la preuve."
+      },
+      "symbols": {
+        "h": "hauteur dont la droite monte derrière la barre",
+        "seen": "hauteur à laquelle le morceau de droite paraît juste",
+        "w": "largeur de la barre",
+        "alpha": "angle entre la ligne et le bord de la barre",
+        "delta": "rotation du morceau caché",
+        "E": "différence : trop bas d’autant, le morceau de droite paraît juste",
+        "D": "demi-largeur de l’intervalle à 95 % autour de la moyenne",
+        "t": "valeur de la table de la loi t",
+        "s": "dispersion des essais",
+        "n": "nombre d’essais"
+      },
+      "computed": {
+        "reading": "Voici comment la page lit votre réglage : la hauteur et la largeur donnent l’angle du morceau qui relie vos deux bouts ; on en retire l’angle de la ligne.",
+        "band": "La précision de la moyenne de plusieurs essais dépend de leur dispersion et de leur nombre.",
+        "scatter": "Aligner deux lignes de part et d’autre d’un vide présentait une dispersion de 2,7° dans une mesure sur neuf personnes. Si vos essais se dispersent autant, la moyenne de trois est connue à ± 6,7°, juste assez pour distinguer 7° du hasard, celle de dix à ± 1,9°.",
+        "yours": "La page calcule avec vos propres essais, pas avec ces 2,7°. Le morceau part tour à tour trop haut et trop bas, car on a tendance à s’arrêter près du départ."
+      },
+      "sweet": {
+        "trick": "Qui peint une ligne passant derrière quelque chose et devant paraître droite doit peut-être la briser : décaler un peu le second morceau, comme vous l’avez fait plus haut. Tracée à la règle, elle paraît fausse.",
+        "mosaic": "Dans une mosaïque du 5e siècle à Ravenne, au mausolée de Galla Placidia, saint Laurent porte une longue croix sur l’épaule. Derrière son cou, la hampe est décalée : ses deux parties ne sont pas sur une même droite. En 2011, Olga Daneyko, Natale Stucchi et Daniele Zavagno ont fait aligner les parties à l’écran ; les participants les ont décalées dans le même sens, certains à peu près autant que la mosaïque. Que l’artiste ait compensé l’illusion exprès, les trois auteurs le supposent ; ce n’est pas prouvé.",
+        "misjudge": "L’œil règle mal aussi les longueurs quand on y ajoute quelque chose, et le plus souvent dans le même sens :",
+        "tiles": "Ici, les lignes sont vraiment droites et paraissent penchées :"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "brokenline_seen": "hauteur à laquelle le morceau de droite paraît juste",
+        "brokenline_w": "largeur de la barre",
+        "brokenline_alpha": "angle entre la ligne et le bord de la barre",
+        "brokenline_delta": "rotation du morceau caché",
+        "brokenline_E": "différence : trop bas d’autant, le morceau de droite paraît juste",
+        "brokenline_D": "demi-largeur de l’intervalle à 95 % autour de la moyenne",
+        "brokenline_t": "valeur de la table de la loi t",
+        "brokenline_s": "dispersion des essais",
+        "brokenline_n": "nombre d’essais",
+        "brokenline_l": "part du trait en travers de la barre, 5,9° · sin 45°"
+      },
+      "cases": {
+        "brokenline": {
+          "bricks": {
+            "title": "Un mur de 70 mm : 16,6 mm mesurés",
+            "setting": "Largeur 70, angle 45°, rotation 7° ; une unité vaut 1 mm.",
+            "reads": "Des étudiants ont placé en moyenne le morceau de droite trop bas d’autant, avec de petites briques.",
+            "why": "Confronte une règle, avec la rotation d’un travail, à la mesure d’un autre. La moyenne mesurée n’est connue qu’à 1,6 mm environ, d’où la large tolérance ; avec de grandes briques, c’était 22,7 mm, bien plus que la règle."
+          },
+          "large": {
+            "title": "Grandes briques : 11,0°",
+            "setting": "Largeur 70, angle 45°, le morceau de droite trop bas de 22,7.",
+            "reads": "La rotation qui correspond à ce réglage mesuré.",
+            "why": "Vérifie comment la page lit la rotation dans un réglage.",
+            "step": "À 45°, la droite monte de la largeur w, le morceau réglé de w − E. D’après la formule d’addition, la tangente de la différence des deux angles est (w − (w − E))/(w + (w − E)), soit E/(2w − E)."
+          },
+          "pointer": {
+            "title": "L’expérience de Londres : 5,5°",
+            "setting": "Un trait long de 5,9° à 45°, un vide de 8,4°, le tout en degrés vus par l’œil. Sur le dessin, le vide a la largeur 84.",
+            "reads": "La rotation à la barre, convertie à partir de l’erreur que l’article mesure depuis le début du trait.",
+            "why": "Vérifie la même conversion sur une deuxième mesure d’une autre taille.",
+            "step": "La source donne 7,1° comme somme de deux positions, soit 3,55° en moyenne, vus depuis l’extrémité lointaine du trait. De là, le rayon vise l’autre bord sous 48,55°. Compté depuis le bord du vide, il ne monte que de h′ ; la rotation s’ensuit comme pour les briques."
+          },
+          "steep": {
+            "title": "Une ligne raide, 30° : 40,5 %",
+            "setting": "Angle 30°, rotation 7°.",
+            "reads": "La différence en part de la largeur, avec trois sinus au lieu de deux cotangentes.",
+            "why": "Vérifie le premier point de la courbe. Que les lignes plus raides trompent davantage, des mesures l’ont montré ; de combien exactement, c’est la règle de cette page.",
+            "step": "La différence de deux cotangentes est le sinus de la différence de leurs angles divisé par le produit de leurs sinus."
+          },
+          "small": {
+            "title": "Une petite rotation, 0,5° : 1,7 %",
+            "setting": "Angle 45°, rotation 0,5°.",
+            "reads": "La rotation divisée par le carré du sinus : à 45°, fois deux.",
+            "why": "Vérifie l’extrémité où la différence s’annule : moitié de rotation, moitié de différence.",
+            "step": "Pour de petites rotations, la variation de la cotangente est sa pente, 1/sin² α, fois la rotation en radians. Ce qu’on néglige fait ici 0,9 % du résultat."
+          },
+          "tries": {
+            "title": "Trois essais : ± 6,7°",
+            "setting": "Trois essais autour de 7°, avec une dispersion de 2,7° ; le dessin montre les valeurs de départ.",
+            "reads": "La valeur t pour trois essais fois la dispersion, divisée par la racine de trois.",
+            "why": "Vérifie combien d’essais il faut pour qu’une rotation de 7° se distingue du hasard.",
+            "step": "Trois essais ont deux degrés de liberté, pour lesquels la table donne 4,303. La dispersion de 2,7° vient d’une mesure sans barre par une autre méthode ; qu’elle vaille aussi ici est supposé."
+          }
+        }
+      }
+    }
+  }
+}

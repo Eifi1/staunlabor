@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "missingsquare": {
+      "at": {
+        "task": "Az asztalon négy darab kockás karton fekszik: két háromszög és két L alakú darab. Együtt egy nagy háromszögnek látszanak, amely 13 kocka széles és 5 magas.",
+        "page": "Ha ugyanezeket a darabokat másképp rakjuk le, megint ugyanaz a háromszög jön ki, csak most egy kocka üres. Rakja át a darabokat, és keresse meg a különbséget."
+      },
+      "view_pieces": "Két háromszög és a kockák négyzethálós alapon, együtt egy nagy háromszög; átrakás után egy kocka üres, és vastag a kerete",
+      "view_edge": "A két elrendezés ferde éle egy szaggatott egyeneshez képest, erősen megnyújtva: egyszer fölötte, egyszer alatta van a törés, közte mindkétszer fél kocka",
+      "play": {
+        "title": "A darabok átrakása",
+        "hint": "Rakja át a darabokat, és számolja meg a kockákat. Aztán próbáljon ki egy kisebb és egy nagyobb ábrát.",
+        "size": "Szélesség × magasság, kockában",
+        "moved": "Átrakva",
+        "width": "Szélesség papíron",
+        "width_hint": "Papíron ilyen széles lenne az egész ábra. Csak azon változtat, hány milliméteres egy kocka.",
+        "caption": "A szélen álló számok a kockákat számolják. 13 × 5-ig a kockák két darabot alkotnak, a nagyobb ábrákon mindegyik külön mozog.",
+        "answer": "A kocka a ferde élben rejtőzik. Az él egyik elrendezésben sem egyenes: az elsőben kicsit behorpad, a másikban kicsit kidomborodik.",
+        "edge_caption": "A két elrendezés ferde éle egy egyeneshez (szaggatott) viszonyítva. A magasságok erősen meg vannak nyújtva. Mindkét terület fél kocka; együtt az üres kockát adják.",
+        "status": {
+          "full": "Két háromszög és {{squares}} kocka együtt egy nagy háromszögnek látszik. Mi történik, ha átrakjuk őket?",
+          "moving": "Ugyanazok a darabok a másik elrendezés felé tartanak.",
+          "gap": "Ugyanazok a darabok, de egy kocka üres: {{places}} hely van {{squares}} kockának."
+        },
+        "tiles": {
+          "pieces": "Minden darab, kockában",
+          "triangle": "Valódi háromszög, kockában",
+          "outline": "Az ábra, ahogy fekszik, kockában",
+          "strip": "A csík szélessége"
+        }
+      },
+      "scene": {
+        "above": "a másik: 1/{{wide}} kockával magasabban",
+        "below": "az első: 1/{{wide}} kockával lejjebb",
+        "stretched": "magasság {{times}}-szeresre nyújtva"
+      },
+      "model": {
+        "intro": "A két háromszög egyformán meredeknek látszik. Ezt ki lehet számolni a jól ismert, 13-szor 5 kockás példán.",
+        "slopes": "A meredekség a magasság osztva a szélességgel. Az egyik háromszögé 3/8 = 0,375, a másiké 2/5 = 0,4. Ez majdnem ugyanaz, de nem egészen. Itt laposnak és meredeknek hívjuk őket.",
+        "kink": "Ahol a kettő összeér, a ferde élen ezért 1,245 fokos törés van. Ha a lapos háromszög van a hegyes sarokban, az él az egyenes alatt halad. Ha a meredek van ott, akkor fölötte.",
+        "area": "Ekkora együtt az összes darab: a háromszögek 12 és 5 kocka, a téglalap 15, ez összesen 32. Egy valódi, 13-szor 5-ös háromszög 32,5 lenne. Tehát már az első ábra is fél kockával kisebb.",
+        "rectangles": "A felső háromszög alatt mindig egy téglalap marad. Először 5-ször 3 kocka, ez 15. Átrakás után 8-szor 2, ez 16. De csak 15 van a kitöltéséhez.",
+        "answer": "Tehát semmi sem tűnt el. A darabok mérete nem változott, de a második ábra egy kockával nagyobb az elsőnél: a ferde éle kicsit kijjebb van."
+      },
+      "computed": {
+        "off": "Ennyire van a törés a sarkok közti egyenestől, függőlegesen mérve. A 13-szor 5-ös ábrán ez egy tizenharmad kocka: az első elrendezésben az egyenes alatt, a másikban fölötte.",
+        "strip": "Az egyenes és a két él között egy-egy nagyon lapos háromszög van, olyan hosszú, amilyen széles az ábra. Mindkettő területe fél kocka, így az egész csíké egy. Ez mind a hat ábrára igaz.",
+        "width": "Ilyen széles a csík, keresztben mérve: egy kocka területe a csík hosszú oldala mentén elosztva. Ez az oldal a nagyobb háromszög ferde éle. 20 mm-es kockákkal a 13-szor 5-ös ábrán ez csak 2,3 mm.",
+        "left_out": "Nem számoltuk bele: milyen vastagok a vonalak, milyen pontosan vannak kivágva a darabok, és mikor veszi észre a szem a törést. A 21-szer 8-as ábrától kezdve a kockák külön fekszenek, mert ott nincs forrásunk a két darabra vágásra."
+      },
+      "sweet": {
+        "trick": "Mindkét ábra ugyanannak a háromszögnek látszik, de egyik sem az. A ferde élek között egy hosszú, vékony csík van, és ennek a területe pontosan az üres kockáé. A lyukat azonnal látjuk, a 2,3 mm széles csíkot könnyen elnézzük.",
+        "fibonacci": "A darabok oldalai 2, 3, 5, 8 és 13 kocka hosszúak. Ezek Fibonacci-számok: mindegyik a két előző összege. Ha a sor következő tagjait vesszük, a két téglalap megint pontosan egy kockával tér el.",
+        "larger": "A nagy ábrák jobban elrejtik. Az 5-ször 2-esnél a törés 8,13 fok. Az 55-ször 21-esnél már csak 0,07 fok, és 26 cm széles papíron a csík ekkor 0,13 mm széles. Maga a kocka ott 4,7 mm-es.",
+        "history": "Martin Gardner szerint a fejtörőt Paul Curry New York-i amatőr bűvész találta ki 1953-ban. Egy rokon fejtörőt szétvágott sakktáblával Oskar Schlömilch matematikus már 1868-ban közzétett.",
+        "golden": "Minél nagyobb az ábra, annál közelebb kerül mindkét meredekség a 0,382-hez. Ez a szám az aranymetszéshez tartozik. Annak hosszaival a meredekségek egyenlők lennének, és egy kocka sem maradna üresen. Bővebben:"
+      },
+      "symbols": {
+        "m1": "a lapos háromszög meredeksége",
+        "m2": "a meredek háromszög meredeksége",
+        "b1": "a lapos háromszög szélessége, kockában",
+        "h1": "a lapos háromszög magassága, kockában",
+        "b2": "a meredek háromszög szélessége, kockában",
+        "h2": "a meredek háromszög magassága, kockában",
+        "A": "az összes darab területe, kockában",
+        "d": "a törés távolsága az egyenestől, kockában",
+        "B": "az egész ábra szélessége, kockában",
+        "H": "az egész ábra magassága, kockában",
+        "S": "a csík területe, kockában",
+        "w": "a csík szélessége",
+        "k": "egy kocka oldala",
+        "b": "a nagyobb háromszög szélessége, kockában",
+        "h": "a nagyobb háromszög magassága, kockában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "missingsquare": {
+          "pieces": {
+            "title": "Az összes darab 32 kocka",
+            "setting": "13 × 5, 26 cm széles, nincs átrakva.",
+            "reads": "Az összes darab területe, kockában.",
+            "why": "Azt ellenőrzi, hogy már az első ábra sem valódi háromszög. Az 32,5 kocka lenne."
+          },
+          "hole": {
+            "title": "A lyukkal együtt 33",
+            "setting": "13 × 5, 26 cm széles, átrakva.",
+            "reads": "Az ábra területe az üres kockával együtt.",
+            "why": "Azt ellenőrzi, hogy a második ábra pontosan egy kockával nagyobb az elsőnél."
+          },
+          "angle": {
+            "title": "A törés: 1,245 fok",
+            "setting": "13 × 5, 26 cm széles, nincs átrakva.",
+            "reads": "A két háromszög meredeksége közti szög.",
+            "why": "Azt ellenőrzi, mennyire törik meg a ferde él. A forrás a sakktáblára számolja ki, amelynek ugyanez a két meredeksége."
+          },
+          "strip": {
+            "title": "A csík egy kocka nagyságú",
+            "setting": "13 × 5, 26 cm széles, átrakva.",
+            "reads": "A két elrendezés ferde élei közti terület, kockában.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi. A csík négy sarkából számoljuk."
+          },
+          "width": {
+            "title": "A csík 2,34 mm széles",
+            "setting": "13 × 5, 26 cm széles, átrakva.",
+            "reads": "A csík szélessége, keresztben mérve.",
+            "why": "Azt ellenőrzi, milyen vékonyra van kinyújtva a kocka. A források a csík területét és oldalait adják meg, a szélességét nem.",
+            "step": "Egy kocka 260/13 = 20 mm széles. A csík hosszú oldala √73 = 8,544 kocka. Az 1 terület osztva 8,544-del, szorozva 20 mm-rel, 2,341 mm."
+          },
+          "larger": {
+            "title": "A 34 × 13-as ábrán is eggyel több a hely",
+            "setting": "34 × 13, 26 cm széles, átrakva.",
+            "reads": "Az ábra területe az üres kockával együtt.",
+            "why": "A Fibonacci-számok szabályát ellenőrzi egy nagyobb ábrán. A forrás szerint a két téglalap mindig 1-gyel tér el.",
+            "step": "A háromszögek 21 · 8/2 = 84 és 13 · 5/2 = 32,5 kocka, a nagyobb téglalap 21 · 5 = 105. Ez együtt 221,5. A kisebb téglalap 13 · 8 = 104, eggyel kevesebb."
+          }
+        }
+      },
+      "symbols": {
+        "missingsquare_A": "az összes darab területe, kockában",
+        "missingsquare_Agap": "az ábra területe a lyukkal együtt, kockában",
+        "missingsquare_b1": "a lapos háromszög szélessége",
+        "missingsquare_h1": "a lapos háromszög magassága",
+        "missingsquare_b2": "a meredek háromszög szélessége",
+        "missingsquare_h2": "a meredek háromszög magassága",
+        "missingsquare_delta": "a törés szöge",
+        "missingsquare_S": "a csík területe, kockában",
+        "missingsquare_w": "a csík szélessége",
+        "missingsquare_k": "egy kocka oldala",
+        "missingsquare_b": "a nagyobb háromszög szélessége",
+        "missingsquare_h": "a nagyobb háromszög magassága"
+      }
+    }
+  }
+}

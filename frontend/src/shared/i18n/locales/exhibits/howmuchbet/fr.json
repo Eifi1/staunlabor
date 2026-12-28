@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "howmuchbet": {
+      "at": {
+        "game": "Cent joueurs ont chacun 100 francs et une pièce qui les aide : ils gagnent en moyenne 60 lancers sur 100. Avant chaque lancer, chacun mise la même part de tout ce qu’il possède à ce moment. S’il gagne, il récupère sa mise et reçoit autant en plus. S’il perd, la mise est perdue.",
+        "question": "Quelle part miseriez-vous ? Tout ici est calculé, personne ne joue pour de l’argent. La page ne donne aucun conseil de jeu ni de placement, n’enregistre rien et n’envoie rien."
+      },
+      "view": {
+        "players": "L’argent de cent joueurs, lancer après lancer, celui du milieu mis en évidence",
+        "francs": "Francs par joueur",
+        "tosses": "lancers",
+        "broke": "moins de 1 franc",
+        "growth": "Croissance par lancer selon la part misée, pour le joueur du milieu et pour la moyenne",
+        "per_toss": "Croissance par lancer, %",
+        "share": "part misée, %"
+      },
+      "legend": {
+        "players": "un joueur",
+        "middle": "le joueur du milieu",
+        "average": "moyenne de tous les joueurs possibles"
+      },
+      "play": {
+        "title": "Miser une part et lancer",
+        "hint": "Choisissez quelle part de son argent chacun mise et laissez-les lancer. Déplacez ensuite la part : les lancers restent les mêmes, seule la mise change.",
+        "other": "Autre chance",
+        "caption": "L’échelle compte en puissances de dix : 10⁶ est un million. La ligne épaisse est le milieu : la moitié des joueurs a plus, l’autre moitié moins. Moins d’un centième de franc est dessiné au bord inférieur ; les très grosses sommes sortent par le haut.",
+        "share": "Part misée",
+        "chance": "Chance de gagner un lancer",
+        "tosses": "Lancers jusqu’ici",
+        "status": {
+          "start": "Pas encore de lancer : {{players}} joueurs avec 100 francs chacun.",
+          "running": "Les pièces tombent.",
+          "after": "Après le lancer {{tosses}} : {{players}} joueurs, dont {{ahead}} en gain et {{broke}} avec moins de 1 franc."
+        },
+        "verdict": {
+          "nothing": "Qui ne mise rien ne gagne rien et ne perd rien.",
+          "less": "Avec {{share}} % de mise, l’argent du milieu croît à la longue de {{growth}} % par lancer. Avec un peu plus de mise, ce serait plus rapide.",
+          "best": "Avec {{share}} % de mise, l’argent du milieu croît à la longue de {{growth}} % par lancer. Avec cette pièce, on ne peut pas aller plus vite.",
+          "more": "Avec {{share}} % de mise, l’argent du milieu croît à la longue de {{growth}} % par lancer. Avec un peu moins de mise, ce serait plus rapide.",
+          "still": "Avec {{share}} % de mise, l’argent du milieu fait à la longue presque du surplace, bien que la pièce gagne {{chance}} lancers sur 100.",
+          "shrinks": "Avec {{share}} % de mise, l’argent du milieu diminue à la longue de {{growth}} % par lancer, bien que la pièce gagne {{chance}} lancers sur 100.",
+          "all": "Qui mise tout n’a plus rien après le premier lancer perdu."
+        }
+      },
+      "figures": {
+        "middle": "Joueur du milieu, francs",
+        "ahead": "Joueurs en gain",
+        "broke": "Joueurs sous 1 franc",
+        "richest": "Part du plus riche dans l’argent de tous"
+      },
+      "sweet": {
+        "answer": "Dans ce jeu, l’argent du joueur du milieu croît le plus vite s’il mise autant de pour cent que la pièce gagne plus souvent qu’elle ne perd. Avec 60 lancers gagnés et 40 perdus sur 100, cela fait 20 %. À partir d’un peu moins du double, 38,9 %, la croissance devient une baisse.",
+        "why": "La raison : un gain et une perte ne s’annulent pas. Qui mise la moitié, gagne d’abord puis perd, passe de 100 à 150, puis à 75 francs. Même trois gains pour deux pertes, ce que la pièce donne en moyenne, ne suffisent pas : il reste 84 francs. Qui ne mise que 20 % en a 111 après les mêmes cinq lancers.",
+        "middle": "joueur du milieu",
+        "average": "moyenne",
+        "caption": "Avec {{chance}} % de chances de gagner : le point plein est là où la croissance est la plus rapide, à {{best}} % de mise. À partir de {{even}} %, cela diminue. L’anneau est votre mise ; si la baisse dépasse 4 % par lancer, il est au bord inférieur.",
+        "few": "La moyenne raconte le contraire : plus on mise, plus elle croît vite. En misant la moitié avec 60 % de chances de gagner, elle atteint après 300 lancers environ 260 billions de francs, soit 260 000 milliards. Quelques-uns, d’une chance inouïe, la portent. En même temps, 74 joueurs sur 100 en moyenne ont moins de 1 franc, et 13 seulement sont en gain.",
+        "twice": "Avec 60 % de chances de gagner, la moitié de cette mise, 10 %, donne encore trois quarts de la croissance la plus rapide : 1,52 au lieu de 2,03 % par lancer. Avec le double, 40 %, l’argent du milieu diminue déjà de 0,24 % par lancer. Miser trop peu coûte de la vitesse, miser trop coûte l’argent."
+      },
+      "shares": {
+        "table": "Quatre mises après 300 lancers",
+        "share": "Mise",
+        "middle": "Milieu, francs",
+        "ahead": "en gain, %",
+        "broke": "sous 1 fr., %",
+        "half": "{{share}} %, la moitié",
+        "best": "{{share}} %, le plus rapide",
+        "double": "{{share}} %, le double",
+        "all": "{{share}} %, tout"
+      },
+      "model": {
+        "intro": "Dans le modèle, la chance de gagner est connue exactement et reste toujours la même, et aucun lancer ne sait rien du précédent. L’argent se divise aussi finement qu’on veut, et il n’y a pas de limite vers le haut.",
+        "money": "Chaque gain multiplie l’argent par 1 + f, chaque perte par 1 − f. Seul compte le nombre de gains et de pertes, pas leur ordre.",
+        "average": "La moyenne de tous les joueurs possibles. Avec une pièce favorable, elle monte avec chaque pour cent misé en plus. Qui ne regarderait qu’elle devrait tout miser.",
+        "growth": "Voici comment l’argent du milieu croît à la longue par lancer : une part p des lancers gagne, une part q perd. Avec 60 % de chances de gagner et 20 % de mise, c’est 2,03 % par lancer, tandis que la moyenne croît de 4 %.",
+        "best": "La part pour laquelle cette croissance est la plus grande. C’est ce que la pièce gagne plus souvent qu’elle ne perd.",
+        "bits": "En 1956, John L. Kelly y retrouva la théorie de la communication. Imaginez une ligne bruitée qui annonce chaque résultat à l’avance et a raison avec la probabilité p. La croissance la plus rapide, comptée en doublements par lancer, est exactement l’information qu’elle transmet. À {{chance}} %, c’est {{bits}} bit par lancer. Un bit entier voudrait dire que l’argent double à chaque lancer.",
+        "ruin": "Qui mise tout est fini après cinq lancers dans 92 cas sur 100, avec 60 % de chances de gagner. Qui mise moins n’a jamais exactement zéro dans le modèle ; « moins de 1 franc » est la limite propre à cette page. Mais si la mise dépasse le point où la baisse commence, l’argent tombe presque sûrement un jour, pour toujours, sous toute somme, si petite soit-elle.",
+        "people": "Les gens misent autrement. Victor Haghani et Richard Dewey donnèrent à {{subjects}} personnes, surtout des étudiants et de jeunes professionnels de la finance, 25 dollars chacune et une pièce sur ordinateur qui montre face dans 60 lancers sur 100. Toutes le savaient. Elles pouvaient miser chaque fois autant qu’elles voulaient, pendant une demi-heure, et gagner au plus 250 dollars ; elles n’apprirent la hauteur de ce plafond qu’en s’en approchant. {{bust}} % avaient à la fin moins de 2 dollars, {{reached}} % atteignirent le plafond ou s’en approchèrent. {{all}} personnes misèrent à un moment tout sur un seul lancer.",
+        "limits": "Le modèle n’est pas un conseil. Dans la vie, on connaît rarement la chance exactement, et qui la surestime mise trop selon la même règle. La croissance la plus rapide n’est d’ailleurs qu’un but parmi d’autres, et elle fluctue fortement : avec 60 % de chances de gagner et 20 % de mise, 4 joueurs sur 100 ont encore moins qu’au début après 300 lancers.",
+        "ruin_link": "Des mises fixes jusqu’à ce qu’une bourse soit vide :",
+        "stpetersburg_link": "Une autre moyenne que presque personne ne connaît :",
+        "parrondo_link": "Quand les chances sont mauvaises et qu’on gagne pourtant :"
+      },
+      "computed": {
+        "draw": "Il n’y a pas d’équation différentielle ici, seulement du hasard. Un générateur aléatoire à valeur de départ fixe détermine 300 lancers pour chacun des 100 joueurs. Avec une autre mise, les lancers restent les mêmes. Une autre pièce reçoit aussi les mêmes nombres ; elle en change seulement plus ou moins en gains.",
+        "binomial": "Le tableau de l’astuce se passe de lancers tirés : voici la probabilité de W lancers gagnés sur n. Additionnée sur tous les W, elle donne le milieu, les joueurs en gain et ceux sous 1 franc.",
+        "even": "Pour la mise à partir de laquelle cela diminue, il n’y a pas de formule simple. On la trouve en resserrant : l’intervalle où elle doit se trouver est divisé en deux soixante fois.",
+        "left_out": "Ont été laissés de côté : une mise minimale, un plafond aux gains, une chance seulement estimée, des mises qui changent au cours du jeu, d’autres cotes et ce que l’argent représente pour chacun."
+      },
+      "symbols": {
+        "f": "part de l’argent misée, de 0 à 1",
+        "p": "chance de gagner un lancer, de 0 à 1",
+        "q": "chance de le perdre, 1 − p",
+        "M0": "argent au début, en francs",
+        "M": "argent après les lancers, en francs",
+        "W": "nombre de lancers gagnés",
+        "L": "nombre de lancers perdus",
+        "E": "moyenne de tous les joueurs possibles, en francs",
+        "n": "nombre de lancers",
+        "w": "croissance du milieu par lancer, 0,02 signifie 2 %",
+        "best": "part à la croissance la plus rapide, de 0 à 1",
+        "G": "croissance la plus rapide, en bits par lancer",
+        "PW": "probabilité que W lancers exactement gagnent"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "howmuchbet_f": "part de l’argent misée, de 0 à 1",
+        "howmuchbet_p": "chance de gagner un lancer, de 0 à 1",
+        "howmuchbet_q": "chance de le perdre, 1 − p",
+        "howmuchbet_M0": "argent au début, en francs",
+        "howmuchbet_M": "argent après les lancers, en francs",
+        "howmuchbet_E": "moyenne de tous les joueurs possibles, en francs",
+        "howmuchbet_n": "nombre de lancers",
+        "howmuchbet_w": "croissance du milieu par lancer, 0,02 signifie 2 %",
+        "howmuchbet_best": "part à la croissance la plus rapide, de 0 à 1",
+        "howmuchbet_even": "part à partir de laquelle cela diminue, de 0 à 1",
+        "howmuchbet_P": "probabilité d’avoir tout perdu"
+      },
+      "cases": {
+        "howmuchbet": {
+          "best": {
+            "title": "Avec 53 % de chances, 6 % est le plus rapide",
+            "setting": "Chance de gagner 53 %, mise 6 %.",
+            "reads": "Chance de gagner moins chance de perdre.",
+            "why": "Vérifie la part à la croissance la plus rapide sur l’exemple de Thorp. À la main : 0,53 − 0,47 = 0,06."
+          },
+          "rate": {
+            "title": "Avec 6 %, la croissance est de 0,18 % par lancer",
+            "setting": "Chance de gagner 53 %, mise 6 %.",
+            "reads": "La croissance de l’argent du milieu, par lancer.",
+            "why": "Vérifie la courbe de croissance à son point le plus haut. On admet 0,03 %, car la source donne quatre chiffres.",
+            "step": "Thorp donne le logarithme naturel du facteur par lancer : 0,001801. Le facteur lui-même est e puissance 0,001801, soit 1,0018026. Cela fait une croissance de 0,18026 %."
+          },
+          "even": {
+            "title": "À partir de presque 12 %, cela diminue",
+            "setting": "Chance de gagner 53 %, mise 12 %.",
+            "reads": "La mise pour laquelle l’argent du milieu ne croît ni ne diminue.",
+            "why": "Vérifie le resserrement. Thorp imprime 0,11973 suivi d’un signe moins, donc un peu en dessous. La page trouve 0,11971. On admet 0,03 %."
+          },
+          "allin": {
+            "title": "Qui mise tout est le plus souvent fini en cinq lancers",
+            "setting": "Chance de gagner 60 %, mise 100 %, 5 lancers.",
+            "reads": "Tous les cas sauf cinq gains de suite.",
+            "why": "Vérifie la somme de toutes les issues sur un cas qu’on suit de tête. À la main : 0,6 puissance 5 fait 0,07776, il reste 92,224 %. Les cent joueurs tirés en sont proches."
+          },
+          "middle": {
+            "title": "Au milieu, 100 francs en deviennent 42 000",
+            "setting": "Chance de gagner 60 %, mise 20 %, 300 lancers.",
+            "reads": "180 lancers gagnés et 120 perdus.",
+            "why": "Vérifie le milieu tel que Haghani et Dewey le donnent pour leur expérience. On admet un centième de pour cent, car ils arrondissent au dollar.",
+            "step": "Là-bas, on commence avec 25 dollars et on finit avec 10 504. Ici ce sont 100 francs, quatre fois plus : 42 016."
+          },
+          "average": {
+            "title": "La moyenne des mêmes lancers : 12,9 millions",
+            "setting": "Chance de gagner 60 %, mise 20 %, 300 lancers.",
+            "reads": "L’argent en moyenne sur tous les joueurs possibles.",
+            "why": "Vérifie la ligne en tirets. La moyenne croît de 4 % par lancer et vaut après 300 lancers environ trois cents fois le milieu.",
+            "step": "Là-bas, 25 dollars en donnent 3 220 637. Avec 100 francs, c’est quatre fois plus : 12 882 548."
+          }
+        }
+      }
+    }
+  }
+}

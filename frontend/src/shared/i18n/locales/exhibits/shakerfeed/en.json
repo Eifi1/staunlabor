@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "shakerfeed": {
+      "at": {
+        "bowl": "A bowl full of screws trembles fifty times a second, by less than a fifth of a millimetre to either side. A track rises along its wall in a spiral, and on it the screws climb up and out of the bowl. No belt carries them, and nothing pushes from behind.",
+        "act": "Such bowls supply assembly machines with small parts. Here you set in which direction, how far and how fast the bowl trembles, and how steep the track is. The lens shows the same a hundred times slower and a hundred times larger."
+      },
+      "view_bowl": "A bowl without its wall: screws travel along a spiral track",
+      "view_lens": "A piece of the track through a lens: parts on the sloping, swinging track",
+      "view_shake": "Speed of the track and of the part during one swing",
+      "view_direction": "Speed of the part by the direction of the shaking",
+      "scene": {
+        "slope": "Slope",
+        "press": "Pressing"
+      },
+      "kinds": {
+        "back": "pulled along",
+        "forward": "braked",
+        "flight": "flying",
+        "rest": "sticking"
+      },
+      "chart": {
+        "speed": "Speed along the track (mm/s)",
+        "time": "one swing",
+        "part": "Part",
+        "track": "Track (dashed)",
+        "climb": "Speed of the part (mm/s)",
+        "up": "uphill",
+        "down": "downhill",
+        "direction": "Direction of the shaking against the track",
+        "caption": "One swing, as it repeats itself over and over. While the part is slower than the track, friction pulls it along; while it is faster, friction brakes it. The upright line is the moment in the lens."
+      },
+      "play": {
+        "title": "The bowl and the lens",
+        "hint": "The buttons choose a way of shaking, the sliders change it. Above, the screws move at their real speed; the lens runs a hundred times slower.",
+        "caption": "The bowl is drawn without its wall and runs at real speed. The trembling itself is too small to be seen here.",
+        "lens_caption": "A hundred times larger and a hundred times slower; only the parts are not to the same scale. The track swings along the dashed line. The longer the arrow, the harder the part presses on the track; above stands by how many times its weight.",
+        "shakes": {
+          "slide": "Slide",
+          "hop": "Hop",
+          "along": "Shake only along"
+        },
+        "shake_deg": "Direction of the shaking",
+        "shake_deg_hint": "measured against the track: 0° is exactly along it",
+        "swing_mm": "Swing",
+        "swing_mm_hint": "to either side. The slider ends where a hop would last longer than one swing",
+        "rate_hz": "Swings per second",
+        "rate_hz_hint": "many devices in Europe run at 50 Hz, smaller ones also at 100 Hz",
+        "slope_deg": "Slope of the track",
+        "slope_deg_hint": "without shaking, every part stays put on each of these tracks",
+        "friction": "Friction coefficient",
+        "friction_hint": "between part and track; 0.4 is assumed",
+        "speed": "Speed uphill",
+        "way": "Way per swing",
+        "throw": "Throw number (above 1 the part takes off)",
+        "push": "Largest acceleration of the track",
+        "flight": "Share of the time in the air",
+        "hop": "Highest hop",
+        "least": "Swing from which it slides forwards",
+        "status": {
+          "still": "The part sticks: the shaking is too weak to shift it.",
+          "nowhere": "The part slides to and fro and gets nowhere.",
+          "down": "The part slides downhill, {{speed}} mm a second.",
+          "slide": "The part slides uphill, {{speed}} mm a second, and never leaves the track.",
+          "slide_level": "The part slides forwards on a level track, {{speed}} mm a second, and never leaves it.",
+          "hop": "The part hops uphill, {{speed}} mm a second.",
+          "hop_level": "The part hops forwards on a level track, {{speed}} mm a second."
+        },
+        "climb": {
+          "none": "Shaken like this it would not climb any track.",
+          "to": "Shaken like this it climbs slopes of up to {{deg}}°.",
+          "all": "Shaken like this it climbs even the steepest track here, at 8°."
+        }
+      },
+      "model": {
+        "intro": "The model follows Sloot and Kruyt (1996): a single part, thought of as a point, on a sloping track. The track swings by r to either side along a line that is steeper than itself by the angle β. Friction holds or pulls the part with at most μ times the force with which it presses on the track.",
+        "press": "At the bottom the track is accelerated upwards, and the part presses harder on it. At the top it draws back from under the part, which then presses less.",
+        "throw": "The throw number compares the largest acceleration across the track with gravity. Above 1 the part takes off once in every swing.",
+        "numbers": "At the start Γ = 0.91. The part stays on the track, but now it presses with 1.9 times its weight, now with less than a tenth of it. With a swing of 0.5 mm Γ = 2.5, and the part is in the air for 86 % of the time.",
+        "starts": "From the swing r₊ on the part slides forwards against the track, from r₋ on backwards. The second formula holds as long as μ tan β is below 1; otherwise it never slides backwards while it lies on the track.",
+        "gentle": "If r₊ comes before r₋, then even the weakest shaking that shifts anything at all moves the part uphill. It takes both, friction and a slanted direction: with β = 0 it never works.",
+        "limit": "For the friction and the direction of the start this holds up to a slope of 5.3°. Shaken harder, as at the start, the part climbs up to 7.3° in the model.",
+        "rate": "At equal acceleration, slow and wide shaking is faster: 0.1 mm at 50 Hz gives 5.7 mm/s, 0.4 mm at 25 Hz twice as much.",
+        "trials": "Sloot and Kruyt measured, too. A single wooden block that did not take off moved as fast as the theory says to within 20 %. For grains it fitted fairly well as long as they did not take off, and again around Γ = 2.5, but there only downhill; uphill it was further off. Between 1.5 and 2 it was far off. Around 2 a small rebound in the reckoning already helped; this page leaves it out.",
+        "to_washboard": "Here, too, up and down turns into something that travels:",
+        "to_spindryer": "Shaking that nobody ordered:"
+      },
+      "computed": {
+        "system": "This is how the part’s speed against the track changes: through the track’s swinging, gravity and the friction R, which always acts against the sliding. While the part rests on the track, R is just as large as sticking requires.",
+        "phases": "As long as the part sticks, slides or flies, its motion is a finished formula. Only the end of each stretch has to be sought, by halving again and again. When it lands the part does not bounce, and the impact brakes it with the same friction coefficient.",
+        "steady": "From one swing to the next only one number is left over: the speed against the track. Swing is added to swing until this number repeats. That steady state is what the page shows.",
+        "left_out": "Left out: that a screw tips, rolls, turns and bounces, that sticking holds a little better than sliding, the air, the neighbours on the track, the track’s bend, and the springs that let the bowl swing."
+      },
+      "sweet": {
+        "answer": "Because the same friction pulls forwards harder than it brakes. While the track is faster than the part it pulls it along, and in that time, at the start setting, the part presses on it with 1.26 times its weight on average. While the part runs ahead of the track it is braked, but then it presses with only 0.79 times its weight on average. The slant makes the difference: when the track is accelerated forwards it is accelerated upwards too and presses against the part. When it is accelerated backwards it is accelerated downwards too, and the pressure eases.",
+        "along": "Shaken exactly along the track, the part always presses equally hard, and pulling and braking cancel. Then gravity decides: the part slides downhill at 10.8 mm/s, on a track where it would stay put without any shaking.",
+        "caption": "The shaking of the start on a track with a slope of 3°, in different directions; the dot is the start. Below about 13° it goes downhill, at 49° fastest uphill in this model, at 24 mm/s.",
+        "hops": "The part need not hop for this. But if it takes off, it gets on faster: with a swing of 0.5 mm it makes 127 mm/s in the model, because the part flies on through the air while the track swings back beneath it."
+      },
+      "symbols": {
+        "N": "force with which the part presses on the track",
+        "m": "mass of the part",
+        "g": "acceleration of free fall",
+        "alpha": "slope of the track",
+        "beta": "direction of the shaking against the track",
+        "r": "swing to either side",
+        "omega": "angular frequency, 2π times the swings per second",
+        "t": "time",
+        "mu": "friction coefficient",
+        "Gamma": "throw number",
+        "rplus": "swing from which the part slides forwards",
+        "rminus": "swing from which it slides backwards",
+        "x": "way of the part against the track",
+        "R": "friction force"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shakerfeed": {
+          "climbs": {
+            "title": "Hopping uphill: 0.498",
+            "setting": "Slope 1 in 20, direction with tan β = 0.25, friction coefficient 0.23, throw number 2; here at 100 Hz.",
+            "reads": "Sloot and Kruyt, table 1: on average the part is 0.498 times as fast as the track at its fastest moment.",
+            "why": "Checks flight, landing and sliding together against the source’s own calculation. That is its theory, not a measurement."
+          },
+          "slips": {
+            "title": "Downhill in spite of shaking: −0.065",
+            "setting": "The same track, throw number 1.5.",
+            "reads": "Sloot and Kruyt, table 1: the value is negative, −0.065; the part slides back.",
+            "why": "Checks that the page gets the direction right, too: shaken a little less, things go down the same track."
+          },
+          "level": {
+            "title": "On a level track: 0.210",
+            "setting": "No slope, otherwise as before, throw number 1.5.",
+            "reads": "Sloot and Kruyt, table 1: 0.210. For a wooden block that did not take off their theory held to 20 %.",
+            "why": "Checks the speed without a slope. The page gets 0.209."
+          },
+          "half": {
+            "title": "Half a swing in the air",
+            "setting": "Level track, 30°, 50 Hz, swing 0.272 mm; that gives a throw number of 1.37.",
+            "reads": "Sloot and Kruyt, equation 15: which throw number belongs to a flight that lasts n swings. For n = ½ it is 1.3685.",
+            "why": "Checks when the part takes off and when it lands."
+          },
+          "sideways": {
+            "title": "Shaken only along: downhill",
+            "setting": "Slope 3°, direction 0°, 100 Hz, swing 0.5 mm, friction coefficient 0.3.",
+            "reads": "Sloot and Kruyt, equation 21: for very strong shaking exactly along the track, the speed depends only on slope and friction.",
+            "why": "Checks the sliding both ways. The formula is for infinitely strong shaking, here it is 20 g; so a deviation of a thousandth is allowed."
+          },
+          "least": {
+            "title": "From here on it slides forwards: 0.042 mm",
+            "setting": "The start of the page: slope 3°, direction 30°, 50 Hz, friction coefficient 0.4.",
+            "reads": "Sloot and Kruyt, equations 7 and 8: sliding may start when track and part are equally accelerated.",
+            "why": "Checks from which swing on the part moves forwards at all.",
+            "step": "It slides most easily when the track is accelerated the most, at sin ωt = 1. Put into equation 8 and solved for r, this gives the formula; with the values of the start it makes 0.0421 mm."
+          }
+        }
+      },
+      "symbols": {
+        "shakerfeed_eta": "speed of the part as a share of the track’s largest",
+        "shakerfeed_v": "mean speed of the part",
+        "shakerfeed_omega": "angular frequency",
+        "shakerfeed_r": "swing to either side",
+        "shakerfeed_beta": "direction of the shaking against the track",
+        "shakerfeed_alpha": "slope of the track",
+        "shakerfeed_mu": "friction coefficient",
+        "shakerfeed_g": "acceleration of free fall",
+        "shakerfeed_Gamma": "throw number",
+        "shakerfeed_n": "length of the flight in swings",
+        "shakerfeed_q": "auxiliary quantity",
+        "shakerfeed_rplus": "swing from which the part slides forwards"
+      }
+    }
+  }
+}

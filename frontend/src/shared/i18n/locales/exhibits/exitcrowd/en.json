@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "exitcrowd": {
+      "view_room": "The room from above: 120 people as circles, the door on the right",
+      "view_out": "How many are out, over time",
+      "view_paces": "How long 120 people take, by how fast each wants to go",
+      "view_pillars": "How long 120 people take with a pillar before the door, by its distance",
+      "at": {
+        "crowd": "You are looking at a room from above. Each circle is a person, as wide as their shoulders. All want out through the door on the right, and the stronger the colour, the harder someone is being pressed.",
+        "try": "Let everyone stroll first, then walk briskly, then run. When is the room empty soonest? After that, put a pillar before the door."
+      },
+      "room": {
+        "caption": "Whoever is through the door turns grey. The door’s width stands beside it."
+      },
+      "out": {
+        "axis_time": "seconds",
+        "axis_out": "people out",
+        "caption": "Each step is someone getting out. Where the line stays flat, everyone is stuck. Thin behind it: the last run that came to its end."
+      },
+      "paces": {
+        "axis_pace": "wanted pace, m/s",
+        "axis_time": "seconds until all are out"
+      },
+      "pillars": {
+        "axis_gap": "distance of the pillar from the door, m",
+        "middle": "pillar in the middle",
+        "aside": "pillar to the side"
+      },
+      "play": {
+        "title": "Everyone out",
+        "hint": "Change the pace and compare with the run before. Shuffling lines up other people.",
+        "again": "Shuffle",
+        "pace": "How fast everyone wants to go",
+        "pace_hint": "1 m/s is an easy walk, 5 m/s is running.",
+        "pillar": "Pillar before the door",
+        "pillars": {
+          "none": "None",
+          "middle": "In the middle",
+          "aside": "40 cm to the side"
+        },
+        "gap": "Free space between pillar and door",
+        "gap_hint": "The pillar is 60 cm thick.",
+        "status": {
+          "ready": "{{people}} people stand ready. Each wants to go to the door at {{pace}} m/s.",
+          "going": "Out: {{out}}, after {{time}} s.",
+          "stuck": "Nobody has got through for {{idle}} s.",
+          "out": "All {{people}} are out, after {{time}} s.",
+          "shut": "Out: {{out}}. Then nobody got through for a minute: the door is blocked, and the run ends here."
+        },
+        "out_tile": "Out",
+        "longest_tile": "Longest wait at the door",
+        "drive_tile": "How hard each presses who cannot get on",
+        "row_tile": "How many pressing in a row until two touch"
+      },
+      "sweet": {
+        "answer": "Because people wedge fast before the door. Those who walk calmly keep their distance and get through. Those who push are pressed against the others, and where bodies rub together nobody slips past easily any more. Then an arch of people stands still before the door for a moment, until someone slides through.",
+        "paces": "In this model 120 people take {{slow}} s on average if each wants to go at 1 m/s, and only {{best}} s at 2 m/s. If all want out at 5 m/s, it takes {{fast}} s again.",
+        "paces_caption": "Ten groups at each pace: the dot is their average, the bar shows how much they scatter.",
+        "drill": "It has been tried with people too. Researchers from Pamplona sent 85 students through a door 75 cm wide. Reckoned for all of them it took {{calm}} ± {{calm_half}} s when they were not allowed to push, and {{pushing}} ± {{pushing_half}} s when they were, within reason. The two ranges overlap, but further trials by the same group showed the same. Those allowed to push there, though, also approached the door faster: the trials do not separate hurry from pushing.",
+        "pillar": "And a pillar before the door? In this model every hand’s breadth matters. At 4 m/s the 120 take {{free}} s on average without a pillar. If it stands 80 cm before the middle of the door, it is {{near}} s. At a distance of 1 m only {{through}} of ten groups get out completely, and those take {{far}} s. The three researchers behind the model write that columns set off to the side help. Here a pillar 40 cm beside the middle brought no clear gain, and at a distance of 80 cm one of ten groups got stuck.",
+        "pillars_caption": "Ten groups each at 4 m/s. Dashed: the average without a pillar. Where the door blocked, only the groups that got out count.",
+        "soldiers": "With people, little of that was left. In several series of trials from Pamplona, one of them with 180 soldiers, a pillar made no noticeable difference to the time. Others found a small advantage. What you see here is a model and no advice for an emergency."
+      },
+      "model": {
+        "intro": "The model is by Dirk Helbing, Illés Farkas and Tamás Vicsek, from the year 2000. In it every person is a disc that wants to get to the door and keeps its distance from the others.",
+        "motion": "Everyone brings their speed to the pace they would like within about half a second. The forces of the others, of the walls and of the pillar are added.",
+        "two": "Between two people one force keeps them apart, and another makes them rub against each other. Not all of this is mechanics: at a distance it is the wish for room.",
+        "pair": "Above: keeping apart, which grows quickly as they get closer, and the squeeze of the bodies. Below: the rubbing. Squeeze and rubbing act only once two touch, that is when d is smaller than r.",
+        "touch": "Someone who is held up and wants to go on presses the harder, the faster they want to go: 240 N at 1.5 m/s, 640 N at 4 m/s. With several one behind the other, this adds up.",
+        "row": "This many must press one behind the other until the one in front, who stands still, is touched. At 1 m/s it takes 13, at 4 m/s only 4. That is why those in a hurry start rubbing much sooner.",
+        "wedge": "Before the door all press towards one point. There they prop each other up like the stones of an arch, and the rubbing holds them fast. The three researchers found the effect only with strong enough rubbing.",
+        "silo_link": "Grains prop each other up too, and lean on the wall:",
+        "queue_link": "Waiting without a crush, when one is served after the other:",
+        "jam_link": "On the road, too, one gets stuck though nothing is in the way:"
+      },
+      "computed": {
+        "steps": "The page works in steps of two thousandths of a second. In every step it finds all the forces on each of the 120, then their speeds, then their places.",
+        "euler": "First the new velocity from the acceleration, then the new place from the new velocity.",
+        "own": "Weight, forces and shoulder widths are those of the three researchers. They had 200 people in a room 15 m long and wide, and there the curve turns at about 1.5 m/s already. How the people line up at the start and how they aim for the door and round the pillar is not in their paper: that is this page’s own choice, and so is the room 10 m wide.",
+        "chaos": "Such a crowd is chaotic: if one person starts a millimetre elsewhere, who gets out when changes. So a single group says little. The curves under “The trick” gather ten each. Whether the door behind the pillar blocks completely even depends on how finely one calculates.",
+        "left_out": "Much is left out: here nobody falls, nobody is hurt, nobody speaks or lets anyone go first, and all are equally heavy and in an equal hurry. How hard people are pressed the colour shows only as more or less. The model has not been tested for real forces."
+      },
+      "symbols": {
+        "m": "mass of a person, 80 kg",
+        "v": "velocity",
+        "dv": "acceleration",
+        "v0": "pace everyone would like",
+        "e": "direction to the door",
+        "tau": "time to get up to that pace, 0.5 s",
+        "f": "forces of the others, the walls and the pillar",
+        "fn": "force that keeps two apart",
+        "ft": "rubbing, at right angles to it",
+        "r": "sum of the two radii",
+        "d": "distance between their centres",
+        "A": "force at the moment of touching, 2000 N",
+        "B": "distance over which it falls to a good third, 0.08 m",
+        "k": "how much bodies resist the squeeze",
+        "kappa": "how strongly bodies rub",
+        "slip": "speed at which they slide past each other",
+        "n": "people pressing in a row, rounded up",
+        "x": "place",
+        "dt": "one step, 0.002 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "exitcrowd": {
+          "drive": {
+            "title": "240 N at 1.5 m/s",
+            "setting": "Everyone wants to go at 1.5 m/s.",
+            "reads": "Mass times wanted pace, divided by the time to get up to it.",
+            "why": "Checks how hard someone presses who cannot get on.",
+            "step": "The source gives the equation of motion and the values. Whoever stands still has a velocity of zero, and 80 · 1.5 / 0.5 is left."
+          },
+          "space": {
+            "title": "At 2 m/s, 15 cm of room are left",
+            "setting": "Everyone wants to go at 2 m/s.",
+            "reads": "The distance at which pressing and keeping apart are equally strong.",
+            "why": "Checks that one person alone does not yet touch the one ahead.",
+            "step": "One presses with 80 · 2 / 0.5 = 320 N. Keeping apart starts at 2000 N and falls to a good third every 8 cm: 0.08 · ln(2000/320) = 0.147 m."
+          },
+          "row": {
+            "title": "At 4 m/s four are enough for two to touch",
+            "setting": "Everyone wants to go at 4 m/s.",
+            "reads": "The force at touching, divided by the force of one person.",
+            "why": "Checks why people in a hurry rub together sooner.",
+            "step": "Each presses with 80 · 4 / 0.5 = 640 N, and forces one behind the other add up. 2000 / 640 = 3.125: three are not enough, four are."
+          },
+          "push": {
+            "title": "One centimetre into each other: 3466 N",
+            "setting": "Nothing to set: it is the force between two who touch.",
+            "reads": "Keeping apart and the squeeze of the bodies together.",
+            "why": "Checks the force the page uses in every step against the source’s formula."
+          },
+          "pushing": {
+            "title": "Trial with pushing: 32 s for 85",
+            "setting": "Nothing to set: it is the trial with students under “The trick”.",
+            "reads": "Number of people times time per person.",
+            "why": "Checks the time the page gives from the trial.",
+            "step": "The source gives 0.38 s a person and 85 students. Multiplied, that is 32.3 s."
+          },
+          "more": {
+            "title": "Pushing cost about 19% more time in the trial",
+            "setting": "Nothing to set: these are the averages of the two trials.",
+            "reads": "Time per person with pushing, divided by that without, minus one.",
+            "why": "Checks that pushing took longer with people too. Both times have a margin of error, so the difference is only roughly known.",
+            "step": "The source gives 0.38 and 0.32 s a person: 0.38 / 0.32 = 1.1875."
+          }
+        }
+      },
+      "symbols": {
+        "exitcrowd_F": "force with which one presses",
+        "exitcrowd_m": "mass of a person, 80 kg",
+        "exitcrowd_v0": "pace everyone would like",
+        "exitcrowd_tau": "time to get up to that pace, 0.5 s",
+        "exitcrowd_A": "force at the moment of touching, 2000 N",
+        "exitcrowd_B": "distance over which it falls to a good third, 0.08 m",
+        "exitcrowd_fn": "force that keeps two apart",
+        "exitcrowd_n": "people pressing in a row, rounded up",
+        "exitcrowd_k": "how much bodies resist the squeeze",
+        "exitcrowd_s": "room left between two",
+        "exitcrowd_u": "how far they are pressed into each other, 0.01 m",
+        "exitcrowd_T": "time until all are out",
+        "exitcrowd_N": "number of people",
+        "exitcrowd_tp": "time per person with pushing",
+        "exitcrowd_tc": "time per person without pushing"
+      }
+    }
+  }
+}

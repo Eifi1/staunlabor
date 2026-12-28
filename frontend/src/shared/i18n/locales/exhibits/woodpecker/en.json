@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "woodpecker": {
+      "at": {
+        "bird": "A black woodpecker hacks at a trunk. Its head arrives at 3.8 m/s, the beak goes 9 mm into the wood, and after 3.7 ms the head stands still. You see one such blow from the side, a thousand times slower.",
+        "brains": "Below lie two brains in the same blow: the bird’s and a human one. The colour shows how far the pressure in them rises and falls. And you can build into the woodpecker what it is often said to have: a cushion between beak and brain."
+      },
+      "view_peck": "A woodpecker’s head from the side, its beak in the trunk, which is cut open",
+      "view_brains": "Two brains to the same scale, the bird’s and a human one, coloured by their pressure",
+      "view_slowing": "The head’s deceleration over time, with the human threshold",
+      "view_length": "What deceleration a brain bears by its length, with the hardest blows of three species of woodpecker",
+      "scene": {
+        "hole": "Hole",
+        "bird": "Bird",
+        "human": "Human",
+        "of_threshold": "of the threshold",
+        "major": "Great spotted woodpecker",
+        "pileatus": "Pileated woodpecker",
+        "martius": "Black woodpecker"
+      },
+      "chart": {
+        "time": "Time",
+        "slowing": "Deceleration (g)",
+        "length": "Length of the brain (mm)",
+        "caption": "The deceleration until the head stands still; the dot is the moment in the picture. The horizontal line is the human threshold of concussion. With a cushion, the dashed line shows the same blow with a stiff head."
+      },
+      "play": {
+        "title": "One blow, a thousand times slower",
+        "hint": "“Peck” sends the head at the trunk. The buttons give it a stiff skull or a cushion, the sliders change speed, wood and brain. At rest the picture shows the deepest point.",
+        "strike": "Peck",
+        "caption": "The trunk is cut open. Above stand the depth of the hole, the deceleration and the time since the beak touched. The zigzag spring is the cushion. Head and beak are always drawn the same size, whatever length the brain is set to.",
+        "brains_caption": "Both brains to the same scale and in the same blow. The blow comes from the left: there the pressure rises, on the right it falls by as much. The stronger the colour, the nearer to the threshold; above 100 % it gets no stronger.",
+        "heads": {
+          "stiff": "Stiff head",
+          "cushion": "With a cushion",
+          "as_deep": "Cushion, same hole"
+        },
+        "speed_ms": "Speed at the impact",
+        "speed_ms_hint": "the filmed black woodpeckers on average: 3.8 m/s",
+        "give_mm": "Cushion gives way",
+        "give_mm_hint": "nought is a stiff head",
+        "give_unit": "mm per 100 N",
+        "brain_mm": "Length of the bird’s brain",
+        "brain_mm_hint": "great spotted woodpecker 23 mm, pileated 28 mm, black 33 mm, human 151 mm; changes only the pressure, not the head",
+        "wood_kn_m": "Stiffness of the wood",
+        "wood_kn_m_hint": "13 kN/m: every millimetre deeper takes 13 N more",
+        "slowing": "Largest deceleration",
+        "force": "Largest force",
+        "depth": "Depth of the hole",
+        "squeeze": "Cushion squeezed by",
+        "wood_share": "Energy that goes into the wood",
+        "pressure": "Pressure in the bird’s brain, plus and minus",
+        "longest": "Brain length that reaches the threshold",
+        "status": {
+          "stiff": "The head stands still after {{stop}} ms, slowed with up to {{slowing}} g. In the brain of {{brain}} mm the pressure rises to {{share}} % of the threshold, in a human one it would be {{human}} %. The hole is {{depth}} mm deep.",
+          "cushion": "The head stands still after {{stop}} ms, slowed with up to {{slowing}} g. In the brain of {{brain}} mm the pressure rises to {{share}} % of the threshold, in a human one it would be {{human}} %. The hole is {{depth}} mm deep; at this speed a stiff head would reach {{stiff}} mm."
+        }
+      },
+      "model": {
+        "intro": "In the model the head is a single mass of 72 g. The wood pushes back the harder, the deeper the beak sits in it: 13 N more with every millimetre. That is the value the study by Van Wassenbergh and others (2022) has for its black woodpecker, and this page follows that study.",
+        "stop": "The largest deceleration grows with the speed and with the square root of the wood’s stiffness. How long the stop takes does not depend on the speed.",
+        "hole": "At the deepest point only the wood’s force holds the head back. So the deeper the hole, the stronger the deceleration.",
+        "numbers": "At 3.8 m/s that makes 3.7 ms, 1615 m/s² or 165 g, 116 N and a hole of 8.9 mm. The study’s more detailed simulation has 1700 m/s² and 9.05 mm. Twice as fast, or into wood four times as stiff: twice the deceleration.",
+        "pressure": "Here the brain is water in a closed box. On the side of the blow the pressure rises by p, on the opposite side it falls by as much. It grows with the deceleration and with the length along the blow.",
+        "threshold": "For a human brain the study computes 103 kPa in front and −101 kPa behind at 1350 m/s². That is its threshold of concussion, for a blow of about 4 ms. From this follows the model’s length of 151 mm, and in the same way the study’s figures give 23, 28 and 33 mm for the three species of woodpecker. The threshold is an estimate, and a brain bears shorter blows better than longer ones.",
+        "cushion": "A cushion gives way by C with every newton. Wood and cushion one behind the other act like a single, softer spring of stiffness K; in the first formula it takes the place of k.",
+        "faster": "This is how fast a head with a cushion has to be for the hole to get as deep.",
+        "same": "Then the two cancel: the deceleration is again the same as without a cushion. Only the bird’s work has grown, by 65 % with 5 mm per 100 N; the surplus stays in the cushion.",
+        "to_hammernail": "The same sum with hammer and nail:",
+        "to_airbag": "Where a long way to stop really helps:"
+      },
+      "computed": {
+        "closed": "Up to the deepest point the head moves like a mass on a spring, for a quarter of an oscillation. The solution is a sine curve in closed form; the page needs no time steps.",
+        "system": "The further the head has come since the beak touched, the harder it is slowed.",
+        "fitted": "One number is fitted: the 72 g, so that the stop takes 3.7 ms as in the study. The depth of the hole, the deceleration and the speed with a cushion then follow by themselves and lie 1 to 5 % off the study’s.",
+        "left_out": "Left out: the neck, which goes on pushing and turns; the beak’s own mass; turning and sideways motion of the brain; many blows one after another; and how the beak comes out again. That is why the clock stops at the deepest point."
+      },
+      "sweet": {
+        "answer": "Because its brain is short, says the study this page follows. When the head stops, the brain presses on its own front end, and the longer it is, the more mass presses there. In the model a human brain reaches the threshold of concussion at 138 g. One of 33 mm has the same pressure only at 630 g. The hardest blow filmed of a black woodpecker had 377 g.",
+        "caption": "The curve shows at what deceleration a brain of this length reaches the pressure of the human threshold. The hardest blows filmed all lie below it: great spotted woodpecker 452 g, pileated 294 g, black 377 g. That is 50, 39 and 60 % of the pressure.",
+        "cushion": "The spongy bone behind the beak was long taken for a shock absorber. But in the films the eye, which sits just in front of the brain, was slowed practically as hard as the beak, in some birds even harder. In this model a cushion would bring nothing either: if it gives way by 5 mm per 100 N, the deceleration drops from 165 to 128 g, but the hole from 8.9 to 7.0 mm. For the same hole the bird has to strike at 4.9 m/s, and has its 165 g again.",
+        "open": "This does not show that hammering leaves no trace at all. The comparison is with a threshold for a single blow in humans. Another study (Farah and others, 2018) found deposits of the protein tau in woodpeckers’ brains; whether they are pathological is, it says, not known.",
+        "to_scaling": "What else size changes in animals:"
+      },
+      "symbols": {
+        "a": "largest deceleration",
+        "v": "speed at the impact",
+        "m": "mass of the head",
+        "k": "stiffness of the wood",
+        "K": "stiffness of wood and cushion together",
+        "C": "give of the cushion",
+        "t": "time to stand still",
+        "d": "depth of the hole",
+        "vC": "speed with a cushion for the same hole",
+        "p": "pressure at the end of the brain",
+        "rho": "density of water",
+        "L": "length of the brain along the blow",
+        "x": "way of the head since the beak touched",
+        "time": "time"
+      }
+    },
+    "checks": {
+      "cases": {
+        "woodpecker": {
+          "hole": {
+            "title": "Hole: 9 mm",
+            "setting": "Black woodpecker, 3.8 m/s, wood of 13 kN/m, stiff head.",
+            "reads": "Van Wassenbergh and others: in their simulation the beak goes 9.05 mm deep.",
+            "why": "Checks the depth of the hole against the study’s more detailed simulation. That one also has a neck that turns and goes on pushing."
+          },
+          "slowing": {
+            "title": "Deceleration: 1700 m/s²",
+            "setting": "Black woodpecker, 3.8 m/s, wood of 13 kN/m, stiff head.",
+            "reads": "Van Wassenbergh and others: with 13 000 N/m their model reaches a peak deceleration of 1.7·10³ m/s² and a duration of 3.7 ms.",
+            "why": "Checks the largest deceleration. The mass is fitted only to the duration, not to the deceleration."
+          },
+          "cushion": {
+            "title": "Cushion, same hole: 4.83 m/s",
+            "setting": "Cushion of 5 mm per 100 N, that is 20 000 N/m; wood of 13 kN/m.",
+            "reads": "Van Wassenbergh and others: with a spring of 20 000 N/m the head needs 4.83 instead of 3.80 m/s for a hole as deep.",
+            "why": "Checks how much faster a head with a cushion has to be."
+          },
+          "hardest": {
+            "title": "Hardest blow: 60 % of the threshold",
+            "setting": "8.7 m/s, which gives 3697 m/s² in the model; brain 33 mm.",
+            "reads": "Van Wassenbergh and others: at the black woodpecker’s hardest blow, 3697 m/s², it would be 60 % of the human pressure.",
+            "why": "Checks the pressure in the brain. The 33 mm can also be read off the scale bar in the study’s figure 4."
+          },
+          "seventh": {
+            "title": "Seven times shorter: about 1000 g",
+            "setting": "Brain of 21.6 mm, a seventh of 151 mm.",
+            "reads": "Van Wassenbergh and Mielke: the woodpecker’s brain is roughly a seventh as long as the human one; its threshold would be 7 × 135 g, or about 1000 g.",
+            "why": "Checks how much more deceleration a shorter brain bears. The source rounds 945 to 1000."
+          },
+          "same": {
+            "title": "Same hole, same deceleration",
+            "setting": "Cushion of 5 mm per 100 N, 4.88 m/s, wood of 13 kN/m.",
+            "reads": "Van Wassenbergh and others: if cushioned heads strike so fast that the hole gets as deep, the brain is no better protected.",
+            "why": "Checks that the cushion brings the brain nothing if the hole is to be as deep.",
+            "step": "The cushion makes the spring 1 + 13/20 = 1.65 times softer and asks for a speed higher by √1.65. In the deceleration the two cancel: 3.8 · √(13 000/0.072) = 1615 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "woodpecker_v": "speed at the impact",
+        "woodpecker_m": "mass of the head",
+        "woodpecker_k": "stiffness of the wood",
+        "woodpecker_a": "largest deceleration",
+        "woodpecker_C": "give of the cushion",
+        "woodpecker_L": "length of the brain along the blow",
+        "woodpecker_d": "depth of the hole",
+        "woodpecker_vC": "speed with a cushion for the same hole",
+        "woodpecker_p": "pressure at the end of the brain",
+        "woodpecker_aH": "human threshold",
+        "woodpecker_LH": "length of the human brain",
+        "woodpecker_aL": "threshold for a brain of length L",
+        "woodpecker_pH": "pressure in the human brain at its threshold"
+      }
+    }
+  }
+}

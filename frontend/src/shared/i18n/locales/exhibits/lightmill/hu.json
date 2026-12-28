@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lightmill": {
+      "at": {
+        "bulb": "Egy üveggömb, amelyből szinte minden levegőt kiszivattyúztak. Benne egy tűhegyen kis kerék ül négy lapáttal; mindegyiknek az egyik oldala fekete, a másik tükrös. Ha fény éri, forogni kezd, és a fekete oldalak hátrálnak.",
+        "page": "A rajzon a gömb mellett egyetlen lapát látszik az éle felől, a két erővel, amely tolja. Alatta szemből látja a fekete oldalát. Engedjen levegőt a gömbbe, vagy szivattyúzza ki, és figyelje, mikor forog a kerék."
+      },
+      "view_scene": "Üveggömb négylapátos kerékkel; mellette egy lapát az éle felől, amelyet a gáz a fekete oldal, a fény a tükör felől tol",
+      "view_chart": "Diagram: a gáz tolása a nyomással nő, néhány pascalnál a legerősebb, majd ismét csökken; a fényé minden nyomáson ugyanakkora",
+      "view_rim": "Három fekete lapát: 100 Pa-nál a gáz csak egy vékony peremen tol, 3 Pa-nál egy szélesen, 0,1 Pa-nál az egész felületen",
+      "scene": {
+        "gas": "Gáz: {{n}} nN",
+        "light": "Fény: {{n}} nN",
+        "rim": "Itt tol:",
+        "rpm": "fordulat/perc"
+      },
+      "chart": {
+        "gas": "a gáz tolása egy lapáton, nN",
+        "light": "a fény tolása, ellenkező irányban",
+        "needed": "ennyit tart vissza a csapágy",
+        "axis": "nyomás a gömbben, Pa"
+      },
+      "rim": {
+        "caption": "Színesen: nagyjából hol tol a gáz, és milyen erősen, teljes napsütésben. 100 Pa-nál a perem csak 0,09 mm széles; itt vastagabbra rajzoltuk."
+      },
+      "play": {
+        "title": "Szivattyúzza ki a gömböt",
+        "hint": "Változtassa a nyomást, és nézze meg, mennyi levegőnél forog a kerék. Utána állítsa a súrlódást 0-ra, és szivattyúzzon, ameddig csak lehet.",
+        "pressure": "Nyomás a gömbben",
+        "pressure_hint": "A külső levegő nyomása körülbelül 100 000 Pa.",
+        "light": "Fény",
+        "light_hint": "1000 W/m² a teljes napsütés. Itt minden oldalról egyformán érkezik.",
+        "gap": "A fekete ennyivel melegebb a tükörnél, teljes napsütésben",
+        "gap_hint": "0,1–0,5 K-t mértek. Minél jobban szigetel a lapát, annál több.",
+        "vane": "Egy lapát átmérője",
+        "vane_hint": "A 15 mm a mi választásunk. A körülbelül 1 cm²-es lapkák a szokásosak; kerekben ez 11 mm volna.",
+        "friction": "Súrlódás a csapágyban",
+        "friction_hint": "Az 1 nN·m feltevés. 0-nál a kerék mindenféle súrlódás nélkül forog.",
+        "to_end": "Végsebesség",
+        "caption": "A gáz nyila a fekete oldalra, a fényé a tükörre mutat. Tízszer akkora erő csak egy darabbal hosszabb nyilat ad. A pontok a gázt jelképezik, nem darabszámot. A kereket sosem rajzoljuk percenként 45 fordulatnál gyorsabbnak, a szám ettől még helyes.",
+        "chart_caption": "A pont az Ön malma. A fekete oldalak ott menekülnek, ahol a gáz erősebben tol, mint a fény és a csapágy együtt. Ahol a fény tol erősebben, mint a gáz és a csapágy együtt, a kerék fordítva forog. Minden rácsvonal tízszer annyi, mint az előző.",
+        "tiles": {
+          "gas": "A gáz tolása",
+          "light": "A fény tolása",
+          "end": "Sebesség a végén",
+          "settle": "Idő a kétharmadáig",
+          "path": "Út két ütközés között",
+          "best": "Nyomás, amelynél a gáz a legerősebben tol"
+        },
+        "status": {
+          "flees": "A gáz {{times}}-szer olyan erősen tol, mint a fény. A fekete oldalak menekülnek, a végén percenként {{rpm}} fordulattal.",
+          "light_wins": "Itt a fény erősebben tol, mint a maradék gáz. A fekete oldalak mennek elöl, a végén percenként {{rpm}} fordulattal.",
+          "dark": "Sötétben egyik oldal sem melegszik jobban a másiknál, és a kerék a végén áll.",
+          "too_thin": "A kerék a végén áll: túl kevés a gáz a súrlódás legyőzéséhez.",
+          "too_dense": "A kerék a végén áll: ilyen sűrű gázban már csak a lapátok legszélét éri tolás, és ez kevés a súrlódás ellen.",
+          "too_weak": "A kerék a végén áll, és más nyomás sem segít. Több fény, melegebb vagy nagyobb lapátok, vagy kisebb súrlódás kell."
+        }
+      },
+      "model": {
+        "intro": "A fény valóban tol. A tükröt azonban erősebben, mint a fekete oldalt, mert a tükörről visszapattan, a feketében pedig elnyelődik. Ha a fény hajtaná a malmot, a fekete oldalaknak kellene elöl menniük:",
+        "light": "A tükröt a fény kétszer olyan erősen nyomja; egyszer I/c marad. Teljes napsütésben ez 3,3 μPa, egy 15 mm-es lapáton 0,59 nN. Ennél több nem lehet: itt a fekete mindent elnyel, a tükör mindent visszaver.",
+        "link_lightsail": "Ahol a fény mégis jó hajtóerőnek:",
+        "warm": "Akkor mi tol? A fekete elnyeli a fényt, és kicsit melegebb lesz a tükörnél. A molekulák, amelyek hozzáérnek, gyorsabban repülnek el, és jobban visszalökik. Ez azonban magában nem elég: a meleg oldal előtt ritkább a gáz, és kevesebb molekula csapódik neki. Sűrű gázban a kettő a lapát közepén kiegyenlíti egymást.",
+        "rim": "A peremen nem jön ki ez a számítás. Ott mindkét oldalról érkeznek molekulák, és a gáz az élt megkerülve a hideg oldalról a meleg felé kúszik. Egy sávon, amely nagyjából olyan széles, mint egy molekula útja két ütközés között, marad valamennyi nyomás a fekete oldalon.",
+        "gas": "Ilyen erősen tolja a gáz a lapátot a meleg oldalról a hideg felé. Az f szám annál nagyobb, minél ritkább a levegő: szinte semmitől 1,57-ig nő. 3 Pa-nál és 0,5 K-nél ez 62 nN, körülbelül százszor annyi, mint amennyivel a fény tol.",
+        "between": "Ezért van egy legjobb nyomás. Sűrű gázban csak a peremet éri tolás; ritkában az egész felületet, de alig marad molekula. A modellben a tolás körülbelül 3 Pa-nál a legerősebb, ez nagyjából 34 000-szer kevesebb, mint odakint. A kerék már 1,5 Pa-nál a leggyorsabb, mert a ritkább levegő kevésbé is fékez. 0,2 Pa alatt és körülbelül 200 Pa fölött áll; ezek a határok a feltételezett súrlódástól függnek.",
+        "history": "William Crookes 1873-ban építette meg a malmot, és azt hitte, a fény hajtja. 1876-ban Arthur Schuster megfigyelte, hogy az üveggömbre ellenkező irányú erő hat. A hajtásnak tehát a gömbön belül kellett lennie. 1901-ben Pjotr Lebegyev megmutatta, hogy nagyon jó vákuumban a lapátok állva maradnak. Ugyanabban az évben finomabb eszközökkel a fény nyomását is megmérték."
+      },
+      "computed": {
+        "source": "A Kiotói Egyetem kutatói 2025-ben és 2026-ban kiszámították, milyen erősen tol és fékez egy gáz egy vékony, kerek korongot, a sűrű levegőtől szinte az ürességig. A modell az ő táblázataikat használja mind a négy lapátra. Minden egyetlen számon múlik, amely megmondja, milyen ritka a levegő a lapáthoz képest:",
+        "thin": "κ akkor nagy, ha a molekulák messzire repülnek, mielőtt ütköznek. 3 Pa-nál ez 2,2 mm.",
+        "end": "A kerék addig gyorsul, amíg a levegő ugyanúgy fékezi, ahogy a gáz tolja, levonva a fényt és a csapágyat. A h szám a levegő ellenállása, ugyanazokból a táblázatokból. Így felírva akkor érvényes, ha a fekete oldalak menekülnek. 3 Pa-nál percenként 14 fordulatot ad.",
+        "settles": "A sebesség egyre lassabban közelít a végéhez. A τ idő után még jó harmada hiányzik; 3 Pa-nál ez 31 s után van.",
+        "assumed": "Három dolgot tettünk fel: a hőmérséklet-különbség a fénnyel arányosan nő; a csapágy minden sebességnél egyformán fékez; egy lapát pedig annyit nyom, mint egy 0,1 mm-es csillámlemez.",
+        "real": "Egy 1876-os mérés csak részben illik ide: percenként 200 fordulatnál a négy lapátra együtt körülbelül 2 μN hatott. 0,5 K-nel a modell egyetlen nyomáson sem jut 21 fordulat fölé, súrlódás nélkül sem. 5 K-nel 1 Pa nyomáson körülbelül 200 lesz, 1,8 μN mellett. Az erő és a sebesség tehát összeillik, de csak akkor, ha azok a lapátok sokkal melegebbek lettek, mint a később megmértek.",
+        "left_out": "Nem számoltuk a lapátok vastagságát, a közeli üvegfalat, a levegőt, amelyet az egyik lapát a következőre fúj, a szögletes lapátokat és az egy oldalról jövő fényt. A kiotói számításban egyetlen szám írja le a levegő viszkozitását és hővezetését. Mi a viszkozitást vettük; a hővezetéssel minden nyomás körülbelül 1,4-szer nagyobb volna. Ha pedig egy malmot gyorsan lehűtenek, egy ideig visszafelé forog, mert akkor a fekete oldalak a hidegebbek. Ezt az oldal nem mutatja."
+      },
+      "sweet": {
+        "trick": "A trükk a csaknem üres gömb. Túl sok levegőnél csak egy hajszálvékony peremet ér tolás. Túl kevésnél alig marad, ami toljon. A kettő között fél fok különbség is elég, hogy a kerék forogjon:",
+        "light_wins": "És a fény? Állítsa a súrlódást 0-ra, és szivattyúzzon 0,001 Pa-ig. 0,008 Pa alatt a modellben a fény erősebben tol, mint a gáz, és a kerék a másik irányba forog. De alig indul el: 0,001 Pa-nál nyolc óra kell, hogy elérje végsebessége kétharmadát. A feltételezett súrlódással állva maradna, mert az 21-szer annyit tart vissza, mint amennyivel a fény tol.",
+        "link_gasspeeds": "Milyen gyorsak a molekulák, amelyek tolnak:"
+      },
+      "symbols": {
+        "FL": "a fény tolása egy lapáton, a fekete oldal felé",
+        "I": "fény mindkét oldalon, legfeljebb 1000",
+        "c": "fénysebesség, 299 792 458",
+        "A": "egy lapát felülete",
+        "FG": "a gáz tolása egy lapáton, a fekete oldaltól elfelé",
+        "p": "nyomás a gömbben",
+        "L": "egy lapát sugara, 0,0075",
+        "dT": "ennyivel melegebb a fekete oldal",
+        "T": "a gáz hőmérséklete, 293,15",
+        "f": "szám a táblázatból, κ szerint",
+        "kappa": "milyen ritka a levegő a lapáthoz képest",
+        "mu": "a levegő viszkozitása, 0,0000182",
+        "v": "a molekulák sebességének mértéke, 410",
+        "Rs": "a levegő gázállandója, 287",
+        "ne": "sebesség a végén",
+        "a": "kar a tengelytől a lapát közepéig, 0,02",
+        "FB": "ennyit tart vissza a csapágy lapátonként",
+        "h": "a levegő ellenállása, a táblázatokból",
+        "M": "a csapágy súrlódásának nyomatéka",
+        "n": "a kerék sebessége",
+        "t": "idő",
+        "n0": "sebesség az elején",
+        "tau": "idő, amely után még jó harmad hiányzik"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightmill": {
+          "light": {
+            "title": "A fény tolása egy lapáton: 0,59 nN",
+            "setting": "Teljes napsütés minden oldalról, 15 mm-es lapátok.",
+            "reads": "A fény tolása.",
+            "why": "Azt ellenőrzi, legfeljebb milyen erősen tolhat a fény, és merre.",
+            "step": "A fény a tükröt 2 I/c-vel nyomja, a feketét I/c-vel. I/c marad: 1000 W/m² osztva a fénysebességgel, szorozva 1,77 cm²-rel."
+          },
+          "push": {
+            "title": "A gáz tolása κ = 1-nél: 45,4 nN",
+            "setting": "0,996 Pa, teljes napsütés, 0,5 K.",
+            "reads": "A gáz tolása.",
+            "why": "Az erőt a kiotói táblázat egyik során ellenőrzi, ahol f = 0,95034."
+          },
+          "thin": {
+            "title": "Szinte levegő nélkül: 0,075 nN",
+            "setting": "0,001 Pa, teljes napsütés, 0,5 K.",
+            "reads": "A gáz tolása.",
+            "why": "Azt a határesetet ellenőrzi, amelyben a molekulák nem ütköznek egymással. Ott f pontosan π/2, és az egész felületet éri tolás. 0,001 Pa-nál ebből még fél ezrelék hiányzik."
+          },
+          "speed": {
+            "title": "Végsebesség súrlódás nélkül: 18,8 fordulat/perc",
+            "setting": "1,99 Pa, teljes napsütés, 0,5 K, súrlódás 0.",
+            "reads": "A sebesség a végén.",
+            "why": "A levegő ellenállását egy második cikken ellenőrzi: a modell a 2026-os sebességtáblázatból veszi, a várt érték a 2025-ös erőtáblázatból való.",
+            "step": "κ = 0,5-nél a gáz 58,6 nN-nal tol, a fény 0,59 nN-nal ellene. A h = 5,3814 ellenállás ezt 3,9 cm/s-nál egyenlíti ki, és egy 2 cm-es karon ez percenként 18,8 fordulat."
+          },
+          "dense": {
+            "title": "Indulás sűrű gázban: 23,4 s",
+            "setting": "300 Pa, 15 mm-es lapátok.",
+            "reads": "Idő a végsebesség kétharmadáig.",
+            "why": "A sűrű levegő határesetét ellenőrzi, amely Stokes szerint 16 μ L U erővel fékez egy korongot. A modell folytatja a táblázatot, amely a szélén még 1,2%-kal ez alatt van."
+          },
+          "best": {
+            "title": "Ahol a gáz a legerősebben tol: ℓ/2L ≈ 0,1",
+            "setting": "3,26 Pa, 15 mm-es lapátok.",
+            "reads": "A két ütközés közötti út, osztva a lapát átmérőjével.",
+            "why": "A modellt argonban és héliumban mért lemezeken ellenőrzi. 0,14-et ad. A csúcs lapos: 0,1-nél a gáz még 98%-os erővel tol. Ezért 40% eltérés megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "lightmill_FG": "a gáz tolása egy lapáton, a fekete oldaltól elfelé",
+        "lightmill_FL": "a fény tolása egy lapáton, a fekete oldal felé",
+        "lightmill_p": "nyomás a gömbben",
+        "lightmill_L": "egy lapát sugara, 0,0075",
+        "lightmill_dT": "ennyivel melegebb a fekete oldal",
+        "lightmill_T": "a gáz hőmérséklete, 293,15",
+        "lightmill_a": "kar a tengelytől a lapát közepéig, 0,02",
+        "lightmill_mu": "a levegő viszkozitása, 0,0000182",
+        "lightmill_I": "fény mindkét oldalon, legfeljebb 1000",
+        "lightmill_c": "fénysebesség, 299 792 458",
+        "lightmill_f": "szám a táblázatból, κ szerint",
+        "lightmill_n": "a kerék sebessége",
+        "lightmill_h": "a levegő ellenállása, a táblázatokból",
+        "lightmill_v": "a molekulák sebességének mértéke, 410",
+        "lightmill_tau": "idő, amely után még jó harmad hiányzik",
+        "lightmill_sigma": "egy lapát tömege felületenként, 0,28",
+        "lightmill_l": "egy molekula útja két ütközés között"
+      }
+    }
+  }
+}

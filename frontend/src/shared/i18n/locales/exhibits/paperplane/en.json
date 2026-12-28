@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "paperplane": {
+      "at": {
+        "strip": "A strip of copy paper, 5 cm deep and 15 cm wide, thrown flat from the hand: it turns head over heels and tumbles to the ground.",
+        "clip": "A small clip on the front edge makes a plane of the same paper. If it is too light, the plane bucks or rolls on to its back; if it is too heavy, it dives.",
+        "picture": "Above you see the throw from the side, the strip much enlarged. Below it the strip is held still, and you see where the air is lifting it just now and where its centre of mass lies."
+      },
+      "view_scene": "The throw from the side: the person throwing, the path and the strip of paper on its way",
+      "view_wing": "The strip of paper from the side, with the point where the lift acts, the centre of mass and the direction of the oncoming air",
+      "view_trick": "The point where the lift acts over the angle of attack, and the centre of mass for three weights",
+      "wing": {
+        "wind": "oncoming air",
+        "lift": "lift",
+        "mass": "centre of mass",
+        "caption": "The strip held still, its front edge at the right. The arrow shows where and to which side the air pushes, not how strongly. Pushing up ahead of the centre of mass it raises the nose; behind it, it lowers it. At the right the angle of attack: where the oncoming air comes from, measured from the strip."
+      },
+      "trick": {
+        "axis_place": "distance from the front edge, % of the wing’s depth",
+        "axis_wind": "angle of attack",
+        "without": "no clip",
+        "lift": "here the lift acts",
+        "caption": "The curve shows where the lift acts, the level lines where the centre of mass lies: without a clip, with 0.5 g and with 1.0 g. At the dot the two meet, and there the plane glides. Dotted, the angle around which the flow tears off."
+      },
+      "play": {
+        "title": "Throw and watch",
+        "hint": "Set the clip and throw. The last two flights stay in the picture, dashed, for comparison.",
+        "throw": "Throw",
+        "caption": "From the side, the path to scale, the strip much enlarged. It is let go 2 m above the ground. The dot on the front edge is the clip.",
+        "throws": {
+          "bare": "Without a clip",
+          "right": "With 0.5 g",
+          "heavy": "With 1 g",
+          "loop": "0.5 g, thrown hard"
+        },
+        "clip_g": "Clip on the nose",
+        "clip_g_hint": "The strip itself weighs 0.59 g.",
+        "speed_m_s": "Speed of the throw",
+        "speed_m_s_hint": "2 m/s is a gentle throw.",
+        "launch_deg": "Direction of the throw",
+        "launch_deg_hint": "0° is level, above it upwards.",
+        "mass": "Centre of mass behind the front edge",
+        "wind": "Angle of attack in balance",
+        "ratio": "Glide ratio in balance",
+        "steady": "Speed in balance",
+        "status": {
+          "ready": "Ready to throw. The centre of mass lies {{mass}} % of the wing’s depth behind the front edge.",
+          "ahead": "Angle of attack {{angle}}°: the lift acts {{share}} % of the wing’s depth ahead of the centre of mass.",
+          "back": "Angle of attack {{angle}}°: the lift acts {{share}} % of the wing’s depth behind the centre of mass.",
+          "level": "Angle of attack {{angle}}°: the lift acts right at the centre of mass.",
+          "tumble": "It tumbles, full turns: {{turns}}.",
+          "over": "It ends up on its back.",
+          "dive": "It dives and is soon on the ground.",
+          "stall": "It bucks: at an angle of attack of up to {{angle}}° the flow tears off.",
+          "glide": "It glides, and the flow never tears off.",
+          "before": "Landed after {{time}} s, {{reach}} m ahead.",
+          "behind": "Landed after {{time}} s, {{reach}} m behind."
+        }
+      },
+      "model": {
+        "intro": "The plane here is a flat, stiff strip of paper with a weight on its front edge. That is how H. Li, T. Goodwill, Z. J. Wang and L. Ristroph flew it and reckoned it in 2022. Two points decide: the centre of mass, about which it turns, and the point where the air as a whole acts on it, called “lift” for short here.",
+        "mass": "Where the centre of mass lies: the sheet alone has it in the middle. The clip sits half a wing’s depth ahead of that and draws it forward. r counts from the middle, in depths of the wing.",
+        "lift": "Where the lift acts, at small angles of attack, again from the middle: the smaller the angle, the farther forward. The numbers are fitted to measured torques.",
+        "balance": "In balance the two points lie on one another and nothing turns the plane. That fixes the angle, and the angle fixes the glide ratio: so many metres forward for each metre of height.",
+        "numbers": "With 0.5 g the centre of mass lies 27 % of the wing’s depth behind the front edge. There the lift meets it at 7.8°; the plane gets 3.8 m forward for each metre of height, at 1.8 m/s. Thrown gently and level, it lands in the model after 4.3 s and 7.7 m. From 0.88 g on the centre of mass lies so far forward that the lift catches up with it at no angle: then the only way is straight down.",
+        "modes": "In the experiment the strip without a weight tumbled. With the centre of mass 36 % behind the front edge it flew unsteadily, in bounds, at 26 % it glided, at 19 % it dived. In the model too it tumbles without a clip, glides at 26 % and dives at 19 %. At 36 %, though, it ends up on its back here or tumbles, instead of flying on in bounds. There is a balance without a clip too, falling flat at 90°, but the strip does not keep it.",
+        "waves": "Throw a little harder than the gliding speed and you see waves: the fast plane climbs, slows down, sinks and is fast again. Thrown at 3 m/s, the plane with 0.5 g tips onto its back in the model and flies back that way; it lands 5.6 m behind the hand. It can, because a flat plate flies just as well on its back; a folded plane is not the same above and below. At 5 m/s it first flies a whole loop.",
+        "wave": "How long a wave takes if the angle of attack stays the same, the wave is small and nothing brakes: the lift grows with the square of the speed and draws the plane back to its path. For the plane with 0.5 g that gives 0.8 s; the full reckoning, in which the angle sways too, gives 0.7 s."
+      },
+      "computed": {
+        "steps": "The page reckons the flight in steps of 2 ms after Runge and Kutta: place, pitch and their change, from gravity, lift, drag and the air the strip carries along.",
+        "turning": "What turns the plane: the air’s force across the strip times its distance from the centre of mass, less what the air brakes as it turns.",
+        "fitted": "Lift, drag and the point where they act are curves the researchers fitted to measurements in a water tunnel; only the friction at no angle, a coefficient of 0.1, they took from earlier experiments. Around 14° they pass from attached flow to torn-off flow.",
+        "kinds": "The words under the sliders follow fixed borders: tumbling from one full turn on, on its back from 150°, a dive if it is on the ground in less than 1.3 s, bucking if the angle of attack goes over 14°, otherwise gliding. Without a clip the landing place hangs on trifles of the throw; a real strip lands somewhere else each time.",
+        "left_out": "Left out is everything sideways, rolling and curves, and also the bending of the paper, the ends of the wing, the fold and the body of a folded plane, and the clip’s drag. The clip counts as a point on the front edge; a real one reaches back and so has to be heavier. Robert Stengel thinks throws much above 5 m/s are hardly possible without the paper deforming."
+      },
+      "sweet": {
+        "answer": "In a glide the air does not act at the middle of the wing but about a quarter behind the front edge. If the centre of mass lies farther back, the air raises the nose until the flow tears off. The heavy nose brings the centre of mass forward, to where the air carries.",
+        "moves": "The flight is stable because the lift wanders. If a jolt raises the nose, the angle grows and the lift slips back: it lowers the nose again. If the nose sinks, the lift slips forward and raises it. That is why this plane needs no tail.",
+        "folded": "A folded plane often does without a clip: there are more layers of paper at the front. The seeds of the climber Alsomitra macrocarpa glide this way too, with their centre of mass near the quarter, 3 to 4 m forward for each metre of height.",
+        "wing": "Why the air lifts a wing at all is shown by:"
+      },
+      "symbols": {
+        "r": "centre of mass, in depths of the wing ahead of the middle",
+        "p": "point where the lift acts, in depths of the wing ahead of the middle",
+        "clip": "mass of the clip",
+        "paper": "mass of the paper, 0.59 g",
+        "alpha": "angle of attack, the angle between the strip and the oncoming air",
+        "G": "glide ratio",
+        "cA": "lift coefficient",
+        "cW": "drag coefficient",
+        "T": "time of one wave",
+        "v": "speed in balance",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "I": "moment of inertia, with the air carried along",
+        "omega": "change of the turning speed",
+        "F": "the air’s force across the strip",
+        "chord": "depth of the wing, 5.08 cm",
+        "MD": "braking torque of the air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperplane": {
+          "best": {
+            "title": "The best glide ratio: 3.8",
+            "setting": "A clip of 0.46 g, the best weight in the model.",
+            "reads": "Li and others: their plates glided best with the centre of mass about a quarter behind the front edge, and the best glide ratios were between 3 and 4.",
+            "why": "Checks the model’s glide ratio against the middle of what was measured, 3.5. Allowed are 10 %, which stays between 3 and 4. The measurements were made with plates in water; in balance the model’s glide ratio does not depend on what one glides through."
+          },
+          "edge": {
+            "title": "From here on only a dive: 0.30 ahead of the middle",
+            "setting": "A clip of 0.88 g; the centre of mass lies 0.30 of the wing’s depth ahead of the middle.",
+            "reads": "Li and others: with the pivot about 0.3 of the depth ahead of the middle, the posture without an angle of attack becomes stable. A paper plane with 0.24 glided, one with 0.31 dived.",
+            "why": "Checks the foremost point at which the lift acts: 0.299. Allowed is 1 %. The formula was fitted to the same measurements, so the case checks above all that it is built in correctly."
+          },
+          "quarter": {
+            "title": "A clip as heavy as the paper: a quarter",
+            "setting": "A clip of 0.59 g, as much as the strip.",
+            "reads": "Li and others: the strip weighs 0.59 g, the added weight sits on the front edge. What has its centre of mass near the quarter glides best.",
+            "why": "Checks the centre of mass against the reckoning by hand: 0.25. Allowed is 10⁻⁹.",
+            "step": "The centre of two equal masses lies half-way between them. One sits in the middle of the strip, the other half a wing’s depth ahead: so a quarter ahead."
+          },
+          "dive": {
+            "title": "The speed of the dive: 5.8 m/s",
+            "setting": "A clip of 1 g.",
+            "reads": "Li and others: without an angle of attack a friction coefficient of 0.1 is left. The strip measures 5.1 cm by 15 cm and weighs 0.59 g.",
+            "why": "Checks the final speed of the vertical dive. Allowed is 0.6 %: in the model attached flow passes softly into torn-off flow, so even at 0° a hundredth of the friction is missing.",
+            "step": "At the final speed the drag is as large as the weight: ½·ϱ·v²·A·0.1 = m·g. With 1.59 g, 1.2 kg/m³ and 5.08 cm by 15.24 cm that is 5.79 m/s. From a height of 2 m it is not reached."
+          },
+          "slope": {
+            "title": "Stengel’s dart: 11° downwards",
+            "setting": "A glide ratio of 5.2, that of a dart folded from a whole sheet. The page’s own plane is set up.",
+            "reads": "Stengel: at an angle of attack of 9.3° the paper dart’s glide ratio is best, 5.2. It then glides down at 11° and 3.7 m/s.",
+            "why": "Checks how the glide ratio and the slope hang together: 10.9°. Allowed are 2 %, the source gives two digits."
+          },
+          "wave": {
+            "title": "Stengel’s dart: a wave in 1.7 s",
+            "setting": "A gliding speed of 3.7 m/s, that of the folded dart. The page’s own plane is set up.",
+            "reads": "Stengel: thrown at the wrong angle, the dart swings about its path. One swing takes 1.7 s, and the wave is nearly a sine.",
+            "why": "Checks the formula for the time of a wave, which this page derives, against Stengel’s reckoning in time steps: 1.68 s. Allowed are 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "paperplane_G": "glide ratio",
+        "paperplane_alpha": "angle of attack",
+        "paperplane_p": "point where the lift acts, in depths of the wing ahead of the middle",
+        "paperplane_v": "speed",
+        "paperplane_g": "acceleration of free fall",
+        "paperplane_cA": "lift coefficient",
+        "paperplane_cW": "drag coefficient",
+        "paperplane_r": "centre of mass, in depths of the wing ahead of the middle",
+        "paperplane_mK": "mass of the clip",
+        "paperplane_mP": "mass of the paper",
+        "paperplane_m": "mass of paper and clip",
+        "paperplane_rho": "density of the air",
+        "paperplane_A": "area of the strip",
+        "paperplane_c0": "friction coefficient without an angle of attack, 0.1",
+        "paperplane_gamma": "slope of the path",
+        "paperplane_T": "time of one wave"
+      }
+    }
+  }
+}

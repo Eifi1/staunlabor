@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "triplepoint": {
+      "view_scene": "Un piattino d’acqua sotto una campana di vetro con una pompa e, accanto, un diagramma di temperatura e pressione",
+      "view_halt": "Temperatura nel tempo per tre prove che si fermano tutte a 0,01 °C",
+      "scene": {
+        "pump": "Pompa",
+        "ice": "Ghiaccio",
+        "liquid": "Acqua",
+        "vapour": "Vapore",
+        "share_ice": "Ghiaccio",
+        "share_liquid": "Acqua liquida",
+        "share_vapour": "Andata in vapore"
+      },
+      "at": {
+        "jar": "Sotto una campana di vetro c’è un piattino d’acqua. Una pompa aspira l’aria. Dopo poco l’acqua ribolle, anche se nessuno la scalda.",
+        "ice": "L’acqua che bolle diventa sempre più fredda. Poi sopra cresce il ghiaccio, e sotto continua a bollire. Chiuda la valvola e guardi che cosa fa la temperatura.",
+        "model": "Qui tutto è calcolato: le curve da misure, lo svolgimento dal calore che il vapore porta via."
+      },
+      "play": {
+        "title": "Svuotare la campana",
+        "hint": "Lasci andare la pompa finché c’è ghiaccio, poi chiuda la valvola. Il punto nel diagramma mostra dove si trova l’acqua.",
+        "caption": "A sinistra la campana; i puntini indicano aria, poi vapore, che è molto meno di quanto disegnato. Il tempo scorre 30 volte più veloce. A destra il cammino dell’acqua; l’anello è il punto triplo. Ogni numero sull’asse della pressione è dieci volte quello sotto.",
+        "close": "Chiudere la valvola",
+        "open": "Aprire la valvola",
+        "halfway": "Metà gelata",
+        "leak": "Calore dalla stanza",
+        "leak_hint": "Quanto calore entra nel piattino per ogni grado di differenza dalla stanza a 20 °C. È un valore scelto.",
+        "water": "Acqua",
+        "water_hint": "Acqua nuova, e la campana è di nuovo piena d’aria. 10 g sono circa due cucchiaini.",
+        "start": "Temperatura all’inizio",
+        "start_hint": "L’acqua tiepida bolle già a una pressione più alta. Dopo, la campana è di nuovo piena d’aria.",
+        "pressure_tile": "Pressione nella campana",
+        "celsius_tile": "Temperatura dell’acqua",
+        "boils_tile": "A questa pressione l’acqua bolle a",
+        "pump_tile": "Calore portato via dal vapore",
+        "room_tile": "Calore dalla stanza",
+        "gone_tile": "Pompata via come vapore",
+        "status": {
+          "air_open": "La pompa aspira aria. L’acqua bollirà appena la pressione sarà scesa a {{at}} mbar.",
+          "air_closed": "La valvola è chiusa e nella campana c’è ancora aria. Non bolle nulla.",
+          "boils": "L’acqua bolle. Il vapore porta via calore, perciò si raffredda.",
+          "boils_warm": "L’acqua bolle ma non gela: a 0,01 °C la stanza porterebbe più calore di quanto ne toglie la pompa.",
+          "liquid_closed": "La valvola è chiusa e l’acqua smette di bollire. Solo il calore della stanza cambia ancora la temperatura.",
+          "three_freezes": "L’acqua bolle e gela insieme. La temperatura resta a 0,01 °C.",
+          "three_melts": "L’acqua bolle e il ghiaccio fonde: la stanza porta più calore di quanto ne toglie la pompa. La temperatura resta a 0,01 °C.",
+          "three_closed": "La valvola è chiusa. Il ghiaccio fonde piano e, finché ce n’è, la temperatura resta a 0,01 °C.",
+          "three_rest": "La valvola è chiusa e non entra calore: ghiaccio, acqua e vapore restano insieme così come sono.",
+          "ice_open": "Tutta l’acqua è gelata. Ora il ghiaccio diventa direttamente vapore, senza fondere.",
+          "ice_closed": "La valvola è chiusa e tutto è ghiaccio. Solo il calore della stanza cambia ancora la temperatura.",
+          "ice_cold": "Il ghiaccio è a −30 °C. La prova finisce qui.",
+          "gone": "Quasi tutta l’acqua è stata pompata via come vapore. La prova finisce qui."
+        }
+      },
+      "model": {
+        "intro": "Dall’acqua escono di continuo molecole, e altre tornano. In un recipiente senza aria le due cose si equilibrano a una certa pressione: la pressione di vapore. Più l’acqua è fredda, più è bassa, 23,4 mbar a 20 °C, 6,1 mbar a 0,01 °C. Quando la pressione nella campana scende fin lì, l’acqua bolle. Da allora la pompa aspira solo vapore, e l’acqua ne fornisce altro.",
+        "pumped": "Il vapore che la pompa toglie ogni secondo: sempre lo stesso volume, pieno di vapore alla pressione di vapore dell’acqua.",
+        "balance": "Il calore che l’acqua perde: quello che il vapore porta via, meno quello che la stanza fornisce. Se resta più di zero, l’acqua si raffredda o gela. A 0,01 °C il vapore porta via qui 12 W. Se la stanza lascia entrare più di 0,6 W per grado, non gela mai.",
+        "share": "Se da fuori non arriva calore, un grammo di vapore basta a far gelare 7,5 grammi d’acqua. Partendo da 20 °C resta così l’85 % come ghiaccio.",
+        "freedom_intro": "Perché la temperatura si ferma? Per l’acqua pura una regola di Gibbs dice quanto si può ancora scegliere liberamente.",
+        "freedom": "Con la sola acqua, pressione e temperatura sono libere. Con acqua e vapore, la temperatura fissa la pressione. Con ghiaccio, acqua e vapore nulla è più libero: c’è un solo punto, 0,01 °C e 6,1 mbar.",
+        "hundredth": "All’aria il ghiaccio fonde a 0 °C, qui un centesimo di grado più in alto. Manca l’aria: la sua pressione abbassa il punto di fusione di 0,0075 gradi, e il resto è dovuto all’aria che si scioglie nell’acqua.",
+        "real": "In questo modello il primo ghiaccio arriva dopo circa un minuto. In una dimostrazione alla Rowan University ci vollero circa 6 o 7 minuti dopo aver raggiunto il vuoto. Pompa, campana e calore qui sono scelti; una pompa vera aspira meno attraverso un tubo sottile a bassa pressione."
+      },
+      "computed": {
+        "curves": "Le tre linee del diagramma sono formule della IAPWS, l’associazione internazionale per le proprietà dell’acqua e del vapore. Si incontrano nel punto triplo.",
+        "over_liquid": "La pressione di vapore sopra l’acqua liquida. Vale dal punto triplo in su.",
+        "over_ice": "La pressione di vapore sopra il ghiaccio, sotto il punto triplo.",
+        "melting": "La pressione a cui il ghiaccio fonde a una data temperatura. La linea è quasi verticale: la pressione sposta appena il punto di fusione.",
+        "steps": "Il programma tiene il conto della massa dell’acqua e del suo calore, a passi di un quarto di secondo. Il calore per grammo dice poi se è acqua, ghiaccio o entrambi.",
+        "left_out": "Tralasciato: un po’ d’acqua evapora già prima di bollire. Sul fondo di un piattino la pressione è più alta, di 1 mbar per ogni centimetro di profondità; perciò l’acqua vera bolle prima in alto. L’acqua ferma può scendere sotto 0 °C prima che si formi il primo ghiaccio. E le prime bolle spesso sono solo aria disciolta."
+      },
+      "sweet": {
+        "boil": "Sì. Bollire non vuol dire essere caldi. L’acqua bolle appena la sua pressione di vapore è grande quanto la pressione esterna. Se si toglie l’aria, basta acqua fredda.",
+        "freeze": "Evaporare richiede calore. Se nessuno scalda, viene dall’acqua stessa, che si raffredda a ogni bolla. A 0,01 °C ci siamo: il calore che il vapore porta via ora fa gelare l’acqua. Bolle e gela nello stesso momento.",
+        "both": "Questo punto si chiama punto triplo. Solo a 0,01 °C e 6,1 mbar, 166 volte meno della pressione dell’aria, ghiaccio, acqua e vapore durano insieme. Più calore fonde il ghiaccio, meno lascia gelare l’acqua, ma la temperatura non si muove.",
+        "caption": "Tre prove calcolate: pompare finché metà è gelata, poi chiudere la valvola. Con più calore dalla stanza la sosta è più breve, ma sempre a 0,01 °C.",
+        "kelvin": "Un punto che per sua natura si regola con tanta precisione è un buon riferimento. Dal 1954 al 2019 il kelvin vi era legato: il punto triplo dell’acqua era esattamente 273,16 K. Da allora una costante della natura fissa il kelvin, e il punto triplo si misura. Al momento del cambio era allo stesso posto, con la precisione di circa un decimillesimo di grado.",
+        "to_dryice": "L’anidride carbonica ha il punto triplo molto sopra la pressione dell’aria:",
+        "to_pressurecooker": "Più pressione invece di meno, e l’acqua supera i 100 °C:"
+      },
+      "symbols": {
+        "mdot": "vapore che va via ogni secondo",
+        "S": "velocità di pompaggio, 1 L/s",
+        "pe": "pressione di vapore dell’acqua o del ghiaccio",
+        "M": "massa di una mole d’acqua, 0,018015 kg",
+        "R": "costante dei gas",
+        "T": "temperatura sopra lo zero assoluto",
+        "P": "calore che l’acqua perde ogni secondo",
+        "Lv": "calore per evaporare un grammo, 2500,8 J/g a 0 °C",
+        "k": "calore dalla stanza, per grado",
+        "Tr": "temperatura della stanza, 293,15 K",
+        "mi": "acqua che gela",
+        "mv": "acqua che evapora",
+        "Lf": "calore per fondere un grammo di ghiaccio, 333,55 J/g",
+        "F": "quante grandezze restano libere",
+        "N": "quante forme ci sono: ghiaccio, acqua, vapore",
+        "pc": "pressione nel punto critico, 220,64 bar",
+        "Tc": "temperatura nel punto critico, 647,096 K",
+        "tau": "distanza dal punto critico, come quota",
+        "ai": "numeri adattati, sei coppie",
+        "pt": "pressione nel punto triplo, 611,657 Pa",
+        "Tt": "temperatura nel punto triplo, 273,16 K",
+        "theta": "temperatura divisa per quella del punto triplo",
+        "bi": "numeri adattati, tre coppie",
+        "pm": "pressione a cui il ghiaccio fonde",
+        "ci": "numeri adattati, tre coppie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triplepoint": {
+          "triple": {
+            "title": "La pressione nel punto triplo",
+            "setting": "L’inizio della pagina, dopo 200 secondi: bolle e gela.",
+            "reads": "Si sono misurati 611,657 Pa, cioè 6,11657 mbar, con la precisione di 0,01 Pa.",
+            "why": "Verifica che la curva sopra l’acqua finisca proprio dove comincia il ghiaccio. È ammessa l’incertezza della misura."
+          },
+          "boils": {
+            "title": "Bollire a temperatura ambiente",
+            "setting": "Acqua a 20 °C dopo 19 secondi di pompaggio.",
+            "reads": "Una tabella del vapore dà 2,336 kPa per 20 °C, cioè 23,36 mbar.",
+            "why": "Verifica a quale pressione l’acqua comincia a bollire. È ammesso lo 0,2 %."
+          },
+          "ice": {
+            "title": "La pressione di vapore del ghiaccio freddo",
+            "setting": "Ghiaccio a −20 °C, senza calore dalla stanza.",
+            "reads": "Una formula di un’altra fonte dà 103,1 Pa per 253,15 K, cioè 1,031 mbar.",
+            "why": "Verifica la curva sopra il ghiaccio, lungo la quale prosegue l’acqua gelata. È ammesso lo 0,2 %."
+          },
+          "vapour": {
+            "title": "Quanto vapore toglie la pompa",
+            "setting": "L’inizio della pagina, dopo 200 secondi.",
+            "reads": "Secondo la tabella del vapore, un metro cubo di vapore pesa 4,855 g a 0 °C. A un litro al secondo sono 4,855 mg/s.",
+            "why": "Verifica il calcolo con un gas ideale. È ammesso un millesimo."
+          },
+          "left": {
+            "title": "Quel che resta come ghiaccio",
+            "setting": "Acqua a 20 °C senza calore dalla stanza, finché tutto è gelato.",
+            "reads": "Le fonti danno 2500,8 J/g per evaporare e 333,55 J/g per gelare. Il bilancio dà l’85,3 %.",
+            "why": "Verifica tutta la prova, passo per passo, con il bilancio fatto in una volta. È ammesso lo 0,012 %, perché la prova si legge solo ogni quarto di secondo.",
+            "step": "Raffreddandosi, l’acqua perde dm e scende di dT: m·c·dT = L·dm, dove L cala di c − c_v per grado; sommando si ha il primo fattore. Gelando vale L_v·m_v = L_f·m_i, che dà il secondo."
+          },
+          "limit": {
+            "title": "Quando non gela più",
+            "setting": "0,65 W/K dalla stanza, un po’ sopra il limite, dopo 20 minuti: bolle, ma niente ghiaccio.",
+            "reads": "Nel punto triplo un litro di vapore pesa 4,852 mg e porta via 2500,8 J/g. A 1 L/s sono 12,13 W; diviso per 19,99 gradi, 0,607 W/K.",
+            "why": "Verifica il limite da cui la pagina dice che non gela.",
+            "step": "Gela solo se nel punto triplo il vapore porta via più calore di quanto ne porta la stanza: S·ρ·L_v > k·(T_r − T_t). Al limite i due sono uguali; si risolve per k."
+          }
+        }
+      },
+      "symbols": {
+        "triplepoint_pe": "pressione di vapore",
+        "triplepoint_T": "temperatura sopra lo zero assoluto",
+        "triplepoint_Lv": "calore per evaporare un grammo, 2500,8 J/g",
+        "triplepoint_rho": "massa di un litro di vapore",
+        "triplepoint_S": "velocità di pompaggio",
+        "triplepoint_AE": "numeri adattati",
+        "triplepoint_mdot": "vapore che va via ogni secondo",
+        "triplepoint_m": "ghiaccio alla fine, acqua all’inizio",
+        "triplepoint_Lf": "calore per fondere un grammo di ghiaccio, 333,55 J/g",
+        "triplepoint_c": "calore per grammo e grado: acqua 4,19, vapore 1,87",
+        "triplepoint_dT": "raffreddamento fino al punto triplo, 19,99 K",
+        "triplepoint_b": "numero ausiliario",
+        "triplepoint_k": "calore dalla stanza, per grado",
+        "triplepoint_TrTt": "temperatura della stanza e del punto triplo"
+      }
+    }
+  }
+}

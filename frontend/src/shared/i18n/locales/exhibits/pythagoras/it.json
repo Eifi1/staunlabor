@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "pythagoras": {
+      "at": {
+        "wheel": "Su una ruota c’è un triangolo e su ognuno dei suoi lati una scatola piatta, alta quanto è larga e profonda 3 cm. Le due scatole piccole sono piene d’acqua, la grande è vuota.",
+        "page": "Fate compiere alla ruota mezzo giro. L’acqua passa da due aperture agli angoli del triangolo nella terza scatola. Manca, avanza o il conto torna?"
+      },
+      "view_wheel": "Una ruota con un triangolo; su ogni lato del triangolo una scatola piatta con acqua, che passa da due scatole nella terza",
+      "view_chart": "Grafico: più grande è l’angolo tra i lati a e b, meno l’acqua riempie la terza scatola",
+      "view_shear": "I quadrati sui lati corti di un triangolo rettangolo scivolano, spinti di sbieco, nel quadrato sul lato lungo",
+      "chart": {
+        "axis_share": "Acqua in % dello spazio nella scatola su c",
+        "axis_angle": "Angolo tra a e b",
+        "too_much": "troppa acqua",
+        "too_little": "poca acqua"
+      },
+      "play": {
+        "title": "Ribaltate la ruota",
+        "hint": "Lasciate ribaltare la ruota e aspettate che l’acqua sia ferma. Cambiate poi l’angolo o la forma delle scatole e ribaltatela di nuovo.",
+        "caption": "I numeri dicono quanta acqua c’è in ogni scatola. I punti alle estremità del lato c sono le aperture. Il disegno è sempre grande quanto lo permette la ruota.",
+        "chart_caption": "Il punto è il vostro triangolo. Sulla linea tratteggiata orizzontale la terza scatola è esattamente piena.",
+        "shape": "Scatole sui lati",
+        "angle": "Angolo tra a e b",
+        "angle_hint": "Il segno è a 90°, l’angolo retto. Ogni cambiamento riempie di nuovo le scatole su a e b.",
+        "side_a": "Lato a",
+        "side_b": "Lato b",
+        "turn": "Rotazione della ruota",
+        "turn_hint": "A 0° la scatola su c è in alto, a 180° in basso.",
+        "shapes": {
+          "square": "Quadrati",
+          "triangle": "Triangoli",
+          "strip": "Strisce di uguale altezza"
+        },
+        "tiles": {
+          "area_a": "Area su a",
+          "area_b": "Area su b",
+          "area_c": "Area su c",
+          "side_c": "Lato c"
+        },
+        "status": {
+          "ready": "Le scatole su a e b sono piene fino all’orlo, in tutto {{water}} L. La scatola su c è vuota.",
+          "between": "Nella scatola su c ci sono {{now}} L e c’è posto per {{room}} L. Nelle altre due ci sono {{left}} L.",
+          "fits": "Tutti i {{water}} L sono nella scatola su c. È piena fino all’orlo, e nelle altre due non resta nulla.",
+          "gap": "Tutta l’acqua è nella scatola su c, e ci sarebbe ancora posto per {{gap}} L.",
+          "over": "La scatola su c è piena fino all’orlo, e {{left}} L restano nelle altre due."
+        }
+      },
+      "shear": {
+        "slider": "Spostare i quadrati",
+        "caption": "Allo 0 % i quadrati stanno sui loro lati. Fino al 33 % vengono spinti di sbieco, fino al 67 % scivolano verso il basso, fino al 100 % vengono spinti ancora una volta. Le loro aree restano sempre uguali."
+      },
+      "model": {
+        "intro": "Tutte le scatole hanno la stessa profondità. Perciò l’acqua misura aree: una scatola con il doppio di area ne contiene il doppio. Che le due piccole riempiano esattamente la grande è il teorema di Pitagora:",
+        "theorem": "I quadrati sui due lati corti sono insieme grandi quanto il quadrato sul lato lungo. Con 30, 40 e 50 cm: 900 cm² e 1600 cm² fanno 2500 cm², e 2,7 L e 4,8 L fanno 7,5 L. Vale per ogni triangolo rettangolo, lungo e stretto oppure largo quanto alto.",
+        "other": "Senza angolo retto il conto non torna. Quanto manca o avanza lo dice il teorema del coseno:",
+        "cosines": "A 90° il coseno è zero, e la formula diventa il teorema di Pitagora. Con a = 30 cm e b = 40 cm, a 60° avanzano ben 3,6 L su 7,5 L, e a 120° resta libero altrettanto spazio. Già a 89° non entrano più 0,13 L.",
+        "shapes": "Non devono essere quadrati. Anche con i triangoli equilateri il conto torna, e così con semicerchi o stelle, purché tutti e tre abbiano la stessa forma e differiscano solo per grandezza:",
+        "similar": "Ogni figura di questo tipo è una parte fissa del quadrato sul suo lato; il triangolo equilatero, per esempio, è 0,433 volte il quadrato. Questo fattore sta da entrambe le parti e non cambia nulla.",
+        "strips": "Strisce alte tutte 20 cm non hanno invece la stessa forma. La loro area cresce solo con la lunghezza. L’acqua basterebbe giusta se a e b insieme fossero lunghi quanto c. Ma la strada che passa dall’angolo è sempre più lunga: con 30, 40 e 50 cm avanzano 1,2 L.",
+        "link_scaling": "Perché conta tanto che le aree crescano con il quadrato della lunghezza lo mostra",
+        "history": "La regola è più antica del suo nome. In Mesopotamia era diffusa più di mille anni prima di Pitagora. Una tavoletta d’argilla di quella regione, scritta tra il 1800 e il 1600 a.C., riporta, secondo la lettura abituale, la diagonale 42,426 per un quadrato di lato 30. È giusta a meno di un decimillesimo. Che cosa abbia aggiunto Pitagora stesso al teorema è discusso.",
+        "link_papersize": "Il rapporto tra la diagonale e il lato del quadrato, la radice di 2, si trova anche in ogni foglio A4:"
+      },
+      "computed": {
+        "level": "La pagina calcola cento volte al secondo. Prima cerca a che altezza sta l’acqua in ogni scatola girata: dimezza l’intervallo finché l’area sotto la superficie è quella giusta. Poi lascia passare l’acqua da ogni apertura, dalla superficie più alta a quella più bassa:",
+        "pour": "Più grande è il dislivello, più in fretta scorre l’acqua; è la legge di Torricelli. Se la superficie più alta sta sotto l’apertura, non scorre nulla.",
+        "full": "Quando la scatola su c è piena, le altre due si livellano attraverso di essa. Le aperture misurano qui 4 cm². Questo numero è scelto: stabilisce quanto dura il travaso, ma non come finisce.",
+        "left_out": "Non sono calcolati lo spessore delle pareti, l’aria che deve uscire dalle scatole, lo sciabordio e le gocce che restano negli angoli. In una ruota vera, perciò, può mancare un poco."
+      },
+      "sweet": {
+        "trick": "Si possono spostare i due quadrati piccoli dentro il grande senza cambiarne l’area. Muovete il cursore verso destra:",
+        "steps": "Se spingete di sbieco una pila di carta, la carta resta la stessa. Così anche qui: base e altezza restano, quindi resta l’area. Alla fine i due quadrati stanno uno accanto all’altro come strisce e riempiono il grande senza lacune.",
+        "strips": "La striscia di a è larga quanto l’ombra del lato a sul lato lungo, quella di b quanto l’ombra di b. Con 30, 40 e 50 cm sono 18 cm e 32 cm, insieme 50 cm. Euclide dimostrò il teorema intorno al 300 a.C. con le stesse strisce.",
+        "only": "Perché serve l’angolo retto? La prima spinta trasforma il quadrato in una figura inclinata con due lati verticali. Questi sono lunghi esattamente quanto c solo se l’angolo è retto. Con ogni altro angolo la striscia diventa troppo corta o troppo lunga."
+      },
+      "symbols": {
+        "ab": "i due lati dell’angolo",
+        "c": "il lato opposto all’angolo",
+        "gamma": "angolo tra a e b",
+        "k": "area della figura su un lato di lunghezza 1",
+        "pq": "larghezza delle strisce in cui si trasformano i quadrati su a e b",
+        "dV": "acqua che passa da un’apertura in un passo",
+        "S": "area dell’apertura, 4 (scelta)",
+        "g": "accelerazione di gravità, 981",
+        "h": "dislivello tra le due superfici; se la più bassa sta sotto l’apertura, l’altezza sopra di essa",
+        "dt": "durata di un passo, 0,01"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pythagoras": {
+          "triple": {
+            "title": "Tre numeri interi: 20, 21 e 29",
+            "setting": "a = 20 cm, b = 21 cm, 90°, quadrati, ruota ribaltata.",
+            "reads": "Il lato c.",
+            "why": "Verifica il teorema su un triangolo con tre lati interi: 400 e 441 fanno 841, cioè 29 per 29."
+          },
+          "tablet": {
+            "title": "La diagonale della tavoletta d’argilla: 42,426",
+            "setting": "a = b = 30 cm, 90°, quadrati, ruota ribaltata.",
+            "reads": "Il lato c, la diagonale di un quadrato di lato 30.",
+            "why": "Verifica con un numero che qualcuno scrisse più di 3500 anni fa: 42, 25 sessantesimi e 35 parti su 3600."
+          },
+          "acute": {
+            "title": "Senza angolo retto, 60°: 36,06 cm",
+            "setting": "a = 30 cm, b = 40 cm, 60°, quadrati, ruota ribaltata.",
+            "reads": "Il lato c.",
+            "why": "Verifica il teorema del coseno. Il coseno di 60° è 1/2, quindi c² = 900 + 1600 − 1200 = 1300."
+          },
+          "triangles": {
+            "title": "Triangoli equilateri invece di quadrati: 1082,5 cm²",
+            "setting": "a = 30 cm, b = 40 cm, 90°, triangoli equilateri, ruota ribaltata.",
+            "reads": "Le aree su a e b insieme.",
+            "why": "Verifica se il teorema vale anche per altre forme: i due triangoli piccoli insieme devono essere grandi quanto quello su 50 cm."
+          },
+          "poured": {
+            "title": "Travasato davvero: 7,5 L",
+            "setting": "a = 30 cm, b = 40 cm, 90°, quadrati, ruota ribaltata, finché l’acqua è ferma.",
+            "reads": "L’acqua nella scatola su c.",
+            "why": "Verifica che nel travaso non si perda acqua e che entri tutta nella terza scatola.",
+            "step": "Il teorema dice che il quadrato su c è grande quanto gli altri due insieme. 50 cm per 50 cm per 3 cm di profondità sono 7500 cm³, cioè 7,5 L."
+          },
+          "strips": {
+            "title": "Strisce di uguale altezza: 1,2 L di troppo",
+            "setting": "a = 30 cm, b = 40 cm, 90°, strisce alte 20 cm, ruota ribaltata, finché l’acqua è ferma.",
+            "reads": "L’acqua che resta nelle scatole su a e b.",
+            "why": "Verifica il caso in cui il conto non deve tornare: le strisce non hanno la stessa forma.",
+            "step": "Il teorema vale solo per figure della stessa forma. Con strisce di uguale altezza contano solo le lunghezze: 30 + 40 − 50 = 20 cm di troppo, per 20 cm di altezza, per 3 cm di profondità sono 1200 cm³, cioè 1,2 L."
+          }
+        }
+      },
+      "symbols": {
+        "pythagoras_a": "lato a",
+        "pythagoras_b": "lato b",
+        "pythagoras_c": "lato c",
+        "pythagoras_gamma": "angolo tra a e b",
+        "pythagoras_A": "area del triangolo equilatero su c",
+        "pythagoras_V": "volume dell’acqua",
+        "pythagoras_d": "profondità delle scatole, 3",
+        "pythagoras_s": "altezza delle strisce, 20"
+      }
+    }
+  }
+}

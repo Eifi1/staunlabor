@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "slipstream": {
+      "at": {
+        "line": "Csapatidőfutamon a versenykerékpárok sorban haladnak, az első kerék csak mintegy 15 cm-rel az előző hátsó kereke mögött. Az elöl haladónak félre kell tolnia a levegőt. A többiek olyan levegőben haladnak, amely már valamennyire velük mozog.",
+        "watch": "Egy idő után az első kiáll, hátramarad, és a sor végére csatlakozik. Így mindenki sorra kerül elöl, és utána pihenhet."
+      },
+      "view_line": "Sorban haladó kerékpárosok oldalról, minden hely fölött egy oszlop a légellenállásával",
+      "view_gap": "Az első, a második és az utolsó hely légellenállása a távolság függvényében",
+      "view_group": "Az elöl váltakozó csoport sebessége a kerékpárosok számának függvényében",
+      "scene": {
+        "drag": "Légellenállás; szaggatott: aki egyedül halad, 100 %"
+      },
+      "chart": {
+        "place": "{{n}}. hely",
+        "gap_axes": "Légellenállás a kerekek távolsága szerint",
+        "group_axes": "Sebesség (km/h) a kerékpárosok száma szerint",
+        "caption": "Aki egyedül halad, annak 100 %. A pontok áramlási számításból származnak, a köztük húzott vonalak ennek az oldalnak a sajátjai. A függőleges vonal a beállított távolság; az alsó tengely tömörített, 5 cm-től 5 m-ig."
+      },
+      "play": {
+        "title": "Sorban haladva",
+        "hint": "Hasonlítsa össze az oszlopokat: kinek a legkönnyebb? Aztán növelje a távolságot, vagy vegyen hozzá több kerékpárost.",
+        "caption": "A sor balra halad. A távolságok és a kerékpárok azonos léptékűek. Az oszlopok a helyekhez tartoznak, nem a kerékpárosokhoz: a más színű kerékpáros minden helyen egyszer megfordul. Az árnyalt terület csak jelzi a szélárnyékot. A váltás itt sokkal gyorsabb, mint versenyen, a talaj pedig tízszer lassabban halad el.",
+        "starts": {
+          "pair": "Ketten",
+          "four": "Négyen",
+          "nine": "Kilencen",
+          "wide": "5 m távolság"
+        },
+        "riders": "Kerékpárosok",
+        "riders_hint": "Ennyien haladnak egy sorban",
+        "gap_m": "A kerekek távolsága",
+        "gap_m_hint": "A hátsó keréktől a következő első kerékig. 15 cm versenyen előfordul; ennél közelebb a kutatók szerint veszélyes",
+        "speed_km_h": "Sebesség",
+        "speed_km_h_hint": "A légellenállás arányai itt nem változnak; a gumiké igen",
+        "alone_w": "Teljesítmény egyedül",
+        "first_w": "Teljesítmény az 1. helyen",
+        "second_w": "Teljesítmény a 2. helyen",
+        "last_w": "Teljesítmény az utolsó helyen",
+        "easiest": "A legkisebb ellenállású hely",
+        "air_pct": "2. hely: mintha a levegő csak ennyivel jönne",
+        "turns": "Ha mindenki váltakozva megy elöl",
+        "mean_pct": "Átlagos légellenállás",
+        "mean_w": "Átlagos teljesítmény",
+        "group_km_h": "Tempó az «egyedül» teljesítményével",
+        "status": {
+          "pair": "A 2. hely az egyedül szükséges teljesítmény {{second}} %-át takarítja meg.",
+          "line": "A 2. hely az egyedül szükséges teljesítmény {{second}} %-át takarítja meg, a(z) {{place}}. hely {{last}} %-át.",
+          "turns": "Ha mindenki egyforma ideig megy elöl, az egyedül {{alone}} km/h-hoz elegendő teljesítménnyel {{group}} km/h-val haladnak."
+        }
+      },
+      "sweet": {
+        "answer": "A légellenállásnak jó harmadát, a teljesítménynek valamivel kisebb részét. 15 cm távolságnál négy kerékpáros közül a másodiknak a számítás szerint az egyedül érzett légellenállás 62 %-a marad. 40 km/h-nál 247 W helyett 170 W kell neki, 31 %-kal kevesebb. A negyediknek 139 W is elég, 44 %-kal kevesebb. A gumik szélárnyékban sem gördülnek könnyebben; ezért teljesítményből kevesebbet takarít meg az ember, mint légellenállásból.",
+        "behind": "A kerékpár mögött a levegő valamennyire vele mozog. A másodiknak akkora a légellenállása, mintha a levegő csak a haladási sebesség 79 %-ával jönne szembe. Ez a védelem messzire elér: 5 m távolságnál is csak 71 % marad a másodiknak. Még az első is nyer valamit, 2,4 %-ot: a háta mögött különben kisebb nyomás húzza vissza, és ezt a következő részben kitölti.",
+        "turns": "Az első hely tehát a legdrágább, ezért váltják egymást. Aki minden helyen egyforma ideig halad, annak négyesben átlagosan a légellenállás 64 %-a jut. Azzal a 247 W-tal, amely egyedül 40 km/h-ra elég, a négyes a modellben 45,9 km/h-val halad.",
+        "caption": "Ilyen gyorsan halad egy csoport, ha mindenki átlagosan annyi teljesítményt ad le, mint egy magányos kerékpáros 40 km/h-nál. Távolság 15 cm.",
+        "speed": "Kilencen a légellenállás majdnem feleződik, 51 %-ra. A csoport ettől nem lesz kétszer olyan gyors: 49,2 km/h-val halad, 23 %-kal gyorsabban. A levegő elleni teljesítmény ugyanis a sebesség köbével nő."
+      },
+      "model": {
+        "intro": "A levegő elölről nyomja a kerékpárost, hátulról szívja. Szélárnyékban mindkettő gyengébb: a levegő lassabban érkezik, és mögötte kevesebb nyomás hiányzik. Hogy mennyi marad, azt az s arány mondja meg; egyedül az értéke 1.",
+        "drag": "A légellenállás a sebesség négyzetével nő. A szélárnyék rögzített aránnyal csökkenti; hogy ez minden sebességnél ugyanaz, azt az oldal feltételezi.",
+        "front": "Nem mindig az utolsónak a legkisebb az s értéke. Öt kerékpárosig a kiszámított távolságoknál így van, mert a védett tér nagyjából az ötödikig szélesedik és magasodik. Hosszabb sorokban többnyire az utolsó előttinek vagy az azt megelőzőnek a legkönnyebb: az utolsó mögött nincs, aki a kisebb nyomást kitöltse.",
+        "power": "A teljesítmény erő szorozva sebességgel. A légellenálláshoz a gumik gördülési ellenállása járul. Ez a súlytól függ, és szélárnyékban sem változik.",
+        "power_numbers": "Egyedül 40 km/h-nál a modellben 247 W-ból 44 W megy a gumikra, 18 %. 20 km/h-nál ez 46 %. Ezért a szélárnyék főleg nagy sebességnél éri meg: négy közül a második 20 km/h-nál a teljesítmény 21 %-át, 60 km/h-nál 35 %-át takarítja meg.",
+        "measured": "Megfelel ez a valódi kerékpárosoknak? A másodiknál nagyjából, hátrébb kevésbé. Országúton 40 km/h-nál egy másik mögött 27 %-kal kevesebb oxigénre volt szükségük (± 7 %); a modellben 29 %-kal kevesebb teljesítményre, ami nem egészen ugyanaz. Kettő vagy négy másik mögött azonban nem takarítottak meg többet, a modellben viszont igen. Egy nyolcfős csoport végén viszont 39 % volt a megtakarítás (± 6 %), a modellben egy nyolcfős sor végén 48 %. Pályán, 60 km/h-nál a második az első teljesítményének 70,8 %-át adta le, a modellben ez 67 %; a negyedik 64,0 %-át, a modellben 52 %. Az oldal tehát inkább azt mutatja, mi lehetséges nyugodtan, pontos sorban haladva.",
+        "peloton": "Még többet takarít meg egy sűrű mezőny, ahol sokan egymás mellett, eltolva haladnak: 121 kerékpárosra ugyanaz a kutatócsoport átlagosan egy magányos kerékpáros légellenállásának 21–22 %-át számította ki.",
+        "to_vformation": "A ludak nem egymás mögött, hanem ferdén eltolva repülnek, és másképp takarékoskodnak:",
+        "to_pedal": "Meddig milyen teljesítményt adnak le a lábak:"
+      },
+      "computed": {
+        "table": "A légellenállást nem ez az oldal számítja ki. 2018-ban Blocken, Toparlar, van Druenen és Andrianne kiszámította a két–kilenc kerékpáros körüli áramlást, öt távolságra 5 cm és 5 m között, 54 km/h-nál. Köztük az oldal egyeneseket húz a távolság logaritmusa szerint. A szélcsatornában egy magányos kerékpáros modelljének ellenállása teljes méretre átszámítva 33,43 N volt, a számított érték 33,60 N. Négynél a számítás jobban eltért: a második a szélcsatornában a diagramról leolvasva kb. 19 N-t kapott a számított 21 N helyett.",
+        "group": "Aki minden helyen egyforma ideig halad, arra átlagosan az összes arány átlaga jut. Azt a sebességet keressük, amelynél ez az átlagos teljesítmény akkora, mint egy magányos kerékpárosé a beállított sebességnél.",
+        "solved": "Az oldal felezéssel találja meg: a túl lassú és a túl gyors közötti középső értéket próbálja ki, hatvanszor egymás után.",
+        "left_out": "Kimaradt: az oldalszél (ilyenkor eltolva haladnak); az emelkedők; a lánc vesztesége; a különböző termetű kerékpárosok; a hátramaradás a sor mellett; és hogy senki sem tartja pontosan a távolságot. A kutatók számításában sem mozogtak a lábak. Feltételezés a kerékpár 8 kg-ja és a gördülési ellenállás; a kerékpáros 72 kg, mint akit a modellhez lemértek."
+      },
+      "symbols": {
+        "v": "a kerékpárosok sebessége",
+        "n": "a kerékpárosok száma",
+        "mean": "az összes hely átlagos aránya",
+        "P0": "teljesítmény egyedül haladva",
+        "R": "a gumik gördülési ellenállása",
+        "F": "légellenállás",
+        "s": "a légellenállás szélárnyékban megmaradó aránya",
+        "k": "egy magányos kerékpáros légellenállása osztva a sebesség négyzetével",
+        "rho": "a levegő sűrűsége, 15 °C-on 1,225",
+        "cwA": "a kerékpáros és a kerékpár ellenállási felülete, 0,2426",
+        "P": "teljesítmény a kerekeken",
+        "Cr": "gördülési ellenállási tényező, 0,005",
+        "m": "a kerékpáros és a kerékpár tömege, 80",
+        "g": "nehézségi gyorsulás",
+        "sn": "az utolsó hely aránya"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "slipstream_v": "a kerékpárosok sebessége",
+        "slipstream_n": "a kerékpárosok száma",
+        "slipstream_mean": "az összes hely átlagos aránya",
+        "slipstream_P0": "teljesítmény egyedül haladva",
+        "slipstream_R": "a gumik gördülési ellenállása",
+        "slipstream_si": "a légellenállás aránya az i. helyen",
+        "slipstream_e": "a második hely teljesítménymegtakarítása",
+        "slipstream_q": "a második teljesítménye az elsőéhez képest",
+        "slipstream_t": "a csoport átlagos teljesítménye az egyedülihez képest",
+        "slipstream_P1": "teljesítmény az 1. helyen",
+        "slipstream_P2": "teljesítmény a 2. helyen",
+        "slipstream_Pi": "teljesítmény az i. helyen",
+        "slipstream_a": "átlagos légellenállás osztva a sebesség négyzetével"
+      },
+      "cases": {
+        "slipstream": {
+          "nine": {
+            "title": "Kilencen sorban: átlagosan 51 %",
+            "setting": "9 kerékpáros, 15 cm távolság.",
+            "reads": "Blocken és társai: a sor átlagos légellenállása kilenc kerékpárosnál kb. 51 %-ra csökken.",
+            "why": "Azt ellenőrzi, hogy az oldal helyesen vette át és átlagolta-e az egyes kerékpárosok értékeit."
+          },
+          "wide": {
+            "title": "5 m távolság: még 71 %",
+            "setting": "5 kerékpáros, 5 m távolság.",
+            "reads": "Blocken és társai: 5 m távolságnál öt kerékpáros átlaga csak 71 %.",
+            "why": "A távolság csúszkájának másik végét ellenőrzi."
+          },
+          "oxygen": {
+            "title": "Országúton mérve: 27 %-kal kevesebb oxigén",
+            "setting": "2 kerékpáros, 15 cm távolság, 40 km/h.",
+            "reads": "McCole és társai: egy kerékpáros mögött 40 km/h-nál az oxigénfelvétel 27 %-kal csökkent (± 7 %).",
+            "why": "A második megtakarítását embereken ellenőrzi. Teljesítményt vet össze oxigénnel, ezért annyi eltérés megengedett, amennyit a mérés szór."
+          },
+          "track": {
+            "title": "Pályán mérve: 70,8 % a másodiknak",
+            "setting": "4 kerékpáros, 15 cm távolság, 60 km/h.",
+            "reads": "Broker, Kyle és Burke: elöl 607 W, a 2. helyen 430 W, azaz 70,8 %.",
+            "why": "A 2. hely teljesítményét egy üldözőcsapattal veti össze. Az összefoglaló nem közli, milyen közel haladtak, ezért 8 % megengedett."
+          },
+          "team": {
+            "title": "Négyen: a teljesítmény kb. 75 %-a",
+            "setting": "4 kerékpáros, 15 cm távolság, 60 km/h.",
+            "reads": "Broker, Kyle és Burke: egy csapattagnak ugyanolyan sebességnél a magányos kerékpáros energiájának kb. 75 %-a kell.",
+            "why": "A váltást ellenőrzi. A modell 67 %-ot ad, mert a harmadiknak és a negyediknek többet enged el, mint amennyit a pályán mértek; 12 % megengedett."
+          },
+          "speed": {
+            "title": "Négyen a 40 km/h teljesítményével: 45,9 km/h",
+            "setting": "4 kerékpáros, 15 cm távolság, 40 km/h.",
+            "reads": "Blocken és társai: egyedül 33,43 N a szélcsatornában; a négy kerékpáros arányai a 10. ábrájukon állnak.",
+            "why": "Azt ellenőrzi, hogy a felezés a helyes sebességet találja-e meg.",
+            "step": "A négy arány, 97,6, 61,8, 50,2 és 46,6 %, átlaga 64,05 %. Így az a·v³ + R·v = P₀ négyzetes tag nélküli harmadfokú egyenlet. A Cardano-képlet pontosan megoldja, próbálgatás nélkül; 3,6-tal szorozva km/h lesz belőle."
+          }
+        }
+      }
+    }
+  }
+}

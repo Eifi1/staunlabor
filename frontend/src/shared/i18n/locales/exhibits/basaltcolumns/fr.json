@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "basaltcolumns": {
+      "at": {
+        "task": "À la Chaussée des Géants, en Irlande du Nord, quelque 40 000 colonnes de basalte se dressent serrées les unes contre les autres, la plupart avec six coins. Personne ne les a taillées : la lave a refroidi, s’est contractée et s’est fendue. Pourtant, sur un lac de lave récent, les fissures se rencontrent surtout à angle droit, comme dans la boue séchée. D’où viennent alors les six coins ?",
+        "page": "Ici, vous regardez les fissures d’en haut. Elles partent du pied de la coulée et montent pas à pas dans la roche chaude. L’image montre la coupe là où se trouvent leurs pointes ; le nombre dans chaque morceau compte ses coins. Au-dessous se dresse une seule colonne, sortie du lot."
+      },
+      "view_ground": "Les fissures vues d’en haut : 48 morceaux, chacun avec son nombre de coins, ceux à six coins en couleur",
+      "view_column": "Une seule colonne, du sol aux pointes des fissures, avec une échelle de hauteur à côté",
+      "view_chart": "Diagramme : les coins d’un morceau en moyenne, du sol jusqu’en haut, et en tirets les voisins en moyenne",
+      "corners": "{{corners}} coins",
+      "play": {
+        "title": "Laisser pousser les fissures",
+        "hint": "Laissez monter les fissures, ou déplacez le curseur des pas. Touchez un morceau pour sortir sa colonne.",
+        "again": "Nouveau sol",
+        "next_column": "Autre colonne",
+        "material": "Ce qui se fend",
+        "materials": {
+          "lava": "Lave de basalte",
+          "starch": "Pâte d’amidon"
+        },
+        "striae": "Pas des fissures",
+        "striae_hint": "Les fissures avancent par à-coups. Dans le basalte, chaque pas laisse une bande sur les colonnes.",
+        "width": "Largeur des colonnes",
+        "width_hint": "Le diamètre d’un cercle de même aire. En réalité, c’est le rythme du refroidissement qui fixe la largeur ; ici, vous choisissez la largeur, et le rythme en découle.",
+        "caption_ground": "En couleur : les morceaux à six coins. Entourée : la colonne de l’image suivante. Un angle de moins de 150° compte comme un coin. Ce qui dépasse d’un côté rentre par le côté opposé.",
+        "caption_column": "La colonne entourée, le sol en bas, les pointes des fissures en haut. La hauteur est réduite à un cinquième environ ; il y a cinq pas entre deux lignes fines.",
+        "caption_starch": "Pour l’amidon, l’image est à l’envers : la pâte sèche par le haut et les fissures poussent vers le bas.",
+        "caption_chart": "Dès la première image, un morceau a en moyenne six voisins. Les coins les rattrapent en montant.",
+        "status": {
+          "ground": "Au sol, toutes les fissures se rencontrent à angle droit : chacun des {{pieces}} morceaux a quatre coins.",
+          "lava": "À {{height}} m au-dessus du sol, un morceau a en moyenne {{corners}} coins. Exactement six : c’est le cas de {{six}} morceaux sur {{pieces}}.",
+          "starch": "À {{height}} mm de profondeur dans la pâte, un morceau a en moyenne {{corners}} coins. Exactement six : c’est le cas de {{six}} morceaux sur {{pieces}}."
+        },
+        "tiles": {
+          "y_share": "Angles entre 105° et 135°",
+          "stria": "Hauteur d’un pas",
+          "speed": "Avance des fissures en un jour",
+          "days": "Durée jusqu’ici",
+          "hours": "Durée jusqu’ici"
+        }
+      },
+      "chart": {
+        "axis_y": "Nombre moyen",
+        "neighbours": "Voisins",
+        "corners": "Coins",
+        "axis_x": "Hauteur, en largeurs de colonne"
+      },
+      "model": {
+        "tension": "Le basalte qui refroidit veut se contracter, mais la roche voisine le retient. Il se tend donc jusqu’à se fendre. Une fissure relâche la tension surtout en travers, bien moins dans sa longueur.",
+        "tee": "C’est pourquoi une fissure plus tardive s’incurve pour rencontrer une fissure antérieure à angle droit, et s’y arrête. La jonction ressemble à un T. Le sol du modèle est brisé ainsi : six fissures le traversent entièrement, toutes les autres s’arrêtent sur une fissure.",
+        "euler": "À chaque jonction se rencontrent trois tronçons de fissure, et chaque tronçon sépare deux voisins. La formule d’Euler en tire six voisins en moyenne, que les fissures soient à angle droit ou non. Le zéro vaut pour un sol sans bord ; avec beaucoup de morceaux, un bord ne change guère la moyenne.",
+        "corners": "À chaque morceau reviennent deux jonctions. À un T, seuls deux des trois morceaux ont un coin, le bord du troisième passe tout droit : 2 · 2 = 4 coins. À une étoile à trois angles semblables, tous les trois en ont un : 2 · 3 = 6.",
+        "climb": "Chaque pas des fissures suit le précédent, mais pas exactement. La fissure qui arrive la première à une jonction change sans cesse. À la longue, aucune des trois ne l’emporte, et la jonction se déplace jusqu’à ce que les angles soient égaux, 120° chacun. C’est l’explication du physicien Lucas Goehring. Il a mesuré ce déplacement sur des fissures dans de l’argile qu’il mouillait et séchait encore et encore.",
+        "width": "La largeur des colonnes dépend du rythme. Si le froid pénètre lentement dans la lave, la couche sous tension est épaisse et les fissures sont éloignées. S’il pénètre vite, les colonnes sont étroites.",
+        "speed": "Le rythme multiplié par le rayon de la colonne et divisé par la diffusivité thermique donne à peu près le même nombre pour des colonnes étroites ou larges : 0,3 ± 0,1 pour des colonnes de basalte près du fleuve Columbia. Pour des colonnes larges de 50 cm, cela fait 6,7 cm par jour.",
+        "kilauea": "Le lac de lave Kilauea Iki, à Hawaï, montre combien la règle est grossière : le front y a avancé de 0,6 cm par jour, et les colonnes de la région ont de 1 à 2 m de rayon. Pour elles, le calcul donne de 1,7 à 0,8 cm par jour.",
+        "starch": "L’amidon de maïs mouillé se fend en séchant en colonnes semblables, sauf qu’ici c’est la sécheresse qui avance et non le froid. Dans une expérience, les colonnes avaient environ 2 mm de large et les fissures avançaient de 1,6 cm par jour. Avec le nombre 0,2, tiré de la même expérience et sûr à un facteur deux près seulement, le calcul donne 1,8 cm.",
+        "link_voronoi": "Un autre réseau aux frontières droites, bâti autour de points, se trouve dans"
+      },
+      "computed": {
+        "start": "Le sol est un carré sans bord. Six fissures le traversent, 24 se dressent entre elles, et 24 autres partagent chaque fois le plus grand morceau ; où exactement, le hasard en décide. Puis chaque jonction est déplacée 130 fois.",
+        "drift": "Chaque jonction va là où ses trois fissures pointent ensemble. Avec trois angles égaux, les trois directions s’annulent. Le second terme freine : il s’oppose à ce que les grands morceaux grandissent et que les petits rétrécissent.",
+        "height": "Un pas fait 0,14 longueur de côté, comme on l’a mesuré sur des colonnes près du fleuve Columbia. Après 130 pas, les fissures sont à une hauteur d’environ dix largeurs de colonne : 5,0 m pour des colonnes larges de 50 cm, et cela après 74 jours.",
+        "ours": "La loi du déplacement est la nôtre ; les sources décrivent la direction et la cause, sans formule. Son rythme est choisi pour que le réseau soit en ordre après cinq à dix largeurs de colonne, comme dans la lave et l’amidon, et le frein pour que les aires du haut varient à peu près autant qu’à la Chaussée des Géants : environ 31 % en moyenne sur de nombreux sols, contre 32 %.",
+        "left_out": "Sont laissés de côté la tension elle-même, les fissures qui s’arrêtent, les colonnes qui fusionnent ou naissent, et les jonctions qui échangent leurs places. Près du sol, la lave refroidit plus vite et les pas sont plus bas ; dans le modèle, rythme et pas sont partout les mêmes. Dans la vraie lave, les morceaux sont d’abord de tailles très différentes puis s’égalisent ; ici, ils sont déjà semblables au sol."
+      },
+      "sweet": {
+        "answer": "La lave ne vise pas l’hexagone. Dès les premières fissures, à angle droit, un morceau a en moyenne six voisins, autant qu’une brique dans un mur. Seulement, cela ne se voit pas : là où une fissure s’arrête sur le bord d’un morceau, ce bord continue tout droit.",
+        "count": "En poussant, chaque jonction prend trois angles semblables. Le bord droit y plie, et chaque voisin reçoit son propre côté. Il en faut peu : sur le sol par lequel la page commence, une jonction se déplace en moyenne de 0,16 largeur de colonne, et de 0,26 au plus. En haut, chaque morceau y a autant de coins que de voisins, et 26 des 48 morceaux en ont exactement six.",
+        "real": "Dans la nature non plus, il n’y a jamais que des hexagones. À la Chaussée des Géants, 70 % des angles se situent entre 105° et 135°, en haut du modèle environ 80 %, un peu plus ou un peu moins selon le sol : il est le plus souvent mieux ordonné que la pierre. Sur des colonnes d’environ 20 cm de large à Hawaï, le passage du T à l’étoile a pris environ 1 m, soit cinq largeurs.",
+        "link_honeycomb": "Pourquoi les abeilles bâtissent des hexagones, on le voit dans"
+      },
+      "symbols": {
+        "V": "nombre de jonctions",
+        "E": "nombre de tronçons de fissure entre les jonctions",
+        "F": "nombre de morceaux",
+        "n": "voisins d’un morceau en moyenne",
+        "e": "coins d’un morceau en moyenne",
+        "t": "part des jonctions qui sont un T",
+        "v": "vitesse des pointes des fissures",
+        "Pe": "nombre de Péclet, 0,3 dans la lave",
+        "kappa": "diffusivité thermique du basalte, 6,5 · 10⁻⁷",
+        "b": "largeur de la colonne",
+        "dx": "déplacement d’une jonction en un pas",
+        "u": "directions des trois fissures, chacune de longueur 1",
+        "Ai": "aire du morceau i à la jonction ; l’aire moyenne est 1",
+        "grad": "déplacement par lequel cette aire croît le plus vite",
+        "h": "hauteur des pointes des fissures au-dessus du sol",
+        "k": "nombre de pas",
+        "w": "côté de l’hexagone de même aire que la colonne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "basaltcolumns": {
+          "tees": {
+            "title": "Au sol : quatre coins",
+            "setting": "Le sol avant le premier pas.",
+            "reads": "Les coins des 48 morceaux, en moyenne.",
+            "why": "Vérifie que des fissures à angle droit donnent des morceaux à quatre coins, bien que chacun ait en moyenne six voisins.",
+            "step": "Selon la formule d’Euler, trois fissures à chaque jonction donnent deux jonctions par morceau. À un T, deux des trois morceaux ont un coin. Cela fait 2 · 2 = 4."
+          },
+          "neighbours": {
+            "title": "Dès le départ : six voisins",
+            "setting": "Le sol avant le premier pas.",
+            "reads": "Les voisins des 48 morceaux, en moyenne ; dans le diagramme, la ligne en tirets.",
+            "why": "Vérifie le réseau par la formule d’Euler : là où trois fissures se rencontrent toujours, un morceau a en moyenne exactement six voisins."
+          },
+          "causeway": {
+            "title": "En haut : des angles comme à la Chaussée des Géants",
+            "setting": "Lave de basalte, colonnes larges de 50 cm, après 130 pas.",
+            "reads": "Parmi tous les angles aux jonctions, la part entre 105° et 135°.",
+            "why": "Compare le modèle à la pierre. Il est plus ordonné : ce qui dérange les colonnes dans la nature lui manque."
+          },
+          "speed": {
+            "title": "Pour des colonnes larges de 50 cm : 6,7 cm par jour",
+            "setting": "Lave de basalte, colonnes larges de 50 cm.",
+            "reads": "Le rythme des fissures à partir de la largeur des colonnes.",
+            "why": "Vérifie le lien entre largeur et rythme.",
+            "step": "Pe = v·R/κ, résolu pour la vitesse : 0,3 · 6,5 · 10⁻⁷ m²/s divisé par 0,25 m font 7,8 · 10⁻⁷ m/s. Fois 86 400 s par jour, cela fait 6,7 cm."
+          },
+          "height": {
+            "title": "130 pas : environ 10 m de haut",
+            "setting": "Lave de basalte, colonnes larges de 1 m, après 130 pas.",
+            "reads": "La hauteur à partir du nombre de pas et du côté de l’hexagone.",
+            "why": "Vérifie la hauteur des pas : en moyenne, une bande sur la colonne fait 0,14 longueur de côté.",
+            "step": "Un hexagone de même aire qu’un cercle de 1 m de diamètre a un côté de 0,55 m. 0,14 de ce côté font 7,7 cm, et 130 fois autant font 10,0 m."
+          },
+          "starch": {
+            "title": "Dans l’amidon : 1,6 cm par jour mesurés",
+            "setting": "Pâte d’amidon, colonnes larges de 1,9 mm, après 130 pas.",
+            "reads": "Le rythme des fissures à partir de l’aire des colonnes.",
+            "why": "Compare le calcul à une expérience avec de l’amidon de maïs : 0,18 µm par seconde pour des colonnes de 2,9 mm². Le nombre de Péclet n’est sûr qu’à un facteur deux près."
+          }
+        }
+      },
+      "symbols": {
+        "basaltcolumns_e": "coins d’un morceau en moyenne",
+        "basaltcolumns_n": "voisins d’un morceau en moyenne",
+        "basaltcolumns_E": "nombre de tronçons de fissure entre les jonctions",
+        "basaltcolumns_F": "nombre de morceaux",
+        "basaltcolumns_y": "part des angles entre 105° et 135°",
+        "basaltcolumns_Ny": "nombre d’angles entre 105° et 135°",
+        "basaltcolumns_N": "nombre de tous les angles",
+        "basaltcolumns_v": "avance des fissures en un jour",
+        "basaltcolumns_Pe": "nombre de Péclet : 0,3 dans la lave, 0,2 dans l’amidon",
+        "basaltcolumns_kappa": "diffusivité thermique du basalte, 6,5 · 10⁻⁷",
+        "basaltcolumns_b": "largeur de la colonne",
+        "basaltcolumns_h": "hauteur après 130 pas",
+        "basaltcolumns_w": "côté de l’hexagone de même aire que la colonne",
+        "basaltcolumns_D": "rapidité avec laquelle l’eau se répartit dans l’amidon qui sèche, 10⁻⁹",
+        "basaltcolumns_A": "aire d’une colonne, 2,9 · 10⁻⁶"
+      }
+    }
+  }
+}

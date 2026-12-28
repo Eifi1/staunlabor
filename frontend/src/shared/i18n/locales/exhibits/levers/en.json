@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "levers": {
+      "view_scene": "The tool from the side: two arms on one joint, the load between them, and as arrows the forces of the hand on the arms and of the arms on the load",
+      "view_chart": "The load’s force and distance as multiples of the hand’s, over the load’s place on the arm",
+      "at": {
+        "tools": "Three tools from kitchen and bathroom: scissors, a nutcracker, tweezers. Each is two arms on one joint. You squeeze the arms at one place, and at another they pinch something.",
+        "points": "Three points count on each arm: the pivot in the joint, the hand’s place and the load’s place. The load here is whatever gets pinched. Move hand and load and see what becomes of force and distance."
+      },
+      "play": {
+        "title": "Choose a tool, move the load, squeeze",
+        "hint": "On the nutcracker, slide the load away from the joint until it is past the hand. Or swap the two with one press.",
+        "caption": "To scale; the scissors are drawn smaller than the other two. Faint: the open tool. The arrows show how hard the hand presses on each arm and each arm on the load; their lengths are in the ratio of the forces. The load is only hinted at.",
+        "swap": "Swap hand and load",
+        "tool": "Tool",
+        "tools": {
+          "scissors": "Scissors",
+          "nutcracker": "Nutcracker",
+          "tweezers": "Tweezers"
+        },
+        "squeezed": "Squeezed",
+        "squeezed_hint": "How much of the hand’s distance is done. At 100 % the tool is closed.",
+        "load_cm": "Joint to load",
+        "load_cm_hint": "How far from the pivot the pinched thing lies.",
+        "hand_cm": "Joint to hand",
+        "hand_cm_hint": "How far from the pivot the hand presses.",
+        "hand_n": "Force of the hand",
+        "hand_n_hint": "On each of the two arms. The model keeps it the same all the way.",
+        "way_mm": "Distance of the hand",
+        "way_mm_hint": "How far the hand moves each of the two arms, from the open tool to the closed one.",
+        "gain": "Load’s force over hand’s force",
+        "load_n": "Force on the load",
+        "load_mm": "Distance of the load",
+        "work": "Work per arm",
+        "joint": "Force in the joint",
+        "status": {
+          "none": "Hand and load are at the same place: neither of them is in the middle.",
+          "first": "First kind: the pivot is in the middle.",
+          "second": "Second kind: the load is in the middle.",
+          "third": "Third kind: the hand is in the middle.",
+          "more": "More force, less distance: {{load}} N instead of {{hand}} N, but only {{way}} mm instead of {{hand_way}} mm.",
+          "less": "Less force, more distance: only {{load}} N instead of {{hand}} N, but {{way}} mm instead of {{hand_way}} mm.",
+          "same": "Force and distance are practically the same at both places.",
+          "cracks": "A hard walnut would break: {{nut}} N are enough for it.",
+          "holds": "A hard walnut would hold: for that the hand would have to press with {{need}} N."
+        }
+      },
+      "scene": {
+        "hand": "Hand:",
+        "load": "Load:",
+        "pivot": "Pivot"
+      },
+      "chart": {
+        "times": "times as much as at the hand",
+        "place": "joint to load in cm",
+        "second": "second kind",
+        "third": "third kind",
+        "force": "force on the load",
+        "way": "distance of the load",
+        "caption": "A tool with its joint at the end, the hand 8 cm from it (dashed upright line). To the left of it, it is a nutcracker, to the right a pair of tweezers."
+      },
+      "sweet": {
+        "answer": "In a nutcracker the nut sits close to the joint and the hand far out. In this page’s nutcracker the hand is four times as far from the joint as the nut, so in this model it turns 70 N into 280 N. In tweezers it is the other way round: the fingers press close to the joint, the tips are far out, and 70 N become 28 N. To crack the same hard walnut the hand would need 68.5 N on the nutcracker and 685 N on the tweezers, ten times as much.",
+        "order": "And yet it is almost the same tool: two arms, the joint at the end. Only the order matters. Slide the load away from the joint and past the hand, and the nutcracker becomes tweezers. The two curves cross exactly where the hand presses.",
+        "why": "That does not make the tweezers worse. What they lose in force they get as distance: each tip moves 20 mm when the fingers press each arm by 8 mm. So they reach wide and press gently, and a hair or a splinter needs no more. In the nutcracker, by contrast, each arm moves only 2 mm at the nut."
+      },
+      "model": {
+        "intro": "A lever is a rigid arm that turns about a fixed point. Scissors, nutcracker and tweezers are each two such arms, mirror images on one joint. It is enough to work out one of them: the load is pressed from both sides with the same force.",
+        "force": "Force times distance from the pivot, the torque, is the same at both places. Whoever presses further out needs less force.",
+        "force_numbers": "On this page’s nutcracker the hand is 14 cm from the joint, the nut 3.5 cm: four times the force. On the tweezers it is 4 cm and 10 cm: 0.4 times. On the scissors 8 cm and 4 cm: twice. Further along the blade it gets less, and at 8 cm the gain is gone.",
+        "way": "Both places turn through the same angle, so the further out they are, the further they move. Force times that distance, the work, is therefore the same at both: a lever gives nothing away.",
+        "way_numbers": "If the hand presses with 70 N over 8 mm, that is 0.56 J per arm. The nutcracker makes 280 N over 2 mm of it, the tweezers 28 N over 20 mm, the scissors 140 N over 4 mm.",
+        "first": "First kind: the pivot lies between hand and load, as in scissors, pliers and a seesaw. Here both are possible, more force or more distance, depending on which side is longer.",
+        "second": "Second kind: the load lies between pivot and hand, as in a nutcracker and a bottle opener. The hand is always further out, so one always gains force.",
+        "to_wheelbarrow": "Second kind too, with the wheel as its pivot:",
+        "third": "Third kind: the hand lies between pivot and load, as in tweezers and tongs. One always gains distance and loses force. The lower jaw belongs here too, and so does the forearm.",
+        "to_forearm": "A lever of the third kind made of bone and muscle:",
+        "joint": "The joint has to hold as well. In the middle it bears both forces together, 210 N in the scissors. At the end it bears their difference: 210 N again in the nutcracker, 42 N in the tweezers.",
+        "left_out": "Left out: friction in the joint, arms that bend, the spring that opens a pair of tweezers, and forces that press on the arm at a slant. In the model the hand presses equally hard all the way; a real nut resists first and then breaks all at once. The 274 N come from a measurement on one hard-shelled sort, compressed freely. Other nuts need more or less, and it matters from which side one presses."
+      },
+      "computed": {
+        "system": "No time steps are needed. Everything follows from a single ratio: the hand’s distance from the joint over the load’s.",
+        "solved": "At the top the force on the load, in the middle its distance. At the bottom the force the hand would need for the hard walnut. The kind of lever follows from the order of the three points.",
+        "browser": "The browser works this out anew each time a slider moves."
+      },
+      "symbols": {
+        "F": "force of the hand on one arm",
+        "a": "distance of the hand from the joint",
+        "N": "force on the load, from each side",
+        "b": "distance of the load from the joint",
+        "sa": "distance the hand moves",
+        "sb": "distance the load moves",
+        "J1": "force in the joint where it is in the middle",
+        "J23": "force in the joint where it is at the end",
+        "FW": "force of the hand that breaks a hard walnut",
+        "W": "force at which a hard walnut broke, 273.96"
+      }
+    },
+    "checks": {
+      "cases": {
+        "levers": {
+          "nut": {
+            "title": "The nutcracker of a textbook problem: 138 pounds",
+            "setting": "Hand 5.75 inches (14.6 cm) from the joint, nut 0.75 inches (1.9 cm), force of the hand 18 pounds (80.1 N).",
+            "reads": "Solution to problem 18 of Den Hartog’s “Mechanics”: 18 pounds become 138 pounds, 7.67 times as much.",
+            "why": "Checks the force on the load against a solution published on the web. 138 pounds are 613.9 N. Allowed: 10⁻⁹."
+          },
+          "joint": {
+            "title": "What the joint holds: 120 pounds",
+            "setting": "The same nutcracker: 5.75 and 0.75 inches, 18 pounds.",
+            "reads": "The same solution, part b: the link at the end is pulled with 120 pounds.",
+            "why": "Checks the force in the joint against a solution published on the web. 120 pounds are 533.8 N. Allowed: 10⁻⁹."
+          },
+          "scissors": {
+            "title": "This page’s scissors: 140 N",
+            "setting": "Hand 8 cm on one side of the joint, load 4 cm on the other, 70 N.",
+            "reads": "OpenStax, College Physics 2e, 9.5: output force over input force is lever arm over lever arm, and this is true for levers in general.",
+            "why": "Checks a lever of the first kind against the textbook’s law. Allowed: 10⁻⁹."
+          },
+          "half": {
+            "title": "Half the gain, twice the force: 10 N",
+            "setting": "Hand 5 cm from the joint, load 10 cm, force of the hand 20 N.",
+            "reads": "A worksheet of Hofstra University: a mechanical advantage of 0.5 means that one needs twice the force.",
+            "why": "Checks a lever of the third kind: for 10 N at the load the hand must give 20 N. Allowed: 10⁻⁹."
+          },
+          "way": {
+            "title": "Twice the distance: 16 mm",
+            "setting": "The same lever, 5 and 10 cm; the hand moves 8 mm.",
+            "reads": "The same worksheet: the mechanical advantage is also the hand’s distance over the load’s.",
+            "why": "Checks the distance: with a mechanical advantage of 0.5 the load moves twice as far as the hand. Allowed: 10⁻⁹."
+          },
+          "walnut": {
+            "title": "The walnut in the tweezers: 684.9 N",
+            "setting": "This page’s tweezers: fingers 4 cm from the joint, tips 10 cm.",
+            "reads": "Kermani and others (2023): the shell of a hard walnut, loaded freely, broke at 273.96 N. OpenStax: the law of the lever.",
+            "why": "Checks the answer to the page’s question: how hard the hand would have to press on tweezers for a nut. Allowed: 10⁻⁹.",
+            "step": "The law of the lever solved for the hand’s force: the nut’s force times 10 cm over 4 cm, 273.96 N times 2.5."
+          }
+        }
+      },
+      "symbols": {
+        "levers_F": "force of the hand on one arm",
+        "levers_N": "force on the load",
+        "levers_a": "distance of the hand from the joint",
+        "levers_b": "distance of the load from the joint",
+        "levers_J": "force in the joint",
+        "levers_sa": "distance the hand moves",
+        "levers_sb": "distance the load moves",
+        "levers_FW": "force of the hand that breaks a hard walnut",
+        "levers_W": "force at which a hard walnut broke"
+      }
+    }
+  }
+}

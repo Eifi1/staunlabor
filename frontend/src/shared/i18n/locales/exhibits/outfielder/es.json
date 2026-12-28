@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "outfielder": {
+      "at": {
+        "ball": "Una pelota vuela alta hacia un corredor que está a 45 m. ¿Caerá delante de él, donde está o detrás? Durante el primer medio segundo los tres vuelos parecen casi iguales.",
+        "rule": "Haga lanzar la pelota y mire. El corredor no conoce ni la velocidad de la pelota ni el lugar donde cae. Solo atiende a una cosa: con qué rapidez sube la pelota ante sus ojos. Mantiene ese ritmo igual corriendo hacia delante o hacia atrás.",
+        "others": "Dé luego la misma pelota a los demás: a uno que mantiene fijo el ángulo de la mirada, a otro que calcula la trayectoria sin aire y a otro que se queda quieto."
+      },
+      "view_scene": "La pelota y el corredor vistos de lado",
+      "view_image": "A qué altura ve el corredor la pelota, según el tiempo",
+      "view_trick": "Lo que ven tres espectadores quietos",
+      "play": {
+        "title": "Lanzar y dejar correr",
+        "hint": "Primero el corredor solo mira, luego echa a correr. Cualquier cambio devuelve la pelota al lanzador.",
+        "throw": "Lanzar",
+        "caption": "De lado y a escala: a la izquierda el lanzador, a la derecha el corredor. Los puntos muestran la pelota cada cuarto de segundo; las líneas finas, la mirada del corredor cada medio segundo. La marca en el suelo es su lugar de salida; la cruz, donde la pelota llega a la altura de los ojos. Números en el suelo: metros desde el lanzador.",
+        "which": "Qué pelota",
+        "balls": {
+          "short": "Pelota corta",
+          "right": "Justo hacia él",
+          "over": "Pelota larga"
+        },
+        "act": "Por qué se guía el corredor",
+        "runners": {
+          "rule": "Que suba con regularidad",
+          "angle": "Mantener el ángulo",
+          "parabola": "Calcular sin aire",
+          "stand": "Quedarse quieto"
+        },
+        "speed_m_s": "Velocidad de la pelota",
+        "speed_m_s_hint": "al lanzarla",
+        "angle_deg": "Inclinación del lanzamiento",
+        "angle_deg_hint": "ángulo sobre el suelo",
+        "drag_per_m": "Frenado del aire",
+        "drag_per_m_hint": "0: sin aire; 0,007: una pelota de críquet",
+        "top_m_s": "El corredor alcanza como máximo",
+        "top_m_s_hint": "hacia delante y hacia atrás",
+        "wait_s": "Primero mira durante",
+        "wait_s_hint": "hasta que echa a correr",
+        "land": "La pelota baja a los",
+        "vacuum": "Sin aire serían",
+        "most": "Carrera más rápida",
+        "rate_start": "La imagen sube al echar a correr",
+        "rate_end": "La imagen sube poco antes del final",
+        "status": {
+          "ready": "La pelota sigue con el lanzador. El corredor está a 45 m.",
+          "look": "{{t}} s: el corredor solo mira.",
+          "forward": "{{t}} s: corre hacia delante a {{v}} m/s.",
+          "back": "{{t}} s: corre hacia atrás a {{v}} m/s.",
+          "still": "{{t}} s: está quieto.",
+          "caught_forward": "Atrapada a los {{t}} s. Aún corre hacia delante a {{v}} m/s.",
+          "caught_back": "Atrapada a los {{t}} s. Aún corre hacia atrás a {{v}} m/s.",
+          "caught_still": "Atrapada a los {{t}} s, sin moverse.",
+          "front": "No la atrapa: a los {{t}} s la pelota baja {{miss}} m delante de él.",
+          "behind": "No la atrapa: a los {{t}} s la pelota baja {{miss}} m detrás de él."
+        }
+      },
+      "image": {
+        "axis": "Imagen de la pelota, cm sobre el horizonte",
+        "seconds": "segundos",
+        "runner": "lo que ve el corredor",
+        "standing": "lo que vería quieto",
+        "caption": "Medida en un cristal imaginario a 1 m de los ojos. Una línea recta significa que la imagen sube con regularidad. Una línea que sale por arriba o se interrumpe: la pelota está encima de la cabeza o detrás."
+      },
+      "trick": {
+        "short": "baja delante de él",
+        "right": "llega a él",
+        "over": "baja detrás de él",
+        "caption": "Tres pelotas, a 22,3, 24,0 y 25,7 m/s, vistas por alguien que no se mueve. Si la imagen se frena y baja, debe ir hacia delante; si se acelera claramente, hacia atrás. Con aire se acelera un poco incluso con la pelota intermedia, que llega hasta él."
+      },
+      "model": {
+        "intro": "Imagine un cristal a 1 m de los ojos del corredor. En él, la imagen de la pelota sube desde el horizonte. Su altura depende de lo alta y lo lejos que esté la pelota.",
+        "image": "La altura de la imagen en el cristal, en metros: la altura de la pelota sobre los ojos dividida por su distancia a lo largo del suelo. Es la tangente del ángulo de la mirada.",
+        "chapman": "Seville Chapman mostró en 1968: si la pelota vuela sin aire, su imagen sube con regularidad justo donde va a caer. Altura y distancia llegan a cero en el mismo instante, al caer la pelota; al dividir una por otra queda un valor que crece con regularidad en el tiempo.",
+        "rule": "De ahí sale una regla para todos los demás lugares: corra de modo que la imagen no se acelere ni se frene.",
+        "why": "Por qué eso lleva a la pelota: la imagen queda entonces hasta el final en algún punto entre el horizonte y la vertical sobre la cabeza. Cuando la pelota baja a la altura de los ojos, la distancia también tiene que llegar a cero. Si la pelota cayera antes, la imagen estaría en el horizonte; si pasara por encima, subiría sin fin.",
+        "numbers": "La pelota corta de esta página vuela 3,0 s y baja a 40,1 m del lanzador, 4,9 m delante del lugar de salida. Cuando él echa a correr, la imagen sube 33 cm por segundo, y así sigue. En este modelo el corredor llega con precisión de un centímetro y todavía corre a 2,6 m/s. Nunca supo dónde caería la pelota.",
+        "air": "No necesita saber nada del aire. Quien medio segundo después del lanzamiento calcula la trayectoria sin aire toma la pelota corta por una que viene justo hacia él, apenas se mueve y falla por 4,9 m. Con la pelota intermedia corre 6,6 m de más hacia atrás. Ponga el frenado del aire en 0 y tendrá razón.",
+        "studies": "Peter McLeod y Zoltan Dienes filmaron a receptores expertos (estudio de 1996). Corrían de modo que la imagen subía casi con regularidad, y al atrapar la pelota solían estar aún en movimiento, en vez de esperar en el sitio. En 2009, un equipo en torno a Philip Fink hizo que en un mundo virtual las pelotas cambiaran de trayectoria en pleno vuelo: quienes las atraparon habían adaptado su carrera. Eso habla en contra de un cálculo previo a partir del lanzamiento."
+      },
+      "computed": {
+        "ball": "La pelota se calcula en pasos de 1/240 de segundo, con gravedad y aire. El aire frena con el cuadrado de la velocidad.",
+        "drag": "La aceleración de la pelota: la gravedad hacia abajo y el frenado del aire contra la dirección del vuelo. Para una pelota de críquet, k es 0,007 por metro.",
+        "wanted": "Así debe acelerar el corredor para que el ritmo de la imagen no cambie. Se obtiene derivando y/r dos veces respecto al tiempo e igualando a cero.",
+        "legs": "Sus piernas no dan más de 4 m/s², ni nunca más que la velocidad fijada. Ambas cosas las hemos elegido, no están medidas. Si no basta, mantiene después el ritmo de la imagen que ve en ese momento. Atrapada significa: la pelota baja como mucho a 1 m de sus ojos.",
+        "left_out": "Se ha dejado fuera el camino hacia un lado; aquí la pelota viene justo hacia el corredor. Cómo eligen las personas su camino en ese caso está menos claro. Además, el corredor del modelo ve sin error ni retraso; un ojo real solo distingue a grandes rasgos si algo se acelera. Faltan también el efecto, el viento y el último gesto de la mano."
+      },
+      "sweet": {
+        "answer": "No se sabe, ni hace falta. Se corre de modo que la pelota suba con regularidad ante los ojos. Quien lo mantiene y es bastante rápido encuentra la pelota justo cuando baja.",
+        "see": "Incluso a quien está quieto la imagen le delata la dirección: si se frena, la pelota baja delante de usted; si se acelera claramente, detrás. Con aire también se acelera un poco cuando la pelota viene justo hacia usted: con la pelota intermedia de esta página, de 38 a 46 cm por segundo.",
+        "angle": "A menudo se dice que la regla es mantener el ángulo de la mirada. Si se mantiene desde el principio, primero se corre en el sentido equivocado: con la pelota corta, en este modelo, 7,0 m hacia atrás, aunque baja delante. El ángulo debe poder crecer, pero cada vez más despacio.",
+        "rulerdrop": "Cuánto tarda la mano en responder al ojo puede medirlo aquí:",
+        "golfball": "Y por qué el aire frena tanto una pelota:"
+      },
+      "symbols": {
+        "alpha": "ángulo de la mirada a la pelota sobre el horizonte",
+        "y": "altura de la pelota sobre los ojos",
+        "r": "distancia de la pelota delante del corredor, a lo largo del suelo",
+        "t": "tiempo desde el lanzamiento",
+        "g": "aceleración de la gravedad, 9,81",
+        "vx": "velocidad de la pelota sobre el suelo",
+        "a": "aceleración de la pelota",
+        "k": "frenado del aire",
+        "v": "velocidad de la pelota (vector)",
+        "u": "aceleración del corredor, positiva al alejarse del lanzador",
+        "ax": "aceleración de la pelota a lo largo del suelo",
+        "ay": "aceleración de la pelota hacia arriba",
+        "vy": "velocidad de la pelota hacia arriba",
+        "rdot": "ritmo al que crece la distancia"
+      }
+    },
+    "checks": {
+      "cases": {
+        "outfielder": {
+          "front": {
+            "title": "La pelota corta: 40 m",
+            "setting": "22,3 m/s, 45°, aire como para una pelota de críquet.",
+            "reads": "McLeod y Dienes: esta pelota baja 5 m delante de un receptor situado a 45 m.",
+            "why": "Comprueba el vuelo y el frenado del aire. La fuente da metros enteros; se permite medio."
+          },
+          "behind": {
+            "title": "La pelota larga: 50 m",
+            "setting": "25,7 m/s, 45°, el mismo aire.",
+            "reads": "McLeod y Dienes: esta pelota baja 5 m detrás del receptor.",
+            "why": "Comprueba que el vuelo crece bien con la velocidad. Se permite medio metro."
+          },
+          "steep": {
+            "title": "La pelota empinada: 36 m",
+            "setting": "24 m/s, 64°, el mismo aire.",
+            "reads": "McLeod y Dienes: en el segundo experimento esta pelota voló 36 m.",
+            "why": "Compara con un vuelo real. El cálculo da 34,9 m, un 3 % menos; allí no consta cuánto frenó el aire precisamente a esa pelota. Permitido: 4 %."
+          },
+          "no_air": {
+            "title": "La misma sin aire: 46 m",
+            "setting": "24 m/s, 64°, sin aire.",
+            "reads": "McLeod y Dienes: en una parábola habrían sido unos 46 m.",
+            "why": "Comprueba el vuelo sin frenado. Se permite medio metro."
+          },
+          "even": {
+            "title": "La imagen sube con regularidad: 33 cm por segundo",
+            "setting": "21,0 m/s, 45°, sin aire; la pelota cae justo donde está el corredor, que no se mueve.",
+            "reads": "Chapman, según McLeod y Dienes: la imagen no se acelera ni se frena exactamente cuando el receptor está donde caerá la pelota.",
+            "why": "Comprueba, poco antes de atraparla, que la imagen sigue subiendo tan rápido como al principio. Permitido: 10⁻⁹.",
+            "step": "La pelota está en el aire un tiempo T. Su altura es g·t·(T − t)/2; su distancia al lugar de caída, v·cos α·(T − t). Al dividir se cancela T − t y queda g·t/(2·v·cos α)."
+          },
+          "meets": {
+            "title": "La regla lleva a la pelota: a 0 m",
+            "setting": "La pelota larga, el corredor según la regla.",
+            "reads": "McLeod y Dienes: quien corre así pasa por el lugar en el momento en que llega la pelota, por mucho que frene el aire.",
+            "why": "Comprueba a qué distancia de la pelota está el corredor cuando esta baja. Permitido: 1 cm."
+          }
+        }
+      },
+      "symbols": {
+        "outfielder_x": "lugar donde baja la pelota",
+        "outfielder_a": "aceleración de la pelota",
+        "outfielder_v": "velocidad de la pelota",
+        "outfielder_alpha": "inclinación del lanzamiento",
+        "outfielder_g": "aceleración de la gravedad",
+        "outfielder_k": "frenado del aire",
+        "outfielder_beta": "ángulo de la mirada a la pelota",
+        "outfielder_t": "tiempo"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "feedbackhowl": {
+      "at": {
+        "howl": "Qualcuno si avvicina all’altoparlante con il microfono. Nessuno parla, eppure in un attimo cresce un suono stridulo. Un passo indietro, ed è sparito.",
+        "you": "Qui vede il percorso del suono, molto rallentato. L’arco è il suono che va dall’altoparlante al microfono. Attraverso il cavo e l’amplificatore torna poi senza ritardo. Le barre sotto sono i suoni che si adattano a questo percorso. Cambi la distanza, l’amplificazione e la direzione."
+      },
+      "view_howl": "A sinistra l’altoparlante, a destra il microfono, in mezzo il suono e in basso l’amplificatore; sotto, delle barre: quanto è forte ora ogni suono adatto",
+      "view_loop": "Ciò che ogni suono guadagna o perde in un giro, secondo la sua frequenza; punti ai suoni che si adattano al percorso",
+      "scene": {
+        "bars": "Quanto sono forti ora i suoni adatti",
+        "turn": "dopo {{turns}} giri, {{time}} ms"
+      },
+      "chart": {
+        "loop": "Guadagno in un giro",
+        "grows": "diventa più forte",
+        "fades": "si affievolisce"
+      },
+      "play": {
+        "title": "Lo faccia fischiare",
+        "hint": "Che cosa ne pensa: aiuta di più un passo indietro o girare il microfono?",
+        "pictures": {
+          "near": "Troppo vicino",
+          "step_back": "Un passo indietro",
+          "turned": "Girare il microfono",
+          "edge": "In bilico"
+        },
+        "caption": "Un arco è un giro del suono. La distanza è disegnata compressa. A colori, il suono che guadagna di più o perde di meno. La linea tratteggiata è il massimo che l’altoparlante può dare.",
+        "loop_caption": "La curva è una nostra ipotesi per tutto l’impianto. Solo nei punti un suono aiuta sé stesso. Se uno sta sopra la linea dello zero, cresce.",
+        "sliders": {
+          "distance_m": "Distanza",
+          "distance_m_hint": "Dall’altoparlante al microfono. Metà distanza porta 6 dB.",
+          "gain_db": "Amplificazione",
+          "gain_db_hint": "Ciò che un giro porta a 1 m di distanza con il microfono puntato verso l’altoparlante.",
+          "angle_deg": "Microfono girato di",
+          "angle_deg_hint": "0° significa che punta verso l’altoparlante. Con il microfono omnidirezionale, girarlo qui non cambia nulla.",
+          "favourite_hz": "Suono preferito dell’impianto",
+          "favourite_hz_hint": "Microfono e altoparlante insieme rendono al meglio questo suono."
+        },
+        "pattern": "Il microfono sente",
+        "patterns": {
+          "cardioid": "davanti (cardioide)",
+          "omni": "tutt’intorno (omni)"
+        },
+        "status": {
+          "howls": "Fischia: il suono di {{tone}} Hz guadagna {{change}} dB a ogni giro. Giri fino al limite dell’altoparlante: {{turns}}, cioè {{time}}.",
+          "howls_slowly": "Fischierà, ma lentamente: il suono di {{tone}} Hz guadagna solo {{change}} dB a ogni giro. Giri fino al limite dell’altoparlante: {{turns}}, cioè {{time}}. L’immagine non dura così a lungo.",
+          "edge": "Proprio in bilico: il suono di {{tone}} Hz torna praticamente con la stessa forza dopo ogni giro.",
+          "fades": "Nessun fischio: anche il suono più forte, {{tone}} Hz, perde {{change}} dB a ogni giro. Dopo {{time}} è più debole di 60 dB."
+        },
+        "tiles": {
+          "tone": "Suono più forte",
+          "tone_note": "oscillazioni in un giro: {{swings}}",
+          "loop": "Guadagno per giro",
+          "loop_note": "del suono più forte; con il meno, una perdita",
+          "rate": "Guadagno al secondo",
+          "rate_note": "fino al limite",
+          "growing": "Suoni che guadagnano",
+          "growing_note": "quelli che all’inizio crescono",
+          "turn": "Un giro",
+          "turn_note": "per quanto tempo il suono è in viaggio",
+          "spacing": "Da suono a suono",
+          "spacing_note": "la distanza tra i suoni adatti",
+          "pattern": "Direzione del microfono",
+          "pattern_note": "ciò che toglie al suono dell’altoparlante",
+          "silent": "Silenzio sicuro da",
+          "silent_note": "questa distanza in poi, nel modello"
+        },
+        "sound_hint": "Abbassi prima il volume: il suono è stridulo. Sente i cinque suoni più forti come puri suoni sinusoidali alla loro vera altezza; solo il loro crescere è rallentato, come nell’immagine. Non si usa alcun microfono, nulla viene salvato né inviato."
+      },
+      "sweet": {
+        "answer": "Dal rumore che c’è sempre. Un fruscio o un respiro contiene un po’ di tutti i suoni. Il microfono lo raccoglie, l’altoparlante lo riproduce più forte, e il microfono lo sente di nuovo. Se un suono torna più forte dopo ogni giro, cresce senza freno finché l’altoparlante non ce la fa più.",
+        "winner": "Che di molti suoni ne resti uno è opera della ripetizione. Solo se in un giro sta un numero intero di oscillazioni il suono ritrova sé stesso a tempo. E tra quelli adatti vince quello che l’impianto rende meglio. A 50 cm sono nel modello 5,9 dB per giro: dopo 11 giri o 16 ms è al limite.",
+        "moves": "Per questo il suono cambia quando si muove il microfono. A 50 cm sono qui 2746 Hz, a 60 cm 2288 Hz. A 65 cm è subentrato un altro suono, a 2640 Hz.",
+        "cures": "Contro il fischio aiuta tutto ciò che porta il guadagno sotto zero: più distanza, meno amplificazione, oppure un microfono che sente male dietro e non punta verso l’altoparlante. Tornare indietro da 50 cm a 2 m costa 12 dB, girarlo di 120° qui altrettanto. E chi parla più vicino al microfono ha bisogno di meno amplificazione."
+      },
+      "model": {
+        "loop": "Il suono fa un giro: dall’altoparlante attraverso l’aria al microfono e indietro attraverso l’amplificatore. Due domande decidono che cosa ne è di un suono. Si adatta al giro? E torna più forte di com’è partito?",
+        "fits": "Un suono si adatta se in un giro sta un numero intero delle sue oscillazioni. Allora ogni giro rafforza il precedente.",
+        "gain": "Il guadagno di un giro è la somma di amplificazione, percorso, direzione del microfono e preferenza dell’impianto. Sopra zero il suono cresce, sotto zero si spegne.",
+        "numbers": "All’inizio il microfono sta a 50 cm dall’altoparlante. Il suono ci mette 1,46 ms, quindi i suoni adatti distano 686 Hz l’uno dall’altro. Sei di loro guadagnano, e quello a 2746 Hz più di tutti.",
+        "rate": "La rapidità con cui il suono cresce dipende anche dalla durata di un giro. Mezzo decibel di troppo fa già, a 10 ms, 50 dB al secondo.",
+        "limit": "Nulla cresce senza fine. Quando l’altoparlante è al limite, il guadagno del suono più forte scende a zero, e il suono resta com’è. Gli altri restano indietro. In realtà le onde vengono allora tagliate in alto, e si aggiungono armonici.",
+        "real": "Una sala vera non ha un percorso, ma migliaia, per pareti, soffitto e pavimento. Inoltre microfono, altoparlante ed elettronica spostano le oscillazioni. I suoni che fischiano stanno quindi altrove rispetto a qui, e spesso fischia anche lontano dall’altoparlante. La regola resta: a tempo e sopra zero.",
+        "names": "Il fischio si chiama anche effetto Larsen, dal danese Søren Absalon Larsen. La condizione sul tempo e sul guadagno porta il nome del fisico Heinrich Barkhausen. I chitarristi provocano il fischio apposta: per «Heroes» di David Bowie, Robert Fripp avrebbe segnato sul pavimento dove viene ogni nota.",
+        "to_reverb": "Che cosa fa il suono in una sala senza amplificatore lo mostra",
+        "to_microphone": "Come il suono diventa tensione lo mostra",
+        "to_loudspeaker": "E come la corrente torna a essere suono lo mostra",
+        "to_silence": "Il suono può anche annullarsi quando arriva in controtempo:"
+      },
+      "computed": {
+        "source": "La distanza dei suoni adatti e la crescita al secondo seguono una nota tecnica della ditta Rane del 2005, in cui l’impianto consiste solo di un’amplificazione e di un ritardo. Il suono viaggia a 343,2 m/s, come a 20 °C.",
+        "pattern": "Un cardioide sente ciò che sentono insieme, in parti uguali, un microfono omnidirezionale e uno a otto. Di lato resta metà della pressione sonora, cioè 6 dB in meno. Proprio dietro non resterebbe nulla; lì contiamo −25 dB, perché nessun microfono è del tutto sordo. Per quello omnidirezionale R è zero.",
+        "fall": "Accanto al suo suono preferito l’impianto rende più debolmente: 6 dB a un’ottava, 24 dB a due. Questa forma è una nostra ipotesi.",
+        "levels": "Ogni suono comincia 60 dB sotto il limite e guadagna lo stesso a ogni giro. Ciò che il più forte guadagnerebbe oltre il limite viene tolto a tutti.",
+        "chosen": "Scelti da noi sono l’inizio debole, la preferenza dell’impianto e il tipo di limite: tutti i suoni vengono abbassati allo stesso modo. Cavo e amplificatore qui non richiedono tempo. Tralasciamo i suoni sopra 8000 Hz.",
+        "left_out": "Nel modello non ci sono gli echi della sala, lo spostamento delle oscillazioni negli apparecchi, la direttività e la grandezza dell’altoparlante, gli armonici della saturazione e il ritardo degli apparecchi digitali."
+      },
+      "symbols": {
+        "fn": "frequenza del suono adatto numero n",
+        "n": "numero intero: oscillazioni in un giro",
+        "tau": "durata di un giro",
+        "d": "distanza dall’altoparlante al microfono",
+        "c": "velocità del suono",
+        "G": "guadagno in un giro",
+        "V": "amplificazione: guadagno a 1 m di distanza",
+        "R": "contributo della direzione del microfono, zero o negativo",
+        "B": "ciò che l’impianto perde accanto al suo suono preferito",
+        "lg": "logaritmo in base 10",
+        "r": "crescita del livello nel tempo",
+        "theta": "angolo di cui è girato il microfono",
+        "f": "frequenza",
+        "F": "suono preferito dell’impianto",
+        "Ln": "livello del suono numero n rispetto al limite",
+        "k": "numero di giri",
+        "Gn": "guadagno del suono numero n per giro",
+        "Gmax": "guadagno più grande tra tutti i suoni adatti",
+        "D": "ciò che supererebbe il limite"
+      }
+    },
+    "checks": {
+      "cases": {
+        "feedbackhowl": {
+          "spacing": {
+            "title": "Un giro di 10 ms: un suono ogni 100 Hz",
+            "setting": "Distanza 3,432 m, amplificazione 11,2 dB, suono preferito 2500 Hz.",
+            "reads": "Uno diviso per la durata di un giro dà la distanza dei suoni adatti.",
+            "why": "Verifica quali suoni si adattano. Con mezza oscillazione come passo invece di una intera uscirebbe la metà."
+          },
+          "growth": {
+            "title": "Mezzo decibel, 50 dB al secondo",
+            "setting": "Distanza 3,432 m, amplificazione 11,2 dB, suono preferito 2500 Hz.",
+            "reads": "Guadagno per giro diviso per la durata di un giro.",
+            "why": "Verifica la crescita. Il suono preferito qui si adatta esattamente, quindi l’impianto non toglie nulla."
+          },
+          "decay": {
+            "title": "3 dB di meno: il suono si spegne",
+            "setting": "Distanza 5,148 m, amplificazione 11,2 dB, suono preferito 2000 Hz.",
+            "reads": "La perdita per giro divisa per 15 ms dà −200 dB al secondo.",
+            "why": "Verifica il segno: sotto zero il suono deve spegnersi."
+          },
+          "half_way": {
+            "title": "Metà distanza",
+            "setting": "Distanza 57,2 cm invece di 114,4 cm, suono preferito 3000 Hz.",
+            "reads": "Metà distanza significa doppia pressione sonora, cioè 6,02 dB in più per giro.",
+            "why": "Verifica la legge della distanza. Chi prende l’energia invece della pressione ma tiene il fattore 20 ottiene 12 dB."
+          },
+          "from_the_side": {
+            "title": "Un cardioide, di lato",
+            "setting": "Cardioide, girato di 90°.",
+            "reads": "Di lato il cardioide sente metà della pressione che sente da davanti.",
+            "why": "Verifica la direzione del microfono. Una tabella dà −6 dB, arrotondato.",
+            "step": "La fonte dice che il cardioide è composto da una parte omnidirezionale e una a otto. In parti uguali ciò dà di lato ½ · 1 + ½ · 0 = ½, e 20 lg ½ sono −6,02 dB."
+          },
+          "turns": {
+            "title": "120 giri fino al limite",
+            "setting": "Distanza 3,432 m, amplificazione 11,2 dB, suono preferito 2500 Hz.",
+            "reads": "Da un millesimo della pressione sonora massima il suono cresce giro dopo giro.",
+            "why": "Verifica il numero di giri contando invece che con il logaritmo.",
+            "step": "Le fonti dicono che il suono cresce fino al limite e danno 0,5 dB per giro come esempio. L’inizio a −60 dB è una nostra scelta. 60 diviso 0,5 fa 120 giri; a 10 ms durano 1,2 s."
+          }
+        }
+      },
+      "symbols": {
+        "feedbackhowl_df": "distanza dei suoni adatti",
+        "feedbackhowl_tau": "durata di un giro",
+        "feedbackhowl_G": "guadagno in un giro",
+        "feedbackhowl_r": "crescita del livello nel tempo",
+        "feedbackhowl_dG": "differenza di guadagno",
+        "feedbackhowl_d": "le due distanze, d₁ la minore",
+        "feedbackhowl_R": "contributo della direzione del microfono",
+        "feedbackhowl_theta": "angolo di cui è girato il microfono",
+        "feedbackhowl_k": "numero di giri",
+        "feedbackhowl_lg": "logaritmo in base 10"
+      }
+    }
+  }
+}

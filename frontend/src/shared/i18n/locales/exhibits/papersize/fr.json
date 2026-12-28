@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "papersize": {
+      "at": {
+        "task": "Prenez une feuille A4 et coupez-la en deux par le milieu du long côté. Vous avez deux feuilles plus petites, et chacune a la même forme que la feuille entière.",
+        "page": "Ici, on commence par une feuille d’un mètre carré que l’on coupe en deux encore et encore. Essayez la même chose avec une feuille américaine ou avec une forme que vous choisissez."
+      },
+      "view_sheet": "Une feuille coupée en deux encore et encore : les moitiés mises de côté avec leurs noms, en couleur la feuille qui reste",
+      "view_shape": "À gauche, la feuille en couleur agrandie à la surface de la feuille entière, en pointillé la forme de l’entière ; à droite, deux pages réduites sur une feuille et ce qui reste vide",
+      "play": {
+        "title": "Couper la feuille en deux",
+        "hint": "Coupez la feuille en deux et observez sa forme. Comparez ensuite avec la feuille américaine.",
+        "sheet": "La feuille",
+        "sheets": {
+          "a": "Série A",
+          "letter": "États-Unis",
+          "own": "la vôtre"
+        },
+        "cuts": "Nombre de coupes en deux",
+        "ratio": "Long côté divisé par petit côté, au début",
+        "ratio_hint": "Déplacer ce curseur choisit une feuille à vous, d’un mètre carré. 1 est un carré ; à 2, la feuille est deux fois plus longue que large.",
+        "caption": "On coupe toujours en travers du long côté, et une moitié est mise de côté. Le nombre dit combien de fois la feuille a été coupée en deux. Toutes les feuilles de départ sont dessinées ici à la même hauteur.",
+        "shape_caption": "À gauche : la feuille en couleur, agrandie jusqu’à la surface de la feuille entière. En pointillé : la forme de l’entière. À droite : deux pages réduites sur une feuille de même taille ; ce qui reste vide entre elles et le bord a une autre couleur.",
+        "status": {
+          "metre": "L’A0 mesure {{short}} sur {{long}} mm, soit un mètre carré. Que devient sa forme si vous le coupez en deux ?",
+          "same": "L’A{{n}} mesure {{short}} sur {{long}} mm. La forme est la même qu’avant chaque coupe : le long côté vaut {{ratio}} fois le petit.",
+          "four": "Voici l’A4 : {{short}} sur {{long}} mm. Après quatre coupes, la feuille en couleur est un seizième du mètre carré, et sa forme est toujours celle de l’A0.",
+          "start": "La feuille entière mesure {{short}} sur {{long}} mm, le long côté vaut {{ratio}} fois le petit. Que devient-elle si vous la coupez en deux ?",
+          "other": "Une autre forme : le long côté vaut maintenant {{ratio}} fois le petit ; avant la coupe, il valait {{before}} fois le petit.",
+          "back": "La feuille mesure {{short}} sur {{long}} mm, et la forme du début est revenue : {{ratio}}. Avec cette feuille, cela n’arrive qu’une coupe sur deux."
+        },
+        "tiles": {
+          "short": "Petit côté",
+          "long": "Long côté",
+          "ratio": "Long côté divisé par petit côté",
+          "blank": "Vide avec deux pages sur une feuille"
+        }
+      },
+      "scene": {
+        "size": "{{short}} × {{long}} mm",
+        "enlarged": "agrandie",
+        "shape": "long : petit = {{ratio}}",
+        "two": "deux sur une feuille",
+        "blank": "vide : {{share}} %"
+      },
+      "model": {
+        "intro": "Quand on coupe une feuille en deux en travers du long côté, l’ancien petit côté devient le nouveau long côté. Le nouveau petit côté est la moitié de l’ancien long.",
+        "half": "Le rapport de la moitié est donc 2 divisé par le rapport de la feuille entière. 1,5 devient 1,333, et un carré devient une feuille deux fois plus longue que large.",
+        "twice": "Si une feuille est au plus deux fois plus longue que large, la coupe suivante ramène toujours l’ancien rapport. Une telle feuille ne fait donc qu’aller et venir entre deux formes. La question est de savoir quand les deux sont égales.",
+        "root": "Elles ne sont égales que si le rapport multiplié par lui-même donne 2. C’est la racine carrée de 2, environ 1,414 : la diagonale d’un carré divisée par son côté.",
+        "size": "La forme est ainsi fixée, mais pas encore la taille. Pour cela, on a pris le mètre carré : l’A0 a cette surface, l’A1 la moitié, et ainsi de suite.",
+        "answer": "Voilà pourquoi l’A4 a des mesures si bizarres. C’est un seizième de mètre carré dans la seule forme qui reste quand on coupe en deux : 210 sur 297 mm. Les deux conditions sont simples ; seules les longueurs qui en découlent ne le sont pas."
+      },
+      "computed": {
+        "sides": "Voici, en mètres, la longueur des côtés de la feuille A portant le numéro n. Pour l’A4, cela donne 210,2 sur 297,3 mm.",
+        "rounding": "La norme compte en millimètres entiers : elle arrondit l’A0, puis arrondit vers le bas à chaque coupe. Ainsi, deux moitiés ne sont jamais plus grandes que la feuille dont elles viennent. L’A5 mesure donc 148 mm de large et non 149. La forme n’est alors plus tout à fait exacte : pour l’A10, de 26 sur 37 mm, le rapport est de 1,423. Cette page donne les côtés comme la norme et calcule la forme et la surface vide sans arrondi.",
+        "factor": "Voici de combien il faut réduire deux pages pour qu’elles tiennent côte à côte sur une feuille de même taille. La limite est soit la largeur, soit la hauteur ; la plus petite compte.",
+        "blank": "Cette part de la feuille reste alors vide. Elle est nulle quand les deux limites coïncident, et là encore ce n’est le cas que pour la racine de 2. Pour un carré, c’est la moitié.",
+        "left_out": "Ne sont pas comptés : la marge dont une imprimante a besoin, l’épaisseur du papier, et le fait que le papier réel n’est jamais coupé exactement. Pour les côtés de l’A4, la norme admet 2 mm de plus ou de moins."
+      },
+      "sweet": {
+        "trick": "Deux pages A4 côte à côte forment un A3. Réduites à 71 %, elles remplissent de nouveau exactement un A4, sans bande vide. À 141 %, on revient en arrière. C’est pourquoi ces deux nombres figurent sur beaucoup de photocopieuses.",
+        "simple": "20 sur 30 cm serait plus facile à retenir. Mais la moitié ferait 15 sur 20 cm et aurait une autre forme, et deux pages sur une feuille en laisseraient 11,1 % vides.",
+        "weight": "Le mètre carré est pratique lui aussi. Le poids du papier est indiqué par mètre carré. S’il est de 80 g, une feuille A4 en pèse un seizième, soit 5 g.",
+        "letter": "Aux États-Unis, on écrit sur du « Letter », de 216 sur 279 mm. Deux feuilles forment un « Tabloid », nettement plus élancé avec 1,545 que le Letter avec 1,294. Deux pages Letter sur une feuille laissent 16,3 % de vide.",
+        "history": "L’idée de la racine de 2 est ancienne : le physicien Georg Christoph Lichtenberg l’a décrite dans une lettre en 1786. Il l’avait donnée en exercice à un élève, puis avait remarqué que son papier à lettres ordinaire avait déjà cette forme.",
+        "link_golden": "Un autre rectangle garde sa forme quand on en coupe un carré :"
+      },
+      "symbols": {
+        "vnew": "rapport de la moitié, long côté divisé par petit côté",
+        "a": "petit côté de la feuille entière",
+        "b": "long côté de la feuille entière",
+        "v": "rapport de la feuille entière, long côté divisé par petit côté",
+        "an": "petit côté de la feuille A portant le numéro n",
+        "bn": "long côté de la feuille A portant le numéro n",
+        "n": "nombre de coupes depuis l’A0",
+        "f": "réduction d’une page, 1 est la taille réelle",
+        "blank": "part vide de la feuille, 1 est la feuille entière"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papersize": {
+          "a4": {
+            "title": "L’A4 mesure 297 mm de long",
+            "setting": "Série A, coupée 4 fois en deux.",
+            "reads": "Le long côté.",
+            "why": "Vérifie la réponse à la question de la page : un mètre carré, la racine de 2 et quatre coupes donnent la mesure de la norme."
+          },
+          "a5": {
+            "title": "L’A5 mesure 148 mm de large, pas 149",
+            "setting": "Série A, coupée 5 fois en deux.",
+            "reads": "Le petit côté.",
+            "why": "Vérifie la règle de la norme : arrondir vers le bas à chaque coupe. Sans elle, ce serait 148,65 mm, arrondi à 149."
+          },
+          "area": {
+            "title": "L’A4 a 625 cm²",
+            "setting": "Série A, coupée 4 fois en deux.",
+            "reads": "La surface de la feuille, calculée sans arrondi.",
+            "why": "Vérifie que quatre coupes laissent un seizième de mètre carré, comme le dit la source."
+          },
+          "tabloid": {
+            "title": "Le Tabloid a une autre forme que le Letter : 1,545",
+            "setting": "États-Unis, coupée 3 fois en deux.",
+            "reads": "Le long côté divisé par le petit.",
+            "why": "Vérifie la feuille qui ne garde pas sa forme. Pour les feuilles américaines, la source donne tour à tour 17/11 et 22/17."
+          },
+          "copier": {
+            "title": "Deux A4 sur un seul : 70,7 %",
+            "setting": "Série A, coupée 4 fois en deux ; le dessin de droite.",
+            "reads": "De combien les deux pages sont réduites.",
+            "why": "Vérifie le nombre de la photocopieuse. La source donne 71 % et, comme valeur exacte, la racine de 0,5."
+          },
+          "blank": {
+            "title": "Deux Letter sur un seul : 16,3 % de vide",
+            "setting": "États-Unis, coupée 4 fois en deux.",
+            "reads": "La part vide de la feuille.",
+            "why": "Vérifie ce que coûte la mauvaise forme. La source dit seulement qu’il reste une marge vide, pas sa taille.",
+            "step": "Deux Letter côte à côte font 17 pouces de large, la feuille couchée en fait 11 : réduction 11/17 = 0,647. Les deux pages couvrent 2 · 0,647² = 0,837 de la feuille, 16,3 % restent vides."
+          }
+        }
+      },
+      "symbols": {
+        "papersize_n": "nombre de coupes",
+        "papersize_v": "long côté divisé par petit côté",
+        "papersize_vnew": "long côté divisé par petit côté après une coupe",
+        "papersize_f": "réduction d’une page",
+        "papersize_b": "long côté, avant l’arrondi",
+        "papersize_a5": "petit côté de l’A5",
+        "papersize_b4": "long côté de l’A4",
+        "papersize_floor": "arrondi vers le bas au millimètre entier",
+        "papersize_F": "surface de la feuille",
+        "papersize_F0": "surface de l’A0, 1",
+        "papersize_blank": "part vide de la feuille"
+      }
+    }
+  }
+}

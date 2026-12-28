@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "writingdoll": {
+      "at": {
+        "doll": "Ante un pequeño pupitre está sentado un muñeco de 70 cm que escribe con una pluma de ganso. Pierre Jaquet-Droz, su hijo Henri-Louis y Jean-Frédéric Leschot lo construyeron, junto con otros dos, entre 1768 y 1774. En Neuchâtel sigue escribiendo hoy.",
+        "discs": "En su interior giran discos de borde ondulado. Sobre el borde descansa una punta que sube y baja con él, y unas palancas lo transmiten a la mano. Bastan tres discos: uno para izquierda y derecha, otro para arriba y abajo, y otro que levanta la pluma del papel.",
+        "page": "Aquí recorta usted discos así para una palabra, también para su nombre con su propia letra. Lo que escriba se queda en esta página: no se guarda ni se envía nada."
+      },
+      "view_scene": "El muñeco escribiendo; debajo, los tres discos con sus puntas",
+      "view_board": "Una hoja vacía para escribir usted",
+      "view_chart": "Cuánto suben las tres puntas, del principio al final de la palabra",
+      "view_trick": "La misma palabra, escrita por discos con 1, 8 y 40 trazados",
+      "discs": {
+        "across": "izquierda, derecha",
+        "up": "arriba y abajo",
+        "lift": "levantar la pluma"
+      },
+      "play": {
+        "title": "Déjelo escribir",
+        "hint": "Los discos giran y la mano escribe. Apriete más «trazados en un disco» y mire en qué se convierte la palabra. Con «Escribir usted» recorta los discos para su nombre.",
+        "caption": "Tenue, la palabra tal como debe ser; en color, lo que escribe la pluma. Debajo, los tres discos, que en realidad van uno sobre otro en un mismo eje, cada uno con su punta redonda; la raya del disco muestra dónde empieza la palabra. Las palancas de las puntas a la mano no están dibujadas.",
+        "word": "Palabra",
+        "shape_hi": "hi",
+        "shape_a": "a",
+        "shape_w": "W",
+        "shape_own": "La suya",
+        "draw": "Escribir usted",
+        "cut": "Cortar los discos",
+        "wipe": "Vaciar la hoja",
+        "cancel": "Retirar la hoja",
+        "write_here": "Escriba aquí, trazo a trazo",
+        "pieces": "Trazados en un disco",
+        "pieces_hint": "cada uno tan largo como este, uno tras otro en una vuelta",
+        "base_mm": "Radio menor de los discos",
+        "base_hint": "del eje al centro de la punta en su posición más baja",
+        "tip_mm": "Redondez de la punta",
+        "tip_hint": "su radio; una lima igual de redonda corta el borde",
+        "furthest": "Desvío máximo de la pluma",
+        "dragged": "Vuelo en que escribe igualmente",
+        "steepest": "Subida más empinada de las puntas",
+        "room": "Borde por trazado",
+        "largest": "Radio mayor",
+        "way": "Recorrido de la pluma",
+        "status": {
+          "true": "La mano escribe la palabra tal como debe ser, con menos de 0,1 mm de error.",
+          "rounded": "Se pierden los giros cerrados: la pluma se desvía hasta {{far}} mm.",
+          "drags": "La pluma se desvía hasta {{far}} mm y en cerca del {{share}} % del recorrido por el aire no se separa del papel.",
+          "never": "La pluma ya no se separa del papel y se desvía hasta {{far}} mm.",
+          "draw": "Escriba en la hoja tantos trazos como quiera. «Cortar los discos» hace de ellos tres discos."
+        }
+      },
+      "chart": {
+        "caption": "Cuánto sube cada punta sobre su lugar más bajo: tenue, lo que necesita la mano; en color, lo que consigue la punta redonda. A la derecha, la mayor subida que necesita la mano; la línea vertical es el instante de la imagen de arriba.",
+        "axis": "recorrido de la pluma, de principio a fin"
+      },
+      "trick": {
+        "caption": "Tres veces la misma palabra, escrita por discos que comparten n = 1, 8 y 40 trazados; tenue, tal como debe ser. Radio menor 30 mm, punta 1 mm."
+      },
+      "model": {
+        "intro": "El modelo descompone el recorrido de la mano en dos direcciones, y cada una tiene su disco. La mano va siempre igual de rápido, también por el aire, y al final vuelve al principio. Con la palabra «hi» son 161 mm en total.",
+        "rim": "El borde es la escritura: donde la mano debe estar más a la derecha, el centro de la punta queda más lejos del eje. Una palanca hace el recorrido de la mano tres veces mayor que el de la punta. Para arriba y abajo vale lo mismo con la altura.",
+        "turn": "Esto ha girado el disco cuando está escrita la parte u del trazado. Si n trazados comparten el disco, a cada uno le queda solo la enésima parte de una vuelta.",
+        "lift": "El tercer disco tiene tramos altos y bajos. En los altos, su punta queda 4 mm más afuera y la pluma está en el aire. Si la punta sube menos de 1 mm, la pluma toca el papel.",
+        "steep": "Con qué inclinación debe trepar la punta, comparada con el camino alrededor. El doble de trazados en el disco significa la misma subida en la mitad de borde: la tangente se duplica. Un disco mayor la reduce.",
+        "round": "La punta es redonda, y una lima igual de redonda ha cortado el borde; con esta punta no se puede hacer con más exactitud. En un valle, la lima cabe. Pero un pico hacia fuera lo lima al subir y otra vez al bajar, y su parte más alta desaparece.",
+        "loss": "Esto es aproximadamente lo que le falta a la mano en un pico de dos flancos igual de empinados, como el pico central de una W. Con flancos suaves no es casi nada; con flancos empinados crece deprisa.",
+        "numbers": "Sola en un disco de 30 mm de radio menor, la palabra «hi» tiene 188 mm de borde, medidos ahí. La subida más empinada es de 34°, y con una punta de 1 mm la pluma no se desvía en ningún sitio 0,1 mm. Con ocho trazados son 24 mm de borde para cada uno, 80° y hasta 3,5 mm de desvío. Con cuarenta quedan 4,7 mm de borde, y la pluma se desvía hasta 19 mm.",
+        "history": "Según Wikipedia, el muñeco de Neuchâtel tiene un sistema así para cada letra y escribe textos de hasta 40 caracteres. Cuál toca lo decide una rueda que se puede volver a guarnecer: otra frase no necesita discos nuevos. Por eso se le cuenta entre los antepasados lejanos del ordenador. No hallamos las medidas de sus discos en las fuentes leídas; las de aquí son elección nuestra."
+      },
+      "computed": {
+        "places": "La página calcula todo el recorrido en 600 puntos a igual distancia. No hay paso de tiempo: primero se corta cada borde y luego se apoya la punta en cada punto. Con su propia letra se hace igual.",
+        "cut": "El borde: en cada dirección queda lo que la lima redonda respeta en todo su recorrido, de ahí la k más pequeña. φ recorre los lugares desde los que la lima aún alcanza esa dirección.",
+        "rest": "La punta: descansa en el punto del borde que más la empuja hacia fuera, de ahí la r′ más grande. Donde r′ es menor que la r de antes, a la mano le falta un trecho.",
+        "left_out": "Se omite: la holgura, el rozamiento y el desgaste; lo que aprieta las puntas contra el borde; que una palanca gira en arco. Tampoco se calcula que el muñeco apriete más o menos, moje la pluma y la sacuda, ni cómo la rueda elige una letra."
+      },
+      "sweet": {
+        "answer": "El muñeco no sabe escribir: lee. El movimiento de una mano que escribe está en el borde de sus discos; las puntas lo palpan y la mano repite el movimiento, siempre igual.",
+        "room": "Un borde así es una memoria, y en algún momento está llena. Si se aprieta más escritura en el mismo disco, los picos se vuelven más empinados y la punta redonda ya no los reproduce. Con la palabra «hi» y nuestras medidas, con ocho trazados por disco la pluma ya se desvía hasta 3,5 mm, y a partir de 15 no se separa del papel.",
+        "letters": "Ayuda un disco mayor o una punta más fina: con 60 mm de radio y una punta de 0,2 mm, con cuarenta trazados quedan 2,4 mm. O se da a cada letra sus propios discos, como en el muñeco de Neuchâtel. No sabemos si sus constructores lo hicieron por esta razón.",
+        "epicycles": "También unos círculos montados sobre círculos pueden guardar una línea:",
+        "robotarm": "Un brazo robótico no tiene discos. Calcula cómo deben estar sus articulaciones:"
+      },
+      "symbols": {
+        "r": "distancia del centro de la punta al eje",
+        "r0": "radio menor: esa distancia en el lugar más bajo",
+        "x": "cuánto está la mano a la derecha del borde izquierdo de la palabra",
+        "L": "palanca: cuántas veces mayor es el recorrido de la mano, aquí 3",
+        "theta": "ángulo que ha girado el disco",
+        "n": "trazados en un disco",
+        "u": "parte del trazado, de 0 a 1",
+        "alpha": "subida de la punta respecto al camino alrededor",
+        "delta": "lo que le falta a la mano en el pico",
+        "rho": "radio de la punta redonda y de la lima",
+        "k": "distancia del borde al eje",
+        "phi": "ángulo hasta un lugar vecino",
+        "felt": "dónde queda de verdad el centro de la punta, desde el eje"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "writingdoll_r": "distancia del centro de la punta al eje",
+        "writingdoll_r0": "radio menor: esa distancia en el lugar más bajo",
+        "writingdoll_L": "palanca: cuántas veces mayor es el recorrido de la mano, aquí 3",
+        "writingdoll_n": "trazados en un disco",
+        "writingdoll_alpha": "subida de la punta respecto al camino alrededor",
+        "writingdoll_delta": "lo que le falta a la mano en el pico",
+        "writingdoll_rho": "radio de la punta redonda y de la lima",
+        "writingdoll_b": "anchura de la palabra",
+        "writingdoll_h": "subida de la punta en este tramo",
+        "writingdoll_u": "parte del trazado que ocupa este tramo",
+        "writingdoll_a": "borde por trazado, medido en el radio menor"
+      },
+      "cases": {
+        "writingdoll": {
+          "largest": {
+            "title": "El borde sobresale más donde acaba la W: 40,7 mm",
+            "setting": "Una W de 32 mm de ancho, sola en discos de 30 mm de radio menor.",
+            "reads": "Radio menor más la subida de la punta. La palanca triplica, así que la punta sube un tercio de la anchura.",
+            "why": "Comprueba, en su lugar más exterior, la regla con que se hace cada borde."
+          },
+          "steepest": {
+            "title": "La subida más empinada: 14,9°",
+            "setting": "La W sola en el disco, radio menor 30 mm.",
+            "reads": "La subida dividida por el tramo de borde en que ocurre.",
+            "why": "Lo más empinado aquí no es la letra, sino el tercer disco, que levanta la pluma.",
+            "step": "La W tiene cuatro trazos de 17 mm y 32 mm de vuelta, 100 mm en total. En el primer cuarto de la vuelta, el 8 % del total, el disco levanta 4 mm: tan α = 4/30 dividido por 2π · 0,08, es decir, 0,265."
+          },
+          "crowded": {
+            "title": "Ocho W en el disco: 64,8°",
+            "setting": "La misma W, pero ocho trazados en un disco.",
+            "reads": "La subida dividida por el tramo de borde en que ocurre.",
+            "why": "Ocho veces menos borde significa una tangente ocho veces mayor, no un ángulo ocho veces mayor.",
+            "step": "La tangente de antes por ocho: 0,265 · 8 = 2,12, es decir, 64,8°."
+          },
+          "corner": {
+            "title": "Lo que falta en el pico central de la W: 0,47 mm",
+            "setting": "Ocho W en discos de 60 mm de radio menor, punta de 1 mm.",
+            "reads": "Un círculo entre dos flancos igual de empinados no llega hasta su vértice.",
+            "why": "El cálculo a mano toma los flancos por rectos. En el disco son curvos, por eso se permite un 3 % de desviación.",
+            "step": "Cada flanco sube 5 mm en el 17 % del trazado, a 65 mm del eje: tan α = 0,576. El círculo queda ρ · (1/cos α − 1) = 0,154 mm por debajo del vértice, y la palanca lo convierte en 0,46 mm."
+          },
+          "room": {
+            "title": "Cuarenta letras en un disco: 4,7 mm de borde cada una",
+            "setting": "Cuarenta W en discos de 30 mm de radio menor.",
+            "reads": "La circunferencia en el radio menor, repartida entre todos.",
+            "why": "Son las letras que el muñeco escribe como máximo. En un solo disco, cada una tendría menos de medio centímetro.",
+            "step": "2π · 30 mm son 188,5 mm; dividido por 40 da 4,71 mm. El radio es elección nuestra, el 40 es de Wikipedia."
+          }
+        }
+      }
+    }
+  }
+}

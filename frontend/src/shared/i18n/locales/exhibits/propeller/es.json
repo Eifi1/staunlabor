@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "propeller": {
+      "view_scene": "Una hélice de lado: la corriente llega ancha y lenta y sale estrecha y rápida",
+      "view_chart": "La potencia mínima según el diámetro de la hélice, en parado y a 20 m/s",
+      "at": {
+        "scales": "Una hélice empuja contra una balanza y un medidor muestra su potencia. Después le toca a otra más grande. La balanza marca el mismo empuje, pero el medidor marca menos, y el viento de detrás se ha vuelto más suave.",
+        "page": "En esta página usted elige el tamaño del círculo que barren las palas, la fuerza con que debe empujar y la velocidad de marcha, en aire o en agua. Los puntos del dibujo son el aire o el agua que la atraviesa."
+      },
+      "play": {
+        "title": "El mismo empuje, otro disco",
+        "hint": "Agrande el disco y fíjese en la potencia y en la velocidad detrás de la hélice.",
+        "caption": "Los puntos corren de izquierda a derecha, más despacio que en la realidad, y nunca más rápido que a 40 m/s. Muy por delante, donde casi todo está quieto, no se dibujan. La flecha es el empuje. El tamaño del disco no está a escala.",
+        "enlarge": "Disco por cuatro",
+        "medium": "La hélice gira en",
+        "media": {
+          "air": "Aire",
+          "water": "Agua de mar"
+        },
+        "diameter_m": "Diámetro",
+        "diameter_m_hint": "El círculo que barren las palas. El doble de diámetro significa cuatro veces la superficie.",
+        "thrust_n": "Empuje",
+        "thrust_n_hint": "La fuerza con que empuja la hélice. En la Tierra, 1000 N sostienen unos 100 kg.",
+        "speed_m_s": "Marcha",
+        "speed_m_s_hint": "La velocidad del vehículo. Con 0 se queda suspendido en el sitio o está amarrado.",
+        "tiles": {
+          "power": "Potencia mínima",
+          "fourfold": "Con el disco cuádruple",
+          "useful": "Parte que propulsa",
+          "flow": "A través del disco",
+          "area": "Superficie del disco",
+          "density": "Densidad"
+        },
+        "status": {
+          "rest": "En parado, este empuje cuesta al menos {{power}}. Con el disco cuádruple sería la mitad: {{four}}.",
+          "moving": "A {{speed}} m/s, este empuje cuesta al menos {{power}}. El {{useful}} % mueve el vehículo; el resto se queda atrás en el chorro.",
+          "fourfold": "Con el disco cuádruple serían {{four}}.",
+          "spent": "Un disco aún mayor apenas aportaría nada aquí.",
+          "rough": "El chorro supera los 100 m/s: con un aire tan rápido el modelo pierde exactitud.",
+          "nearly_all": "A {{speed}} m/s, este empuje cuesta al menos {{power}}. Casi todo mueve el vehículo."
+        }
+      },
+      "scene": {
+        "thrust": "Empuje",
+        "power": "al menos",
+        "ahead": "muy delante",
+        "disc": "en el disco",
+        "behind": "muy detrás"
+      },
+      "chart": {
+        "power": "potencia mínima en kW",
+        "size": "diámetro en m",
+        "rest": "en parado",
+        "cruise": "a 20 m/s",
+        "caption": "Para 1000 N en aire, ambos ejes logarítmicos. Los puntos corresponden a 2 m y a 4 m de diámetro, es decir, al disco cuádruple."
+      },
+      "sweet": {
+        "air": "Una hélice empuja lanzando aire o agua hacia atrás. Para el empuje cuenta la masa por segundo multiplicada por su velocidad. Para la energía que se va en el chorro, la velocidad cuenta al cuadrado. Así, el doble de aire a la mitad de velocidad empuja igual y cuesta solo la mitad. En parado hace falta para ello un disco cuatro veces mayor, porque el aire también lo atraviesa más despacio.",
+        "rest": "En parado: la potencia mínima baja con la raíz de la superficie. Un medio más denso ayuda igual. Con 2 m de diámetro, 1000 N cuestan 11,4 kW en aire y solo 0,39 kW en agua de mar.",
+        "moving": "En marcha la ganancia es menor. A 20 m/s, 20 kW se van solo en avanzar, y ningún disco lo cambia. Con 2 m hacen falta en total al menos 25,2 kW; con 4 m, todavía 21,5 kW.",
+        "ship": "Los barcos son lentos y necesitan mucho empuje, por eso el tamaño les compensa. El fabricante de motores MAN lo calcula para un petrolero de 80 000 toneladas de peso muerto que navega a 14,5 nudos: la mayor hélice que cabe mide 7,2 m y necesita 8820 kW. Con 7,4 m serían 8690 kW. El límite lo pone el casco: la hélice necesita separación de él y debe quedar del todo bajo el agua también con el barco vacío."
+      },
+      "model": {
+        "intro": "El modelo sustituye la hélice por un disco delgado que empuja por igual todo lo que lo atraviesa. Cuántas palas hay y a qué ritmo giran no interviene. Por eso el resultado es un límite inferior para cualquier hélice libre de ese tamaño.",
+        "thrust": "Arriba: lo que atraviesa el disco en un segundo es densidad por superficie por velocidad. Abajo: el empuje es esa masa por toda la velocidad que gana. La mitad de ella, v, ya la tiene en el disco; la otra mitad se añade detrás.",
+        "power": "La potencia tiene dos partes. La primera mueve el vehículo, la segunda se queda atrás en forma de chorro. Un disco mayor solo reduce la segunda.",
+        "numbers": "Al abrir la página, con 2 m y 1000 N en parado, pasan 44 kg de aire por segundo. En el disco el aire va a 11,4 m/s, y muy detrás a 22,8 m/s. Con 4 m son 88 kg por segundo, y muy detrás quedan 11,4 m/s.",
+        "helicopters": "En los helicópteros cuenta cuánto peso recae sobre cada metro cuadrado del círculo del rotor. A plena carga son 14 kg en el ligero Robinson R22 y 71 kg en el pesado Mil Mi-26. Para quedarse suspendido, el R22 necesita en el modelo al menos 73 W por kilogramo, y el Mi-26, 165 W.",
+        "atlas": "En 2013 el helicóptero Atlas voló solo con fuerza muscular, con cuatro rotores de 20,4 m de diámetro cada uno. Pesaba 55 kg, más el piloto. Con 80 kg para él, el modelo da 851 W. El equipo había previsto 550 W de media y en vuelo necesitó algo más de 700 W. Que pueda ser menos que en el modelo se debe al suelo cercano: ayuda al rotor, y esta página no lo tiene en cuenta.",
+        "to_helicopter": "Por qué un helicóptero necesita además un pequeño rotor detrás:",
+        "to_jetengine": "La misma idea en el avión, con un fan en lugar de una hélice:",
+        "to_windturbine": "Un aerogenerador es grande porque saca potencia del viento en vez de ponerla:",
+        "left_out": "Toda hélice real necesita más. Las palas tienen resistencia, el chorro gira y en las puntas se pierde algo. Las palas mayores pesan más y tienen más resistencia, por eso hay un tamaño óptimo para cada uso. Faltan también el aire muy rápido, las burbujas de vapor en el agua y el casco, en cuya estela gira la hélice de un barco."
+      },
+      "computed": {
+        "system": "Se dan el empuje, la superficie, la marcha y la densidad. Las dos ecuaciones de la masa y el empuje forman juntas una de segundo grado en v, y solo una solución es positiva.",
+        "solved": "La velocidad que se ha añadido al llegar al disco. En parado V es cero y solo queda la raíz. Cuanto más rápida la marcha, menor es v.",
+        "browser": "La página calcula con esta fórmula en el navegador. Los dos extremos de la corriente y la velocidad en el disco proceden del modelo. El paso intermedio está dibujado: así sube la velocidad en el eje de un tubo uniforme de torbellinos."
+      },
+      "symbols": {
+        "flow": "masa que atraviesa el disco en un segundo",
+        "rho": "densidad del aire o del agua",
+        "A": "superficie del disco",
+        "V": "velocidad de marcha",
+        "v": "velocidad añadida al llegar al disco",
+        "T": "empuje",
+        "P": "potencia mínima"
+      }
+    },
+    "checks": {
+      "cases": {
+        "propeller": {
+          "static": {
+            "title": "80 N en parado cuestan al menos 860 W",
+            "setting": "Una hélice de 0,6 m de diámetro, 80 N, en parado, aire a nivel del mar",
+            "reads": "La potencia es el empuje por la velocidad en el disco.",
+            "why": "Comprueba la potencia en parado con un ejemplo resuelto de un manual. La hélice medida allí necesita 1,35 kW, claramente más que este mínimo."
+          },
+          "flight": {
+            "title": "Una hélice de avión a 55 m/s",
+            "setting": "2 m de diámetro, 1800 N, 55 m/s, aire de 1,18 kg/m³",
+            "reads": "La potencia es empuje por marcha más empuje por la velocidad añadida en el disco.",
+            "why": "Comprueba la potencia en marcha. De los 106,4 kW, 99 kW mueven el avión."
+          },
+          "small": {
+            "title": "Dos tamaños: la hélice pequeña",
+            "setting": "1,5 m de diámetro, 2000 N, 45 m/s, aire de 1,10 kg/m³",
+            "reads": "La potencia es empuje por marcha más empuje por la velocidad añadida en el disco.",
+            "why": "Comprueba el efecto del tamaño, junto con el ejemplo siguiente."
+          },
+          "large": {
+            "title": "Dos tamaños: la hélice grande",
+            "setting": "2,2 m de diámetro, lo demás como la pequeña",
+            "reads": "La potencia es empuje por marcha más empuje por la velocidad añadida en el disco.",
+            "why": "Comprueba que la hélice mayor necesita 9,3 kW menos. El manual nombra también lo que se opone: la resistencia de las palas, la velocidad de las puntas, el peso y la distancia al suelo."
+          },
+          "boat": {
+            "title": "Lo que aprovecha la hélice de una barca",
+            "setting": "0,3 m de diámetro, 1000 N, 4 m/s, agua de mar",
+            "reads": "La parte que mueve la barca depende solo del empuje en relación con la superficie, la densidad y el cuadrado de la marcha.",
+            "why": "Comprueba la parte útil en agua con la fórmula de unos apuntes del MIT. Los números de la barca son nuestros."
+          },
+          "fourfold": {
+            "title": "Cuatro veces el disco, la mitad de potencia",
+            "setting": "4 m de diámetro en vez de 2 m, 1000 N, en parado",
+            "reads": "Cuatro veces la superficie bajo la raíz deja la potencia en la mitad.",
+            "why": "Comprueba la frase en torno a la que gira la página.",
+            "step": "En parado, la velocidad muy detrás es el doble que en el disco. De ahí sale para 2 m una potencia de 11,4 kW. La superficie cuádruple la reduce a la mitad, 5,7 kW."
+          }
+        }
+      },
+      "symbols": {
+        "propeller_P": "potencia mínima",
+        "propeller_T": "empuje",
+        "propeller_rho": "densidad del aire o del agua",
+        "propeller_A": "superficie del disco",
+        "propeller_V": "velocidad de marcha",
+        "propeller_v": "velocidad añadida al llegar al disco",
+        "propeller_eta": "parte de la potencia que mueve el vehículo",
+        "propeller_P4": "potencia mínima con el disco cuádruple"
+      }
+    }
+  }
+}

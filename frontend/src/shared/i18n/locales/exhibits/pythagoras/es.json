@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "pythagoras": {
+      "at": {
+        "wheel": "En una rueda hay un triángulo, y sobre cada uno de sus lados una caja plana, tan alta como ancha y de 3 cm de fondo. Las dos cajas pequeñas están llenas de agua, la grande está vacía.",
+        "page": "Gire la rueda media vuelta. El agua pasa por dos aberturas en las esquinas del triángulo a la tercera caja. ¿Falta, sobra o sale justo?"
+      },
+      "view_wheel": "Una rueda con un triángulo; sobre cada lado del triángulo, una caja plana con agua, que pasa de dos cajas a la tercera",
+      "view_chart": "Gráfico: cuanto mayor es el ángulo entre los lados a y b, menos llena el agua la tercera caja",
+      "view_shear": "Los cuadrados sobre los lados cortos de un triángulo rectángulo se deslizan, inclinados, hasta el cuadrado sobre el lado largo",
+      "chart": {
+        "axis_share": "Agua en % de lo que cabe en la caja de c",
+        "axis_angle": "Ángulo entre a y b",
+        "too_much": "sobra agua",
+        "too_little": "falta agua"
+      },
+      "play": {
+        "title": "Vuelque la rueda",
+        "hint": "Deje que la rueda se vuelque y espere a que el agua esté quieta. Cambie después el ángulo o la forma de las cajas y vuélquela otra vez.",
+        "caption": "Los números dicen cuánta agua hay en cada caja. Los puntos en los extremos del lado c son las aberturas. El dibujo es siempre tan grande como lo permite la rueda.",
+        "chart_caption": "El punto es su triángulo. En la línea discontinua horizontal, la tercera caja está justo llena.",
+        "shape": "Cajas sobre los lados",
+        "angle": "Ángulo entre a y b",
+        "angle_hint": "La marca está en 90°, el ángulo recto. Cada cambio vuelve a llenar las cajas de a y b.",
+        "side_a": "Lado a",
+        "side_b": "Lado b",
+        "turn": "Giro de la rueda",
+        "turn_hint": "A 0° la caja de c está arriba, a 180° abajo.",
+        "shapes": {
+          "square": "Cuadrados",
+          "triangle": "Triángulos",
+          "strip": "Franjas de igual altura"
+        },
+        "tiles": {
+          "area_a": "Área sobre a",
+          "area_b": "Área sobre b",
+          "area_c": "Área sobre c",
+          "side_c": "Lado c"
+        },
+        "status": {
+          "ready": "Las cajas de a y b están llenas hasta el borde, en total {{water}} L. La caja de c está vacía.",
+          "between": "En la caja de c hay {{now}} L y caben {{room}} L. En las otras dos hay {{left}} L.",
+          "fits": "Los {{water}} L están todos en la caja de c. Está llena hasta el borde, y en las otras dos no queda nada.",
+          "gap": "Toda el agua está en la caja de c, y aún cabrían {{gap}} L.",
+          "over": "La caja de c está llena hasta el borde, y {{left}} L se quedan en las otras dos."
+        }
+      },
+      "shear": {
+        "slider": "Desplazar los cuadrados",
+        "caption": "Al 0 % los cuadrados están sobre sus lados. Hasta el 33 % se inclinan, hasta el 67 % se deslizan hacia abajo, hasta el 100 % se inclinan otra vez. Sus áreas no cambian en ningún momento."
+      },
+      "model": {
+        "intro": "Todas las cajas tienen el mismo fondo. Por eso el agua mide áreas: en una caja con el doble de área cabe el doble. Que las dos pequeñas llenen exactamente la grande es el teorema de Pitágoras:",
+        "theorem": "Los cuadrados sobre los dos lados cortos son juntos tan grandes como el cuadrado sobre el largo. Con 30, 40 y 50 cm: 900 cm² y 1600 cm² dan 2500 cm², y 2,7 L y 4,8 L dan 7,5 L. Vale para todo triángulo rectángulo, largo y estrecho o tan ancho como alto.",
+        "other": "Sin ángulo recto no sale justo. Cuánto falta o sobra lo dice el teorema del coseno:",
+        "cosines": "A 90° el coseno es cero, y la fórmula se convierte en el teorema de Pitágoras. Con a = 30 cm y b = 40 cm, a 60° sobran nada menos que 3,6 L de los 7,5 L, y a 120° queda libre otro tanto. Ya a 89° dejan de caber 0,13 L.",
+        "shapes": "No hace falta que sean cuadrados. Con triángulos equiláteros también sale, y con semicírculos o estrellas, siempre que los tres tengan la misma forma y solo cambien de tamaño:",
+        "similar": "Cada una de estas figuras es una parte fija del cuadrado sobre su lado; el triángulo equilátero, por ejemplo, es 0,433 veces el cuadrado. Este factor está en los dos lados y no cambia nada.",
+        "strips": "En cambio, unas franjas que miden todas 20 cm de alto no tienen la misma forma. Su área crece solo con la longitud. El agua cabría justo si a y b juntos fueran tan largos como c. Pero el camino por la esquina es siempre más largo: con 30, 40 y 50 cm sobran 1,2 L.",
+        "link_scaling": "Por qué importa tanto que las áreas crezcan con el cuadrado de la longitud se ve en",
+        "history": "La regla es más antigua que su nombre. En Mesopotamia estaba extendida más de mil años antes de Pitágoras. En una tablilla de arcilla de allí, escrita entre 1800 y 1600 a. C., figura, según la lectura habitual, la diagonal 42,426 para un cuadrado de lado 30. Es correcta con un error menor que una diezmilésima. Qué aportó el propio Pitágoras al teorema es objeto de discusión.",
+        "link_papersize": "La relación entre la diagonal y el lado del cuadrado, la raíz de 2, está también en cada hoja A4:"
+      },
+      "computed": {
+        "level": "La página calcula cien veces por segundo. Primero busca a qué altura está el agua en cada caja girada: divide el margen por la mitad hasta que el área bajo la superficie es la correcta. Después deja pasar agua por cada abertura, de la superficie más alta a la más baja:",
+        "pour": "Cuanto mayor es la diferencia de altura, más rápido corre el agua; es la ley de Torricelli. Si la superficie más alta está por debajo de la abertura, no corre nada.",
+        "full": "Cuando la caja de c está llena, las otras dos se igualan a través de ella. Las aberturas tienen aquí 4 cm². Este número es elegido: determina cuánto tarda el trasvase, pero no cómo acaba.",
+        "left_out": "No se calculan el grosor de las paredes, el aire que tiene que salir de las cajas, el vaivén del agua ni las gotas que se quedan en las esquinas. Por eso en una rueda real puede faltar un poco."
+      },
+      "sweet": {
+        "trick": "Los dos cuadrados pequeños se pueden llevar al grande sin que cambie su área. Mueva el control hacia la derecha:",
+        "steps": "Si empuja de lado un montón de papel, sigue habiendo el mismo papel. Aquí pasa lo mismo: la base y la altura se conservan, y con ellas el área. Al final los dos cuadrados quedan uno junto al otro como franjas y llenan el grande sin huecos.",
+        "strips": "La franja de a es tan ancha como la sombra del lado a sobre el lado largo, y la de b como la sombra de b. Con 30, 40 y 50 cm son 18 cm y 32 cm, en total 50 cm. Euclides demostró el teorema hacia el 300 a. C. con esas mismas franjas.",
+        "only": "¿Por qué hace falta el ángulo recto? El primer empujón convierte el cuadrado en una figura inclinada con dos lados verticales. Solo con el ángulo recto miden exactamente lo mismo que c. Con cualquier otro ángulo, la franja sale demasiado corta o demasiado larga."
+      },
+      "symbols": {
+        "ab": "los dos lados del ángulo",
+        "c": "el lado opuesto al ángulo",
+        "gamma": "ángulo entre a y b",
+        "k": "área de la figura sobre un lado de longitud 1",
+        "pq": "ancho de las franjas en que se convierten los cuadrados de a y b",
+        "dV": "agua que pasa por una abertura en un paso",
+        "S": "área de la abertura, 4 (elegida)",
+        "g": "aceleración de la gravedad, 981",
+        "h": "diferencia de altura entre las dos superficies; si la más baja está por debajo de la abertura, la altura sobre la abertura",
+        "dt": "duración de un paso, 0,01"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pythagoras": {
+          "triple": {
+            "title": "Tres números enteros: 20, 21 y 29",
+            "setting": "a = 20 cm, b = 21 cm, 90°, cuadrados, volcada.",
+            "reads": "El lado c.",
+            "why": "Comprueba el teorema en un triángulo cuyos tres lados son enteros: 400 y 441 dan 841, que es 29 por 29."
+          },
+          "tablet": {
+            "title": "La diagonal de la tablilla de arcilla: 42,426",
+            "setting": "a = b = 30 cm, 90°, cuadrados, volcada.",
+            "reads": "El lado c, la diagonal de un cuadrado de lado 30.",
+            "why": "Comprueba con un número que alguien escribió hace más de 3500 años: 42, 25 sesentavos y 35 partes de 3600."
+          },
+          "acute": {
+            "title": "Sin ángulo recto, 60°: 36,06 cm",
+            "setting": "a = 30 cm, b = 40 cm, 60°, cuadrados, volcada.",
+            "reads": "El lado c.",
+            "why": "Comprueba el teorema del coseno. El coseno de 60° es 1/2, así que c² = 900 + 1600 − 1200 = 1300."
+          },
+          "triangles": {
+            "title": "Triángulos equiláteros en vez de cuadrados: 1082,5 cm²",
+            "setting": "a = 30 cm, b = 40 cm, 90°, triángulos equiláteros, volcada.",
+            "reads": "Las áreas sobre a y b juntas.",
+            "why": "Comprueba si el teorema vale también para otras formas: los dos triángulos pequeños juntos deben ser tan grandes como el de 50 cm."
+          },
+          "poured": {
+            "title": "Trasvasado de verdad: 7,5 L",
+            "setting": "a = 30 cm, b = 40 cm, 90°, cuadrados, volcada, hasta que el agua está quieta.",
+            "reads": "El agua en la caja de c.",
+            "why": "Comprueba que en el trasvase no se pierde agua y que toda cabe en la tercera caja.",
+            "step": "El teorema dice que el cuadrado de c es tan grande como los otros dos juntos. 50 cm por 50 cm por 3 cm de fondo son 7500 cm³, es decir, 7,5 L."
+          },
+          "strips": {
+            "title": "Franjas de igual altura: sobran 1,2 L",
+            "setting": "a = 30 cm, b = 40 cm, 90°, franjas de 20 cm de alto, volcada, hasta que el agua está quieta.",
+            "reads": "El agua que se queda en las cajas de a y b.",
+            "why": "Comprueba el caso en que no debe salir justo: las franjas no tienen la misma forma.",
+            "step": "El teorema vale solo para figuras de la misma forma. Con franjas de igual altura solo cuentan las longitudes: 30 + 40 − 50 = 20 cm de más, por 20 cm de alto, por 3 cm de fondo son 1200 cm³, es decir, 1,2 L."
+          }
+        }
+      },
+      "symbols": {
+        "pythagoras_a": "lado a",
+        "pythagoras_b": "lado b",
+        "pythagoras_c": "lado c",
+        "pythagoras_gamma": "ángulo entre a y b",
+        "pythagoras_A": "área del triángulo equilátero sobre c",
+        "pythagoras_V": "volumen del agua",
+        "pythagoras_d": "fondo de las cajas, 3",
+        "pythagoras_s": "altura de las franjas, 20"
+      }
+    }
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "seashell": {
+      "at": {
+        "shell": "Hold a big seashell to your ear and it rushes in there as if the sea were still inside. Far from any beach it does just the same, and so does an empty cup.",
+        "you": "Here you see the ear on the left and the shell against it, uncoiled to its full length. The noise of the room comes in through the gap between rim and head. The stronger the colour, the more the air pressure swings there. The curve below shows what gets louder at the ear and what gets softer."
+      },
+      "view_ear": "On the left the ear, against it the vessel with a gap; below, which frequencies are louder at the ear than in the room and which are softer",
+      "view_bands": "The noise at the ear in fourteen thirds of an octave, compared with the noise in the room and the threshold of hearing",
+      "view_vessels": "Shell and cup compared: the shell lifts several tones, the cup two that lie far apart",
+      "scene": {
+        "ear": "Ear",
+        "noise": "Noise of the room",
+        "coiled": "coiled up",
+        "pressure": "Colour: swing of pressure at {{hz}} Hz",
+        "louder": "Louder (+) or softer (−) at the ear, dB"
+      },
+      "chart": {
+        "at_ear": "at the ear",
+        "threshold": "threshold of hearing",
+        "room": "in the room",
+        "shell": "Shell, 45 cm long, 4.5 cm wide",
+        "cup": "Cup, 10 cm deep, 7 cm wide",
+        "bands_caption": "The noise in thirds of an octave. Coloured bars rise above the threshold of hearing, grey ones stay below it: those parts are not heard."
+      },
+      "play": {
+        "title": "Hold it to your ear",
+        "hint": "Let the shell rock at the ear: the gap opens and closes, and the tones wander. What is left when the room is quite silent?",
+        "caption": "Vessel and curve are computed, the head and the coiled shell are sketches, and the gap is drawn wider. Zero is the noise without a vessel. The curve is cut off below −30 dB.",
+        "pictures": {
+          "shell": "Shell",
+          "cup": "Cup",
+          "silent": "Anechoic room"
+        },
+        "status": {
+          "silent": "Nothing to hear: the room is so silent that even {{db}} dB more at {{hz}} Hz do not reach the threshold of hearing.",
+          "faint": "The one lifted most would be {{hz}} Hz, by {{db}} dB. But the room is so quiet that this tone stays below the threshold of hearing.",
+          "none": "No tone stands out by 3 dB. The one that gains most is {{hz}} Hz, by {{db}} dB.",
+          "one": "At the ear one tone stands out of the noise: {{hz}} Hz, {{db}} dB louder than in the room.",
+          "many": "At the ear {{tones}} tones stand out of the noise. The strongest is at {{hz}} Hz, {{db}} dB louder than in the room."
+        },
+        "vessel": "What shape is the vessel?",
+        "vessels": {
+          "shell": "Cone, like the shell",
+          "cup": "Cylinder, like the cup"
+        },
+        "sliders": {
+          "opening_cm2": "Gap at the rim",
+          "opening_cm2_hint": "How much area stays open between rim and head.",
+          "room_db": "Noise in the room",
+          "room_db_hint": "A very calm room has 20 to 30 dB, the anechoic chamber at the University of Salford −12.4 dB (A-weighted).",
+          "length_cm": "Length",
+          "length_cm_hint": "For the shell measured uncoiled, from the tip to the mouth.",
+          "mouth_cm": "Width of the mouth",
+          "mouth_cm_hint": "Across the opening that lies at the ear.",
+          "skin_percent": "What the skin swallows",
+          "skin_percent_hint": "The share of the sound’s energy that skin and hair in front of the mouth take up. 10% is our assumption."
+        },
+        "tiles": {
+          "raised": "Tones lifted out",
+          "raised_note": "at least 3 dB louder than in the room, up to 2500 Hz",
+          "strongest": "Strongest tone",
+          "strongest_note": "where the noise gains most",
+          "louder": "That much louder",
+          "louder_note": "10 dB is ten times the power",
+          "lowest": "Lowest tone",
+          "lowest_note": "the lowest peak of the curve",
+          "heard": "Parts that are heard",
+          "heard_note": "of {{all}} thirds of an octave between 100 Hz and 2 kHz",
+          "volume": "Air in the vessel",
+          "volume_note": "a cone holds a third of the cylinder"
+        },
+        "sound_hint": "Turn the volume down first. You hear an artificial noise up to 2500 Hz, filtered as the curve shows. How loud the room is you do not hear; where nothing is above the threshold of hearing, it stays silent. Nothing is stored or sent.",
+        "listen": "What would you like to hear?",
+        "listens": {
+          "vessel": "With the vessel",
+          "bare": "Without it"
+        }
+      },
+      "sweet": {
+        "answer": "One hears the room. There is a faint noise in every room: ventilation, the street, voices far away. Nearly every pitch is in it at once. The air in the shell joins in especially easily at some of them, and those get louder at the ear. Others arrive weaker than without the shell. What is left is a coloured noise.",
+        "silence": "So the shell makes no sound, it only selects. Put it into the anechoic room: the curve stays as it is, but there is nothing left for it to lift.",
+        "caption": "Shell and cup with the same gap. The cup lifts 355 Hz by 25.4 dB and 1797 Hz by 11.2 dB. The shell lifts four tones by at least 3 dB: 313, 650, 1007 and 1375 Hz.",
+        "cup": "A cup can do it too, it only sounds different. Its lowest tone stands far out, the next lies more than two octaves higher: it hums, rather. In the long, narrow shell several tones follow more closely, and none pushes itself forward so much: it rushes, rather.",
+        "swell": "Why does it remind us of the sea? Our reading: the hand is never quite still. As the gap grows from 0.5 to 6 cm², the shell’s lowest tone in the model moves from 232 to 331 Hz. The noise turns brighter and darker, a little like waves that come and go."
+      },
+      "model": {
+        "spring": "In the cup, and in short vessels with a narrow gap, the air in the vessel is a spring at the lowest tone, and the air in the gap swings to and fro on it like a mass. A bottle sounds the same way. The smaller the gap and the larger the vessel, the lower the tone.",
+        "lowest": "Helmholtz’s formula for this tone. It holds where the vessel is short against the wavelength. For the long shell it would give about 500 instead of 313 Hz: that shell’s lowest tone is already the first standing wave, tuned lower by the gap.",
+        "waves": "Above it, standing waves fit into the vessel. Inside a shell winds a passage that widens towards the mouth. Saroj Kumar Rath and P. C. Naik describe it in 2009 as a straight cone. In one of their shells the spiral had a radius of 3.6 cm at the open end; uncoiled, by their formula, that is 45 cm. That is how long ours is.",
+        "series": "With the vessel wide open, the cone (f) has tones at equal distances. The cylinder (g) begins an octave lower and leaves out every second one. A narrow gap shifts all the tones.",
+        "numbers": "With a gap of 3 cm² the shell’s tones lie at 313, 650, 1007 and 1375 Hz and are 12.1, 9.7, 6.5 and 3.6 dB louder than in the room. Between the first two the noise gets softer by up to 14 dB.",
+        "level": "The level at the ear is the level in the room plus what the vessel adds or takes away at that frequency. It does not amplify like a loudspeaker: it needs the room.",
+        "body": "And the blood in one’s veins? One often hears that this is the sound in the shell. Wikipedia counts sounds of the body among what one perceives. The acoustician Trevor Cox, though, says that in an anechoic chamber he would hear nothing with the shell, because the noise of the surroundings is missing. The body does not appear in our model, so it cannot rule it out.",
+        "real": "We have not found a measured curve of a shell at the ear. Of the shell in the University of Iowa’s collection it is said that it has several resonances below 300 Hz. In our model at most one lies that low. We do not know why; perhaps that shell is longer than our cone, or has more nooks.",
+        "to_bottles": "How the air in a vessel swings as a spring is shown by",
+        "to_pipes": "There are standing waves in long tubes at",
+        "to_equalloud": "Why low tones must be stronger to be heard is shown by"
+      },
+      "computed": {
+        "source": "Everything is worked out for each frequency by itself, without steps in time. Vessel and gap lie one behind the other: what flows through the gap fills the vessel.",
+        "series": "The pressure at the ear divided by the pressure in the room. Where YZ comes near −1 the fraction becomes large: that is a tone.",
+        "vessel": "How easily the air flows into the cone (Y₁) and into the cylinder (Y₂). The losses at the walls are in the wavenumber k; for the cone we take its mean width.",
+        "opening": "The gap, reckoned as a round hole of the same area: the air in it and its two ends. The outer one also radiates sound, which is the loss R. The numbers are from Neville Fletcher and others (2006).",
+        "skin": "The skin in front of the mouth is added to Y. If it swallows the share a of the energy, a/4 of the value of an open wall counts. The tones are the peaks of the curve between 60 and 2500 Hz.",
+        "noise": "The noise is equally strong in every third of an octave, and so in each 14.8 dB weaker than the whole room. In each we average what arrives and compare it with the threshold of young people with acute hearing (Ernst Terhardt’s approximation).",
+        "chosen": "Assumptions of our own are: the width of the shell, the even noise, a gap 3 mm deep, 10% for the skin, shell walls as rough as a wooden didgeridoo (β = 12) and perfectly smooth cup walls (β = 2.4).",
+        "left_out": "Not in the model are: the ear canal with its own resonance, which is there without a shell too; the bend and the chambers of the shell; the shadow of the head; sounds of the body. We do not reckon above 2500 Hz, since the air in wide vessels then swings across as well."
+      },
+      "symbols": {
+        "f1": "lowest tone",
+        "c": "speed of sound",
+        "A": "area of the gap",
+        "V": "air in the vessel",
+        "Le": "effective depth of the gap: some air before and behind it swings too",
+        "fn": "tones of the cone",
+        "gn": "tones of the cylinder",
+        "n": "number of the tone: 1, 2, 3 …",
+        "L": "length of the vessel",
+        "P": "sound level at the ear and in the room",
+        "p": "sound pressure at the ear and in the room",
+        "lg": "logarithm to base 10",
+        "Y": "admittance of the air in the vessel, with the skin",
+        "Z": "impedance of the gap",
+        "Y12": "admittance of the cone and of the cylinder",
+        "S": "area of the mouth",
+        "k": "wavenumber with the losses at the wall",
+        "beta": "roughness of the wall",
+        "d": "mean width of the vessel",
+        "rho": "density of the air",
+        "omega": "angular frequency, 2π times the frequency",
+        "j": "imaginary unit",
+        "t": "depth of the gap",
+        "D": "diameter of the round hole",
+        "Zi": "inertia and radiation at one end of the gap"
+      }
+    },
+    "checks": {
+      "cases": {
+        "seashell": {
+          "helmholtz": {
+            "title": "A short cup, nearly shut",
+            "setting": "Cup 5 cm deep, 7 cm wide, gap 0.5 cm².",
+            "reads": "Helmholtz’s formula: the air in the gap on the spring of the air in the cup.",
+            "why": "Checks the lowest tone in the known limiting case. The formula takes the air in the cup for a single spring; 5% is allowed.",
+            "step": "The source adds 0.3 diameters for one end of the neck. The gap has two ends, so 0.6 diameters are added here to its 3 mm."
+          },
+          "octave": {
+            "title": "A cone wide open: an octave",
+            "setting": "Shell 60 cm long, 3 cm wide, gap 6 cm².",
+            "reads": "A cone with a closed tip sounds roughly like an open pipe: the second tone has twice the frequency.",
+            "why": "Tells the cone from the cylinder, where it would be three times. The gap is a little narrower than the mouth, so 3% is allowed."
+          },
+          "quarter": {
+            "title": "A long tube, shut at one end",
+            "setting": "Cylinder 60 cm long, 3 cm wide, gap 6 cm².",
+            "reads": "A quarter of the wavelength fits into the tube, which acts 0.3 diameters longer at its open end.",
+            "why": "Checks the cylinder as a stopped pipe. The gap is a little narrower than the tube, so 4% is allowed."
+          },
+          "threshold": {
+            "title": "The threshold of hearing at 1 kHz",
+            "setting": "The page as it starts; the bar at 1000 Hz.",
+            "reads": "How loud a tone of 1 kHz must be for young people with acute hearing just to hear it.",
+            "why": "Checks the line that decides what is heard."
+          },
+          "by_hand": {
+            "title": "The cup at 500 Hz, worked out again",
+            "setting": "Cup 10 cm deep, 7 cm wide, gap 3 cm², skin 10%.",
+            "reads": "How much softer 500 Hz is in the cup than in the room.",
+            "why": "Checks the whole chain with walls, skin and gap by a second way.",
+            "step": "The sources give walls and ends one by one. Here real numbers are used: real and imaginary part apart, the tangent by the double angle."
+          },
+          "silent": {
+            "title": "No noise, no sea",
+            "setting": "The shell in the anechoic room, −12.4 dB.",
+            "reads": "Where the level at the ear is below the threshold of hearing everywhere, zero thirds of an octave are heard.",
+            "why": "Checks that the shell makes nothing by itself. The acoustician Trevor Cox foretells the same: without noise around there is nothing to hear."
+          }
+        }
+      },
+      "symbols": {
+        "seashell_c": "speed of sound",
+        "seashell_L": "length of the vessel",
+        "seashell_A": "area of the gap",
+        "seashell_f1": "lowest tone",
+        "seashell_V": "air in the vessel",
+        "seashell_t": "depth of the gap",
+        "seashell_D": "diameter of the round hole with the gap’s area",
+        "seashell_f12": "the two lowest tones",
+        "seashell_d": "width of the tube",
+        "seashell_T": "threshold of hearing",
+        "seashell_fk": "frequency",
+        "seashell_Y": "admittance of the air in the cup",
+        "seashell_YH": "admittance of the skin",
+        "seashell_Z": "impedance of the gap",
+        "seashell_S": "area of the mouth",
+        "seashell_rho": "density of the air",
+        "seashell_k": "wavenumber with the losses at the wall",
+        "seashell_a": "share of the energy the skin swallows",
+        "seashell_j": "imaginary unit",
+        "seashell_lg": "logarithm to base 10",
+        "seashell_N": "number of thirds of an octave heard",
+        "seashell_PO": "level at the ear in a third of an octave",
+        "seashell_PR": "level in the room in a third of an octave",
+        "seashell_p": "sound pressure at the ear and in the room"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "voronoi": {
+      "at": {
+        "task": "Egy darab földön kutak állnak, és minden ház a legközelebbiről hordja a vizet. Hol húzódik a határ két kút között, és melyik mennyi földet lát el?",
+        "page": "Itt kutakat és egy házat mozgat, és látja, hogyan vándorolnak velük a határok. Ezután hagyja, hogy minden kút a mezője közepére húzódjon, újra meg újra: a mezők egyenletesebbek lesznek. Bundaként rajzolva a recés zsiráfra emlékeztetnek."
+      },
+      "view_land": "Térkép: számozott kutak, mindegyik körül a mezője egyenes határokkal, és egy ház az útjával a legközelebbi kúthoz",
+      "view_coat": "Ugyanezek a mezők bundaként: barna foltok, közöttük világos hézagokkal",
+      "view_chart": "Diagram: a jellemző út a legközelebbi kúthoz minden kör után, és szaggatott vonallal a határ, amelyet az egyforma hatszögek szabnak",
+      "play": {
+        "title": "A föld felosztása",
+        "hint": "Húzzon egy kutat vagy a házat máshová, vagy koppintson a földre, hogy oda tegye a házat. Ezután indítsa el a középre húzást.",
+        "start": "A kutak kezdetben",
+        "starts": {
+          "scattered": "véletlenszerűen állnak",
+          "grid": "négyzetrácsban állnak",
+          "london": "úgy, mint Londonban 1854-ben"
+        },
+        "look": "Rajzolva mint",
+        "looks": {
+          "map": "térkép",
+          "coat": "zsiráfbunda"
+        },
+        "rounds": "Körök",
+        "rounds_hint": "Egy körben minden kút a mezője közepére húzódik, aztán a földet újra felosztjuk. Két kör között a kutak egyenesen siklanak.",
+        "count": "Kutak száma",
+        "house_x": "Ház, a bal széltől",
+        "house_y": "Ház, az alsó széltől",
+        "again": "Új elosztás",
+        "caption_map": "Karikák: a kutak. Keresztek: a mezők közepei, oda húzódnak a kutak. Színes: az a mező, amelyben a ház áll.",
+        "caption_coat": "A foltok a kutak mezői, közöttük világos hézaggal. Maguk a kutak nincsenek kirajzolva.",
+        "london": "A 7-es a Broad Street-i szivattyú. Az első kör előtt a 13 szivattyú úgy áll, mint John Snow térképén.",
+        "chart_caption": "A pont a földet jelöli, ahogy fent látható. Ennyi kúttal senki sem jut a szaggatott vonal alá.",
+        "status": {
+          "own": "A ház kútja a(z) {{well}}. számú, az út {{near}} m hosszú. A(z) {{second}}. számú kútig {{far}} m lenne.",
+          "border": "A ház határon áll: a(z) {{well}}. és a(z) {{second}}. számú kút egyforma messze van, {{near}} m-re.",
+          "corner": "A ház sarkon áll: legalább három kút van egyforma messze, {{near}} m-re, köztük a(z) {{well}}. és a(z) {{second}}. számú.",
+          "even": "Mind a {{patches}} folt csaknem egyforma nagy mezőhöz tartozik.",
+          "coat": "A {{patches}} mező közül a legnagyobb {{ratio}}-szer akkora, mint a legkisebb. A középre húzás többnyire kiegyenlíti a méreteket."
+        },
+        "tiles": {
+          "typical": "Jellemző út a kúthoz",
+          "farthest": "Leghosszabb út",
+          "largest": "Legnagyobb mező",
+          "smallest": "Legkisebb mező"
+        }
+      },
+      "chart": {
+        "axis_y": "Jellemző út a legközelebbi kúthoz, m",
+        "hexagon": "Határ: csupa egyforma hatszög",
+        "axis_x": "Körök"
+      },
+      "model": {
+        "intro": "A föld 1500 m oldalú négyzet, vagyis 225 hektár. Minden hely ahhoz a kúthoz tartozik, amelyik légvonalban a legközelebb van hozzá. Az ilyen felosztás neve Voronoj-diagram, Georgij Voronoj matematikus után.",
+        "nearest": "Az x hely az i kút mezőjében van, ha egyetlen másik j kút sincs közelebb hozzá.",
+        "cut": "Hol húzódik a határ? Ha csak két kút van, pontosan középen: összekötjük őket egy vonallal, és a felezőpontján át húzunk egy másikat, rá merőlegesen.",
+        "border": "Ennek az egyenesnek minden pontja egyforma messze van mindkét kúttól. A képlet azt mondja: a felezőpontból a helyhez vezető út merőleges a kutakat összekötő vonalra.",
+        "corner": "Több kút esetén a földet minden másik kút miatt egyszer elvágjuk az ahhoz tartozó egyenes mentén. Ami marad, az a mező: egyenes szélű sokszög, befelé ugró sarok nélkül. A föld belsejében lévő saroktól három vagy több kút van egyforma messze.",
+        "snow": "1854-ben Londonban, a Soho negyedben kitört a kolera. John Snow orvos 83 halálesetnek járt utána. Csak 10 történt olyan házban, amely egyértelműen közelebb volt egy másik szivattyúhoz, 73 pedig a Broad Street-i szivattyú körzetében. A tíz közül is öt család mindig onnan hordta a vizet, három gyerek pedig a közelébe járt iskolába.",
+        "line": "Később Snow a térképén vonalat húzott a szivattyú köré: onnan a Broad Street ugyanolyan messze volt, mint valamelyik környező szivattyú. Ő azonban az utcán mért legrövidebb utat vette. A mi oldalunk légvonalban számol, ezért itt másmilyen a mező alakja.",
+        "giraffe": "A recés zsiráfnak sokszögletű barna foltjai vannak, vékony világos vonalakkal elválasztva. Ez hasonlít egy Voronoj-diagramra, de nem jelenti azt, hogy a foltok így keletkeznek. Egy kutatási modellben ehhez bőrsejtek osztódnak és hatnak egymásra; ezt itt nem számítjuk ki.",
+        "link_zebra": "Egy másik modellt az állatok bundájára, két anyaggal, itt talál:"
+      },
+      "computed": {
+        "rule": "A középre húzás körökben megy: minden kút a mezője közepére húzódik, aztán újra felosztjuk a földet. Az eljárást Stuart Lloyd javasolta 1957-ben, jelek átviteléhez.",
+        "centre": "A közép a mező súlypontja. A mezőt háromszögekre bontjuk, mindegyik a kúttól egy oldalig ér, és átlagoljuk a súlypontjaikat; a nagy háromszögek többet számítanak.",
+        "typical": "Mennyire jó egy felosztás? Az oldal minden helyre veszi a kútjához vezető út négyzetét, átlagolja az egész földre, és gyököt von. A hosszú utak így többet számítanak, mint a szokásos átlagban.",
+        "better": "Ezért segít a középre húzás: az első rész nem függ a kúttól, a második eltűnik, ha a kút középen áll. Ha ezután újra felosztjuk a földet, minden hely olyan kutat kap, amely legfeljebb olyan messze van, mint előtte. Egyetlen kör sem teszi hosszabbá a jellemző utat.",
+        "hexagon": "Ennél kevesebb nem lehet: ilyen hosszú lenne a jellemző út, ha minden mező egyforma szabályos hatszög lenne. Fejes Tóth László bizonyította, hogy n kút egy négyzetben sosem jobb ennél. Egy négyzetet így nem lehet maradék nélkül kitölteni, ezért mindig marad különbség.",
+        "numbers": "A kezdeti példában 20 kúttal a jellemző út először 247 m, egy kör után 170 m, hatvan kör után 138 m. A határ 134 m. A legnagyobb mező 29,2 hektárról 13,0-ra zsugorodik, a legkisebb 2,8-ról 8,8-ra nő.",
+        "left_out": "Nem számítjuk: az utcákat, a dombokat, azt, hogy mennyi vizet ad egy kút, és hogy hol hányan laknak. A szélén a föld egyszerűen véget ér; a kívül álló kutak elvennének valamit az ottani mezőkből. A véletlenszerűen elosztott kutak itt legalább 90 m-re állnak egymástól."
+      },
+      "sweet": {
+        "trick": "Senki sem tervezi meg az egész földet. Minden kút csak a saját mezőjét ismeri, és annak a közepére húzódik. Az egész mégis egyenletes lesz, mert minden elmozdulás a szomszédokkal közös határokat is eltolja.",
+        "first": "A legtöbb azonnal megtörténik. A kezdeti példában a jellemző út hatvan kör alatt 109 m-rel lesz rövidebb, ebből 77 m-t már az első elér.",
+        "grid": "A legjobbat azonban az eljárás nem feltétlenül találja meg. A négyzetrácsban minden kút már középen áll, ezért semmi sem mozdul: 153,1 m, pedig a határ 150,2 m. Húzzon egyetlen kutat kicsit oldalra, aztán indítsa el. A mi próbáinkban a rács sosem tért vissza; legtöbbször 152,9 m-nél állt meg, ami egy kicsit jobb.",
+        "link_honeycomb": "Hogy a méhek miért építenek hatszögeket, itt látható:"
+      },
+      "symbols": {
+        "x": "egy hely a földön",
+        "pi": "az i kút helye",
+        "pj": "bármelyik másik, j kút helye",
+        "way": "távolság légvonalban",
+        "xb": "egy hely a határon",
+        "m": "a két kút közötti felezőpont",
+        "pij": "a két kút helye",
+        "s": "a mező közepe, a súlypontja",
+        "A": "a mező területe",
+        "Dk": "a kút és a k oldal közötti háromszög területe",
+        "ck": "ennek a háromszögnek a súlypontja",
+        "w": "jellemző út a legközelebbi kúthoz",
+        "F": "az egész föld területe",
+        "Zi": "az i kút mezője",
+        "w6": "a lehető legkisebb jellemző út",
+        "n": "a kutak száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voronoi": {
+          "broad": {
+            "title": "A Broad Street mezője: 21,7 ha",
+            "setting": "London 1854-ben, az első kör előtt.",
+            "reads": "A 7-es szivattyú mezőjének területe; a kép színesen mutatja.",
+            "why": "Az egész felosztást ellenőrzi egy olyan mezőn, amelyet mások számítottak ki: egy adatcsomag Snow térképéhez mind a 13 mező sarkait tartalmazza."
+          },
+          "border": {
+            "title": "Két szivattyú határán: 192,3 m",
+            "setting": "London 1854-ben, a ház pontosan a 6-os és a 7-es szivattyú között.",
+            "reads": "Az út a háztól a második legközelebbi szivattyúig.",
+            "why": "Azt ellenőrzi, hogy a határ két kút között középen van: a második legközelebbihez ugyanolyan hosszú az út, mint a legközelebbihez.",
+            "step": "A szivattyúk az egyik irányban 370,7 m-re, a másikban 102,6 m-re vannak egymástól, együtt √(370,7² + 102,6²) = 384,6 m. Ennek a fele 192,3 m."
+          },
+          "corner": {
+            "title": "Egy sarkon: három szivattyú, mind 284,1 m-re",
+            "setting": "London 1854-ben, a ház a 6-os, 7-es és 8-as mező közötti sarkon.",
+            "reads": "Az út a háztól a legközelebbi szivattyúig.",
+            "why": "Azt ellenőrzi, hogy egy saroktól három kút van egyforma messze: ez a mindhármon átmenő kör középpontja.",
+            "step": "A három szivattyú 384,6, 470,4 és 562,0 m oldalú háromszöget alkot. A csúcsain átmenő kör sugara 284,1 m."
+          },
+          "square": {
+            "title": "A négyzetrács: 153,1 m",
+            "setting": "Négyzetrács 16 kúttal.",
+            "reads": "A jellemző út a kúthoz.",
+            "why": "A jellemző utat ellenőrzi egy olyan mezőn, amelynél kézzel is kiszámítható.",
+            "step": "Minden mező b = 1500/4 = 375 m oldalú négyzet, közepén a kúttal. Az út négyzetének átlaga mindkét irányban b²/12, együtt b²/6, és 375/√6 = 153,1 m."
+          },
+          "hexagon": {
+            "title": "A határ 16 kútra: 150,2 m",
+            "setting": "Négyzetrács 16 kúttal.",
+            "reads": "A szaggatott vonal a diagramon.",
+            "why": "Azt a határt ellenőrzi, amelyet az egyforma hatszögek szabnak. A szám egy táblázatban áll, a határ bizonyítása a második forrásban."
+          },
+          "halves": {
+            "title": "Két kút felezi a földet: 484,1 m",
+            "setting": "Két véletlenszerűen elosztott kút hatvan kör után.",
+            "reads": "A jellemző út a kúthoz.",
+            "why": "A középre húzást ellenőrzi a nyugalomig: két bárhonnan induló kút két egyforma téglalap közepén végzi.",
+            "step": "Mindkét fél 750-szer 1500 m, közepén a kúttal: √((750² + 1500²)/12) = 484,1 m."
+          }
+        }
+      },
+      "symbols": {
+        "voronoi_w": "jellemző út a kúthoz",
+        "voronoi_b": "a mező szélessége",
+        "voronoi_h": "a mező magassága",
+        "voronoi_A": "a mező területe",
+        "voronoi_xk": "a mező k-adik sarka a térképen",
+        "voronoi_d": "út a háztól a kútig",
+        "voronoi_a": "a két szivattyú távolsága",
+        "voronoi_abc": "a három szivattyú alkotta háromszög oldalai",
+        "voronoi_K": "ennek a háromszögnek a területe",
+        "voronoi_s": "ennek a háromszögnek a fél kerülete",
+        "voronoi_G": "a hatszög jellemző száma, 0,080187537",
+        "voronoi_F": "a föld területe",
+        "voronoi_n": "a kutak száma"
+      }
+    }
+  }
+}

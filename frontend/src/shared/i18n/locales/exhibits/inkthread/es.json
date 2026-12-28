@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "inkthread": {
+      "at": {
+        "pipe": "El agua pasa de un depósito, por una embocadura, a un tubo de vidrio horizontal. Un tubito añade tinta justo en el centro. Mientras el agua va despacio, la tinta forma un hilo recto a lo largo de todo el tubo.",
+        "tap": "Abra un poco más el grifo del final. Primero pasan manchas sueltas de remolinos; luego el hilo se rompe del todo y el color llena el tubo.",
+        "reynolds": "Así lo describió Osborne Reynolds en 1883. El número que aparece al pie del dibujo lleva su nombre."
+      },
+      "view_pipe": "Un depósito, un tubo de vidrio y un grifo; en el centro del tubo, un hilo de tinta; debajo, la escala del número de Reynolds",
+      "view_loss": "La pérdida de presión por metro de tubo según la velocidad, con el hilo recto y roto",
+      "view_edge": "La velocidad a la que se rompe el hilo, según el ancho del tubo",
+      "scene": {
+        "straight": "hilo recto",
+        "patches": "pasan manchas de remolinos",
+        "torn": "hilo roto",
+        "scale": "n.º de Reynolds Re"
+      },
+      "chart": {
+        "up": "Pérdida de presión por metro de tubo (Pa)",
+        "along": "Velocidad del agua (m/s)",
+        "straight": "recto",
+        "torn": "roto",
+        "caption": "Punto: su agua. Línea continua: lo que ocurre con esta entrada; discontinua: lo que costaría con la otra. En la franja de color la pérdida cambia con cada mancha de remolinos; allí hay una raya en vez del punto."
+      },
+      "edge": {
+        "up": "Velocidad del agua (m/s)",
+        "along": "Ancho del tubo (mm)",
+        "straight": "recto",
+        "torn": "roto",
+        "calm": "entrada tranquila"
+      },
+      "play": {
+        "title": "Abrir el grifo",
+        "hint": "Haga correr el agua más deprisa hasta que el hilo se rompa. Luego estreche el tubo, enfríe el agua o calme la entrada: ¿vuelve a enderezarse el hilo?",
+        "caption": "Qué se mueve: el agua con granitos finos, de izquierda a derecha, y en los remolinos la tinta. El agua más rápida se dibuja más rápida, pero no a escala. Que el hilo se rompa está calculado; dónde se rompe y cómo se riza está dibujado.",
+        "inflow": "Entrada",
+        "inflows": {
+          "ordinary": "normal",
+          "calm": "muy tranquila"
+        },
+        "speeds": {
+          "slow": "Lento",
+          "faster": "Algo más rápido",
+          "fast": "Rápido"
+        },
+        "speed": "Velocidad del agua",
+        "speed_hint": "La velocidad media en el tubo. La marca indica hasta dónde el hilo sigue recto, si cabe en la escala.",
+        "width": "Ancho del tubo",
+        "water": "Temperatura del agua",
+        "water_hint": "El agua caliente es más fluida: a 50 °C, algo más de la mitad de viscosa que a 20 °C.",
+        "reynolds": "Número de Reynolds",
+        "edge": "Recto hasta",
+        "litres": "Caudal",
+        "viscosity": "Viscosidad",
+        "loss_straight": "Pérdida, hilo recto",
+        "loss_torn": "Pérdida, hilo roto",
+        "loss_torn_note": "calculada desde Re = 4000",
+        "status": {
+          "straight": "El hilo sigue recto: número de Reynolds {{re}}. En este tubo, hasta {{edge}} m/s.",
+          "calm": "Número de Reynolds {{re}}, y aun así el hilo sigue recto, porque el agua entra muy tranquila. Aquí, hasta {{edge}} m/s.",
+          "patches": "Pasan manchas de remolinos y entre ellas el hilo está recto: número de Reynolds {{re}}. Así es aquí de {{edge}} a {{high}} m/s.",
+          "torn": "El hilo está roto: número de Reynolds {{re}}. Cada metro de tubo cuesta {{times}} veces la presión que con el hilo recto."
+        }
+      },
+      "symbols": {
+        "Re": "número de Reynolds",
+        "rho": "densidad del agua",
+        "v": "velocidad media del agua",
+        "D": "ancho del tubo",
+        "eta": "viscosidad del agua",
+        "vk": "velocidad hasta la que el hilo sigue recto",
+        "f": "factor de fricción",
+        "dp": "pérdida de presión por metro de tubo"
+      },
+      "model": {
+        "intro": "En el tubo compiten dos cosas. La inercia puede arrastrar una perturbación y hacerla crecer, si es lo bastante grande; la viscosidad, el rozamiento interno del agua, la alisa. Osborne Reynolds halló que lo que cuenta es su relación:",
+        "reynolds": "Inercia frente a viscosidad: agua más rápida, un tubo más ancho y un líquido más fluido aumentan el número. No tiene unidad.",
+        "edge": "Despejando: la velocidad a la que el número de Reynolds llega a 2300. En el tubo de la página, de 20 mm y con agua a 20 °C, son 0,116 m/s.",
+        "borders": "La página usa límites fijos, como los dan los libros de texto: por debajo de 2300, recto (laminar); por encima de 4000, remolinos por todas partes (turbulento); entre ambos, manchas de remolinos. Eso vale para agua que entra de forma normal. Con la entrada muy tranquila, en el modelo el hilo sigue recto hasta 13 000 y luego se rompe de golpe.",
+        "measured": "En realidad el límite no es tan nítido. En tubos de plomo con agua agitada, Reynolds halló un límite inferior cercano a 2000. Vasudevan Mukund y Björn Hof midieron desde dónde las manchas de remolinos ya no se extinguen, por largo que sea el tubo: entre 2020 y 2060.",
+        "loss": "El rozamiento cuesta presión: sin empuje desde atrás el agua se pararía. Cuánto cuesta un metro de tubo está en el factor de fricción.",
+        "friction": "Arriba, para el hilo recto, según Hagen y Poiseuille; abajo, para remolinos en un tubo liso, según medidas que resumió Blasius, válida hasta Re = 100 000.",
+        "f_straight": "factor de fricción con el hilo recto",
+        "f_torn": "factor de fricción con el hilo roto",
+        "numbers": "En el tubo de la página pasan, en el límite inferior, 2,2 litros por minuto; un cubo de 10 litros tarda así 4,6 minutos. Quien lo llene más deprisa con una entrada normal tiene, en el modelo, remolinos en el tubo. Con el hilo recto, el doble de velocidad cuesta el doble de presión; en los remolinos, 3,4 veces: 80,8 Pa por metro a 0,3 m/s y 271,9 Pa a 0,6 m/s.",
+        "energy": "La pérdida de presión también es energía: 1 Pa significa 1 julio por cada metro cúbico de agua. Con el hilo recto, las capas de agua se rozan entre sí; si no, los remolinos toman la energía y se deshacen en otros cada vez menores. Al final, en ambos casos, es calor."
+      },
+      "computed": {
+        "closed": "No hay pasos de tiempo. Del ancho, la velocidad y la temperatura sale el número de Reynolds; de él y de la entrada, el estado del hilo; y la pérdida de presión es una fórmula cerrada. La viscosidad del agua sale de una fórmula ajustada; la densidad se queda en 998 kg/m³.",
+        "explicit": "Las mismas dos pérdidas con el número de Reynolds sustituido: arriba (I) con el hilo recto, abajo (II) con el hilo roto. Arriba solo cuenta la viscosidad y no la densidad; abajo cuenta casi solo la inercia.",
+        "drawn": "Los remolinos están dibujados, no calculados. El lugar donde se rompe el hilo sigue lo que vio Reynolds: con la velocidad se acerca a la entrada, pero nunca a menos de unos 30 anchos de tubo.",
+        "left_out": "Se omite: el primer tramo tras la entrada, donde la corriente aún busca su forma y la pérdida es mayor; paredes rugosas, codos y válvulas; y lo fuerte que ha de ser un empujón para romper el hilo. Solo las dos entradas lo representan."
+      },
+      "sweet": {
+        "answer": "Cuando velocidad por ancho es bastante grande frente a la viscosidad: en el modelo, con entrada normal, desde un número de Reynolds de 2300. Por eso, en un tubo la mitad de ancho, el hilo se rompe solo al doble de velocidad: con 10 mm desde 0,23 m/s, con 20 mm desde 0,12 m/s. Y el agua caliente lo rompe antes: a 0,1 m/s sigue recto a 20 °C (Re = 1989), pero ya no a 50 °C (Re = 3658).",
+        "caption": "Los límites para agua a 20 °C, ambos ejes en potencias de diez. Línea inferior: recto hasta aquí. Superior: roto desde aquí. Entre ambas pasan manchas de remolinos. Discontinua: hasta donde el hilo sigue recto con una entrada muy tranquila.",
+        "push": "Pero el número solo no decide. Reynolds tuvo la impresión de que hace falta una perturbación para que el hilo se rompa. Si dejaba entrar el agua muy tranquila, seguía recto hasta cerca de 13 000. La misma agua, en el mismo tubo y a la misma velocidad, puede hacer ambas cosas: a 0,3 m/s un metro cuesta 24,1 Pa con el hilo recto y 80,8 Pa con el hilo roto.",
+        "vessels": "Lo que cuesta una corriente lisa en tubos estrechos lo muestra también",
+        "unstir": "Con un número de Reynolds muy inferior a 1, la tinta incluso se puede desmezclar:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inkthread": {
+          "number": {
+            "title": "Número de Reynolds en el tubo de la página: 996",
+            "setting": "Tubo de 20 mm, agua a 20 °C, 0,05 m/s.",
+            "reads": "Universidad de Warwick: el número de Reynolds es la relación entre fuerzas de inercia y viscosas. Wikipedia: el agua a 20 °C tiene 1,0016 mPa·s.",
+            "why": "Comprueba el número del que depende todo. La página usa una fórmula ajustada para la viscosidad; de ahí el 0,2 % de diferencia."
+          },
+          "edge": {
+            "title": "Tubo de 17 mm: recto hasta 0,136 m/s",
+            "setting": "Tubo de 17 mm, agua a 20 °C, entrada normal, 0,13 m/s: justo por debajo del límite.",
+            "reads": "Universidad de Warwick, ejemplo 1: ¿a qué velocidad alcanza el agua a 20 °C, en un tubo de 17 mm, el límite aceptado de 2300?",
+            "why": "Comprueba la velocidad en el límite con el ejercicio de un laboratorio universitario."
+          },
+          "calm": {
+            "title": "El tubo de vidrio de Reynolds, agua tranquila: 0,627 m/s",
+            "setting": "Tubo de 26,8 mm, agua a 10 °C, entrada muy tranquila, 0,6 m/s.",
+            "reads": "Reynolds 1883: para tubos de vidrio con agua casi en reposo vale este valor crítico, con anchos en metros y temperaturas en °C.",
+            "why": "Comprueba el límite con entrada tranquila con la fórmula del propio Reynolds. La página redondea a 13 000; de ahí hasta un 2 % de diferencia."
+          },
+          "straight": {
+            "title": "Pérdida de presión, hilo recto: 4,01 Pa/m",
+            "setting": "Tubo de 20 mm, agua a 20 °C, 0,05 m/s.",
+            "reads": "Wikipedia: para la corriente laminar, el factor de fricción 64/Re se sigue de la ley de Poiseuille, que procede de una solución exacta.",
+            "why": "Comprueba la pérdida con el hilo recto, con la viscosidad de la tabla."
+          },
+          "torn": {
+            "title": "Pérdida de presión, hilo roto: 80,8 Pa/m",
+            "setting": "Tubo de 20 mm, agua a 20 °C, entrada normal, 0,3 m/s.",
+            "reads": "Wikipedia: la fórmula de Blasius para tubos lisos vale hasta un número de Reynolds de 100 000.",
+            "why": "Comprueba la pérdida en los remolinos, con la viscosidad de la tabla."
+          },
+          "slope": {
+            "title": "La medida de Reynolds: exponente 1,722",
+            "setting": "Tubo de 20 mm, agua a 20 °C, la velocidad doblada de 0,3 a 0,6 m/s.",
+            "reads": "Reynolds 1883: por encima del límite, la pérdida en sus dos tubos de plomo crecía con la velocidad elevada a 1,722.",
+            "why": "Comprueba con qué fuerza crece la pérdida en los remolinos, con una medida. La fórmula de Blasius tiene 1,75; de ahí el 1,6 % de diferencia."
+          }
+        }
+      },
+      "symbols": {
+        "inkthread_Re": "número de Reynolds",
+        "inkthread_rho": "densidad del agua",
+        "inkthread_v": "velocidad media del agua",
+        "inkthread_D": "ancho del tubo",
+        "inkthread_eta": "viscosidad del agua",
+        "inkthread_vk": "velocidad hasta la que el hilo sigue recto",
+        "inkthread_P": "medida de la viscosidad de Reynolds, 1 a 0 °C",
+        "inkthread_T": "temperatura del agua",
+        "inkthread_dp": "pérdida de presión por metro de tubo",
+        "inkthread_dpv": "pérdida de presión a la velocidad v",
+        "inkthread_n": "exponente: con qué fuerza crece la pérdida con la velocidad"
+      }
+    }
+  }
+}

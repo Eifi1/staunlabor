@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "glasstear": {
+      "at": {
+        "drop": "Quand on laisse goutter du verre fondu dans l’eau froide, il se fige en une goutte à la queue longue et fine. On peut frapper sa tête avec un petit marteau, elle reste entière. Mais si l’on coupe la queue près de la tête, tout éclate d’un coup en miettes et en poussière.",
+        "page": "Voici une telle goutte, la tête ouverte. La moitié du bas montre où le verre est comprimé (bleu) et où il est étiré (orange), celle du haut sa température. Frappez, ou laissez refroidir une nouvelle goutte."
+      },
+      "view_drop": "Goutte de verre avec sa queue, la tête ouverte : en haut la température, en bas la compression et la traction dans le verre",
+      "view_chart": "Graphique : contrainte dans la tête, de la surface au centre ; dans la goutte froide, compression dehors, traction dedans",
+      "view_skin": "Graphique : la peau comprimée fait environ un septième de l’épaisseur du verre ; la même fissure reste dedans à la tête et la dépasse dans la queue",
+      "play": {
+        "title": "Frapper, entailler, refroidir",
+        "hint": "Frappez la tête, puis entaillez la queue, avec une fissure de même profondeur. Changez ensuite la profondeur et les épaisseurs.",
+        "strike_head": "Frapper la tête",
+        "nick_tail": "Entailler la queue",
+        "depth": "Profondeur de la fissure",
+        "depth_hint": "C’est la profondeur de la fissure que laisse le coup ou la lame. La page ne calcule pas jusqu’où va un coup donné.",
+        "head": "Épaisseur de la tête",
+        "tail": "Épaisseur de la queue",
+        "tail_hint": "À l’endroit de l’entaille. Les vraies gouttes ont des queues de 0,5 à 3 mm. Leur bout fin est presque sans contrainte : dans une étude, les gouttes n’éclataient que si la queue était coupée près de la tête.",
+        "cooling": "Refroidissement",
+        "cooling_hint": "C’est la chaleur que l’eau emporte par mètre carré et par degré. Les valeurs typiques vont de 500 à 10 000 pour l’eau et de 10 à 100 pour l’air. Celle de cette goutte est supposée.",
+        "caption": "La tête, la queue et la fissure sont agrandies de la même façon, mais la queue est dessinée bien trop courte : les gouttes entières mesurent environ 10 cm. Pour la queue, seule l’épaisseur de la peau comprimée est calculée, pas sa contrainte. La rupture va ici plus de 30 000 fois plus lentement qu’en réalité ; le nombre et la taille des morceaux sont dessinés librement.",
+        "chart_caption": "La contrainte dans la tête : au-dessus de la ligne du milieu elle tire, au-dessous elle comprime. Le trait épais est une fissure de la profondeur choisie dans la tête, le point montre ce qui règne à sa pointe.",
+        "status": {
+          "hot": "Le verre fondu touche l’eau à {{hot}} °C. Rien n’est encore sous contrainte.",
+          "runny": "Après {{seconds}} s : {{outer}} °C dehors, {{inner}} °C dedans. Le verre coule encore partout, sans contrainte.",
+          "shell": "Après {{seconds}} s : la peau est solide, le centre à {{inner}} °C coule encore. La surface est comprimée à {{squeeze}} MPa.",
+          "frozen": "Après {{seconds}} s : tout est solide. Le cœur continue de rétrécir et resserre la peau, à présent à {{squeeze}} MPa.",
+          "cold": "La goutte est froide. La surface est comprimée à {{squeeze}} MPa, le centre étiré à {{pull}} MPa. Frappez !",
+          "head_holds": "La tête tient. La fissure est profonde de {{depth}} mm et s’arrête dans la peau comprimée, épaisse de {{skin}} mm, qui la tient fermée.",
+          "head_bursts": "La goutte éclate. La fissure dans la tête est profonde de {{depth}} mm, la peau comprimée de {{skin}} mm seulement : elle est dans le cœur étiré et traverse tout en quelque {{micro}} millionièmes de seconde.",
+          "tail_holds": "La queue tient. La fissure est profonde de {{depth}} mm et s’arrête dans la peau comprimée, épaisse ici de {{skin}} mm.",
+          "tail_bursts": "La goutte éclate. La fissure dans la queue est profonde de {{depth}} mm, la peau comprimée de {{skin}} mm seulement : elle est dans le cœur étiré et traverse tout en quelque {{micro}} millionièmes de seconde.",
+          "pulled": "Après {{seconds}} s : la peau est solide et veut rétrécir, mais le centre chaud ({{inner}} °C) l’en empêche. Un instant, la surface est étirée à {{skin_pull}} MPa."
+        },
+        "tiles": {
+          "squeeze": "Compression en surface",
+          "pull": "Traction au centre",
+          "head_skin": "Peau comprimée, tête",
+          "tail_skin": "Peau comprimée, queue",
+          "bears": "Traction que la peau supporte",
+          "frozen": "Centre solide après"
+        }
+      },
+      "scene": {
+        "above": "En haut : dehors {{outer}} °C, dedans {{inner}} °C",
+        "below": "En bas : dehors {{outer}} MPa, dedans {{inner}} MPa",
+        "squeezed": "comprimé",
+        "pulled": "étiré"
+      },
+      "chart": {
+        "axis_y": "Contrainte en MPa",
+        "pulled": "étiré",
+        "squeezed": "comprimé",
+        "axis_x": "Profondeur sous la surface en mm"
+      },
+      "skin": {
+        "axis_y": "Profondeur en mm",
+        "bursts": "éclate",
+        "holds": "tient",
+        "tail": "queue",
+        "head": "tête",
+        "axis_x": "Épaisseur du verre en mm",
+        "caption": "La même fissure de 0,3 mm dans une queue de 1 mm d’épaisseur et dans une tête de 10 mm. En bleu, la peau comprimée."
+      },
+      "model": {
+        "outside_in": "Le verre fondu tombe dans l’eau, et sa peau se fige en premier. Dedans, le verre est encore chaud et coule. Dans le modèle, la peau est solide après un peu plus d’une seconde, le centre après 8,7 s seulement.",
+        "core": "En refroidissant, le cœur veut continuer de rétrécir, mais il tient à la peau, déjà solide. Il la resserre et se trouve lui-même étiré. Dans la goutte froide, il reste ainsi 642 MPa de compression en surface et 556 MPa de traction au centre.",
+        "flaws": "Le verre se casse le plus souvent à partir d’une fine fissure en surface, qu’une traction ouvre. Dans la peau comprimée, la fissure est tenue fermée : une traction venue de dehors doit d’abord annuler la compression avant de pouvoir ouvrir quoi que ce soit.",
+        "bears": "Voici la traction extérieure que la peau supporte dans le modèle : les 45 MPa que le verre ordinaire supporte en flexion, plus la compression déjà présente. Cela fait 687 MPa, un peu plus de quinze fois autant.",
+        "burst": "Dans le cœur, c’est l’inverse. Le verre y est déjà étiré sans que personne fasse rien. Une fissure qui arrive jusque-là est ouverte de force, avance toute seule, se ramifie et défait toute la goutte.",
+        "time": "Sur des gouttes de verre ordinaire, on a mesuré 2084 m/s, à 107 m/s près. Pour 10 cm, la longueur de la goutte entière, il faut alors à la rupture quelque 48 millionièmes de seconde.",
+        "panes": "Les vitres trempées, comme les vitres latérales de beaucoup de voitures, fonctionnent de même. On les refroidit à l’air, et leur contrainte est bien plus faible. Une vitre de 5 mm étirée au milieu à 50 MPa tombe en miettes à peu près aussi grosses que son épaisseur.",
+        "link_glassbreak": "Comment un son peut casser un verre, c’est ce que montre"
+      },
+      "computed": {
+        "ball": "Dans le modèle, la tête est une boule de 60 couches. Elle entre à 1000 °C dans une eau à 20 °C, et 600 pas de temps calculent comment la chaleur gagne l’extérieur.",
+        "heat": "Une couche refroidit quand il en sort plus de chaleur qu’il n’en entre. En surface, plus elle est encore chaude, plus l’eau en emporte.",
+        "freeze": "À 564 °C, le verre du modèle devient solide d’un seul coup. Au-dessus il coule, au-dessous il est élastique. Fondu, il rétrécit par degré trois fois plus que solide. À chaque pas, la couche solide et le cœur qui coule doivent continuer de s’ajuster, et ce qu’il faut pour cela s’ajoute à la contrainte. Si le verre fondu ne rétrécissait qu’autant que le verre solide, il resterait en surface un tiers de la compression, 214 MPa.",
+        "slow": "Pour un refroidissement lent, la compression en surface se calcule à la main. Le 3 vient du verre fondu, les 2/5 de la forme de boule. Pour un refroidissement rapide, la formule donne trop : 900 au lieu de 642 MPa pour la goutte de la page.",
+        "numbers": "Dans une tête de 10 mm, un refroidissement de 100 W/(m²·K), le haut de ce que donne l’air, laisse 135 MPa. Avec 1000, on a 734 MPa ; avec 3000, on a 904 MPa.",
+        "measured": "Sur de vraies têtes, on a mesuré de 400 à 700 MPa. Si les 642 MPa tombent entre les deux, cela tient au refroidissement supposé de 700 W/(m²·K). La peau comprimée des vraies têtes est plus mince que dans le modèle : environ 10 % de l’épaisseur mesurés, 14 % calculés.",
+        "left_out": "N’est pas calculé : que le verre vers 564 °C cède encore lentement ; les vides qui se forment dans les vraies gouttes ; la vapeur autour du verre chaud ; la vraie forme de la goutte ; jusqu’où va un coup et en combien de morceaux la goutte se défait."
+      },
+      "sweet": {
+        "trick": "La tête et la queue sont du même verre. C’est l’épaisseur qui change tout : la peau comprimée en occupe partout à peu près la même part, environ un septième. Dans une tête de 10 mm, cela fait 1,4 mm ; dans une queue de 1 mm, 0,15 mm seulement. Une fissure de 0,3 mm reste prise dans la peau de la tête. Dans la queue, elle est déjà dans le cœur.",
+        "share": "C’est l’épaisseur de la peau comprimée quand, au moment où le verre se fige, la température baisse du centre vers l’extérieur comme une parabole. Pour la boule, cela vaut si le refroidissement est lent ; avec les réglages de la page, on trouve de 14,0 à 14,4 % de l’épaisseur de la tête. Pour la queue, c’est une approximation.",
+        "hammer": "Une chose qui n’est pas calculée ici aide aussi la tête : les fissures d’un coup y courent plutôt le long de la surface que vers l’intérieur. Entre deux plaques de carbure, les têtes mesurées ont supporté environ 15 000 N."
+      },
+      "symbols": {
+        "max": "traction extérieure que la peau supporte",
+        "zero": "traction que le verre ordinaire supporte en flexion, 45",
+        "s": "compression en surface",
+        "tb": "durée de la rupture",
+        "L": "chemin du bout de la queue à la tête, 0,1",
+        "v": "vitesse de la rupture, 2084",
+        "T": "température",
+        "t": "temps depuis l’entrée dans l’eau",
+        "r": "distance au centre",
+        "kappa": "diffusivité thermique du verre, 5,6·10⁻⁷",
+        "k": "conductivité thermique du verre, 1",
+        "h": "refroidissement par l’eau",
+        "Tw": "température de l’eau, 20",
+        "R": "rayon de la tête",
+        "alpha": "dilatation du verre solide, 9·10⁻⁶",
+        "E": "module de Young, 70 000",
+        "nu": "coefficient de Poisson, 0,2",
+        "dT": "écart de température du centre à la surface quand celle-ci se fige",
+        "Tg": "température à laquelle le verre se fige, 564",
+        "d": "épaisseur de la peau comprimée",
+        "D": "épaisseur du verre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glasstear": {
+          "squeeze": {
+            "title": "Mesuré : 400 à 700 MPa de compression en surface",
+            "setting": "Tête de 10 mm, refroidissement de 700 W/(m²·K).",
+            "reads": "La compression à la surface de la tête.",
+            "why": "Vérifie la compression de la tête froide avec la mesure en lumière polarisée. On compare au milieu de l’intervalle, 550 MPa ; tout l’intervalle est admis. Le refroidissement est supposé."
+          },
+          "skin": {
+            "title": "Mesuré : une peau comprimée d’environ 10 % de l’épaisseur",
+            "setting": "Tête de 10 mm, refroidissement de 700 W/(m²·K).",
+            "reads": "L’épaisseur de la peau comprimée à la tête.",
+            "why": "Vérifie jusqu’où va la compression. Le modèle donne 1,41 au lieu d’environ 1,0 mm, deux cinquièmes de trop ; 45 % sont admis. Le résultat de la page n’en change pas : une fissure de 0,3 mm reste aussi prise dans 1,0 mm."
+          },
+          "slow": {
+            "title": "Refroidie lentement : 64,3 MPa",
+            "setting": "Tête de 5 mm, refroidissement de 100 W/(m²·K).",
+            "reads": "La compression à la surface de la tête.",
+            "why": "Vérifie tout le calcul de la contrainte sur un cas qui se fait à la main. La formule vaut pour un refroidissement de plus en plus lent ; 1 % est admis.",
+            "step": "Quand le verre se fige, la température baisse vers la surface comme une parabole, de ΔT = 100 · 0,0025 / 2 · 544 = 68 K. Dans la formule de la boule, cela donne 2/5 · 0,7875 · 68 = 21,4 MPa. Le verre fondu rétrécit trois fois plus : 64,3 MPa."
+          },
+          "freezes": {
+            "title": "Le centre se fige après 8,7 s",
+            "setting": "Tête de 10 mm, refroidissement de 700 W/(m²·K).",
+            "reads": "Le temps jusqu’à ce que le centre soit à 564 °C.",
+            "why": "Vérifie comment la chaleur sort de la boule, avec la série exacte. Les couches et les pas de temps de la page comptent pour un peu plus de 0,1 % ; 0,5 % est admis.",
+            "step": "hR/k = 3,5 donne les ζ de la deuxième ligne. La somme doit descendre à (564 − 20)/(1000 − 20) = 0,555. Elle y est à κt/R² = 0,193, donc après 8,68 s."
+          },
+          "tail": {
+            "title": "Une queue de 3 mm : 0,44 mm de peau comprimée",
+            "setting": "Queue de 3 mm.",
+            "reads": "L’épaisseur de la peau comprimée dans la queue.",
+            "why": "Vérifie la part de la peau dans l’épaisseur d’une tige, sur laquelle repose la réponse de la page.",
+            "step": "La contrainte le long de la tige est nulle là où la température, quand le verre se fige, est juste à sa moyenne. Une parabole 1 − x² a sur une section ronde la moyenne 1/2, donc en x = 0,7071. D’un rayon de 1,5 mm il reste 0,2929 · 1,5 = 0,44 mm."
+          },
+          "burst": {
+            "title": "10 cm en 48 millionièmes de seconde",
+            "setting": "Une goutte longue de 10 cm.",
+            "reads": "La durée de la rupture.",
+            "why": "Vérifie seulement la division, pas que de vraies gouttes éclatent aussi vite. La vitesse est connue à 5 % près, la longueur est à peu près celle d’une goutte entière.",
+            "step": "La goutte entière mesure environ 0,1 m et la rupture court à 2084 m/s : 0,1 / 2084 = 0,000048 s."
+          }
+        }
+      },
+      "symbols": {
+        "glasstear_s": "compression en surface",
+        "glasstear_d": "épaisseur de la peau comprimée",
+        "glasstear_D": "épaisseur du verre",
+        "glasstear_h": "refroidissement par l’eau",
+        "glasstear_R": "rayon de la tête",
+        "glasstear_k": "conductivité thermique du verre, 1",
+        "glasstear_Tg": "température à laquelle le verre se fige, 564",
+        "glasstear_Tw": "température de l’eau, 20",
+        "glasstear_alpha": "dilatation du verre solide, 9·10⁻⁶",
+        "glasstear_E": "module de Young, 70 000",
+        "glasstear_nu": "coefficient de Poisson, 0,2",
+        "glasstear_dT": "écart de température du centre à la surface quand celle-ci se fige",
+        "glasstear_kappa": "diffusivité thermique du verre, 5,6·10⁻⁷",
+        "glasstear_tb": "durée de la rupture",
+        "glasstear_L": "chemin du bout de la queue à la tête, 0,1",
+        "glasstear_v": "vitesse de la rupture, 2084",
+        "glasstear_tg": "temps jusqu’à ce que le centre soit solide",
+        "glasstear_zeta": "solutions de la deuxième ligne, une par terme de la somme",
+        "glasstear_Cn": "poids de chaque terme",
+        "glasstear_T0": "température du verre fondu, 1000"
+      }
+    }
+  }
+}

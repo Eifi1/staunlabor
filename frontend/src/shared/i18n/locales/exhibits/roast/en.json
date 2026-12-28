@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "roast": {
+      "at": {
+        "thermometer": "A piece of beef comes out of the oven with a thermometer in its middle. The oven is gone, and still the reading goes on rising.",
+        "page": "Here the roast is a ball, and you see inside it: the colour shows how warm it is at every place. Watch the dashed ring, the hottest place. The page explains the principle; it is no instruction for cooking."
+      },
+      "view_scene": "A roast as a ball, cut open and coloured by temperature; a ring shows where it is hottest",
+      "view_chart": "Chart: after the oven the surface’s temperature falls at once, the middle’s goes on rising and falls only later",
+      "view_trick": "Chart: the temperature from the middle to the rim at four times; the hottest place wanders from the rim to the middle",
+      "scene": {
+        "oven": "In the oven, {{temp}} °C",
+        "table": "On the table, 20 °C",
+        "middle": "Middle",
+        "hottest": "Hottest place",
+        "surface": "Surface"
+      },
+      "chart": {
+        "middle": "Middle",
+        "surface": "Surface",
+        "door": "out of the oven",
+        "axis": "Minutes since the roast went into the oven",
+        "caption": "At the dashed line the roast comes out. The ring shows when the middle is hottest, the dot the moment in the picture above."
+      },
+      "trick": {
+        "after": "Time after the oven",
+        "middle": "Middle",
+        "rim": "Rim",
+        "axis": "Distance from the middle, up to {{radius}} cm",
+        "caption": "1.5 kg from an oven at 180 °C. The dot on each curve is the hottest place."
+      },
+      "play": {
+        "title": "From the oven to the table",
+        "hint": "Take the roast out and watch where the ring goes. Then change the oven and the weight: which changes how much hotter the middle gets, and which only how long it takes?",
+        "mass_kg": "Weight of the roast",
+        "mass_kg_hint": "A ball of this weight. A flat or long piece is through sooner.",
+        "oven_c": "Temperature of the oven",
+        "oven_c_hint": "The hotter the oven, the further the outer layers are ahead of the middle.",
+        "pull_c": "Middle when taken out",
+        "pull_c_hint": "At this temperature in the middle the roast comes out of the oven.",
+        "take_out": "Take it out",
+        "put_in": "From the start",
+        "ovens": {
+          "gentle": "Gentle oven, 120 °C",
+          "usual": "Oven, 180 °C",
+          "hot": "Hot oven, 240 °C"
+        },
+        "speed": "{{minutes}} min per s",
+        "caption": "The roast cut open, to scale with its weight. The dashed ring is the hottest place. In the oven that is mostly the surface itself, and there is no ring; once it has reached the middle, it is gone.",
+        "tiles": {
+          "rise": "The middle gets hotter by",
+          "climb": "It climbs for",
+          "peak": "The middle at its hottest",
+          "oven": "Time in the oven",
+          "mean": "Average when taken out",
+          "diameter": "Diameter"
+        },
+        "status": {
+          "oven": "{{min}} min in the oven: {{middle}} °C in the middle, {{surface}} °C at the surface.",
+          "door": "Just out of the oven: {{middle}} °C in the middle, up to {{hottest}} °C further out.",
+          "climbing": "{{min}} min after the oven: {{middle}} °C in the middle, {{rise}} °C more than when taken out. It is still rising.",
+          "peak": "{{min}} min after the oven the middle is at its hottest: {{middle}} °C, {{rise}} °C more than when taken out.",
+          "after": "The middle was hottest after {{climb}} min, at {{peak}} °C. Now, after {{min}} min, it is at {{middle}} °C."
+        }
+      },
+      "model": {
+        "intro": "Inside the meat, heat always flows from the warmer to the colder, layer by layer. How fast the temperature changes at a place is told by the heat equation, here for a ball:",
+        "heat": "A place gets warmer as long as more heat arrives from outside than it passes on inwards.",
+        "diffusivity": "Meat conducts heat badly and needs a lot of it to get warm. That is why everything is slow: the thermal diffusivity here is 1.22·10⁻⁷ m²/s.",
+        "surface": "At the surface the air gives off heat, and evaporating water takes part of it away again. On the table both of them cool:",
+        "balance": "The heat that goes in through the surface: what the air gives less what evaporation takes. If it is negative, heat goes out.",
+        "wet": "One number in it is chosen, not measured: the surface evaporates here like a cloth that is 14 % wet. That makes the model agree with one measured roast, 260 g of beef from an oven at 149 °C: its middle rose by 4.7 °C, in the model by 4.8 °C. Taken literally, the page’s roast, 1.5 kg at 180 °C, would lose 31 % of its weight to evaporation in the oven alone, yet in the model the mass stays the same. So the number is a fitted one and probably also stands in for other things that are missing here.",
+        "measured": "Everything else is then a prediction. From an oven at 218 °C a similar piece of beef rose by 7.3 °C; the model says 10.5 °C. So it is right that the hotter oven gives more, and exaggerates how much.",
+        "size": "In this model the weight changes mainly the time. With 0.75 kg the middle climbs for 32 min, by 12.0 °C; with 3 kg for 74 min, by 11.7 °C. What was measured is different: two pieces of pork from the oven at 218 °C, 150 g and 1329 g, rose by 6.4 °C and 8.6 °C. The small one was a flat chop, not a ball.",
+        "scaling": "The rule of thumb: the time grows with the square of the radius. Four times as heavy would be 2.5 times as long; the model gives 2.3 times, because outside the table has a say too."
+      },
+      "computed": {
+        "shells": "The ball is divided into 30 shells of equal thickness. In every time step each shell gets what comes in from outside and gives up what goes on inwards:",
+        "step": "A shell’s new temperature is the old one plus the surplus divided by its volume. For the outermost, the flow comes from the surface.",
+        "numbers": "The roast goes into the oven at 5 °C. There the air gives 33.4 W per m² and degree, a value measured in a convection oven; on the table 10 W are assumed. With twice as many shells the rise changes by less than 0.1 °C.",
+        "left_out": "Left out are the shape (a long or flat piece is faster), bone and fat, shrinking, the juice that runs out, the heat the proteins need to set, a crust that dries in time, and tin and foil."
+      },
+      "sweet": {
+        "answer": "When it is taken out, only the middle is at 50 °C. On average the roast is at 70 °C already. So the heat that still reaches the middle is in the meat by then.",
+        "hump": "On the table the rim cools. So the hottest place lies inside, and from it heat flows both ways: out and in. Meanwhile it wanders to the middle. As long as it is on its way, the middle gets hotter. After 48 min it is there, the middle has 61.9 °C, and from now on the whole roast cools.",
+        "oven": "A hot oven drives rim and middle further apart. From 240 °C the middle rises by 16.3 °C in this model, from 120 °C only by 5.9 °C. In return the gentle oven takes longer: 153 min instead of 116 at 180 °C.",
+        "juice": "Whether resting also keeps the juice in the meat is disputed; this page reckons with the heat alone.",
+        "egg": "The same reckoning for a smaller ball that lies in water:"
+      },
+      "symbols": {
+        "T": "temperature at a place",
+        "t": "time",
+        "r": "distance from the middle",
+        "alpha": "thermal diffusivity of the meat",
+        "k": "thermal conductivity, 0.47",
+        "rho": "density, 1056",
+        "c": "specific heat capacity, 3642",
+        "q": "heat that goes in through a square metre each second",
+        "h": "heat transfer coefficient: 33.4 in the oven, 10 on the table",
+        "TL": "temperature of the air",
+        "TO": "temperature of the surface",
+        "w": "wet share of the surface, 0.14, chosen",
+        "pO": "vapour pressure of water at the surface’s temperature",
+        "pL": "vapour pressure in the kitchen’s air, 1165",
+        "gamma": "psychrometric constant, 67.4: how much vapour pressure counts as much as one degree",
+        "R": "radius of the roast",
+        "M": "mass of the roast",
+        "Ti": "temperature of shell i",
+        "Tnew": "the same, one time step later",
+        "i": "number of the shell, from the middle, starting at 0",
+        "Fi": "what flows through the inner boundary of shell i, as a number"
+      }
+    },
+    "checks": {
+      "cases": {
+        "roast": {
+          "diffusivity": {
+            "title": "How badly beef conducts: 1.33·10⁻⁷ m²/s",
+            "setting": "1.5 kg, oven at 180 °C, out at 50 °C.",
+            "reads": "The thermal diffusivity in the mathematical background.",
+            "why": "Checks the model’s meat, worked out from water, protein, fat and carbohydrate. The table has 1.33 for a cut from the round and 1.23 for one from the chuck; that is how far the cuts differ."
+          },
+          "ball": {
+            "title": "A ball held at 80 °C outside: 27.0 °C in the middle",
+            "setting": "A ball of 1.5 kg at 5 °C, held at 80 °C outside, after a tenth of the time τ₀. The page has no such oven; the button sets the roast of 1.5 kg.",
+            "reads": "The temperature of the innermost shell.",
+            "why": "Checks the conduction in the 30 shells alone, without air and evaporation, against an exact solution. It stands in notes on boiling an egg and holds for any ball."
+          },
+          "evaporation": {
+            "title": "What a degree counts in vapour pressure: 67 Pa/K",
+            "setting": "1.5 kg, oven at 180 °C, out at 50 °C.",
+            "reads": "The psychrometric constant in the mathematical background.",
+            "why": "Checks how much heat evaporation takes. The table of the FAO, the UN’s food and agriculture organisation, has 0.067 kPa/°C at sea level, rounded to two digits."
+          },
+          "cool_oven": {
+            "title": "Beef from an oven at 149 °C: 4.7 °C more",
+            "setting": "0.26 kg, oven at 148.9 °C, out at 60 °C.",
+            "reads": "By how much the middle gets hotter after it is taken out.",
+            "why": "No proof: the wet share of the surface is chosen by this measured piece. The case shows that the choice fits, to two digits."
+          },
+          "hot_oven": {
+            "setting": "0.286 kg, oven at 218.3 °C, out at 60 °C.",
+            "reads": "By how much the middle gets hotter after it is taken out.",
+            "title": "Beef from an oven at 218 °C: 7.3 °C more",
+            "why": "The first real prediction. The model says 10.5 °C, 44 % too much: the direction is right, the size only roughly. A real piece is no ball, and its crust dries in the hot oven."
+          },
+          "loin": {
+            "setting": "1.329 kg, oven at 218.3 °C, out at 60 °C.",
+            "reads": "By how much the middle gets hotter after it is taken out.",
+            "title": "1.3 kg of pork loin: 8.6 °C more",
+            "why": "Checks a piece nearly five times as heavy. The model says 10.3 °C, 20 % too much. It reckons with a ball of beef; what was measured is a piece of pork that is no ball."
+          }
+        }
+      },
+      "symbols": {
+        "roast_alpha": "thermal diffusivity of the meat",
+        "roast_T": "temperature in the middle",
+        "roast_T0": "temperature of the ball at the start",
+        "roast_T1": "temperature at which the surface is held",
+        "roast_S": "sum of the series",
+        "roast_N": "number of the term",
+        "roast_t": "time",
+        "roast_tau0": "radius squared over the thermal diffusivity",
+        "roast_gamma": "psychrometric constant",
+        "roast_cp": "heat capacity of air, 1013",
+        "roast_P": "air pressure at sea level, 101 325",
+        "roast_eps": "molar mass of water vapour over that of air, 0.622",
+        "roast_lambda": "heat of evaporation of water, 2.45·10⁶",
+        "roast_z": "height above the sea",
+        "roast_dT": "rise in the middle after it is taken out",
+        "roast_Tmax": "highest temperature measured in the middle",
+        "roast_Tout": "temperature of the middle when taken out, 60 °C"
+      }
+    }
+  }
+}

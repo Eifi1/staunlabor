@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "outfielder": {
+      "at": {
+        "ball": "Una palla vola alta verso un corridore fermo a 45 m. Scenderà davanti a lui, dove si trova o dietro? Nel primo mezzo secondo i tre voli sembrano quasi uguali.",
+        "rule": "Faccia lanciare la palla e guardi. Il corridore non conosce né la velocità della palla né il punto in cui scende. Bada a una sola cosa: con che ritmo la palla sale davanti ai suoi occhi. Mantiene questo ritmo uguale correndo avanti o indietro.",
+        "others": "Poi dia la stessa palla agli altri: a uno che tiene fermo l’angolo dello sguardo, a uno che calcola la traiettoria senza aria e a uno che resta fermo."
+      },
+      "view_scene": "La palla e il corridore visti di lato",
+      "view_image": "A che altezza il corridore vede la palla, nel tempo",
+      "view_trick": "Che cosa vedono tre spettatori fermi",
+      "play": {
+        "title": "Lanciare e lasciar correre",
+        "hint": "Prima il corridore guarda soltanto, poi parte. Ogni modifica riporta la palla al lanciatore.",
+        "throw": "Lancia",
+        "caption": "Di lato e in scala: a sinistra il lanciatore, a destra il corridore. I punti mostrano la palla ogni quarto di secondo, le linee sottili lo sguardo del corridore ogni mezzo secondo. Il segno a terra è il suo punto di partenza, la croce il punto in cui la palla arriva all’altezza degli occhi. Numeri a terra: metri dal lanciatore.",
+        "which": "Quale palla",
+        "balls": {
+          "short": "Palla corta",
+          "right": "Dritta su di lui",
+          "over": "Palla lunga"
+        },
+        "act": "Su che cosa si regola il corridore",
+        "runners": {
+          "rule": "Farla salire regolare",
+          "angle": "Tenere l’angolo",
+          "parabola": "Calcolare senza aria",
+          "stand": "Restare fermo"
+        },
+        "speed_m_s": "Velocità della palla",
+        "speed_m_s_hint": "al lancio",
+        "angle_deg": "Inclinazione del lancio",
+        "angle_deg_hint": "angolo sopra il suolo",
+        "drag_per_m": "Freno dell’aria",
+        "drag_per_m_hint": "0: niente aria; 0,007: una palla da cricket",
+        "top_m_s": "Il corridore arriva al massimo a",
+        "top_m_s_hint": "in avanti come all’indietro",
+        "wait_s": "Prima guarda per",
+        "wait_s_hint": "finché parte",
+        "land": "La palla scende a",
+        "vacuum": "Senza aria sarebbero",
+        "most": "Corsa più veloce",
+        "rate_start": "L’immagine sale alla partenza di",
+        "rate_end": "L’immagine sale poco prima della fine di",
+        "status": {
+          "ready": "La palla è ancora dal lanciatore. Il corridore è a 45 m.",
+          "look": "{{t}} s: il corridore guarda soltanto.",
+          "forward": "{{t}} s: corre in avanti a {{v}} m/s.",
+          "back": "{{t}} s: corre all’indietro a {{v}} m/s.",
+          "still": "{{t}} s: è fermo.",
+          "caught_forward": "Presa dopo {{t}} s. Corre ancora in avanti a {{v}} m/s.",
+          "caught_back": "Presa dopo {{t}} s. Corre ancora all’indietro a {{v}} m/s.",
+          "caught_still": "Presa dopo {{t}} s, da fermo.",
+          "front": "Mancata: dopo {{t}} s la palla scende {{miss}} m davanti a lui.",
+          "behind": "Mancata: dopo {{t}} s la palla scende {{miss}} m dietro di lui."
+        }
+      },
+      "image": {
+        "axis": "Immagine della palla, cm sopra l’orizzonte",
+        "seconds": "secondi",
+        "runner": "che cosa vede il corridore",
+        "standing": "che cosa vedrebbe da fermo",
+        "caption": "Misurata su un vetro immaginario a 1 m dagli occhi. Una linea retta significa che l’immagine sale regolare. Una linea che esce in alto o si interrompe: la palla è sopra la testa o dietro."
+      },
+      "trick": {
+        "short": "scende davanti a lui",
+        "right": "arriva da lui",
+        "over": "scende dietro di lui",
+        "caption": "Tre palle, a 22,3, 24,0 e 25,7 m/s, viste da qualcuno che resta fermo. Se l’immagine rallenta e scende, deve andare avanti; se accelera nettamente, indietro. Con l’aria accelera un poco anche con la palla di mezzo, che arriva da lui."
+      },
+      "model": {
+        "intro": "Immagini un vetro a 1 m dagli occhi del corridore. Su di esso l’immagine della palla sale dall’orizzonte. La sua altezza dipende da quanto la palla è alta e lontana.",
+        "image": "L’altezza dell’immagine sul vetro, in metri: l’altezza della palla sopra gli occhi divisa per la sua distanza lungo il suolo. È la tangente dell’angolo dello sguardo.",
+        "chapman": "Seville Chapman lo mostrò nel 1968: se la palla vola senza aria, la sua immagine sale regolare esattamente là dove scenderà. Altezza e distanza arrivano a zero nello stesso istante, quando la palla scende; dividendo l’una per l’altra resta un valore che cresce regolare nel tempo.",
+        "rule": "Ne viene una regola per tutti gli altri posti: correre in modo che l’immagine non acceleri e non rallenti.",
+        "why": "Perché questo porta alla palla: l’immagine resta allora fino all’ultimo da qualche parte tra l’orizzonte e la verticale sopra la testa. Quando la palla scende all’altezza degli occhi, anche la distanza deve quindi andare a zero. Se la palla scendesse prima, l’immagine sarebbe all’orizzonte; se passasse oltre, salirebbe senza fine.",
+        "numbers": "La palla corta di questa pagina vola 3,0 s e scende a 40,1 m dal lanciatore, 4,9 m davanti al punto di partenza. Quando lui parte, l’immagine sale di 33 cm al secondo, e così rimane. In questo modello il corridore è lì con la precisione di un centimetro e corre ancora a 2,6 m/s. Dove la palla sarebbe scesa non l’ha mai saputo.",
+        "air": "Dell’aria non deve sapere nulla. Chi mezzo secondo dopo il lancio calcola la traiettoria senza aria scambia la palla corta per una che viene dritta su di lui, si muove appena e la manca di 4,9 m. Con la palla media corre 6,6 m troppo indietro. Metta il freno dell’aria a 0, e avrà ragione.",
+        "studies": "Peter McLeod e Zoltan Dienes filmarono dei ricevitori esperti (studio del 1996). Correvano in modo che l’immagine salisse quasi regolare, e al momento della presa erano per lo più ancora in movimento, invece di aspettare sul posto. Nel 2009 un gruppo attorno a Philip Fink fece cambiare traiettoria alle palle in pieno volo in un mondo virtuale: chi prese la palla aveva adattato la corsa. Questo parla contro un calcolo fatto in anticipo dal lancio."
+      },
+      "computed": {
+        "ball": "La palla è calcolata a passi di 1/240 di secondo, con gravità e aria. L’aria frena con il quadrato della velocità.",
+        "drag": "L’accelerazione della palla: la gravità verso il basso e il freno dell’aria contro la direzione del volo. Per una palla da cricket k vale 0,007 al metro.",
+        "wanted": "Così deve accelerare il corridore perché il ritmo dell’immagine resti uguale. Si ottiene derivando y/r due volte rispetto al tempo e ponendo il risultato a zero.",
+        "legs": "Le sue gambe non danno più di 4 m/s², e mai più della velocità impostata. Entrambi i valori li abbiamo scelti noi, non sono misurati. Se non basta, mantiene poi il ritmo dell’immagine che vede in quel momento. Presa significa: la palla scende al massimo a 1 m dai suoi occhi.",
+        "left_out": "Tralasciato: il percorso di lato; qui la palla viene dritta sul corridore. Come si scelga in quel caso il percorso è meno chiaro. Il corridore del modello inoltre vede senza errori e senza ritardo; un occhio vero distingue solo a grandi linee se qualcosa accelera. Mancano anche l’effetto, il vento e l’ultimo gesto della mano."
+      },
+      "sweet": {
+        "answer": "Non lo si sa, e non serve saperlo. Si corre in modo che la palla salga regolare davanti agli occhi. Chi lo mantiene ed è abbastanza veloce incontra la palla proprio quando scende.",
+        "see": "Anche a chi è fermo l’immagine rivela la direzione: se rallenta, la palla scende davanti a Lei; se accelera nettamente, dietro. Con l’aria accelera un poco anche quando la palla arriva proprio da Lei: con la palla di mezzo di questa pagina, da 38 a 46 cm al secondo.",
+        "angle": "Spesso si dice che la regola è tenere fermo l’angolo dello sguardo. Tenuto fermo dall’inizio, manda dapprima dalla parte sbagliata: con la palla corta, in questo modello, 7,0 m all’indietro, benché scenda davanti. L’angolo deve poter crescere, solo sempre più lentamente.",
+        "rulerdrop": "Quanto tempo impiega la mano a rispondere all’occhio lo può misurare qui:",
+        "golfball": "E perché l’aria frena tanto una palla:"
+      },
+      "symbols": {
+        "alpha": "angolo dello sguardo verso la palla sopra l’orizzonte",
+        "y": "altezza della palla sopra gli occhi",
+        "r": "distanza della palla davanti al corridore, lungo il suolo",
+        "t": "tempo dal lancio",
+        "g": "accelerazione di gravità, 9,81",
+        "vx": "velocità della palla lungo il suolo",
+        "a": "accelerazione della palla",
+        "k": "freno dell’aria",
+        "v": "velocità della palla (vettore)",
+        "u": "accelerazione del corridore, positiva allontanandosi dal lanciatore",
+        "ax": "accelerazione della palla lungo il suolo",
+        "ay": "accelerazione della palla verso l’alto",
+        "vy": "velocità della palla verso l’alto",
+        "rdot": "ritmo con cui cresce la distanza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "outfielder": {
+          "front": {
+            "title": "La palla corta: 40 m",
+            "setting": "22,3 m/s, 45°, aria come per una palla da cricket.",
+            "reads": "McLeod e Dienes: questa palla scende 5 m davanti a un ricevitore fermo a 45 m.",
+            "why": "Verifica il volo e il freno dell’aria. La fonte dà metri interi; è ammesso mezzo metro."
+          },
+          "behind": {
+            "title": "La palla lunga: 50 m",
+            "setting": "25,7 m/s, 45°, la stessa aria.",
+            "reads": "McLeod e Dienes: questa palla scende 5 m dietro il ricevitore.",
+            "why": "Verifica che il volo si allunghi nel modo giusto con la velocità. È ammesso mezzo metro."
+          },
+          "steep": {
+            "title": "La palla ripida: 36 m",
+            "setting": "24 m/s, 64°, la stessa aria.",
+            "reads": "McLeod e Dienes: nel secondo esperimento questa palla volò per 36 m.",
+            "why": "Confronta con un volo reale. Il calcolo dà 34,9 m, il 3 % in meno; quanto l’aria frenasse proprio quella palla non vi è detto. Ammesso: 4 %."
+          },
+          "no_air": {
+            "title": "La stessa senza aria: 46 m",
+            "setting": "24 m/s, 64°, niente aria.",
+            "reads": "McLeod e Dienes: su una parabola sarebbero stati circa 46 m.",
+            "why": "Verifica il volo senza il freno. È ammesso mezzo metro."
+          },
+          "even": {
+            "title": "L’immagine sale regolare: 33 cm al secondo",
+            "setting": "21,0 m/s, 45°, niente aria; la palla scende esattamente dove sta il corridore, che resta fermo.",
+            "reads": "Chapman, secondo McLeod e Dienes: l’immagine non accelera e non rallenta esattamente quando il ricevitore sta dove la palla scenderà.",
+            "why": "Verifica poco prima della presa che l’immagine salga ancora veloce come all’inizio. Ammesso: 10⁻⁹.",
+            "step": "La palla resta in aria per un tempo T. La sua altezza è g·t·(T − t)/2, la sua distanza dal punto di arrivo v·cos α·(T − t). Dividendo, T − t si semplifica e resta g·t/(2·v·cos α)."
+          },
+          "meets": {
+            "title": "La regola porta alla palla: 0 m di scarto",
+            "setting": "La palla lunga, il corridore secondo la regola.",
+            "reads": "McLeod e Dienes: chi corre così passa per il punto nel momento in cui arriva la palla, per quanto l’aria freni.",
+            "why": "Verifica quanto il corridore è lontano dalla palla nel momento in cui scende. Ammesso: 1 cm."
+          }
+        }
+      },
+      "symbols": {
+        "outfielder_x": "punto in cui scende la palla",
+        "outfielder_a": "accelerazione della palla",
+        "outfielder_v": "velocità della palla",
+        "outfielder_alpha": "inclinazione del lancio",
+        "outfielder_g": "accelerazione di gravità",
+        "outfielder_k": "freno dell’aria",
+        "outfielder_beta": "angolo dello sguardo verso la palla",
+        "outfielder_t": "tempo"
+      }
+    }
+  }
+}

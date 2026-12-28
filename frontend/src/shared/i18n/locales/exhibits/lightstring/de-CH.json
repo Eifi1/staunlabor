@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "lightstring": {
+      "at": {
+        "strings": "Drei Lichterketten mit gleich vielen und gleich starken Glühlämpchen hängen an derselben Spannung. In allen dreien sind dieselben Lampen durchgebrannt; sie tragen ein Kreuz.",
+        "gap": "Die oberste Kette wird ganz dunkel. In der mittleren schliesst eine Brücke die Lücke, und die übrigen Lampen leuchten etwas heller. In der untersten fehlt nur das Licht der kaputten Lampen. Lassen Sie weitere durchbrennen."
+      },
+      "view_strings": "Drei Lichterketten mit denselben durchgebrannten Lampen: in Reihe, in Reihe mit Brücken, parallel",
+      "view_chart": "Licht und Lebensdauer einer Lampe bei 100 bis 120 % ihrer Spannung",
+      "scene": {
+        "plain": "In Reihe",
+        "bridged": "In Reihe, mit Brücken",
+        "parallel": "Parallel",
+        "each": "{{volts}} V je Lampe",
+        "dark": "dunkel, kein Strom"
+      },
+      "chart": {
+        "up": "Prozent vom Normalen",
+        "along": "Spannung an der Lampe, %",
+        "light": "Licht",
+        "life": "Lebensdauer"
+      },
+      "play": {
+        "title": "Eine Lampe brennt durch",
+        "hint": "Lassen Sie Lampen durchbrennen und vergleichen Sie die drei Ketten. Ändern Sie dann, wie viele Lampen in einer Kette sind.",
+        "caption": "Links der Stecker, daneben Hin- und Rückdraht. Gelb: Die Lampe leuchtet, und der Hof wächst mit ihrem Licht, höchstens bis zum Dreifachen. Kreuz: durchgebrannt. Farbiger Bogen: die Brücke. Gestrichelter Draht: Es fliesst kein Strom.",
+        "burn": "Eine durchbrennen",
+        "replace": "Alle ersetzen",
+        "failed": "Durchgebrannte Lampen",
+        "lamps": "Lampen in jeder Kette",
+        "lamps_hint": "In Reihe ist jede Lampe für ihren Teil der Spannung gebaut, parallel für die ganze.",
+        "bridge": "Widerstand der Brücke",
+        "bridge_hint": "Verglichen mit einer leuchtenden Lampe. 0 %: ein glatter Kurzschluss. Bei 100 % bleibt für die anderen alles, wie es war; eine Patentschrift von 1980 beschreibt etwa solche Brücken.",
+        "supply": "Spannung",
+        "supply_hint": "230 V hat die Steckdose in der Schweiz, 120 V jene in den USA.",
+        "power": "Leistung je Lampe",
+        "power_hint": "Bei ihrer eigenen Spannung. Das eine Watt am Anfang ist für diese Seite gewählt.",
+        "figures": "Mit Brücken, und der Strom im Vergleich",
+        "life": "Lebensdauer der übrigen",
+        "string_light": "Licht der ganzen Kette",
+        "whole": "Strom, alle Lampen heil",
+        "bridged": "Strom mit Brücken",
+        "parallel": "Strom parallel",
+        "status": {
+          "whole": "Alle {{lamps}} Lampen leuchten in jeder Kette. In Reihe bekommt jede {{own}} V.",
+          "more": "In Reihe ist alles dunkel. Mit Brücken leuchten {{left}} Lampen weiter, jede mit {{volts}} statt {{own}} V und {{light}}-mal so hell. Parallel leuchten die übrigen wie zuvor.",
+          "rough": "In Reihe ist alles dunkel. Mit Brücken leuchten {{left}} Lampen weiter, jede mit {{volts}} statt {{own}} V. So weit über ihrer Spannung sind Licht und Lebensdauer hier nur noch grob geschätzt. Parallel leuchten die übrigen wie zuvor.",
+          "same": "In Reihe ist alles dunkel. Mit Brücken leuchten {{left}} Lampen weiter, jede mit {{own}} V wie zuvor: Die Brücke hält so viel Spannung wie vorher die Lampe. Parallel leuchten die übrigen wie zuvor."
+        }
+      },
+      "model": {
+        "intro": "Strom braucht einen geschlossenen Weg: von der Steckdose hin und wieder zurück. In Reihe geht dieser eine Weg durch jede Lampe. Brennt ein Glühfaden durch, ist der Weg unterbrochen, und zwar für alle.",
+        "row": "In Reihe teilen sich gleiche Lampen die Spannung. 20 Lampen an 230 V bekommen je 11.5 V, und genau dafür sind sie gebaut. Eine einzelne direkt an der Steckdose brennte durch.",
+        "power": "Der Strom, den die ganze Kette zieht. Er ist gleich, wie auch immer die Lampen verdrahtet sind: bei 20 Lampen mit je 1 W 87 Tausendstel Ampere. In Reihe fliesst dieser ganze Strom durch jede Lampe, parallel durch jede nur ein Zwanzigstel davon, 4.3 Tausendstel.",
+        "beside": "Parallel liegt jede Lampe für sich zwischen den beiden Drähten, an der ganzen Spannung. Fällt eine aus, fehlt nur ihr eigener Strom. Die anderen behalten Spannung, Strom und Licht.",
+        "real": "Warum dann überhaupt in Reihe? Weil kleine Lämpchen nur wenige Volt vertragen und man so ohne Transformator auskommt. In den USA mit ihren 120 V sind 50 Lampen für je 2.5 V verbreitet. Grosse Lampen für die volle Spannung hängen dort parallel an der Kette."
+      },
+      "computed": {
+        "intro": "Gesucht ist die Spannung, die jede übrige Lampe in der Kette mit Brücken bekommt. Aus ihr folgen Strom, Licht und Lebensdauer.",
+        "current": "Mehr Spannung treibt mehr Strom durch den Faden, aber nicht im gleichen Mass: Er wird heisser, und heisses Wolfram leitet schlechter. Eine Faustregel für Glühlampen gibt die Hochzahl.",
+        "bridge": "Alle Spannungen in der Reihe zusammen geben die der Steckdose. Hat die Brücke keinen Widerstand, bleibt alles für die übrigen Lampen. Sonst wird die Lösung durch Halbieren gesucht.",
+        "limits": "Die Faustregeln gelten nach ihrer Quelle nur für wenige Prozent mehr oder weniger Spannung. Die deutsche Wikipedia zeigt sie bis 20 % mehr: Das Licht verdoppelt sich, die Lebensdauer sinkt um 95 %. Diese Seite rechnet dort 1.86-mal so viel Licht und 5.4 % der Lebensdauer. Noch weiter oben sind die Zahlen nur ein Anhaltspunkt.",
+        "left_out": "Weggelassen sind der Widerstand der Drähte, der Augenblick, in dem die Brücke schliesst, der Stromstoss beim Einschalten und die kleinen Unterschiede zwischen den Lampen. Alle Lampen sind Glühlampen. Leuchtdioden folgen diesen Regeln nicht."
+      },
+      "sweet": {
+        "answer": "In Reihe gibt es nur einen Weg für den Strom. Eine einzige durchgebrannte Lampe unterbricht ihn, und darum wird die ganze Kette dunkel. Parallel hat jede Lampe ihren eigenen Weg, und nur die kaputte fehlt.",
+        "skin": "Der Kniff vieler Lämpchen für die Reihe: Neben dem Glühfaden liegt ein Draht mit einer dünnen, isolierenden Haut, etwa aus eloxiertem Aluminium. Solange die Lampe leuchtet, liegen dort nur einige Volt an, und die Haut hält. Reisst der Faden, fliesst kein Strom mehr, und die anderen Lampen nehmen keine Spannung mehr auf. Die ganze Spannung der Steckdose liegt nun an der Lücke. Das schlägt durch die Haut, und der Draht schliesst den Weg wieder.",
+        "volts": "Danach teilen sich weniger Lampen dieselbe Spannung. Fehlt eine von 20, bekommen die übrigen 12.1 V statt 11.5 V. Hier hat die Brücke keinen Widerstand.",
+        "powers": "Schon wenig mehr Spannung zählt viel. 5.3 % mehr (das 20/19-Fache) geben nach den Faustregeln 19 % mehr Licht, aber nur noch 44 % der Lebensdauer.",
+        "caption": "Was mehr Spannung mit einer Glühlampe macht, nach den Faustregeln. Die Punkte auf der gestrichelten Linie sind Ihre Kette mit Brücken; bei mehr als 120 % fehlen sie.",
+        "string": "Das Überraschende: Mit einer Lampe weniger leuchtet diese Kette als Ganzes 13 % heller als zuvor und braucht 3 % mehr Strom.",
+        "next": "Die übrigen Lampen altern dabei schneller. Fehlt eine von 20, bleiben 44 % der Lebensdauer, bei zweien 19 %, bei dreien 7 %. In einer Kette mit 50 Lampen macht eine einzelne weniger aus: Dort bleiben 72 %.",
+        "pulled": "Auch eine Kette mit Brücken kann ganz dunkel werden: wenn eine Brücke nicht schliesst, oder wenn eine Lampe locker sitzt oder fehlt, denn die Brücke steckt in ihr. Manche Ketten haben zudem eine markierte Lampe ohne Brücke. Sie wirkt als Sicherung, wenn mehrere andere ausgefallen sind.",
+        "links": "Warum Glühbirnen durchbrennen, wie eine Diode Solarzellen in Reihe überbrückt und was eine Sicherung tut:"
+      },
+      "symbols": {
+        "U": "die Spannung der Steckdose",
+        "n": "die Zahl der Lampen in der Kette",
+        "k": "die Zahl der durchgebrannten Lampen",
+        "U0": "die Spannung, für die eine Lampe der Reihe gebaut ist",
+        "UL": "die Spannung an jeder übrigen Lampe",
+        "I": "der Strom der Kette, wenn alle Lampen leuchten",
+        "P": "die Leistung einer Lampe bei ihrer eigenen Spannung",
+        "L": "das Licht einer übrigen Lampe, verglichen mit vorher",
+        "D": "ihre Lebensdauer, verglichen mit jener bei ihrer eigenen Spannung",
+        "Ip": "der Strom der Kette mit parallelen Lampen",
+        "IL": "der Strom durch die übrigen Lampen",
+        "RB": "der Widerstand einer Brücke"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lightstring_U": "die Spannung der Steckdose",
+        "lightstring_n": "die Zahl der Lampen in der Kette",
+        "lightstring_k": "die Zahl der durchgebrannten Lampen",
+        "lightstring_U0": "die Spannung, für die eine Lampe der Reihe gebaut ist",
+        "lightstring_UL": "die Spannung an jeder übrigen Lampe",
+        "lightstring_I": "der Strom der Kette, wenn alle Lampen leuchten",
+        "lightstring_P": "die Leistung einer Lampe bei ihrer eigenen Spannung",
+        "lightstring_L": "das Licht einer übrigen Lampe, verglichen mit vorher",
+        "lightstring_D": "ihre Lebensdauer, verglichen mit jener bei ihrer eigenen Spannung",
+        "lightstring_LK": "das Licht der ganzen Kette mit Brücken, verglichen mit vorher"
+      },
+      "cases": {
+        "lightstring": {
+          "four": {
+            "title": "Vier Lampen an 12 V: je 3 V",
+            "setting": "Vier heile Lampen, 12 V.",
+            "reads": "Die Spannung je Lampe in Reihe.",
+            "why": "Prüft, dass gleiche Lampen die Spannung gleich teilen."
+          },
+          "twenty": {
+            "title": "20 Lampen an 120 V: je 6 V",
+            "setting": "20 heile Lampen an der Steckdose der USA, 120 V.",
+            "reads": "Die Spannung je Lampe in Reihe.",
+            "why": "So viel hält die Haut der Brücke aus, solange die Lampe leuchtet. Die Zahl steht in einer Patentschrift über solche Brücken."
+          },
+          "mini": {
+            "title": "50 Minilämpchen: 0.17 A",
+            "setting": "50 Lampen mit je 0.425 W an 120 V, also 2.5 V mal 0.17 A.",
+            "reads": "Der Strom der ganzen Kette.",
+            "why": "Vergleicht mit einem verbreiteten Lämpchen. Die Seite rechnet 0.177 A, weil sie die Lampen für genau 2.4 V gebaut annimmt, ein Fünfzigstel von 120 V."
+          },
+          "brighter": {
+            "title": "20 % mehr Spannung: doppeltes Licht",
+            "setting": "Zwei von zwölf Lampen durchgebrannt und überbrückt: Die zehn übrigen bekommen 20 % mehr Spannung.",
+            "reads": "Das Licht einer übrigen Lampe, verglichen mit vorher.",
+            "why": "Hält die Faustregel an ihrem Rand gegen eine zweite Quelle. Die Seite rechnet 1.86, die Quelle liest «verdoppelt» aus einem Diagramm ab."
+          },
+          "shorter": {
+            "title": "20 % mehr Spannung: 5 % der Lebensdauer",
+            "setting": "Zwei von zwölf Lampen durchgebrannt und überbrückt: Die zehn übrigen bekommen 20 % mehr Spannung.",
+            "reads": "Die Lebensdauer einer übrigen Lampe, verglichen mit jener bei ihrer eigenen Spannung.",
+            "why": "Prüft die steilste der Faustregeln. Die Quelle sagt «um 95 %» weniger; die Seite rechnet 0.054."
+          },
+          "whole": {
+            "title": "Eine Lampe weniger, und die Kette ist heller",
+            "setting": "Eine von 20 Lampen durchgebrannt, ihre Brücke ohne Widerstand.",
+            "reads": "Das Licht der ganzen Kette, verglichen mit vorher.",
+            "why": "Prüft das überraschendste Ergebnis der Seite.",
+            "step": "Jede übrige Lampe bekommt 20/19 = 1.0526-mal so viel Spannung und gibt 1.0526 hoch 3.4 = 1.191-mal so viel Licht. Es sind noch 19 von 20 Lampen: 0.95 · 1.191 = 1.13."
+          }
+        }
+      }
+    }
+  }
+}

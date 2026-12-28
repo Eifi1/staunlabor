@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "delayedrover": {
+      "at": {
+        "rover": "Vous êtes sur Terre et vous pilotez un rover sur Mars. Votre écran montre ce que voit sa caméra. L’image arrive par radio, aussi vite que la lumière, et met pourtant des minutes : presque huit le 26 décembre 2026. Votre ordre d’arrêt met encore autant de temps pour le retour.",
+        "page": "En haut, votre écran ; en bas, ce qui se passe sur Mars au même moment. Les points à gauche sont les images en route vers vous, le carré à droite est votre ordre d’arrêt. Appuyez dès que vous voyez le rocher, et surveillez aussi l’image du bas."
+      },
+      "view_scene": "En haut, l’écran sur Terre avec l’ancienne image du rover ; en bas, le rover tel qu’il roule maintenant vers le rocher ; entre les deux, les signaux",
+      "view_chart": "Graphique : le temps que met un signal de Mars à la Terre, de 2026 à 2036",
+      "view_ways": "Graphique : vitesse moyenne de trois façons de rouler, selon le retard",
+      "scene": {
+        "screen": "Votre écran sur Terre",
+        "there_mars": "Sur Mars, au même moment",
+        "there_moon": "Sur la Lune, au même moment",
+        "pictures": "images",
+        "stop": "arrêt",
+        "way": "un trajet : {{t}}",
+        "clock": "{{t}} depuis le départ"
+      },
+      "chart": {
+        "mars": "{{date}} : {{t}}",
+        "moon": "Lune : {{t}}, tous les jours"
+      },
+      "ways": {
+        "creep": "à vue, assez lentement",
+        "stopgo": "rouler, s’arrêter, regarder",
+        "auto": "le rover regarde lui-même",
+        "axis": "Retard pour un trajet en min"
+      },
+      "play": {
+        "title": "Rouler jusqu’au rocher",
+        "hint": "Démarrez le rover, regardez l’écran du haut et envoyez l’arrêt dès que le rocher apparaît.",
+        "caption": "Le chemin est à l’échelle, le rover et le rocher sont dessinés plus grands. Le coin clair est ce que la caméra distingue. Le temps passe {{pace}} fois plus vite.",
+        "chart_caption": "Le temps que met un signal de Mars à la Terre. Le point est votre jour.",
+        "stop": "Envoyer l’arrêt",
+        "place": "Lieu",
+        "place_mars": "Mars",
+        "place_moon": "Lune",
+        "day": "Jour, compté depuis le 1er janvier 2026",
+        "day_hint": "La date se lit sur le graphique.",
+        "speed_cm_s": "Vitesse du rover",
+        "speed_cm_s_hint": "Le rover Perseverance atteint au plus 4,2 cm/s.",
+        "sight_m": "Rocher reconnaissable à",
+        "sight_m_hint": "Supposé. L’équipe de Perseverance planifie à la main jusqu’à 30 m devant.",
+        "slow": "Assez lent pour ce retard",
+        "status": {
+          "ready": "Le rover est à l’arrêt. Le rocher est à {{m}} m.",
+          "blind": "Après {{t}} : pas encore de rocher sur votre écran.",
+          "seen": "Voilà le rocher, sur votre écran. Envoyez l’arrêt !",
+          "sent": "Votre ordre d’arrêt est encore en route pour {{left}}.",
+          "waiting": "Là-bas, c’est décidé. L’image arrive dans {{left}}.",
+          "stopped": "À temps : le rover est arrêté à {{m}} m du rocher.",
+          "guess": "Le rover est arrêté à {{m}} m du rocher. Mais vous avez appuyé avant de pouvoir le voir.",
+          "hit_unseen": "Collision, et cela {{early}} avant que le rocher apparaisse sur votre écran.",
+          "hit_late": "Collision. Votre ordre d’arrêt est arrivé {{late}} trop tard.",
+          "hit_none": "Collision. Vous n’avez pas envoyé d’ordre d’arrêt."
+        },
+        "tiles": {
+          "distance": "Distance",
+          "mkm": "millions de km",
+          "one_way": "Retard pour un trajet",
+          "behind": "Avance du rover sur son image",
+          "blind": "Chemin de l’image à l’arrêt",
+          "limit": "Vitesse maximale pour s’arrêter à temps",
+          "creep": "Moyenne à vue, assez lentement",
+          "stopgo": "Moyenne en s’arrêtant pour regarder",
+          "auto": "Moyenne si le rover regarde lui-même"
+        }
+      },
+      "model": {
+        "intro": "Les signaux radio vont aussi vite que la lumière. L’âge de l’image ne dépend que de la distance :",
+        "delay": "Le 26 décembre 2026, Mars est à 143 millions de km. Cela fait 7 min 58 s pour un trajet. De 2026 à 2036, le retard varie entre 3,2 et 22,2 minutes, parce que la Terre dépasse Mars encore et encore. Jusqu’à la Lune, il est de 1,3 s.",
+        "blind_intro": "Le retard compte double. L’image est déjà vieille quand elle arrive, et l’ordre d’arrêt doit refaire tout le chemin. Pendant ce temps, le rover continue :",
+        "blind": "À 4,2 cm/s, la vitesse maximale du rover Perseverance, cela fait 40 m. La page suppose que l’on reconnaît le rocher à 15 m. Le rover le heurte alors 2 minutes avant qu’il apparaisse sur l’écran. Si on le reconnaît à 30 m, le rover roule encore à ce moment, mais l’ordre arrive quand même trop tard.",
+        "limit_intro": "Piloter à la main ne marche donc que si le rover roule très lentement. Pendant les deux trajets, il ne doit pas avancer plus loin que sa caméra ne voit :",
+        "limit": "À huit minutes, c’est 1,6 cm/s au plus, et seulement pour quelqu’un qui réagit aussitôt et ne détourne jamais les yeux. Quand Mars est au plus loin, c’est 0,6 cm/s. Sur la Lune, le même rover pourrait rouler à pleine vitesse : il n’avance que de 11 cm avant de s’arrêter.",
+        "link_shower": "Le même souci avec l’eau chaude :",
+        "link_mars": "Pourquoi Mars est tantôt proche, tantôt loin, et quand on y vole :"
+      },
+      "computed": {
+        "distance_intro": "Où se trouvent la Terre et Mars un jour donné découle de leurs orbites, deux chemins légèrement ovales autour du Soleil :",
+        "distance": "Les données des orbites sont publiées par le Jet Propulsion Laboratory de la NASA. Pour les plus grands rapprochements de 2027 et 2035, la page s’écarte des tables publiées de 0,01 % au plus.",
+        "stopgo_intro": "On peut aussi s’y prendre autrement à la main. Dans les expériences de W. R. Ferrell, en 1965, les gens s’accommodaient ainsi du retard : bouger, s’arrêter, attendre l’image, continuer. Le rover roule chaque fois aussi loin que le montre la dernière image :",
+        "stopgo": "À huit minutes, cela veut dire rouler 6 minutes et en attendre 16, soit 41 m/h en moyenne. Que le temps augmente régulièrement avec le nombre d’attentes, J. H. Black l’a confirmé en 1970 avec des bras préhenseurs télécommandés.",
+        "auto": "Pour le rover qui regarde lui-même, il existe une valeur mesurée : en mars et avril 2022, Perseverance a parcouru 5063 m en 24 trajets, presque toujours seul, à 79,7 m/h en moyenne. C’est 53 % de sa vitesse maximale. La page prend cette part pour toute vitesse.",
+        "left_out": "Ne sont pas comptés : le temps qu’il faut à une personne pour regarder et décider, la liaison avec Mars qui n’est pas toujours ouverte, et le fait qu’un rover doit le plus souvent s’arrêter pour utiliser sa radio. Tout cela rend le pilotage à la main encore plus lent. Le détour par les satellites manque aussi."
+      },
+      "sweet": {
+        "trick": "Un rover plus rapide n’aide pas. Qui pilote depuis la Terre attend deux fois le trajet de la lumière pour chaque bout de chemin que montre la caméra. À huit minutes et avec 15 m de vue, comme on le suppose ici, cela donne au plus 56 m/h en moyenne, même avec un moteur dix fois plus rapide. Avec 30 m de vue, ce serait 113 m/h. Dans les deux cas, il faut réagir aussitôt et ne jamais détourner les yeux. Ce n’est que si le rover cherche lui-même les rochers que le retard ne compte plus.",
+        "caption": "Vitesse moyenne en m/h, à 4,2 cm/s et avec 15 m de vue. Les points sont placés au retard du 26 décembre 2026.",
+        "near": "Avec un court retard, c’est l’inverse : en dessous de 5,6 minutes environ, avec 15 m de vue, qui roule lentement à vue est en tête dans ce modèle, et avec 30 m déjà en dessous de 11,3 minutes environ, donc aussi à huit. Car le rover aussi a besoin de temps pour regarder.",
+        "real": "En réalité, personne ne pilote au joystick, même lentement. L’équipe de la NASA étudie les images, planifie le chemin et envoie les ordres ; le rover les exécute le lendemain. Il reçoit des buts plutôt que des mouvements et évite lui-même les rochers. C’est ainsi que Perseverance a atteint 211 m par trajet en mars et avril 2022."
+      },
+      "symbols": {
+        "tau": "retard pour un trajet",
+        "d": "distance entre la Terre et le rover",
+        "c": "vitesse de la lumière",
+        "s": "chemin de l’image à l’arrêt",
+        "v": "vitesse du rover",
+        "vmax": "vitesse maximale à laquelle l’ordre arrive à temps",
+        "R": "jusqu’où la caméra distingue un rocher",
+        "vbar": "vitesse moyenne en s’arrêtant pour regarder",
+        "rM": "position de Mars, vue du Soleil",
+        "rE": "position de la Terre, vue du Soleil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "delayedrover": {
+          "near2027": {
+            "title": "Mars au plus près en 2027 : 101,4 millions de km",
+            "setting": "Mars, 20 février 2027 (jour 415), 4,2 cm/s, rocher reconnaissable à 15 m.",
+            "reads": "La distance.",
+            "why": "Vérifie la distance entre la Terre et Mars avec la donnée d’une association d’observateurs. La page calcule avec des orbites approchées et des jours entiers, 0,02 % est donc admis."
+          },
+          "near2035": {
+            "title": "Mars au plus près en 2035 : 0,380 ua",
+            "setting": "Mars, 11 septembre 2035 (jour 3540), 4,2 cm/s, rocher reconnaissable à 15 m.",
+            "reads": "La distance, divisée par 149,6 millions de km.",
+            "why": "Vérifie la plus courte distance des dix ans avec une table publiée. De nouveau, 0,02 % est admis."
+          },
+          "moon": {
+            "title": "Jusqu’à la Lune : 1,28 s",
+            "setting": "Lune, 4,2 cm/s, rocher reconnaissable à 15 m.",
+            "reads": "Le retard pour un trajet.",
+            "why": "Vérifie comment une distance devient un retard. La source donne trois chiffres."
+          },
+          "blind": {
+            "title": "28,4 m à l’aveugle à 5,6 minutes",
+            "setting": "Mars, 20 février 2027 (jour 415), 4,2 cm/s, rocher reconnaissable à 15 m.",
+            "reads": "Le chemin de l’image à l’arrêt.",
+            "why": "Vérifie que le retard compte double. Un seul trajet en donnerait la moitié.",
+            "step": "101 415 244 km divisés par 299 792 km/s font 338,3 s. Deux fois ce temps à 0,042 m/s donne 28,4 m."
+          },
+          "limit": {
+            "title": "Au plus court retard : 3,95 cm/s au plus",
+            "setting": "Mars, 11 septembre 2035 (jour 3540), 4,2 cm/s, rocher reconnaissable à 15 m.",
+            "reads": "La vitesse maximale à laquelle l’ordre arrive à temps.",
+            "why": "Vérifie la limite le jour où elle est la plus haute. Même alors, Perseverance à 4,2 cm/s est un peu trop rapide.",
+            "step": "0,38041 ua font 56,9 millions de km, soit 189,8 s pour un trajet. 15 m en 379,7 s font 3,95 cm/s."
+          },
+          "stopgo": {
+            "title": "S’arrêter et regarder : 52,2 m/h",
+            "setting": "Mars, 20 février 2027 (jour 415), 4,2 cm/s, rocher reconnaissable à 15 m.",
+            "reads": "La vitesse moyenne en s’arrêtant pour regarder.",
+            "why": "Vérifie que chaque étape coûte un trajet et une attente, ici sur quatre étapes.",
+            "step": "Chaque tronçon de 15 m demande 357 s de route et 677 s d’attente. Cela donne 52,2 m/h."
+          }
+        }
+      },
+      "symbols": {
+        "delayedrover_tau": "retard pour un trajet",
+        "delayedrover_d": "distance entre la Terre et le rover",
+        "delayedrover_c": "vitesse de la lumière",
+        "delayedrover_s": "chemin de l’image à l’arrêt",
+        "delayedrover_v": "vitesse du rover",
+        "delayedrover_vmax": "vitesse maximale à laquelle l’ordre arrive à temps",
+        "delayedrover_R": "jusqu’où la caméra distingue un rocher",
+        "delayedrover_vbar": "vitesse moyenne en s’arrêtant pour regarder",
+        "delayedrover_rM": "position de Mars, vue du Soleil",
+        "delayedrover_rE": "position de la Terre, vue du Soleil"
+      }
+    }
+  }
+}

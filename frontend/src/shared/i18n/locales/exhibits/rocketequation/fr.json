@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "rocketequation": {
+      "at": {
+        "fuel": "Une fusée éjecte du gaz chaud vers l’arrière et gagne ainsi de la vitesse. Le carburant nécessaire, elle le porte elle-même. Tant qu’il est à bord, il faut l’accélérer lui aussi. Ici, on appelle carburant tout ce que le moteur consomme, y compris l’oxygène embarqué.",
+        "candle": "Ici, la fusée est dessinée comme une bougie qui brûle par le bas. Chaque tranche est le carburant pour un kilomètre par seconde de plus. Tout en haut se trouve ce qui arrive : charge utile, réservoirs et moteurs. Choisissez un but et laissez brûler la bougie."
+      },
+      "view_rocket": "Une fusée de 100 t en forme de bougie : à gauche la vitesse par pas égaux, à droite le carburant pour chacun d’eux",
+      "view_planet": "Masse au décollage pour chaque tonne qui arrive, selon le rayon du monde que la fusée quitte",
+      "scene": {
+        "speed": "km/s",
+        "left": "Arrive",
+        "fuel": "Carburant"
+      },
+      "chart": {
+        "up": "Masse au décollage par tonne qui arrive (t)",
+        "along": "Rayon du monde (Terre = 1)",
+        "limit": "il reste {{left}} %",
+        "earth": "Terre"
+      },
+      "play": {
+        "title": "La fusée comme une bougie",
+        "hint": "Lancez-la et regardez comme la vitesse monte lentement au début et vite à la fin. Changez ensuite le but et les gaz.",
+        "caption": "À gauche la vitesse par pas égaux, à droite la fusée ; sa hauteur représente sa masse, la pointe ne compte pas. La tranche de carburant la plus haute peut valoir moins de 1 km/s. Ce qui est pâle est consommé. Dans une vraie fusée, les réservoirs se vident à l’intérieur.",
+        "speed": "Vitesse voulue",
+        "speed_hint": "Les 9,7 km/s pour l’orbite comprennent ce que coûtent la pesanteur et l’air en chemin. Les trois autres buts sont des vitesses de libération sans ces pertes.",
+        "exhaust": "Vitesse des gaz",
+        "exhaust_hint": "Don Pettit (NASA) donne 3,0 km/s pour les carburants solides, 3,1 km/s pour le kérosène avec oxygène, 4,5 km/s pour l’hydrogène avec oxygène et 8,3 km/s pour un moteur expérimental à réacteur nucléaire.",
+        "goal": "But : quitter l’astre ou se mettre en orbite",
+        "launch": "Masse au décollage par tonne qui arrive",
+        "more": "Plus lourde pour 1 km/s de plus",
+        "half": "Après la moitié du carburant",
+        "jet": "Énergie dans chaque kg de gaz",
+        "fastest": "Au plus, s’il reste 4 %",
+        "widest": "Plus grand monde pour lequel cela suffit (rayons terrestres)",
+        "goals": {
+          "moon": "de la Lune",
+          "mars": "de Mars",
+          "orbit": "orbite",
+          "earth": "de la Terre"
+        },
+        "status": {
+          "ready": "Sur les 100 t au décollage, {{fuel}} t sont du carburant. Pour la charge utile, les réservoirs et les moteurs, il reste {{left}} t.",
+          "ready_light": "Sur les 100 t au décollage, {{fuel}} t sont du carburant. Il ne reste que {{left}} t ; au-dessous de {{least}} t, la fusée est considérée ici comme impossible à construire.",
+          "burning": "Carburant consommé : {{burnt}} t. Vitesse atteinte : {{speed}} sur {{goal}} km/s.",
+          "done": "Les {{goal}} km/s sont atteints. Sur les 100 t, il reste {{left}} t : charge utile, réservoirs et moteurs.",
+          "done_light": "Les {{goal}} km/s seraient atteints, mais il ne reste que {{left}} t. Au-dessous de {{least}} t, la fusée est considérée ici comme impossible à construire."
+        }
+      },
+      "model": {
+        "intro": "Dans le vide, il n’y a rien sur quoi prendre appui. La fusée prend appui sur ses propres gaz : ils partent vers l’arrière, elle gagne de la vitesse vers l’avant.",
+        "push": "Chaque morceau éjecté donne à la fusée un petit gain de vitesse. Plus la fusée est déjà légère, plus ce gain est grand. Le signe moins est là parce que sa masse diminue.",
+        "equation": "En additionnant tous les morceaux, on obtient l’équation de la fusée. Seul compte le rapport des masses avant et après la combustion, ni la taille de la fusée ni la durée.",
+        "power": "Lue dans l’autre sens, elle place la vitesse dans l’exposant. Chaque km/s de plus multiplie la masse au décollage par le même nombre : avec des gaz à 4,5 km/s, 25 % de plus. C’est le carburant pour le carburant.",
+        "energy": "Des gaz plus rapides aideraient beaucoup. Mais dans les moteurs chimiques, l’énergie de la combustion fixe une limite. Selon Don Pettit, aucune combustion ne donne plus d’énergie aux fusées habitées que celle de l’hydrogène avec l’oxygène.",
+        "jet": "Voilà l’énergie de mouvement de chaque kilogramme de gaz, vue de la fusée : 10,1 MJ à 4,5 km/s. Pour des gaz deux fois plus rapides, il en faut quatre fois plus.",
+        "history": "L’équation porte le nom de Konstantin Tsiolkovski, qui l’a publiée en 1903. William Moore l’avait déjà esquissée en 1810. Robert Goddard en 1912 et Hermann Oberth en 1920 sont arrivés au même résultat, chacun de son côté."
+      },
+      "computed": {
+        "intro": "Ici, la fusée pèse toujours 100 t au décollage, si bien qu’une tonne fait juste un pour cent. Tout est calculé directement à partir de l’équation, sans pas de temps.",
+        "share": "C’est la part de carburant dans la masse au décollage.",
+        "burn": "Voilà la vitesse de la fusée quand une partie seulement du carburant est consommée. Dans l’animation, il s’écoule régulièrement et disparaît en 12 secondes ; une vraie fusée met des minutes.",
+        "left_out": "La pesanteur et l’air en chemin sont laissés de côté, sauf dans les 9,7 km/s pour l’orbite. La fusée est d’une seule pièce et ne largue aucun réservoir vide. Ses gaz ont toujours la même vitesse, et on ne vérifie pas si le moteur peut la soulever du sol."
+      },
+      "sweet": {
+        "answer": "Parce que la plus grande partie du carburant sert à accélérer d’autre carburant. Avec des gaz à 4,5 km/s, le premier km/s vers l’orbite coûte 19,9 t sur 100 t. Le neuvième ne coûte plus que 3,4 t, car la fusée est alors légère. La première moitié du carburant n’apporte que 2,6 km/s, la seconde 7,1 km/s.",
+        "real": "Les vraies fusées leur ressemblent. Selon Don Pettit, la Saturn V sur son pas de tir était faite à 85 % de carburant, la Soyouz l’est à 91 %. Une canette contient 94 % de boisson. De la Saturn V, environ 4 % de la masse au décollage sont arrivés en orbite comme charge utile.",
+        "planet": "Sur une Terre plus grande, ce serait plus difficile. À densité égale, la vitesse de libération croît avec le rayon, et la masse au décollage croît avec elle dans l’exposant. Pettit suppose qu’on peut construire au plus 96 % de carburant, comme pour le réservoir externe de la navette spatiale. Une fusée d’une seule pièce avec des gaz à 4,5 km/s atteindrait alors au plus 14,5 km/s. Dans ce modèle, cela suffit pour un monde de 1,3 fois le rayon de la Terre, sans charge utile et sans pertes.",
+        "caption": "Voilà ce que la fusée doit peser au décollage pour qu’une tonne arrive, avec les gaz réglés plus haut. Au-dessus de la ligne en tirets, il resterait moins de 4 %. Le point orange est le plus grand monde qu’elle peut encore quitter pour toujours. Un point qui n’entre pas dans l’image manque.",
+        "widest": "Le plus grand rayon d’où une telle fusée s’en va pour toujours, comparé à la Terre.",
+        "others": "Ce n’est pas une limite pour toutes les fusées : avec des étages qui larguent les réservoirs vides, on va plus loin. Pettit lui-même place la limite à une Terre moitié plus grande, mais ne dit pas avec quelle densité ; cette page n’arrive pas à son chiffre. Michael Hippke juge les fusées chimiques concevables jusqu’à environ dix masses terrestres, mais elles seraient gigantesques.",
+        "links": "Larguer des réservoirs vides, sauter d’un petit monde, et une fusée d’eau et d’air :"
+      },
+      "symbols": {
+        "v": "la vitesse que gagne la fusée",
+        "u": "la vitesse des gaz, vue de la fusée",
+        "m": "la masse de la fusée à cet instant",
+        "dv": "le petit gain de vitesse",
+        "dm": "la petite variation de la masse, négative pendant la combustion",
+        "m0": "la masse au décollage, avec le carburant",
+        "m1": "la masse à la fin : charge utile, réservoirs et moteurs",
+        "q": "l’énergie de mouvement dans chaque kilogramme de gaz",
+        "phi": "la part de carburant dans la masse au décollage",
+        "vs": "la vitesse quand la part s du carburant est consommée",
+        "s": "la part consommée du carburant, de 0 à 1",
+        "R": "le rayon du plus grand monde",
+        "RE": "le rayon de la Terre, 6371",
+        "vE": "la vitesse de libération de la Terre, 11,186"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rocketequation": {
+          "orbit": {
+            "title": "En orbite : 88,4 % de carburant",
+            "setting": "9,7 km/s avec des gaz à 4,5 km/s.",
+            "reads": "Le carburant sur 100 t.",
+            "why": "Vérifie l’équation de la fusée sur un exemple de Wikipédia, arrondi au dixième."
+          },
+          "stage": {
+            "title": "Un premier étage : 67,1 % de carburant",
+            "setting": "5,0 km/s avec des gaz à 4,5 km/s.",
+            "reads": "Le carburant sur 100 t.",
+            "why": "Vérifie une deuxième vitesse. Wikipédia calcule ainsi le premier de deux étages."
+          },
+          "hydrogen": {
+            "title": "La fusée à hydrogène de Pettit : 83 % de carburant",
+            "setting": "8,0 km/s avec des gaz à 4,5 km/s.",
+            "reads": "Le carburant sur 100 t.",
+            "why": "Compare avec le tableau d’un astronaute de la NASA. Il arrondit à l’unité, la page a 83,1."
+          },
+          "away": {
+            "title": "Quitter la Terre : environ 26 t par tonne",
+            "setting": "11,2 km/s avec des gaz à 3,43 km/s.",
+            "reads": "La masse au décollage pour chaque tonne qui arrive.",
+            "why": "Compare avec un article de Michael Hippke. Il arrondit, la page a 26,1."
+          },
+          "half": {
+            "title": "Après la moitié du carburant : 2,63 km/s",
+            "setting": "9,7 km/s avec des gaz à 4,5 km/s.",
+            "reads": "La vitesse quand la moitié du carburant est consommée.",
+            "why": "Vérifie le logarithme sans l’utiliser : en additionnant beaucoup de petites poussées.",
+            "step": "La moitié du carburant, 44,2 t, est éjectée en 20 000 morceaux égaux. Chacun donne 4,5 km/s fois sa part de la masse encore présente. La somme est 2,63 km/s."
+          },
+          "widest": {
+            "title": "Le plus grand monde : 1,29 rayon terrestre",
+            "setting": "Gaz à 4,5 km/s ; il reste 4 % de la masse au décollage.",
+            "reads": "Le rayon comparé à la Terre, à densité égale.",
+            "why": "Vérifie la limite du graphique.",
+            "step": "Sur 100 t il reste 4 t, un rapport de 25. Cela donne au plus 4,5 · ln 25 = 14,48 km/s. La vitesse de libération croît avec le rayon, donc 14,48 / 11,186 = 1,29."
+          }
+        }
+      },
+      "symbols": {
+        "rocketequation_v": "la vitesse que gagne la fusée",
+        "rocketequation_u": "la vitesse des gaz, vue de la fusée",
+        "rocketequation_m0": "la masse au décollage, avec le carburant",
+        "rocketequation_m1": "la masse à la fin : charge utile, réservoirs et moteurs",
+        "rocketequation_phi": "la part de carburant dans la masse au décollage",
+        "rocketequation_R": "le rayon du plus grand monde",
+        "rocketequation_RE": "le rayon de la Terre, 6371",
+        "rocketequation_vE": "la vitesse de libération de la Terre, 11,186",
+        "rocketequation_vh": "la vitesse après la moitié du carburant"
+      }
+    }
+  }
+}

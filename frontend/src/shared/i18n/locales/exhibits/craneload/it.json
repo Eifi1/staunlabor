@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "craneload": {
+      "at": {
+        "crane": "In alto il carrello di una gru corre sulla sua rotaia: è il piccolo vagone a cui è appesa la fune. In basso, alla fune, pende il carico. Quando il carrello parte, il carico prima resta indietro, poi va in avanti e continua a oscillare avanti e indietro.",
+        "wait": "Ora il carrello parte in un altro modo: all’inizio solo a metà velocità. Aspetta che il carico abbia oscillato una volta in avanti e poi aggiunge l’altra metà. Nel modello il carico ora pende del tutto fermo, anche se la gru si muove; sulle gru vere oscilla ancora un poco."
+      },
+      "view_scene": "Una gru di lato: in alto il carrello sulla rotaia, sotto il carico appeso alla fune, ciascuno con una freccia per la sua velocità",
+      "view_swing": "Di quanto il carico è avanti o indietro rispetto al carrello, nel tempo",
+      "view_parts": "L’oscillazione della prima spinta, quella della seconda e le due insieme",
+      "view_wait": "Che cosa resta dell’oscillazione secondo l’attesa, con due e con tre spinte",
+      "scene": {
+        "trolley": "Carrello: {{speed}} m/s",
+        "load": "Carico: {{speed}} m/s"
+      },
+      "chart": {
+        "now": "il carico con le sue spinte",
+        "one": "il carico dopo una sola spinta",
+        "ahead": "Carico avanti (+) o indietro (−) sul carrello, in cm",
+        "time": "Tempo (s)",
+        "caption": "Di quanto il carico è avanti o indietro rispetto al carrello. Punteggiate, le spinte; la linea verticale continua è il momento dell’immagine.",
+        "first": "solo la prima spinta",
+        "second": "solo la seconda spinta",
+        "both": "le due insieme",
+        "axes": "Carico avanti (+) o indietro (−) (cm), tempo (s)",
+        "two": "due spinte",
+        "three": "tre spinte",
+        "left": "Che cosa resta dell’oscillazione, in %",
+        "wait": "Attesa, in mezze oscillazioni"
+      },
+      "play": {
+        "title": "Partire",
+        "hint": "«Parti» mette in moto il carrello. Con «A mano» decide Lei quando arriva la seconda spinta; dopo 5 s arriva da sola. Ogni modifica riporta la gru all’inizio.",
+        "drive": "Parti",
+        "by_hand": "A mano",
+        "push_now": "Seconda spinta, adesso",
+        "ways": {
+          "one": "Con una spinta",
+          "half": "Due, a mezza oscillazione",
+          "three": "Tre spinte"
+        },
+        "caption": "L’immagine viaggia con il carrello; rotaia e pavimento scorrono via. I segni sul pavimento distano 1 m. Fune e oscillazione sono in scala, carrello e carico disegnati più grandi. Tratteggiato: dove pende la fune a riposo.",
+        "pushes": "Numero di spinte",
+        "pushes_hint": "Due spinte danno ciascuna metà della velocità; tre, un quarto, la metà e un quarto",
+        "wait_s": "Attesa tra le spinte",
+        "wait_s_hint": "Conta solo da due spinte in su",
+        "rope_m": "Lunghezza della fune",
+        "rope_m_hint": "Dal carrello al centro del carico",
+        "speed_m_s": "Velocità alla fine",
+        "speed_m_s_hint": "Così veloce va il carrello dopo l’ultima spinta",
+        "half_swing": "Mezza oscillazione dura",
+        "one_go": "Ampiezza dopo una sola spinta",
+        "left": "Ampiezza dopo tutte le spinte",
+        "share": "Parte di quella di una sola spinta",
+        "lean": "Inclinazione della fune allora",
+        "later": "Il carrello arriva più tardi di",
+        "status": {
+          "ready": "Carrello e carico sono fermi.",
+          "behind": "Spinta {{made}} di {{all}} data. Il carrello va a {{speed}} m/s, il carico è {{cm}} cm dietro.",
+          "ahead": "Spinta {{made}} di {{all}} data. Il carrello va a {{speed}} m/s, il carico è {{cm}} cm davanti.",
+          "one": "Piena velocità con una spinta. Il carico oscilla di {{cm}} cm per parte.",
+          "still": "Piena velocità, e il carico pende fermo: oscilla di meno di 1 cm.",
+          "swings": "Piena velocità. Il carico oscilla di {{cm}} cm per parte. Dopo una sola spinta sarebbero {{one}} cm."
+        }
+      },
+      "model": {
+        "intro": "Il carico appeso alla fune è un pendolo il cui punto di sospensione si muove. Quando la velocità del carrello sale di colpo, il carico è ancora lento. Resta indietro, e la fune inclinata lo tira in avanti: visto dal carrello in moto, oscilla come ogni pendolo.",
+        "half": "Per mezza oscillazione, andare dietro il carrello e tornarci sotto, un pendolo impiega un tempo che dipende solo dalla fune. Quanto pesa il carico non conta in questo modello.",
+        "half_numbers": "Con 5,5 m di fune sono 2,35 s, con 12 m già 3,47 s. Con una fune quattro volte più lunga ci vuole il doppio.",
+        "push": "Dopo una spinta il carico oscilla attorno al punto sotto il carrello. Il segno meno dice: prima all’indietro.",
+        "left": "Ogni spinta porta la sua oscillazione, e le oscillazioni si sommano. Dopo due spinte uguali resta questa ampiezza. Se si aspetta esattamente mezza oscillazione, è zero.",
+        "caption": "Con un’attesa di mezza oscillazione (1,0), due spinte e tre spinte danno zero. Lì accanto, tre spinte restano più a lungo vicine allo zero. Il punto è la Sua impostazione, se ha più di una spinta e aspetta al massimo un’oscillazione intera.",
+        "exact": "Con quanta precisione bisogna azzeccarla? Se l’attesa è sbagliata del 10 %, con due spinte resta il 16 % dell’oscillazione. Ne resta meno del 5 % solo se si è precisi al 3 %.",
+        "three": "Con tre spinte, un quarto, la metà e un quarto, è più facile: un errore del 10 % lascia solo il 2 %, e fino al 14 % di errore resta meno del 5 %. In cambio la partenza dura il doppio.",
+        "brake": "Frenare è la stessa cosa alla rovescia. Per il carico che viaggia tranquillo, una spinta di freno è una spinta all’indietro, e due mezze, a mezza oscillazione di distanza, lo lasciano tranquillo anche all’arresto.",
+        "real": "Sulle gru vere qualcosa resta. Ricercatori di Atlanta hanno fatto dare a una gru industriale le spinte secondo questa idea: il carico ha oscillato meno del 20 % di quanto faceva senza. In una prova successiva dodici persone senza pratica hanno guidato un carico tra ostacoli, con una fune di circa 5,5 m. A mano ci hanno messo in media 140 s; con un comando che divideva ogni ordine in due spinte, 32 s.",
+        "to_resonance": "Le spinte a ritmo possono anche far crescere un’oscillazione:",
+        "to_damper": "Un peso che frena lui stesso un’oscillazione:",
+        "to_crane": "Perché intanto la gru non cade:"
+      },
+      "computed": {
+        "pendulum": "La pagina calcola il pendolo per piccole oscillazioni. Due punti sopra q significano: accelerazione. Una spinta è un’accelerazione a così breve che la velocità del carrello fa un salto.",
+        "sum": "Nel frattempo il carrello va in modo uniforme e a è zero. Perciò c’è una formula pronta per ogni momento: le oscillazioni di tutte le spinte date fin lì, sommate.",
+        "arrows": "Quello che resta alla fine è una somma di frecce. Ogni spinta è una freccia, lunga quanto la sua parte e girata di quanto l’oscillazione è avanzata dalla prima spinta. Due mezze frecce in versi opposti si annullano.",
+        "tested": "Come prova è stato calcolato passo per passo il pendolo completo, senza la semplificazione. Con due spinte a mezza oscillazione di distanza resta allora meno dell’1 % dell’oscillazione, anche con la fune più corta e la velocità più alta.",
+        "left_out": "Tralasciati: attrito e aria (un carico vero con il tempo si calma da solo), il tempo che serve al motore per una spinta, il tiro del carico sul carrello, il gancio come secondo pendolo sotto la fune, il sollevare e calare durante il tragitto, e il vento."
+      },
+      "sweet": {
+        "answer": "Partendo a metà velocità e aspettando che il carico abbia oscillato una volta in avanti e sia di nuovo sotto il carrello. In quel momento aggiunge l’altra metà.",
+        "speeds": "Guardi le due frecce. Il carrello va a 0,75 m/s, e il carico all’inizio è troppo lento. Poi passa sotto il carrello a 1,5 m/s, perché è lì che un pendolo è più veloce: è troppo veloce di quanto all’inizio era troppo lento. È esattamente la velocità del carrello dopo la seconda spinta. I due vanno alla stessa velocità, il carico pende proprio sotto il carrello, e niente lo fa più oscillare.",
+        "caption": "La seconda spinta (seconda linea punteggiata) produce la stessa oscillazione della prima, mezza oscillazione più tardi. Dove l’una va in avanti, l’altra va indietro.",
+        "price": "Il prezzo è un po’ di tempo: con 5,5 m di fune il carrello arriva 1,18 s più tardi che se fosse partito con una sola spinta. I gruisti esperti a volte riescono anche a mano a tenere piccola l’oscillazione, premendo più volte il pulsante al momento giusto."
+      },
+      "symbols": {
+        "q": "di quanto il carico è avanti rispetto al carrello (meno: indietro)",
+        "dv": "di quanto la spinta rende più veloce il carrello",
+        "omega": "ritmo del pendolo, radice di g/L",
+        "t": "tempo dalla spinta",
+        "T": "durata di un’oscillazione intera",
+        "L": "lunghezza della fune",
+        "g": "accelerazione di gravità",
+        "tau": "attesa tra le spinte",
+        "A": "ampiezza del carico dopo le due spinte",
+        "v": "velocità del carrello alla fine",
+        "a": "accelerazione del carrello",
+        "V": "che cosa resta dell’oscillazione di una sola spinta, come parte",
+        "CS": "i due lati della freccia somma",
+        "Ai": "parte della spinta numero i",
+        "ti": "momento della spinta numero i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "craneload": {
+          "half": {
+            "title": "Mezza oscillazione: 2,35 s",
+            "setting": "Fune 5,5 m, una sola spinta.",
+            "reads": "Wikipedia: una piccola oscillazione dura 2π per la radice della lunghezza divisa per l’accelerazione di gravità, la legge di Huygens.",
+            "why": "Verifica il ritmo sul moto stesso: cerca il momento in cui il carico è di nuovo sotto il carrello."
+          },
+          "still": {
+            "title": "Due metà si annullano",
+            "setting": "Fune 5,5 m, due spinte, mezza oscillazione tra l’una e l’altra.",
+            "reads": "Singh e Singhose: il secondo impulso annulla l’oscillazione al più presto se arriva mezzo periodo dopo il primo. Wikipedia: due mezzi gradini, a mezzo periodo di distanza, si annullano del tutto.",
+            "why": "Verifica il trucco della pagina. Non deve restare niente."
+          },
+          "two": {
+            "title": "Due spinte: margine di 0,06",
+            "setting": "Fune 5,5 m, due spinte, mezza oscillazione tra l’una e l’altra.",
+            "reads": "Manning: resta meno del 5 % dell’oscillazione se il ritmo è sbagliato al massimo del 3 %, una banda di 0,06.",
+            "why": "Verifica quanto in fretta torna l’oscillazione quando la fune non va d’accordo con l’attesa. La fonte dà due decimali, perciò una tolleranza dell’8,4 %."
+          },
+          "three": {
+            "title": "Tre spinte: margine di 0,29",
+            "setting": "Fune 5,5 m, tre spinte, mezza oscillazione tra l’una e l’altra.",
+            "reads": "Manning: con la serie che perdona meglio gli errori è il 14,5 % per parte, una banda di 0,29.",
+            "why": "Verifica le parti un quarto, la metà, un quarto. La fonte dà due decimali, perciò una tolleranza dell’1,8 %."
+          },
+          "swing": {
+            "title": "Una sola spinta: 1,12 m di ampiezza",
+            "setting": "Fune 5,5 m, 1,5 m/s con una spinta.",
+            "reads": "Sorensen, Singhose e Dickerson calcolano la gru come un pendolo, con la distanza orizzontale del carico dal punto di sospensione.",
+            "why": "Verifica la grandezza dell’oscillazione, su cui si reggono tutti gli altri numeri della pagina.",
+            "step": "Subito dopo la spinta il carico è troppo lento di v rispetto al carrello, e questa è la sua velocità più alta nell’oscillazione. Questa velocità è ampiezza per ritmo, e il ritmo è la radice di g/L. Quindi l’ampiezza è v per la radice di L/g, 1,5 per 0,7488. La pagina cerca la distanza maggiore in tutto il percorso."
+          },
+          "later": {
+            "title": "Due spinte costano 1,18 s",
+            "setting": "Fune 5,5 m, due spinte, mezza oscillazione tra l’una e l’altra.",
+            "reads": "Manning: il comando si allunga della durata della serie di spinte.",
+            "why": "Verifica il percorso del carrello.",
+            "step": "Durante l’attesa il carrello va a metà velocità e perde metà della strada. Per recuperarla a piena velocità gli serve metà dell’attesa: 2,352 s diviso 2. La pagina confronta i percorsi dopo 10 s."
+          }
+        }
+      },
+      "symbols": {
+        "craneload_half": "mezza oscillazione",
+        "craneload_L": "lunghezza della fune",
+        "craneload_g": "accelerazione di gravità",
+        "craneload_A": "ampiezza del carico dopo le spinte",
+        "craneload_I": "larghezza della banda attorno al ritmo giusto in cui resta meno del 5 %, come parte",
+        "craneload_v": "velocità del carrello alla fine",
+        "craneload_d": "ritardo del carrello"
+      }
+    }
+  }
+}

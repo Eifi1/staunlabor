@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "perioddoubling": {
+      "at": {
+        "task": "Egy réten rovarok élnek, mindegyik csak egy nyáron át. Ha kevesen vannak, a következő évben több kel ki. Ha túl sokan vannak, felfalják a saját táplálékukat, és a következő évben kevesebben lesznek. Mi lesz ebből hosszú távon?",
+        "page": "Itt egyetlen gomb van: mennyire szaporodnak a rovarok. Tekerje fel lassan. Eleinte minden év egyforma, aztán két szám váltja egymást, aztán négy, aztán nyolc. Nem sokkal később vége a rendnek."
+      },
+      "view_tree": "Diagram: a gomb minden állásához azok a számok, amelyeknél a rovarok hosszú távon kikötnek; egy vonal, amely két, négy és több ágra oszlik, majd felhővé válik",
+      "view_years": "Diagram: hány rovar él az első hatvan év mindegyikében, évente egy pont",
+      "play": {
+        "title": "Forgassa a gombot",
+        "hint": "Húzza el a felső kép színes vonalát, koppintson mellé, vagy használja a csúszkát. A gombot magától is forgathatja.",
+        "part": "Kivágás",
+        "parts": {
+          "whole": "Minden",
+          "forks": "Elágazások",
+          "window": "Ablak",
+          "branch": "Az egyik ága"
+        },
+        "growth": "Növekedési tényező, r",
+        "growth_hint": "Hány rovar kel ki a következő évben minden ma élő után, amíg bőven van hely és táplálék. Egy kivágásban a gomb finomabban forgatható.",
+        "caption_tree": "A gomb minden állása fölött azok a számok állnak, amelyek hosszú idő után is előfordulnak. Pontok a vonalon: az az ütem, amelyet a gomb éppen ad.",
+        "caption_forks": "Itt az elágazások széthúzva láthatók; mindegyik hamarabb követi az előzőt.",
+        "caption_window": "A káosz közepén hármas ütem bukkan fel, amely maga is elágazik.",
+        "caption_branch": "A három ág közül a középső, nagyítva: az egész képre hasonlít, fejjel lefelé. A másik két ág kívül esik.",
+        "caption_years": "Minden pont egy év, a 20 %-os kezdettől. Színezve: egy ütem, ha legfeljebb 30 évig tart. Elágazás közelében hatvan évnél is tovább tart, mire beáll.",
+        "status": {
+          "one": "Hosszú távon egyformák az évek: mindig a legnagyobb érték {{high}} %-a.",
+          "two": "Kettes ütem: a {{high}} %-os év után {{low}} %-os jön, mindig felváltva.",
+          "many": "Az ütem hossza {{beat}} év: utána ugyanazok a számok térnek vissza, {{low}} % és {{high}} % között.",
+          "long": "Nincs legfeljebb {{beat}} éves ütem. A kis különbségek viszont csökkennek, ez hosszabb ütemre utal.",
+          "none": "Nincs legfeljebb {{beat}} éves ütem: a számok {{low}} % és {{high}} % között ugrálnak, és a kis különbségek nőnek."
+        },
+        "tiles": {
+          "beat": "Ütem években",
+          "spread": "Kis különbség évi szorzója",
+          "low": "Legkisebb szám hosszú távon",
+          "high": "Legnagyobb szám hosszú távon"
+        }
+      },
+      "chart": {
+        "settled": "Rovarok hosszú távon, a legnagyobb érték %-a",
+        "growth": "Növekedési tényező, r",
+        "share": "Rovarok, a legnagyobb érték %-a",
+        "years": "Évek a kezdet óta"
+      },
+      "model": {
+        "intro": "A modell aránnyal számol: 100 % annyi rovar, hogy mindent felfalnak, és a következő évben egy sem kel ki. Egyetlen szabály csinál az idei számból jövő évit. Logisztikus leképezésnek hívják.",
+        "map": "A mai számot megszorozzuk a növekedési tényezővel, majd a még szabad aránnyal. Példa r = 2,8 mellett: a 20 %-ból 2,8 · 0,2 · 0,8 = 44,8 % lesz, egy évvel később 69,2 %, aztán 59,6 %.",
+        "brake": "Ebben a három évben a szám már túllő a célon, majd visszaesik. A cél az a szám, amely önmagát adja.",
+        "rest": "Ennél az aránynál a következő évben ugyanannyi rovar van. Ha r = 2,8, ez 64,3 %.",
+        "slope": "És ha kicsivel többen vannak? Akkor az eltérés a következő évben m-szer akkora. A mínusz azt jelenti, hogy a túl sok után túl kevés jön. Az r = 3 értékig az eltérés közben csökken. Fölötte nő, és a szám többé nem nyugszik meg.",
+        "pair": "Elszökni azonban nem tud, mert sok rovarnál a táplálék fékez. Így két érték között ragad, amelyek váltják egymást. Ha r = 3,2, ezek 51,3 % és 79,9 %.",
+        "on": "Az r = 3,4495 értéknél e két értékkel is ugyanez történik: mindegyik kettéválik. Az r = 3,5 értéknél az ütem 38,3, 82,7, 50,1 és 87,5 %, aztán elölről. Nyolc, tizenhat, harminckettő következik, egyre rövidebb távolságban. Az r = 3,57 értéknél már minden kettőződésen túl vagyunk.",
+        "windows": "Azon túl többnyire káosz van, de nem mindenütt. Az r = 3,8284 értéktől hirtelen hármas ütem jelenik meg, amely hatra és tizenkettőre kettőződik. A gomb 431 állását próbáltuk ki 3,57 és 4 között: 41-nél talált az oldal legfeljebb 64 éves ütemet.",
+        "insects": "Előfordul ez egy igazi réten? Robert May biológus 1976-ban tette ismertté a szabályt. Beszámol 24 természetes állomány összevetéséről is, amelyhez egy rokon képletet használtak: ezek inkább a nyugodt tartományban voltak. Ingadozást és káoszt inkább laboratóriumi állományok mutattak. Ő maga is óvatosságra int ezzel az eredménnyel.",
+        "tap": "A csöpögő csap is ismer ilyen ütemeket. Egy kísérletben egy tartály nagyjából két és fél nap alatt ürült ki, és 1,17 millió cseppet számoltak meg. Volt egyenletes csöpögés, kettes és négyes ütem és káosz is, de nem olyan szép sorban, mint itt: a csap többször visszatért egyszerűbb ütemekhez. Hogy ez a csapon vagy külső zavarokon múlt-e, azt a kísérlet nyitva hagyja.",
+        "link_yeast": "Ami folyamatosan nő, nem évről évre, az nem lő túl a célon. Ezt mutatja:"
+      },
+      "computed": {
+        "settle": "Az oldal a gomb minden állásánál először 10 000 évet számol, hogy a kezdet feledésbe merüljön. Aztán Newton módszerével olyan számot keres, amely pontosan visszatér egy, két, három év után, és így tovább 64-ig.",
+        "cycle": "Egy ütem csak akkor számít, ha nem hagyja nőni az eltéréseket: az összes évének meredeksége összeszorozva −1 és 1 közé kell essen. Ha csak azt számolnánk, mikor ismétlődnek a számok, tévednénk, mert elágazás közelében szinte sosem nyugszanak meg egészen.",
+        "spread": "Ha nincs ütem, az oldal 1000 évre átlagolja, hányszorosára változik évente egy parányi különbség. 1 alatt eltűnik, 1 fölött nő. Az r = 4 értéknél átlagosan évente megkétszereződik.",
+        "tree": "A felső kép 308 oszlopból áll. Mindegyikben 1000 év számai állnak, sötétebben ott, ahová több esik.",
+        "left_out": "Nem számoljuk: az időjárást, az ellenségeket, a táplálékban bővebb vagy szűkebb éveket és az egy nyáron belüli több nemzedéket. Fél rovarok is előfordulnak, mert az arány bármilyen szám lehet. A káoszban még a számítógép kerekítési hibája is nő: nagyjából ötven év után a rajzolt menet csak egy a sok lehetséges közül.",
+        "euler": "Ugyanez a szabály bukkan fel, ha a korlátos növekedést időlépésekben számoljuk, Euler módszerével. Egy h hosszúságú lépés a gomb r = 1 + h állásának felel meg: ha túl nagyok a lépések, ott is ingadozni kezd egy nyugodt megoldás, és csak a számolás a hibás."
+      },
+      "sweet": {
+        "trick": "A szabály soha nem változik, és a véletlennek nincs benne szerepe. A gomb csak a túllövést erősíti. Eleinte elhal, aztán kettes ütemként megmarad. Ha csak minden második évet nézzük, ismét egyetlen nyugodt számot látunk, és a történet elölről kezdődik, kisebben és gyorsabban.",
+        "stages": "Így követi egyik elágazás a másikat. Mennyivel gyorsabban? Az oldal kiszámolta, hol kezdődik az egyes ütem, és mennyit kell tekerni, amíg megkettőződik:",
+        "table": {
+          "caption": "A káoszhoz vezető út szakaszai",
+          "beat": "Ütem",
+          "from": "kezdete, r",
+          "length": "A szakasz hossza",
+          "shorter": "hányszor rövidebb"
+        },
+        "delta": "Minden szakasz nagyjából 4,67-szer rövidebb az előzőnél, és ez az arány egy rögzített számhoz közelít, a Feigenbaum-állandóhoz. Ezért fér el végtelen sok kettőződés egy rövid szakaszon, és utána ebből a sorból nem marad ütem. Kezdődik a káosz, benne néhány ablakkal, ahol újra van ütem.",
+        "everywhere": "A meglepő: a szám nem a mi rovarjainkon múlik. Egy nagy család minden szabályánál kijön, amelynek görbéjén egyetlen, felül lekerekített púp van. Mitchell Feigenbaum, akiről elnevezték, az 1970-es években írta le.",
+        "again": "Válassza „Az egyik ága” kivágást: a káosz közepén még egyszer ott rejlik az egész kép, kicsiben és fejjel lefelé.",
+        "link_chaos": "A káoszban a pontos mérés is keveset segít: r = 4 mellett az egymilliomodnyi különbségből a modellben 17 év után több mint egytized lesz. Két majdnem egyforma indulás látható itt:"
+      },
+      "symbols": {
+        "xn": "a rovarok aránya az n. évben, 0 és 1 közötti szám",
+        "xnext": "arány a következő évben",
+        "r": "növekedési tényező, a gomb",
+        "xstar": "arány, amely már nem változik",
+        "m": "ennyivel szorzódik egy kis eltérés egy év alatt",
+        "xpm": "a két arány, amely váltja egymást",
+        "mp": "egy kis eltérés szorzója egy teljes ütem alatt",
+        "xs": "az ütem arányai, sorban",
+        "p": "az ütem hossza években",
+        "q": "egy kis eltérés szorzója, évi átlagban",
+        "N": "az átlagolt évek száma, itt 1000",
+        "delta": "Feigenbaum-állandó",
+        "rk": "növekedési tényező a k. elágazásnál",
+        "k": "az elágazás sorszáma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perioddoubling": {
+          "first": {
+            "title": "Két év kézzel: 69,24 %",
+            "setting": "Növekedési tényező 2,8, kezdet 20 %.",
+            "reads": "Az alsó kép harmadik pontja, két évvel a kezdet után.",
+            "why": "Magát a szabályt ellenőrzi: 2,8 · 0,2 · 0,8 = 0,448, majd 2,8 · 0,448 · 0,552 = 0,6924."
+          },
+          "pair": {
+            "title": "A kettes ütem: 51,30 %",
+            "setting": "Növekedési tényező 3,2.",
+            "reads": "A legkisebb szám hosszú távon.",
+            "why": "Azt ellenőrzi, hol kötnek ki az évek: két egymást váltó értékre van képlet."
+          },
+          "fork": {
+            "title": "Kettőből négy: r = 3,4495",
+            "setting": "Növekedési tényező 3,4495, közvetlenül az elágazás után.",
+            "reads": "Hol kezdődik a négyes ütem, a trükk táblázatában.",
+            "why": "Az elágazások keresését ellenőrzi: a második pontosan 1 + √6-nál van."
+          },
+          "ratio": {
+            "title": "A Feigenbaum-állandó: 4,669",
+            "setting": "Növekedési tényező 3,5698, közel az elágazások végéhez.",
+            "reads": "A trükk táblázatának utolsó száma.",
+            "why": "A kettőződések ütemét ellenőrzi: az utolsó két szakasz aránya már egészen közel van az ismert határértékhez."
+          },
+          "window": {
+            "title": "Hármas ütem a káosz közepén: 3,8284-től",
+            "setting": "Növekedési tényező 3,8285, az ablak első állása.",
+            "reads": "Az ütem években.",
+            "why": "Az ütem keresését ellenőrzi ott, ahol körös-körül káosz van: az ablak pontosan 1 + √8-nál kezdődik."
+          },
+          "chaos": {
+            "title": "Egy különbség megkétszereződik: 2-es szorzó",
+            "setting": "Növekedési tényező 4, a gomb végállásban.",
+            "reads": "Mennyivel szorzódik évente egy kis különbség.",
+            "why": "A káosz mértékét ellenőrzi azon az egy helyen, ahol pontosan ismert. Az oldal 1000 évre átlagol, ezért marad egy parányi eltérés."
+          }
+        }
+      },
+      "symbols": {
+        "perioddoubling_r": "növekedési tényező",
+        "perioddoubling_xn": "rovarok az n. évben, a legnagyobb érték arányában",
+        "perioddoubling_xm": "a két érték közül a kisebb",
+        "perioddoubling_r2": "növekedési tényező a második elágazásnál",
+        "perioddoubling_delta": "Feigenbaum-állandó",
+        "perioddoubling_rk": "növekedési tényező a k. elágazásnál",
+        "perioddoubling_r3": "növekedési tényező az ablak elején",
+        "perioddoubling_q": "egy kis különbség szorzója, évi átlagban",
+        "perioddoubling_lambda": "Ljapunov-exponens, e szorzó logaritmusa"
+      }
+    }
+  }
+}

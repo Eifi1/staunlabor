@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "spirograph": {
+      "at": {
+        "wheel": "Un anello sta fermo sulla carta, con i denti all’interno. Dentro vi rotola una ruota dentata più piccola, dente contro dente, senza scivolare. In un foro della ruota c’è una penna che disegna.",
+        "watch": "Ogni volta che la penna arriva all’esterno nasce la punta di un petalo. A un certo punto la linea ritrova il suo inizio. Quanti petali ci sono allora?"
+      },
+      "view_flower": "Un anello dentato visto dall’alto, dentro una ruota dentata con una penna e la linea disegnata finora",
+      "view_small": "Il fiore finito di una ruota con {{wheel}} denti in un anello con {{ring}} denti: {{petals}} petali",
+      "view_chart": "Il numero di petali per ogni ruota, da quella con meno denti a quella con più denti",
+      "chart": {
+        "caption": "Quanti petali disegna ogni ruota nell’anello scelto, se la penna non sta al centro. Le ruote vicine differiscono di un dente.",
+        "axis": "Denti della ruota",
+        "chosen": "{{wheel}} denti: {{petals}} petali"
+      },
+      "trick": {
+        "caption": "Prima il fiore dell’inizio. Nel secondo la ruota ha un dente in meno, nel terzo l’anello ne ha uno in più.",
+        "small": "Ruota {{wheel}}, anello {{ring}}: {{petals}}"
+      },
+      "play": {
+        "title": "Far rotolare un fiore",
+        "hint": "Scelga una ruota e un anello e provi a indovinare quanti petali ci saranno. Poi cambi i denti di uno solo.",
+        "caption": "L’anello sta fermo; la ruota vi rotola dentro in senso orario e gira su sé stessa al contrario. Il punto è la penna. Fino a 24 petali le punte sono numerate nell’ordine in cui nascono.",
+        "finish": "Finire il disegno",
+        "pairs": "Denti di ruota e anello",
+        "pair": "{{wheel}} / {{ring}}",
+        "wheel_teeth": "Denti della ruota",
+        "wheel_teeth_hint": "Più denti vuol dire anche una ruota più grande, perché tutti i denti sono larghi uguali",
+        "ring_teeth": "Denti dell’anello",
+        "ring_teeth_hint": "L’anello è disegnato sempre della stessa grandezza; con più denti, questi sono più stretti",
+        "hole_pct": "Distanza del foro dal centro della ruota",
+        "hole_pct_hint": "In percentuale del raggio; vicino al centro i petali diventano onde appena visibili",
+        "petals": "Petali",
+        "rounds": "Giri nell’anello",
+        "shared": "Massimo comun divisore",
+        "own_turns": "Rotazioni della ruota",
+        "teeth": "Denti percorsi",
+        "step_deg": "Da punta a punta",
+        "far_pct": "Penna, più all’esterno",
+        "near_pct": "Penna, più all’interno",
+        "status": {
+          "drawing": "Giro {{round}} di {{rounds}}: disegnati {{done}} petali su {{petals}}.",
+          "middle": "La penna sta esattamente al centro della ruota e non va mai più fuori né più dentro.",
+          "circle": "Chiusa dopo un giro, senza petali: la penna al centro della ruota disegna un cerchio.",
+          "line": "Chiusa dopo un giro: la ruota è grande metà dell’anello, e dal suo bordo disegna solo un tratto diritto.",
+          "ellipse": "Chiusa dopo un giro: la ruota è grande metà dell’anello, e i due petali formano insieme un’ellisse.",
+          "closed_one": "Il fiore è chiuso: {{petals}} petali dopo un solo giro.",
+          "closed": "Il fiore è chiuso: {{petals}} petali dopo {{rounds}} giri."
+        }
+      },
+      "sweet": {
+        "answer": "Tanti quanti sono i denti dell’anello, divisi per il numero più grande che divide entrambi i numeri di denti. 96 e 60 si possono dividere tutti e due per 12 e per nulla di più grande. Quindi 96 diviso 12, cioè 8 petali.",
+        "why": "Da una punta alla successiva la ruota fa passare una volta tutti i suoi 60 denti. La linea è chiusa quando anche l’anello torna giusto: dopo 5 giri sono passati 5 volte 96 denti, cioè 480, ed è esattamente 8 volte 60.",
+        "less": "Con 59 denti invece di 60, a ruota e anello resta solo 1 come divisore comune. Ora servono 59 giri e nascono 96 petali, tanti quanti i denti dell’anello.",
+        "prime": "E con un dente in più nell’anello ogni fiore diventa così fitto. 97 è un numero primo: nessuna ruota più piccola ha con esso un divisore in comune tranne uno, e ognuna disegna 97 petali.",
+        "trick": "96 ha molti divisori, perciò questo anello dà molti fiori diversi: delle 65 ruote da 20 a 84 denti solo 21 disegnano tutti i 96 petali. La distanza del foro dal centro cambia la forma dei petali, ma non il loro numero. Solo proprio al centro non ce n’è nessuno.",
+        "to_epicycles": "Ruota e penna sono due cerchi, uno portato dall’altro. Con abbastanza cerchi ci si può avvicinare quanto si vuole a quasi ogni linea:",
+        "to_cicadas": "Quando due conteggi tornano a coincidere se lo chiede anche questa pagina, e anche lì c’entrano i numeri primi:",
+        "to_harmonograph": "Due pendoli disegnano fiori simili, ma la loro linea si spegne invece di chiudersi:"
+      },
+      "model": {
+        "petal": "Un petalo qui è il percorso della penna da un punto più esterno al successivo. Per farlo la ruota fa passare esattamente tanti denti quanti ne ha. Le punte non nascono una accanto all’altra: nel primo fiore la linea salta ogni volta diversi posti, finché tutti sono occupati.",
+        "closing": "La linea è chiusa appena entrambi sono numeri interi: i petali e i giri. Si cercano i più piccoli numeri interi per cui a sinistra e a destra sono passati altrettanti denti.",
+        "count": "Questi numeri più piccoli si trovano dividendo entrambi i numeri di denti per il loro massimo comun divisore. L’anello dà così i petali, la ruota i giri.",
+        "same": "Due ruote diverse possono disegnare lo stesso numero di petali. Nell’anello da 96 denti quelle da 32 e da 64 denti ne danno entrambe tre: la piccola dopo un giro, la grande dopo due.",
+        "curve": "Dove si trova la penna in un dato momento: la prima parte porta in cerchio il centro della ruota, la seconda la penna attorno a quel centro, in senso opposto. Poiché tutti i denti sono larghi uguali, i numeri di denti fanno qui da raggi. Questa curva si chiama ipotrocoide.",
+        "history": "Gli apparecchi che disegnano queste linee sono più vecchi del giocattolo: già nel 1827 l’architetto Peter Hubert Desvignes pubblicizzava il suo Speiragraph. Il noto set di ruote di plastica fu sviluppato dall’ingegnere Denys Fisher ed è in vendita dal 1965. Il suo nome, Spirograph, è un marchio registrato."
+      },
+      "computed": {
+        "euclid": "La pagina trova il massimo comun divisore come Euclide: si divide il numero più grande per il più piccolo, si tiene il resto e si continua con il più piccolo e il resto. Da 96 e 60 viene 36, poi 24, poi 12. La volta dopo non resta nulla, quindi il divisore è 12.",
+        "reach": "Fin qui arriva la penna verso l’esterno e verso l’interno, dal centro dell’anello. Le barre verticali significano: senza segno.",
+        "drawn": "Per ogni immagine la pagina calcola dove sono ruota e penna; l’unica cosa approssimata è la linea, fatta di tanti brevi tratti diritti. I fiori con molti giri li disegna più in fretta, altrimenti ci vorrebbero minuti.",
+        "left_out": "Sono tralasciati il gioco tra i denti, lo spessore della penna e una ruota che salta fuori dall’anello. Una ruota vera ha fori solo in certi punti e nessuno proprio sul bordo. Può anche rotolare all’esterno dell’anello; questa pagina non lo mostra."
+      },
+      "symbols": {
+        "R": "denti dell’anello",
+        "r": "denti della ruota",
+        "p": "numero di petali",
+        "u": "giri della ruota nell’anello finché la linea è chiusa",
+        "d": "distanza della penna dal centro della ruota, nella stessa misura dei raggi",
+        "gcd": "massimo comun divisore dei due numeri",
+        "a": "massima distanza della penna dal centro dell’anello",
+        "b": "minima distanza della penna dal centro dell’anello",
+        "xy": "posizione della penna dal centro dell’anello, nella stessa misura dei raggi",
+        "t": "angolo percorso dal centro della ruota nell’anello"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "spirograph_R": "denti dell’anello",
+        "spirograph_r": "denti della ruota",
+        "spirograph_p": "numero di petali",
+        "spirograph_u": "giri della ruota nell’anello finché la linea è chiusa",
+        "spirograph_d": "distanza della penna dal centro della ruota, nella stessa misura dei raggi",
+        "spirograph_gcd": "massimo comun divisore dei due numeri",
+        "spirograph_a": "massima distanza della penna dal centro dell’anello",
+        "spirograph_n": "rotazioni della ruota viste dalla carta",
+        "spirograph_e": "eccentricità: zero per il cerchio, uno per il tratto"
+      },
+      "cases": {
+        "spirograph": {
+          "eight": {
+            "title": "Ruota 60 nell’anello 96: 8 petali",
+            "setting": "Anello da 96 denti, ruota da 60, foro al 70 %.",
+            "reads": "Una tabella per anelli e ruote veri dà 8 per questa coppia.",
+            "why": "Verifica la risposta alla domanda di questa pagina sul fiore dell’inizio."
+          },
+          "dense": {
+            "title": "Ruota 52 nell’anello 105: 105 petali",
+            "setting": "Anello da 105 denti, ruota da 52, foro al 70 %.",
+            "reads": "La stessa tabella dà 105. Anello e ruota hanno solo uno come divisore comune.",
+            "why": "Verifica il fiore più fitto che un anello può dare: un petalo per ogni suo dente."
+          },
+          "twice": {
+            "title": "Tre volte e mezza più grande: 2 giri",
+            "setting": "Anello da 105 denti, ruota da 30, foro al 70 %. Si confrontano i giri.",
+            "reads": "Se l’anello è sette mezzi della ruota, la linea si chiude dopo due giri completi con 7 lobi, secondo Katie Steckles.",
+            "why": "Verifica i giri, non solo i petali: dopo il primo la linea è ancora aperta."
+          },
+          "own_turns": {
+            "title": "Quante volte gira la ruota stessa: 3",
+            "setting": "Anello da 96 denti, ruota da 60, foro al 70 %. Si confrontano le rotazioni della ruota.",
+            "reads": "Vista dalla carta, la ruota gira tante volte quanti sono i petali meno i giri.",
+            "why": "Verifica il rotolamento: se la ruota scivolasse o girasse al contrario, verrebbe un altro numero."
+          },
+          "ellipse": {
+            "title": "Ruota grande la metà: un’ellisse",
+            "setting": "Anello da 96 denti, ruota da 48, foro al 25 %.",
+            "reads": "Se la ruota è grande metà dell’anello, il fiore diventa un’ellisse. La sua eccentricità dipende solo da dove sta il foro.",
+            "why": "Verifica insieme la massima e la minima distanza della penna; da entrambe la pagina calcola l’eccentricità."
+          },
+          "farthest": {
+            "title": "Fin dove arrivano le punte: 81,25 %",
+            "setting": "Anello da 96 denti, ruota da 60, foro al 70 %. Si confronta con il raggio dell’anello.",
+            "reads": "Le equazioni dell’ipotrocoide dicono dov’è la penna in ogni momento.",
+            "why": "Verifica la grandezza del fiore disegnato, non solo il numero dei suoi petali.",
+            "step": "All’inizio, con t = 0, entrambi i coseni valgono uno. I due tratti stanno allora uno dietro l’altro, lunghi 36 e 42 denti, insieme 78 su 96."
+          }
+        }
+      }
+    }
+  }
+}

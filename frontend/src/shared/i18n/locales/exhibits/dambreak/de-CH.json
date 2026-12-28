@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dambreak": {
+      "at": {
+        "lake": "Hinter einer Mauer steht ein See, davor liegt flacher, trockener Boden. Auf einmal ist die Mauer weg. Was macht das Wasser?",
+        "page": "Hier sehen Sie See und Boden von der Seite. Zwei kleine Pfeilspitzen zeigen, was sich bewegt: Die eine läuft mit dem Wasser nach vorn, die andere mit einer Senke nach hinten in den See. Eine rot-weisse Latte misst, wann das Wasser bei ihr ankommt und wie tief es dort wird."
+      },
+      "view_scene": "Ein See von der Seite, nachdem seine Mauer verschwunden ist: Vorn läuft das Wasser über den Boden auf eine Latte zu, hinten senkt sich der See",
+      "view_chart": "Diagramm: die Wassertiefe seit dem Bruch, wo die Mauer stand und an der Latte",
+      "view_trick": "Das Wasser ohne Reibung zu drei Zeitpunkten übereinander: Alle drei Kurven gehen durch denselben Punkt, dort, wo die Mauer stand",
+      "scene": {
+        "dip": "Senke: {{value}} m/s",
+        "front": "Front: {{value}} m/s",
+        "wall": "Einstige Mauer: {{value}} m",
+        "pole": "Latte: {{value}} m tief",
+        "axis": "Abstand von der Mauer in m"
+      },
+      "chart": {
+        "axis": "Sekunden seit dem Bruch",
+        "wall": "Tiefe, wo die Mauer stand, in m",
+        "pole": "Tiefe an der Latte, in m"
+      },
+      "trick": {
+        "after": "{{value}} s",
+        "depth": "{{value}} m tief",
+        "wall": "Hier stand die Mauer",
+        "caption": "Der See vom Anfang, 3, 6 und 9 s nach dem Bruch, ohne Reibung. Die Höhen sind stark vergrössert. Die Senke wandert nach links, die Front nach rechts, der Punkt bleibt."
+      },
+      "play": {
+        "title": "Nehmen Sie die Mauer weg",
+        "hint": "Starten Sie. Schauen Sie dann einmal nur auf den Punkt, wo die Mauer stand.",
+        "caption": "Die Höhen sind viermal so gross gezeichnet wie die Breiten. An der Latte ist jedes Feld 5 m hoch. Dünn gestrichelt: der See und die Mauer vor dem Bruch, und vorn das Wasser, wie es ohne Reibung liefe.",
+        "chart_caption": "So schreiben zwei Pegel mit. Der eine springt im ersten Augenblick auf seinen Wert und bleibt dort. Der andere steigt erst, wenn die Front bei der Latte ist.",
+        "time": "Zeit seit dem Bruch",
+        "time_hint": "Ein Lauf endet, sobald die Front ohne Reibung 400 m weit wäre. Bei einem tieferen See ist das früher.",
+        "depth": "Tiefe des Sees",
+        "depth_hint": "So tief steht das Wasser hinter der Mauer. Viermal so tief heisst doppelt so schnell.",
+        "drag": "Reibungsbeiwert des Bodens",
+        "drag_hint": "Wie stark der Boden das Wasser bremst. Üblich sind Werte von 0.002 bis 0.01. Bei 0 bremst nichts.",
+        "place": "Abstand der Latte",
+        "place_hint": "So weit vor der Mauer steht die Latte.",
+        "without_drag": "Ohne Reibung",
+        "with_drag": "Mit Reibung",
+        "tiles": {
+          "arrival": "Das Wasser erreicht die Latte nach",
+          "ideal_arrival": "Ohne Reibung wären es",
+          "ideal_front": "Tempo der Front ohne Reibung",
+          "place_speed": "Tempo des Wassers an der Latte",
+          "wall_speed": "Tempo, wo die Mauer stand",
+          "flow": "Ausfluss je Meter Breite",
+          "front": "Front jetzt"
+        },
+        "status": {
+          "ready": "Noch steht die Mauer. Dahinter ist das Wasser {{depth}} m tief.",
+          "coming": "{{time}} s nach dem Bruch: Die Front ist {{front}} m weit gekommen, die Senke {{dip}} m weit in den See gelaufen. Das Wasser erreicht die Latte nach {{arrival}} s.",
+          "there": "{{time}} s nach dem Bruch: An der Latte ist das Wasser {{depth}} m tief, angekommen ist es nach {{arrival}} s. Wo die Mauer stand, ist es immer noch {{wall}} m tief."
+        }
+      },
+      "model": {
+        "intro": "Das Wasser an der Mauer verliert seinen Halt und läuft los. Nun fehlt es dem Wasser dahinter, das läuft auch los, und so geht es weiter. Diese Nachricht wandert als Senke in den See zurück, so schnell wie jede lange Welle dort. Bei 20 m Tiefe sind das 14 m/s. Weiter hinten merkt der See noch nichts.",
+        "sum": "Ohne Reibung hat das Wasser zwischen Senke und Front überall dieselbe Summe: sein Tempo und dazu zweimal das Tempo kleiner Wellen auf ihm. Wo es flacher ist, muss es also schneller sein. Rechts steht der Wert im ruhenden See.",
+        "front": "An der Spitze ist die Tiefe null, das Wasser dort also doppelt so schnell wie die Senke: 28 m/s, rund 100 km/h. Ein Stein, der von der Höhe des Seespiegels fällt, kommt unten nur mit 20 m/s an. Die Front ist schneller, weil das Wasser dahinter sie schiebt.",
+        "ritter": "Zwischen Senke und Front ist die Oberfläche ein Stück einer Parabel, das immer breiter wird. A. Ritter hat diese Lösung 1892 veröffentlicht. Wo die Mauer stand, ist x null, und es bleiben vier Neuntel der alten Tiefe und zwei Drittel von c.",
+        "flow": "Das ist beides miteinander malgenommen: Beim See vom Anfang laufen durch jeden Meter Breite 83 m³ in der Sekunde. Im Modell bleibt das so, denn sein See hat nach hinten kein Ende.",
+        "friction": "Die Spitze ist dünn, und dünnes Wasser hält der Boden leicht auf. Sie staut sich zu einer stumpfen Nase. Mit der Reibung, die wir für den Anfang gewählt haben, kommt das Wasser nach 8.2 s bei der Latte in 150 m Entfernung an statt nach 5.4 s. Im Mittel ist die Front dann 18 m/s schnell.",
+        "measured": "Dass Ritters Front zu schnell ist, zeigen Versuche. In Wannen lief sie im Mittel 1.14- bis 1.74-mal so schnell wie c statt zweimal. Ältere Versuche fanden sie bis hinunter auf 40 % von Ritters Wert. Beim See vom Anfang ist es im Mittel das 1.3-Fache von c. Mit einem anderen Reibungsbeiwert wäre es ein anderer Wert.",
+        "link_dam": "Wie der See vorher auf die Mauer drückte:"
+      },
+      "computed": {
+        "shallow": "Gerechnet wird mit den Gleichungen für flaches Wasser. Sie nehmen an, dass das Wasser viel weiter reicht, als es tief ist, und an jeder Stelle vom Boden bis zur Oberfläche gleich schnell fliesst.",
+        "equations": "Die erste Zeile sagt, dass kein Wasser verloren geht. Die zweite sagt, dass eine geneigte Oberfläche das Wasser antreibt und der Boden es bremst, umso stärker, je dünner es ist.",
+        "chanson": "Ohne Reibung löst Ritters Formel diese Gleichungen genau. Mit Reibung folgt die Seite einer Näherung von Hubert Chanson aus dem Jahr 2009. Hinter der Spitze bleibt alles wie bei Ritter. In der Spitze fliesst das Wasser überall gleich schnell, und die Neigung der Oberfläche hält der Reibung die Waage.",
+        "tip": "So rund ist die Spitze: eine Parabel, die auf der Seite liegt.",
+        "speed": "Die runde Spitze muss so viel Wasser fassen wie Ritters scharfe. Daraus folgt v, und der Computer findet es, indem er den Bereich immer wieder halbiert. Zu Beginn ist v gleich 2, dann sinkt es. Die zweite Zeile sagt, wo die Front ist.",
+        "assumed": "Angenommen sind der 20 m tiefe See, der Reibungsbeiwert 0.005 aus dem üblichen Bereich und dass die Mauer in einem Augenblick verschwindet.",
+        "left_out": "Nicht gerechnet: der allererste Augenblick, in dem das Wasser eher fällt als fliesst; eine Mauer, die langsam oder nur zum Teil bricht; ein Tal mit Gefälle, Kurven und Ufern; Erde, Bäume und Häuser, die das Wasser mitreisst; das hintere Ende des Sees. Für eine wirkliche Talsperre sagt die Seite nichts voraus.",
+        "link_jump": "Steht vor der Mauer schon Wasser, läuft vorn eine Stufe statt einer Spitze. Eine solche Stufe gibt es auch im Spülbecken:",
+        "link_tsunami": "Dasselbe Tempo √(g·h) hat eine sehr lange Welle auf dem Meer:"
+      },
+      "sweet": {
+        "trick": "Die Front läuft davon, die Senke läuft davon, der See läuft aus. Nur dort, wo die Mauer stand, ändert sich nichts. Vom ersten Augenblick an ist das Wasser da vier Neuntel so tief wie vorher, hier 8.9 von 20 m.",
+        "why": "Das Bild des Wassers behält ohne Reibung seine Form und wird nur immer breiter: Nach der doppelten Zeit ist alles doppelt so weit weg. Einzig die Stelle mit dem Abstand null bleibt, wo sie ist. Die Reibung ändert daran hier nichts, denn im Modell bremst sie nur die Spitze.",
+        "critical": "Noch etwas ist dort besonders. Das Wasser fliesst mit 9.3 m/s, genau so schnell wie kleine Wellen auf ihm. Keine Welle von unten kommt also gegen das Wasser in den See zurück. Was vor der Mauer geschieht, ändert den Ausfluss in diesem Modell nicht.",
+        "johnstown": "Wie anders ein wirkliches Tal ist, zeigt der Bruch der South-Fork-Talsperre in Pennsylvania 1889, drei Jahre vor Ritters Arbeit. Über 2000 Menschen starben. An der Mauer war das Wasser etwa 18 m tief. Auf flachem Boden ohne Reibung gäbe das 96 km/h. Bis Johnstown, 22.5 km weiter unten, brauchte die Flut 57 Minuten, im Mittel also 24 km/h. Unterwegs riss sie Bäume und Häuser mit und staute sich eine Zeit lang an einem Viadukt."
+      },
+      "symbols": {
+        "u": "Tempo des Wassers",
+        "h": "Tiefe des Wassers",
+        "g": "Fallbeschleunigung, 9.81",
+        "c": "Tempo der Senke, √(g·h₀)",
+        "h0": "Tiefe des Sees vor dem Bruch",
+        "x": "Abstand von der Mauer, nach vorn positiv",
+        "t": "Zeit seit dem Bruch",
+        "q": "Ausfluss in der Sekunde je Meter Breite",
+        "cD": "Reibungsbeiwert des Bodens",
+        "xs": "Ort der Front",
+        "v": "Tempo des Wassers in der Spitze, geteilt durch c",
+        "us": "Tempo des Wassers in der Spitze"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dambreak": {
+          "front": {
+            "title": "Tempo der Front ohne Reibung: 28.0 m/s",
+            "setting": "See 20 m tief, Reibungsbeiwert 0, 10 s nach dem Bruch.",
+            "reads": "Das Tempo der Front auf der Zeichnung.",
+            "why": "Prüft das Doppelte von √(g·h₀). So geben es Robert Dressler und das Coastal Wiki für Ritters Lösung an."
+          },
+          "dip": {
+            "title": "Die Senke nach 5 s: 70 m weit im See",
+            "setting": "See 20 m tief, Reibungsbeiwert 0, 5 s nach dem Bruch.",
+            "reads": "Den Ort der Senke; die Statuszeile zeigt 70 m. Das Minus heisst: hinter der Mauer.",
+            "why": "Prüft, wie weit der See schon vom Bruch weiss. Die Senke läuft mit √(g·h₀)."
+          },
+          "wall": {
+            "title": "Tiefe, wo die Mauer stand: 8.89 m",
+            "setting": "See 20 m tief, Reibungsbeiwert 0, 10 s nach dem Bruch.",
+            "reads": "Die Tiefe an der einstigen Mauer; die Seite zeigt 8.9 m.",
+            "why": "Prüft die vier Neuntel, auf denen der Trick beruht. Sie gelten zu jeder Zeit nach dem Bruch."
+          },
+          "flow": {
+            "title": "Ausfluss je Meter Breite: 83.0 m²/s",
+            "setting": "See 20 m tief, Reibungsbeiwert 0, 10 s nach dem Bruch.",
+            "reads": "Den Ausfluss je Meter Breite; die Seite zeigt 83 m²/s.",
+            "why": "Prüft, wie viel Wasser ausläuft: 83 m³ in der Sekunde auf jedem Meter Breite."
+          },
+          "pole": {
+            "title": "Tiefe 100 m vor der Mauer nach 5 s: 0.73 m",
+            "setting": "See 20 m tief, Reibungsbeiwert 0, Latte bei 100 m, 5 s nach dem Bruch.",
+            "reads": "Die Tiefe an der Latte; die Seite zeigt 0.7 m.",
+            "why": "Prüft die Form der Oberfläche an einer Stelle zwischen Mauer und Front."
+          },
+          "friction": {
+            "title": "Die Front mit Reibung nach 11.9 s: 208 m weit",
+            "setting": "See 20 m tief, Reibungsbeiwert 0.005, 11.9 s nach dem Bruch.",
+            "reads": "Den Ort der Front; die Seite zeigt 208 m.",
+            "why": "Prüft die gebremste Spitze zu einem Zeitpunkt, der sich von Hand rechnen lässt: Dann ist das Wasser in der Spitze genau so schnell wie die Senke, also v = 1."
+          }
+        }
+      },
+      "symbols": {
+        "dambreak_uF": "Tempo der Front",
+        "dambreak_xD": "Ort der Senke, hinter der Mauer negativ",
+        "dambreak_hW": "Tiefe, wo die Mauer stand",
+        "dambreak_g": "Fallbeschleunigung, 9.81",
+        "dambreak_h0": "Tiefe des Sees vor dem Bruch",
+        "dambreak_t": "Zeit seit dem Bruch",
+        "dambreak_q": "Ausfluss in der Sekunde je Meter Breite",
+        "dambreak_h": "Tiefe des Wassers an der Latte",
+        "dambreak_x": "Abstand der Latte von der Mauer",
+        "dambreak_c": "Tempo der Senke",
+        "dambreak_v": "Tempo des Wassers in der Spitze, geteilt durch c",
+        "dambreak_cD": "Reibungsbeiwert des Bodens",
+        "dambreak_xs": "Ort der Front",
+        "dambreak_T": "Zeit in Einheiten von √(h₀/g)"
+      }
+    }
+  }
+}

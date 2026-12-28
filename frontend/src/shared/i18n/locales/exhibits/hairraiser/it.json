@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "hairraiser": {
+      "at": {
+        "ball": "Un motore muove una larga cinghia di gomma. Sale in una colonna fino a una sfera cava di metallo e ridiscende. Sulla sfera c’è una chioma. Dopo poco i capelli si rizzano, come se volessero tutti allontanarsi l’uno dall’altro.",
+        "belt": "La gomma non strofina i capelli. È un nastro trasportatore: in basso viene caricata, in alto, dentro la sfera, un pettine di metallo le toglie la carica. Così la carica arriva sulla sfera pezzo per pezzo. Qui Lei regola la cinghia, la sfera, l’aria e i capelli.",
+        "first": "Nel 1929 Robert Van de Graaff costruì il suo primo modello con una lattina, un nastro di seta e un piccolo motore. Raggiunse 80 000 volt."
+      },
+      "view_machine": "Una sfera di metallo con capelli su una colonna, e dentro una cinghia che porta su la carica",
+      "view_chart": "Tensione della sfera nel tempo",
+      "view_inside": "La carica è respinta da fuori e all’interno va alla parete",
+      "scene": {
+        "belt": "Cinghia",
+        "leak": "Perdita",
+        "outside": "Da fuori:",
+        "outside_then": "la sfera la respinge.",
+        "inside": "All’interno:",
+        "inside_then": "nulla la respinge."
+      },
+      "chart": {
+        "voltage": "Tensione della sfera (kV)",
+        "time": "Tempo dalla sfera vuota",
+        "leak": "Fine per perdita: {{kv}} kV",
+        "spark": "Scintilla a {{kv}} kV",
+        "caption": "Così si carica la sfera vuota, nel tempo della macchina. Il punto è la sfera adesso. Ciò che esce dal disegno è scritto in alto con una freccia."
+      },
+      "play": {
+        "title": "Cinghia, sfera e capelli",
+        "hint": "I pulsanti scelgono l’aria, i cursori tutto il resto. L’orologio va cinque volte più lento che nella realtà.",
+        "caption": "I punti colorati sono carica: a destra della cinghia sale, sulla sfera si raccoglie, e la linea tratteggiata a sinistra mostra ciò che sfugge. Quando il bordo della sfera è pieno di punti, l’aria cede e una scintilla salta alla piccola sfera collegata a terra. Ogni capello disegnato ne rappresenta molti. La cinghia è disegnata ancora più lenta dell’orologio.",
+        "full": "Carica al massimo",
+        "charge_uc": "Carica sulla cinghia",
+        "charge_uc_hint": "su ogni metro quadrato; su un lato l’aria non ne permette più di circa 26,6",
+        "speed_m_s": "Velocità della cinghia",
+        "speed_m_s_hint": "qui la cinghia è larga 5 cm",
+        "leak_gohm": "Resistenza della perdita",
+        "leak_gohm_hint": "più è grande, meno sfugge. I valori per aria umida e secca sono ipotesi",
+        "radius_cm": "Raggio della sfera",
+        "radius_cm_hint": "una sfera più grande regge più tensione",
+        "hairs_cm2": "Capelli per centimetro quadrato",
+        "hairs_cm2_hint": "su una testa sono in media più di 200",
+        "hair_cm": "Lunghezza dei capelli",
+        "hair_cm_hint": "qui un capello è spesso 0,07 mm",
+        "current": "La cinghia porta",
+        "leak": "La perdita ferma tutto a",
+        "spark": "Scintilla a",
+        "hair_from": "Il capello si rizza da",
+        "lift": "Tiro su un capello, in pesi di capello",
+        "ball_charge": "Carica della sfera",
+        "energy": "Energia della sfera",
+        "drag": "La sfera frena la cinghia con",
+        "drag_note": "il motore dà {{w}} W per questo",
+        "airs": {
+          "start": "Aria dell’inizio",
+          "damp": "Aria umida",
+          "dry": "Aria secca"
+        },
+        "status": {
+          "empty": "La sfera è vuota.",
+          "climb": "La sfera è a {{kv}} kV, e sale: la cinghia porta più di quanto sfugge. Finisce a {{end}} kV.",
+          "steady": "La sfera è a {{kv}} kV, e lì resta: sfugge tanto quanto la cinghia porta.",
+          "falls": "La sfera è a {{kv}} kV, e scende verso {{end}} kV: sfugge più di quanto la cinghia porta.",
+          "to_spark": "La sfera è a {{kv}} kV. A {{end}} kV l’aria cede e una scintilla svuota la sfera.",
+          "spark": "La sfera è a {{kv}} kV: l’aria non regge di più. Se la cinghia continua, scocca la scintilla."
+        },
+        "hair": {
+          "up": "Il capello sulla sommità è ritto.",
+          "down": "Il capello sulla sommità è sdraiato."
+        }
+      },
+      "model": {
+        "intro": "Tre cose decidono la tensione: ciò che porta la cinghia, il posto che la sfera ha per la carica e ciò che sfugge di nuovo.",
+        "belt": "Ogni secondo la cinghia porta la carica che sta sul pezzo appena passato. Quanta ce n’è già sulla sfera non compare nella formula.",
+        "ball": "La tensione è la carica divisa per la capacità, e la capacità di una sfera isolata cresce con il raggio.",
+        "numbers": "Con i valori iniziali della pagina sono 5 µA, una corrente minuscola. Ma la sfera di 15 cm di raggio ha solo 16,7 pF. Ogni centimetro di cinghia porta 0,01 µC e la alza di 0,6 kV. Se nulla andasse perso, 167 porzioni così farebbero già centomila volt.",
+        "leak": "Una parte sfugge lungo la cinghia, la colonna e nell’aria, nel modello tanto più quanto più alta è la tensione. Questa sale finché la perdita prende tanto quanto la cinghia porta: a U = R·I, con i valori iniziali 100 kV.",
+        "spark": "Se la perdita è piccola, il limite lo mette l’aria. A circa 30 kV per centimetro conduce. Una sfera liscia di 15 cm di raggio arriverebbe così al massimo a 450 kV; in realtà il foro, la colonna e i capelli anticipano la scintilla.",
+        "motor": "La cinghia porta su la sua carica contro la repulsione della sfera. Per questo lavora il motore: con i valori iniziali e a 100 kV, con 0,5 W, e la cinghia gira allora più dura che da vuota, di 0,1 N.",
+        "hair_intro": "La carica arriva fino alle punte dei capelli. Cariche uguali si respingono, e così ogni metro quadrato della superficie è tirato verso l’esterno. I capelli si dividono questo tiro.",
+        "hair": "Un capello sulla sommità si rizza appena la sua parte del tiro supera il suo peso. Con i valori iniziali è così da 50 kV, e a 100 kV il tiro è quattro volte il peso.",
+        "head": "Con i valori iniziali la sfera porta 5 capelli per centimetro quadrato. Fitti come su una testa, con 200, capelli lunghi 20 cm in questo modello si rizzerebbero solo da 318 kV. Dove pochi capelli stanno da soli, a ciascuno tocca più tiro. Il modello calcola una chioma sulla sfera, non una persona che la tocca.",
+        "to_kelvin": "Anche gocce che cadono possono portare carica in un recipiente finché scocca la scintilla:",
+        "to_doorhandle": "Che cosa passa una scintilla a una persona:"
+      },
+      "computed": {
+        "climb": "Così la tensione va da un valore U₀ verso R·I. Con i valori iniziali τ = 0,33 s; un secondo dopo la sfera vuota si arriva a 95 kV. Se prima incontra il limite dell’aria, la pagina la rimette a zero e si ricomincia.",
+        "assumed": "Sono ipotesi la larghezza, la velocità e la carica della cinghia, e la perdita. Il valore iniziale della perdita, 20 GΩ, è scelto perché risultino 100 kV. Una macchina didattica della Case Western Reserve University dà circa 5 µA e 150 kV in una giornata secca; servono 30 GΩ.",
+        "left_out": "Tralasciati: come la cinghia riceve la carica in basso, la carica che scende dall’altro lato, il fatto che polvere, punte e i capelli stessi lasciano sfuggire molto di più ad alta tensione, la rigidità e l’inerzia dei capelli e il tiro più forte al bordo della chioma."
+      },
+      "sweet": {
+        "answer": "Perché la cinghia cede la sua carica all’interno della sfera. Da fuori la sfera carica respingerebbe ogni altra carica. Ma dentro una sfera cava di metallo non si sente nulla della sua carica. Lì ogni porzione passa dalla cinghia alla parete e va subito all’esterno, per quanto piena sia già la sfera. Così la tensione cresce porzione dopo porzione.",
+        "caption": "A sinistra la carica viene da fuori ed è respinta. A destra è dentro la sfera cava, dove non c’è campo, e va alla parete.",
+        "motor": "La gomma dunque non crea la tensione, la carica la trasporta soltanto. L’energia viene dal motore: nella salita la sfera respinge la cinghia, tanto più forte quanto più è piena."
+      },
+      "symbols": {
+        "I": "corrente che porta la cinghia",
+        "sigma": "carica su ogni metro quadrato di cinghia",
+        "w": "larghezza della cinghia",
+        "v": "velocità della cinghia",
+        "U": "tensione della sfera",
+        "Q": "carica della sfera",
+        "C": "capacità della sfera",
+        "eps": "costante elettrica",
+        "r": "raggio della sfera",
+        "t": "tempo",
+        "R": "resistenza della perdita",
+        "Umax": "tensione massima nell’aria",
+        "Emax": "campo al quale l’aria conduce",
+        "P": "potenza del motore per la carica",
+        "F": "forza con cui la sfera frena la cinghia",
+        "n": "capelli su ogni metro quadrato",
+        "m": "massa di un capello",
+        "g": "accelerazione di gravità",
+        "U0": "tensione all’inizio",
+        "tau": "costante di tempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hairraiser": {
+          "ball": {
+            "title": "Una sfera di 30 cm: 450 kV",
+            "setting": "Raggio 15 cm; l’aria conduce a 30 kV/cm.",
+            "reads": "Wikipedia: una sfera lucidata di 30 cm di diametro arriverebbe a circa 450 kV.",
+            "why": "Controlla il limite che mette l’aria."
+          },
+          "capacity": {
+            "title": "Capacità con 20 cm di raggio: 22,24 pF",
+            "setting": "La sfera dell’inizio, ma con 20 cm di raggio.",
+            "reads": "Wikipedia dà 22,24 pF per la sfera di un generatore a cinghia di 20 cm di raggio.",
+            "why": "Controlla quanta carica serve per un volt. La pagina trova 22,25 pF; l’ultima cifra della fonte è un po’ bassa."
+          },
+          "belt": {
+            "title": "Di più la cinghia non porta: 6,64 µA",
+            "setting": "Cinghia larga 5 cm, 5 m/s, con tutta la carica che l’aria permette su un lato.",
+            "reads": "De Queiroz: la corrente è la massima carica per superficie per la superficie che la cinghia muove in un secondo.",
+            "why": "Controlla la corrente della cinghia. La fonte arrotonda a 26,55 µC/m²; perciò è ammesso uno scarto di un millesimo."
+          },
+          "dryday": {
+            "title": "Una giornata secca: 150 kV",
+            "setting": "La cinghia dell’inizio con 5 µA, perdita 30 GΩ.",
+            "reads": "La macchina didattica della Case Western Reserve University dà circa 5 µA e carica la sua sfera a circa 150 kV.",
+            "why": "Controlla dove la perdita ferma la salita.",
+            "step": "Alla fine sfugge tanto quanto la cinghia porta. 150 kV diviso 5 µA fa 30 GΩ; con questa perdita la pagina deve ridare 150 kV."
+          },
+          "climb": {
+            "title": "Dopo una costante di tempo: 63,2 kV",
+            "setting": "La macchina con i valori iniziali, 0,33 s dopo la sfera vuota.",
+            "reads": "Wikipedia: dopo il tempo R·C un condensatore ha circa il 63,2 % della tensione finale.",
+            "why": "Controlla la salita nel tempo.",
+            "step": "Una corrente fissa accanto a una resistenza carica come una tensione fissa R·I attraverso la stessa resistenza. Il 63,2 % di 100 kV è 63,2 kV."
+          },
+          "stands": {
+            "title": "Da qui il capello si rizza: 50,3 kV",
+            "setting": "5 capelli per centimetro quadrato, lunghi 20 cm e spessi 0,07 mm, sulla sfera dell’inizio.",
+            "reads": "Wikipedia: sulla superficie di un conduttore agisce il tiro ε₀E²/2. Spessore e densità del capello sono misurati.",
+            "why": "Controlla da quale tensione un capello si rizza.",
+            "step": "Il tiro su un metro quadrato si divide tra n capelli e si pone uguale al peso di uno. Con E = U/r e risolvendo per U si ha la formula."
+          }
+        }
+      },
+      "symbols": {
+        "hairraiser_U": "tensione della sfera",
+        "hairraiser_r": "raggio della sfera",
+        "hairraiser_E": "campo al quale l’aria conduce",
+        "hairraiser_eps": "costante elettrica",
+        "hairraiser_C": "capacità della sfera",
+        "hairraiser_I": "corrente che porta la cinghia",
+        "hairraiser_w": "larghezza della cinghia",
+        "hairraiser_v": "velocità della cinghia",
+        "hairraiser_R": "resistenza della perdita",
+        "hairraiser_t": "tempo",
+        "hairraiser_n": "capelli su ogni metro quadrato",
+        "hairraiser_m": "massa di un capello",
+        "hairraiser_g": "accelerazione di gravità"
+      }
+    }
+  }
+}

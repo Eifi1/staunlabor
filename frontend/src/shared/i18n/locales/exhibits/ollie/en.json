@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "ollie": {
+      "at": {
+        "jump": "A skateboard leaps into the air with its rider, and he holds it nowhere. It looks as if it stuck to his feet. Yet first he kicks it down: its rear end strikes the ground.",
+        "act": "Let it jump, in slow motion. Set how fast the rear end strikes and how hard the front foot presses afterwards. Is the board level while the rider is still in the air?",
+        "history": "The jump is called an ollie, after the nickname of Alan Gelfand, who showed it in rounded bowls in 1978. Rodney Mullen performed it on flat ground in 1982. This page works out why it succeeds; it is no instruction."
+      },
+      "view_scene": "Skateboard and rider in the jump, from the side",
+      "view_heights": "How high board and rider rise, over time",
+      "view_trick": "Height of the level board, by how hard the front foot presses",
+      "heights": {
+        "axis": "Centre of mass risen, cm",
+        "time": "seconds since the strike",
+        "board": "board",
+        "rider": "rider",
+        "caption": "In the jump this page starts with, the board rises further than the rider’s centre of mass: in between, the legs fold. The board’s height counts from where it rolls, the rider’s from where he takes off. At the dotted line the board is level."
+      },
+      "trick": {
+        "axis": "Wheels above the ground when level, cm",
+        "force": "push of the front foot, N",
+        "taped": "with grip tape",
+        "bare": "without friction",
+        "caption": "For the strike this page starts with. To the left of each curve the foot presses too gently: the board comes down before it is level. The dot is the page’s jump."
+      },
+      "play": {
+        "title": "Strike and level out",
+        "hint": "Every slider counts for the next jump. If your device is set to less motion, you see at once the moment at which the board is level.",
+        "jump": "Jump",
+        "caption": "To scale, as seen by somebody riding along. The dot in the rider is his centre of mass. Arrows: the ground’s blow at the rear, then the push of the front foot and the friction that drags the board towards its nose. The body and the run-up to the strike are sketches.",
+        "tail_m_s": "Strike of the rear end",
+        "tail_m_s_hint": "how fast it hits the ground",
+        "foot_n": "Push of the front foot",
+        "foot_n_hint": "square on the board, until it is level; 10 N is about the weight of 1 kg",
+        "foot_m": "Front foot ahead of the middle",
+        "foot_m_hint": "further forward, the same push turns more",
+        "grip": "Coefficient of friction",
+        "grip_hint": "shoe on grip tape; 0: perfectly smooth",
+        "jump_m": "Rider’s jump",
+        "jump_m_hint": "how far his centre of mass rises",
+        "blow": "Blow of the ground",
+        "rise": "Board then rises at",
+        "turn": "Turning after it",
+        "level": "Level after",
+        "height": "Height of the wheels then",
+        "bare": "Height without friction",
+        "status": {
+          "ready": "The board is rolling, both feet stand on it.",
+          "popping": "The rear foot kicks the end down: the board tips about its rear wheels.",
+          "pressed": "{{t}} s after the strike, the nose at {{tilt}}°. The front foot presses it down; the rear one is in the air.",
+          "free": "{{t}} s after the strike, the nose at {{tilt}}°. No foot presses, the board turns on.",
+          "fits": "Level after {{t}} s, the wheels {{height}} cm above the ground. From the rider’s centre of mass to the board it is {{legs}} cm: at this moment his legs reach that far.",
+          "tight": "Level after {{t}} s, the wheels {{height}} cm above the ground. That leaves the rider {{legs}} cm up to his centre of mass: legs do not fold that far. He would have to jump higher.",
+          "far": "Level after {{t}} s, the wheels {{height}} cm above the ground. Up to the rider’s centre of mass it is {{legs}} cm: his legs are not that long, the feet lose the board.",
+          "late": "Level after {{t}} s, the wheels {{height}} cm above the ground. Too late: the rider is already down again.",
+          "fell": "Back on the ground after {{t}} s, the nose at {{tilt}}°: the front foot did not turn the board level in time.",
+          "untouched": "Back on the ground after {{t}} s, the nose at {{tilt}}°: without a front foot the board does not come level."
+        }
+      },
+      "model": {
+        "intro": "The rear foot tips the board about its rear wheels. When the end meets the ground, the ground pushes back. This blow acts behind the centre of mass and so does two things: it throws the whole board up, and it slows its turning.",
+        "shares": "The blow P gives the centre of mass speed upwards, more to a light board than to a heavy one. Because it acts a distance L behind the centre of mass, it takes turning away at the same time.",
+        "blow": "This is how strong the blow is if the end springs back with the share e of its speed. For e the page takes 0.8, like the study it relies on.",
+        "numbers": "In this page’s jump the end strikes at 2.3 m/s. The board then stands at 34°, and its centre of mass is already rising at 1.8 m/s because the board is turning. The blow of 2.7 N·s makes that 2.9 m/s. Of 634° of turning a second, 167 are left.",
+        "foot": "Now the board flies, but it goes on turning. If no foot presses on it, it comes down in this model with its nose at 121°, past the vertical. The front foot turns it back, for it stands ahead of the middle and presses. As it does, it slides forward, and the rough grip tape drags the board along.",
+        "force": "This much force upwards comes from the front foot. Its push points partly down, the friction partly up. Where F is negative, levelling out costs height.",
+        "grip": "With a coefficient of friction of 0.8 the foot lifts the board only where it is steeper than 51°. In this page’s jump it reaches 40° at most. So friction does not lift it, it makes the pressing cheaper: of a push of 100 N, 76 point down there, and friction gives 52 back.",
+        "rider": "The rider jumps on his own. Here his centre of mass rises 20 cm, and the board is level 45 cm above the ground. That works because he pulls up his legs: from the centre of mass to the board it is then still 82 cm. The feet rise with the board, they do not carry it.",
+        "chosen": "The board’s mass (2.377 kg), moment of inertia (0.122 kg·m²) and shape, the coefficient of friction and the limits of the legs (46.6 cm to 1.13 m) come from a study by Delft University of Technology of 2023 and its program. The speed of the strike, the front foot’s push and place and the rider’s jump are our choice."
+      },
+      "computed": {
+        "tilt": "The front foot slows the turning evenly and reverses it. The board is level when θ is zero, in this page’s jump after 0.26 s.",
+        "height": "The height of the centre of mass: a throw, plus what the foot gives or takes. The integral counts each force with the time it still has left; it is worked out in 40 strips.",
+        "catch": "Once the board is level, the rear foot comes down on it and stops the turning. That too pushes it down a little; after that it flies freely in this model. The rider has landed when his centre of mass is as low again as at take-off.",
+        "left_out": "Left out: everything fore and aft, the board always stays under the rider here; the bending of the wood; that a real foot presses now more, now less, and wanders; that friction acts on top of the board, 1.5 cm above the centre of mass.",
+        "study": "With a far fuller calculation the study looks for the highest ollie: 88 cm for the board, 27 cm for the rider’s centre of mass. Its strike, 1082° a second, would take this page’s board to 116 cm, more than the legs allow. Both are calculated, not measured."
+      },
+      "sweet": {
+        "answer": "The kick and the ground throw it up. The rear foot tips the board about its rear wheels, and its middle is already rising as it does. When the end strikes the ground, the recoil adds speed upwards and slows the turning. The front foot turns it level, and the pulled-up feet rise with it. Nothing has to stick.",
+        "force": "It hangs on the front foot. If in this page’s jump it presses with less than 6.2 N, the board comes down before it is level. It gets highest with about 16 N, to 46 cm. With 50 N it is level sooner but only 35 cm up: the foot pushes it down.",
+        "glue": "Without any friction this page’s board would reach 32 instead of 45 cm. So the grip tape does not hold it to the foot, it saves height.",
+        "sweetspot": "What a blow does to a rod, depending on where it lands:",
+        "wheelie": "A motorbike, too, rears up about its rear wheel:"
+      },
+      "symbols": {
+        "P": "blow of the ground, an impulse: force times duration",
+        "m": "mass of the board",
+        "L": "distance from the rear end to the centre of mass, along the ground",
+        "I": "moment of inertia of the board about the axis across it",
+        "u": "speed of the centre of mass upwards, before and after the blow",
+        "omega": "turning of the board, nose up, before and after the blow",
+        "e": "share of its speed with which the end springs back",
+        "v": "speed of the rear end at the strike",
+        "F": "force of the front foot upwards",
+        "N": "push of the front foot, square on the board",
+        "mu": "coefficient of friction between shoe and board",
+        "theta": "tilt of the board, nose up",
+        "theta1": "tilt at the strike",
+        "omega1": "turning after the blow",
+        "s": "distance of the front foot from the middle",
+        "t": "time since the strike",
+        "y": "height of the centre of mass",
+        "y1": "height of the centre of mass at the strike",
+        "u1": "speed upwards after the blow",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "tau": "moment at which the force acts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ollie": {
+          "turning": {
+            "title": "What the blow leaves of the turning: 286° a second",
+            "setting": "The study’s strike: the board turns at 1082° a second.",
+            "reads": "Study: at the impact the turning drops from 1082 to 286° a second, worked out with Newton’s impact law and e = 0.8.",
+            "why": "Checks the blow against somebody else’s calculation for the same board. Allowed: 0.5 %."
+          },
+          "rise": {
+            "title": "The speed upwards: 5 m/s",
+            "setting": "The same strike.",
+            "reads": "Study: the speed upwards grows from 3 to 5 m/s.",
+            "why": "Checks the throw. The study gives whole metres a second only. Allowed: 1 %."
+          },
+          "loss": {
+            "title": "What the blow swallows: 1.8 J",
+            "setting": "The same strike.",
+            "reads": "Study, table 1: 2.377 kg, 0.122 kg·m², impact loss 1.778 J.",
+            "why": "Checks the energy that stays in the ground and the wood. The study’s mass, moment of inertia and turning are rounded; the page comes out 1.4 % higher. Allowed: 2 %."
+          },
+          "rider": {
+            "title": "The rider at take-off: 2.26 m/s",
+            "setting": "The study’s rider: his centre of mass rises 26.6 cm.",
+            "reads": "Study, table 1: jump height 0.266 m, greatest speed 2.261 m/s.",
+            "why": "Checks how fast the rider starts to get that high. Allowed: 1.5 %."
+          },
+          "kept": {
+            "title": "What the blow cannot change: 2.92 kg·m²/s",
+            "setting": "This page’s jump.",
+            "reads": "Wikipedia: angular momentum is conserved if there is no external torque.",
+            "why": "Checks the angular momentum about the rear end before and after the blow. Allowed: 10⁻⁹.",
+            "step": "The blow lands exactly on the rear end, so about that point it has no lever. The angular momentum about it is the turning times the moment of inertia, plus mass times distance times speed upwards; worked out by hand before the blow, in the model after it."
+          },
+          "level": {
+            "title": "The height in small steps: 45 cm",
+            "setting": "This page’s jump.",
+            "reads": "Study: friction makes the foot’s force point more steeply upwards than the push alone; so the board sinks less while it is levelled out.",
+            "why": "Checks formula and integral against a calculation in steps of a hundred-thousandth of a second. Allowed: 0.1 %.",
+            "step": "In each step the foot takes 20 · 0.25/0.122 rad/s² off the turning. The speed upwards changes by 20 · (0.8 · sin θ − cos θ)/2.377 − 9.81 m/s². Both are added up until the board is level; the height of the centre of mass while rolling is taken off."
+          }
+        }
+      },
+      "symbols": {
+        "ollie_L": "distance from the rear end to the centre of mass",
+        "ollie_m": "mass of the board",
+        "ollie_I": "moment of inertia of the board",
+        "ollie_P": "blow of the ground",
+        "ollie_v": "speed of the rear end at the strike",
+        "ollie_g": "acceleration of free fall",
+        "ollie_omega1": "turning after the blow",
+        "ollie_omega0": "turning before the blow",
+        "ollie_u0": "speed upwards before the blow",
+        "ollie_u1": "speed upwards after the blow",
+        "ollie_W": "energy lost",
+        "ollie_e": "share of its speed with which the end springs back",
+        "ollie_uR": "speed of the rider at take-off",
+        "ollie_h": "how far his centre of mass rises",
+        "ollie_y": "height of the centre of mass",
+        "ollie_N": "push of the front foot",
+        "ollie_mu": "coefficient of friction",
+        "ollie_theta": "tilt of the board"
+      }
+    }
+  }
+}

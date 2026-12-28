@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "leaningcoin": {
+      "view_scene": "La moneda vista desde atrás y su huella en la mesa vista desde arriba",
+      "view_lean": "La inclinación de la moneda en el tiempo, junto a una moneda sobre un carril",
+      "view_bends": "El radio de la curva según la velocidad, para tres inclinaciones",
+      "at": {
+        "coin": "Una moneda rueda de canto por la mesa. Se suelta un poco inclinada y apuntando recto.",
+        "bend": "No se cae ni sigue recta: se desvía hacia el lado al que se inclina. Con el tiempo se frena, las curvas se estrechan y al final da vueltas casi tumbada en el mismo sitio."
+      },
+      "play": {
+        "title": "Soltarla inclinada y mirar",
+        "hint": "Ajuste la velocidad y la inclinación y suelte la moneda. A la izquierda la ve desde atrás; a la derecha, su huella desde arriba.",
+        "caption": "Izquierda: la moneda desde atrás; la línea discontinua es la vertical. Derecha: la mesa desde arriba con la huella del punto de apoyo. Allí la moneda se dibuja mayor que a escala cuando si no sería demasiado pequeña.",
+        "roll": "Soltar",
+        "time": "Tiempo",
+        "time_hint": "Segundos desde que se soltó. Deslice para mirar un lugar del camino.",
+        "speed_m_s": "Velocidad al soltarla",
+        "speed_m_s_hint": "Con qué rapidez sale rodando recta.",
+        "lean_deg": "Inclinación al soltarla",
+        "lean_deg_hint": "Cuánto se inclina la moneda; 0° sería vertical.",
+        "slowing_1_s": "Frenado",
+        "slowing_1_s_hint": "La parte del giro alrededor de su propio eje que la moneda pierde cada segundo. Con 0 conserva su energía. Es una suposición, no una medida.",
+        "diameter_mm": "Diámetro",
+        "diameter_mm_hint": "La moneda suiza de cinco francos mide 31,45 mm.",
+        "bend": "Radio de la curva ahora",
+        "speed": "Velocidad del centro de la moneda",
+        "grip": "Coeficiente de rozamiento necesario",
+        "circle": "Círculo uniforme",
+        "upright": "Estable en vertical desde",
+        "rail": "En el carril, caída tras",
+        "status": {
+          "ready": "La moneda está inclinada {{lean}}° y saldrá recta a {{speed}} m/s.",
+          "ready_slow": "La moneda está inclinada {{lean}}° y saldrá recta a {{speed}} m/s. Es menos que {{upright}} m/s: tan despacio no rodaría estable ni en vertical.",
+          "straight": "Está inclinada {{lean}}° y rueda casi recta.",
+          "bend": "Está inclinada {{lean}}° y rueda en una curva de {{radius}} cm de radio. Vueltas hasta ahora: {{turns}}.",
+          "over": "El cálculo termina a los {{time}} s. La moneda está inclinada {{lean}}°, vueltas: {{turns}}.",
+          "down": "A los {{time}} s está casi tumbada: inclinada {{lean}}°, vueltas: {{turns}}."
+        }
+      },
+      "scene": {
+        "behind": "Desde atrás",
+        "above": "Desde arriba"
+      },
+      "lean": {
+        "lean": "Inclinación (°)",
+        "time": "Tiempo (s)",
+        "rail": "sobre un carril",
+        "caption": "La línea continua es la moneda que rueda; la discontinua, la misma moneda con un carril que le impide girar."
+      },
+      "bends": {
+        "speed": "Velocidad (m/s)",
+        "radius": "Radio (cm)",
+        "caption": "El círculo uniforme con inclinaciones de 5, 10 y 20°. Discontinuo: aquí hasta un pequeño golpe sacaría la moneda del círculo. La línea vertical es la velocidad a partir de la cual rueda estable en vertical."
+      },
+      "symbols": {
+        "theta": "inclinación respecto a la vertical",
+        "tilt": "rapidez con que la moneda se vuelca",
+        "Omega": "giro de la moneda alrededor de la vertical, es decir, con qué rapidez se desvía",
+        "dOmega": "rapidez con que crece el desvío",
+        "omega": "giro de la moneda alrededor de su propio eje",
+        "ddtheta": "rapidez con que crece el vuelco",
+        "g": "aceleración de la gravedad",
+        "a": "radio de la moneda",
+        "v": "velocidad del centro de la moneda",
+        "b": "radio del círculo que recorre el centro de la moneda",
+        "domega": "rapidez con que cambia el giro alrededor de su eje",
+        "s": "frenado, parte por segundo"
+      },
+      "model": {
+        "intro": "Una moneda que rueda es un giróscopo. Cuando el peso quiere volcarla hacia un lado, no cede sin más: mientras se vuelca empieza a desviarse, y lo hace hacia el lado al que se inclina.",
+        "turn": "Mientras la moneda se vuelca, su desvío crece, y tanto más cuanto más rápido rueda.",
+        "hold": "El primer término es el peso, que vuelca la moneda. El segundo es el desvío mientras rueda: la endereza. Si rueda lo bastante rápido, equilibra el peso.",
+        "rail": "La curva no es, pues, un rodeo antes de la caída: la impide. Si se obliga a la misma moneda a seguir un carril recto, ninguna velocidad la ayuda: desde 5° de inclinación, en el modelo ha caído a los 0,16 s.",
+        "to_gyroscope": "Que un giróscopo cede de lado se siente en la mano:",
+        "to_countersteer": "También quien va en moto se inclina para la curva:",
+        "circle_intro": "Con la velocidad y la inclinación adecuadas, la moneda recorre un círculo en el que ya nada cambia.",
+        "circle": "Cuanto más rápido y más estrecho es el círculo, más debe inclinarse la moneda. La mayor parte del giróscopo está en el número 3/2: sin el giro de la moneda sería 1. La última fracción solo cuenta en círculos muy estrechos.",
+        "circle_numbers": "A 0,5 m/s y 5°, el círculo tiene 44 cm de radio. Un cuerpo sin masa que gire describiría, con la misma inclinación, un círculo más estrecho, de 29 cm. Soltada en línea recta, la moneda oscila primero alrededor de una inclinación algo mayor, a esta velocidad unas siete veces por segundo.",
+        "upright_intro": "También una moneda casi vertical necesita velocidad.",
+        "upright": "Solo por encima de esta velocidad rueda una moneda estable en vertical: un pequeño golpe entonces solo la hace oscilar. Un disco cuatro veces mayor necesita el doble de velocidad.",
+        "upright_numbers": "Para la moneda de cinco francos son 0,23 m/s; para un disco macizo de 70 cm de diámetro, 1,07 m/s. Con los ajustes iniciales de la página, la moneda se ha frenado a 0,22 m/s a los 3 s. Su inclinación, de solo 13° a los 2 s, es entonces de 24°, y de 36° a los 4 s.",
+        "to_disk": "Lo que viene después, cuando el disco gira sobre su canto casi plano:",
+        "left_out": "No se tienen en cuenta el deslizamiento, el grosor de la moneda, su canto estriado, el aire ni lo que cede la mesa. Una moneda real pierde su velocidad de forma más complicada que aquí, y donde la mesa es lisa, resbala. Nuestro frenado solo afecta al giro alrededor del propio eje. Por eso, si se calcula más allá de los 6 s de esta página, la moneda no se tumba como una real: a los 25 s da vueltas casi en el mismo sitio, inclinada algo menos de 60°."
+      },
+      "computed": {
+        "loop": "El ordenador hace rodar un disco delgado y macizo sin deslizarse, en pasos de media milésima de segundo, hasta que pasan 6 s o la moneda se inclina 80°. Entonces se da por caída.",
+        "spin": "A las dos ecuaciones de arriba se suma una tercera para el giro alrededor de su propio eje. Su último término, el frenado, es una suposición nuestra; sin él se conservaría la energía.",
+        "grip": "De la aceleración del centro de la moneda se deduce qué coeficiente de rozamiento hace falta entre el canto y la mesa. En el círculo uniforme de los ajustes iniciales es 0,06; durante los 6 s llega a 0,46."
+      },
+      "sweet": {
+        "trick": "La mitad de velocidad, un cuarto del radio: con la misma inclinación, el círculo se encoge casi con el cuadrado de la velocidad. Por eso se ve a la moneda trazar primero curvas amplias y enroscarse luego de repente, aunque solo se frena poco a poco.",
+        "numbers": "Con 5° de inclinación, el círculo mide 44 cm a 0,5 m/s y 11 cm a 0,25 m/s. Con el doble de inclinación, 10° a 0,5 m/s, son 22 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leaningcoin": {
+          "upright": {
+            "title": "Estable en vertical desde 0,23 m/s",
+            "setting": "La moneda de cinco francos, de 31,45 mm de diámetro.",
+            "reads": "McDonald y McDonald, ecuación (52): en línea recta, un disco solo rueda estable si el cuadrado de su giro es mayor que g/(2(2k + 1)a); k es 1/4 para un disco macizo.",
+            "why": "Comprueba la velocidad a partir de la cual la página llama estable a la moneda. Permitido: 10⁻⁹."
+          },
+          "swing": {
+            "title": "La inclinación va y viene en 0,143 s",
+            "setting": "Medio grado de inclinación, 0,5 m/s, sin frenado.",
+            "reads": "McDonald y McDonald, ecuación (51): la oscilación de un disco que rueda recto y recibe un pequeño golpe.",
+            "why": "Comprueba el cálculo en el tiempo: se mide el tiempo hasta el primer punto de retorno, por dos. Permitido: 10⁻³, pues la fórmula solo vale en rigor para una inclinación ínfima."
+          },
+          "circle": {
+            "title": "Un círculo de 20 cm",
+            "setting": "10° de inclinación y la velocidad que exigen 20 cm, 0,48 m/s.",
+            "reads": "McDonald y McDonald, ecuación (29): el giro alrededor de la vertical en un círculo de radio b con una inclinación dada.",
+            "why": "Comprueba el círculo de la página. Ella calcula al revés, de la velocidad y la inclinación al radio. Permitido: 10⁻⁹.",
+            "step": "La velocidad es el giro por el radio. La ecuación (29) con b = 20 cm da 0,48 m/s; con eso la página debe volver a hallar 20 cm. Su radio es el de la huella y es mayor en a·sin θ."
+          },
+          "limit": {
+            "title": "Hasta 71,4° con la mesa, todo círculo se mantiene",
+            "setting": "18,6° de inclinación, es decir, 71,4° con la mesa, y 0,13 m/s.",
+            "reads": "Batista, ecuación (5): hasta 71,4° entre el disco y la mesa, el círculo uniforme es estable con cualquier radio. En el texto de la fuente están cambiados los valores de k del disco y del aro; su fórmula da 71,4° para k = 1/4, el disco macizo.",
+            "why": "Comprueba dónde dibuja la página los círculos en discontinuo. Permitido: 7·10⁻⁴, pues la fuente da un decimal."
+          },
+          "rail": {
+            "title": "Caída en el carril en 0,157 s",
+            "setting": "5° de inclinación; la moneda no puede desviarse.",
+            "reads": "McDonald y McDonald, ecuación (24): la ecuación del movimiento de la inclinación.",
+            "why": "Comprueba el cálculo en el tiempo hasta la gran inclinación de 80°. Permitido: 2·10⁻⁶, la exactitud de los dos cálculos.",
+            "step": "Sin desvío, de la ecuación (24) solo queda el peso. La energía da la rapidez del vuelco en cada inclinación, y los tiempos de 5° a 80° suman 0,157 s."
+          }
+        }
+      },
+      "symbols": {
+        "leaningcoin_g": "aceleración de la gravedad",
+        "leaningcoin_a": "radio de la moneda",
+        "leaningcoin_k": "forma del disco: 1/4 para un disco macizo y delgado",
+        "leaningcoin_omega": "giro de la moneda alrededor de su propio eje",
+        "leaningcoin_theta": "inclinación respecto a la vertical",
+        "leaningcoin_b": "radio del círculo del centro de la moneda",
+        "leaningcoin_v0": "menor velocidad estable, en vertical",
+        "leaningcoin_T": "duración de una oscilación de la inclinación",
+        "leaningcoin_v": "velocidad del centro de la moneda",
+        "leaningcoin_alpha": "ángulo entre la moneda y la mesa"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "musicbox": {
+      "at": {
+        "drum": "In einer Spieldose dreht sich eine Walze mit kleinen Stiften. Jeder Stift hebt die Spitze einer Stahlzunge an und lässt sie los: Sie schwingt und klingt. Nach einer Umdrehung beginnt das Lied von vorn.",
+        "you": "Hier setzen Sie die Stifte selbst. Die Walze hat acht Spuren, eine für jede Note, und 16 Plätze rundherum. Schalten Sie den Ton ein, drehen Sie schneller oder langsamer, und nehmen Sie dem Kamm die Ersatzzungen weg."
+      },
+      "view_drum": "Eine liegende Walze mit Stiften, darunter ein Kamm mit Stahlzungen, links die langen für die tiefen, rechts die kurzen für die hohen Töne; eine gezupfte Zunge leuchtet",
+      "notes": {
+        "n0": "C",
+        "n1": "D",
+        "n2": "E",
+        "n3": "F",
+        "n4": "G",
+        "n5": "A",
+        "n6": "H",
+        "n7": "C′"
+      },
+      "play": {
+        "title": "Ein Lied stecken",
+        "hint": "Lassen Sie das Lied einmal durchlaufen. Setzen oder ziehen Sie dann Stifte im Raster, oder leeren Sie die Walze und beginnen Sie neu.",
+        "caption": "Die Walze von vorn: Die Stifte kommen von oben herunter, und unten trifft jeder die Spitze seiner Zunge. Die Zunge leuchtet, solange sie schwingt; das Schwingen selbst ist nicht gezeichnet. Gestrichelt ist die Naht, an der das Lied von vorn beginnt.",
+        "tune": "Lied",
+        "sound_hint": "Jeder Stift klingt, sobald er seine Zunge loslässt, solange die Walze dreht.",
+        "grid": "Die abgewickelte Walze: acht Noten nebeneinander, 16 Plätze untereinander",
+        "place": "{{note}}, Platz {{place}}",
+        "grid_caption": "Die Walze abgewickelt, der Anfang des Lieds oben. Punkt: ein Stift. Ring: ein Stift, der seine Zunge trifft, während sie noch schwingt.",
+        "clear": "Walze leeren",
+        "turn": "Eine Umdrehung",
+        "turn_hint": "So lange dauert das ganze Lied. Die Töne kommen schneller oder langsamer, ihre Höhe bleibt.",
+        "rest": "Ruhezeit einer Zunge",
+        "rest_hint": "Kommt der nächste Stift früher, schwingt die Zunge noch, und er würgt den Ton ab.",
+        "spare": "Ersatzzungen",
+        "spare_hint": "Kommt eine Note zu bald wieder, erhält der Kamm für sie weitere Zungen mit demselben Ton.",
+        "pins": "Stifte",
+        "pins_note": "auf 128 Plätzen",
+        "teeth": "Zungen im Kamm",
+        "teeth_note": "mindestens eine für jede der acht Noten",
+        "step": "Von Platz zu Platz",
+        "step_note": "ein Sechzehntel der Umdrehung",
+        "soonest": "Kürzeste Wiederkehr",
+        "soonest_note": "zwischen zwei Stiften derselben Note",
+        "fly": "Windflügel",
+        "fly_note": "bremst die Walze mit Luft",
+        "tunes": {
+          "twinkle": "Morgen kommt der Weihnachtsmann",
+          "jacques": "Bruder Jakob",
+          "scale": "Tonleiter",
+          "roll": "Immer derselbe Ton"
+        },
+        "status": {
+          "empty": "Auf der Walze sitzt kein Stift: Sie dreht sich stumm.",
+          "caught": "Stifte, die ihre Zunge treffen, während sie noch schwingt: {{caught}} von {{pins}}. Der alte Ton bricht dort ab.",
+          "spare": "Ersatzzungen im Kamm: {{spare}}. So trifft kein Stift eine Zunge, die noch schwingt.",
+          "clean": "Eine Zunge pro Note genügt: Kein Stift trifft eine, die noch schwingt."
+        }
+      },
+      "model": {
+        "when_intro": "Die Walze dreht sich gleichmässig. Damit wird aus einem Ort auf ihrem Umfang eine Zeit.",
+        "when": "Der Stift auf dem Platz m, gezählt vom Anfang des Lieds, kommt nach m Sechzehnteln der Umdrehung an die Reihe. Bei 15 s liegen 0.94 s zwischen zwei Plätzen.",
+        "which_intro": "Der Ort entlang der Walze bestimmt, welche Zunge der Stift trifft. Eine Zunge ist ein Stahlstreifen, der an einem Ende festgehalten wird, und ihre Länge macht den Ton.",
+        "which": "Die Frequenz der langsamsten Schwingung einer Zunge. Die Länge steht im Quadrat unter dem Bruchstrich: Für eine Oktave höher genügt es, die Zunge um 29 % zu kürzen.",
+        "which_numbers": "Bei 0.5 mm dickem Stahl ist die Zunge für das tiefe C (523.3 Hz) 27.9 mm lang, die für das hohe (1046.5 Hz) 19.7 mm.",
+        "weights": "In wirklichen Spieldosen tragen die tiefen Zungen unten ein Gewicht, das ihren Ton senkt. Ohne diese Gewichte müsste der Kamm eines heutigen Werks mit 18 Zungen rund 40 % länger sein, sagt der Ingenieur Bill Hammack, der eines zerlegt hat.",
+        "brake": "Damit die Feder nicht einfach abschnurrt, treibt die Walze über Zahnräder einen kleinen Windflügel an. In Hammacks Werk dreht er 869-mal, während die Walze einmal dreht. Je schneller er wird, desto stärker bremst ihn die Luft. Bei 15 s pro Umdrehung sind es 3478 Umdrehungen in der Minute."
+      },
+      "computed": {
+        "pitch_intro": "Der Kamm der Seite spielt eine Durtonleiter von C bis C, gestimmt wie ein Klavier.",
+        "pitch": "Zwölf gleiche Schritte ergeben eine Oktave, also das Doppelte. Das tiefe C liegt drei Halbtöne über dem Kammerton A, das hohe fünfzehn.",
+        "share_intro": "Zwei Stifte dürfen dieselbe Zunge nur dann zupfen, wenn dazwischen die Ruhezeit vergeht. Das gilt auch über die Naht hinweg.",
+        "share": "a ist der Abstand der beiden Stifte in Plätzen, auf dem kürzeren Weg um die Walze gemessen.",
+        "search": "Für jede Note versucht die Rechnung, alle Stifte auf eine Zunge zu verteilen, dann auf zwei und so weiter, bis es aufgeht. Was herauskommt, ist die kleinste mögliche Zahl von Zungen.",
+        "chosen": "Gewählt haben wir die 16 Plätze, die acht Noten und die Dicke der Zungen, und dass alle Zungen gleich lange Ruhe brauchen. Die Ruhezeit von 1 s am Anfang ist die Faustregel eines Händlers für Werke mit 18 Zungen.",
+        "left_out": "Weggelassen: die Gewichte unter den Zungen, die Dämpfer, die eine Zunge vor dem nächsten Stift stillsetzen, die Zeit, die ein Stift zum Anheben braucht, die Feder, die langsam nachlässt, und der Kasten, der den Kamm erst laut macht. In Wirklichkeit klingen tiefe Zungen länger nach als hohe.",
+        "sound": "Zu hören ist je Zunge ein reiner Ton mit einem schwachen, kurzen Oberton; wie rasch er verklingt, folgt der Ruhezeit und ist gewählt. Ein wirklicher Stift kratzt ausserdem an einer schwingenden Zunge. Der Ton bleibt stumm, bis Sie ihn einschalten; gespeichert oder gesendet wird nichts."
+      },
+      "sweet": {
+        "answer": "Als Orte. Quer über die Walze steht, welcher Ton kommt, rundherum, wann er kommt. Die Walze ist ein aufgerolltes Notenblatt, und der Kamm liest es ab, eine Zeile nach der andern.",
+        "places": "Jeder der 128 Plätze hat einen Stift oder keinen. Das ergibt 2 hoch 128 verschiedene Walzen, eine Zahl mit 39 Stellen.",
+        "spare": "Das Lied bestimmt auch den Kamm. Beim Weihnachtslied kommen sechs Noten zweimal nacheinander. Bei 15 s pro Umdrehung liegen dazwischen nur 0.94 s, und eine einzelne Zunge schwänge noch. Darum erhält jede dieser Noten eine zweite Zunge. Dreht die Walze in 16 s oder langsamer, genügen acht Zungen. Die Encyclopædia Britannica von 1911 nennt drei oder vier Zungen für jeden Ton.",
+        "speed": "Dreht die Walze doppelt so schnell, ist das Lied doppelt so schnell vorbei, aber kein Ton wird höher. Die Tonhöhe steckt im Kamm, nicht in der Walze.",
+        "shift": "Mehrere Lieder passen auf eine Walze, wenn man sie nach jeder Umdrehung ein klein wenig zur Seite schiebt: Dann treffen andere Stifte auf die Zungen. Die Britannica schreibt von bis zu 36 Stücken.",
+        "vinyl": "Die Schallplatte speichert statt der Noten den Klang selbst. Dreht sie schneller, steigen auch die Töne:",
+        "ruler": "Warum kürzer höher klingt, zeigt ein Lineal:",
+        "fork": "Und zwei solche Zungen, die gegeneinander schwingen, sind eine Stimmgabel:"
+      },
+      "symbols": {
+        "t": "Zeit vom Anfang des Lieds bis zum Stift",
+        "m": "Platz des Stifts, gezählt ab 0",
+        "T": "Dauer einer Umdrehung",
+        "f": "Frequenz, Schwingungen pro Sekunde",
+        "d": "Dicke der Zunge",
+        "L": "Länge der Zunge",
+        "E": "Elastizitätsmodul, die Steifigkeit des Stahls",
+        "rho": "Dichte des Stahls",
+        "k": "Halbtöne über dem Kammerton A",
+        "a": "Abstand zweier Stifte derselben Note in Plätzen",
+        "r": "Ruhezeit einer Zunge"
+      }
+    },
+    "checks": {
+      "cases": {
+        "musicbox": {
+          "fly": {
+            "title": "Der Windflügel: 3600-mal in der Minute",
+            "setting": "Die Walze dreht in 14.5 s einmal.",
+            "reads": "Bill Hammack zählt die Zähne eines Werks: Das Federrad dreht rund anderthalbmal in der Minute, die Walze 2.75-mal so schnell, der Flügel nochmals 5.75 · 6.3 · 24-mal so schnell.",
+            "why": "Prüft die Übersetzung von der Walze zum Windflügel. Hammack rundet auf 3600, darum sind 0.5 % Abweichung erlaubt."
+          },
+          "high_c": {
+            "title": "Das hohe C: 1046.502 Hz",
+            "setting": "Die Tonleiter; gemessen wird ihre höchste Note.",
+            "reads": "Wikipedia führt die Taste 64 des Klaviers, C6, mit dieser Frequenz.",
+            "why": "Prüft die Stimmung des Kamms."
+          },
+          "octave": {
+            "title": "Eine Oktave höher: 29 % kürzer",
+            "setting": "Die Tonleiter; verglichen werden die Zungen der beiden C.",
+            "reads": "Nach Wikipedia steht die Länge des eingespannten Balkens im Quadrat unter dem Bruchstrich.",
+            "why": "Prüft die Längen der Zungen.",
+            "step": "Doppelte Frequenz verlangt das halbe Längenquadrat, also die Länge geteilt durch √2: das 0.7071-Fache."
+          },
+          "slow": {
+            "title": "17 s für eine Umdrehung: Eine Zunge genügt",
+            "setting": "Das Weihnachtslied, die Walze dreht in 17 s einmal.",
+            "reads": "Ein Händler empfiehlt, ein Lied auf 17 s auszulegen, und verlangt eine zweite Zunge, wenn eine Note in weniger als etwa einer Sekunde wiederkommt.",
+            "why": "Prüft, wann ein Lied ohne Ersatzzungen auskommt.",
+            "step": "Sechs Noten kommen zweimal nacheinander, einen Platz auseinander. Ein Platz dauert 17 s / 16 = 1.0625 s, etwas mehr als die Ruhezeit von 1 s."
+          },
+          "spare": {
+            "title": "15 s für eine Umdrehung: sechs Ersatzzungen",
+            "setting": "Das Weihnachtslied, die Walze dreht in 15 s einmal.",
+            "reads": "Derselbe Händler nennt 14 bis 18 s für eine Umdrehung und 4 bis 10 doppelte Zungen in den meisten Kämmen.",
+            "why": "Prüft, wie viele Zungen das Lied verlangt.",
+            "step": "Ein Platz dauert 0.9375 s, zwei dauern 1.875 s. Nur unmittelbare Nachbarn sind zu nah beieinander. C, D, E, F, G und A haben je ein solches Paar, und für ein Paar genügt eine zweite Zunge."
+          },
+          "four": {
+            "title": "Ein Ton auf jedem Platz: vier Zungen",
+            "setting": "Immer derselbe Ton, die Walze dreht in 8 s einmal, die Ruhezeit ist 1.5 s.",
+            "reads": "Die Encyclopædia Britannica von 1911 nennt drei oder vier Zungen für jeden Ton.",
+            "why": "Prüft die kleinste Zahl von Zungen im dichtesten Fall der Seite.",
+            "step": "Ein Platz dauert 0.5 s, also darf dieselbe Zunge erst nach drei Plätzen wieder drankommen. In 16 Plätzen schafft sie höchstens fünf Stifte. Für 16 Stifte braucht es deshalb vier Zungen."
+          }
+        }
+      },
+      "symbols": {
+        "musicbox_T": "Dauer einer Umdrehung der Walze",
+        "musicbox_r": "Ruhezeit einer Zunge",
+        "musicbox_s": "Zeit von Platz zu Platz",
+        "musicbox_n": "Umdrehungen des Windflügels in der Minute",
+        "musicbox_f": "Frequenz, Schwingungen pro Sekunde",
+        "musicbox_k": "Nummer der Klaviertaste, für das hohe C 64",
+        "musicbox_L": "Länge der Zunge"
+      }
+    }
+  }
+}

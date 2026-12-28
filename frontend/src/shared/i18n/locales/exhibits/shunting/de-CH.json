@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "shunting": {
+      "at": {
+        "hump": "Im Rangierbahnhof werden Güterzüge neu zusammengestellt. Eine Lokomotive schiebt die Wagen auf einen kleinen Hügel, den Ablaufberg, etwa zwei Meter hoch. Oben werden sie voneinander gelöst, und jeder rollt von allein in sein Gleis, wo schon andere Wagen stehen.",
+        "brake": "Unten greift eine Bremse im Gleis an die Räder. Lässt sie den Wagen zu schnell los, prallt er hart auf den nächsten. Lässt sie ihn zu langsam los, bleibt er unterwegs stehen. Hier stellen Sie die Bremse ein."
+      },
+      "view_yard": "Ein Rangiergleis von der Seite: oben der ganze Weg mit Berg, Bremse und stehendem Wagen, darunter die Energie in den Puffern und der rollende Wagen von nahem",
+      "view_run": "Die Geschwindigkeit des Wagens auf seinem Weg vom Berg bis nach der Berührung",
+      "view_hit": "Die Energie in den Puffern je nach Geschwindigkeit beim Berühren, für den eingestellten und für einen leeren Wagen",
+      "view_energy": "Wohin die Energie des Bergs geht, als Balken",
+      "scene": {
+        "hump": "Ablaufberg, 2 m hoch",
+        "brake": "Bremse",
+        "standing": "stehender Wagen",
+        "buffers": "In den Puffern: {{kj}} kJ",
+        "sure": "sicher bis {{kj}} kJ",
+        "speed": "{{speed}} m/s",
+        "mass": "{{mass}} t"
+      },
+      "chart": {
+        "speed_line": "der rollende Wagen",
+        "target": "höchstens so schnell berühren: {{speed}} m/s",
+        "speed": "Geschwindigkeit, m/s",
+        "way": "Weg vom Gipfel, m",
+        "caption": "Farbig hinterlegt ist die Bremse. Bei der Berührung springt die Linie auf die gemeinsame Geschwindigkeit. Der Punkt ist der Moment im Bild.",
+        "wagon": "rollender Wagen mit {{mass}} t",
+        "energy": "Energie in den Puffern, kJ",
+        "touch": "Geschwindigkeit beim Berühren, m/s"
+      },
+      "energy": {
+        "hump": "vom Berg: {{kj}} kJ",
+        "brake": "in der Bremse: {{kj}} kJ",
+        "rolling": "beim Rollen verloren: {{kj}} kJ",
+        "buffers": "in den Puffern: {{kj}} kJ",
+        "motion": "noch in der Bewegung: {{kj}} kJ"
+      },
+      "play": {
+        "title": "Einen Wagen ablaufen lassen",
+        "hint": "«Ablaufen lassen» schickt den Wagen über den Berg. Der Film läuft im Zeitraffer. Jede Änderung stellt den Wagen wieder nach oben.",
+        "roll": "Ablaufen lassen",
+        "lapse": "Zeitraffer",
+        "lapse_of": "{{times}}-fach",
+        "brake_right": "Richtig bremsen",
+        "empty": "Leerer Wagen",
+        "full": "Voller Wagen",
+        "caption": "Oben der ganze Weg, die Höhe stark vergrössert. Unten fährt das Bild mit dem Wagen mit und zeigt das Gleis immer waagrecht. Die Füllung zeigt, wie schwer ein Wagen beladen ist.",
+        "release_m_s": "Die Bremse lässt los bei",
+        "release_m_s_hint": "So schnell ist der Wagen am Ende der Bremse",
+        "distance_m": "Weg bis zum stehenden Wagen",
+        "distance_m_hint": "Vom Ende der Bremse bis zu den Puffern",
+        "resistance_permille": "Rollwiderstand",
+        "resistance_permille_hint": "In Tausendsteln des Gewichts: klein bei einem Gutläufer, gross bei einem Schlechtläufer",
+        "wagon_t": "Rollender Wagen",
+        "wagon_t_hint": "Leer etwa 22 t, voll beladen 80 t und mehr",
+        "standing_t": "Stehender Wagen",
+        "standing_t_hint": "Er steht ungebremst und kann wegrollen",
+        "entry": "Ankunft an der Bremse",
+        "right": "Richtig losgelassen wäre",
+        "touch": "Berührung mit",
+        "together": "Danach beide zusammen",
+        "buffers": "In den Puffern",
+        "most": "Puffer sicher bis",
+        "status": {
+          "ready": "Der Wagen steht oben auf dem Berg.",
+          "slope": "Der Wagen rollt den Berg hinunter, jetzt mit {{speed}} m/s.",
+          "level": "Unten angekommen, rollt er mit {{speed}} m/s zur Bremse.",
+          "brake": "Die Bremse greift an die Räder: {{speed}} m/s.",
+          "track": "Losgelassen. Er rollt mit {{speed}} m/s weiter, noch {{gap}} m bis zum stehenden Wagen.",
+          "soft": "Sanft berührt, mit {{touch}} m/s. Danach rollen beide mit {{together}} m/s an. In die Puffer gingen {{kj}} kJ.",
+          "hard": "Zu schnell: berührt mit {{touch}} statt höchstens {{target}} m/s. In die Puffer gingen {{kj}} kJ, nicht mehr als die {{sure}} kJ, die sie sicher aufnehmen.",
+          "over": "Viel zu schnell: berührt mit {{touch}} statt höchstens {{target}} m/s. Das sind {{kj}} kJ, mehr als die {{sure}} kJ, die die Puffer sicher aufnehmen.",
+          "short": "Zu langsam: Der Wagen steht, und bis zum nächsten fehlen {{gap}} m."
+        }
+      },
+      "model": {
+        "intro": "Auf dem Berg hat der Wagen Höhenenergie. Beim Hinunterrollen wird daraus Bewegung. Von da an nimmt ihm der Rollwiderstand auf jedem Meter gleich viel ab.",
+        "run": "Die Geschwindigkeit nach einem Stück Weg. Die Höhe gibt dazu, der Weg nimmt weg. Die Masse kommt nicht vor: In diesem Modell rollen leere und volle Wagen gleich, solange ihr Rollwiderstand derselbe Anteil des Gewichts ist.",
+        "runners": "In Wirklichkeit ist er das nicht. In schwedischen Versuchen waren es bei vollen Güterwagen 1.0 Tausendstel des Gewichts, bei leeren 1.4. Bei Frost rechnet man in der Rangiertechnik für je 5 Grad unter null 0.5 Tausendstel dazu. Wer leicht rollt, heisst Gutläufer, wer schwer rollt, Schlechtläufer.",
+        "release": "So schnell muss die Bremse den Wagen loslassen, damit er mit der gewünschten Geschwindigkeit ankommt: dieselbe Rechnung, rückwärts.",
+        "together": "Der Schwung des einen Wagens verteilt sich auf beide. Im Moment, in dem die Puffer am tiefsten eingedrückt sind, rollen beide gleich schnell.",
+        "buffers": "Die Bewegungsenergie, die dann fehlt, steckt in den Puffern. Sie wächst mit dem Quadrat der Geschwindigkeit.",
+        "caption": "Wohin die Energie des Bergs geht, mit Ihren Einstellungen. Bleibt der Wagen vorher stehen, bekommen die Puffer nichts.",
+        "where": "Bei 80 t und richtig eingestellter Bremse kommen vom Berg 1570 kJ. Die Bremse nimmt 1166 kJ, das Rollen 314. Für die Puffer bleiben 45 kJ, und ebenso viel bleibt Bewegung.",
+        "sure": "Übliche Puffer der Kategorie A müssen mindestens 30 kJ aufnehmen können, jeder. Bei der Berührung treffen vier aufeinander, zusammen 120 kJ. Hat ein Güterwagen einen aussergewöhnlichen Stoss erhalten, nimmt der europäische Wagenvertrag AVV an, dass er mit mehr als 12 km/h auflief, und verlangt eine Reihe von Prüfungen. Im Modell sind das bei zweimal 80 t über 222 kJ.",
+        "real": "Die Seite tut so, als blieben die Wagen aneinander. Wirkliche Puffer federn zum Teil zurück, und die Wagen können wieder auseinanderrollen. Die Energie im tiefsten Moment ist dieselbe. Verbunden sind sie noch nicht: Die Schraubenkupplung der meisten Wagen in Europa hängt ein Mensch von Hand ein.",
+        "to_headon": "Wenn zwei aufeinander zufahren:",
+        "to_cradle": "Ein Stoss, bei dem fast nichts verloren geht:",
+        "to_rollingtyre": "Warum Stahlräder so weit rollen:"
+      },
+      "computed": {
+        "pieces": "Der Weg hat vier Stücke: Berg, Ebene, Bremse, Gleis. Auf jedem ist die Kraft gleichmässig, also gibt es fertige Formeln, und die Seite muss nichts Schritt für Schritt rechnen.",
+        "time": "Die Zeit bis zur Berührung. Bei gleichmässiger Kraft ist die mittlere Geschwindigkeit eines Stücks die Mitte zwischen Anfang und Ende.",
+        "chosen": "Selbst gewählt sind der Berg mit 2 m Höhe und 40 Tausendsteln Gefälle, die 100 m bis zum Ende der Bremse, ihre Länge von 20 m und der Start mit 300 m Weg. Wirkliche Anlagen haben oft mehrere Bremsen hintereinander, hier macht eine alles. Die 1.5 m/s stehen in einer Patentanmeldung über die Steuerung solcher Anlagen.",
+        "left_out": "Weggelassen sind Weichen und Kurven, Wind, Gleise mit Gefälle, die Kraft und die Dauer des Stosses und weitere Wagen hinter dem stehenden. Auch dass sich die Räder drehen: In einer Übungsaufgabe der TU Dresden macht es einen beladenen Wagen 2 % langsamer."
+      },
+      "sweet": {
+        "answer": "Rollt ein Wagen von 80 t mit 1.5 m/s auf einen gleich schweren, rollen danach beide mit 0.75 m/s. Die Hälfte der Bewegungsenergie ist weg, in den Puffern: 45 kJ.",
+        "square": "Bei doppelter Geschwindigkeit ist es nicht das Doppelte, sondern das Vierfache, 180 kJ. Was die Puffer sicher aufnehmen, 120 kJ, ist schon bei 2.45 m/s erreicht. Ist der rollende Wagen leer, 22 t, geht es bis 3.73 m/s.",
+        "caption": "Energie in den Puffern, je nach Geschwindigkeit beim Berühren. Waagrecht gepunktet: 120 kJ. Senkrecht gepunktet: 1.5 m/s. Der Punkt ist Ihr Wagen, solange er ins Bild passt.",
+        "brake": "Darum rechnet die Bremse vom Ziel her. Für 300 m und einen Rollwiderstand von einem Tausendstel muss sie bei 2.85 m/s loslassen, bei zwei Tausendsteln bei 3.74 m/s. Sie muss also wissen, wie leicht der Wagen rollt und wie voll das Gleis schon ist."
+      },
+      "symbols": {
+        "m1": "Masse des rollenden Wagens",
+        "m2": "Masse des stehenden Wagens",
+        "c": "Geschwindigkeit beim Berühren",
+        "u": "gemeinsame Geschwindigkeit danach",
+        "g": "Fallbeschleunigung",
+        "w": "Rollwiderstand als Anteil des Gewichts",
+        "v": "Geschwindigkeit nach dem Stück Weg",
+        "v0": "Geschwindigkeit an seinem Anfang",
+        "h": "Höhe, die der Wagen dabei verliert",
+        "s": "Länge des Wegs",
+        "b": "Geschwindigkeit, bei der die Bremse loslässt",
+        "d": "Weg von der Bremse bis zum stehenden Wagen",
+        "E": "Energie in den Puffern",
+        "t": "Zeit bis zur Berührung",
+        "si": "Länge des Wegstücks i",
+        "vi": "Geschwindigkeit an seinem Anfang und an seinem Ende"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shunting": {
+          "together": {
+            "title": "Nach der Berührung: 0.75 m/s",
+            "setting": "Zwei Wagen zu 80 t, Berührung mit 1.5 m/s.",
+            "reads": "Wikipedia: Haften zwei Körper nach dem Stoss aneinander, ist ihre Geschwindigkeit der gesamte Impuls durch die gesamte Masse. Die Patentanmeldung nennt 1.5 m/s als Grenze.",
+            "why": "Prüft, wie sich der Schwung auf beide Wagen verteilt, abgelesen am Lauf gleich nach der Berührung."
+          },
+          "buffers": {
+            "title": "In den Puffern: 45 kJ",
+            "setting": "Zwei Wagen zu 80 t, Berührung mit 1.5 m/s.",
+            "reads": "Wikipedia: Beim Stoss geht die halbe reduzierte Masse mal das Quadrat der Relativgeschwindigkeit an Bewegungsenergie verloren.",
+            "why": "Prüft die Energie, um die es auf der Seite geht."
+          },
+          "foot": {
+            "title": "An der Bremse: 6.14 m/s",
+            "setting": "Berg 2 m, Rollwiderstand 1 Tausendstel, 80 m Weg.",
+            "reads": "Kache, TU Dresden: Am Ablaufberg wird aus Höhenenergie Bewegungsenergie. Der Widerstand voller Güterwagen lag in schwedischen Versuchen bei etwa 0.0010.",
+            "why": "Prüft den Weg den Berg hinunter.",
+            "step": "Der Rollwiderstand frisst auf 80 m so viel wie 0.08 m Höhe. Es bleiben 1.92 m. Die Wurzel aus 2 mal 9.81 mal 1.92 ist 6.14. Die Drehung der Räder, die Kache mitrechnet, ist weggelassen."
+          },
+          "release": {
+            "title": "Loslassen bei 2.85 m/s",
+            "setting": "300 m Weg, Rollwiderstand 1 Tausendstel, Ziel 1.5 m/s.",
+            "reads": "Die Patentanmeldung nennt 1.5 m/s als Grenze, Kache den Rollwiderstand voller Güterwagen.",
+            "why": "Prüft, was die Bremse ausrechnen muss. Gesucht wird die Einstellung, bei der der Wagen im Modell mit 1.5 m/s ankommt.",
+            "step": "Auf 300 m verliert das Quadrat der Geschwindigkeit 2 mal 9.81 mal 0.001 mal 300, das sind 5.886. Dazu das Quadrat von 1.5, zusammen 8.136. Die Wurzel ist 2.85."
+          },
+          "full": {
+            "title": "120 kJ bei 2.45 m/s",
+            "setting": "Zwei Wagen zu 80 t.",
+            "reads": "Ein Papier der OTIF: Puffer der Kategorie A nehmen mindestens 30 kJ auf, 60 kJ an jedem Wagenende.",
+            "why": "Prüft, bis zu welcher Geschwindigkeit die Puffer es sicher schaffen.",
+            "step": "Zwei Wagenenden treffen sich, zusammen 120 kJ. Die reduzierte Masse zweier Wagen zu 80 t ist 40 t. Die Wurzel aus 2 mal 120 durch 40 ist 2.45."
+          },
+          "twelve": {
+            "title": "Bei 12 km/h: 222 kJ",
+            "setting": "Zwei Wagen zu 80 t, Berührung mit 12 km/h.",
+            "reads": "Der Wagenvertrag AVV nimmt bei einem aussergewöhnlichen Auflaufstoss mehr als 12 km/h an.",
+            "why": "Prüft, was diese Geschwindigkeit im Modell für die Puffer heisst: fast das Doppelte dessen, was sie sicher aufnehmen.",
+            "step": "12 km/h sind 3.33 m/s, im Quadrat 11.11. Mal die halbe reduzierte Masse, 20 t, gibt 222 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "shunting_m1": "Masse des rollenden Wagens",
+        "shunting_m2": "Masse des stehenden Wagens",
+        "shunting_c": "Geschwindigkeit beim Berühren",
+        "shunting_E": "Energie in den Puffern",
+        "shunting_g": "Fallbeschleunigung",
+        "shunting_w": "Rollwiderstand als Anteil des Gewichts",
+        "shunting_u": "gemeinsame Geschwindigkeit danach",
+        "shunting_v": "Geschwindigkeit an der Bremse",
+        "shunting_h": "Höhe des Bergs",
+        "shunting_s": "Weg vom Gipfel bis zur Bremse",
+        "shunting_b": "Geschwindigkeit, bei der die Bremse loslässt",
+        "shunting_d": "Weg von der Bremse bis zum stehenden Wagen"
+      }
+    }
+  }
+}

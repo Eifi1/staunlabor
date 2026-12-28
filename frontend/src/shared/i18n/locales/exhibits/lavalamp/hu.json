@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "lavalamp": {
+      "at": {
+        "lamp": "Vízzel teli üvegben egy darab viasz fekszik, alatta izzólámpa ég. Egy idő után egy golyó elválik az aljától, és felemelkedik. Fent marad egy darabig, majd újra lesüllyed. Így megy ez, amíg a lámpa ég.",
+        "page": "Itt három viaszgolyó van: egy kicsi, egy közepes és egy nagy. A víz lent forró, fent hűvösebb. Mindkettőt Ön állítja be, és azt is, milyen nehéz a viasz."
+      },
+      "view_lamp": "Lávalámpa három különböző méretű viaszgolyóval a vízben; mindegyikben nyíl mutatja, hogy könnyebb vagy nehezebb-e a mellette lévő víznél",
+      "view_chart": "Diagram: a viasz és a víz sűrűsége 28 és 68 °C között; a viasz vonala meredekebben esik, és keresztezi a vízét",
+      "play": {
+        "title": "A lámpa beállítása",
+        "hint": "Várja meg, amíg a kis golyó felemelkedik. Aztán állítsa a lámpát túl hűvösre vagy túl forróra.",
+        "caption": "A golyóban lévő nyíl azt mutatja, merre húzza az erő. Az aljánál és a tetejénél a golyó addig marad, amíg a nyíl meg nem fordul. A szaggatott vonalnál a víz éppen olyan meleg, hogy az ugyanolyan meleg viasz ugyanannyit nyomna.",
+        "chart_caption": "A teli pont a közepes golyó, a gyűrű a mellette lévő víz. Ha a pont lejjebb van, mint a gyűrű, a golyó emelkedik. A szürke sáv a lámpa tetejének hőmérsékletétől az aljáéig tart.",
+        "speeds": {
+          "x1": "Valós idő",
+          "x20": "20-szor gyorsabb",
+          "x60": "60-szor gyorsabb"
+        },
+        "lamps": {
+          "right": "Működő lámpa",
+          "cool": "Túl hűvös",
+          "hot": "Túl forró"
+        },
+        "foot_c": "Víz lent",
+        "drop_k": "Fent ennyivel hűvösebb",
+        "heavy_pct": "Nehéz folyadék a viaszban",
+        "heavy_hint": "A súly ekkora része. Nélküle a viasz mindig a víz tetején úszik.",
+        "tiles": {
+          "even": "Egyforma nehéz ennél",
+          "at_foot": "Viasz mínusz víz, lent",
+          "at_top": "Viasz mínusz víz, fent",
+          "small": "Egy kör, kis golyó",
+          "middle": "Egy kör, közepes golyó",
+          "large": "Egy kör, nagy golyó"
+        },
+        "no_round": {
+          "lies": "lent marad",
+          "floats": "fent marad",
+          "goes": "útközben visszafordul"
+        },
+        "status": {
+          "warms": "A közepes golyó lent fekszik és melegszik: {{t}} °C. {{go}} °C-nál felemelkedik.",
+          "rises": "A közepes golyó emelkedik, hőmérséklete {{t}} °C.",
+          "cools": "A közepes golyó fent van és hűl: {{t}} °C. {{go}} °C-nál lesüllyed.",
+          "sinks": "A közepes golyó süllyed, hőmérséklete {{t}} °C.",
+          "turns": "A közepes golyó hőmérséklete {{t}} °C. Ebben a lámpában visszafordul, mielőtt a másik végére érne.",
+          "lies": "Ez a viasz még lent, a legmelegebb vízben sem lesz könnyebb a víznél: lesüllyed, és az alján marad.",
+          "floats": "Ez a viasz még fent, a leghűvösebb vízben sem lesz nehezebb a víznél: felemelkedik, és fent marad."
+        }
+      },
+      "scene": {
+        "even": "{{t}} °C: egyforma nehéz",
+        "top": "fent {{t}} °C",
+        "foot": "lent {{t}} °C",
+        "lighter": "könnyebb a mellette lévő víznél",
+        "heavier": "nehezebb a mellette lévő víznél"
+      },
+      "chart": {
+        "wax": "viasz nehéz folyadékkal",
+        "water": "víz",
+        "axis": "Hőmérséklet °C-ban; balra gramm egy literben"
+      },
+      "model": {
+        "expands": "Ami melegszik, kitágul: egy litere kevesebbet nyom. Ez a viaszra és a vízre is igaz, de a viasz nagyjából kétszer annyira tágul. Melegítve tehát gyorsabban lesz könnyebb, mint a víz.",
+        "even": "Ezért van egy hőmérséklet, amelyen a kettő ugyanannyit nyom: ebben a lámpában 49,3 °C. Ha a viasz ennél hidegebb, elsüllyed az ugyanolyan meleg vízben; ha melegebb, felúszik. Sosem sokról van szó: egy fok eltérés fél grammot tesz ki egy nagyjából egy kilogrammos literen.",
+        "push": "Ekkora erő húzza felfelé a golyót. A közvetlenül mellette lévő víz számít. Ha a viasz sűrűbb ennél a víznél, F negatív, és a golyó süllyed.",
+        "round": "Lent a víz melegebb 49,3 °C-nál, fent hűvösebb. A lent fekvő golyó felmelegszik, könnyebb lesz a víznél, és felemelkedik. Fent leadja a hőjét, nehezebb lesz a víznél, és lesüllyed. Lent minden elölről kezdődik.",
+        "warms": "A golyó a víz hőmérsékletéhez közeledik, először gyorsan, aztán egyre lassabban. A τ idő alatt a különbség valamivel több mint a harmadára csökken.",
+        "waits": "Egy kör szinte csak várakozás. A modellben a közepes golyónak 6,2 perc kell, ennek 93 %-ában lent fekszik vagy fent van; az út felfelé 13 másodperc. A nagy golyó kétszer olyan széles, mint a kicsi, és 3,6-szer annyi idő kell neki, mert a hőnek hosszabb az útja, és több viaszt kell felmelegítenie."
+      },
+      "computed": {
+        "stuff": "A tiszta folyékony paraffin litere 40 °C-on csak 769 g, és mindig úszik. A számítás oktadekánnal dolgozik, egy paraffinnal, amelynek adatait jól megmérték, és szén-tetrakloriddal. Ez a nehéz folyadék a lámpa 1968-as szabadalmából, nagyjából 60 %-kal sűrűbb a víznél. Mérgező; az Egyesült Államokba szánt lámpákban 1970 óta nincs. Hogy ma miből áll a viasz, azt a gyártók titokban tartják.",
+        "mix": "A keverék sűrűsége: a két térfogat összeadódik. A víz sűrűsége Kell 1975-ös képletét követi.",
+        "lag": "Ennyi idő kell a golyónak, hogy felmelegedjen. A hőnek át kell jutnia a golyó körüli vékony vízrétegen és magán a viaszon. A vízre Ranz és Marshall képlete érvényes: ha a golyó mozog, gyorsabban megy.",
+        "moves": "A golyó mozgása. Vele együtt mozog némi víz is, a kiszorított víz fele. Az ellenállást Schiller és Naumann képlete adja.",
+        "numbers": "A modellben a közepes golyó 52,6 °C-on hagyja el az alját és 45,7 °C-on a tetejét. Egy kör a kis golyónak 3,2, a nagynak 11,8 perc. A számítás huszadmásodperces lépésekben halad.",
+        "left_out": "Egy igazi lámpában a viasz lent összefügg, oszlopokká nyúlik és lefűződik; hogy mekkora lesz egy csepp, azt a felületi feszültség dönti el, és egy drótspirál az alján segít a cseppeknek újra egyesülni. Itt golyók vannak, amelyek nem törődnek egymással. A méretüket, a 20 cm-es utat és a víz egyenletes hűlését felfelé mi választottuk, ahogy a nehéz folyadék arányát is, 45,4 %. Nem számoljuk a víz áramlását, a golyók belsejében lévő áramlást és a lámpa felmelegedését. A nyugvó golyó körül itt teljesen áll a víz. A valóságban mellette mozgásba jön, és gyorsabban hozza vagy viszi a hőt: egy erre szokásos képlet szerint a várakozás jó 40 %-kal rövidebb volna. A tiszta oktadekán már 28 °C-on megolvad, az oldal keveréke még előbb; egy igazi lámpa viasza szobahőmérsékleten szilárd vagy nagyon sűrűn folyó."
+      },
+      "sweet": {
+        "difference": "A lámpát nem a hő hajtja, hanem a különbség. Ha a víz mindenütt túl forró, a viasz fent úszik, és ott marad. Ha mindenütt túl hűvös, a viasz lent marad. A lámpa csak akkor működik, ha az a hőmérséklet, amelyen a kettő egyforma nehéz, a lenti és a fenti közé esik. A hőnek lent be kell jutnia, fent pedig ki kell jutnia.",
+        "recipe": "Ehhez a viasznak majdnem pontosan olyan nehéznek kell lennie, mint a víznek. A nehéz folyadékból egy tizedszázalékkal több már 1,3 fokkal tolja el a hőmérsékletet, egy egész százalék 14 fokkal: akkor a viasz ebben a lámpában lent maradna.",
+        "over": "49,3 °C-on a golyó még nem emelkedik fel. Lent a víz is forró, ezért könnyű; a golyónak 52,6 °C-ot kell elérnie, hogy még könnyebb legyen. Fent fordítva: 45,7 °C-ra kell lehűlnie. Ha egyszer elindult, a víz körülötte centiméterről centiméterre hűvösebb és nehezebb, és ez hajtja tovább felfelé.",
+        "wait": "Ennyit vár a golyó a lámpa egyik végén, amíg T₁ hőmérsékletről T₂-re melegszik vagy hűl. Minél közelebb van T₂ a víz hőmérsékletéhez, annál tovább tart.",
+        "real": "2009-ben a budapesti Gyüre Balázs és Jánosi Imre sós vízből és szilikonolajból készült lámpát írt le, amelyet lent fűtöttek, fent hűtöttek. Ott is meleg buborékok szálltak fel, egy ideig fent maradtak, majd hidegen visszasüllyedtek, egy beszámoló szerint két héten át, óraműpontossággal. Egy bolti lámpában kevésbé szabályosan megy.",
+        "link_convection": "Viasz nélkül is megmozdul az alulról fűtött folyadék:",
+        "link_lake": "Négy fok alatt a víz az ellenkezőjét teszi, és hűlés közben könnyebb lesz:"
+      },
+      "symbols": {
+        "F": "a golyóra ható felfelé irányuló erő",
+        "rhoW": "a golyó melletti víz sűrűsége",
+        "rho": "a viasz sűrűsége",
+        "V": "a golyó térfogata",
+        "g": "nehézségi gyorsulás",
+        "T": "a golyó hőmérséklete",
+        "Tw": "a mellette lévő víz hőmérséklete",
+        "t": "idő",
+        "tau": "idő, amely alatt a különbség valamivel több mint a harmadára csökken",
+        "h": "a nehéz folyadék aránya a súlyban",
+        "rhoL": "a tiszta viasz sűrűsége",
+        "rhoS": "a nehéz folyadék sűrűsége",
+        "c": "hő, amely egy kilogrammot egy fokkal melegít",
+        "R": "a golyó sugara",
+        "alpha": "hőátadás a golyó melletti vízen át",
+        "lambda": "a viasz hővezető képessége",
+        "v": "sebesség felfelé",
+        "W": "a víz ellenállása",
+        "tWait": "várakozási idő",
+        "T1": "a golyó hőmérséklete kezdetben",
+        "T2": "hőmérséklet, amelyen elválik"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lavalamp_T": "hőmérséklet",
+        "lavalamp_T0": "hőmérséklet, amelyen a kettő egyforma nehéz",
+        "lavalamp_rho": "a viasz sűrűsége",
+        "lavalamp_rhoW": "a víz sűrűsége",
+        "lavalamp_rhoL": "a tiszta viasz sűrűsége",
+        "lavalamp_rhoS": "a nehéz folyadék sűrűsége",
+        "lavalamp_h": "a nehéz folyadék aránya a súlyban",
+        "lavalamp_beta": "a víz tágulása",
+        "lavalamp_t": "idő",
+        "lavalamp_Tw": "a víz hőmérséklete",
+        "lavalamp_tau": "idő, amely alatt a golyó felmelegszik",
+        "lavalamp_V": "a golyó térfogata",
+        "lavalamp_v": "sebesség",
+        "lavalamp_F": "felfelé irányuló erő",
+        "lavalamp_W": "a víz ellenállása"
+      },
+      "cases": {
+        "lavalamp": {
+          "works": {
+            "title": "A lámpa 45 és 50 °C között működik",
+            "setting": "Az oldal lámpája.",
+            "reads": "Az a hőmérséklet, amelyen a viasz és a víz egyforma nehéz.",
+            "why": "Azt vizsgálja, hogy a modell ott fordul-e át, ahol a szabadalom szerint a lámpa működik. A nehéz folyadék arányát ehhez választottuk; a szabadalom teljes tartománya megengedett, 2,5 fok fel és le."
+          },
+          "water": {
+            "title": "50 °C-on a víz fokonként 0,45 ezreléket tágul",
+            "setting": "A víz mindenütt 50 °C-os.",
+            "reads": "Mennyivel lesz könnyebb a víz 49 és 51 °C között, fokonként.",
+            "why": "A víz sűrűségének képletét egy táblázattal veti össze. Annak értékei kerekítettek; 2 % megengedett."
+          },
+          "heavy": {
+            "title": "A nehéz folyadék 60 %-kal sűrűbb a víznél",
+            "setting": "Az oldal lámpája.",
+            "reads": "A szén-tetraklorid sűrűsége osztva a vízével, mindkettő 20 °C-on.",
+            "why": "A folyadékot vizsgálja, amely a viaszt nehézzé teszi. A forrás szerint „nagyjából 60 %”; 1 % megengedett."
+          },
+          "even": {
+            "title": "Egyforma nehéz 49,3 °C-on, kézzel számolva",
+            "setting": "Az oldal lámpája.",
+            "reads": "Az a hőmérséklet, amelyen a viasz és a víz egyforma nehéz.",
+            "why": "A két vonal metszéspontját vizsgálja a NIST, az amerikai szabványügyi intézet vízsűrűségeivel. Egy ezrelék megengedett.",
+            "step": "45 °C-on egy liter viasz 2,24 g-mal nehezebb a víznél, 50 °C-on 0,38 g-mal könnyebb. Egyenessel összekötve: 45 + 5 · 2,24/(2,24 + 0,38) = 49,28 °C."
+          },
+          "lighter": {
+            "title": "Lent a viasz 2,8 g-mal könnyebb",
+            "setting": "A víz lent 55 °C-os.",
+            "reads": "Mennyivel könnyebb egy liter viasz 55 °C-on egy liter víznél.",
+            "why": "Azt a kis különbséget vizsgálja, amely a lámpát hajtja. 2 ezrelék megengedett.",
+            "step": "Viasz: 1/(0,546/758,7 + 0,454/1524,9) = 982,9 g. Víz: 985,7 g. Különbség: 2,8 g."
+          },
+          "round": {
+            "title": "A közepes golyó egy köre: 6,2 perc",
+            "setting": "Az oldal lámpája.",
+            "reads": "A közepes golyó egy köre, az aljától az aljáig.",
+            "why": "Együtt vizsgálja a melegedést, az emelkedést, a hűlést és a süllyedést, egy második számítási módszerrel. 3 ezrelék megengedett.",
+            "step": "Ugyanazok az egyenletek a hőmérsékletre és a mozgásra, lépésről lépésre Heun szerint, másodpercenként 50 lépéssel, egyik elindulástól a következőig: 6,21 perc."
+          }
+        }
+      }
+    }
+  }
+}

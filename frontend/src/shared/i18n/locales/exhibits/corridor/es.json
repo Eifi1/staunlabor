@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "corridor": {
+      "at": {
+        "figure": "En un pasillo dibujado hay dos figuras, una delante a la izquierda y otra muy al fondo a la derecha. Si en la imagen miden lo mismo, la del fondo suele parecer mayor. Estas imágenes se llaman ilusión de Ponzo, por el psicólogo italiano Mario Ponzo.",
+        "do": "Cambie la figura del fondo hasta que las dos parezcan iguales y pida entonces la respuesta. Hágalo unas cuantas veces, después solo con las aristas y al final sin pasillo.",
+        "private": "Sus ajustes se quedan en esta página: no se guarda ni se envía nada. Es un juego para medir a ojo, no una prueba de la vista."
+      },
+      "view": {
+        "whole": "Dos figuras en un pasillo dibujado con baldosas, puertas y lámparas, una delante a la izquierda y otra al fondo a la derecha",
+        "edges": "Dos figuras en un pasillo del que solo están dibujadas las aristas",
+        "none": "Dos figuras sobre un fondo vacío, en los mismos lugares que en el pasillo",
+        "tries": "Todos los intentos en un eje de −20 % a +40 %, una fila por cada fondo",
+        "model": "Dos figuras de igual tamaño en el pasillo y entre ellas, en otro color, una tercera, dibujada del tamaño que tendría allí la de delante"
+      },
+      "run": {
+        "title": "Haga iguales las dos",
+        "hint": "La figura de delante está fija; la del fondo se cambia con el cursor. Cuenta el tamaño en la imagen, no en el pasillo. La figura de delante cambia de tamaño de un intento a otro.",
+        "ground": "Fondo",
+        "pick_whole": "Pasillo",
+        "pick_edges": "Solo aristas",
+        "pick_none": "Vacío",
+        "tell": "Ver la respuesta",
+        "next": "Siguiente intento",
+        "clear": "Borrar los intentos",
+        "tall": "Tamaño de la figura del fondo",
+        "tall_hint": "En unidades del dibujo. Empieza por turnos demasiado grande y demasiado pequeña.",
+        "caption_set": "La figura de delante no cambia; la del fondo sí se puede cambiar.",
+        "caption_told": "A trazos: lo que mide en la imagen la figura de delante.",
+        "caption_tries": "Cada punto es un intento: cuánto mayor parecía una figura del fondo de igual tamaño; menos significa menor. La banda clara es el intervalo del 95 % de la media. Lo que se sale está en el borde.",
+        "status": {
+          "set": "Cambie la figura del fondo hasta que las dos parezcan iguales en la imagen.",
+          "small": "Ha hecho la figura del fondo un {{set}} % menor que la de delante. Dibujada igual, parecía por tanto un {{larger}} % mayor.",
+          "tall": "Ha hecho la figura del fondo un {{set}} % mayor que la de delante. Dibujada igual, parecía por tanto un {{larger}} % menor.",
+          "exact": "Exacto: las dos miden lo mismo en la imagen.",
+          "again": "Un solo intento puede ser casualidad: haga otro.",
+          "directed": "Media de {{n}} intentos: {{mean}} % ± {{band}} %. El cero queda fuera: su error tiene una dirección.",
+          "chance": "Media de {{n}} intentos: {{mean}} % ± {{band}} %. El cero no queda fuera: aún puede ser casualidad.",
+          "full": "Diez intentos con este fondo bastan. Elija otro o borre los intentos."
+        }
+      },
+      "play": {
+        "title": "Cuánto mediría el gigante",
+        "hint": "Las dos figuras del mismo color miden siempre lo mismo en la imagen. Los cursores dicen a qué distancia está la segunda y cuánto de ello tiene en cuenta el ojo.",
+        "own": "Usar mi media",
+        "caption": "Delante a la izquierda y al fondo a la derecha: dos imágenes iguales. En el centro: el tamaño que tendría allí una figura de 0,90 m, como la de delante. Los números valen si el pasillo fuera real.",
+        "far": "Distancia de la figura del fondo",
+        "far_hint": "A qué distancia está según el dibujo. La de delante está a 3 m.",
+        "index": "Peso de la profundidad",
+        "index_hint": "Con 0 % solo cuenta la imagen; con 100 % el ojo toma el pasillo por real. El 14 % concuerda con una medición, véase abajo. Una media propia bajo cero se toma como 0 %.",
+        "height_tile": "En el pasillo mediría",
+        "seen_tile": "Cuántas veces mayor se ve",
+        "believed_tile": "Eso corresponde a una distancia de",
+        "match_tile": "Parece igual dibujada al",
+        "status": {
+          "beside": "Las dos están a la misma distancia: miden lo mismo y en este modelo también lo parece.",
+          "flat": "En el pasillo, la figura del fondo mediría {{height}} m. Si la profundidad no cuenta, las dos parecen iguales a pesar de ello.",
+          "real": "En el pasillo, la figura del fondo mediría {{height}} m. Si la profundidad cuenta del todo, también lo parece: un {{larger}} % mayor que la de delante.",
+          "between": "En el pasillo, la figura del fondo mediría {{height}} m. En este modelo parece solo un {{larger}} % mayor que la de delante."
+        }
+      },
+      "chart": {
+        "seen": "Lo que parece",
+        "real": "Lo que mediría",
+        "times": "Veces la figura de delante",
+        "far": "Distancia de la figura del fondo, m",
+        "caption": "Cuántas veces la figura de delante: la del fondo si el pasillo fuera real, y lo que parece según el modelo. El hueco entre ambas es la profundidad que el ojo no tiene en cuenta."
+      },
+      "model": {
+        "answer": "Lo que está más lejos da una imagen menor. Si dos imágenes son iguales y una figura está más atrás, esta debería ser mayor en la realidad. El ojo calcula así sin preguntar, y casi siempre acierta: por eso nadie encoge al alejarse de nosotros. Pero en el dibujo nadie está más atrás. El cálculo se hace de todos modos, y una parte queda en lo que vemos.",
+        "giant": "Lo que afirma el pasillo: con imágenes iguales, el tamaño real crece con la distancia. Tres veces más lejos significa tres veces más alto.",
+        "law": "Lo que hace el ojo con ello: la razón de las distancias, elevada a un peso entre 0 y 1. Con 0 solo cuenta la imagen; con 1, todo el pasillo.",
+        "numbers": "En este pasillo la figura del fondo mediría 2,70 m, un gigante junto a la de delante, de 0,90 m. No parece tan alta. En 2006 Scott Murray, Huseyin Boyaci y Daniel Kersten mostraron dos esferas en un pasillo dibujado: la del fondo parecía al menos un 17 % mayor. El peso está puesto en el 14 % para que nuestro pasillo dé lo mismo. Es como si la figura no estuviera a 9 m, sino solo a 3,50 m.",
+        "cues": "Si se le quita algo al pasillo, la ilusión se debilita. En 2019 Gizem Yildiz y sus colegas hicieron comparar a 16 personas unos anillos en un pasillo. Con aristas y texturas el del fondo parecía un 9,2 % mayor; solo con aristas, un 7,2 %; solo con texturas, un 4,9 %. Sin ambas quedaba un 1,3 %, que no se distingue con seguridad de cero.",
+        "limits": "Que un solo peso valga para toda distancia es una suposición nuestra; se comprobó al aire libre, no con imágenes. El 17 % es un límite inferior de otra imagen, cuya profundidad el artículo no da en metros. Que la figura de delante también pueda parecer algo menor, el modelo no lo sabe. Y las personas difieren: su propio peso puede ser mayor o menor.",
+        "debate": "No hay acuerdo completo. Una revisión de 2022 habla de dos bandos. Para uno, la profundidad de la imagen produce todas las ilusiones de este tipo. Para el otro, la forma más simple, dos barras entre dos líneas inclinadas, no tiene nada que ver con la profundidad; allí podría decidir la distancia a las líneas, que arriba se acercan más a la barra."
+      },
+      "symbols": {
+        "H": "altura de la figura del fondo si el pasillo fuera real",
+        "h": "altura de la figura de delante, 0,90 m",
+        "a": "distancia de la figura de delante, 3 m",
+        "b": "distancia de la figura del fondo",
+        "V": "cuántas veces la de delante parece medir la del fondo",
+        "i": "peso de la profundidad, entre 0 y 1",
+        "m": "tamaño ajustado de la figura del fondo, dividido por el de la de delante",
+        "D": "mitad del ancho del intervalo del 95 % en torno a la media",
+        "t": "valor de la tabla de la distribución t",
+        "s": "dispersión de los intentos",
+        "n": "número de intentos"
+      },
+      "computed": {
+        "reading": "Así lee la página su ajuste: quien tiene que reducir la figura del fondo hasta que parezca igual la veía antes mayor, en la proporción inversa. De ahí sale el peso de la profundidad.",
+        "band": "La precisión con que se conoce la media de varios intentos depende de cuánto se dispersan y de cuántos son.",
+        "drawing": "El pasillo está dibujado como lo vería un solo ojo quieto: el doble de lejos significa la mitad de grande. Suelo, puertas y lámparas siguen la misma regla; solo las figuras no.",
+        "yours": "La página calcula con sus propios intentos. La figura del fondo empieza por turnos demasiado grande y demasiado pequeña, porque uno tiende a quedarse cerca del comienzo."
+      },
+      "sweet": {
+        "turn": "Ponga la imagen boca abajo; lo más fácil es con un teléfono. En un experimento que recoge el artículo de 2019, la ilusión era fuerte cuando las líneas se juntaban arriba. Al revés, con el punto de fuga abajo, no quedaba nada. Un suelo que se aleja por encima de nosotros se ve pocas veces en la vida diaria.",
+        "brain": "Al gigante se le puede seguir hasta el cerebro. Murray y sus colegas midieron cuánta superficie ocupan las dos esferas en la primera corteza visual. Aunque en la retina eran iguales, la del fondo ocupaba más.",
+        "room": "Aquí ocurre al revés: la habitación calla que alguien está más lejos, y así una persona se vuelve un enano:",
+        "moon": "También la luna parece mayor sobre el horizonte que en lo alto del cielo, aunque su imagen no es mayor. Una de las explicaciones es la misma:",
+        "misjudge": "Dos barras entre raíles, la forma más simple de esta ilusión, y otras longitudes mal calculadas a ojo:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "corridor_V0": "lo mismo sin aristas ni texturas",
+        "corridor_V1": "parte de las aristas solas",
+        "corridor_V2": "parte de las texturas solas",
+        "corridor_V": "cuántas veces la de delante parece medir la del fondo",
+        "corridor_i": "peso de la profundidad, entre 0 y 1",
+        "corridor_b": "distancia de la figura del fondo",
+        "corridor_a": "distancia de la figura de delante, 3 m"
+      },
+      "cases": {
+        "corridor": {
+          "word": {
+            "title": "El pasillo tomado por real: tres veces más alto",
+            "setting": "Distancia 9 m, peso 100 %.",
+            "reads": "Con imágenes iguales, el tamaño visto va con la distancia vista, y esta es tres veces mayor.",
+            "why": "Comprueba un extremo del modelo con la regla de manual que une tamaño y distancia."
+          },
+          "index": {
+            "title": "Un 17 % mayor: peso 0,143",
+            "setting": "Distancia 9 m; el cursor está en el 14 % redondeado.",
+            "reads": "El peso con el que una figura tres veces más lejana parece 1,17 veces más alta.",
+            "why": "Comprueba cómo lee la página el peso a partir de un ajuste. El valor inicial de la página se eligió con él, así que la medición no confirma el modelo.",
+            "step": "De V = (b/a) elevado a i sale i como cociente de dos logaritmos, en cualquier base. Que el pasillo dibujado de la medición fuera tan profundo como el nuestro es una suposición: la fuente no lo dice."
+          },
+          "half": {
+            "title": "La mitad del peso: raíz de tres",
+            "setting": "Distancia 9 m, peso 50 %.",
+            "reads": "La figura del fondo parece 1,73 veces más alta.",
+            "why": "Comprueba el último punto de la curva y la forma de la ley entre sus dos extremos.",
+            "step": "La fuente da el tamaño real como el tamaño visto por (d/t) elevado a (1 − i). En dos imágenes iguales, los tamaños reales están en la razón de las distancias, 3; dividido por 3 elevado a (1 − i) queda 3 elevado a i, es decir, √3 con i = ½."
+          },
+          "bare": {
+            "title": "Sin pasillo: 101,3 % medido",
+            "setting": "Peso 0 %.",
+            "reads": "Lo que parecía medir el anillo sobre fondo vacío, en porcentaje del otro; el modelo da 100 %.",
+            "why": "Comprueba que sin profundidad no queda nada. La media de 16 personas solo se conoce con una precisión de alrededor del 1,6 %; el 100 % queda dentro."
+          },
+          "cues": {
+            "title": "Aristas y texturas juntas: 109,2 % medido",
+            "setting": "Distancia 9 m; el cursor está en el 10 % redondeado.",
+            "reads": "Cada una de las dos pistas por separado, respecto al fondo vacío, y luego las dos juntas: el modelo da 111,0 %.",
+            "why": "Comprueba si los pesos de dos pistas se pueden sumar. Sale por poco: la medición se conoce con una precisión de alrededor del 2,4 % y el modelo queda 1,8 por encima."
+          },
+          "earlier": {
+            "title": "Una medición más antigua: 130 %",
+            "setting": "Distancia 9 m; el cursor está en el 25 % redondeado.",
+            "reads": "Las aristas solas hacían un 10 %, las texturas solas un 20 %, las dos juntas un 30 %; el modelo da 132 %.",
+            "why": "La misma prueba con cifras de 1969, tal como las recoge el artículo de 2019. Allí las texturas hacían más que las aristas; en 2019 la diferencia entre ambas era demasiado pequeña para estar seguros."
+          }
+        }
+      }
+    }
+  }
+}

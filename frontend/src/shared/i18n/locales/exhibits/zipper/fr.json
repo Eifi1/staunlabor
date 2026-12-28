@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "zipper": {
+      "at": {
+        "zip": "Deux rubans de tissu portent chacun une rangée de dents. Chaque dent a un bouton d’un côté et un creux de l’autre. Fermée, chaque bouton est logé dans le creux de la dent suivante. Tirer en travers n’y fait rien, mais un doigt sur le curseur suffit pour l’ouvrir.",
+        "page": "Vous la voyez ici d’en haut, avec un curseur transparent. Faites-le courir. Courbez ensuite les rangées de moins en moins, jusqu’à ce qu’il se bloque."
+      },
+      "view_scene": "Deux rangées de dents vues d’en haut : à gauche elles s’emboîtent, dans le curseur transparent elles s’écartent en se courbant, à droite elles sont ouvertes",
+      "view_bars": "Trois barres à la même échelle : l’écart dans la rangée droite, ce qu’il faut à une dent avec son bouton, l’écart dans la courbe",
+      "view_chart": "Graphique : l’écart entre deux dents selon le rayon de la courbe ; plus la courbe est douce, plus l’écart est étroit",
+      "scene": {
+        "hooks": "Boutons dans leur creux : {{hooks}} sur {{all}}"
+      },
+      "bars": {
+        "straight": "Écart dans la rangée droite : {{mm}}",
+        "needed": "Il faut à une dent avec bouton : {{mm}}",
+        "opening": "Écart dans la courbe : {{mm}}"
+      },
+      "chart": {
+        "up": "Écart entre deux dents en mm",
+        "needed": "en tirets : ce qu’il faut à une dent",
+        "axis": "Rayon de la courbe en mm",
+        "caption": "Le point est le curseur à l’ouverture de la page. Dans la zone teintée, une dent passe ; plus à droite, le curseur se bloque."
+      },
+      "play": {
+        "title": "Faire courir le curseur",
+        "hint": "Le curseur va jusqu’au bout, puis revient la fois suivante. Adoucissez la courbe ou rehaussez le bouton et voyez quand il se bloque.",
+        "missing": "Dent manquante",
+        "missings": {
+          "none": "aucune",
+          "one": "une"
+        },
+        "kind": "Dents en",
+        "kinds": {
+          "brass": "laiton",
+          "coil": "spirale"
+        },
+        "size": "Taille",
+        "closed": "Longueur fermée",
+        "closed_hint": "Ce qui est fermé, depuis l’extrémité gauche. Quand le curseur se bloque, on ne peut pas non plus le déplacer ici.",
+        "bend": "Rayon de la courbe",
+        "bend_hint": "À quel point le curseur courbe les rubans. Un petit rayon donne une courbe serrée. Repère à 8 mm : le départ de la page, supposé.",
+        "knob": "Hauteur du bouton",
+        "knob_hint": "De combien une dent pénètre dans la suivante. Le creux est aussi profond. Repère à 0,5 mm : supposé.",
+        "reach": "Bouton devant le ruban",
+        "reach_hint": "À quelle distance du bord du ruban se trouve le bouton. Plus on est à l’extérieur de la courbe, plus les dents s’écartent.",
+        "angle": "Angle du curseur",
+        "angle_hint": "À quelle inclinaison les parois du curseur s’éloignent de la rangée fermée. Repère à 25° : supposé.",
+        "side": "Traction en travers sur chaque ruban",
+        "side_hint": "Avec quelle force un sac plein, par exemple, écarte les rubans au curseur : les deux flèches. Repère à 20 N : le poids de deux kilos.",
+        "caption": "En couleur, les dents emboîtées ; la prochaine au curseur a sa propre couleur. Les distances, les boutons et la courbe sont à l’échelle, la forme des dents est simplifiée. Le coin sombre au milieu est la langue du curseur.",
+        "bars_caption": "La ligne en tirets marque ce qu’il faut à une dent. Si la barre du bas l’atteint, la dent passe.",
+        "tiles": {
+          "widest": "Courbe la plus douce qui suffit : rayon",
+          "tilt": "Angle entre deux voisines",
+          "needed_tilt": "Angle nécessaire",
+          "whole": "Droits, 20 cm devraient s’allonger de",
+          "holds": "Doit tenir en travers au moins",
+          "runs": "Le curseur peut demander au plus",
+          "times": "Tenir contre glisser, fois",
+          "close": "Fermer contre la traction en travers",
+          "drift": "La traction en travers pousse le curseur à s’ouvrir avec"
+        },
+        "status": {
+          "stuck": "Le curseur se bloque. Dans cette courbe, l’écart est de {{opening}} mm ; il faut {{needed}} mm à une dent avec son bouton.",
+          "open": "Ouverte : aucun bouton n’est dans un creux. Au curseur, l’écart est de {{opening}} mm ; il faut {{needed}} mm à une dent.",
+          "closed": "Fermée : les {{all}} boutons sont dans leur creux. Dans la rangée droite, aucun ne peut sortir, dans le modèle.",
+          "way": "{{hooks}} boutons sur {{all}} sont retenus. Au curseur, l’écart est de {{opening}} mm et il faut {{needed}} mm à une dent : elles passent l’une après l’autre."
+        }
+      },
+      "model": {
+        "teeth": "Entre deux voisines d’une rangée se trouve toujours une dent de l’autre. Dans la rangée droite, elle n’a presque pas de jeu. Pour sortir, il lui faudrait la place d’un bouton des deux côtés, d’un côté pour le sien, de l’autre pour celui de la voisine :",
+        "locked": "Ici, le jeu est de 0,14 mm ; il faudrait deux fois 0,5 mm. La dent est bloquée, et toutes les autres aussi.",
+        "bend": "Le curseur courbe les deux rubans vers l’extérieur. Les dents se trouvent du côté extérieur de la courbe et s’écartent comme des doigts. Au ruban, leur distance ne change pas ; devant, au bouton, elle grandit :",
+        "opening": "Au départ de la page, l’écart passe de 1,34 à 2,29 mm. Au curseur, une dent n’a jamais qu’un bouton à franchir ; il lui faut pour cela 1,70 mm. Elle passe.",
+        "missing": "S’il manque une dent, 29 boutons sont retenus au lieu de 31. Les deux dents d’en face ne sont plus tenues que d’un côté. Dans le modèle, le curseur continue pourtant, car il n’a jamais besoin que d’une dent. Le modèle ne calcule pas de combien l’endroit est affaibli.",
+        "history": "Gideon Sundbäck obtint en 1917 le brevet sur des dents identiques à creux et bouton. Il en mit dix ou onze par pouce au lieu de quatre. Quand une fermeture éclair ne ferme plus, un curseur usé en est souvent la cause."
+      },
+      "computed": {
+        "closed_form": "Tout tient en formules explicites, sans que le temps intervienne. En égalant l’écart à ce qu’il faut à une dent, on obtient la courbe la plus douce qui suffit encore :",
+        "widest": "Ici, cela fait 21,2 mm. Deux voisines forment alors un angle de 6,9°. Cet angle ne dépend que du bouton, du jeu et de la distance du bouton au ruban.",
+        "slider": "Le curseur est aussi un coin. Si quelque chose écarte les rubans, ils appuient sur ses parois inclinées. Avec le frottement, fermer demande la force F ; lâché, la traction en travers le pousse à s’ouvrir avec F′ :",
+        "wedge": "Avec 20 N sur chaque ruban et 25°, il faut 29,4 N pour fermer, et 9,7 N poussent à l’ouverture. Si l’angle est inférieur à l’angle de frottement de 11,3°, le curseur reste en place et F′ ne vaut plus. C’est pourquoi beaucoup de curseurs ont un petit verrou qui s’engage entre les dents.",
+        "link_wedge": "Pourquoi un coin tient ou ressort, voyez :",
+        "assumed": "L’espacement des dents, dix par pouce, vient d’une source. Sont supposés leur épaisseur de 1,2 mm, le bouton, la courbe, l’angle et le coefficient de frottement 0,2. On compte un bouton à la fois, car au curseur une dent passe d’abord une voisine, puis l’autre. Si les deux boutons devaient être libres en même temps, le rayon ne pourrait être que de 8,9 mm.",
+        "left_out": "On néglige que les dents et le ruban cèdent. De vraies dents peuvent fléchir un peu et s’enclencher l’une par-dessus l’autre. Dans la fermeture à spirale, ce sont les spires d’un fil de plastique ; là aussi, des dents séparées sont dessinées. Les forces pour tenir et glisser ne sont pas calculées : elles viennent d’un tableau pour l’équipement des administrations américaines."
+      },
+      "sweet": {
+        "answer": "Elle tient parce que, dans la rangée droite, chaque dent est retenue par ses voisines. Pour les libérer toutes à la fois, 20 cm de fermeture devraient s’allonger de 68 mm dans le modèle, soit de 34 %.",
+        "trick": "L’astuce, c’est la courbe. Au curseur, une dent n’a jamais qu’un bouton à franchir, et 14 % y suffisent. La courbe les procure aux boutons sans étirer le ruban. Il suffit pour cela que deux voisines tournent de 6,9° l’une par rapport à l’autre.",
+        "forces": "Un tableau de 1998 pour les achats des administrations américaines montre combien la différence peut être grande. Une fermeture en laiton de taille 5 doit tenir en travers au moins 578 N, le poids de 59 kg. Son curseur peut demander au plus 11 N, soit 52 fois moins.",
+        "link_sewing": "On la coud avec une couture qui se ferme elle aussi boucle par boucle :"
+      },
+      "symbols": {
+        "s": "jeu d’une dent dans la rangée droite",
+        "P": "distance d’une dent à la suivante d’une même rangée",
+        "t": "épaisseur d’une dent sans son bouton",
+        "h": "hauteur du bouton",
+        "g": "écart entre deux voisines dans la courbe, aux boutons",
+        "w": "distance du bouton au bord du ruban",
+        "R": "rayon de la courbe",
+        "theta": "angle entre deux voisines",
+        "F": "force pour fermer",
+        "Fopen": "force qui pousse le curseur à s’ouvrir",
+        "S": "traction en travers sur chaque ruban",
+        "alpha": "angle des parois du curseur",
+        "mu": "coefficient de frottement, 0,2",
+        "phi": "angle de frottement"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zipper_P": "distance d’une dent à la suivante d’une même rangée",
+        "zipper_t": "épaisseur d’une dent sans son bouton",
+        "zipper_h": "hauteur du bouton",
+        "zipper_w": "distance du bouton au bord du ruban",
+        "zipper_R": "rayon de la courbe",
+        "zipper_theta": "angle entre deux voisines",
+        "zipper_F": "force pour fermer",
+        "zipper_Fopen": "force qui pousse le curseur à s’ouvrir",
+        "zipper_S": "traction en travers sur chaque ruban",
+        "zipper_alpha": "angle des parois du curseur",
+        "zipper_mu": "coefficient de frottement, 0,2",
+        "zipper_n": "dents par pouce",
+        "zipper_N": "force perpendiculaire à chaque paroi",
+        "zipper_Fq": "force en travers que la fermeture doit tenir au moins",
+        "zipper_Fz": "force que le curseur peut demander au plus"
+      },
+      "cases": {
+        "zipper": {
+          "pitch": {
+            "title": "Espacement des dents : 2,54 mm",
+            "setting": "Le départ de la page.",
+            "reads": "L’angle entre deux voisines multiplié par le rayon de la courbe.",
+            "why": "Vérifie que l’espacement des dents est conservé au ruban : dix par pouce."
+          },
+          "holds": {
+            "title": "Laiton, taille 5 : tient 578 N en travers",
+            "setting": "Le départ de la page.",
+            "reads": "Ce que la fermeture doit tenir en travers au moins.",
+            "why": "Vérifie que le tableau est bien lu et converti en newtons : 130 livres."
+          },
+          "runs": {
+            "title": "Spirale, taille 5 : curseur, 8,9 N au plus",
+            "setting": "Comme au départ, avec des dents en spirale.",
+            "reads": "Ce que le curseur peut demander au plus.",
+            "why": "Vérifie l’autre ligne du tableau avec l’autre sorte de dents : 2 livres."
+          },
+          "bend": {
+            "title": "La courbe la plus douce : 21,2 mm de rayon",
+            "setting": "Le départ de la page.",
+            "reads": "Le plus grand rayon auquel une dent passe encore.",
+            "why": "Vérifie la condition sur laquelle repose toute la page. Aucune source lue ne la donne en formule.",
+            "step": "Aux boutons, il faut la place de deux épaisseurs et d’un bouton : 2·1,2 + 0,5 = 2,9 mm. Au ruban, il y a 2,54 mm. La différence de 0,36 mm sur une distance de 3 mm donne l’angle 0,12. Le rayon est 2,54 mm / 0,12 = 21,2 mm."
+          },
+          "close": {
+            "title": "Fermer contre 20 N : 29,4 N",
+            "setting": "Le départ de la page.",
+            "reads": "La force pour fermer contre la traction en travers.",
+            "why": "Vérifie le curseur comme coin avec frottement sur les deux parois.",
+            "step": "En travers, il faut réunir 20 N : N·(cos 25° − 0,2·sin 25°) = 20 N, donc N = 24,3 N. En long, les deux parois donnent ensemble 2·24,3 N·(sin 25° + 0,2·cos 25°) = 29,4 N."
+          },
+          "drift": {
+            "title": "La traction en travers ouvre le curseur : 9,7 N",
+            "setting": "Le départ de la page.",
+            "reads": "La force avec laquelle la traction en travers ouvre le curseur.",
+            "why": "Vérifie que le frottement freine maintenant l’ouverture. Dès 1913, Sundbäck décrivait comment, en écartant les extrémités, on fait descendre le curseur.",
+            "step": "Le frottement change de sens : N·(cos 25° + 0,2·sin 25°) = 20 N, donc N = 20,2 N. En long, il reste 2·20,2 N·(sin 25° − 0,2·cos 25°) = 9,7 N."
+          }
+        }
+      }
+    }
+  }
+}

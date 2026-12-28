@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "steamlocomotive": {
+      "at": {
+        "steam": "Egy gőzmozdony hengere, felvágva. Balról friss gőz áramlik be, és jobbra tolja a dugattyút. A löket közepén a szelep bezár. A dugattyú mégis továbbmegy: a bezárt gőz kitágul, és még mindig tol, csak egyre gyengébben. Visszafelé jobbról tol a gőz.",
+        "diagram": "Alatta egy pont rögzíti, mekkora a gőz nyomása a bal oldalon a dugattyú útja mentén. A körüljárt terület egy fordulat munkája ezen az oldalon. Állítsa be, mikor zár a szelep, és hasonlítsa össze, mennyi gőzbe kerül egy kilowattóra."
+      },
+      "play": {
+        "title": "Zárja el a gőzt",
+        "hint": "Válassza ki, a löket mekkora része után zárjon a beömlőszelep.",
+        "cuts_label": "A szelep zár",
+        "cutoff": "Zárás ennyi után",
+        "cutoff_hint": "A dugattyú útjának százalékában. A szakemberek töltésnek nevezik.",
+        "pressure": "A friss gőz nyomása",
+        "pressure_hint": "Nullától mérve; a levegőé körülbelül 1 bar. A kazán nyomásmérője 1 barral kevesebbet mutat.",
+        "clearance": "Káros tér",
+        "clearance_hint": "A hely, amely a dugattyú mellett és a csatornákban marad, amikor a dugattyú a löket legvégén áll, a lökettérfogat százalékában. Ezt is minden alkalommal meg kell tölteni gőzzel.",
+        "back": "Ellennyomás",
+        "back_hint": "Ekkora nyomással hat a fáradt gőz a dugattyú másik oldalára. A szabadba kicsivel 1 bar fölött van, kondenzátorba sokkal kisebb.",
+        "crank": "Forgattyú",
+        "crank_hint": "Forgassa kézzel; a gép ehhez megáll.",
+        "rate": "Gőz kilowattóránként",
+        "stroke": "Gőz löketenként",
+        "mean": "Átlagos nyomáskülönbség a dugattyún",
+        "force": "Átlagos erő a dugattyún",
+        "end": "Nyomás a löket végén",
+        "share": "Munka a zárás után",
+        "caption": "A henger és a diagram egyforma széles: a pont mindig a dugattyú bal oldala alatt áll. Minél erősebb a szín, annál nagyobb a nyomás. A kerék kicsi, és csak mellé van rajzolva; a gép itt nagyon lelassítva jár.",
+        "cuts": {
+          "whole": "Soha",
+          "start": "85 % után",
+          "run": "30 % után",
+          "early": "10 % után"
+        },
+        "status": {
+          "whole": "A szelep az egész löket alatt nyitva marad, és a gőz {{end}} bar nyomással távozik, olyan erősen, ahogyan bejött. Egy kilowattóra {{steam}} kg gőzbe kerül.",
+          "early": "Zárás a löket {{cutoff}} %-a után. Ezután a bezárt gőz még a munka {{share}} %-át adja. Egy kilowattóra {{steam}} kg gőzbe kerül, nyitott szeleppel {{full}} kg volna.",
+          "over": "Zárás a löket {{cutoff}} %-a után. A gőz túlságosan kitágul: a végén {{end}} bar a nyomása, kevesebb, mint a másik oldalon lévő {{back}} bar, és fékez. Egy kilowattóra {{steam}} kg gőzbe kerül, nyitott szeleppel {{full}} kg volna."
+        }
+      },
+      "scene": {
+        "in": "Bal oldal: beömlés nyitva",
+        "shut": "Bal oldal: elzárva, a gőz tágul",
+        "out": "Bal oldal: kiömlés nyitva",
+        "pressure": "Nyomás a dugattyútól balra, bar",
+        "way": "A dugattyú útja, %",
+        "wheel": "Kerék"
+      },
+      "legend": {
+        "open": "munka nyitott szeleppel",
+        "after": "munka a zárás után",
+        "loss": "a végén fékez"
+      },
+      "chart": {
+        "up": "kg gőz kilowattóránként",
+        "along": "Zárás a löket ennyi %-a után",
+        "measured": "Illinois-ban mérve",
+        "model": "modell"
+      },
+      "view_cylinder": "Gőzhenger dugattyúval, alatta a nyomás a dugattyú útja mentén",
+      "view_chart": "Gőz kilowattóránként aszerint, mikor zár a szelep: a modell és hét mérés",
+      "model": {
+        "intro": "Amíg a szelep nyitva van, a gőz a kazán teljes nyomásával tol. Azután meghatározott mennyiség van bezárva, és a nyomása annál kisebb, minél több helyet kap: kétszer akkora térben körülbelül a felére esik. A dugattyú másik oldalán a kiömlés nyitva áll.",
+        "expands": "Zárás után a nyomás ugyanolyan arányban csökken, ahogyan a tér nő. A henger végén lévő káros tér is a térhez számít.",
+        "mean": "Az egész löket átlagos nyomása: először a teljes nyomás, aztán a logaritmusos rész a táguló gőzre, levonva az ellennyomást. Ez egy akkora téglalap magassága, amekkora a diagram területe.",
+        "rate": "Egy kilowattóra gőze: amennyit egy löket elhasznál, osztva azzal, amennyit teljesít. 36 bar szorozva egy köbméterrel pontosan egy kilowattóra.",
+        "valve": "A rajzon négy csappantyú van, mindkét végén kettő. Sok mozdonyban mindezt egyetlen tolattyú végzi, amelyet rudazat mozgat ide-oda a kerékről. Ezt a rudazatot állítja a mozdonyvezető: megszabja a menetirányt és azt a pillanatot, amikor a gőzt elzárják.",
+        "history": "James Watt 1769-ben egy levélben írta le a gondolatot, és 1782-ben kapott rá szabadalmat. A diagram munkatársára, John Southernre megy vissza: 1796-ban a nyomással egy ceruzát, a dugattyúval egy deszkát mozgatott."
+      },
+      "computed": {
+        "intro": "Minden zárt képletekben áll, időlépések nélkül. A henger akkora, mint az Illinois-ban mért mozdonyé: 55,9 cm átmérőjű, 76,2 cm lökettel. Káros tere körülbelül 11 % volt, a kazán nyomása 14,8 bar.",
+        "steam": "A friss gőz a lökettérfogat minden köbméterére: ami záráskor a hengerben van, levonva a maradékot, amely még a káros térben állt.",
+        "density": "Az éppen már nem nedves gőz sűrűsége. A képletet egy gőztáblázathoz illesztettük; az oldal tartományában legfeljebb körülbelül egy százalékkal tér el tőle.",
+        "left_out": "Kimarad: a henger falán vízzé váló gőz, a nyomásveszteség a csövekben és csatornákban, a lassan nyíló és záró szelepek, a maradék gőz összenyomása visszafelé, a szivárgás és a súrlódás. A munkát végző gőz le is hűl, és kicsit többet veszít a nyomásából, mint itt. A hajtórudat olyan hosszúnak vesszük, hogy a dugattyú mindkét irányban egyformán mozogjon."
+      },
+      "sweet": {
+        "answer": "Korán elzárja a gőzt, és hagyja kitágulni. Ha a szelep az egész löket alatt nyitva maradna, a gőz teljes nyomással távozna a kéményen. Ebben a modellben ekkor egy kilowattóra 21,8 kg gőzbe kerül; a löket 30 %-a után elzárva 11,6 kg-ba, 47 %-kal kevesebbe. Kevesebb gőzhöz pedig kevesebb szénnek kell elégnie.",
+        "price": "Az ára az erő. A dugattyú nyitott szeleppel átlagosan 334 kN erővel tol, 30 % után elzárva 228, 10 % után már csak 134 kN erővel. Ezért a mozdony késői zárással indul, jellemzően a löket 85 %-a után, és korábban zár, amikor a vonat már gördül.",
+        "real": "A modellben ilyen gőznyomáson minden korábbi zárás megéri, egészen 10 %-ig. A valóságban nem. Az Illinois-i Egyetemen egy tehervonati mozdony görgőkön futott; a jelentés 1915-ben jelent meg. 32 km/h-nál akkor kellett neki a legkevesebb, amikor a gőzt a löket 24–42 %-a után zárták el: 16,5–16,6 kg kilowattóránként. 17 % után ismét 18,6–18,8 kg volt.",
+        "caption": "Vonal és kör: a modell az Ön fenti beállításával. Négyzetek: hét kísérlet az illinois-i mozdonnyal; ezek a helyükön maradnak, bármit állít is be.",
+        "walls": "A mozdonynak 1,2–1,8-szer annyi gőz kellett, mint a modellnek, és korai zárásnál a legnagyobb az eltérés. Az egyik fő ok: a kiáramló gőz lehűti a hengert, és a hűvösebb falakon a friss gőz egy része azonnal vízzé válik. Minél kevesebb gőzt engednek be, annál többet számít ez. Ezért is dolgoztatták a gőzt két vagy három hengerben egymás után: így mindegyikben kevésbé ingadozik a hőmérséklet.",
+        "coal": "A szenet is megmérték. 32 km/h-nál a mozdonynak 27 %-kal kevesebb szén kellett ugyanahhoz a munkához, amikor a gőzt a löket 57 %-a helyett 24 %-a után zárták el. Ez két egyedi kísérlet, és csak kis része ered a hengertől: az 7 % gőzt takarított meg. A többi a kazántól jött, amely nyugodtabb tűznél minden kilogramm szénből több gőzt fejlesztett.",
+        "links": "Hogyan tartja egy gőzgép a fordulatszámát, és mit kezdenek más motorok a hővel:"
+      },
+      "symbols": {
+        "p": "a nyomás a dugattyú mögött",
+        "p1": "a friss gőz nyomása",
+        "p0": "az ellennyomás a dugattyú másik oldalán",
+        "c": "a löket azon része, amely után a szelep zár",
+        "x": "a löket azon része, amelyet a dugattyú megtett, 0-tól 1-ig",
+        "eps": "a káros tér a lökettérfogat részeként",
+        "pm": "az átlagos nyomáskülönbség a dugattyún",
+        "D": "az egy kilowattórához kellő gőz",
+        "m": "egy löket friss gőze a lökettérfogat egy köbméterére",
+        "rho": "a friss gőz sűrűsége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "steamlocomotive": {
+          "quarter": {
+            "title": "Negyed löket után elzárva: 2,4-szeres munka",
+            "setting": "Zárás 25 % után, káros tér és ellennyomás nélkül.",
+            "reads": "A gőz kilogrammonkénti munkája a nyitott szelephez képest.",
+            "why": "Thurston 1878-as, gőzgépről szóló könyvével hasonlít össze. Ő kerekít, az oldal 2,39-et ad."
+          },
+          "share": {
+            "title": "A zárás után: az előtte végzett munka 1,4-szerese",
+            "setting": "Zárás 25 % után, káros tér és ellennyomás nélkül.",
+            "reads": "A zárás utáni munka osztva az előtte végzettel.",
+            "why": "Azt vizsgálja, hogyan oszlik meg a terület. Thurston „egy és kétötödöt” ír, az oldal 1,39-et ad."
+          },
+          "simple": {
+            "title": "Kiömlés a szabadba: átlagosan 3,96 bar",
+            "setting": "7,24 bar, zárás a löket harmada után, 3 % káros tér, 1,17 bar ellennyomás.",
+            "reads": "Az átlagos nyomáskülönbség a dugattyún.",
+            "why": "Egy 1911-es tankönyv kiszámolt példájával hasonlít össze. Az egy táblázat kerekített tényezőjét veszi, az oldal 3,98 bart ad."
+          },
+          "condensing": {
+            "title": "Kondenzátorral: átlagosan 5,14 bar",
+            "setting": "10,69 bar, zárás a löket hatoda után, 5 % káros tér, 0,21 bar ellennyomás.",
+            "reads": "Az átlagos nyomáskülönbség a dugattyún.",
+            "why": "Ugyanannak a könyvnek a második példája, nagy tágulással. A 0,5-es tényezője durvábban kerekített, az oldal 5,23 bart ad."
+          },
+          "density": {
+            "title": "Egy köbméter gőz 15,5 baron: 7,87 kg",
+            "setting": "Teljes löket 15,54 baron, káros tér és ellennyomás nélkül.",
+            "reads": "Egy löket gőze osztva a lökettérfogattal.",
+            "why": "A sűrűséget egy gőztáblázattal veti össze. Az oldal 7,82 kg-ot ad köbméterenként, 0,6 %-kal kevesebbet."
+          },
+          "mean": {
+            "title": "Szeletről szeletre: átlagosan 9,28 bar",
+            "setting": "14,8 bar, zárás 30 % után, 11 % káros tér, 1,2 bar ellennyomás.",
+            "reads": "Az átlagos nyomáskülönbség a dugattyún.",
+            "why": "A logaritmust ellenőrzi, a használata nélkül.",
+            "step": "A löketet 20 000 egyenlő szeletre osztjuk. Mindegyikben 14,8 bar van, vagy a zárás után 14,8 bar szorozva 0,41-dal és osztva az út plusz 0,11-dal. Az átlaguk, levonva 1,2 bart, 9,28 bar."
+          }
+        }
+      },
+      "symbols": {
+        "steamlocomotive_c": "a löket azon része, amely után a szelep zár",
+        "steamlocomotive_p1": "a friss gőz nyomása",
+        "steamlocomotive_p0": "az ellennyomás a dugattyú másik oldalán",
+        "steamlocomotive_eps": "a káros tér a lökettérfogat részeként",
+        "steamlocomotive_pm": "az átlagos nyomáskülönbség a dugattyún",
+        "steamlocomotive_rho": "a friss gőz sűrűsége",
+        "steamlocomotive_p": "a nyomás a dugattyú mögött",
+        "steamlocomotive_x": "a löket azon része, amelyet a dugattyú megtett, 0-tól 1-ig",
+        "steamlocomotive_g": "hányszor annyi munkát végez a gőz minden kilogrammja",
+        "steamlocomotive_Wa": "a munka a zárás után",
+        "steamlocomotive_Wo": "a munka nyitott szeleppel"
+      }
+    }
+  }
+}

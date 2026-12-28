@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "poissonrain": {
+      "view_year": "Un anno in 52 caselle, una per settimana, ogni incidente un punto",
+      "view_tally": "Quante settimane hanno avuto nessuno, uno, due o più incidenti, accanto alla media del caso",
+      "view_fields": "Due campi con altrettanti punti: a sinistra sparsi a caso, a destra uno in ogni casella",
+      "view_london": "Quanti quadrati di Londra hanno avuto nel 1944 nessuno, uno, due o più impatti, accanto alla media del caso",
+      "at": {
+        "year": "Ogni casella è una settimana, ogni punto un incidente. Quest’anno sono 52, quindi in media uno alla settimana. Nessuno ha a che fare con un altro: la settimana di ciascuno è sorteggiata per conto suo.",
+        "compare": "Eppure in certe settimane se ne affollano tre o quattro e altre restano vuote. C’è sotto qualcosa? Confronti con un anno in cui gli incidenti sono distribuiti in modo uniforme e sorteggi nuovi anni."
+      },
+      "year": {
+        "caption": "Si legge riga per riga; a sinistra ci sono i numeri delle settimane. Le settimane con tre incidenti o più sono evidenziate."
+      },
+      "tally": {
+        "axis": "incidenti in una settimana",
+        "seen": "settimane di quest’anno",
+        "expected": "media del caso",
+        "caption": "Il numero sopra ogni barra è contato. Finché l’anno scorre, barre e media riguardano solo le settimane passate."
+      },
+      "fields": {
+        "chance": "caso",
+        "spread": "distribuiti in modo uniforme",
+        "caption": "Entrambi i campi hanno 225 punti e 225 caselle. A sinistra ogni punto sta dove capita e 87 caselle restano vuote. A destra ogni casella ne ha esattamente uno."
+      },
+      "london": {
+        "axis": "impatti in un quadrato",
+        "seen": "quadrati contati",
+        "caption": "576 quadrati nel sud di Londra con 537 impatti, contati da R. D. Clarke."
+      },
+      "play": {
+        "title": "Un anno di caso",
+        "hint": "Lasci passare l’anno settimana per settimana, oppure ne sorteggi uno nuovo. Ne esce mai uno senza settimane affollate?",
+        "again": "Nuovo anno",
+        "way": "Come cadono gli incidenti",
+        "way_chance": "A caso",
+        "way_spread": "Uniforme",
+        "accidents": "Incidenti nell’anno",
+        "accidents_hint": "Con 52 ce n’è in media uno alla settimana.",
+        "empty_tile": "Settimane senza incidenti",
+        "busiest_tile": "Incidenti nella settimana più affollata",
+        "triples_tile": "Settimane con tre o più",
+        "expected_tile": "Settimane con tre o più, media del caso",
+        "status": {
+          "year": "Settimane passate: {{week}}. Incidenti: {{accidents}}, settimane senza: {{empty}}, nella più affollata: {{busiest}}.",
+          "spread": "Qui ogni incidente ha un tratto dell’anno tutto suo, perciò le settimane differiscono poco. Il caso non è così ordinato.",
+          "always": "Con tanti incidenti, qualche settimana deve essere affollata almeno così.",
+          "nearly": "Il caso porta una settimana affollata almeno così in oltre il 99,9 % di questi anni.",
+          "hardly": "Il caso porta una settimana affollata almeno così in meno dello 0,1 % di questi anni.",
+          "share": "Anni in cui il caso porta una settimana affollata almeno così: {{share}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Perché il caso non distribuisce in modo uniforme. Se ogni incidente è sorteggiato per conto suo, certe settimane sono colpite più volte e altre mai. Con 52 incidenti all’anno restano vuote in media circa 19 settimane, e circa 4 ne hanno tre o più. Non serve nessuna causa.",
+        "threes": "Il tre non ha nulla di speciale. In media quasi 10 settimane hanno due incidenti, poco più di 3 ne hanno tre e una ne ha quattro o più. Ma in questo modello qualche settimana con almeno tre compare nel 99,7 % di questi anni. Chi vede solo quella settimana cerca facilmente un motivo. Si tende a sottovalutare quanto il caso sia irregolare; si chiama illusione dei raggruppamenti.",
+        "even": "Strano sarebbe il contrario. Che il caso distribuisca 52 incidenti in modo che a ogni settimana ne tocchi esattamente uno accade in questo modello una volta ogni 2 · 10²¹ anni circa.",
+        "london": "La domanda un tempo fu terribilmente seria. Nel 1944 su Londra cadevano bombe volanti, e spesso si diceva che cadessero a gruppi. L’attuario R. D. Clarke divise 144 km² nel sud della città in 576 quadrati uguali e contò gli impatti. Il risultato si accorda molto bene con il caso: da solo si scosta almeno altrettanto dalla sua media nell’88 % dei casi.",
+        "limits": "Ma questo vale solo per quella zona, dove le bombe cadevano con densità più o meno uguale. Su tutta Londra era diverso: il sud fu colpito più spesso. Un raggruppamento da solo non dimostra quindi una causa, e neppure la esclude. Diventa sospetto se è più forte di quello che fa il caso o se ricompare sempre nello stesso posto."
+      },
+      "model": {
+        "intro": "In questo modello ogni settimana è ugualmente probabile per ogni incidente, e nessuno ne influenza un altro. Quanti incidenti toccano allora a una settimana lo descrive una legge che porta il nome di Siméon Denis Poisson.",
+        "law": "È la probabilità che una settimana abbia esattamente k incidenti. Conta solo la media. Poiché qui il totale dell’anno è fissato, la legge non vale in modo del tutto esatto: con 52 incidenti restano vuote in media 18,9 settimane invece di 19,1.",
+        "one_a_week": "Con un incidente alla settimana in media, nessuno ed esattamente uno sono ugualmente probabili, 36,8 % ciascuno. Due hanno il 18,4 %, tre o più l’8,0 %. Per una data settimana è poco. Ma un anno ha 52 settimane, e in qualcuna succede quasi sempre.",
+        "causes": "Gli incidenti veri hanno cause: il ghiaccio, il traffico delle vacanze, le sere buie, e a volte uno provoca il successivo. Allora le settimane differiscono più che qui. La pagina mostra solo quanti raggruppamenti nascono senza alcun motivo del genere.",
+        "geiger_link": "La stessa legge da ascoltare, con clic al posto degli incidenti:",
+        "runs_link": "Anche nel lancio della moneta le serie lunghe sembrano sospette:",
+        "birthday_link": "Due nello stesso giorno, già in un piccolo gruppo:"
+      },
+      "computed": {
+        "intro": "Per ogni incidente la pagina estrae un numero a caso e ne ricava la settimana. Con «Uniforme» l’anno è diviso in tanti tratti uguali quanti sono gli incidenti. A ciascuno ne tocca uno e, al suo interno, un momento a caso. Quanto spesso qualche settimana sia affollata almeno così non è provato, ma contato:",
+        "year": "È la probabilità di un anno in cui nessuna settimana ha più di m incidenti. Si contano tutti i modi di distribuire n incidenti su 52 settimane e, tra questi, quelli senza una settimana più affollata. Ciò che manca a 1 è la probabilità indicata nella riga accanto al disegno.",
+        "misfit": "Ecco quanto i conteggi di Clarke distano dalla media del caso, sommando le sei classi: 1,17. Secondo il test del chi quadrato, il caso da solo dà almeno altrettanto nell’88 % dei casi.",
+        "draws": "La prima estrazione porta il numero 1946, dall’anno del lavoro di Clarke. Non è stata scelta apposta. Le sue 4 settimane con tre incidenti o più sono vicine alla media.",
+        "left_out": "È tralasciato tutto ciò che rende certe settimane più pericolose di altre, e che un incidente possa provocarne altri. I numeri di Clarke vengono da un articolo di Liam e Luke Shaw, che nel 2019 hanno ripetuto il suo conteggio sulle vecchie mappe dei danni."
+      },
+      "symbols": {
+        "P": "probabilità che una settimana abbia esattamente k incidenti",
+        "k": "incidenti in una settimana",
+        "factorial": "fattoriale di k: 1 · 2 · … · k",
+        "lambda": "incidenti alla settimana in media",
+        "n": "incidenti nell’anno",
+        "e": "numero di Eulero, 2,718",
+        "Q": "probabilità che nessuna settimana abbia più di m incidenti",
+        "m": "numero massimo ammesso in una settimana",
+        "coefficient": "il numero che sta davanti a xⁿ nel prodotto",
+        "T": "somma per una sola settimana",
+        "x": "simbolo ausiliario il cui esponente conta gli incidenti",
+        "j": "incidenti in quella settimana",
+        "X": "distanza tra conteggio e media",
+        "O": "quadrati contati con k impatti",
+        "E": "quadrati attesi secondo la legge",
+        "hits": "impatti in un quadrato"
+      }
+    },
+    "checks": {
+      "cases": {
+        "poissonrain": {
+          "squares": {
+            "title": "Londra: 226,74 quadrati senza impatti attesi",
+            "setting": "Nulla da impostare: i numeri appartengono al grafico dei quadrati nella parte «Il trucco».",
+            "reads": "La legge per k = 0, per 576 quadrati.",
+            "why": "Verifica la legge sulla tabella stampata. Ne furono contati 229."
+          },
+          "fit": {
+            "title": "Londra: nell’88 % dei casi il caso si scosta almeno altrettanto",
+            "setting": "Nulla da impostare: i numeri appartengono al grafico dei quadrati nella parte «Il trucco».",
+            "reads": "Il test del chi quadrato con sei classi.",
+            "why": "Verifica quanto il conteggio di Clarke si accordi con il caso. La fonte dà 0,88."
+          },
+          "calls": {
+            "title": "Tre in media: da 1 a 4 nel 77 % dei casi",
+            "setting": "156 incidenti all’anno, in media tre alla settimana.",
+            "reads": "Le probabilità di 1, 2, 3 e 4 sommate.",
+            "why": "Verifica la legge con un’altra media. La fonte calcola con tre chiamate al minuto."
+          },
+          "triples": {
+            "title": "Circa 4 settimane affollate all’anno",
+            "setting": "52 incidenti all’anno, a caso.",
+            "reads": "52 volte la probabilità di tre o più.",
+            "why": "Verifica quante settimane con almeno tre incidenti ci si può aspettare.",
+            "step": "La fonte dà la probabilità di esattamente k. Si tolgono da 1 quelle di 0, 1 e 2 e si moltiplica il resto per 52 settimane. A mano: 52 · (1 − 2,5/2,718) = 4,18."
+          },
+          "even": {
+            "title": "Esattamente uno ogni settimana: quasi mai",
+            "setting": "52 incidenti, distribuiti in modo uniforme.",
+            "reads": "Tutti gli ordini di 52 incidenti, divisi per tutti i modi di distribuirli su 52 settimane.",
+            "why": "Verifica quanto è raro che il caso sia ordinato come l’anno uniforme.",
+            "step": "La fonte chiede compleanni tutti diversi. Con 52 settimane al posto di 365 giorni e 52 incidenti al posto di 23 persone diventa 52/52 · 51/52 · … · 1/52."
+          },
+          "pair": {
+            "title": "Con 12 incidenti, di solito due condividono una settimana",
+            "setting": "12 incidenti all’anno, a caso.",
+            "reads": "1 meno la probabilità che cadano tutti in settimane diverse.",
+            "why": "Verifica il conteggio dietro la riga accanto al disegno. In circa il 75 % di questi anni due condividono una settimana.",
+            "step": "Al secondo incidente restano 51 settimane libere, al terzo 50, al dodicesimo 41. La fonte calcola così con i compleanni."
+          }
+        }
+      },
+      "symbols": {
+        "poissonrain_E0": "quadrati senza impatti attesi",
+        "poissonrain_lambda": "media per casella",
+        "poissonrain_p": "probabilità che il caso si scosti almeno altrettanto",
+        "poissonrain_X": "distanza tra conteggio e attesa",
+        "poissonrain_O": "quadrati contati",
+        "poissonrain_E": "quadrati attesi",
+        "poissonrain_k": "eventi in una casella",
+        "poissonrain_P": "probabilità di 1 a 4 eventi",
+        "poissonrain_W": "settimane attese con tre incidenti o più",
+        "poissonrain_Q": "probabilità di esattamente un incidente ogni settimana",
+        "poissonrain_factorial": "1 · 2 · … · 52",
+        "poissonrain_pair": "probabilità che due incidenti condividano una settimana"
+      }
+    }
+  }
+}

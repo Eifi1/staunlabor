@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "revolvingdoor": {
+      "at": {
+        "doors": "Deux portes mènent dans la même maison chauffée : à gauche une porte battante, vue de côté, à droite une porte tournante, vue d’en haut. Une personne entre par chacune.",
+        "page": "Les barres du dessous comptent l’air froid qui entre pendant ce temps. Autant d’air chaud quitte la maison, et l’air froid doit être chauffé. Déplacez les curseurs : c’est surtout la fenêtre ouverte en haut de l’escalier qui change beaucoup."
+      },
+      "view_doors": "À gauche, une maison en coupe avec une porte battante et l’air qui passe par son ouverture ; à droite, une porte tournante vue d’en haut avec quatre compartiments ; sous chacune, une barre pour l’air froid entré",
+      "view_chart": "Graphique : puissance de chauffage pour l’air des deux portes ; plus il fait froid dehors, plus elle est grande",
+      "view_measured": "Graphique : air passant par une porte tournante selon l’écart de température ; le calcul en trait, les mesures en points",
+      "play": {
+        "title": "Deux portes, une personne",
+        "hint": "Comparez les deux barres. Fermez ensuite la fenêtre de l’escalier (0 m), et laissez la porte battante ouverte plus longtemps.",
+        "shaft_m": "Fenêtre ouverte dans l’escalier, hauteur",
+        "shaft_hint": "0 m : tout est étanche en haut. Sinon, une ouverture de 0,5 m² y est ouverte, à partir de 3 m de hauteur.",
+        "outside_c": "Température extérieure",
+        "people_min": "Personnes par minute",
+        "hold_s": "Porte battante grande ouverte",
+        "hold_hint": "Pour chaque personne. S’y ajoutent 3,7 s pour l’ouverture et 3,7 s pour la fermeture.",
+        "rpm": "Vitesse de la porte tournante",
+        "rpm_hint": "Tours par minute. Chaque personne prend un demi-tour.",
+        "caption": "Flèches bleues : l’air froid entre ; orange : l’air chaud sort ; plus elles sont longues, plus il va vite. Au-dessus de la ligne pointillée l’air sort, au-dessous il entre. À droite, la couleur de chaque compartiment montre combien son air est chaud ; le point est la personne. Les chiffres : l’air froid entré jusqu’ici.",
+        "chart_caption": "Puissance de chauffage en kW pour porter à 20 °C l’air entré, avec les personnes, les portes et la fenêtre réglées ci-dessus.",
+        "status": {
+          "saves": "Personnes par minute : {{people}}. L’air passant par la porte battante coûte {{swing}} kW de chauffage, par la porte tournante {{revolving}} kW. La porte tournante économise {{difference}} kW.",
+          "alike": "Personnes par minute : {{people}}. L’air passant par la porte battante coûte {{swing}} kW de chauffage, par la porte tournante {{revolving}} kW. Ici, les deux se valent à peu près.",
+          "costs": "Personnes par minute : {{people}}. L’air passant par la porte battante coûte {{swing}} kW de chauffage, par la porte tournante {{revolving}} kW. Ici, la porte tournante demande {{difference}} kW de plus.",
+          "queue": "Tout le monde ne passe pas : {{people}} personnes par minute veulent entrer, mais à cette vitesse la porte tournante en prend au plus {{capacity}}, une par compartiment. Les autres attendent."
+        },
+        "tiles": {
+          "swing_m3": "Air froid pour une personne, porte battante",
+          "revolving_m3": "Air froid pour une personne seule, porte tournante",
+          "swing_kw": "Chauffage, porte battante",
+          "revolving_kw": "Chauffage, porte tournante",
+          "swing_min": "Toutes les personnes, porte battante",
+          "revolving_min": "Toutes les personnes, porte tournante",
+          "open": "Air froid par la porte battante grande ouverte",
+          "neutral": "Là où le sens change : hauteur au-dessus du sol",
+          "share": "Part de l’air des compartiments que la porte tournante transporte",
+          "capacity": "Le maximum que prend la porte tournante"
+        }
+      },
+      "scene": {
+        "swing": "Porte battante",
+        "revolving": "Porte tournante",
+        "outside": "dehors",
+        "inside": "dedans"
+      },
+      "chart": {
+        "swing": "par la porte battante",
+        "revolving": "par la porte tournante",
+        "axis_x": "température extérieure en °C"
+      },
+      "measured": {
+        "model": "calculé, notre modèle",
+        "points": "mesuré, Schutrum 1961",
+        "axis_x": "écart de température en degrés",
+        "caption": "Air, en litres par seconde, qu’une porte tournante de 2,1 m de diamètre transporte à 5 tours par minute. Les points ont été lus sur un graphique."
+      },
+      "model": {
+        "intro": "L’air chaud est plus léger que l’air froid. Quand une porte est ouverte, l’air froid, lourd, entre par le bas et l’air chaud sort par le haut. Dans une maison étanche, il doit en sortir autant qu’il en entre ; le sens change alors à mi-hauteur de la porte.",
+        "open": "Voilà combien d’air froid passe par une porte ouverte. Avec 0 °C dehors et 20 °C dedans, c’est 0,42 m³ par seconde, soit 25 m³ en une minute : une pièce de 10 m², haute de 2,5 m.",
+        "stairwell": "Si une fenêtre est ouverte aussi en haut de l’escalier, la maison devient une cheminée : l’air chaud s’échappe en haut, et par la porte n’entre presque plus que de l’air froid. Avec la fenêtre à 20 m de hauteur, il entre par toute la porte, 1,48 m³ par seconde, trois fois et demie ce qui entre dans la maison étanche.",
+        "drum": "La porte tournante ne relie jamais directement le dedans et le dehors : il y a toujours un battant entre les deux, et la cheminée ne tire pas. Mais chacun de ses quatre compartiments transporte de l’air, comme un seau transporte de l’eau. Dehors, l’air chaud sort du compartiment et l’air froid y entre ; dedans, c’est l’inverse.",
+        "half_turn": "Voilà combien d’air froid entre avec un demi-tour, celui d’une seule personne. La porte entière contient 6,9 m³. À 5 tours par minute et 0 °C, elle transporte dans le modèle 59 % de son air, soit 2,0 m³ par demi-tour.",
+        "speed": "Si elle tourne lentement, les compartiments ont le temps de se remplir : à 2 tours par minute, il entre 3,2 m³ par personne. À 10, il n’y a plus que 1,1 m³, parce que l’air suit à peine.",
+        "link_draft": "Pourquoi une maison haute tire, c’est ce que montre"
+      },
+      "computed": {
+        "level": "À chaque hauteur, la différence de poids pousse l’air avec une force différente. À une certaine hauteur au-dessus du sol, le niveau neutre, il est immobile. Au-dessous il entre, au-dessus il sort.",
+        "speed": "Voilà la vitesse de l’air à la hauteur y. On cherche le niveau neutre jusqu’à ce qu’il sorte par la porte et la fenêtre ensemble autant d’air qu’il en entre. Avec la fenêtre à 20 m, il se trouve à 2,4 m du sol, donc au-dessus de la porte.",
+        "passage": "Le battant s’ouvre en 3,7 s, reste ouvert et se referme en 3,7 s. À chaque instant, on calcule l’air qui passe par l’ouverture et on additionne. S’il vient beaucoup de monde, la porte reste ouverte ; il n’entre jamais plus que par une porte ouverte.",
+        "bay": "Cette part de l’air du compartiment est renouvelée de chaque côté. Au début, l’air passe comme par une porte ouverte de la taille de l’embouchure du compartiment, puis de plus en plus lentement à mesure qu’il est renouvelé. Cette approche est la nôtre.",
+        "heat": "La puissance de chauffage pour porter à 20 °C l’air qui entre. Avec 0 °C, 5 personnes par minute et la fenêtre à 20 m, c’est 26,8 kW pour la porte battante et 4,4 kW pour la porte tournante ; à −10 °C, déjà 51,5 et 7,9 kW.",
+        "measured": "Schutrum et d’autres ont fait des mesures en 1961 sur une porte tournante de cette taille, avec un vent léger dehors (0,9 m/s) et de l’air en mouvement dedans (0,18 m/s) ; le modèle omet les deux. Au-delà de 5 degrés d’écart, il donne entre 5 % de moins et 26 % de plus. À température égale des deux côtés, la vraie porte transportait encore 70 L/s, dans le modèle rien : les battants et le vent brassent l’air même sans écart de température. Un travail de 2009 sur une maquette à l’échelle 1:10 est arrivé à une autre conclusion : ce que la rotation transporte ne dépend pas du tout de l’écart de température.",
+        "ours": "Sont supposés : 20 °C dans toute la maison, un battant de 0,9 m sur 2 m, une ouverture de 0,5 m² en haut, une porte tournante qui ne tourne que lorsque quelqu’un vient, et que les personnes ne partagent un demi-tour que lorsque la porte tourne sans arrêt.",
+        "left_out": "Non calculés : le vent ; l’air entraîné par le battant et par la personne (d’après Kiel et Wilson, le battant ne compte plus à partir de 3 à 5 degrés d’écart) ; le fait que les compartiments continuent à échanger de l’air quand la porte tournante est à l’arrêt ; le refroidissement de la pièce. Les portes fermées ne sont pas tout à fait étanches non plus : sur une porte tournante moderne, on a mesuré 20 à 23 L/s, sous une pression de 75 Pa."
+      },
+      "sweet": {
+        "trick": "Une porte tournante est toujours ouverte et toujours fermée. Dans le modèle, elle aide surtout là où la maison tire comme une cheminée, car elle interrompt ce tirage. Avec une fenêtre ouverte à 20 m de hauteur dans l’escalier, une personne y laisse entrer 12,4 m³ d’air froid par la porte battante et 2,0 m³ par la porte tournante, six fois moins.",
+        "tight": "Si la maison est étanche par ailleurs, l’avantage se réduit : 2,8 m³ contre 2,0 m³. Et une porte battante qui se referme aussitôt vaut, dans le modèle, la porte tournante. Elle devient mauvaise quand elle reste ouverte.",
+        "crowd": "L’affluence convient à la porte tournante : si les quatre compartiments sont occupés à 5 tours par minute, soit 20 personnes par minute, il ne revient plus à chacune, dans le modèle, que 1,0 m³ d’air froid.",
+        "mit": "Le MIT vantait ses portes tournantes sur des affiches : par les portes battantes, il s’échangerait huit fois plus d’air. D’après ce modèle, il n’y a pas de chiffre fixe de ce genre. Tout dépend de la hauteur et de l’étanchéité de la maison, du temps que la porte reste ouverte et du nombre de personnes.",
+        "history": "Les inventeurs pensaient déjà au courant d’air. H. Bockhacker, de Berlin, obtint en 1881 un brevet pour une « porte sans courant d’air », Theophilus Van Kannel, de Philadelphie, en 1888 un autre pour une « structure de porte-tempête » à trois battants.",
+        "link_bridge": "Par où une maison perd encore de la chaleur, c’est ce que montre"
+      },
+      "symbols": {
+        "Q": "Air froid qui entre par seconde",
+        "C": "Réduction pour le frottement et le resserrement du courant, 0,6",
+        "W": "Largeur de la porte, 0,9",
+        "H": "Hauteur de la porte, 2",
+        "gp": "Pesanteur, réduite à la différence de poids",
+        "g": "Accélération de la pesanteur, 9,81",
+        "dT": "Écart de température entre dedans et dehors",
+        "T": "Température moyenne du dedans et du dehors, absolue",
+        "V": "Air froid qui entre avec un demi-tour",
+        "VD": "Air dans toute la porte tournante",
+        "eps": "Part de l’air du compartiment renouvelée d’un côté",
+        "v": "Vitesse de l’air à la hauteur y",
+        "z": "Hauteur du niveau neutre au-dessus du sol",
+        "y": "Hauteur au-dessus du sol",
+        "QK": "Air qui passe au début par l’embouchure du compartiment par seconde",
+        "t": "Temps pendant lequel le compartiment est ouvert d’un côté",
+        "VK": "Air d’un compartiment, un quart de la porte tournante",
+        "P": "Puissance de chauffage",
+        "rho": "Masse volumique de l’air extérieur",
+        "cp": "Chaleur qu’il faut par kilogramme d’air et par degré, 1003,5",
+        "Vdot": "Air froid qui entre en moyenne par seconde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "revolvingdoor": {
+          "open": {
+            "title": "Porte ouverte : 0,42 m³ par seconde",
+            "setting": "Maison étanche, 0 °C dehors, porte battante grande ouverte.",
+            "reads": "L’air froid qui entre par seconde par la porte battante grande ouverte.",
+            "why": "Vérifie si le calcul avec le niveau neutre donne, dans une maison étanche, la même chose que la formule des portes ouvertes dans la littérature."
+          },
+          "passage": {
+            "title": "Ouvrir et fermer une fois : 2,2 m³",
+            "setting": "Maison étanche, 0 °C dehors, la porte reste grande ouverte 0,5 s.",
+            "reads": "L’air froid pour une personne par la porte battante.",
+            "why": "Vérifie la somme sur l’ouverture, l’attente et la fermeture avec la formule de Kiel et Wilson, qui ont fait pour cela des mesures sur une maison."
+          },
+          "stairwell": {
+            "title": "Une fenêtre à 20 m de hauteur : 1,48 m³ par seconde",
+            "setting": "0 °C dehors, fenêtre de l’escalier à 20 m, porte battante grande ouverte.",
+            "reads": "L’air froid qui entre par seconde par la porte battante grande ouverte.",
+            "why": "Vérifie la recherche du niveau neutre par une seconde méthode. Cette valeur n’a pas été mesurée.",
+            "step": "On découpe la porte en 20 000 bandes horizontales, chacune avec sa propre vitesse. À z = 2,42 m, il entre par toutes ensemble autant d’air qu’il s’en échappe en haut par 0,5 m²."
+          },
+          "measured": {
+            "title": "Schutrum 1961 : 306 L/s pour 22 degrés d’écart",
+            "setting": "−2,2 °C dehors, 5 tours par minute, 20 personnes par minute, pour que la porte tournante tourne sans arrêt.",
+            "reads": "L’air froid de toutes les personnes ensemble par la porte tournante en une minute.",
+            "why": "Vérifie notre propre modèle des compartiments sur une vraie porte tournante de cette taille. Il donne ici 15 % de trop ; 20 % sont admis. La valeur mesurée a été lue sur un graphique."
+          },
+          "capacity": {
+            "title": "1200 personnes par heure",
+            "setting": "5 tours par minute, quatre compartiments, 20 personnes par minute.",
+            "reads": "Combien de personnes la porte tournante prend au plus par minute.",
+            "why": "Vérifie à partir de quand la porte tournante ne prend plus tout le monde : une personne par compartiment, comme dans un mémoire de l’université technique Chalmers."
+          },
+          "heat": {
+            "title": "Chauffer pour la porte battante : 6,1 kW",
+            "setting": "Maison étanche, 0 °C dehors, 5 personnes par minute, la porte reste chaque fois grande ouverte 2 s.",
+            "reads": "La puissance de chauffage pour l’air passant par la porte battante.",
+            "why": "Vérifie le passage des mètres cubes aux kilowatts : masse de l’air fois chaleur par kilogramme et par degré fois écart.",
+            "step": "5 · 2,844 m³ en 60 s font 0,2370 m³/s. L’air pèse 101 325 / (287,05 · 273,15) = 1,2923 kg/m³. Fois 1003,5 fois 20 : 6147 W."
+          }
+        }
+      },
+      "symbols": {
+        "revolvingdoor_q": "Air froid qui entre par la porte ouverte par seconde",
+        "revolvingdoor_Cd": "Réduction pour le frottement et le resserrement du courant, 0,6",
+        "revolvingdoor_A": "Surface de la porte",
+        "revolvingdoor_gp": "Pesanteur, réduite à la différence de poids, 0,693",
+        "revolvingdoor_H": "Hauteur de la porte, 2",
+        "revolvingdoor_V": "Air froid pour une personne",
+        "revolvingdoor_th": "Temps où la porte est grande ouverte",
+        "revolvingdoor_to": "Temps d’ouverture",
+        "revolvingdoor_tc": "Temps de fermeture",
+        "revolvingdoor_W": "Largeur de la porte, 0,9",
+        "revolvingdoor_v": "Vitesse à la hauteur y, négative vers l’extérieur",
+        "revolvingdoor_At": "Ouverture en haut de l’escalier, 0,5",
+        "revolvingdoor_Z": "Hauteur de cette ouverture",
+        "revolvingdoor_z": "Hauteur du niveau neutre",
+        "revolvingdoor_Vdot": "Air que la porte tournante transporte par minute",
+        "revolvingdoor_dT": "Écart de température entre dedans et dehors",
+        "revolvingdoor_N": "Personnes par minute",
+        "revolvingdoor_P": "Puissance de chauffage",
+        "revolvingdoor_p": "Pression de l’air, 101 325",
+        "revolvingdoor_R": "Constante de l’air sec, 287,05",
+        "revolvingdoor_Ta": "Température extérieure, absolue, 273,15",
+        "revolvingdoor_cp": "Chaleur qu’il faut par kilogramme d’air et par degré",
+        "revolvingdoor_Vsec": "Air par seconde, en moyenne"
+      }
+    }
+  }
+}

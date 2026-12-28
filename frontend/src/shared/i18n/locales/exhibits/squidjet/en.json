@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "squidjet": {
+      "at": {
+        "squid": "A squid hovers in the water. Its body sits in a muscular bag, the mantle, and that is full of seawater. When danger comes the mantle contracts: the water shoots out through a short tube, the funnel, and the squid darts the other way, rear end first.",
+        "act": "Let it squeeze once and see how far it gets. Then give it more water, a faster jet or several squeezes in a row. Between two squeezes it has to fetch new water, and that slows it down."
+      },
+      "view_scene": "The squid from the side, below it the way in body lengths",
+      "view_speed": "The squid’s speed over three seconds",
+      "view_trick": "The speed after one squeeze of the same work, depending on the amount of water",
+      "ruler": "body lengths from the start",
+      "speed": {
+        "axis": "Speed (m/s)",
+        "time": "time (s)",
+        "caption": "Shaded: the mantle squeezes. Then it draws water in and slows down. If no further squeeze follows, it only glides."
+      },
+      "trick": {
+        "axis": "Speed after the squeeze (m/s)",
+        "water": "water, in % of the body’s mass",
+        "little": "little, fast",
+        "much": "much, slowly",
+        "caption": "Every point of the curve costs the same work. The more water the squid throws, the slower the jet and the faster the squid. The dot: the squid the page starts with."
+      },
+      "play": {
+        "title": "Squeeze and shoot away",
+        "hint": "The squid starts at rest and full of water. Each squeeze takes 0.2 s, each refill 0.3 s. Three seconds are shown, slowed down.",
+        "go": "Squeeze",
+        "caption": "The picture swims along: the squid stays in place, water and ruler slide past. Coloured in the body: the water in the mantle. The arrow shows the speed, against the highest of this run. The squid is a sketch, the jet only hinted at.",
+        "water": "Water in the mantle",
+        "water_hint": "in per cent of the body’s mass",
+        "jet_m_s": "Speed of the jet",
+        "jet_m_s_hint": "seen from the squid",
+        "jets": "Squeezes",
+        "jets_hint": "one after the other, with a refill in between",
+        "drag": "Drag coefficient",
+        "drag_hint": "0: no drag; 0.05: streamlined; 0.5: blunt",
+        "top": "Highest speed",
+        "lengths": "Highest speed, in body lengths per second",
+        "second": "Way after 1 s, in body lengths",
+        "end": "Way after 3 s, in body lengths",
+        "thrust": "Thrust",
+        "weights": "Thrust, compared with the body’s weight",
+        "work": "Work of one squeeze",
+        "kept": "Of that, in the body after the first squeeze",
+        "efficiency": "A rocket’s efficiency at the highest speed",
+        "status": {
+          "ready": "The squid is at rest, {{water}} g of water in its mantle, for {{body}} g of body.",
+          "squeeze": "{{t}} s: {{v}} m/s, {{way}} body lengths from the start. The mantle squeezes water out behind.",
+          "refill": "{{t}} s: {{v}} m/s, {{way}} body lengths from the start. It draws water in and slows down.",
+          "glide": "{{t}} s: {{v}} m/s, {{way}} body lengths from the start. Full of water, it glides on.",
+          "done": "After {{t}} s: {{way}} body lengths from the start, still at {{v}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Whoever throws something away is pushed the opposite way. A rocket throws gas, the squid water. The more water leaves each second and the faster it is, the stronger the thrust.",
+        "push": "The thrust is the mass of water per second times the speed of the jet.",
+        "refill": "The refill: the new water was at rest in the sea and has to swim along from now on. The momentum is shared by more mass, so the speed drops, reckoned here without the water’s drag.",
+        "numbers": "The page’s squid weighs 350 g and is 25 cm long. It throws 175 g of water backwards at 7 m/s in 0.2 s. That gives 6.1 N of thrust, 1.8 times its weight on land. In this model it so reaches 2.6 m/s, 10.1 body lengths per second. During the refill it drops to 1.6 m/s. After one second it is 6.4 body lengths away, after three seconds 16.1.",
+        "again": "With each further squeeze it gets faster, but by less and less: 4.0 m/s after two, 5.2 m/s after six squeezes. The faster it is, the more of the gain drag and refill take back: after the first squeeze a good third, after the sixth almost all. Whether a real squid’s muscles manage six full squeezes in three seconds the model does not say.",
+        "measured": "Around 10 mantle lengths per second have been measured in the squid Loligo opalescens (Zhu and Xiao, 2022). That is a different unit from ours: there only the mantle counts, here the whole animal with its arms. Measured by the mantle, the squid in the model is therefore faster than the real one. We chose the speed of the jet. For squid, peaks of 6.7 to 11 m/s are estimated, and with these the model gives 9.7 to 15.7 body lengths per second.",
+        "chosen": "Our choice are the 350 g, the 0.2 s and the 7 m/s. The amount of water follows a sentence by the squid researchers O’Dor and Webber (1991): such an animal cannot breathe without moving nearly half of its body mass."
+      },
+      "computed": {
+        "motion": "Above, the squeeze: the jet pushes, the water holds back. Below, the refill: the resting water brakes, because it has to be brought to the squid’s speed. Once it is full, only D is left.",
+        "drag": "The drag grows with the square of the speed. The body is an ellipsoid here, five times as long as thick when empty; the water in the mantle makes it thicker, and A grows with it.",
+        "steps": "It is worked out in 600 steps of 5 ms. Some seawater around the body moves along too, a tenth of the body’s mass. This value and the coefficient 0.05 come from a paper on a robot modelled on the octopus (Weymouth and others, 2014).",
+        "left_out": "Left out: a real jet swells and dies away, here it is even. A full body takes along more of the water around it and gets part of that momentum back as it shrinks; in the robot this made the force at the best moment 30 % larger than the jet’s thrust. Arms, fins and a slanting jet are missing as well, and so are the losses in the muscle."
+      },
+      "sweet": {
+        "answer": "Here it throws half as much water backwards in 0.2 s as its body weighs without that water, it has a slender shape, and it can do it again at once. A rocket has to carry all its propellant from the start. The squid swims in its own.",
+        "price": "The fast jet is expensive, though. Here one squeeze costs 4.3 J, and only 27 % of that is in the body as motion afterwards. The rest drifts off with the water thrown away and the water around the squid.",
+        "work": "For the same momentum p, twice as much water needs only half the work: the speed counts squared, the mass only once.",
+        "same": "With the same work it could throw as much water as it weighs, at only 4.9 m/s: it would reach 3.1 instead of 2.6 m/s. With 20 % of water at 11.1 m/s it would be 1.8 m/s. Even so, much water does not take it further: after three seconds it is 15.5 body lengths instead of 16.1, because the new water makes it heavy.",
+        "fish": "A fish pushes much water away slowly with its tail. According to Webber and O’Dor even the best squid may need twice as much energy to reach half the speed of an average fish. The escape jet itself is better than its reputation: in adult squid that were already swimming, 88 % of the jet’s work went into propulsion on average (York and others, 2020). For fish the same paper names 74 to 97 %. The refill is not counted in this.",
+        "rocket": "A rocket that throws water as well:",
+        "rocketequation": "Why it is costly to carry the propellant:",
+        "propeller": "Pushing much and slowly saves work for a propeller too:"
+      },
+      "symbols": {
+        "F": "thrust",
+        "q": "water leaving or filling the mantle per second",
+        "u": "speed of the jet, seen from the squid",
+        "v1": "speed before the refill",
+        "v2": "speed after it",
+        "m": "mass of the body",
+        "w": "mass of the water in the full mantle",
+        "a": "water around the body that swims along",
+        "M": "all that moves along: body, water in the mantle and around it",
+        "v": "speed of the squid",
+        "t": "time",
+        "D": "drag of the water",
+        "rho": "density of seawater",
+        "C": "drag coefficient",
+        "A": "cross-section of the body",
+        "E": "work of one squeeze",
+        "p": "momentum of the water, seen from the squid"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squidjet": {
+          "thrust": {
+            "title": "The thrust: 6.1 N",
+            "setting": "The page’s squid: 175 g of water in 0.2 s, jet at 7 m/s.",
+            "reads": "Wikipedia: thrust is mass per second times jet speed. York and others: peaks of 6.7 to 11 m/s in squid.",
+            "why": "Checks the thrust the page shows. Allowed: 10⁻⁹."
+          },
+          "efficiency": {
+            "title": "A rocket’s efficiency: 65 %",
+            "setting": "The same squid at its highest speed.",
+            "reads": "Zhu and Xiao: 2·V·Vⱼ/(V² + Vⱼ²), the same as for a rocket.",
+            "why": "Checks the formula at the speed the page works out itself. Allowed: 10⁻⁹."
+          },
+          "rocket": {
+            "title": "One squeeze without drag: 2.62 m/s",
+            "setting": "The same squid, drag coefficient 0.",
+            "reads": "Wikipedia: the rocket equation. Weymouth and others: a tenth of the mass moves along around the body.",
+            "why": "Checks the time steps of the squeeze. Allowed: 10⁻⁶.",
+            "step": "The water moving along counts as mass before and after the squeeze: 350 + 175 + 35 = 560 g at the start, 385 g at the end. 7 m/s times the natural logarithm of 560/385 gives 2.62 m/s."
+          },
+          "refill": {
+            "title": "Refilled: 1.80 m/s",
+            "setting": "The same squid without drag, after 0.5 s.",
+            "reads": "Wikipedia: the equation of motion for a body that takes up mass.",
+            "why": "Checks the time steps of the refill. Allowed: 10⁻⁶.",
+            "step": "The new water is at rest and brings no momentum, so mass times speed stays the same. 2.62 m/s times 385/560 gives 1.80 m/s."
+          },
+          "steps": {
+            "title": "Three seconds in small steps: 16.1 body lengths",
+            "setting": "The page’s squid with drag.",
+            "reads": "Wikipedia: the equation of motion with a changing mass, and the density of seawater. Weymouth and others: coefficient 0.05 for a slender ellipsoid.",
+            "why": "Checks the whole run by a second, simpler reckoning. Allowed: 10⁻⁴.",
+            "step": "300,000 steps of a hundred-thousandth of a second: in each the force of jet, new water and drag changes the speed a little, and the speed the way."
+          }
+        }
+      },
+      "symbols": {
+        "squidjet_u": "speed of the jet, seen from the squid",
+        "squidjet_v": "speed of the squid",
+        "squidjet_m": "mass of the body",
+        "squidjet_w": "mass of the water in the full mantle",
+        "squidjet_a": "water around the body that swims along",
+        "squidjet_v1": "speed after the squeeze",
+        "squidjet_M": "all that moves along",
+        "squidjet_F": "thrust",
+        "squidjet_tau": "duration of a squeeze",
+        "squidjet_eta": "efficiency of the jet",
+        "squidjet_v2": "speed after the refill",
+        "squidjet_t": "time",
+        "squidjet_q": "water per second, out or in",
+        "squidjet_D": "drag of the water"
+      }
+    }
+  }
+}

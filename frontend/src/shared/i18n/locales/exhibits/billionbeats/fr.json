@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "billionbeats": {
+      "at": {
+        "lives": "Chez la musaraigne étrusque, qui pèse 2 g, on a compté au repos 835 battements par minute. Chez une baleine bleue, c’était 13, en moyenne sur une plongée et le passage en surface. Mais la plus vieille musaraigne connue a vécu 3,2 ans, la plus vieille baleine bleue connue 110.",
+        "page": "Ici, deux animaux naissent en même temps. Laissez passer les années et comptez combien de fois battent les deux cœurs, jusqu’à l’âge record de leur espèce."
+      },
+      "view_race": "Deux lignes : les battements de cœur de deux animaux, additionnés au fil des ans ; dessous, leur pouls en traits",
+      "view_herd": "Points : les battements dans la vie de 36 mammifères et d’un oiseau selon leur poids",
+      "view_laws": "Deux graphiques superposés : le pouls baisse avec le poids, l’âge record augmente",
+      "view": {
+        "count": "{{beats}} Md",
+        "beats": "Battements, milliards",
+        "years": "Années depuis la naissance",
+        "strip": "Le pouls : {{seconds}} secondes, un trait par battement"
+      },
+      "who": {
+        "shrew": "Musaraigne étrusque",
+        "mouse": "Souris grise",
+        "guineapig": "Cochon d’Inde",
+        "cat": "Chat",
+        "sloth": "Paresseux à deux doigts",
+        "human": "Être humain",
+        "dog": "Chien",
+        "donkey": "Âne",
+        "dromedary": "Dromadaire",
+        "orca": "Orque",
+        "elephant": "Éléphant d’Afrique",
+        "bluewhale": "Baleine bleue",
+        "fowl": "Coq bankiva"
+      },
+      "play": {
+        "title": "Deux vies, battement après battement",
+        "hint": "Laissez passer les années. La ligne de la musaraigne monte raide et s’arrête tôt, celle de la baleine bleue monte longtemps et doucement. Choisissez ensuite d’autres animaux.",
+        "caption": "Rond : le premier animal, carré : le second. En tirets reste ce qu’un cœur a battu jusqu’à l’âge record. Calculé avec le même pouls toute la vie durant, le plus souvent celui au repos.",
+        "one": "Premier animal",
+        "other": "Second animal",
+        "years": "Temps écoulé",
+        "years_hint": "Jusqu’à l’âge record de l’animal qui vit le plus longtemps.",
+        "status": {
+          "ready": "Les deux viennent de naître. Battements par minute : {{one}} {{rate_one}}, {{other}} {{rate_other}}.",
+          "alive": "Temps : {{years}} ans. {{one}} : {{beats_one}}, {{other}} : {{beats_other}} Md de battements.",
+          "one_over": "Temps : {{years}} ans. {{one}} : vie terminée, avec {{beats_one}} Md de battements. {{other}} : {{beats_other}} jusqu’ici.",
+          "done": "{{one}} : {{beats_one}}, {{other}} : {{beats_other}} Md de battements. Les pouls sont dans le rapport de {{rates}} à 1, les battements d’une vie de {{totals}} à 1."
+        },
+        "tiles": {
+          "rate": "Pouls",
+          "years": "Âge record",
+          "total": "Battements d’une vie",
+          "per_minute": "/min",
+          "a": "ans",
+          "billions": "Md"
+        }
+      },
+      "chart": {
+        "mass": "Poids du corps",
+        "rate": "Pouls, battements par minute",
+        "years": "Âge record, années",
+        "herd_caption": "36 mammifères (points) et un oiseau (anneau). En tirets, la moyenne des mammifères, 1,43 milliard ; 32 d’entre eux sont dans la bande de la moitié au double.",
+        "laws_caption": "Lignes : les lois de Stahl et de Speakman. Points : les mêmes 36 mammifères. Une puissance de dix a la même hauteur dans les deux graphiques, on peut donc comparer les pentes."
+      },
+      "symbols": {
+        "N": "les battements d’une vie",
+        "f": "le pouls, le plus souvent mesuré au repos",
+        "L": "l’âge record en années (a)",
+        "M": "la masse de l’animal",
+        "mean": "la moyenne géométrique des battements",
+        "N1": "les battements dans la vie du premier mammifère, et ainsi de suite"
+      },
+      "model": {
+        "intro": "Un cœur qui bat autant à chaque minute aura battu, à la fin, autant de fois que la vie a eu de minutes, multiplié par le pouls.",
+        "count": "Les battements sont le pouls fois la durée de vie. Une année a 525 960 minutes.",
+        "laws_intro": "Comment le pouls et l’âge dépendent-ils du poids ? Il existe pour cela deux lois, ajustées à de nombreux mammifères.",
+        "pulse": "La loi de Stahl, de 1967 : un mammifère 16 fois plus lourd a un pouls moitié moins rapide.",
+        "life": "La loi de Speakman, de 2005, pour les plus grands âges connus, convertie ici en kilogrammes : un mammifère 16 fois plus lourd vit 1,8 fois plus longtemps.",
+        "product": "Les deux lois multipliées : le poids s’élimine presque entièrement. Cette étape est la nôtre.",
+        "scatter": "Ce sont des lois pour la moyenne ; chaque animal s’en écarte. Pour l’éléphant d’Afrique, la première donne 27 battements par minute, on en a mesuré 41,5. La seconde donne 62 ans, le record est de 65."
+      },
+      "computed": {
+        "chosen": "Les pouls viennent d’un tableau de Storlund, Rosen et Trites (2021), les âges records de la base de données AnAge. On prend chaque mammifère du tableau mesuré éveillé, dont l’espèce a un âge record dans AnAge et dont le poids s’écarte au plus d’un facteur deux de celui d’un adulte : 34 espèces. Les jeunes animaux sont ainsi écartés, comme un gorille de 13 kg.",
+        "added": "S’y ajoutent la musaraigne étrusque (Jürgens et d’autres, 1996) et l’être humain, avec le pouls moyen au repos de 92 457 personnes portant un capteur au poignet (Quer et d’autres, 2020). Le coq bankiva, dont descendent nos poules, figure à côté et ne compte pas dans la moyenne. Son pouls de 295 a été mesuré sous anesthésie (Altimiras et d’autres, 2017).",
+        "mean": "La moyenne géométrique : les 36 nombres multipliés, puis la racine 36e. Le double et la moitié en sont également éloignés. Elle vaut 1,43 milliard de battements.",
+        "levine": "En 1997, le cardiologue H. J. Levine trouva avec ses animaux 0,73 milliard, avec une dispersion de 0,56, et à partir de la dépense d’énergie environ un milliard. Il ne qualifiait ce nombre de « remarquablement constant » qu’à un ordre de grandeur près, soit un facteur dix.",
+        "left_out": "Bien des choses sont ici plus grossières que la vie. Un âge record appartient à un seul animal, souvent d’un zoo ; la plupart meurent plus tôt. Le pouls au repos n’est pas la moyenne du sommeil, de la fuite et des plongées. Beaucoup de pouls du tableau viennent d’un ou deux animaux, comme pour la baleine bleue et le dromadaire. Les 13 de la baleine sont la moyenne d’une courte plongée de nuit (8) et du passage en surface (25) ; en se nourrissant en profondeur, elle en avait 4 à 8, puis en surface 25 à 37. Selon Storlund, il n’est pas certain que les mammifères marins aient été au repos lors de la mesure. AnAge juge douteux les records de la musaraigne étrusque et du chat."
+      },
+      "sweet": {
+        "answer": "Pas autant de fois, mais bien plus également que le pouls ne le ferait croire. Entre la musaraigne et la baleine bleue, le pouls diffère d’un facteur 64, les battements d’une vie d’un facteur 1,9. Un cœur rapide va le plus souvent avec une vie courte, un cœur lent avec une vie longue.",
+        "cancel": "De 2 g à 70 t, le poids augmente 35 millions de fois. Selon les lois, le pouls tombe à un soixante-dix-septième et l’âge record est multiplié par 38. Cela se compense presque : il reste environ la moitié des battements.",
+        "others": "Sur les 36 mammifères, quatre sont hors de la bande : le béluga (0,7) et le dromadaire (0,4 milliard) en dessous, le singe-écureuil (3,7) et l’être humain (4,2) au-dessus. Pour l’être humain, c’est ici le record de 122,5 ans qui compte ; à 80 ans, on en est à 2,7 milliards. Les primates vivent longtemps pour leur poids. Le coq bankiva arrive même à 4,7.",
+        "no_stock": "Un cœur n’a pas pour autant une réserve de battements qui s’épuise : le compte ne le dit pas. Levine tenait certes la durée de vie pour prédéterminée, mais par la dépense d’énergie des cellules ; le pouls n’en était pour lui que l’indice. Il laissait ouverte la question de savoir si un pouls plus lent allonge la vie humaine. Un travail ultérieur n’a pas trouvé de lien avec la dépense d’énergie : une fois le poids et la parenté pris en compte, le métabolisme au repos et la durée de vie ne sont pas liés chez les mammifères placentaires et les oiseaux (de Magalhães et d’autres, 2007).",
+        "shrew": "Pourquoi un petit corps vit si vite :",
+        "scaling": "Ce qui change encore avec la taille :"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "billionbeats_N": "les battements d’une vie",
+        "billionbeats_f": "le pouls, le plus souvent mesuré au repos",
+        "billionbeats_L": "l’âge record en années (a)",
+        "billionbeats_M": "la masse de l’animal",
+        "billionbeats_mean": "la moyenne géométrique des battements",
+        "billionbeats_N1": "les battements dans la vie du premier mammifère, et ainsi de suite",
+        "billionbeats_Mg": "la masse de l’animal en grammes",
+        "billionbeats_q": "combien de fois plus vite bat le premier cœur",
+        "billionbeats_f1": "le pouls au repos de la musaraigne étrusque",
+        "billionbeats_f2": "le pouls au repos de l’être humain",
+        "billionbeats_N12": "les battements dans la vie de la musaraigne et de la baleine bleue selon les lois",
+        "billionbeats_M12": "les masses de la musaraigne et de la baleine bleue"
+      },
+      "cases": {
+        "billionbeats": {
+          "mouse": {
+            "title": "La souris grise : 710 battements par minute mesurés",
+            "setting": "Souris grise et baleine bleue, après 110 ans.",
+            "reads": "Le pouls que la loi de Stahl donne à un mammifère de 17 g.",
+            "why": "Compare la loi à deux vraies souris. Elle donne 667, soit 6 % de moins. Elle n’est pas aussi proche pour chaque animal : pour l’éléphant, il manque plus d’un tiers."
+          },
+          "elephant": {
+            "title": "L’éléphant d’Afrique : record de 65 ans",
+            "setting": "Musaraigne étrusque et éléphant d’Afrique, après 65 ans.",
+            "reads": "L’âge que la loi de Speakman donne à un mammifère de 6654 kg.",
+            "why": "Compare la loi au record d’AnAge. Elle donne 62,5 ans, soit 4 % de moins. Pour certains animaux, elle est bien plus loin : pour l’être humain, elle donne 23,5 ans au lieu de 122,5."
+          },
+          "levine": {
+            "title": "Levine : environ un milliard de battements",
+            "setting": "Musaraigne étrusque et baleine bleue, après 110 ans ; on compare les 36 mammifères.",
+            "reads": "La moyenne des mammifères, la ligne en tirets du graphique à points.",
+            "why": "Compare le nombre principal de cette page à un nombre indépendant que Levine a tiré de la dépense d’énergie des cellules. Le nôtre est 43 % plus élevé. Son compte sur des animaux ne donnait que 0,73 milliard, avec une dispersion de 0,56, soit environ la moitié du nôtre. D’autres animaux et d’autres records donnent une autre moyenne ; l’ordre de grandeur reste."
+          },
+          "twelve": {
+            "title": "Musaraigne et être humain : pouls de 12 à 1",
+            "setting": "Musaraigne étrusque et être humain, après 122,5 ans.",
+            "reads": "Le rapport des deux pouls.",
+            "why": "Compare notre rapport à celui des chercheurs qui ont mesuré le pouls de la musaraigne. Ici, il vaut 12,8, car l’être humain a la moyenne plus récente de 65 battements."
+          },
+          "whale": {
+            "title": "La baleine bleue : 0,752 milliard de battements",
+            "setting": "Musaraigne étrusque et baleine bleue, après 110 ans.",
+            "reads": "Les battements dans la vie de la baleine bleue.",
+            "why": "Vérifie le compte lui-même, sur lequel repose chaque nombre de cette page.",
+            "step": "13 battements × 60 minutes × 24 heures × 365,25 jours × 110 ans = 752 122 800."
+          },
+          "cancel": {
+            "title": "De la musaraigne à la baleine bleue : moitié moins de battements selon les lois",
+            "setting": "Musaraigne étrusque (2 g) et baleine bleue (70 t), après 110 ans.",
+            "reads": "Les battements de la baleine divisés par ceux de la musaraigne, tirés des deux lois.",
+            "why": "Vérifie l’astuce de la page : le poids s’élimine presque entièrement.",
+            "step": "70 000 kg divisés par 0,002 kg font 35 millions. Les exposants −0,25 et 0,209 donnent ensemble −0,041, et 35 000 000 à la puissance −0,041 vaut 0,491."
+          }
+        }
+      }
+    }
+  }
+}

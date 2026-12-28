@@ -1,0 +1,136 @@
+{
+  "experiments": {
+    "fourweights": {
+      "view_scene": "Bilancia a due piatti: a sinistra il carico, i pesi a sinistra, a destra e da parte; sotto, i carichi da 1 a 40 kg",
+      "view_stair": "Quattro barre sopra un asse da 0 a 40 kg: i carichi che ogni nuovo peso aggiunge, senza lacune",
+      "at": {
+        "balance": "Sul piatto sinistro c’è un carico, un numero intero di chilogrammi. Lei ha quattro pesi. Ognuno può stare a destra, a sinistra accanto al carico, oppure da parte.",
+        "places": "Porti la bilancia in equilibrio. Per 4 kg basta mettere 1 e 3 a destra. Per 5 kg bisogna pensare in un altro modo."
+      },
+      "play": {
+        "title": "Scegliere il carico, disporre i pesi",
+        "hint": "Tocchi un peso per spostarlo e un numero in basso per mettere quel carico. L’animazione pesa un carico dopo l’altro, a partire da quello impostato.",
+        "caption": "Tutti i numeri in chilogrammi. Il sacco è il carico. La bilancia pende dal lato più pesante; di quanto, è solo accennato.",
+        "lay": "Mettere la soluzione",
+        "set": "Pesi in kg",
+        "load": "Carico",
+        "load_hint": "Che cosa sta sul piatto sinistro, in chilogrammi interi.",
+        "weight": "Peso da {{kg}} kg",
+        "place": {
+          "left": "sinistra",
+          "aside": "via",
+          "right": "destra"
+        },
+        "left": "Piatto sinistro",
+        "right": "Piatto destro",
+        "right_only_to": "Ogni carico fino a, pesi solo a destra",
+        "both_to": "Ogni carico fino a, pesi sui due lati",
+        "status": {
+          "level": "In equilibrio: {{left}} = {{right}}.",
+          "left_heavy": "Il piatto sinistro è troppo pesante di {{over}} kg: {{left}} kg contro {{right}} kg.",
+          "right_heavy": "Il piatto destro è troppo pesante di {{over}} kg: {{right}} kg contro {{left}} kg.",
+          "can_right": "Per questo carico bastano pesi sul piatto destro.",
+          "can_both": "Questo carico si può pesare solo con pesi anche accanto a esso.",
+          "cannot": "Con questi quattro pesi questo carico non si può pesare."
+        }
+      },
+      "scene": {
+        "aside": "da parte"
+      },
+      "key": {
+        "right": "bastano pesi a destra",
+        "both": "solo con pesi anche a sinistra",
+        "none": "non si può"
+      },
+      "stair": {
+        "axis": "Carichi in kg",
+        "caption": "Il punto è il nuovo peso, la barra i carichi che aggiunge: dal peso meno tutto ciò che era già possibile al peso più tutto ciò."
+      },
+      "sweet": {
+        "answer": "Si mettono pesi anche accanto al carico. Lì contano in meno. Per 5 kg il 9 va a destra, l’1 e il 3 vanno a sinistra con il carico: 5 + 1 + 3 = 9. Così 1, 3, 9 e 27 kg pesano ogni numero intero di chilogrammi fino a 40.",
+        "grow": "Perché proprio questi quattro? Con 1 e 3 si può tutto fino a 4 kg. Un nuovo peso da 9 kg arriva allora 4 kg più in basso e 4 kg più in alto: da 5 a 13. Si aggancia esattamente. Con 10 kg resterebbe una lacuna a 5, con 8 kg i 4 kg sarebbero coperti due volte. Dopo 13 viene quindi 27, che va da 14 a 40.",
+        "right_only": "Se gli stessi quattro pesi stanno solo a destra, si possono pesare appena 15 dei 40 carichi, e già 2 kg manca. Chi vuole usare un solo piatto fa meglio con 1, 2, 4 e 8 kg: pesano ogni carico fino a 15 kg, ma non di più."
+      },
+      "model": {
+        "intro": "Una bilancia con due bracci uguali confronta: è in equilibrio quando i due piatti portano lo stesso. Un peso a destra tira contro il carico, un peso a sinistra lo aiuta.",
+        "balance": "In equilibrio il carico è la somma dei pesi a destra meno la somma dei pesi a sinistra. Ogni peso ha uno di tre ruoli.",
+        "balance_numbers": "Per 20 kg, 27 e 3 stanno a destra, 9 e 1 a sinistra: 20 = 27 − 9 + 3 − 1. Ogni piatto porta allora 30 kg.",
+        "next": "Se si può già pesare ogni carico fino a R, un nuovo peso w copre tutto da w − R a w + R. Si prosegue senza lacune se w − R è al massimo R + 1.",
+        "next_numbers": "Così da R = 0 viene w = 1, da 1 viene 3, da 4 viene 9 e da 13 viene 27. Con un quinto peso da 81 kg si arriverebbe a 121 kg.",
+        "count": "Questo è il massimo di carichi diversi con n pesi: sopra con un piatto, dove ogni peso c’è o non c’è, sotto con entrambi. Delle tre possibilità per peso si toglie il caso in cui tutto sta da parte, e metà del resto ha solo sinistra e destra scambiate.",
+        "count_numbers": "Per quattro pesi sono 15 e 40, per cinque 31 e 121. La terza serie della pagina, 1, 2, 5 e 10 kg, con i due piatti arriva solo a 18 kg, perché molti carichi si possono pesare in più modi.",
+        "unique": "Per 40 kg non c’è un’altra serie di quattro pesi, e con tre non si può. Il problema porta il nome di Bachet, che lo annotò all’inizio del XVII secolo; secondo il matematico Edwin O’Shea si trova già in Fibonacci, nel 1202.",
+        "to_cards": "Le potenze di due, 1, 2, 4, 8, stanno anche dietro questo trucco con le carte:",
+        "left_out": "Tralasciati: gli errori di una bilancia e di pesi reali, bracci di lunghezza diversa e tutto ciò che sta fra i chilogrammi interi."
+      },
+      "computed": {
+        "trial": "Il browser prova tutti gli 81 modi di disporre quattro pesi e ne tiene uno per ogni carico. Se ce ne sono diversi, prende quello con meno pesi accanto al carico, poi quello con meno pesi in tutto.",
+        "division": "Per 1, 3, 9 e 27 si può fare anche a mano: divida il carico per 3 più e più volte e ammetta come resto solo −1, 0 o 1. Qui per 20 kg.",
+        "digits": "I resti, letti dall’alto, dicono dove vanno 1, 3, 9 e 27: −1 vuol dire a sinistra, 0 via, 1 a destra. Sono le cifre del carico nel «sistema ternario bilanciato», che ha le cifre −1, 0, 1 invece di 0, 1, 2.",
+        "to_coins": "Anche qui la bilancia ha tre risposte, e di nuovo contano le potenze di tre:"
+      },
+      "symbols": {
+        "L": "carico",
+        "d": "ruolo di un peso: 1 a destra, −1 a sinistra accanto al carico, 0 via",
+        "wi": "i singoli pesi",
+        "w": "nuovo peso",
+        "R": "ogni carico fino a questo si può già pesare",
+        "N1": "carichi, pesi solo a destra",
+        "N2": "carichi, pesi sui due piatti",
+        "n": "numero di pesi",
+        "q": "numero intero che risulta dividendo per 3",
+        "r": "resto: −1, 0 o 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fourweights": {
+          "forty": {
+            "title": "Quattro pesi arrivano a 40 kg",
+            "setting": "1, 3, 9 e 27 kg, carico di 40 kg.",
+            "reads": "O’Shea (2010): per 1 fino a 40 non servono più dei quattro pesi 1, 3, 9 e 27.",
+            "why": "Verifica la risposta alla domanda della pagina: ogni carico intero da 1 a 40 kg deve essere possibile. Ammesso: 10⁻⁹."
+          },
+          "twenty": {
+            "title": "20 kg: 30 kg a destra",
+            "setting": "1, 3, 9 e 27 kg, carico di 20 kg.",
+            "reads": "O’Shea (2010): 20 = −1 + 3 − 9 + 27.",
+            "why": "Verifica che la pagina disponga i pesi come la fonte. Ammesso: 10⁻⁹."
+          },
+          "fifteen": {
+            "title": "Un piatto, quattro pesi: 15 kg",
+            "setting": "1, 2, 4 e 8 kg, carico di 15 kg, pesi solo a destra.",
+            "reads": "O’Shea (2010): per un solo piatto e 15 l’unica soluzione è 1 + 2 + 4 + 8.",
+            "why": "Verifica fin dove si arriva con un piatto. Ammesso: 10⁻⁹."
+          },
+          "sixty": {
+            "title": "60 con cinque pesi: 90 a destra",
+            "setting": "1, 3, 9, 27 e 81; la pagina non ha un quinto peso, quindi qui non c’è nulla da impostare.",
+            "reads": "Wikipedia: 81 e 9 nell’altro piatto, 27 e 3 con il carico di 60 g, 1 da parte.",
+            "why": "Verifica la disposizione dei pesi in un caso fuori dalla pagina. Grammi o chilogrammi non fa differenza. Ammesso: 10⁻⁹."
+          },
+          "five": {
+            "title": "Cinque pesi arrivano a 121 kg",
+            "setting": "Cinque volte di seguito il peso più grande che non lascia lacune; nulla da impostare nella pagina.",
+            "reads": "O’Shea (2010): le potenze di tre sono l’unica soluzione per ½(3ⁿ⁺¹ − 1), con n + 1 pesi.",
+            "why": "Verifica la regola «il doppio di quanto era possibile, più uno» con la formula. Ammesso: 10⁻⁹."
+          },
+          "alone": {
+            "title": "Gli stessi pesi solo a destra: 15 carichi",
+            "setting": "1, 3, 9 e 27 kg, carico di 13 kg.",
+            "reads": "O’Shea (2010): con 1, 3, 9 e 27 ogni carico da 1 a 40 si può pesare in un solo modo.",
+            "why": "Verifica quanto conta il piatto sinistro: 15 carichi invece di 40. Ammesso: 10⁻⁹.",
+            "step": "Ognuno dei quattro pesi sta a destra oppure no: 2⁴ = 16 possibilità. Poiché ogni carico ha un solo modo, sono tutte diverse. Senza il piatto vuoto ne restano 15."
+          }
+        }
+      },
+      "symbols": {
+        "fourweights_R": "ogni carico fino a questo si può pesare",
+        "fourweights_R1": "ogni carico fino a questo si può pesare, pesi solo a destra",
+        "fourweights_S": "pesi sul piatto destro",
+        "fourweights_n": "numero di pesi",
+        "fourweights_N1": "carichi, pesi solo a destra"
+      }
+    }
+  }
+}

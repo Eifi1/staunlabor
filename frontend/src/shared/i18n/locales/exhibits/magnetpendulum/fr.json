@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "magnetpendulum": {
+      "at": {
+        "setup": "Une bille de fer pend à un long fil au-dessus de trois aimants de même force. On l’écarte et on la lâche. Elle oscille, tourne tantôt vers un aimant, tantôt vers un autre, ralentit et s’arrête au-dessus de l’un des trois.",
+        "again": "Lâchée encore une fois, aussi exactement que possible du même endroit, elle finit souvent au-dessus d’un autre. Ici, on lâche donc deux billes à la fois, presque du même endroit. Elles ne se gênent pas."
+      },
+      "view_table": "Trois aimants A, B et C vus d’en haut et deux billes avec leurs chemins",
+      "view_map": "Carte des départs, chaque point dans la couleur de l’aimant au-dessus duquel la bille finit",
+      "view_share": "Quatre barres : combien de départs finissent ailleurs quand on les déplace de 10 mm, 1 mm, 0,1 mm et 0,01 mm",
+      "play": {
+        "title": "Lâcher deux billes",
+        "hint": "« Lâcher » libère les deux billes. Choisissez l’endroit avec les curseurs ou en touchant la carte.",
+        "release": "Lâcher",
+        "starts": {
+          "wild": "Départ sauvage",
+          "beside": "À côté d’un aimant",
+          "balance": "En équilibre",
+          "far": "De très loin"
+        },
+        "nudge": "Seconde bille, à droite de la première",
+        "x_cm": "Départ vers la droite",
+        "x_cm_hint": "Depuis le milieu ; l’aimant A est à droite",
+        "y_cm": "Départ vers le haut",
+        "y_cm_hint": "Depuis le milieu, sur l’image ; l’aimant C est en haut, B en bas",
+        "damping": "Frottement α",
+        "damping_hint": "Sans unité ; 0,2 est la valeur du travail que suit cette page",
+        "height_cm": "Hauteur au-dessus des aimants",
+        "height_cm_hint": "Plus bas, les aimants tirent plus fort",
+        "width": "Largeur de la carte",
+        "caption_table": "Vue d’en haut, le fil vient vers vous. La première bille est pleine, son chemin est continu ; la seconde est creuse, son chemin est en tirets. La croix est le départ de la première. Les chemins sont dessinés jusqu’à ce que les billes soient prises.",
+        "caption_map": "Chaque point a la couleur de l’aimant au-dessus duquel s’arrête une bille lâchée là. L’anneau est votre départ. Une carte plus étroite montre ses environs agrandis.",
+        "caption_share": "Sur 400 départs répartis dans un carré de 40 cm : pour autant d’entre eux, l’aimant change quand on les déplace vers la gauche ou vers la droite de la longueur indiquée. Calculé pour votre frottement et votre hauteur ; votre distance est encadrée.",
+        "caught": "Première bille prise après",
+        "twin_caught": "Seconde bille prise après",
+        "parted": "Pour la première fois à plus de 2 cm après",
+        "changes": "Changements de l’aimant le plus proche jusque-là",
+        "rest": "Première bille au repos à 1 mm près après",
+        "settled": "Au repos à 1/100 mm près après",
+        "rest_place": "Sa place à la fin, depuis le milieu",
+        "half": "À la fin, l’énergie au-dessus de la valeur de repos diminue de moitié en",
+        "status": {
+          "ready": "Deux billes attendent, la seconde {{nudge}} à droite de la première. Au-dessus de quel aimant s’arrêteront-elles ?",
+          "open": "Après {{time}} s, rien n’est décidé : aucune des deux billes n’est prise.",
+          "one": "La première bille est prise : elle ne peut plus quitter l’aimant {{magnet}}. La seconde est encore libre.",
+          "two": "La seconde bille est prise : elle ne peut plus quitter l’aimant {{twin}}. La première est encore libre.",
+          "same": "Les deux billes sont prises au-dessus de l’aimant {{magnet}}. Les {{nudge}} entre elles au départ n’ont rien changé ici.",
+          "other": "La première bille est prise au-dessus de l’aimant {{magnet}}, la seconde au-dessus de l’aimant {{twin}}. Au départ, {{nudge}} les séparaient.",
+          "edge_both": "Les deux billes restent en équilibre entre les aimants. En réalité, un souffle suffirait, et un aimant les emporterait.",
+          "edge_first": "La première bille reste en équilibre entre les aimants ; en réalité, un souffle suffirait, et un aimant l’emporterait. La seconde est prise au-dessus de l’aimant {{twin}}.",
+          "edge_second": "La seconde bille reste en équilibre entre les aimants ; en réalité, un souffle suffirait, et un aimant l’emporterait. La première est prise au-dessus de l’aimant {{magnet}}."
+        }
+      },
+      "model": {
+        "intro": "Trois choses agissent sur la bille : son poids la ramène au milieu, chaque aimant l’attire vers lui, et le frottement la freine. Comme le fil est long, elle se déplace presque dans un plan. Il n’y a pas de hasard dans le calcul : le même départ donne toujours le même chemin.",
+        "motion": "L’accélération de la bille a trois parts : vers le milieu, d’autant plus forte qu’elle en est loin ; contre le mouvement, d’autant plus forte qu’elle va vite ; et vers chacun des trois aimants. Un point sur une lettre signifie son changement dans le temps, deux points le changement de ce changement.",
+        "pulls": "Près d’un aimant, tout est clair : c’est lui qui gagne. Plus loin, la bille passe par des endroits où deux aimants tirent presque aussi fort. Là, une différence minuscule décide vers lequel elle tourne, et ainsi la différence grandit. Au départ sauvage, les deux billes sont à 1 mm l’une de l’autre. Après 2,0 s, c’est plus de 2 cm, et elles finissent au-dessus de A et de B. Avec 0,1 mm entre elles, toutes deux finissent au-dessus de A.",
+        "energy": "L’énergie de la bille : son mouvement, sa hauteur au bout du fil et l’attraction des trois aimants. Le frottement ne fait que la diminuer.",
+        "caught": "Entre deux aimants se trouve un col, comme entre deux vallées. Quand l’énergie ne suffit plus pour le col, la bille est prise. Au départ sauvage, c’est le cas après 2,3 s ; elle n’est au repos à 1 mm près qu’après 10,0 s. À la fin, elle ne se tient pas exactement au-dessus de l’aimant, mais 5 mm plus près du milieu, car son poids et les deux autres l’y attirent.",
+        "uncertain": "Si l’on ne connaît le départ qu’à ε près, pour une part f des départs on ne sait pas quel aimant gagne. Si les frontières entre les couleurs étaient des lignes lisses, θ vaudrait 1 : dix fois plus de précision voudrait dire dix fois moins de doutes.",
+        "smooth": "Ici, la précision aide moins : de 1 mm à 0,1 mm, la part ne baisse que de 41,8 % à 11,5 %. Motter, Gruiz, Károlyi et Tél (2013), dont cette page suit le modèle, ont trouvé θ = 0,70 le long d’une ligne de départs, et de 0,85 à 0,87 pour des différences bien plus fines. La carte ressemble à une fractale, qui montre de nouveaux plis à chaque agrandissement. D’après leur travail, elle n’en est pas une aux plus petites échelles : le frottement prend l’énergie de la bille, elle ne peut pas tourner un nombre quelconque de fois, et les frontières se font de plus en plus rares quand on agrandit.",
+        "to_chaos": "Les petites différences grandissent aussi pour un pendule accroché à un pendule, mais là, il ne s’agit pas de la place à la fin :",
+        "to_mandelbrot": "Un bord qui montre du nouveau à chaque agrandissement :"
+      },
+      "symbols": {
+        "r": "lieu de la bille, depuis le milieu (en écarts entre aimants)",
+        "ri": "lieu de l’aimant i (en écarts entre aimants)",
+        "D": "distance de la bille à l’aimant i (en écarts entre aimants)",
+        "omega": "pulsation sans aimants (par unité de temps)",
+        "alpha": "frottement (par unité de temps)",
+        "d": "hauteur de la bille au-dessus des aimants (en écarts entre aimants)",
+        "E": "énergie de la bille (en unités du calcul)",
+        "v": "vitesse de la bille (écarts entre aimants par unité de temps)",
+        "r_len": "distance de la bille au milieu (en écarts entre aimants)",
+        "f": "part des départs dont l’issue reste ouverte",
+        "eps": "imprécision du départ",
+        "theta": "ce que rapporte la précision",
+        "tau": "unité de temps du calcul",
+        "L": "longueur du pendule",
+        "g": "accélération de la pesanteur",
+        "h": "durée d’un pas (en unités de temps)"
+      },
+      "computed": {
+        "units": "La page résout les équations de Motter, Gruiz, Károlyi et Tél avec leurs valeurs ω₀ = 0,5, α = 0,2 et d = 0,3. Il n’y a pas de centimètres chez eux. Nous supposons que les aimants sont à 10 cm les uns des autres et que le pendule mesure 2 m. La bille pend alors 3 cm au-dessus des aimants, et un aimant la tire de côté avec au plus 0,86 fois son poids.",
+        "time": "Une unité de temps du calcul dure alors 0,226 s. Sans aimants, le pendule mettrait 2,84 s pour un aller et retour.",
+        "step": "On calcule par petits pas, selon Runge et Kutta. Plus l’aimant le plus proche est près, plus le pas est court ; les deux nombres valent dans les unités du calcul.",
+        "rounding": "L’ordinateur arrondit lui aussi, et aucun pas n’est tout à fait exact. Cela agit comme une poussée minuscule : avec d’autres pas, certaines billes parties tout près d’une frontière finissent au-dessus d’un autre aimant. La couleur d’un seul point dans les régions sauvages n’est donc pas une preuve.",
+        "left_out": "Sont laissés de côté l’arc sur lequel la bille monte en s’écartant, la forme des aimants (ici, ce sont des points), leur effet sur le fer lui-même, les courants de Foucault, les courants d’air et une secousse de la main. Sur un vrai pendule, tout cela s’ajoute."
+      },
+      "sweet": {
+        "answer": "Parfois. Près d’un aimant, l’issue est sûre. En beaucoup d’autres endroits, il faudrait connaître le départ bien plus exactement qu’une main ne peut le viser. Dans le modèle, l’issue est pourtant fixée par le départ : ce n’est pas le pendule qui est incertain, mais ce que nous savons du départ.",
+        "price": "Mieux viser aide moins qu’on ne le pense. Si l’on déplace 400 départs de 1 cm vers la gauche ou vers la droite, l’aimant change pour 79 % d’entre eux. Avec 1 mm, c’est 41,8 %, avec 0,1 mm 11,5 % et avec 0,01 mm encore 2,5 %.",
+        "friction": "Avec plus de frottement, le pendule devient plus prévisible : pour α = 0,4 et un déplacement de 1 mm, c’est 9,5 %, pour α = 0,15 en revanche 59,3 %. Une bille fortement freinée est prise avant d’avoir pu tourner souvent."
+      }
+    },
+    "checks": {
+      "cases": {
+        "magnetpendulum": {
+          "settle": {
+            "title": "Au repos après 21,2 s",
+            "setting": "Départ 10 cm à gauche du milieu et 40 cm en dessous, frottement 0,2, hauteur 3 cm.",
+            "reads": "Motter et autres, figure 4(a) : depuis ce départ, il faut à la bille 94 unités de temps pour que lieu et vitesse soient exacts à un dix-millième près.",
+            "why": "Vérifie tout le parcours contre le calcul d’autres personnes. La valeur est lue sur la figure, c’est pourquoi 1 % est admis."
+          },
+          "band": {
+            "title": "Le même départ finit au-dessus de l’aimant A",
+            "setting": "Départ 10 cm à gauche du milieu et 40 cm en dessous.",
+            "reads": "Motter et autres, figure 4(a) : la bande de couleur au-dessus de la courbe a là la couleur du premier aimant.",
+            "why": "Vérifie que la bille finit au-dessus du même aimant, bien qu’elle parte de loin et de l’autre côté."
+          },
+          "three": {
+            "title": "Trois places, pas de quatrième",
+            "setting": "60 départs répartis dans le carré de 40 cm.",
+            "reads": "Motter et autres : le pendule a trois points de repos stables.",
+            "why": "Vérifie qu’aucune bille ne reste au milieu. À une plus grande hauteur, il y aurait là une quatrième place."
+          },
+          "half": {
+            "title": "L’énergie au-dessus de la valeur de repos diminue de moitié en 0,782 s",
+            "setting": "Le départ sauvage, à partir du moment où la bille est au repos à 1 mm près.",
+            "reads": "Motter et autres : après un long temps, l’énergie diminue au taux α. Il s’agit ici de ce qui reste au-dessus de l’énergie de la bille au repos.",
+            "why": "Vérifie le frottement et l’unité de temps."
+          },
+          "rest": {
+            "title": "Place de repos à 5,28 cm du milieu",
+            "setting": "Le départ sauvage, hauteur 3 cm.",
+            "reads": "Motter et autres : les forces sur la bille.",
+            "why": "Vérifie les forces sans le temps : le parcours doit finir là où elles s’annulent.",
+            "step": "À la place de repos, la force est nulle. Sur la droite qui passe par le milieu et un aimant, les deux autres tirent aussi fort l’un que l’autre, et il reste une équation à une inconnue. Sa solution est 0,528 écart entre aimants ; l’aimant lui-même est à 0,577."
+          },
+          "balance": {
+            "title": "En équilibre à 0,77 cm du milieu",
+            "setting": "Départ 10 cm à gauche du milieu, à égale distance des aimants B et C.",
+            "reads": "Motter et autres : sur les axes de symétrie, il y a des points de repos qui ne sont pas stables.",
+            "why": "Vérifie le col d’après lequel la page juge si une bille est prise.",
+            "step": "La même équation a une seconde solution de l’autre côté du milieu, x = −0,0770 écart entre aimants. Là, B et C tirent aussi fort l’un que l’autre, et A et le poids les compensent. Seule une bille partie exactement sur la droite y reste."
+          }
+        }
+      },
+      "symbols": {
+        "magnetpendulum_tau": "unité de temps du calcul",
+        "magnetpendulum_omega": "pulsation sans aimants (par unité de temps)",
+        "magnetpendulum_x": "lieu sur la droite qui passe par l’aimant A (en écarts entre aimants)",
+        "magnetpendulum_a": "distance d’un aimant au milieu, 0,577 écart entre aimants",
+        "magnetpendulum_d": "hauteur au-dessus des aimants (en écarts entre aimants)",
+        "magnetpendulum_t": "temps jusqu’au repos de la bille",
+        "magnetpendulum_n": "numéro de l’aimant, 1 pour A",
+        "magnetpendulum_N": "nombre de places où finissent les billes",
+        "magnetpendulum_half": "temps dans lequel l’énergie au-dessus de la valeur de repos diminue de moitié",
+        "magnetpendulum_alpha": "frottement (par unité de temps)"
+      }
+    }
+  }
+}

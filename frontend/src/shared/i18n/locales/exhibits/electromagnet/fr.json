@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "electromagnet": {
+      "at": {
+        "crane": "Une grue pose un disque de fer rond sur le toit d’une voiture. Avec du courant, la voiture reste suspendue. Sans courant, elle tombe. Dans le disque se trouve une bobine : de nombreux tours de fil de cuivre, enveloppés de fer. Elle n’est un aimant puissant que tant que le courant passe.",
+        "see": "À gauche, la grue soulève la voiture. À droite, vous voyez l’aimant en coupe : au milieu le noyau de fer, autour la bobine, à l’extérieur la paroi de fer, dessous un morceau du toit. Les fils sont colorés tant que le courant passe. Les lignes montrent le champ magnétique, qui fait le tour par le fer et le toit."
+      },
+      "view_scene": "Un aimant de grue au-dessus d’une voiture ou avec la voiture suspendue, et à côté l’aimant en coupe avec noyau, bobine et lignes de champ",
+      "view_pull": "La force d’attraction en tonnes selon le courant, avec l’entrefer choisi et sans entrefer, avec la limite du fer",
+      "scene": {
+        "cut": "En coupe",
+        "gap": "Entrefer : {{gap}} mm",
+        "field": "Champ : {{field}} T"
+      },
+      "chart": {
+        "along": "Courant en ampères",
+        "limit": "Limite du fer, en tonnes",
+        "flat": "sans entrefer, en tonnes",
+        "yours": "votre entrefer, en tonnes"
+      },
+      "play": {
+        "title": "Avec ou sans courant",
+        "hint": "Soulevez la voiture et laissez-la tomber. Changez ensuite l’entrefer pendant qu’elle est suspendue.",
+        "caption": "Plus il y a de lignes, plus le champ est fort ; quatre de chaque côté veulent dire que le fer est presque plein. À droite, le toit est dessiné bien plus épais qu’il n’est. La grue soulève de 3 m, et la chute libre depuis là dure 0,78 s.",
+        "current": "Courant",
+        "turns": "Tours de fil",
+        "turns_hint": "La place pour la bobine reste la même. Plus de tours veut donc dire un fil plus fin.",
+        "gap": "Entrefer",
+        "gap_hint": "La couche d’air entre fer et fer : peinture, rouille, saleté et courbure du toit, comptée aussi épaisse aux deux pôles.",
+        "car": "Voiture",
+        "turn_on": "Mettre le courant",
+        "turn_off": "Couper le courant",
+        "carries": "Peut porter",
+        "field": "Champ magnétique",
+        "heat": "Chaleur dans la bobine",
+        "status": {
+          "off": "Pas de courant : dans ce modèle, l’aimant n’attire pas du tout.",
+          "holds": "Avec le courant : l’aimant peut porter {{pull}} kg. Cela suffit pour la voiture de {{car}} kg.",
+          "weak": "Avec le courant, mais trop faible : l’aimant ne peut porter que {{pull}} kg et la voiture pèse {{car}} kg. Avec {{turns}} tours et cet entrefer, il faudrait {{least}} A."
+        }
+      },
+      "model": {
+        "intro": "Un courant crée un champ magnétique autour de son fil. Dans une bobine, les champs de tous les tours s’ajoutent. Le fer à l’intérieur renforce beaucoup le champ : ses minuscules domaines magnétiques s’alignent et participent.",
+        "loop": "À gauche, ce que la bobine fournit : tours fois courant. À droite, ce que le champ dépense en faisant le tour, d’abord dans le fer, puis dans les deux entrefers.",
+        "gap": "L’air coûte cher. Avec les valeurs du début de la page, 99 % de l’excitation passent dans les deux entrefers de 20 mm chacun. Sans entrefer, le même aimant porterait dans ce modèle 27,6 t au lieu de 2,2 t, et avec 40 mm seulement 0,56 t.",
+        "steel": "Voici comment répond l’acier, ici de l’acier au carbone de nuance 1010. Le champ croît d’abord vite. Quand presque tous les domaines sont alignés, il ne s’ajoute presque plus rien. On dit que le fer est saturé. La courbe ajustée s’arrête à 1,69 T ; dans l’acier réel, le champ continue de monter lentement.",
+        "pull": "Le champ tire sur deux pôles, le noyau et le bord. Deux fois plus de champ tire quatre fois plus fort.",
+        "real": "Le toit d’une vraie voiture n’est qu’une tôle mince. Elle est saturée bien avant l’aimant et tient donc moins bien que la plaque épaisse du calcul. La charge compte aussi à d’autres égards, comme le montre le tableau d’un fabricant : un aimant de grue de 1,65 m de diamètre et de 12,2 kW soulève une boule d’acier de 12,5 t, mais seulement 1,3 t de ferraille en vrac, avec beaucoup d’air entre les morceaux."
+      },
+      "computed": {
+        "intro": "On calcule un circuit magnétique où le champ est partout le même. Le tour complet et la courbe de l’acier donnent ensemble une équation du second degré pour le champ. Elle est résolue directement, sans pas de temps.",
+        "body": "Les mesures sont supposées : un noyau de 40 cm de diamètre, la bobine jusqu’à 80 cm et haute de 20 cm, un chemin de 1,2 m dans le fer. Dans la place de la bobine, 60 % sont du cuivre. Deux chercheurs ont ajusté la courbe de l’acier à des mesures publiées.",
+        "left_out": "Il manque la tôle mince, le champ qui déborde à côté des entrefers ou prend un raccourci, l’échauffement de la bobine et le fait que, dans l’acier réel, le champ continue de monter lentement au-delà de 1,69 T. En réalité, le courant met aussi du temps à venir et à partir. Et le fer sans courant ne perd pas tout son magnétisme : il en reste un peu."
+      },
+      "sweet": {
+        "answer": "Tant que le fer n’est pas plein, le courant rapporte beaucoup : avec les valeurs du début de la page, la charge que l’aimant peut porter passe de 2,2 t à 8,8 t quand on double le courant de 30 A à 60 A. Si le toit est bien plaqué, au contraire, le fer est déjà presque saturé à 30 A. Deux fois plus de courant n’apporte alors que 2,8 %.",
+        "pressure": "Voici la force avec laquelle tire chaque mètre carré de pôle. Comme le fer limite le champ, il limite aussi cette force : dans ce modèle, à 11,6 kg au plus par centimètre carré. Un bon acier de noyau atteint 1,6 à 2 T ; à 2 T, ce seraient 16 kg.",
+        "beyond": "Quelle force un électroaimant peut-il donc avoir ? Avec du fer, autant que ses pôles sont grands : deux fois plus de surface porte deux fois plus. Dans ce modèle, cet aimant ne dépasse jamais 29,1 t. Pour un champ beaucoup plus fort, il faut se passer du fer et faire circuler énormément de courant, par exemple dans des bobines supraconductrices.",
+        "pull_caption": "Le point est votre réglage. La courbe en tirets monte vite puis s’aplatit : le fer est plein. Avec un entrefer, la même limite n’arrive qu’avec beaucoup plus de courant.",
+        "heat": "Le courant tient la voiture sans fournir de travail, puisqu’elle ne bouge pas. Il a pourtant un prix : tout ce qui entre devient de la chaleur dans le fil.",
+        "heat_reads": "À 30 A, ce sont 304 W, à 60 A quatre fois plus, 1216 W. Plus de tours avec d’autant moins de courant ne fait rien gagner quand la place de la bobine est pleine : le fil est alors plus fin et plus long.",
+        "links": "Pourquoi le fer aide, comment un aimant permanent reçoit un interrupteur, et ce qu’une bobine fait d’un aimant qui tombe :"
+      },
+      "symbols": {
+        "N": "le nombre de tours",
+        "I": "le courant",
+        "H": "l’excitation que le courant fournit au fer, par mètre",
+        "L": "le chemin du champ dans le fer",
+        "g": "l’épaisseur d’un entrefer",
+        "B": "le champ magnétique",
+        "mu0": "la constante magnétique, valable pour l’air",
+        "alpha": "l’excitation qu’il faut au fer au début",
+        "beta": "la précocité avec laquelle le fer se remplit : 1/β est la limite du champ",
+        "F": "la force qui tient la voiture",
+        "A": "la surface d’un pôle",
+        "P": "la chaleur produite chaque seconde",
+        "rho": "la résistivité du cuivre",
+        "l": "la longueur moyenne d’un tour",
+        "ACu": "la section du cuivre de tous les tours ensemble"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electromagnet": {
+          "gap": {
+            "title": "Un tesla à travers un millimètre : 796 A",
+            "setting": "Deux entrefers de 0,5 mm, 1 mm en tout.",
+            "reads": "L’excitation pour les entrefers, divisée par le champ.",
+            "why": "Vérifie ce que coûte l’air. La source arrondit ; la page calcule 795,8."
+          },
+          "pressure": {
+            "title": "L’attraction à un tesla : environ 4 atmosphères",
+            "setting": "Les valeurs du début de la page, ramenées à 1 T.",
+            "reads": "La force sur chaque mètre carré de pôle.",
+            "why": "Vérifie comment la force découle du champ. 4 atmosphères font 405 kPa et la source dit « environ » ; la page calcule 398."
+          },
+          "steel": {
+            "title": "L’acier au carbone à 1500 A/m : 1,37 T",
+            "setting": "18 A dans 100 tours, pas d’entrefer, 1,2 m de fer.",
+            "reads": "Le champ dans le fer.",
+            "why": "Vérifie la courbe de l’acier dans le circuit magnétique.",
+            "step": "18 · 100 / 1,2 = 1500 A/m. Dans la courbe : 1500 / (206,42 + 0,59148 · 1500) = 1,372 T."
+          },
+          "doubled": {
+            "title": "Deux fois plus de courant quand le fer est plein : 2,8 % de plus seulement",
+            "setting": "Pas d’entrefer, 60 A au lieu de 30 A.",
+            "reads": "De combien la force d’attraction augmente.",
+            "why": "Vérifie la réponse dans « Le tour ». La source dit que plus de courant n’ajoute alors que peu.",
+            "step": "Sans entrefer, toute l’excitation va dans le fer : 12500 et 25000 A/m. La courbe donne 1,645 et 1,667 T. La force suit le carré : (1,6674 / 1,6448)² = 1,028."
+          },
+          "heat": {
+            "title": "Moitié moins de courant, deux fois plus de tours : la même chaleur",
+            "setting": "15 A dans 1000 tours au lieu de 30 A dans 500.",
+            "reads": "La chaleur dans la bobine.",
+            "why": "Vérifie que l’avantage s’annule quand la place est pleine.",
+            "step": "Pour 500 tours : chaque fil a 0,6 · 0,04 m² / 500 = 48 mm² de cuivre. Il mesure 500 · 1,885 m = 942 m et a 0,338 Ω. 30² · 0,338 = 304 W."
+          },
+          "least": {
+            "title": "Le plus petit courant qui tient la voiture : 22,05 A",
+            "setting": "Les valeurs du début de la page. Le réglage prend le pas juste au-dessus, 22,5 A.",
+            "reads": "La force d’attraction à ce courant exactement.",
+            "why": "Vérifie le courant qu’indique la ligne d’état quand la force ne suffit pas.",
+            "step": "La voiture pèse 1200 kg · 9,80665 m/s² = 11,77 kN. De cette force découle le champ, 0,343 T, et du tour complet le courant. Calculé avec lui, on doit retrouver 11,77 kN."
+          }
+        }
+      },
+      "symbols": {
+        "electromagnet_N": "le nombre de tours",
+        "electromagnet_I": "le courant",
+        "electromagnet_H": "l’excitation que le courant fournit au fer, par mètre",
+        "electromagnet_L": "le chemin du champ dans le fer",
+        "electromagnet_g": "l’épaisseur d’un entrefer",
+        "electromagnet_B": "le champ magnétique",
+        "electromagnet_mu0": "la constante magnétique, valable pour l’air",
+        "electromagnet_alpha": "l’excitation qu’il faut au fer au début",
+        "electromagnet_beta": "la précocité avec laquelle le fer se remplit : 1/β est la limite du champ",
+        "electromagnet_F": "la force qui tient la voiture",
+        "electromagnet_A": "la surface d’un pôle",
+        "electromagnet_P": "la chaleur produite chaque seconde",
+        "electromagnet_rho": "la résistivité du cuivre",
+        "electromagnet_l": "la longueur moyenne d’un tour",
+        "electromagnet_ACu": "la section du cuivre de tous les tours ensemble",
+        "electromagnet_Theta": "la part de l’excitation qu’il faut aux deux entrefers"
+      }
+    }
+  }
+}

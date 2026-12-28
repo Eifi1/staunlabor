@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "lightstring": {
+      "at": {
+        "strings": "Tres guirnaldas con el mismo número de bombillitas de filamento, de la misma potencia, cuelgan de la misma tensión. En las tres se han fundido las mismas bombillas; llevan una cruz.",
+        "gap": "La guirnalda de arriba queda totalmente a oscuras. En la del medio un puente cierra el hueco, y las bombillas restantes brillan algo más. En la de abajo solo falta la luz de las fundidas. Deje que se fundan más."
+      },
+      "view_strings": "Tres guirnaldas con las mismas bombillas fundidas: en serie, en serie con puentes, en paralelo",
+      "view_chart": "Luz y vida de una bombilla con el 100 a 120 % de su tensión",
+      "scene": {
+        "plain": "En serie",
+        "bridged": "En serie, con puentes",
+        "parallel": "En paralelo",
+        "each": "{{volts}} V por bombilla",
+        "dark": "apagada, sin corriente"
+      },
+      "chart": {
+        "up": "Porcentaje de lo normal",
+        "along": "Tensión en la bombilla, %",
+        "light": "Luz",
+        "life": "Vida"
+      },
+      "play": {
+        "title": "Se funde una bombilla",
+        "hint": "Deje que se fundan bombillas y compare las tres guirnaldas. Cambie luego cuántas bombillas tiene cada una.",
+        "caption": "A la izquierda el enchufe; al lado, el hilo de ida y el de vuelta. Amarillo: la bombilla luce, y el halo crece con su luz, como mucho hasta el triple. Cruz: fundida. Arco de color: el puente. Hilo discontinuo: no pasa corriente.",
+        "burn": "Fundir una",
+        "replace": "Cambiarlas todas",
+        "failed": "Bombillas fundidas",
+        "lamps": "Bombillas por guirnalda",
+        "lamps_hint": "En serie cada bombilla está hecha para su parte de la tensión; en paralelo, para toda.",
+        "bridge": "Resistencia del puente",
+        "bridge_hint": "En comparación con una bombilla encendida. 0 %: un cortocircuito limpio. Con 100 % todo sigue igual para las demás; una patente de 1980 describe más o menos puentes así.",
+        "supply": "Tensión",
+        "supply_hint": "Un enchufe tiene 230 V en Suiza y 120 V en EE. UU.",
+        "power": "Potencia por bombilla",
+        "power_hint": "Con su propia tensión. El vatio del principio se eligió para esta página.",
+        "figures": "Con puentes, y las corrientes comparadas",
+        "life": "Vida de las restantes",
+        "string_light": "Luz de toda la guirnalda",
+        "whole": "Corriente, todas sanas",
+        "bridged": "Corriente con puentes",
+        "parallel": "Corriente en paralelo",
+        "status": {
+          "whole": "Las {{lamps}} bombillas lucen en cada guirnalda. En serie cada una recibe {{own}} V.",
+          "more": "En serie todo está a oscuras. Con puentes siguen luciendo {{left}} bombillas, cada una con {{volts}} V en vez de {{own}} V y {{light}} veces su luz. En paralelo las demás lucen como antes.",
+          "rough": "En serie todo está a oscuras. Con puentes siguen luciendo {{left}} bombillas, cada una con {{volts}} V en vez de {{own}} V. Tan por encima de su tensión, la luz y la vida son aquí solo una estimación tosca. En paralelo las demás lucen como antes.",
+          "same": "En serie todo está a oscuras. Con puentes siguen luciendo {{left}} bombillas, cada una con {{own}} V como antes: el puente se queda con tanta tensión como antes la bombilla. En paralelo las demás lucen como antes."
+        }
+      },
+      "model": {
+        "intro": "La corriente necesita un camino cerrado: del enchufe hacia fuera y de vuelta. En serie, ese único camino pasa por cada bombilla. Si se funde un filamento, el camino se corta, y se corta para todas.",
+        "row": "En serie, bombillas iguales se reparten la tensión. 20 bombillas a 230 V reciben 11,5 V cada una, y para eso están hechas. Una sola conectada al enchufe se fundiría.",
+        "power": "La corriente que toma toda la guirnalda. Es la misma sea cual sea el cableado: 87 milésimas de amperio para 20 bombillas de 1 W. En serie toda esta corriente pasa por cada bombilla; en paralelo, por cada una solo una veinteava parte, 4,3 milésimas.",
+        "beside": "En paralelo, cada bombilla está por su cuenta entre los dos hilos, a toda la tensión. Si una falla, solo falta su propia corriente. Las demás conservan tensión, corriente y luz.",
+        "real": "¿Por qué entonces en serie? Porque las bombillitas solo aguantan unos pocos voltios, y así no hace falta transformador. En EE. UU., con 120 V, son corrientes las series de 50 bombillas de 2,5 V. Las bombillas grandes, para toda la tensión, van allí en paralelo."
+      },
+      "computed": {
+        "intro": "Se busca la tensión que recibe cada bombilla restante en la guirnalda con puentes. De ella se siguen la corriente, la luz y la vida.",
+        "current": "Más tensión empuja más corriente por el filamento, pero no en la misma medida: se calienta más, y el wolframio caliente conduce peor. Una regla práctica para bombillas de filamento da el exponente.",
+        "bridge": "Todas las tensiones de la serie suman la del enchufe. Si el puente no tiene resistencia, todo queda para las demás bombillas. Si la tiene, la solución se busca por bisección.",
+        "limits": "Según su fuente, las reglas prácticas solo valen para unos pocos por ciento más o menos de tensión. La Wikipedia alemana muestra luz y vida hasta un 20 % más: la luz se duplica y la vida baja un 95 %. Esta página calcula ahí 1,86 veces la luz y el 5,4 % de la vida. Más arriba, las cifras son solo una indicación.",
+        "left_out": "No se incluyen la resistencia de los hilos, el instante en que se cierra el puente, el golpe de corriente al encender ni las pequeñas diferencias entre bombillas. Todas son de filamento. Los diodos luminosos no siguen estas reglas."
+      },
+      "sweet": {
+        "answer": "En serie solo hay un camino para la corriente. Una sola bombilla fundida lo corta, y por eso se apaga toda la guirnalda. En paralelo cada bombilla tiene su propio camino, y solo falta la fundida.",
+        "skin": "El truco de muchas bombillitas para serie: junto al filamento hay un hilo con una piel aislante muy fina, por ejemplo de aluminio anodizado. Mientras la bombilla luce, ahí solo hay unos voltios, y la piel aguanta. Si el filamento se rompe, ya no pasa corriente y las demás bombillas no se llevan tensión. Toda la tensión del enchufe queda en el hueco. Perfora la piel, y el hilo vuelve a cerrar el camino.",
+        "volts": "Después, menos bombillas se reparten la misma tensión. Si falta una de 20, las demás reciben 12,1 V en vez de 11,5 V. Aquí el puente no tiene resistencia.",
+        "powers": "Un poco más de tensión ya cuenta mucho. Según las reglas prácticas, un 5,3 % más (20/19 veces la tensión) da un 19 % más de luz, pero deja solo el 44 % de la vida.",
+        "caption": "Lo que hace más tensión con una bombilla de filamento, según las reglas prácticas. Los puntos en la línea discontinua son su guirnalda con puentes; por encima del 120 % faltan.",
+        "string": "Lo sorprendente: con una bombilla menos, esta guirnalda en conjunto brilla un 13 % más que antes y toma un 3 % más de corriente.",
+        "next": "Pero las restantes envejecen antes. Si falta una de 20, queda el 44 % de la vida; con dos, el 19 %; con tres, el 7 %. En una guirnalda de 50 bombillas una sola importa menos: ahí queda el 72 %.",
+        "pulled": "Una guirnalda con puentes también puede apagarse del todo: si un puente no se cierra, o si una bombilla está floja o falta, pues el puente va dentro de ella. Algunas guirnaldas tienen además una bombilla marcada sin puente. Actúa como fusible cuando han fallado varias otras.",
+        "links": "Por qué se funden las bombillas, cómo un diodo puentea células solares en serie y qué hace un fusible:"
+      },
+      "symbols": {
+        "U": "la tensión del enchufe",
+        "n": "el número de bombillas de la guirnalda",
+        "k": "el número de bombillas fundidas",
+        "U0": "la tensión para la que está hecha una bombilla de la serie",
+        "UL": "la tensión en cada bombilla restante",
+        "I": "la corriente de la guirnalda cuando lucen todas",
+        "P": "la potencia de una bombilla a su propia tensión",
+        "L": "la luz de una bombilla restante, comparada con la de antes",
+        "D": "su vida, comparada con la que tiene a su propia tensión",
+        "Ip": "la corriente de la guirnalda en paralelo",
+        "IL": "la corriente por las bombillas restantes",
+        "RB": "la resistencia de un puente"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lightstring_U": "la tensión del enchufe",
+        "lightstring_n": "el número de bombillas de la guirnalda",
+        "lightstring_k": "el número de bombillas fundidas",
+        "lightstring_U0": "la tensión para la que está hecha una bombilla de la serie",
+        "lightstring_UL": "la tensión en cada bombilla restante",
+        "lightstring_I": "la corriente de la guirnalda cuando lucen todas",
+        "lightstring_P": "la potencia de una bombilla a su propia tensión",
+        "lightstring_L": "la luz de una bombilla restante, comparada con la de antes",
+        "lightstring_D": "su vida, comparada con la que tiene a su propia tensión",
+        "lightstring_LK": "la luz de toda la guirnalda con puentes, comparada con la de antes"
+      },
+      "cases": {
+        "lightstring": {
+          "four": {
+            "title": "Cuatro bombillas a 12 V: 3 V cada una",
+            "setting": "Cuatro bombillas sanas, 12 V.",
+            "reads": "La tensión por bombilla en serie.",
+            "why": "Comprueba que bombillas iguales se reparten la tensión por igual."
+          },
+          "twenty": {
+            "title": "20 bombillas a 120 V: 6 V cada una",
+            "setting": "20 bombillas sanas en un enchufe de EE. UU., 120 V.",
+            "reads": "La tensión por bombilla en serie.",
+            "why": "Es lo que aguanta la piel del puente mientras la bombilla luce. La cifra está en una patente sobre estos puentes."
+          },
+          "mini": {
+            "title": "50 minibombillas: 0,17 A",
+            "setting": "50 bombillas de 0,425 W a 120 V, es decir, 2,5 V por 0,17 A.",
+            "reads": "La corriente de toda la guirnalda.",
+            "why": "Compara con una bombillita corriente. La página calcula 0,177 A porque supone las bombillas hechas para 2,4 V exactos, la cincuentava parte de 120 V."
+          },
+          "brighter": {
+            "title": "20 % más de tensión: el doble de luz",
+            "setting": "Dos de doce bombillas fundidas y puenteadas: las diez restantes reciben un 20 % más de tensión.",
+            "reads": "La luz de una bombilla restante, comparada con la de antes.",
+            "why": "Contrasta la regla práctica en su límite con una segunda fuente. La página calcula 1,86; la fuente lee «se duplica» en un diagrama."
+          },
+          "shorter": {
+            "title": "20 % más de tensión: el 5 % de la vida",
+            "setting": "Dos de doce bombillas fundidas y puenteadas: las diez restantes reciben un 20 % más de tensión.",
+            "reads": "La vida de una bombilla restante, comparada con la que tiene a su propia tensión.",
+            "why": "Comprueba la más empinada de las reglas prácticas. La fuente dice «un 95 %» menos; la página calcula 0,054."
+          },
+          "whole": {
+            "title": "Una bombilla menos, y la guirnalda brilla más",
+            "setting": "Una de 20 bombillas fundida, su puente sin resistencia.",
+            "reads": "La luz de toda la guirnalda, comparada con la de antes.",
+            "why": "Comprueba el resultado más sorprendente de la página.",
+            "step": "Cada bombilla restante recibe 20/19 = 1,0526 veces la tensión y da 1,0526 elevado a 3,4 = 1,191 veces la luz. Quedan 19 de 20 bombillas: 0,95 · 1,191 = 1,13."
+          }
+        }
+      }
+    }
+  }
+}

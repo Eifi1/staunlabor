@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "spacegyros": {
+      "at": {
+        "station": "La Station spatiale internationale vole à plat au-dessus de la Terre. Elle doit se retourner la tête en bas, sans propulseurs. Sur son ossature tournent quatre lourdes roues, les gyroscopes, à 6600 tours par minute chacune. Des moteurs peuvent incliner leurs axes dans toutes les directions.",
+        "task": "Quand un moteur incline l’axe d’un gyroscope, la station tourne en retour. Cela marche jusqu’à ce que tous les gyroscopes pointent du même côté. Essayez avec quelle rapidité et quelle lenteur la station peut tourner."
+      },
+      "view_scene": "À gauche, la station spatiale de côté au-dessus de la Terre ; à droite, ses gyroscopes autour de l’axe de rotation",
+      "view_held": "Le moment cinétique dans les gyroscopes au cours du temps",
+      "view_parts": "Ce que donne la gravité, ce que demande la rotation et ce que retiennent les gyroscopes",
+      "view_need": "Le maximum que les gyroscopes doivent retenir selon la durée de la rotation",
+      "scene": {
+        "earth": "Terre",
+        "flight": "Sens du vol",
+        "pull": "Gravité : {{torque}} N·m",
+        "gyros": "Les gyroscopes",
+        "tilt": "inclinés de {{tilt}}°",
+        "full": "pleins à {{share}} %"
+      },
+      "chart": {
+        "held": "Moment cinétique dans les gyroscopes (N·m·s)",
+        "full": "pleins",
+        "minutes": "Minutes depuis le départ",
+        "caption": "La courbe montre ce que retiennent les gyroscopes ; aux lignes pointillées, ils sont pleins. La partie grise est la demi-heure après la rotation. La suite en trait fin est ce qu’ils auraient encore dû retenir ; elle peut sortir de l’image. Le trait vertical est l’instant de l’image du dessus.",
+        "spin": "Moment cinétique (N·m·s)",
+        "given": "de la gravité",
+        "turning": "pour la rotation",
+        "rest": "dans les gyroscopes",
+        "need": "Maximum dans les gyroscopes (N·m·s)",
+        "length": "Durée de la rotation en minutes"
+      },
+      "play": {
+        "title": "Tournez la station spatiale",
+        "hint": "Réglez de combien et pendant combien de temps la station doit tourner, puis lancez. Dix minutes passent en une seconde. Quand les gyroscopes sont pleins, tout s’arrête.",
+        "caption": "À gauche, la station tourne le nez vers le bas ; la flèche courbe est le couple de la gravité. À droite, chaque flèche porte un gyroscope. La ligne pointillée est l’axe de rotation, dessiné ici debout : à gauche, il pointe vers vous. Les gyroscopes se referment vers lui comme un parapluie.",
+        "minutes": "Durée de la rotation",
+        "minutes_hint": "le temps que met la station, de l’arrêt à l’arrêt",
+        "angle_deg": "Angle",
+        "angle_deg_hint": "180° signifie la tête en bas",
+        "gyros": "Gyroscopes en service",
+        "pull": "La gravité tire inégalement",
+        "pull_hint": "Elle tire plus fort en bas qu’en haut, et cela fait tourner la station. Désactivée : comme si la Terre était très loin.",
+        "most": "Toute la rotation demande au plus",
+        "capacity": "Les gyroscopes peuvent retenir",
+        "fastest": "Rotation la plus rapide",
+        "deg_min": "°/min",
+        "hold": "Gravité à la fin (avec un moins : en arrière)",
+        "status": {
+          "ready": "La station est à plat et en équilibre. Ses gyroscopes pointent vers l’extérieur tout autour et se compensent.",
+          "turning": "Après {{min}} min, la station a tourné de {{angle}}°. Les gyroscopes sont inclinés de {{tilt}}° et pleins à {{share}} %.",
+          "full_turning": "Après {{min}} min, à {{angle}}°, tous les gyroscopes pointent du même côté : pleins. La rotation demande plus d’élan qu’ils n’en donnent avec la gravité. Il faudrait maintenant des propulseurs.",
+          "full_pull": "Après {{min}} min, à {{angle}}°, tous les gyroscopes pointent du même côté : pleins. La gravité donne plus d’élan que la rotation n’en demande. Il faudrait maintenant des propulseurs.",
+          "full_back": "Après {{min}} min, à {{angle}}°, tous les gyroscopes pointent du même côté : pleins. La gravité tire trop longtemps la station en arrière. Il faudrait maintenant des propulseurs.",
+          "full_holding": "La station a tourné de {{angle}}°, mais elle n’est pas en équilibre. La tenir là a rempli les gyroscopes : après {{min}} min, tous pointent du même côté.",
+          "holding": "La station a tourné de {{angle}}°, mais elle n’est pas en équilibre. La gravité la fait tourner avec {{torque}} N·m, et les gyroscopes résistent jusqu’à être pleins après {{min}} min.",
+          "done": "Après {{min}} min, la station a tourné de {{angle}}°. Les gyroscopes sont de nouveau vides, et rien ne fait tourner la station : elle peut rester ainsi."
+        }
+      },
+      "model": {
+        "intro": "Le modèle est la station spatiale de mars 2007, 211 tonnes, prise comme un corps rigide. Elle tourne dans le plan de son orbite. Toute roue qui tourne a un moment cinétique, un élan de rotation, qui pointe le long de son axe. Au départ, les axes des gyroscopes pointent vers l’extérieur tout autour, et les moments cinétiques se compensent.",
+        "held": "Voici le moment cinétique que les gyroscopes retiennent ensemble le long de l’axe de rotation quand chacun est incliné de δ vers lui.",
+        "limit": "Chaque gyroscope a 4760 N·m·s. À δ = 90°, les quatre pointent du même côté et retiennent ensemble 19 040 N·m·s. Pas davantage : on dit qu’ils sont saturés. Pour les vider, il faut un couple venu de l’extérieur : celui de propulseurs ou, comme lors de la vraie rotation de mars 2007, celui de la gravité.",
+        "gravity": "Le couple de la gravité sur la station. À plat (0°), debout (90°) et la tête en bas (180°), il est nul ; à 45°, il est le plus grand.",
+        "why": "La gravité tire un peu plus fort sur l’extrémité du bas que sur celle du haut. À 45°, cela fait 57,4 N·m, comme si l’on tirait sur une clé d’un mètre avec le poids de presque 6 kg. Mais cela ne cesse pas : si la station est tenue inclinée à 45°, les gyroscopes vides sont pleins en 5,5 minutes. À 1° seulement de l’équilibre, ils sont pleins après 2,6 heures.",
+        "balance": "Ce que retiennent les gyroscopes : tout ce que la gravité a donné jusque-là, moins ce que la station demande pour tourner.",
+        "empty": "Sur 180°, la gravité reprend dans la seconde moitié ce qu’elle a donné dans la première. À la fin, les gyroscopes sont vides. Sur 90°, la seconde moitié manque : par ce chemin, la rotation ne réussit jamais dans le modèle, quelle que soit sa durée (de 20 à 240 minutes).",
+        "real": "La vraie station n’était pas tout à fait à plat : ses masses sont de travers, et selon ces chiffres elle est inclinée de 8,2° à l’équilibre. Elle a volé à 8,5° et à 8°. La page compte l’angle à partir de l’équilibre.",
+        "to_wheel": "Au lieu d’incliner l’axe, on peut aussi faire tourner une roue plus vite. C’est ce que fait un télescope spatial :",
+        "to_swivel": "Incliner une roue qui tourne et tourner soi-même en retour, cela marche aussi sur une chaise :"
+      },
+      "computed": {
+        "numbers": "La masse et les moments d’inertie viennent d’un rapport sur le vol de mars 2007, le moment cinétique d’un gyroscope d’actes de la NASA de 2010. Le moment d’inertie dit combien une chose est difficile à faire tourner : autour de l’axe de rotation, il vaut 37,9 millions de kg·m². La station met 91 minutes pour faire le tour de la Terre.",
+        "path": "Le chemin est fixé : la rotation commence et finit en douceur, et elle est la plus rapide au milieu.",
+        "integral": "La page calcule l’intégrale par la méthode de Simpson en 120 morceaux, et trouve l’instant où les gyroscopes sont pleins en coupant sans cesse en deux. Tout le reste est une formule fermée.",
+        "without": "Sans gravité, seule la rotation compte, et sur ce parcours en douceur, on ne peut pas aller plus vite que cela. Pour 180° avec quatre gyroscopes, il faut 208,5 minutes.",
+        "left_out": "Laissés de côté : une telle rotation fait aussi sortir un peu la station de son plan, la poussée de l’air raréfié, les panneaux solaires qui tournent, la façon dont la vraie commande partage le travail entre les gyroscopes et la vitesse à laquelle on peut les incliner. Le chemin de la rotation et la demi-heure qui suit sont le choix de la page."
+      },
+      "sweet": {
+        "answer": "Elle incline les axes de ses gyroscopes. L’élan de rotation que les gyroscopes gagnent dans un sens, la station le gagne dans l’autre. Ce sont des moteurs électriques qui inclinent ; il ne faut pas de carburant. Mais la station est lourde : même si les quatre pointent du même côté, leur élan seul ne suffit que pour 1,7° par minute.",
+        "gravity": "Pourtant, dans une rotation de 180° en 80 minutes, elle tourne au milieu à 4,5° par minute. C’est possible parce que la gravité aide : elle tend à mettre la station debout. Jusque-là elle entraîne la rotation, ensuite elle la freine. Les gyroscopes ne retiennent que la différence.",
+        "parts": "La rotation de 180° en 80 minutes : la gravité donne jusqu’à 60 400 N·m·s, la rotation en demande jusqu’à 49 600, et il en reste au plus 14 800 dans les gyroscopes. En pointillé : pleins.",
+        "window": "Il ne faut donc aller ni trop vite ni trop lentement. En 60 minutes, la rotation demande trop, et les gyroscopes sont pleins après 12 minutes déjà. En 120 minutes, la gravité donne trop, et ils sont pleins après 41 minutes. Dans le modèle, cela réussit en 73 à 86 minutes, avec trois gyroscopes seulement en 82, et avec deux jamais.",
+        "need": "Le maximum que quatre gyroscopes doivent retenir pour 180°, selon la durée. Ils ne suffisent que là où la courbe est sous la ligne pointillée.",
+        "flown": "La vraie station a tourné de 180° le 3 mars 2007, sans carburant et avec trois gyroscopes seulement. Elle l’a fait autrement qu’ici : autour de son axe vertical, si bien qu’elle volait ensuite en marche arrière, sur un chemin courbe calculé d’avance, en 10 000 secondes, un peu plus de 2,7 heures. Les gyroscopes n’ont jamais été pleins à plus de 76 %. La même rotation avec des propulseurs avait coûté deux mois plus tôt environ 50 kg de carburant."
+      },
+      "symbols": {
+        "H": "moment cinétique que les gyroscopes retiennent ensemble",
+        "h": "moment cinétique d’un gyroscope",
+        "N": "nombre de gyroscopes",
+        "delta": "angle dont chacun est incliné vers l’axe de rotation",
+        "M": "couple de la gravité",
+        "n": "vitesse angulaire de la station sur son orbite",
+        "dJ": "différence entre le plus grand et le plus petit moment d’inertie dans le plan de la rotation",
+        "theta": "angle dont la station a déjà tourné",
+        "J": "moment d’inertie de la station autour de l’axe de rotation",
+        "t": "temps depuis le départ",
+        "dtheta": "vitesse angulaire de la rotation",
+        "Theta": "angle de toute la rotation",
+        "T": "durée de la rotation",
+        "Tmin": "durée la plus courte sans gravité, sur ce parcours"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacegyros": {
+          "capacity": {
+            "title": "Quatre gyroscopes retiennent 18 981 N·m·s",
+            "setting": "Quatre gyroscopes, tous inclinés du même côté.",
+            "reads": "Rapport de la NASA de 2003 : chaque gyroscope a 4745 N·m·s, et quatre ensemble retiennent au plus 18 981. Une communication de 2010 donne 4760 à un gyroscope ; c’est avec cela que la page calcule.",
+            "why": "Vérifie quand les gyroscopes sont pleins."
+          },
+          "torque": {
+            "title": "Un gyroscope fait tourner avec 258 N·m",
+            "setting": "Un gyroscope dont l’axe est incliné à 3,1° par seconde.",
+            "reads": "Communication de 2010 : un gyroscope peut donner un couple de 258 N·m. Rapport de la NASA de 2003 : on ne l’incline pas à plus de 3,1° par seconde.",
+            "why": "Vérifie le moment cinétique d’un gyroscope par le couple qu’il donne quand on l’incline."
+          },
+          "balance": {
+            "title": "La station vole inclinée de 8,5°",
+            "setting": "Les moments d’inertie de mars 2007.",
+            "reads": "Rapport sur le vol : avant la rotation, la station était inclinée de 8,5°, après, de 8°.",
+            "why": "Vérifie l’équilibre à partir duquel la page compte. La vraie station compense aussi la poussée de l’air raréfié ; c’est pourquoi 5 % d’écart sont admis."
+          },
+          "hold": {
+            "title": "Inclinée à 45° : 57,4 N·m",
+            "setting": "45° en 30 minutes ; la gravité à la fin.",
+            "reads": "Rapport de la NASA de 2003 : le couple de la gravité découle de 3n² et des moments d’inertie ; ceux-ci sont dans le rapport sur le vol de 2007, et n dans un article sur de telles rotations.",
+            "why": "Vérifie le couple de la gravité.",
+            "step": "Dans le plan de la rotation, 3n² fois le produit vectoriel devient la formule ci-dessus. ΔJ est l’écart entre les deux solutions de l’équation du second degré des moments principaux d’inertie, 29,1 millions de kg·m² ; avec sin 90° = 1, il reste 57,4 N·m."
+          },
+          "still": {
+            "title": "Sans gravité : 180° en 209 minutes",
+            "setting": "180° en 209 minutes, gravité désactivée.",
+            "reads": "Rapport sur le vol : le moment d’inertie autour de l’axe transversal.",
+            "why": "Vérifie ce que la rotation demande à elle seule.",
+            "step": "Sur le chemin de cette page, la rotation est au milieu deux fois plus rapide qu’en moyenne, donc 2Θ/T. Multiplié par le moment d’inertie, cela fait 18 999 N·m·s, juste un peu moins que ce que quatre gyroscopes peuvent retenir."
+          },
+          "back": {
+            "title": "La tête en bas, les gyroscopes sont de nouveau vides",
+            "setting": "180° en 80 minutes.",
+            "reads": "Rapport de la NASA de 2003 : le couple de la gravité découle de 3n², des moments d’inertie et de la direction de la Terre. Il ne dépend donc que de l’orientation de la station par rapport à la Terre.",
+            "why": "Vérifie l’intégrale du couple.",
+            "step": "À chaque angle avant 90° en correspond un après, où la gravité fait tourner aussi fort dans l’autre sens et que la station franchit aussi vite. Sur toute la rotation, tout se compense : 0 N·m·s."
+          }
+        }
+      },
+      "symbols": {
+        "spacegyros_H": "moment cinétique que les gyroscopes retiennent ensemble",
+        "spacegyros_h": "moment cinétique d’un gyroscope",
+        "spacegyros_M": "couple de la gravité",
+        "spacegyros_n": "vitesse angulaire de la station sur son orbite",
+        "spacegyros_theta": "angle dont la station a déjà tourné",
+        "spacegyros_dJ": "différence entre le plus grand et le plus petit moment d’inertie dans le plan de la rotation",
+        "spacegyros_J": "moment d’inertie de la station autour de l’axe de rotation",
+        "spacegyros_Theta": "angle de toute la rotation",
+        "spacegyros_t": "temps depuis le départ",
+        "spacegyros_ddelta": "vitesse angulaire à laquelle l’axe est incliné",
+        "spacegyros_T": "couple d’un gyroscope sur la station",
+        "spacegyros_eps": "angle dont la station est inclinée à l’équilibre",
+        "spacegyros_Ixz": "produit d’inertie : à quel point les masses sont de travers",
+        "spacegyros_Iz": "moment d’inertie autour de l’axe vertical",
+        "spacegyros_Ix": "moment d’inertie autour de l’axe long",
+        "spacegyros_time": "durée de la rotation"
+      }
+    }
+  }
+}

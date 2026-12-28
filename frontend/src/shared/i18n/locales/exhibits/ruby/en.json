@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "ruby": {
+      "at": {
+        "stone": "A cut stone lies on a light table. If it is pure corundum, only aluminium and oxygen, it is as clear as glass. Swap every hundredth aluminium atom for a chromium atom, and it is red: a ruby.",
+        "same": "The same chromium also colours the emerald, and that is green. There it sits in another crystal, beryl. Beside the stone, a thousand of its aluminium places are drawn as dots. The thick ones hold chromium."
+      },
+      "view_stone": "A cut stone on a bright table in its colour, beside it a thousand dots for its aluminium places, those with chromium thick",
+      "view_spectrum": "The colours from 380 to 720 nm, how much of each comes through the stone and how strongly chromium takes it",
+      "view_levels": "The two energy levels of chromium in ruby and in emerald, between them an arrow in the colour of the light that lifts an electron",
+      "view_ribbon": "Two bands of colour: the stone’s colour from the weak to the strong crystal field, in daylight and under a light bulb",
+      "play": {
+        "title": "Colour a stone",
+        "hint": "Set how much chromium is in the stone and how strongly its neighbours act on it. The buttons bring ruby, emerald and the stone without chromium.",
+        "caption": "On the left the stone: in the middle the light crosses its full thickness, at the rim less. On the right a thousand aluminium places, the thick dots are chromium.",
+        "ruby": "Ruby",
+        "emerald": "Emerald",
+        "clear": "No chromium",
+        "host": "Crystal",
+        "hosts": {
+          "corundum": "Corundum",
+          "beryl": "Beryl"
+        },
+        "light": "Lamp",
+        "lights": {
+          "daylight": "Daylight",
+          "bulb": "Light bulb"
+        },
+        "field": "Crystal field",
+        "field_hint": "How far the chromium’s neighbours push the energies of its electrons apart. Emerald 2.05 eV, ruby 2.23 eV.",
+        "amount": "Chromium on 1000 places",
+        "amount_hint": "10 means: every hundredth aluminium atom is swapped for chromium.",
+        "thick": "Thickness",
+        "thick_hint": "The light’s way through the middle of the stone.",
+        "tiles": {
+          "first": "Band 1, takes most at",
+          "second": "Band 2, takes most at",
+          "window": "Gap between them at",
+          "bright": "Brightness, without chromium 100 %",
+          "depth": "Optical depth at a band"
+        },
+        "status": {
+          "none": "Without chromium the crystal is colourless.",
+          "dark": "The stone is almost black: it is less than a hundredth as bright as without chromium.",
+          "clear": "The stone is almost colourless.",
+          "red": "The stone is deep red.",
+          "crimson": "The stone is red with a touch of purple.",
+          "purple": "The stone is pink to purple.",
+          "violet": "The stone is violet.",
+          "blue": "The stone is blue.",
+          "teal": "The stone is blue-green.",
+          "green": "The stone is green.",
+          "share": "Of its brightness, {{red}} % comes from yellow to red light; for the lamp’s own light it is {{lamp}} %."
+        }
+      },
+      "chart": {
+        "wavelength": "Wavelength in nm",
+        "field": "Crystal field in eV",
+        "caption": "At the top all colours, below them how much of each comes through the stone. The line shows how strongly chromium takes them. The numbers stand above its two peaks, the bands."
+      },
+      "model": {
+        "clear": "Pure corundum is colourless: its electrons are all paired and bound so tightly that visible light cannot lift them. A chromium ion brings three unpaired electrons along, and less energy is enough for them.",
+        "field": "Six oxygen ions sit around each chromium ion. Some orbitals of its electrons point at them, others between them. In the first an electron needs more energy. Here the difference is called the crystal field, written Δ.",
+        "levels": "The lower and the upper level in both stones. The arrow has the colour of the light that lifts an electron and vanishes in doing so.",
+        "lift": "Light whose energy is just Δ lifts an electron to the upper level. In ruby that is yellow-green light of 556 nm, in emerald orange light of 605 nm.",
+        "second": "A second band lies in the violet, at 406 nm in ruby and 434 nm in emerald. Between them a gap remains: in ruby in the blue at 464 nm, in emerald at 499 nm, where blue passes into green.",
+        "leaves": "The stone’s colour is what is left. In ruby mostly red comes through, and a little blue. In emerald the light of the gap comes through and only a little red. With 1 chromium on 100 places and 5 mm of thickness, yellow to red light gives 92 % of the brightness in ruby, 6 % in emerald.",
+        "beer": "The share of the light that comes through. Every further layer takes the same share of what is left. That is why a little chromium in thin corundum looks pink and a lot in thick corundum deep red. The exponent without its minus is called the optical depth.",
+        "glow": "A real ruby is redder still than here. The light it takes up makes it glow red itself, at 694 nm. This page does not count that glow.",
+        "laser": "In 1960 the first laser beam came from this glow of a ruby:",
+        "leaf": "Here, too, the colour is what is left:",
+        "dye": "Colour from a molecule instead of a single ion:",
+        "dot": "Colour from the size of a grain:",
+        "eye": "How the eye makes one colour out of many wavelengths:"
+      },
+      "symbols": {
+        "lambda1": "wavelength the first band takes most strongly",
+        "delta": "crystal field: distance between the two levels",
+        "hc": "Planck’s constant times the speed of light, 1239.8",
+        "T": "share of the light that comes through",
+        "n": "chromium ions per cubic centimetre",
+        "d": "thickness of the stone",
+        "sigma": "area with which one chromium ion catches light of this colour",
+        "E12": "energy of the light at the middle of band 1 and band 2",
+        "B": "how strongly the electrons repel each other, 0.080",
+        "sigma0": "the area at the peak of a band, 1.62 · 10⁻¹⁹",
+        "E": "energy of the light",
+        "Ei": "middle of band 1 or 2",
+        "w": "half the band’s width at half its height, towards red: 0.108 and 0.155, towards violet: 0.187 and 0.244"
+      },
+      "computed": {
+        "system": "The crystal field gives where the two bands lie, from that follows the share of each of 81 wavelengths that comes through, and from that the colour the eye makes of the lamp’s light. Nothing runs in time, everything is a formula. The paper under the stone counts as white under either lamp.",
+        "bands": "The middles of the two bands. The first follows the crystal field exactly. For the second it also counts how the three electrons repel each other.",
+        "shape": "Each band is a bell, steeper towards the red than towards the violet. Both are equally high.",
+        "places": "In beryl the aluminium places are 7.6 times less dense than in corundum. So 1 in 100 means much less chromium in the light’s way in emerald: an optical depth of 5.0 instead of 38.2 at 5 mm.",
+        "sources": "Measured are the two crystal fields and how strongly chromium in corundum takes light, to within 7.6 %, for light along the crystal’s axis. The shape of the bands is fitted to that measurement.",
+        "assumed": "It is assumed that chromium in beryl takes light as strongly and in bands as wide as in corundum. In real emeralds the bands are wider. The number B is chosen so that ruby’s second band lies near the measured 409 nm.",
+        "left_out": "Left out are the stone’s own glow, the other colour across the crystal’s axis, iron and vanadium in real stones, the reflections inside the cut, and that very much chromium weakens the field itself: pure chromium oxide is green."
+      },
+      "sweet": {
+        "trick": "Ruby and emerald have their colour from the same ion. In emerald the crystal field is only 0.18 eV weaker, by 8 %. That moves the first band from 556 to 605 nm. So the red that ruby lets through is swallowed, and the green is set free.",
+        "caption": "The colour of 5 mm of corundum with 5 chromium on 1000 places when only the crystal field changes.",
+        "between": "In between, the lamp has a say. At 2.14 eV, half way, yellow to red light gives 31 % of the brightness by day and 62 % under a light bulb (2 chromium on 1000 places, 5 mm of corundum). There is such a stone: alexandrite is green by day and red under a light bulb. In the model the change stays weaker, and the stone is violet both times.",
+        "why": "Why is the field weaker in emerald? For a long time it was said that the oxygen there is further from the chromium. Measurements found the same distance in both stones, to within 0.001 nm. According to newer calculations, the ions further out matter, too."
+      }
+    },
+    "checks": {
+      "cases": {
+        "ruby": {
+          "ruby_first": {
+            "title": "What ruby takes: 560 nm",
+            "setting": "Ruby: corundum, 2.23 eV, 10 chromium on 1000 places, 5 mm, daylight.",
+            "reads": "The crystal field’s energy turned into a wavelength.",
+            "why": "Tests the first band against crystals with a known amount of chromium. The page has 556 nm, the measurement says about 560 nm."
+          },
+          "emerald_first": {
+            "title": "What emerald takes: 605 nm",
+            "setting": "Emerald: beryl, 2.05 eV, 10 chromium on 1000 places, 5 mm, daylight.",
+            "reads": "The highest point of the measured curve of an emerald from Afghanistan.",
+            "why": "Tests the weaker crystal field against a real stone from another source."
+          },
+          "emerald_second": {
+            "title": "Emerald’s second band: 434 nm",
+            "setting": "Emerald: beryl, 2.05 eV, 10 chromium on 1000 places, 5 mm, daylight.",
+            "reads": "The second peak of the same measured curve.",
+            "why": "Tests the formula for the second band. The number B in it comes from ruby, not from emerald."
+          },
+          "half_way": {
+            "title": "Half way: 419.9 nm",
+            "setting": "Corundum, 2.14 eV, 2 chromium on 1000 places, 5 mm, daylight.",
+            "reads": "The formula for the second band worked by hand, midway between ruby and emerald.",
+            "why": "Tests the page’s reckoning against the published formula. Alexandrite’s crystal field lies about here."
+          },
+          "ruby_depth": {
+            "title": "By hand: chromium in the light’s way, ruby",
+            "setting": "Ruby: corundum, 2.23 eV, 10 chromium on 1000 places, 5 mm, daylight.",
+            "reads": "The number of chromium ions per cm³ times the thickness times one ion’s area: the optical depth, 38.2.",
+            "why": "Tests whether 1 in 100 is turned into ions correctly.",
+            "step": "Two of five atoms in corundum are aluminium. A millionth of all atoms is, by the source, 1.178 · 10¹⁷ per cm³."
+          },
+          "emerald_depth": {
+            "title": "By hand: chromium in the light’s way, emerald",
+            "setting": "Emerald: beryl, 2.05 eV, 10 chromium on 1000 places, 5 mm, daylight.",
+            "reads": "The same for beryl, from its density and its molar mass: 5.0.",
+            "why": "Tests how much more thinly the aluminium is spread in emerald.",
+            "step": "The formula Be₃Al₂Si₆O₁₈ has two aluminium atoms to 537.5 g/mol, the density is 2.76 g/cm³. That a chromium ion catches as much light as in ruby is assumed."
+          }
+        }
+      },
+      "symbols": {
+        "ruby_lambda1": "wavelength the first band takes most strongly",
+        "ruby_delta": "crystal field: distance between the two levels",
+        "ruby_hc": "Planck’s constant times the speed of light, 1239.8",
+        "ruby_B": "how strongly the electrons repel each other, 0.080",
+        "ruby_n": "chromium ions per cubic centimetre",
+        "ruby_d": "thickness of the stone",
+        "ruby_sigma": "area with which one chromium ion catches light at the peak of a band, 1.62 · 10⁻¹⁹",
+        "ruby_lambda2": "wavelength the second band takes most strongly",
+        "ruby_E2": "energy of the light at the middle of the second band",
+        "ruby_tau": "optical depth at the peak of a band",
+        "ruby_rho": "density of beryl, 2.76",
+        "ruby_NA": "Avogadro constant, 6.022 · 10²³",
+        "ruby_M": "molar mass of beryl, 537.5"
+      }
+    }
+  }
+}

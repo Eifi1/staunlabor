@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "candlepower": {
+      "at": {
+        "see": "A sinistra c’è una persona, a destra vecchie lampadine da 100 W. Se ne accendono tante quante ne servono per consumare insieme la stessa potenza che lei usa in quel momento. Una che brilla poco sta per una parte di 100 W.",
+        "set": "Lasci scorrere la giornata, o sposti Lei l’ora. Sotto vede l’intera giornata e, in fondo, una sala piena di gente che fa da riscaldamento."
+      },
+      "view_day": "Una persona e tante lampadine quante consumano la stessa potenza; sotto, la sua potenza durante il giorno",
+      "view_hall": "Una sala piena di gente e tanti termoventilatori quanti danno lo stesso calore",
+      "activities": {
+        "sleep": "sonno",
+        "still": "riposo da seduti",
+        "desk": "scrivania",
+        "house": "lavori di casa",
+        "walk": "camminata",
+        "run": "corsa"
+      },
+      "scene": {
+        "hours": "ora del giorno",
+        "people": "Persone in sala: {{people}}",
+        "heaters": "Termoventilatori da 2 kW: {{heaters}}"
+      },
+      "play": {
+        "title": "Una giornata in watt",
+        "hint": "Lasci scorrere la giornata e osservi le lampadine. Poi scelga chi è e che cosa fa.",
+        "caption": "In basso c’è la potenza durante il giorno: intensa fino all’ora scelta, pallida dopo. La linea tratteggiata è la media dell’intera giornata.",
+        "hall_caption": "Ogni punto è una persona come quella scelta sopra, seduta ferma.",
+        "sit": "Riposo",
+        "jog": "Correre",
+        "sex": "Equazione per",
+        "sexes": {
+          "female": "Donne",
+          "male": "Uomini"
+        },
+        "age": "Età in anni",
+        "ages": {
+          "18": "18–30",
+          "30": "30–60",
+          "60": "da 60"
+        },
+        "mass": "Massa",
+        "hour": "Ora del giorno",
+        "hour_hint": "L’ordine è fisso: sonno dalle 23 alle 7, quiete dalle 21. Le ore in mezzo non assegnate si passano alla scrivania.",
+        "house_h": "Lavori di casa al giorno",
+        "walk_h": "Camminata al giorno",
+        "run_h": "Corsa al giorno",
+        "run_hint": "Con la media del rapporto per la corsa di fondo. Chi corre più veloce consuma di più.",
+        "people": "Persone in sala",
+        "people_hint": "Tutte sono come la persona scelta sopra e stanno sedute ferme.",
+        "status": "{{time}}, {{what}}: {{watts}} W. Lampadine da 100 W: {{bulbs}}.",
+        "tiles": {
+          "rest": "A riposo completo",
+          "mean": "Media del giorno",
+          "so_far": "Da mezzanotte",
+          "day": "Giornata intera",
+          "kcal": "Giornata intera, chilocalorie",
+          "bread": "Giornata intera, in pane"
+        }
+      },
+      "model": {
+        "intro": "Il watt misura la rapidità con cui si consuma energia: un joule al secondo. Anche chi non fa nulla ha sempre bisogno di energia, per cuore, cervello, fegato e una temperatura di circa 37 °C. Viene dal cibo.",
+        "rest": "Ecco quanto serve in media al corpo a riposo completo, sveglio, a digiuno e al caldo. Cresce con la massa; i due numeri dipendono dal sesso e dall’età. Per un uomo di 70 kg tra 30 e 60 anni sono 81 W, per una donna di 60 kg 65 W.",
+        "spread": "L’equazione viene da misure su molte persone e vale per gruppi. Per un singolo uomo di quell’età sbaglia tipicamente di 8 W. Non dice quanto qualcuno debba mangiare.",
+        "activity": "Chi fa qualcosa ha bisogno di un multiplo di questo valore. Il rapporto di FAO, OMS e Università delle Nazioni Unite indica 1,2 volte per stare seduti tranquilli, 1,5 per il lavoro d’ufficio, 2,8 per i lavori di casa e 3,2 per camminare. Per la corsa di fondo indica 6,34 per gli uomini e 6,55 per le donne.",
+        "heat": "Quasi tutto finisce in calore, come nella lampadina, che trasforma meno del 5 % in luce visibile. Fa eccezione il lavoro fatto su qualcos’altro: in bicicletta, in un tragitto lungo, in media circa il 25 % dell’energia usata dai muscoli va nei pedali."
+      },
+      "computed": {
+        "intro": "La giornata ha otto ore di sonno e due ore tranquille la sera. Lei imposta lavori di casa, camminata e corsa; il resto si passa alla scrivania. Questa ripartizione è una scelta della pagina.",
+        "day": "L’energia della giornata è la somma dei suoi tratti, ciascuno con la sua potenza e la sua durata. Con i valori iniziali sono 11,5 MJ o 2753 chilocalorie. In pane sono 1038 g, contando 1110 kJ in 100 g.",
+        "hall": "In una sala le potenze si sommano. 200 persone come quella iniziale, sedute ferme, emettono 19,5 kW. Sono quasi dieci termoventilatori da 2 kW.",
+        "air": "Non tutto scalda subito l’aria: una parte se ne va con il vapore acqueo della pelle e del respiro. Una vecchia tabella per la climatizzazione conta 100 W per un uomo seduto; in una stanza a 22 °C, 72 W come calore sensibile e 28 W nel vapore.",
+        "left_out": "Si tralascia ciò che cambiano freddo, caldo, malattia e gravidanza, ciò che costa la digestione, e che il corpo consuma di più ancora per un po’ dopo la corsa. I bambini hanno equazioni proprie. I salti del disegno nella realtà non esistono: il corpo impiega minuti per adattarsi."
+      },
+      "sweet": {
+        "answer": "In questo modello un uomo di 70 kg tra 30 e 60 anni consuma 97 W seduto fermo, quasi esattamente una vecchia lampadina da 100 watt. Una donna di 60 kg arriva a 77 W. Nel sonno lui consuma 81 W, correndo 515 W, poco più di cinque lampadine. In media sull’intera giornata della pagina sono 133 W.",
+        "label": "Così ogni dato sul cibo diventa una potenza: l’energia di un giorno divisa per 86 400 secondi. 2000 chilocalorie al giorno sono 97 W, di nuovo circa una lampadina.",
+        "skin": "Perché la lampadina scotta e la persona no? La persona cede il calore attraverso una superficie molto più grande. 97 W su 1,8 m² di pelle sono 54 W al metro quadrato. Per una sfera di 6 cm di diametro, grande come una lampadina, 100 W danno circa 160 volte tanto per metro quadrato.",
+        "station": "Lo si sfrutta anche: a Stoccolma il calore corporeo delle persone nella stazione centrale aiuta a scaldare un edificio dall’altra parte della strada.",
+        "links": "Quanto ne arriva ai pedali, che cosa c’è nel cibo e perché gli animali piccoli hanno bisogno di tanto:"
+      },
+      "symbols": {
+        "P0": "la potenza a riposo completo, il metabolismo basale",
+        "a": "quanto aggiunge ogni chilogrammo al giorno; 48 000 per uomini da 30 a 60 anni",
+        "m": "la massa della persona",
+        "b": "la parte al giorno che non dipende dalla massa; 3,653 milioni per gli stessi uomini",
+        "td": "la durata di un giorno, 86 400 secondi",
+        "P": "la potenza per ciò che la persona sta facendo",
+        "f": "il multiplo del metabolismo basale richiesto da un’attività",
+        "E": "l’energia di un’intera giornata",
+        "Pi": "la potenza in un tratto della giornata",
+        "ti": "la durata di quel tratto",
+        "PH": "la potenza termica di tutte le persone in sala",
+        "N": "il numero di persone",
+        "mean": "la potenza media dell’intera giornata",
+        "q": "la potenza su ogni metro quadrato di superficie",
+        "A": "la superficie; la pelle di una persona media misura 1,8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "candlepower_P0": "la potenza a riposo completo, il metabolismo basale",
+        "candlepower_a": "quanto aggiunge ogni chilogrammo al giorno; 48 000 per uomini da 30 a 60 anni",
+        "candlepower_m": "la massa della persona",
+        "candlepower_b": "la parte al giorno che non dipende dalla massa; 3,653 milioni per gli stessi uomini",
+        "candlepower_td": "la durata di un giorno, 86 400 secondi",
+        "candlepower_P": "la potenza per ciò che la persona sta facendo",
+        "candlepower_f": "il multiplo del metabolismo basale richiesto da un’attività",
+        "candlepower_ti": "la durata di quel tratto",
+        "candlepower_PH": "la potenza termica di tutte le persone in sala",
+        "candlepower_N": "il numero di persone",
+        "candlepower_mean": "la potenza media dell’intera giornata",
+        "candlepower_E0": "l’energia di un giorno a riposo completo",
+        "candlepower_fi": "il multiplo del metabolismo basale in un tratto della giornata"
+      },
+      "cases": {
+        "candlepower": {
+          "women": {
+            "title": "Donne di 55 kg a riposo: 5,40 MJ al giorno",
+            "setting": "Equazione per donne da 30 a 60 anni, 55 kg.",
+            "reads": "L’energia che serve al corpo in un giorno a riposo completo.",
+            "why": "Verifica l’equazione su un esempio del rapporto stesso. Il rapporto arrotonda; la pagina calcola 5,408."
+          },
+          "men": {
+            "title": "Giovani uomini di 70 kg a riposo: 7,30 MJ al giorno",
+            "setting": "Equazione per uomini da 18 a 30 anni, 70 kg.",
+            "reads": "L’energia che serve al corpo in un giorno a riposo completo.",
+            "why": "Verifica un’altra riga della tabella, per altro sesso ed età. La pagina calcola 7,306."
+          },
+          "eighty": {
+            "title": "Una persona a riposo: circa 80 W",
+            "setting": "Un uomo di 70 kg, da 30 a 60 anni.",
+            "reads": "La potenza a riposo completo.",
+            "why": "Verifica la conversione da megajoule al giorno a watt. La fonte dà un numero tondo senza dire per chi; la pagina calcola 81,2 W."
+          },
+          "seated": {
+            "title": "Un uomo al cinema: 100 W",
+            "setting": "Lo stesso uomo alle 22, seduto fermo.",
+            "reads": "La sua potenza a quell’ora.",
+            "why": "Confronta con un numero di un altro mestiere: così conta la climatizzazione secondo norme più vecchie. La tabella non dice per quale massa; la pagina calcola 97,4 W."
+          },
+          "day": {
+            "title": "L’intera giornata in media: 133,3 W",
+            "setting": "La giornata iniziale: 3 h di lavori di casa, 1 h di camminata, mezz’ora di corsa.",
+            "reads": "La potenza media della giornata.",
+            "why": "Verifica che nessun tratto della giornata manchi o conti due volte.",
+            "step": "Ore per multiplo: 8 · 1 + 2 · 1,2 + 9,5 · 1,5 + 3 · 2,8 + 1 · 3,2 + 0,5 · 6,34 = 39,42. Diviso per 24 fa 1,6425. Per 81,17 W a riposo dà 133,3 W."
+          },
+          "hall": {
+            "title": "200 persone in sala: 19,5 kW",
+            "setting": "200 uomini di 70 kg, da 30 a 60 anni, seduti fermi.",
+            "reads": "La potenza termica di tutti insieme.",
+            "why": "Verifica che in sala tutti stiano seduti fermi, anche se la persona in alto fa altro.",
+            "step": "A riposo 0,048 · 70 + 3,653 = 7,013 MJ al giorno; diviso per 86 400 s sono 81,17 W. Per 1,2 da seduti e per 200 dà 19 481 W."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "carpet": {
+      "at": {
+        "nudge": "A padlón egy feltekert szőnyeg fekszik, 5 m hosszú és 1 cm vastag. Ön kissé meglöki a tekercset. Az elindul, és mögötte ott marad a kiterült szőnyeg.",
+        "look": "Figyelje a sebességet: a tekercs egyre kisebb, és minél kisebb, annál gyorsabban fut. Ez számítás, veszteségek nélkül; ellenállást Ön is bekapcsolhat."
+      },
+      "view_scene": "A szőnyegtekercs közelről, mellette a sebessége és az, hogy mennyi van még feltekerve, alatta az egész padló és egy sáv: hol van az energia",
+      "view_speed": "A tekercs sebessége a már kiterült hossz szerint",
+      "view_shares": "A szőnyeg még feltekert része és az energia mozgásként meglévő része, a már kiterült hossz szerint",
+      "scene": {
+        "speed": "Sebesség",
+        "rolled": "Még feltekerve:",
+        "height": "Magasság",
+        "motion": "Mozgás",
+        "lost": "Veszteség"
+      },
+      "chart": {
+        "speed": "a tekercs sebessége (m/s)",
+        "laid": "már kiterült hossz (m)",
+        "rolled": "még feltekerve",
+        "motion": "energia mozgásként",
+        "caption": "A tekercs sebessége, miközben végigfut a padlón. A pont a képen látható pillanat."
+      },
+      "play": {
+        "title": "Kigördítés",
+        "hint": "A „Meglökés” elindítja a tekercset. Állítsa be, mekkora a lökés, mennyire fékez a padló, és milyen hosszú és vastag a szőnyeg; utána újra feltekerve fekszik.",
+        "nudge": "Meglökés",
+        "caption": "Balra fent a tekercs közelről: a kép vele együtt halad, és a világos és sötét csíkokon látszik, hogy forog. Jobbra a sebessége, nyílként, a futás legnagyobb sebességéhez mérve, és az, hogy mennyi szőnyeg van még benne. Alatta az egész padló; a kiterült szőnyeg ott vastagabb a valóságosnál. A sáv azt mutatja, hol van a kezdeti energia: a tekercs magasságában, a mozgásában, vagy elveszett az ellenállásban.",
+        "tries": {
+          "free": "Ellenállás nélkül",
+          "braked": "Ellenállással",
+          "harder": "Erősebb lökéssel"
+        },
+        "nudge_m_s": "Sebesség a lökés után",
+        "nudge_m_s_hint": "ilyen gyorsan indul az egész tekercs",
+        "resist": "Gördülési ellenállás",
+        "resist_hint": "a mozgás ellen ható erő a tekercs súlyához mérve; 0: semmi sem fékez",
+        "length_m": "A szőnyeg hossza",
+        "length_m_hint": "teljesen kiterítve",
+        "thick_mm": "A szőnyeg vastagsága",
+        "thick_mm_hint": "vastagabb szőnyegből nagyobb tekercs lesz",
+        "radius": "A tekercs sugara az elején",
+        "layers": "Rétegek a közepétől a széléig",
+        "half": "Sebesség fele sugárnál",
+        "end": "Sebesség a modell végén",
+        "time": "Ennyi ideig fut a tekercs",
+        "least": "Legalább ekkora lökés kell",
+        "status": {
+          "ready": "A szőnyeg fel van tekerve: {{length}} m, a tekercs sugara {{r}} cm. A lökésre vár.",
+          "stays": "A tekercs nem mozdul: az ellenállás erősebb annál, ami hajtja. {{least}} m/s sebességű lökéssel végigér.",
+          "running": "{{laid}} m már kiterült. A tekercs sugara még {{r}} cm, a sebessége {{v}} m/s.",
+          "stopped": "{{time}} s után a tekercs megáll, {{laid}} m terült ki. {{least}} m/s sebességű lökéssel végigérne.",
+          "done": "{{time}} s után szinte minden kiterült. A tekercs sugara már csak akkora, mint a szőnyeg vastagsága; {{v}} m/s sebességnél itt véget ér a modell."
+        }
+      },
+      "model": {
+        "intro": "A modellben a tekercs tömör henger, amely csúszás nélkül gördül a padlón. Ami kiterült, áll. A szőnyeg szélessége és súlya kiesik.",
+        "radius": "A tekercs sugara: oldalról nézve ugyanakkora a területe, mint a kiterített szőnyegé.",
+        "rolling": "A tekercs mozgási energiája: kétharmada a haladásban, egyharmada a forgásban van.",
+        "balance": "Az energia ellenállás nélkül, az egész szőnyeg minden kilogrammjára. Balra a mostani mozgás, jobbra a lökés utáni mozgás és az, amit a magasság adott. s a sugár a kezdetihez mérve; s² az a rész, amely még gördül.",
+        "speed": "A sebességre rendezve: a gyök csak egy rögzített értékig nő, de s-sel osztjuk, és s egyre kisebb.",
+        "numbers": "Az oldal szőnyegéből 12,6 cm sugarú tekercs lesz. 0,3 m/s sebességgel meglökve fele sugárnál 2,48 m/s sebességgel fut. Odáig 3,8 s telik el; a szőnyeg utolsó negyedéhez már csak 0,3 s kell.",
+        "end": "Ha s nulláig csökkenne, a sebesség ebben a képletben végtelen lenne. Ez nem lehet igaz: a végén a tekercs már nem henger. Az oldal ezért megáll, amikor a sugár akkora, mint a szőnyeg vastagsága, itt 16,6 m/s sebességnél. Ez a szám is a modellé, nem egy igazi szőnyegé.",
+        "resistance": "Egy igazi szőnyeg útközben energiát veszít, például mert alakja változik. Az oldal ezt egy gördülési ellenállásban foglalja össze, ahogyan a kerekeknél szokás.",
+        "force": "Az ellenállás: a tekercs súlyának állandó része.",
+        "gains": "E sugár alatt a magasság többet ad, mint amennyit az ellenállás elvesz. Egy nagy tekercs tehát lassulhat, egy kicsi mindig gyorsul.",
+        "braked": "0,05-os ellenállásnál ez itt 9,5 cm sugár alatt igaz. A 0,3 m/s sebességű lökés nem elég odáig: 4,7 s után a tekercs megáll, és 0,7 m terült ki. 0,41 m/s sebességtől végigér. 0,5 m/s sebességgel 9,3 s után van a végén, és ott még 6,5 m/s a sebessége.",
+        "momentum": "A lendület itt nem marad meg. A padló megtartja a kiterült szőnyeget, és rajta keresztül hajtja vagy fékezi a tekercset."
+      },
+      "computed": {
+        "closed": "A sebességre minden sugárnál zárt képlet van. Az idő összeg az út mentén, 240 darabban számolva.",
+        "way": "A kiterült szőnyeg olyan gyorsan nő, ahogyan a tekercs fut.",
+        "time": "Ellenállás nélkül az időre is van zárt képlet: s és v szorzata egyenletesen nő. Ezzel ellenőrizzük az összeget.",
+        "left_out": "Kimaradt: a szőnyeg merevsége és az, hogy vissza akar tekeredni; a csúszás; a levegő; egy üreges mag; hogy a kiterült szőnyeg fél vastagsággal megemeli a tekercset, és hogy egy spirál súlypontja nincs pontosan középen.",
+        "unmeasured": "Igazi szőnyegen végzett mérést nem találtunk. A 0,05-os ellenállás ezért feltevés, és nyitott kérdés, mennyire illik a szőnyegekre a súly állandó része."
+      },
+      "sweet": {
+        "answer": "Mert az egész mozgást egyre kevesebb szőnyeg hordozza. Az elején a tekercs közepe magasan van. Kigördülés közben süllyed, és a magasságból mozgás lesz. Ami kiterült, áll, és semmit sem tart meg belőle. Veszteség nélkül minden energia a tekercsben marad, az pedig egyre könnyebb. Ellenállással egy része útközben elvész.",
+        "caption": "Az oldal szőnyege, ellenállás nélkül: a még gördülő rész egyenletesen csökken. Az energiának az a része, amely mozgás, nő.",
+        "half": "Fele sugárnál a szőnyegnek már csak a negyede gördül, és az energia 88 %-a már mozgás. A többit az osztozás teszi: ugyanannyi energia negyedannyi tömegben kétszeres sebességet jelent.",
+        "whip": "Az ostorban is egyre kevesebb tömegbe fut bele a mozgás:",
+        "chain": "És még valami, ami kis indítás után magától folytatódik:"
+      },
+      "symbols": {
+        "L": "a szőnyeg hossza",
+        "R": "a tekercs sugara az elején",
+        "s": "a mostani sugár osztva a kezdeti sugárral",
+        "v": "a tekercs sebessége",
+        "v0": "sebesség közvetlenül a lökés után",
+        "g": "nehézségi gyorsulás",
+        "m": "a még feltekert tömeg",
+        "C": "gördülési ellenállás a súlyhoz mérve",
+        "d": "a szőnyeg vastagsága",
+        "E": "a tekercs mozgási energiája",
+        "F": "a mozgás ellen ható erő",
+        "x": "a már kiterült hossz",
+        "t": "a lökés óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "carpet": {
+          "half": {
+            "title": "Fele sugárnál: 2,40 m/s",
+            "setting": "5 m szőnyeg, 1 cm vastag, alig meglökve, ellenállás nélkül, fele sugárig.",
+            "reads": "Ismert vizsgafeladat: egy szőnyeg parányi lökés után csúszás nélkül kigördül. Fele sugárnál a tengelye √(14gR/3) sebességgel halad.",
+            "why": "A sebességet a feladat megoldásával veti össze."
+          },
+          "quarter": {
+            "title": "Fele sugár: negyed szőnyeg",
+            "setting": "Ugyanaz a szőnyeg fele sugárnál.",
+            "reads": "Ugyanabban a beszélgetésben: ha a sugár feleződik, a tömeg nem a felére, hanem a negyedére csökken.",
+            "why": "Azt ellenőrzi, mennyi gördül még."
+          },
+          "radius": {
+            "title": "A tekercs sugara: 12,6 cm",
+            "setting": "5 m szőnyeg, 1 cm vastag, teljesen feltekerve.",
+            "reads": "The Math Doctors: kiterítve a szőnyeg oldalról egy téglalap, hossz szorozva vastagsággal; feltekerve ugyanakkora a területe.",
+            "why": "A tekercs méretét ellenőrzi."
+          },
+          "time": {
+            "title": "Idő fele sugárig: 4,86 s",
+            "setting": "5 m szőnyeg, 1 cm vastag, alig meglökve, ellenállás nélkül.",
+            "reads": "Ugyanez a feladat adja a sebességet; Wikipédia: egy gördülő test energiája a haladásé és a forgásé együtt.",
+            "why": "Az időt ellenőrzi, amelyet az oldal 240 darabból ad össze.",
+            "step": "Az energiából (s·v)² = 4/3·g·R·(1 − s³) következik. Így s·v egyenletesen nő, másodpercenként g·R/L értékkel. Fele sugárnál s·v értéke √(7/6·g·R), az idő tehát L/(g·R) szorozva ezzel a gyökkel."
+          },
+          "nudge": {
+            "title": "Szükséges lökés 0,05-os ellenállásnál: 0,405 m/s",
+            "setting": "5 m szőnyeg, 1 cm vastag, gördülési ellenállás 0,05.",
+            "reads": "Wikipédia: a gördülési ellenállás a gördülési ellenállási tényező szorozva a nyomóerővel.",
+            "why": "A legkisebb lökést ellenőrzi, amellyel a tekercs végigér.",
+            "step": "Az x úton az ellenállás a szőnyeg minden kilogrammjára C·g·(x − x²/2L) energiát visz el, a magasság g·R·(1 − (1 − x/L)^(3/2)) energiát ad. Az ellenállás ott van leginkább előnyben, ahol √(1 − x/L) = 3R/(2CL). Ennyit kell a lökésnek hoznia, ¾·v₀² alakban."
+          }
+        }
+      },
+      "symbols": {
+        "carpet_v": "a tekercs sebessége",
+        "carpet_g": "nehézségi gyorsulás",
+        "carpet_R": "a tekercs sugara az elején",
+        "carpet_L": "a szőnyeg hossza",
+        "carpet_m": "a még feltekert tömeg",
+        "carpet_d": "a szőnyeg vastagsága",
+        "carpet_t": "a lökés óta eltelt idő",
+        "carpet_v0": "sebesség közvetlenül a lökés után",
+        "carpet_C": "gördülési ellenállás a súlyhoz mérve",
+        "carpet_x": "a már kiterült hossz",
+        "carpet_M": "az egész szőnyeg tömege"
+      }
+    }
+  }
+}

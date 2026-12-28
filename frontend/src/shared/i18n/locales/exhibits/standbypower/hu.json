@@ -1,0 +1,140 @@
+{
+  "experiments": {
+    "standbypower": {
+      "at": {
+        "light": "A tévé ki van kapcsolva, de egy lámpácska világít: a távirányítóra vár, és ehhez áram kell. Nem sok, egyes készülékeknél körülbelül egy watt. Csakhogy sosem hagyja abba.",
+        "set": "Minden piros pont egy így várakozó készülék. Állítsa be, hány van belőlük, és tolja előre az év napját: három sáv telik meg, a készülékeké, a vízforralóé és a zuhanyé."
+      },
+      "view_year": "Három sáv telik meg egy év során: készenlét, vízforraló és zuhany",
+      "view_chart": "A készenlét, a vízforraló és a zuhany teljesítménye és napi ideje, az azonos energia vonalaival",
+      "scene": {
+        "day": "{{day}}. nap a 365-ből",
+        "standby": "Készenlét, {{devices}} × {{power}} W",
+        "kettle": "Forralás, napi {{litres}} L",
+        "shower": "Zuhany, napi {{minutes}} min"
+      },
+      "chart": {
+        "up": "Teljesítmény",
+        "along": "Napi idő",
+        "energy": "kWh egy évben",
+        "minutes": "{{value}} min",
+        "hours": "{{value}} h",
+        "standby": "Készenlét",
+        "kettle": "Vízforraló",
+        "shower": "Zuhany"
+      },
+      "play": {
+        "title": "Egy év készenlét",
+        "hint": "Tolja az év napját előre és hátra. Azután változtassa meg, hány készülék várakozik, és mennyit fogyaszt mindegyik.",
+        "caption": "Minden piros pont egy készenlétben lévő készülék. Erős szín: eddig a napig elfogyott. Halvány: ami az év végéig még hozzájön. Mindhárom sáv léptéke azonos. A zuhanynál hőről van szó, nem feltétlenül áramról.",
+        "days": "Az év napja",
+        "devices": "Készülékek készenlétben",
+        "devices_hint": "Kaliforniára 2006-ban kutatók háztartásonként átlagosan mintegy 44 olyan készüléket becsültek, amely akkor is fogyaszt, amikor nem csinál semmit.",
+        "power": "Teljesítmény készülékenként",
+        "power_hint": "Az EU-ban sok új háztartási és irodai készülék készenlétben legfeljebb 0,5 W-ot fogyaszthatnak, kijelzővel 0,8 W-ot. Egy lexikon egy videómagnóra 4 W-ot ad meg.",
+        "off": "Kihúzva, óra naponta",
+        "kettle": "Forralt víz, naponta",
+        "kettle_hint": "20-ról 100 °C-ra melegítve. Amit maga a vízforraló vesz fel, nincs beleszámolva.",
+        "shower": "Zuhanyozás, naponta",
+        "shower_hint": "45 liter négy perc alatt, 10-ről 37 °C-ra melegítve.",
+        "single": "Csak egy watt",
+        "unplug": "8 h kihúzva",
+        "together": "Készenlét összesen",
+        "home": "Egy tipikus háztartás fogyasztásának része",
+        "seconds": "Ennyi napi zuhanyra lenne elég",
+        "status": {
+          "some": "Készenlét az év {{day}}. napjáig: {{standby}}. Egy nap áramával ennyi vizet lehetne felforralni: {{water}}.",
+          "none": "Semmi sem várakozik: a készenlét az év {{day}}. napjáig nem fogyaszt áramot."
+        }
+      },
+      "model": {
+        "intro": "A watt azt mondja meg, milyen gyorsan fogy az energia, nem azt, hogy mennyi. Ahhoz az idő is kell.",
+        "energy": "Az energia a teljesítmény és az idő szorzata. Egy kis teljesítmény, amely sosem áll le, annyit is kitehet, mint egy nagy, amely rövid ideig tart.",
+        "unit": "A villanyszámlán az energia kilowattórában szerepel: egy kilowatt egy órán át, vagyis 3,6 millió joule. Egy év 8760 óra. Egy watt ezért egy év alatt 8760 wattóra, azaz 8,76 kWh.",
+        "water": "Ennyi hő kell a víz melegítéséhez. Egy liternél 20-ról 100 °C-ra 0,093 kWh, egy négyperces zuhanynál 1,4 kWh.",
+        "homes": "A valódi háztartásokban ez nagyon eltérő. Kaliforniára 2006-ban kutatók háztartásonként mintegy 44 készüléket és 112 W-ot becsültek, körülbelül évi 980 kWh-t, az áram 13 %-át. Ebben olyan készülékek is benne vannak, amelyek többet tesznek a várakozásnál. A svájci Aargau kanton egy átlagos háztartásra 10 %-ot ad meg, a svájci energiahatékonysági ügynökségre hivatkozva.",
+        "limits": "2025. május 9. óta az EU-ban új rendelet vonatkozik sok háztartási és irodai készülékre. Az új készülékek készenlétben legfeljebb 0,5 W-ot fogyaszthatnak, kijelzővel 0,8 W-ot. Ha hálózatról érkező jelre várnak, a legtöbbnél ez 2 W. A tévékre és más kijelzőkre külön rendelet vonatkozik."
+      },
+      "computed": {
+        "intro": "Egyetlen napot számolunk ki, és minden nap egyforma. Ezt azután megszorozzuk a napok számával.",
+        "standby": "A készülékek egész nap felveszik a teljesítményüket, kivéve azokban az órákban, amikor ki vannak húzva.",
+        "shower": "Ennyi víz folyik el zuhanyozáskor. A zürichi ETH egyik vizsgálatában ez átlagosan 45 liter volt négy perc alatt, 36–38 °C-on. Az oldal feltételezi, hogy a víz 10 °C-osan érkezik a házba, és 37 °C-ra melegszik.",
+        "left_out": "Kimarad, amit maga a vízforraló vesz fel, és amit a vízmelegítő veszít. A zuhanynál a hőt számoljuk, nem az áramot: egy hőszivattyú ennek egy részét a környezetből veszi, és némelyik ház áram nélkül melegíti a vizét. A valódi készülékek készenlétben sem fogyasztanak mindig ugyanannyit. Amit elfogyasztanak, abból végül hő lesz a lakásban."
+      },
+      "sweet": {
+        "answer": "Egyetlen watt, amely sosem áll le, egy év alatt 8,76 kWh. Tíz ilyen készülék 87,6 kWh-t tesz ki. Ez 4 %-a annak a 2190 kWh-nak, amelyet a svájci Szövetségi Energiahivatal egy lakásban élő tipikus kétfős háztartásra megad, elektromos fűtés és elektromos vízmelegítés nélkül. 2,6-szer annyi, mint amennyi naponta egy liter víz felforralásához kell, és körülbelül hatoda egy napi négyperces zuhany hőjének.",
+        "caption": "Mindkét tengely tízszeres lépésekben nő. Egy szaggatott vonal mentén az energia mindenütt ugyanakkora: kövesse jobbra, és leolvashatja az évi kilowattórákat. A pontok az Ön beállításai; ami nem működik, hiányzik.",
+        "time": "Egy 2000 W-os vízforraló egy literhez csak 2,8 percig megy. A várakozó készülék egyetlen wattot fogyaszt, de a nap mind az 1440 percében. Ezért kerül a kettő végül közel egymáshoz: az az egy watt valamivel többet fogyaszt, mint a napi liter negyede.",
+        "cup": "Ennyi vizet tudna egyetlen watt minden nap felforralni: 0,26 litert, egy nagy csészényit.",
+        "both": "Hogy a készenlét sok-e, az tehát attól függ, hány készülék várakozik, és mihez hasonlítjuk. Verena Tiefenbeck, a zuhanyvizsgálat szerzője azt mondja, hogy az energiamegtakarításban a meleg víznek sokkal nagyobb a jelentősége, mint a készenlétnek.",
+        "links": "Mennyi fáradság van egy wattban, mennyi fény, és hogyan lehet kevés árammal fűteni:"
+      },
+      "symbols": {
+        "E": "az elfogyasztott energia; 3,6 millió joule egy kilowattóra",
+        "P": "egy készülék teljesítménye",
+        "t": "az idő, amíg működik",
+        "Q": "a hő, amelyet a víz felvesz",
+        "m": "a víz tömege; egy liter körülbelül egy kilogramm",
+        "c": "a hő, amely egy kilogramm víznek fokonként kell, 4184",
+        "dT": "ennyivel lesz melegebb a víz",
+        "n": "a készülékek száma",
+        "td": "egy nap hossza, 86 400 másodperc",
+        "tu": "a napi idő, amíg a készülékek ki vannak húzva",
+        "d": "a napok száma",
+        "flow": "a víz, amely másodpercenként átfolyik a zuhanyfejen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "standbypower": {
+          "watt": {
+            "title": "Egy watt egy éven át: 8,76 kWh",
+            "setting": "Egy 1 W-os készülék, sosem kihúzva, 365 nap.",
+            "reads": "A készenlét energiája.",
+            "why": "A watt átszámítását ellenőrzi évi kilowattórára. A kaliforniai kutatók ugyanezzel a számmal számolnak."
+          },
+          "recorder": {
+            "title": "Egy videómagnó készenlétben: 35 kWh",
+            "setting": "Egy 4 W-os készülék, sosem kihúzva, 365 nap.",
+            "reads": "A készenlét energiája.",
+            "why": "Egy energetikai lexikon példájával vet össze. Az kerekít; az oldal 35,04-et ad."
+          },
+          "california": {
+            "title": "Egy kaliforniai háztartás: 982 kWh",
+            "setting": "44 készülék összesen 112 W-tal, átlagosan 2,55 W, 365 nap.",
+            "reads": "A készenlét energiája.",
+            "why": "Sok készülék összegét ellenőrzi. Az oldal 981-et kap, mert a 112 W kerekített."
+          },
+          "litre": {
+            "title": "Egy liter a vízforralóban: 0,1 kWh",
+            "setting": "Egy liter víz egy nap alatt.",
+            "reads": "A vízforraló energiája.",
+            "why": "A víz hőjét ellenőrzi. A forrás azt írja, „körülbelül”; az oldal 0,093-at ad, anélkül, amit maga a vízforraló vesz fel."
+          },
+          "shower": {
+            "title": "Tíz literrel kevesebb zuhany: 0,35 kWh",
+            "setting": "Egy négyperces, 45 literes zuhany, 35 literhez hasonlítva.",
+            "reads": "A két zuhany különbsége.",
+            "why": "A zürichi ETH vizsgálatával vet össze. Az oldal 0,31-et ad. A forrás nem mondja meg, milyen hidegen érkezett a víz a házba; az oldal 10 °C-ot feltételez."
+          },
+          "cup": {
+            "title": "Amit egy watt egy nap alatt felforral: 0,26 liter",
+            "setting": "Egy 1 W-os készülék, sosem kihúzva.",
+            "reads": "A víz, amelyet egy nap áramával fel lehetne forralni.",
+            "why": "Azt az összehasonlítást ellenőrzi, amelyet az oldal a rajz mellett megad.",
+            "step": "Egy watt 86 400 másodperc alatt 86 400 J. Egy kilogramm víznek 20-ról 100 °C-ra 4184 · 80 = 334 720 J kell. 86 400 / 334 720 = 0,258 kg, vagyis 0,26 liter."
+          }
+        }
+      },
+      "symbols": {
+        "standbypower_E": "az elfogyasztott energia; 3,6 millió joule egy kilowattóra",
+        "standbypower_n": "a készülékek száma",
+        "standbypower_P": "egy készülék teljesítménye",
+        "standbypower_t": "az idő, amíg működik",
+        "standbypower_m": "a víz tömege; egy liter körülbelül egy kilogramm",
+        "standbypower_c": "a hő, amely egy kilogramm víznek fokonként kell, 4184",
+        "standbypower_dT": "ennyivel lesz melegebb a víz"
+      }
+    }
+  }
+}

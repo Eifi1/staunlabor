@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "blocktower": {
+      "view_night": "La nuit, une grue fait descendre des blocs, et un village est éclairé",
+      "view_chart": "Ce que stocke un kilogramme levé à cette hauteur, à côté d’une cellule de batterie",
+      "at": {
+        "tower": "De jour, une grue a levé de lourds blocs sur une plateforme, avec de l’électricité en trop. La nuit, elle les redescend l’un après l’autre. Son moteur tourne alors à l’envers, en génératrice, et alimente un village.",
+        "page": "Vous laissez passer la nuit et voyez si la lumière tient jusqu’au matin. Combien de blocs sont en haut, combien ils pèsent, à quelle hauteur ils sont et combien de ménages dépendent de la grue, c’est vous qui le réglez."
+      },
+      "play": {
+        "title": "Passer la nuit",
+        "hint": "Lancez la nuit. Si la lumière s’éteint trop tôt, montez davantage de blocs, des blocs plus lourds, ou montez-les plus haut.",
+        "caption": "Le bloc au bout du câble descend aussi vite que le village consomme l’électricité. La ligne du haut est la nuit ; le petit trait, le moment où le dernier bloc est en bas. Cinq maisons représentent tout le village ; rien n’est à l’échelle.",
+        "enough": "Juste assez de blocs",
+        "too_many": "Pour toute la nuit, il faudrait plus de 200 blocs. On ne peut pas en empiler autant ici.",
+        "hour": "Heure de la nuit",
+        "blocks": "Blocs en haut le soir",
+        "block_t": "Masse d’un bloc",
+        "block_t_hint": "Un bloc de la tour d’essai d’Energy Vault au Tessin pèse 35 t. Une voiture pèse une à deux tonnes.",
+        "lift_m": "Hauteur",
+        "lift_m_hint": "Chaque bloc descend de cette hauteur. Pour la mesure, la tour d’essai a levé son bloc de 42 m.",
+        "homes": "Ménages du village",
+        "homes_hint": "Chacun consomme 2190 kWh par an, comme un ménage suisse typique de deux personnes. Cela fait 0,25 kW en moyenne.",
+        "status": {
+          "evening": "C’est le soir, tous les blocs sont en haut : {{blocks}}. La nuit peut commencer.",
+          "lit": "Heure {{hour}} : la lumière est allumée. Blocs arrivés en bas : {{down}} sur {{blocks}}.",
+          "dark": "Heure {{hour}} : le village est dans le noir. Au bout de {{lasts}}, le dernier bloc était en bas.",
+          "morning": "C’est le matin, et la lumière est restée allumée toute la nuit. Blocs arrivés en bas : {{down}} sur {{blocks}}."
+        },
+        "tiles": {
+          "taken": "Électricité pour lever un bloc",
+          "held": "Stocké en haut dans le bloc",
+          "back": "Électricité qu’il rend",
+          "baths": "Bains chauds avec cela",
+          "time": "Un bloc suffit pour",
+          "night": "Besoin du village pour la nuit",
+          "needed": "Blocs pour toute la nuit"
+        }
+      },
+      "scene": {
+        "hour": "Heure {{hour}} sur {{night}}",
+        "left": "Encore dans les blocs",
+        "homes": "Ménages : {{homes}} · {{power}} kW",
+        "blocks": "en haut {{up}} · en bas {{down}}"
+      },
+      "chart": {
+        "up": "Wh par kg",
+        "along": "hauteur de levage",
+        "cell": "Cellule au lithium : {{holds}} Wh/kg",
+        "lake": "Lac, {{height}} m",
+        "block": "Bloc, {{height}} m"
+      },
+      "model": {
+        "intro": "Lever un bloc demande du travail. Ce travail est ensuite contenu dans sa position. Quand le bloc redescend, il le rend, et tant qu’il reste en haut, rien ne se perd.",
+        "energy": "L’énergie stockée croît dans la même proportion que la masse et que la hauteur.",
+        "numbers": "Avec 35 t et 100 m, cela fait 9,53 kWh. Un kilowattheure, c’est 3,6 millions de joules ; il faut pour cela monter une tonne de 367 m.",
+        "losses": "Le moteur prend plus que ce qui arrive dans le bloc, et la génératrice fournit moins que ce que le bloc cède. De 10,1 kWh, il reste 9,53 puis 7,58 kWh.",
+        "tower": "Les deux parts viennent d’une vraie grue. En décembre 2020, à Arbedo-Castione, l’entreprise Energy Vault a levé de 42 m un bloc de 35 t. Selon ses chiffres, il a fallu 4,124 kWh, le bloc contenait 3,906 kWh et 3,106 kWh sont revenus. C’est un peu plus de 75 % de l’électricité.",
+        "left_out": "Une vraie tour fait moins bien. Si on l’empile avec les blocs eux-mêmes, le plus bas n’est pas levé du tout et seul le plus haut monte jusqu’au sommet : en moyenne, c’est environ la moitié de la hauteur. Ici, chaque bloc descend de toute la hauteur. On laisse aussi de côté le trajet de la grue d’un bloc au suivant, le vent et ce que consomment les machines à l’arrêt."
+      },
+      "computed": {
+        "intro": "La nuit dure ici dix heures. Les blocs descendent l’un après l’autre, sans pause entre deux.",
+        "time": "C’est le temps pendant lequel un bloc alimente le village. Avec 100 ménages, cela fait 18 minutes.",
+        "needed": "C’est le nombre de blocs qu’il faut pour toute la nuit ; les crochets signifient qu’on arrondit vers le haut. Avec 100 ménages, il en faut 33.",
+        "assumed": "On suppose que chaque ménage a besoin de la même quantité à toute heure et que les deux parts de la tour d’essai valent pour tous les blocs et toutes les hauteurs. Un bain, c’est 130 litres d’eau chauffés de 15 à 38 °C."
+      },
+      "sweet": {
+        "answer": "Oui, et environ trois quarts de l’électricité reviennent. Mais les poids stockent étonnamment peu : 35 tonnes à 100 m de hauteur suffisent pour deux bains chauds. Pour que 100 ménages passent une nuit, il faut monter 33 de ces blocs, en tout 1155 t. Des cellules lithium-ion de 144 Wh par kilogramme pèsent environ 1,7 t pour les mêmes 250 kWh.",
+        "caption": "Les deux axes avancent par multiples de dix. La ligne oblique, c’est n’importe quel poids au monde, car le matériau ne compte pas. La ligne en tirets est une cellule lithium-ion de 144 Wh par kilogramme. Elles ne se rejoignent qu’à 53 km, et plus haut encore pour des cellules qui contiennent davantage.",
+        "height": "C’est la hauteur à laquelle il faudrait lever cette cellule de batterie pour que sa position contienne autant d’énergie que sa charge : 53 km. C’est six fois la hauteur de l’Everest.",
+        "lake": "On stocke pourtant beaucoup d’électricité avec du poids, à savoir avec de l’eau. Dans un lac de retenue situé 323 m plus haut, un kilogramme contient un peu plus de trois fois ce qu’il contient dans le bloc à 100 m de hauteur, toujours moins de 1 Wh. Mais un lac en a énormément. Le lac supérieur de Nant de Drance, en Valais, contient 25 millions de mètres cubes, aussi lourds qu’environ 700 000 blocs de 35 t. Selon l’exploitant, cela fait 20 millions de kilowattheures, assez pour 80 000 nuits d’un tel village.",
+        "real": "On construit malgré tout des stockages à blocs. À Rudong, en Chine, un bâtiment doit stocker 100 000 kWh. Avec les chiffres de cette page, il faudrait pour cela environ 13 000 blocs de 35 t, levés chacun de 100 m.",
+        "links": "Le lac comme batterie, l’électricité de vos propres jambes et la charge de la grue :"
+      },
+      "symbols": {
+        "E": "l’énergie contenue en haut dans le bloc ; 3,6 millions de joules font un kilowattheure",
+        "m": "la masse d’un bloc",
+        "g": "l’accélération de la pesanteur, 9,81",
+        "h": "la hauteur",
+        "Ein": "l’électricité dont le moteur a besoin pour lever",
+        "Eout": "l’électricité que fournit la génératrice à la descente",
+        "up": "la part qui arrive au levage, 0,947",
+        "down": "la part qui revient à la descente, 0,795",
+        "t": "la durée pendant laquelle un bloc suffit",
+        "P": "la puissance dont le village a besoin",
+        "N": "le nombre de blocs pour toute la nuit",
+        "T": "la durée de la nuit",
+        "e": "l’énergie que contient un kilogramme de la cellule chargée"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blocktower_E": "l’énergie contenue en haut dans le bloc ; 3,6 millions de joules font un kilowattheure",
+        "blocktower_m": "la masse d’un bloc",
+        "blocktower_g": "l’accélération de la pesanteur, 9,81",
+        "blocktower_h": "la hauteur",
+        "blocktower_down": "la part qui revient à la descente, 0,795",
+        "blocktower_P": "la puissance dont le village a besoin",
+        "blocktower_N": "le nombre de blocs pour toute la nuit",
+        "blocktower_T": "la durée de la nuit",
+        "blocktower_e": "l’énergie que contient un kilogramme de la cellule chargée",
+        "blocktower_Q": "la chaleur de l’eau du bain",
+        "blocktower_mw": "la masse de l’eau ; un litre pèse environ un kilogramme",
+        "blocktower_c": "la chaleur qu’il faut à un kilogramme d’eau pour chaque degré, 4184",
+        "blocktower_dT": "l’échauffement de l’eau"
+      },
+      "cases": {
+        "blocktower": {
+          "tonne": {
+            "title": "Une tonne à 367 m : 1 kWh",
+            "setting": "Un bloc de 1 t, à 367 m de hauteur.",
+            "reads": "Ce qui est stocké en haut dans le bloc.",
+            "why": "Vérifie la conversion de tonnes et de mètres en kilowattheures. La source dit « environ 367 m » ; la page donne 0,9997."
+          },
+          "tower": {
+            "title": "Le bloc de la tour d’essai : 3,906 kWh",
+            "setting": "Un bloc de 35 t, à 42 m de hauteur.",
+            "reads": "Ce qui est stocké en haut dans le bloc.",
+            "why": "Compare avec un vrai bloc. La page donne 4,004, soit 2,5 % de plus : les 35 t et les 42 m sont arrondis, et l’entreprise ne dit pas comment elle arrive à sa valeur."
+          },
+          "shaft": {
+            "title": "700 tonnes dans un puits : 1900 kWh",
+            "setting": "Un bloc de 700 t, à 1000 m de hauteur.",
+            "reads": "Ce qui est stocké en haut dans le bloc.",
+            "why": "Vérifie, loin du départ de la page, que l’énergie croît avec la masse et la hauteur. La source arrondit ; la page donne 1907."
+          },
+          "bath": {
+            "title": "Un bain chaud : 3,5 kWh",
+            "setting": "Le départ de la page : un bloc de 35 t, à 100 m de hauteur.",
+            "reads": "L’électricité que rend un bloc, divisée par le nombre de bains.",
+            "why": "Vérifie la comparaison avec le bain. La source arrondit ; la page donne 3,475."
+          },
+          "cell": {
+            "title": "Aussi haut que la batterie : 53 km",
+            "setting": "Le départ de la page.",
+            "reads": "La hauteur du graphique où les deux lignes se rejoignent.",
+            "why": "Vérifie la comparaison avec la batterie, sur laquelle repose la réponse de la page.",
+            "step": "3,6 V · 2 Ah = 7,2 Wh dans 50 g font 144 Wh par kilogramme, soit 518 400 J. Divisé par 9,80665 m/s², cela donne 52 862 m. La source dit « moins de 50 g » ; une cellule plus légère devrait monter encore plus haut."
+          },
+          "night": {
+            "title": "Une nuit au village : 33 blocs",
+            "setting": "33 blocs de 35 t, à 100 m de hauteur, 100 ménages.",
+            "reads": "Les blocs pour toute la nuit.",
+            "why": "Vérifie toute la chaîne, du ménage au bloc.",
+            "step": "100 · 2190 kWh / 8760 h · 10 h = 250 kWh. Un bloc cède 35 000 · 9,80665 · 100 J = 9,534 kWh, dont 3,106/3,906 reviennent : 7,582 kWh. 250 / 7,582 = 32,97, arrondi vers le haut à 33."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "poissonrain": {
+      "view_year": "A year as 52 boxes, one for each week, every accident a dot",
+      "view_tally": "How many weeks had no, one, two or more accidents, beside the average of chance",
+      "view_fields": "Two fields with equally many dots: scattered by chance on the left, one in every square on the right",
+      "view_london": "How many squares of London had no, one, two or more hits in 1944, beside the average of chance",
+      "at": {
+        "year": "Each box is a week, each dot an accident. This year has 52, so one a week on average. None has anything to do with another: the week of each is drawn by lot on its own.",
+        "compare": "Even so, three or four crowd into some weeks while others stay empty. Is something behind it? Compare with a year in which the accidents are spread evenly, and draw new years."
+      },
+      "year": {
+        "caption": "Read row by row; the numbers of the weeks stand on the left. Weeks with three or more accidents are highlighted."
+      },
+      "tally": {
+        "axis": "accidents in a week",
+        "seen": "weeks in this year",
+        "expected": "average of chance",
+        "caption": "The number above each bar is counted. While the year is still running, bars and average cover only the weeks gone by."
+      },
+      "fields": {
+        "chance": "chance",
+        "spread": "evenly spread",
+        "caption": "Both fields have 225 dots and 225 squares. On the left each dot lies anywhere, and 87 squares stay empty. On the right every square has exactly one."
+      },
+      "london": {
+        "axis": "hits in a square",
+        "seen": "squares counted",
+        "caption": "576 squares in the south of London with 537 hits, counted by R. D. Clarke."
+      },
+      "play": {
+        "title": "A year of chance",
+        "hint": "Let the year go by week by week, or draw a new one. Is there ever one without crowded weeks?",
+        "again": "New year",
+        "way": "How the accidents fall",
+        "way_chance": "By chance",
+        "way_spread": "Evenly",
+        "accidents": "Accidents in the year",
+        "accidents_hint": "With 52 it is one a week on average.",
+        "empty_tile": "Weeks without an accident",
+        "busiest_tile": "Accidents in the fullest week",
+        "triples_tile": "Weeks with three or more",
+        "expected_tile": "Weeks with three or more, average of chance",
+        "status": {
+          "year": "Weeks gone by: {{week}}. Accidents: {{accidents}}, weeks without: {{empty}}, in the fullest: {{busiest}}.",
+          "spread": "Here every accident has a stretch of the year of its own, so the weeks differ little. Chance is not that tidy.",
+          "always": "With so many accidents, some week has to be at least this full.",
+          "nearly": "Chance brings a week at least this full in over 99.9% of such years.",
+          "hardly": "Chance brings a week at least this full in less than 0.1% of such years.",
+          "share": "Chance brings a week at least this full in {{share}}% of such years."
+        }
+      },
+      "sweet": {
+        "answer": "Because chance does not spread things evenly. If each accident is drawn on its own, some weeks are hit several times and some never. With 52 accidents a year, about 19 weeks stay empty on average, and about 4 have three or more. That takes no cause.",
+        "threes": "There is nothing special about three. On average just under 10 weeks have two accidents, a little over 3 have three, and one has four or more. But some week with at least three turns up in 99.7% of such years in this model. Whoever sees only that week will easily look for a reason. People tend to underestimate how uneven chance turns out; this is called the clustering illusion.",
+        "even": "The odd thing would be the opposite. That chance spreads 52 accidents so that every week gets exactly one happens, in this model, once in about 2 · 10²¹ years.",
+        "london": "The question was once deadly serious. In 1944 flying bombs hit London, and it was often said that they fell in clusters. The actuary R. D. Clarke divided 144 km² in the south of the city into 576 equal squares and counted the hits. The result fits chance very well: chance alone strays at least as far from its average in 88% of cases.",
+        "limits": "But this holds only for that area, where the bombs fell about equally densely. Over the whole of London it was different: the south was hit more often. So a cluster alone does not prove a cause, nor does it rule one out. It becomes suspicious when it is stronger than chance makes it, or when it keeps turning up in the same place."
+      },
+      "model": {
+        "intro": "In this model every week is equally likely for every accident, and none affects another. How many accidents a week then gets is described by a law named after Siméon Denis Poisson.",
+        "law": "This is how likely a week is to have exactly k accidents. Only the average matters. Since the year’s total is fixed here, the law does not hold quite exactly: with 52 accidents, 18.9 weeks stay empty on average instead of 19.1.",
+        "one_a_week": "With one accident a week on average, none and exactly one are equally likely, 36.8% each. Two have 18.4%, three or more 8.0%. For one given week that is little. But a year has 52 weeks, and in some week it nearly always happens.",
+        "causes": "Real accidents have causes: ice, holiday traffic, dark evenings, and sometimes one sets off the next. Then the weeks differ more than here. The page only shows how much clustering arises without any such reason.",
+        "geiger_link": "The same law to listen to, with clicks instead of accidents:",
+        "runs_link": "Long runs look suspicious in coin tosses too:",
+        "birthday_link": "Two on the same day, even in a small group:"
+      },
+      "computed": {
+        "intro": "For each accident the page draws a random number, and from it the week. With “Evenly” the year is cut into as many equal stretches as there are accidents. Each gets one, and a random moment within it. How often some week gets at least this full is not tried out but counted:",
+        "year": "This is how likely a year is in which no week has more than m accidents. All ways to deal n accidents to 52 weeks are counted, and among them those without a fuller week. What is missing to 1 is the chance given in the line beside the picture.",
+        "misfit": "This is how far Clarke’s counts lie from the average of chance, summed over all six classes: 1.17. By the chi-squared test, chance alone gives at least that much in 88% of cases.",
+        "draws": "The first draw has the number 1946, after the year of Clarke’s paper. It was not picked for its looks. Its 4 weeks with three or more accidents are about the average.",
+        "left_out": "Left out is everything that makes some weeks more dangerous than others, and that one accident can set off more. Clarke’s numbers come from an article by Liam and Luke Shaw, who repeated his count in 2019 on the old bomb damage maps."
+      },
+      "symbols": {
+        "P": "chance that a week has exactly k accidents",
+        "k": "accidents in a week",
+        "factorial": "k factorial: 1 · 2 · … · k",
+        "lambda": "accidents a week on average",
+        "n": "accidents in the year",
+        "e": "Euler’s number, 2.718",
+        "Q": "chance that no week has more than m accidents",
+        "m": "largest number allowed in a week",
+        "coefficient": "the number standing before xⁿ in the product",
+        "T": "sum for a single week",
+        "x": "placeholder whose power keeps count of the accidents",
+        "j": "accidents in that one week",
+        "X": "distance between count and average",
+        "O": "squares counted with k hits",
+        "E": "squares expected by the law",
+        "hits": "hits in a square"
+      }
+    },
+    "checks": {
+      "cases": {
+        "poissonrain": {
+          "squares": {
+            "title": "London: 226.74 squares without a hit expected",
+            "setting": "Nothing to set: the numbers belong to the chart of the squares under “The trick”.",
+            "reads": "The law for k = 0, times 576 squares.",
+            "why": "Checks the law against the printed table. 229 were counted."
+          },
+          "fit": {
+            "title": "London: in 88% of cases chance strays at least as far",
+            "setting": "Nothing to set: the numbers belong to the chart of the squares under “The trick”.",
+            "reads": "The chi-squared test with six classes.",
+            "why": "Checks how well Clarke’s count fits chance. The source gives 0.88."
+          },
+          "calls": {
+            "title": "Three on average: 1 to 4 in 77% of cases",
+            "setting": "156 accidents a year, three a week on average.",
+            "reads": "The chances of 1, 2, 3 and 4 added up.",
+            "why": "Checks the law at another average. The source reckons with three calls a minute."
+          },
+          "triples": {
+            "title": "About 4 crowded weeks a year",
+            "setting": "52 accidents a year, by chance.",
+            "reads": "52 times the chance of three or more.",
+            "why": "Checks how many weeks with at least three accidents are to be expected.",
+            "step": "The source gives the chance of exactly k. Take the chances of 0, 1 and 2 from 1 and multiply the rest by 52 weeks. By hand: 52 · (1 − 2.5/2.718) = 4.18."
+          },
+          "even": {
+            "title": "Exactly one in every week: next to never",
+            "setting": "52 accidents, evenly spread.",
+            "reads": "All orders of 52 accidents, divided by all ways to deal them to 52 weeks.",
+            "why": "Checks how rarely chance is as tidy as the evenly spread year.",
+            "step": "The source asks for birthdays that are all different. With 52 weeks instead of 365 days and 52 accidents instead of 23 people it becomes 52/52 · 51/52 · … · 1/52."
+          },
+          "pair": {
+            "title": "With 12 accidents, two usually share a week",
+            "setting": "12 accidents a year, by chance.",
+            "reads": "1 minus the chance that all fall in different weeks.",
+            "why": "Checks the counting behind the line beside the picture. In about 75% of such years two share a week.",
+            "step": "The second accident has 51 free weeks left, the third 50, the twelfth 41. The source reckons this way with birthdays."
+          }
+        }
+      },
+      "symbols": {
+        "poissonrain_E0": "expected squares without a hit",
+        "poissonrain_lambda": "average per box",
+        "poissonrain_p": "chance that chance alone strays at least as far",
+        "poissonrain_X": "distance between count and expectation",
+        "poissonrain_O": "squares counted",
+        "poissonrain_E": "squares expected",
+        "poissonrain_k": "events in a box",
+        "poissonrain_P": "chance of 1 to 4 events",
+        "poissonrain_W": "expected weeks with three or more accidents",
+        "poissonrain_Q": "chance of exactly one accident in every week",
+        "poissonrain_factorial": "1 · 2 · … · 52",
+        "poissonrain_pair": "chance that two accidents share a week"
+      }
+    }
+  }
+}

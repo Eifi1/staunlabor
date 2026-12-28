@@ -30,6 +30,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "aeolian",
         "afterimage",
         "airbag",
+        "airhockeyspin",
         "airless",
         "album",
         "aluminium",
@@ -38,7 +39,9 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "antenna",
         "antibody",
         "antikythera",
+        "antimatter",
         "ants",
+        "applause",
         "arch",
         "archimedes",
         "arcs",
@@ -46,12 +49,15 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "ashcloud",
         "asteroid",
         "atomclock",
+        "atomhop",
         "atommilk",
         "attentionblink",
         "aurora",
         "autopilot",
         "avalanche",
         "babble",
+        "backspinhoop",
+        "badrandom",
         "bakingpowder",
         "ballbearing",
         "ballistic",
@@ -63,8 +69,10 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bankedcurve",
         "barberpole",
         "barcode",
+        "basaltcolumns",
         "baseisolation",
         "bat",
+        "baton",
         "batterycar",
         "bayestest",
         "beam",
@@ -79,18 +87,22 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "bikecomputer",
         "bikedynamo",
         "billiards",
+        "billionbeats",
         "bimetal",
         "binarycards",
         "binding",
         "bird",
+        "birdduet",
         "birdwire",
         "birthday",
         "blackhole",
+        "blackout",
         "blindspot",
         "blinkers",
         "blockchain",
         "blocks",
         "bloodflow",
+        "bloodtype",
         "boatlift",
         "boatwalk",
         "bolas",
@@ -101,21 +113,27 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "boom",
         "boomerang",
         "bottles",
+        "boubakiki",
         "bounce",
         "bow",
         "bowedstring",
         "bowlinghook",
         "bragg",
         "brakes",
+        "brazilnut",
         "breath",
         "bridges",
+        "brokenline",
         "brownian",
         "browning",
+        "bubblecolours",
         "bubbleraft",
         "bubbles",
         "bucket",
         "buckling",
+        "buckywave",
         "buffer",
+        "bullroarer",
         "bungee",
         "buswait",
         "butterflyeffect",
@@ -126,19 +144,25 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "caesar",
         "cage",
         "camera",
+        "camouflage",
         "candle",
+        "candlepower",
         "candlesync",
         "canedge",
         "cannon",
         "capstan",
+        "capturefish",
         "carballoon",
         "carbon",
         "carbondioxide",
+        "cardanjoint",
         "cardhouse",
+        "carpet",
         "cartpole",
         "cat",
         "catalyst",
         "catseye",
+        "causality",
         "caustic",
         "cdrainbow",
         "cellar",
@@ -146,11 +170,13 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "centrifuge",
         "cepheid",
         "chain",
+        "chairoplane",
         "chalksqueak",
         "chandler",
         "changeblind",
         "chaos",
         "chaosgame",
+        "chemgarden",
         "cherenkov",
         "chill",
         "chilli",
@@ -172,6 +198,12 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "cloak",
         "clothesline",
         "cloud",
+        "cloudcharge",
+        "cloudform",
+        "corridor",
+        "evensexes",
+        "firewheel",
+        "granitefountain",
         "clutch",
         "coastline",
         "cochlea",
@@ -181,6 +213,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "coffeering",
         "coffeespill",
         "coil",
+        "collider",
         "coins",
         "colourblind",
         "comet",
@@ -195,16 +228,20 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "conics",
         "consonance",
         "contact",
+        "contrail",
         "contrastchart",
         "convection",
         "conveyor",
         "conway",
+        "coolingfins",
         "coolingtower",
         "coolroof",
         "copier",
         "copies",
         "core",
         "coriolis",
+        "corkpop",
+        "corrugated",
         "cosmicglow",
         "couette",
         "countatoms",
@@ -226,6 +263,8 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "curie",
         "curling",
         "curvedtrack",
+        "cutdiamond",
+        "diabolo",
         "doorhandle",
         "drawers",
         "gaslimits",
@@ -233,25 +272,30 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "cyclotron",
         "cylinder",
         "dam",
+        "dambreak",
         "damper",
         "dance",
+        "dancingpair",
         "darkadapt",
         "darkmatter",
         "darkroom",
         "databump",
         "daylength",
+        "deadball",
         "deathspiral",
         "decaf",
         "decay",
         "decaychain",
         "decibel",
         "defib",
+        "delayedrover",
         "depth",
         "descent",
         "despin",
         "diamond",
         "diaper",
         "dice",
+        "didgeridoo",
         "differential",
         "dilemma",
         "dimmer",
@@ -279,6 +323,8 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "dram",
         "drift",
         "driftillusion",
+        "drone",
+        "dropjet",
         "drum",
         "dryice",
         "dtmf",
@@ -290,12 +336,46 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "earthbulge",
         "easter",
         "ebbinghaus",
+        "fishbladder",
         "fleajump",
+        "crackedglass",
+        "craneload",
+        "hairraiser",
+        "lidar",
+        "buttress",
+        "blocktower",
+        "lightcogwheel",
         "longjump",
+        "loopingpendulum",
+        "movingtrain",
+        "musicbox",
+        "polereversal",
+        "venusphases",
+        "password",
+        "pegboard",
+        "percolate",
+        "perioddoubling",
+        "newtonprism",
+        "hashing",
+        "quorum",
+        "revolvingdoor",
+        "shakerfeed",
+        "shortestnet",
+        "randomparking",
         "randomplayer",
         "retainingwall",
         "rulercompass",
         "screwthread",
+        "shotput",
+        "spirograph",
+        "swingingmasses",
+        "firewalk",
+        "tumbledryer",
+        "valleyfog",
+        "morpho",
+        "voronoi",
+        "wholewords",
+        "winterrange",
         "vocalfolds",
         "goldenratio",
         "ecg",
@@ -307,18 +387,23 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "egg",
         "eggcatch",
         "eggspin",
+        "eggstrength",
         "eggwhite",
+        "eightrules",
         "einsteindehaas",
         "electriceel",
         "electricfence",
         "electrolysis",
+        "electromagnet",
         "electronmicroscope",
         "electrons",
         "electroplating",
         "elephant",
         "elephantcall",
         "elnino",
+        "emptyforce",
         "engine",
+        "enigma",
         "entangled",
         "entropy",
         "enzyme",
@@ -329,15 +414,22 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "escapement",
         "escalator",
         "eulersolid",
+        "exitcrowd",
         "expandingspace",
         "explorer",
         "eye",
+        "eyejump",
         "eyesteps",
+        "fallingapple",
+        "fallinglight",
         "falseclimb",
         "fanboat",
         "faraday",
+        "faradaywaves",
         "fastestslide",
         "feel",
+        "feedbackhowl",
+        "fermisea",
         "ferrofluid",
         "film",
         "findred",
@@ -384,6 +476,8 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "fpu",
         "franckhertz",
         "freekick",
+        "freereturn",
+        "freethrow",
         "frets",
         "fridgeopen",
         "friendsfriends",
@@ -393,6 +487,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "fundy",
         "fuse",
         "fusion",
+        "galaxyspiral",
         "galton",
         "gammaspec",
         "gasgenerator",
@@ -405,11 +500,16 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "geiger",
         "geostation",
         "geyser",
+        "giantatom",
+        "giantswing",
         "girder",
         "glacier",
         "glancecount",
         "glass",
         "glassbreak",
+        "glassfibre",
+        "glassmaking",
+        "glasstear",
         "glory",
         "glow",
         "glowstick",
@@ -424,15 +524,19 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "gong",
         "governor",
         "gps",
+        "graphene",
         "graphite",
         "gravitypendulum",
         "gravitytunnel",
         "greenflash",
         "greenhouse",
+        "greenleaf",
+        "greystrip",
         "groupwave",
         "grover",
         "guess",
         "guitarpickup",
+        "gunshot",
         "gyrocar",
         "gyrocompass",
         "gyroscope",
@@ -468,7 +572,9 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "hermann",
         "hibernate",
         "hiddenplanet",
+        "highestmountain",
         "highjump",
+        "hollowwire",
         "hologram",
         "homopolar",
         "honeycoil",
@@ -487,18 +593,22 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "hybrid",
         "hydrogenline",
         "hydrogenstore",
+        "hydrometer",
         "ice",
         "iceage",
         "iceberg",
+        "icecream",
         "igloo",
         "ignition",
         "illusorytriangle",
+        "impactodds",
         "implant",
         "impossible",
         "indigo",
         "inductionhob",
         "inductor",
         "ink",
+        "inkthread",
         "inrush",
         "invisibleink",
         "io",
@@ -515,6 +625,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "jetlag",
         "juggling",
         "jump",
+        "jumpoff",
         "kaleidoscope",
         "kapitza",
         "karate",
@@ -540,8 +651,10 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "lasercooling",
         "lasso",
         "launcher",
+        "lavalamp",
         "layerprint",
         "leaf",
+        "leaningcoin",
         "leanoff",
         "leapyear",
         "lechatelier",
@@ -549,14 +662,23 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "leidenfrost",
         "lensing",
         "leonardo",
+        "fourweights",
+        "levers",
         "levitation",
         "libration",
+        "liftsafety",
         "liftweight",
+        "lightmill",
         "lightningrod",
         "lights",
         "lightsail",
+        "lighthouse",
+        "lightstring",
+        "rowingboat",
         "limescale",
         "linkage",
+        "liquefaction",
+        "liquidnitrogen",
         "lithium",
         "locate",
         "lock",
@@ -573,7 +695,11 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "magdeburg",
         "magiceye",
         "magicmug",
+        "magicnuclei",
         "maglev",
+        "magnetpendulum",
+        "magnetswitch",
+        "magnitude",
         "mandelbrot",
         "mains",
         "mapleseed",
@@ -591,6 +717,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "meander",
         "megaphone",
         "melting",
+        "memorywire",
         "mentalrotation",
         "mercury",
         "metaldetector",
@@ -599,6 +726,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "meter_range_a",
         "metronomes",
         "microphone",
+        "microscopelimit",
         "microwave",
         "migrationbird",
         "mill",
@@ -608,6 +736,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "mirrorswap",
         "misjudge",
         "missingpiece",
+        "missingsquare",
         "missingtone",
         "mobile",
         "mobius",
@@ -615,6 +744,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "molecules",
         "moon",
         "moonbrake",
+        "moonface",
         "moonillusion",
         "moonlanding",
         "moonmirror",
@@ -622,6 +752,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "moseley",
         "moth",
         "motionsilence",
+        "motojump",
         "mountain",
         "mousefall",
         "mozart",
@@ -634,24 +765,31 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "neptune",
         "nerve",
         "neutrino",
+        "neutronbrake",
         "neutronstar",
         "nightdark",
         "nightsound",
         "nim",
         "noglare",
         "noisewall",
+        "nuclearbattery",
         "numberlock",
+        "numbersound",
+        "nylonrope",
         "oberth",
         "oceanacid",
         "oceancurrent",
         "oilfilm",
         "oilwave",
         "oklo",
+        "ollie",
         "oloid",
+        "oneminute",
         "orbit",
         "orbitals",
         "origami",
         "osmosis",
+        "outfielder",
         "overhang",
         "overshootdot",
         "overtonesing",
@@ -661,12 +799,17 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "packing",
         "padlock",
         "pagerank",
+        "pairmaking",
+        "paperclip",
+        "paperplane",
+        "papersize",
         "papertowel",
         "parabola",
         "parachute",
         "parallax",
         "parking",
         "parrondo",
+        "patina",
         "peas",
         "pedal",
         "peg",
@@ -686,6 +829,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "photometer",
         "photonkey",
         "pi",
+        "pianoanswers",
         "pianostretch",
         "picketfence",
         "picturenails",
@@ -706,12 +850,15 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "pluckpoint",
         "plumbline",
         "pointwalker",
+        "poissonrain",
         "polarizer",
         "polarwater",
+        "polevault",
         "polling",
         "polymer",
         "popcorn",
         "positron",
+        "potlid",
         "powerline",
         "precedence",
         "precession",
@@ -719,11 +866,14 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "press",
         "pressurecooker",
         "primes",
+        "propeller",
+        "protonmass",
         "pulfrich",
         "pulleys",
         "pulsar",
         "pumping",
         "pupil",
+        "pythagoras",
         "qrcode",
         "quake",
         "quantumdice",
@@ -764,22 +914,36 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "rijke",
         "ring",
         "rings",
+        "ringingearth",
+        "risingland",
         "riverstones",
+        "riverwave",
+        "roast",
         "robotarm",
         "roche",
         "rocket",
+        "rocketequation",
+        "twentytests",
+        "rockpaper",
+        "howmuchbet",
+        "shortestflight",
         "rollers",
         "rolling",
         "rollingshutter",
+        "rollingtyre",
         "romer",
         "room",
+        "ropeearth",
+        "meteorradiant",
         "ropewalk",
         "ropewave",
         "rotor",
+        "roundabout",
         "routefinder",
         "rubber",
         "rubblepile",
         "rubens",
+        "ruby",
         "ruin",
         "rulerbuzz",
         "packets",
@@ -800,9 +964,12 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "sampling",
         "sandpile",
         "saturnrings",
+        "sauna",
         "sauerkraut",
         "scale",
         "scaling",
+        "seasalt",
+        "seashell",
         "seasons",
         "seats",
         "seawater",
@@ -824,7 +991,9 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "shockabsorber",
         "shower",
         "shrew",
+        "shunting",
         "silence",
+        "silentchain",
         "silo",
         "silver",
         "simpson",
@@ -834,10 +1003,13 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "siphon",
         "siren",
         "sizeweight",
+        "skijump",
         "sky",
         "sleep",
         "slingshot",
         "slinky",
+        "slipperyice",
+        "slipstream",
         "slits",
         "slot",
         "smallvillages",
@@ -849,6 +1021,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "snake",
         "snowball",
         "snowflake",
+        "snowshoe",
         "soap",
         "soapboat",
         "soda",
@@ -867,29 +1040,38 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "souprace",
         "spaceelevator",
         "spacefill",
+        "spacegyros",
         "spacejunk",
         "spacethrow",
+        "spamfilter",
         "spar",
         "spark",
         "speedyvoice",
         "sphere",
+        "spidersilk",
         "spin",
         "spindryer",
         "spinhabitat",
         "spinlaunch",
         "spinner",
+        "spinningplate",
+        "spinup",
         "spiralpass",
         "splittune",
         "spraycan",
         "spring",
         "sprinkler",
         "squid",
+        "squidjet",
         "stack",
+        "stackedballs",
         "stadiumwave",
         "staging",
         "staircaseswitch",
         "stairclimb",
         "stairs",
+        "stallcurrent",
+        "standbypower",
         "standup",
         "starcolour",
         "starcover",
@@ -897,6 +1079,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "starspectrum",
         "startrails",
         "steamburn",
+        "steamlocomotive",
         "steel",
         "steppermotor",
         "stepvoltage",
@@ -907,6 +1090,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "stm",
         "stone",
         "stoneskip",
+        "stoutbubbles",
         "straingauge",
         "streetpainting",
         "strider",
@@ -915,6 +1099,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "stroop",
         "stutterbrake",
         "submarine",
+        "sudoku",
         "sugarcurve",
         "sugarlight",
         "sundial",
@@ -927,6 +1112,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "superconductor",
         "supercooling",
         "superglue",
+        "superheavy",
         "surface",
         "surfer",
         "suspension",
@@ -935,6 +1121,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "swivel",
         "table",
         "tablecloth",
+        "tanker",
         "tapbeads",
         "tapping",
         "stpetersburg",
@@ -968,6 +1155,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "timbre",
         "timpani",
         "tippe",
+        "tiredbattery",
         "titration",
         "toast",
         "tonethroughnoise",
@@ -983,8 +1171,11 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "trapezoid",
         "trebuchet",
         "tree",
+        "treerings",
         "treewind",
         "triangles",
+        "trickroping",
+        "triplepoint",
         "troxler",
         "trumpet",
         "truss",
@@ -1006,6 +1197,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "ultrasound",
         "uncertainty",
         "unstir",
+        "upsidedownface",
         "upwardstem",
         "upwelling",
         "uraniumpellet",
@@ -1014,6 +1206,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "vessel",
         "vessels",
         "vformation",
+        "vinegaregg",
         "vinyl",
         "voltaic",
         "vortex",
@@ -1030,6 +1223,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "wave",
         "wavepower",
         "weber",
+        "wedge",
         "weighearth",
         "weighinorbit",
         "weighsun",
@@ -1039,6 +1233,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "wetbulb",
         "welding",
         "whalesong",
+        "wheelbarrow",
         "wheelie",
         "wheels",
         "whichthread",
@@ -1056,10 +1251,14 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "wire",
         "wobble",
         "wirelesscharge",
+        "woodpecker",
         "wordlist",
         "wordvectors",
         "worldmap",
+        "writingdoll",
+        "wrongpresent",
         "xraytube",
+        "xrayvision",
         "xylophone",
         "yeast",
         "yoyo",
@@ -1067,6 +1266,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "zeeman",
         "zeroknowledge",
         "zip",
+        "zipper",
         "zircon",
     }
     assert body["rocket"]["fill"] == 0.5 and body["rocket"]["gauge_pa"] == 400000.0
@@ -1172,6 +1372,32 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         1.412,
     )
     assert body["convection"] == {"depth_m": 0.005, "heating_k": 10.0, "oil": "medium", "top": "lid"}
+    barrow = {"total_kg": 60.0, "load_m": 0.4, "hands_m": 1.25, "wheel_m": 0.2, "handle_m": 0.6, "kerb_m": 0.05}
+    assert body["propeller"] == {"diameter_m": 2.0, "thrust_n": 1000.0, "speed_m_s": 0.0, "density": 1.225}
+    howl = {"distance_m": 0.5, "gain_db": 0.0, "angle_deg": 0.0}
+    assert body["feedbackhowl"] == {**howl, "pattern": "cardioid", "favourite_hz": 2500.0}
+    ice = {"size_mm": 3.0, "graupel_m3": 500.0, "crystals_l": 100.0}
+    assert body["cloudcharge"] == {"temp_c": -20.0, "charge_fc": 20.0, **ice}
+    ball = {"diameter_m": 1.0, "flow_l_min": 90.0, "push_n": 50.0}
+    assert body["granitefountain"] == {**ball, "axis": "level"}
+    assert body["treerings"] == {"rings": 120, "overlap": 60, "share_pct": 60, "seed": 7}
+    assert body["brokenline"] == {"angle_deg": 45.0, "width": 60.0, "turn_deg": 7.0}
+    assert body["basaltcolumns"] == {"material": "lava", "width_m": 0.5, "striae": 0, "seed": 89}
+    assert body["corridor"] == {"far_m": 9.0, "index": 0.14}
+    fold = {"walls": 20, "angle_deg": 60.0, "span_mm": 200.0}
+    assert body["corrugated"] == {**fold, "load_g": 500.0, "grammage": 80.0}
+    steam = {"cutoff_pct": 30.0, "pressure_bar": 14.8, "clearance_pct": 11.0}
+    assert body["steamlocomotive"] == {**steam, "back_bar": 1.2}
+    shell = {"thickness_mm": 0.38, "radius_mm": 18.0, "spot_mm": 1.0}
+    assert body["eggstrength"] == {**shell, "way": "stand", "force_n": 10.0, "person_kg": 75.0, "eggs": 24}
+    assert body["bullroarer"] == {"arm_rpm": 90.0, "width_mm": 60.0, "cord_mm": 2.5}
+    assert body["wheelbarrow"] == {**barrow, "way": "level"}
+    tool = {"across": False, "hand_cm": 14.0, "load_cm": 3.5}
+    assert body["levers"] == {**tool, "hand_n": 70.0, "way_mm": 8.0}
+    assert body["hydrometer"] == {"sugar_g_l": 180.0, "stem_mm": 6.0, "celsius": 20.0}
+    machine = {"rotors": "123", "start": "AAA", "cables": 10, "text": "AAAAA"}
+    assert body["enigma"] == {**machine, "message": "own", "crib": "KEINEBESONDERENEREIGNISSE", "place": 0}
+    assert body["fourweights"] == {"load_kg": 5, "weights": [1, 3, 9, 27], "places": [0, 0, 0, 0]}
     assert body["wheels"] == {"sides": 4, "inradius_m": 0.20}
     assert body["rollers"] == {"shape": "triangle", "width_m": 0.20}
     assert body["slot"] == {"distance_m": 0.10, "slant_deg": 40.0, "thickness_m": 0.02}
@@ -1257,6 +1483,10 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["ice"] == {"air_c": -10.0, "days": 7.0, "snow_m": 0.0, "wind_w_m2_k": 17.5}
     assert body["hose"]["flow_l_min"] == 40.0 and body["hose"]["hose"]["length_m"] == 1.0
     assert body["ferrofluid"] == {"fluid": "thick", "field_mt": 10.0}
+    assert body["buckywave"] == {"thing": "c60", "speed_m_s": 120.0, "spread": 0.17}
+    assert body["bubblecolours"] == {"time_s": 40.0, "spot": 0.8, "view_deg": 25.0}
+    assert body["fermisea"] == {"metal": "copper", "temperature_k": 300.0, "rule": "exclusion"}
+    assert body["giantatom"] == {"level": 90, "jump": 1, "field_v_m": 100.0}
     assert body["mask"] == {"distance_m": 2.0, "hollow": True, "light": "below"}
     assert body["billiards"] == {"cut_deg": 30.0, "tip": 0.4, "speed_m_s": 2.0, "friction": 0.2}
     assert body["birthday"] == {"variant": "pair", "births": "even", "seed": 1939, "people": 0}
@@ -1993,6 +2223,8 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "speed_kmh": 0.0,
         "course_deg": 0.0,
     }
+    ridden = {"disc_kg": 120.0, "radius_m": 1.8, "turns_s": 0.3, "child_kg": 22.0, "run_m_s": 2.0}
+    assert body["roundabout"] == {**ridden, "way": "with"}
     assert body["rotor"] == {
         "phases": 3,
         "swapped": False,
@@ -2109,7 +2341,28 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "cells": 1,
     }
     assert body["browning"] == {"apple": "jonagold", "juice_ml": 20.0, "powder_mg": 0.0, "minutes": 0.0}
+    assert body["paperplane"] == {"clip_g": 0.5, "speed_m_s": 2.0, "launch_deg": 0.0}
+    assert body["paperclip"] == {"angle_deg": 90.0, "wire_mm": 1.0, "length_mm": 6.0, "sides": "both"}
+    assert body["triplepoint"] == {"water_g": 10.0, "celsius": 20.0, "leak_w_k": 0.2, "pump": True}
+    nitrogen = {"litres": 1.0, "flowers": 1, "petal_mm": 0.3, "stem_mm": 5.0, "room_m3": 30.0, "seconds": 0.0}
+    assert body["liquidnitrogen"] == nitrogen
     assert body["lasercooling"] == {"atom": "rubidium", "detuning": 0.0, "power": 0.1}
+    swings = {"turns_min": 11.0, "arm_m": 5.0, "chain_m": 5.5, "child_kg": 30.0, "adult_kg": 90.0}
+    assert body["chairoplane"] == swings
+    wheel = {
+        "rockets": 2,
+        "thrust_n": 0.3,
+        "burn_s": 8.0,
+        "radius_m": 0.3,
+        "bar_mm": 10.0,
+        "friction_mnm": 5.0,
+        "air_kg_m3": 1.2,
+    }
+    assert body["firewheel"] == wheel
+    train = {"speed_km_h": 100.0, "ride": "steady", "change_m_s2": 1.15, "height_m": 1.5}
+    assert body["movingtrain"] == train
+    coin = {"diameter_mm": 31.45, "speed_m_s": 0.5, "lean_deg": 5.0, "slowing_1_s": 0.3}
+    assert body["leaningcoin"] == coin
     assert body["leaf"] == {"kind": "sun", "light_umol": 50.0, "hours": 12.0}
     assert body["hall"] == {"strip": "copper", "current_a": 12.0, "field_mt": 250.0, "thickness_um": 18.0}
     assert body["led"] == {
@@ -2532,6 +2785,10 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["downjacket"] == {"air_c": 20.0, "thickness_cm": 3.0, "filling": "dry"}
     behind = {"friction_deg": 30.0, "density": 1.8}
     assert body["retainingwall"] == {"height_m": 2.0, "foot_m": 1.0, **behind, "grip": 0.55}
+    wedge = {"angle_deg": 7.0, "mu": 0.2, "spring_kn": 35.0}
+    assert body["liftsafety"] == {"trip_m_s": 1.42, **wedge, "load_kg": 800.0}
+    insect = {"mass_mg": 91.0, "speed_m_s": 2.0, "threads": 1}
+    assert body["spidersilk"] == {**insect, "diameter_um": 3.93, "loss_pct": 50.0}
     assert body["liftweight"] == {"load_kg": 0.0, "weight_kg": 1360.0, "way": "up"}
     assert body["hummingbird"] == {"mass_g": 5.03, "span_cm": 11.6, "width_cm": 1.62}
     circuit = {"diodes": 4, "smoothed": True, "capacitor_uf": 2200.0, "load_ohm": 20.0}
@@ -2569,6 +2826,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["conveyor"] == {"mass_kg": 20.0, "speed_m_s": 2.0, "friction": 0.3, "belts": 1}
     assert body["tentpeg"] == {"wind_n": 40.0, "line_deg": 45.0, "lean_deg": 0.0, "peg": "loam_long"}
     assert body["squid"] == {"field_nt": 0.3, "area_mm2": 1.0, "bias_ua": 15.0}
+    assert body["squidjet"] == {"water": 0.5, "jet_m_s": 7.0, "drag": 0.05, "jets": 1}
     track = {"across_kn_m": 12.0, "along_kn_m": 10.0, "rail": "uic60"}
     assert body["longrail"] == {"rail_c": 60.0, "neutral_c": 25.0, "push_cm": 15.0} | track
     under_a_tube = {"disc": "cd", "lamp_deg": 30.0, "eye_deg": 0.0}
@@ -2625,6 +2883,34 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     milk = {"milk_g": 200.0, "start_c": 5.0, "goal_c": 60.0, "dry": 1.0}
     assert body["steamburn"] == {"scene": "gram", "end_c": 0.0, **milk}
     assert body["crust"] == {"way": "oven", "oven_c": 220.0, "water": 0.58, "minutes": 40.0}
+    assert body["patina"] == {"place": "town", "years": 0.0, "runoff": 1.3, "ratio": 1.1}
+    assert body["crackedglass"] == {
+        "wall_mm": 8.0,
+        "glass_c": 20.0,
+        "water_c": 100.0,
+        "transfer": 1000.0,
+        "strength_mpa": 13.0,
+        "kind": "soda",
+        "spoon": False,
+    }
+    assert body["glassmaking"] == {
+        "recipe": "sand",
+        "soda": 13.0,
+        "lime": 10.0,
+        "temperature_c": 1400.0,
+        "span": "minute",
+    }
+    assert body["glasstear"] == {"head_mm": 10.0, "tail_mm": 1.0, "cooling": 700.0, "depth_mm": 0.3}
+    ball = {"speed_m_s": 22.3, "angle_deg": 45.0, "drag_per_m": 0.007}
+    assert body["outfielder"] == {**ball, "top_m_s": 7.0, "wait_s": 0.5, "runner": "rule"}
+    assert body["wedge"] == {"angle_deg": 15.0, "friction": 0.4, "push_n": 4000.0, "depth_mm": 40.0}
+    sauna = {"air_c": 90.0, "humidity_pct": 10.0, "ladles": 0, "water_c": 60.0, "seconds": 0.0}
+    assert body["sauna"] == sauna
+    pot = {"hold_c": 90.0, "diameter_cm": 20.0, "height_cm": 12.0, "fill_pct": 75.0}
+    assert body["potlid"] == {**pot, "heat_w": 1250.0, "minutes": 0.0}
+    heard = {"tone": "football", "quake": "sumatra", "earth": "turns"}
+    assert body["ringingearth"] == {**heard, "lat_deg": 47.4, "lon_deg": 8.5}
+    assert body["risingland"] == {"years": -10500.0, "rate": 8.0, "decay": 4550.0}
     carried = {"group": 30, "threshold_pct": 23.0, "side_pct": 90.0}
     assert body["stadiumwave"] == {**carried, "reaction_s": 0.2, "rest_s": 2.0}
     liked = {"stars": [5, 2, 4, 4, 1], "table": "eight", "seed": 1994}
@@ -2687,6 +2973,124 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["bombtest"] == {"way": "sensor", "splitters": 2, "loss_pct": 0.0}
     shot = {"speed_m_s": 30.0, "spin_rev_s": 40.0, "angle_deg": 10.0}
     assert body["topspin"] == {**shot, "height_m": 1.0, "court": "clay"}
+    assert body["exitcrowd"] == {"pace_m_s": 1.5, "pillar": "none", "gap_m": 1.0, "seed": 1}
+    assert body["randomparking"] == {"street": 40, "way": "random", "bay": 1.2, "seed": 1958}
+    assert body["eightrules"] == {"rule": 30, "rows": 64, "start": "one", "seed": 1983}
+    assert body["tiredbattery"] == {"charge": 1.0, "power_w": 1.0, "celsius": 20.0}
+    assert body["dambreak"] == {"depth_m": 20.0, "drag": 0.005, "place_m": 150.0}
+    assert body["riverwave"] == {"flow_m2_s": 2.0, "level_m": 1.5, "ramp_m": 0.8, "front_m": 5.0}
+    ends = {"start_lat": 47.46472222222223, "start_lon": 8.549166666666666, "goal_lat": 35.765277777777776}
+    assert body["shortestflight"] == {**ends, "goal_lon": 140.38555555555556, "finger_deg": 41.9}
+    glass = {"vinegar_ml": 200.0, "strength": 5.0, "shell_g": 6.0}
+    assert body["vinegaregg"] == {**glass, "change": "none", "hours": 0.0}
+    assert body["howmuchbet"] == {"chance_pct": 60, "share_pct": 50, "tosses": 0, "seed": 1956}
+    assert body["missingsquare"] == {"size": 6, "width_cm": 26.0, "laid": "full"}
+    assert body["rockpaper"] == {"habit_pct": 50, "seed": 2018}
+    assert body["twentytests"] == {"tests": 20, "level_pct": 5, "corrected": False, "seed": 7189}
+    assert body["rocketequation"] == {"speed_km_s": 9.7, "exhaust_km_s": 4.5}
+    assert body["revolvingdoor"] == {"outside_c": 0.0, "people_min": 5.0, "hold_s": 2.0, "shaft_m": 20.0, "rpm": 5.0}
+    shaken = {"accel_g": 0.162, "magnitude": 7.6, "water_m": 2.0, "blows": 6.8, "depth_m": 3.8}
+    assert body["liquefaction"] == shaken
+    assert body["snowshoe"] == {"walker": "person", "sole": 1.0, "density": 150.0, "depth_cm": 60.0}
+    assert body["ruby"] == {
+        "host": "corundum",
+        "field_ev": 2.23,
+        "per_thousand": 10.0,
+        "thick_mm": 5.0,
+        "light": "daylight",
+    }
+    assert body["billionbeats"] == {"one": "shrew", "other": "bluewhale", "years": 0.0}
+    assert body["impactodds"] == {"size_m": 60.0, "years": 80.0, "seed": 1908}
+    assert body["camouflage"] == {"yellow": 0.0, "red": 0.0, "brown": 0.0, "ground": "gravel"}
+    assert body["pegboard"] == {"shape": "fish", "look": "nails"}
+    assert body["percolate"] == {"open": 0.59, "side": 40, "seed": 888}
+    assert body["perioddoubling"] == {"growth": 2.8}
+    assert body["musicbox"] == {"turn_s": 15.0, "rest_s": 1.0, "spare": True, "tune": "twinkle"}
+    assert body["polereversal"] == {"rate_mm": 25.0, "ship_km": 30.0, "apart": 3.75}
+    arms = {"mode": "material", "speed_km_s": 240.0, "pitch_deg": 15.0, "oval_percent": 7.0}
+    assert body["galaxyspiral"] == {**arms, "pattern_km_s_kpc": 28.2, "radius_kpc": 5.0, "myr": 0.0}
+    lens = {"steps": 11, "angle_deg": 62.0, "focal_mm": 920.0, "edge_mm": 8.0}
+    assert body["lighthouse"] == {**lens, "murk_percent": 22.0, "flame_mm": 83.0}
+    assert body["newtonprism"] == {"arrangement": "fan", "nm": 550.0, "width_mm": 2.0}
+    texts = {"text": "Staunlabor", "changed": "Staunlabos"}
+    assert body["hashing"] == {**texts, "rounds": 64, "short_bits": 12}
+    assert body["wholewords"] == {"kind": "word", "mask_at": 15, "feedback": 0.3}
+    held = {"vessel": "shell", "length_cm": 45.0, "mouth_cm": 4.5}
+    assert body["seashell"] == {**held, "opening_cm2": 3.0, "skin_percent": 10.0, "room_db": 40.0}
+    sung = {"voice": "a", "key": 37, "cents": 0.0, "sing_s": 2.0}
+    assert body["pianoanswers"] == {**sung, "ring_s": 3.4, "free": "pedal", "held": 40}
+    assert body["pythagoras"] == {"a_cm": 30.0, "b_cm": 40.0, "angle_deg": 90.0, "shape": "square"}
+    assert body["meteorradiant"] == {"hours": 2.0, "look_deg": 50.0, "limit_mag": 6.5, "flight": "parallel"}
+    assert body["highestmountain"] == {"height": 3.0, "gravity": 9.82, "strength": 100.0}
+    assert body["ropeearth"] == {"ball": "earth", "extra_m": 1.0, "lift": "even"}
+    assert body["magnitude"] == {"first": 8.0, "second": 7.0}
+    assert body["venusphases"] == {"day": -200.0, "world": "around"}
+    tub = {"sugar": 12.0, "overrun": 100.0, "start_um": 30.0}
+    assert body["icecream"] == {**tub, "warm_c": -5.0, "days": 0.0}
+    assert body["memorywire"] == {"angle_deg": 180.0, "bend_c": 20.0, "bath_c": 60.0, "shift_k": 0.0}
+    assert body["dancingpair"] == {"pair": "pluto", "ratio": 0.12205, "distance": 1.0}
+    assert body["corkpop"] == {"temperature_c": 20.0, "headspace_ml": 25.0, "time_ms": 0.0}
+    assert body["stoutbubbles"] == {"angle_deg": 15.0, "bubble_um": 61.0, "gas_percent": 8.0}
+    mill = {"pressure_pa": 3.0, "light_w_m2": 1000.0, "gap_k": 0.5}
+    assert body["lightmill"] == {**mill, "vane_mm": 15.0, "friction_nnm": 1.0}
+    assert body["glassfibre"] == {"wave_nm": 1550.0, "length_km": 6600.0, "amplifiers": 0}
+    zipped = {"bend_mm": 8.0, "knob_mm": 0.5, "reach_mm": 3.0, "angle_deg": 25.0, "side_n": 20.0, "closed_mm": 20.0}
+    assert body["zipper"] == {**zipped, "size": "5", "kind": "brass", "missing": "none"}
+    assert body["cutdiamond"] == {"pavilion_deg": 40.75, "light_deg": 0.0, "stone": "diamond"}
+    land = {"start": "scattered", "count": 20, "seed": 12, "rounds": 0.0}
+    assert body["voronoi"] == {**land, "house_x": 700.0, "house_y": 700.0}
+    assert body["evensexes"] == {"start_pct": 20, "cost": 1.0, "fathers_pct": 10, "seed": 1960}
+    pipe = {"width_mm": 20.0, "speed_m_s": 0.05, "water_c": 20.0}
+    assert body["inkthread"] == {**pipe, "inflow": "ordinary"}
+    assert body["quorum"] == {"cells": 1.0, "loss_h": 1.0, "feedback": 9.0, "grows": True}
+    assert body["valleyfog"] == {"month": 10, "gap_k": 4.0, "albedo": 0.75, "floor_share": 0.3, "hours": 0.0}
+    assert body["greenleaf"] == {"chlorophyll": 40.0, "carotenoids": 10.0}
+    assert body["morpho"] == {"index": 1.0, "gap_nm": 142.0, "tilt_deg": 0.0, "layers": 8}
+    assert body["spirograph"] == {"ring_teeth": 96, "wheel_teeth": 60, "hole_pct": 70.0}
+    shot = {"along_m": 400.0, "beside_m": 20.0, "muzzle_m_s": 840.0}
+    assert body["gunshot"] == {**shot, "temperature_c": 20.0, "air": "brakes"}
+    assert body["delayedrover"] == {"place": "mars", "day": 9856, "speed_cm_s": 4.2, "sight_m": 15.0}
+    level = {"roll_deg": 0.0, "turn_deg_s": 0.0, "climb_m_s2": 0.0}
+    assert body["drone"] == {**level, "pitch_deg": 15.0, "brake": 10.0, "air": "gust"}
+    assert body["sudoku"]["way"] == "think" and len(body["sudoku"]["clues"].replace(".", "")) == 17
+    assert body["shotput"] == {"athlete": "first", "counts": "body", "angle_deg": 45.0, "force_pct": 100.0}
+    assert body["cloudform"] == {"temp_c": 25.0, "dew_c": 15.0, "lake_k": 0.0, "height_m": 2700.0}
+    assert body["lightcogwheel"] == {"turns": 6.0, "distance_km": 8.633, "teeth": 720}
+    person = {"sex": "male", "age_from": 30, "mass_kg": 70.0, "hour": 22.0}
+    assert body["candlepower"] == {**person, "house_h": 3.0, "walk_h": 1.0, "run_h": 0.5, "people": 200}
+    assert body["boubakiki"] == {"people": 20, "matches": 13, "chance": 0.5, "seed": 3034}
+    assert body["brazilnut"] == {"size": 3.0, "lift": 1.0, "seed": 1}
+    assert body["causality"] == {"wait_ms": 100.0, "angle_deg": 0.0, "group": 2}
+    assert body["antimatter"] == {"power": 0.0, "kind": "positrons", "turned_pct": 33.0}
+    couple = {"mother": "AO", "father": "BO", "receiver": "O", "product": "cells"}
+    assert body["bloodtype"] == {**couple, "a_pct": 28.8, "b_pct": 7.3}
+    drawn = {"kind": "all", "length": 8, "words": 5}
+    assert body["password"] == {**drawn, "digits": 1, "rate": 21_975_500_000.0}
+    lake = {"fish": 1000, "marked": 100, "caught": 100}
+    assert body["capturefish"] == {**lake, "ready": 1.0, "lost_pct": 0.0, "seed": 22}
+    steps = {"first_ms": 1000.0, "next_ms": 1000.0}
+    assert body["eyejump"] == {"angle_deg": 22.0, "lead_ms": 50.0, **steps, "way": "jump"}
+    assert body["cardanjoint"] == {"first_deg": 40.0, "second_deg": 40.0, "twist_deg": 0.0, "rpm": 1000.0}
+    hammer = {"hammer_g": 100.0, "speed_cm_s": 75.0, "bounce": 0.6}
+    assert body["airhockeyspin"] == {**hammer, "shape": "disc", "way": "push", "offset_mm": 30.0}
+    turned = {"centre_deg": 97.0, "overlap_deg": 15.0, "speed_deg_s": 12.0, "delay_s": 0.4}
+    assert body["upsidedownface"] == turned
+    assert body["roast"] == {"mass_kg": 1.5, "oven_c": 180.0, "pull_c": 50.0}
+    assert body["lavalamp"] == {"foot_c": 56.0, "drop_k": 15.0, "heavy_pct": 45.4}
+    flown = {"height_km": 9.95, "warmer_k": 0.0, "humidity_pct": 40.0}
+    assert body["contrail"] == {**flown, "a_pct": 23.0, "b_pct": 31.0, "seconds": 8.0}
+    assert body["slipstream"] == {"gap_m": 0.15, "riders": 4, "speed_km_h": 40.0}
+    comb = {"fins": 8, "height_mm": 50.0, "thick_mm": 1.0}
+    assert body["coolingfins"] == {**comb, "power_w": 65.0, "wind": "fan"}
+    bar = {"diameter_mm": 50.0, "frequency_hz": 50.0}
+    assert body["hollowwire"] == {**bar, "hole_pct": 0, "metal": "copper"}
+    assert body["poissonrain"] == {"accidents": 52, "way": "chance", "seed": 1946}
+    assert body["badrandom"] == {"machine": "randu", "seed": 1, "points": 2000, "yaw_deg": 20.0, "tilt_deg": 15.0}
+    assert body["spamfilter"] == {"mail": 92, "mailbox": "private", "learned": "own", "limit_pct": 90}
+    assert body["oneminute"] == {"target_s": 60.0, "inner_s": 66.5, "spread_pct": 10.0, "way": "guess"}
+    assert body["wrongpresent"] == {"guests": 12, "seed": 1706}
+    grey = {"hue_left": 30.0, "hue_right": 150.0, "strength": 1.0, "left": 0.0, "right": 0.0, "share": 0.027}
+    assert body["greystrip"] == grey
     assert body["databump"] == {"data": 1.0, "strength": 1.0, "mass_gev": 126.5, "seed": 8}
     assert body["fingerprint"] == {"needed": 12, "read": 0.8, "seed": 2}
     ring = {"kind": "pieces", "radius_km": 110_000.0, "look_deg": 27.0}
@@ -2709,6 +3113,18 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["kidney"] == {"gfr_ml_min": 125.0, "sessions": 0, "hours": 4.0, **balance}
     voice = {"method": "tape", "speed": 2.0, "pitch_hz": 120.0}
     assert body["speedyvoice"] == {**voice, "piece_ms": 25.0, "tolerance_ms": 5.0}
+    home = {"devices": 10, "power_w": 1.0, "off_h": 0.0, "kettle_l": 1.0, "shower_min": 4.0}
+    assert body["standbypower"] == {**home, "days": 365}
+    assert body["writingdoll"] == {"base_mm": 30.0, "tip_mm": 1.0, "pieces": 1, "shape": "hi"}
+    stick = {"length_m": 0.7, "rod_kg": 0.1, "ball_kg": 0.12, "tip_kg": 0.03, "mark_m": 0.35}
+    assert body["baton"] == {**stick, "up_m_s": 5.0, "along_m_s": 1.5, "turns_s": 2.0}
+    jump = {"speed_m_s": 15.0, "ramp_deg": 25.0, "rate_deg_s": -45.0, "action": "none", "at_s": 0.3}
+    machine = {"top_m_s": 30.0, "torque_nm": 300.0, "wheel_kg_m2": 0.638, "body_kg_m2": 60.0}
+    assert body["motojump"] == {**jump, **machine, "slope_deg": 20.0}
+    assert body["skijump"] == {"speed_m_s": 27.0, "flyer": "second", "surface": "hill", "ground_deg": 0.0}
+    assert body["ollie"] == {"tail_m_s": 2.3, "foot_n": 20.0, "foot_m": 0.25, "grip": 0.8, "jump_m": 0.2}
+    vault = {"run_m_s": 8.4, "grip_m": 4.4, "pole_pct": 102.0, "bar_m": 4.5}
+    assert body["polevault"] == {**vault, "swing_m": 1.3, "swing_s": 1.2}
     assert body["archimedes"] == {"way": "slices", "cut_pct": 30.0, "stretch_pct": 100.0}
     assert body["wirelesscharge"] == {"gap_mm": 4.0, "offset_mm": 0.0, "quality": 100.0, "tuned": True}
     burst = {"shell": "5", "speed_m_s": 97.0, "scatter": 0.0}
@@ -2758,6 +3174,18 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["friendsfriends"] == {"net": "eight", "uneven": 0.8, "links": 80, "seed": 1}
     assert body["herdimmunity"] == {"r0": 15.0, "vaccinated": 0.8, "clustered": 0.0, "meet": "neighbours"}
     assert body["warmcity"] == {"walls": 1.0, "stone": 2000.0, "green": 0.0, "wind_m_s": 1.0, "sun_w_m2": 850.0}
+    grid = {"grid": "country", "rule": "even", "use": 1.0, "reserve": 0.2}
+    duet = {
+        "way": "duet",
+        "open": "both",
+        "left_hz": 1500.0,
+        "left_glide": 5.0,
+        "right_hz": 3000.0,
+        "right_glide": -4.0,
+    }
+    assert body["birdduet"] == {**duet, "high_hz": 7000.0, "low_hz": 2000.0, "switch_hz": 3750.0}
+    assert body["blackout"] == {**grid, "cut": 0, "acts": False}
+    assert body["chemgarden"] == {"flow_ml_h": 7.0, "copper_mol_l": 0.05}
     assert body["blockchain"] == {"bits": 8, "altered": 0, "share": 0.1, "behind": 6}
     sobel = [-1, 0, 1, -2, 0, 2, -1, 0, 1]
     assert body["edgedetect"] == {"picture": "house", "noise": 0.0, "weights": sobel, "divisor": 4, "x": 10, "y": 22}
@@ -2765,6 +3193,55 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["wordvectors"] == {"a": "king", "b": "man", "c": "woman", "chess": 0, "rule": "usual"}
     assert body["ballbearing"] == {"driven": "inner", "ball_mm": 7.94, "balls": 9, "mass_kg": 100.0, "turns_min": 300.0}
     assert body["papertowel"] == {"width_mm": 0.1, "angle_deg": 0.0, "drying_g": 50.0, "time_min": 10.0}
+    assert body["spinup"] == {"second_kg": 2.0, "first_rpm": 600.0, "second_rpm": 0.0, "press_n": 20.0}
+    tube = {"length_m": 1.3, "bell_mm": 60.0, "passage_mm": 10.0, "formant_hz": 1500.0}
+    assert body["didgeridoo"] == {**tube, "flow_l_s": 0.2, "cheeks_ml": 60.0, "sniff_s": 0.2, "blow_s": 1.5}
+    neutron = {"nucleus": "hydrogen", "way": "chance", "offset": 0.0, "seed": 1942, "hits": 0}
+    assert body["neutronbrake"] == neutron
+    assert body["emptyforce"] == {"mirror": "perfect", "gap_nm": 1000.0, "thick_um": 100.0}
+    assert body["collider"] == {"way": "resting", "beam_gev": 6800.0}
+    assert body["moonface"] == {"moon": "moon", "distance": 1.0, "turn_h": 12.0, "gone": 0.0}
+    assert body["jumpoff"] == {"diameter_m": 12540.0, "density": 1395.0, "jump_m": 0.45}
+    plate = {"turns_s": 3.0, "height_m": 0.01, "radius_m": 0.12, "shape": "disc"}
+    assert body["spinningplate"] == {**plate, "point_m": 0.003, "lean_deg": 2.0}
+    swung = {"shorten_m": 0.05, "loss_j": 120.0, "push_ms": 1.0, "bend_deg": 0.0, "stretch_deg": 0.0}
+    assert body["giantswing"] == {**swung, "hand": "auto"}
+    assert body["trickroping"] == {"rope_m": 4.6, "gram_per_m": 60.0, "hand_hz": 2.0, "start_share": 0.6}
+    looped = {"mug_g": 300.0, "below_deg": 0.0, "string_m": 0.6, "rod_mm": 7.0}
+    assert body["loopingpendulum"] == {**looped, "mu": 0.34}
+    assert body["spacegyros"] == {"angle_deg": 180.0, "minutes": 80.0, "gyros": 4, "pull": "on"}
+    assert body["diabolo"] == {"size": "big", "spin_rpm": 400.0, "off_mm": 2.0, "back_cm": 0.0, "tilt_deg": 0.0}
+    assert body["papersize"] == {"sheet": "a", "ratio": 1.5, "cuts": 0}
+    assert body["shortestnet"] == {"width": 100.0, "height": 100.0, "way": "across", "gap": 0.0}
+    assert body["carpet"] == {"length_m": 5.0, "thick_mm": 10.0, "nudge_m_s": 0.3, "resist": 0.0}
+    clapping = {"count": 1000, "rate_hz": 4.0, "spread_pct": 14.5, "heed_hz": 0.65}
+    assert body["applause"] == {**clapping, "mode": "evening", "seed": 1}
+    assert body["fishbladder"] == {"balance_m": 30.0, "depth_m": 30.0}
+    assert body["craneload"] == {"rope_m": 5.5, "speed_m_s": 1.5, "pushes": 2, "wait_s": 1.0}
+    assert body["woodpecker"] == {"speed_ms": 3.8, "wood_kn_m": 13.0, "give_mm": 0.0, "brain_mm": 33.0}
+    belt = {"speed_m_s": 5.0, "charge_uc": 20.0, "leak_gohm": 20.0}
+    assert body["hairraiser"] == {**belt, "radius_cm": 15.0, "hairs_cm2": 5.0, "hair_cm": 20.0}
+    shaken = {"slope_deg": 3.0, "shake_deg": 30.0, "swing_mm": 0.18}
+    assert body["shakerfeed"] == {**shaken, "rate_hz": 50.0, "friction": 0.4}
+    winter = {"outside_c": -10.0, "trip_km": 30.0, "speed_km_h": 80.0, "cabin_c": 20.0}
+    assert body["winterrange"] == {**winter, "pump": False, "preheated": False}
+    assert body["tumbledryer"] == {"load_kg": 5.0, "rpm": 1400.0, "dryer": "condenser"}
+    assert body["firewalk"] == {"block": "steel", "bed_c": 500.0, "step_s": 0.5, "wood_kg_m3": 450.0}
+    assert body["backspinhoop"] == {"speed_m_s": 3.0, "spin_per_s": 2.0, "friction": 0.3, "inertia": 1.0}
+    assert body["swingingmasses"] == {"heavy_g": 160.0, "angle_deg": 90.0, "string_m": 0.5}
+    hung = {"x_cm": 12.0, "y_cm": 5.6, "damping": 0.2, "height_cm": 3.0}
+    crane = {"current_a": 30.0, "turns": 500.0}
+    assert body["electromagnet"] == {**crane, "gap_mm": 20.0, "car_kg": 1200.0}
+    assert body["magnetswitch"] == {"angle_deg": 0.0, "gap_mm": 0.2, "remanence_t": 1.2, "load_kg": 10.0}
+    assert body["magnetpendulum"] == {**hung, "nudge_mm": 1.0}
+    assert body["tanker"] == {"fill": 0.5, "brake_m_s2": 3.0, "speed_km_h": 50.0, "chambers": 1}
+    assert body["slipperyice"] == {"temperature_c": -20.0, "radius_mm": 2.4, "load_n": 1.0}
+    assert body["lidar"] == {"x_m": 2.0, "y_m": 1.5, "pane": "white", "error_ns": 0.2, "reach_m": 9.0}
+    buttress = {"thrust_kn": 340.0, "foot_m": 15.0, "depth_m": 5.0, "pinnacle_kn": 100.0, "wall_m": 1.0, "way": "arm"}
+    assert body["buttress"] == buttress
+    assert body["protonmass"] == {"thing": "body", "mass_kg": 70.0, "stage": "whole"}
+    tower = {"blocks": 20, "block_t": 35.0, "lift_m": 100.0, "homes": 100, "hour": 0.0}
+    assert body["blocktower"] == tower
     assert body["picketfence"] == {"spacing_m": 0.15, "pickets": 100, "distance_m": 3.0, "beside_m": 0.0}
     assert body["flettner"] == {"wind_m_s": 6.0, "wind_deg": 90.0, "turns_min": 120.0}
     assert body["discusthrow"] == {"wind_m_s": 5.0, "speed_m_s": 25.0, "release_deg": 35.0, "tilt_deg": 25.0}
@@ -2783,6 +3260,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     duster = {"gas": "isobutane", "tap": "vapour", "fill_g": 100.0, "flow_g_s": 1.0, "room_c": 20.0}
     assert body["spraycan"] == duster
     assert body["magicmug"] == {"coating": "mixture", "before": "cold", "drink_c": 90.0, "room_c": 20.0}
+    assert body["magicnuclei"] == {"element": "tin", "neutrons": 82, "coupling": 0.0, "well": "flat"}
     ride = {"valley_m": 1350.0, "rise_m": 1120.0, "minutes": 10.0}
     assert body["earpop"] == {**ride, "opening_hpa": 26.0, "swallow": "never"}
     ear = {"drum_mm2": 59.4, "plate_mm2": 3.2, "lever": 1.3}
@@ -3220,6 +3698,48 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["quartz"] == pytest.approx(watch, rel=1e-6)
     assert body["oximeter"] == {"saturation": 0.98, "layer_mm": 0.1, "red_through": 0.02, "veins": 0.0}
     assert body["lightsail"] == {"edge_m": 100.0, "mass_kg": 100.0, "share": 0.9, "tilt_deg": 35.0}
+    assert body["pairmaking"] == {"photon_mev": 2.614, "share_pct": 60.0, "field_t": 0.1, "metal": "lead"}
+    assert body["microscopelimit"] == {"apart_nm": 120.0, "half_angle_deg": 67.5, "light_nm": 550.0, "medium": "oil"}
+    assert body["silentchain"] == {"light_g": 50.0, "heavy_g": 150.0, "beat_hz": 1.5}
+    throw = {"apart_m": 9.0, "up_m": 4.0, "speed_m_s": 15.0, "above_m": 0.0}
+    assert body["fallingapple"] == {**throw, "apple": "falls", "late_s": 0.0, "air": "without"}
+    assert body["fallinglight"] == {"light": "falls", "height_m": 22.5, "speed_um_s": 0.0, "rays_m": 100.0}
+    assert body["faradaywaves"] == {"liquid": "water", "hz": 60.0, "depth_mm": 3.0, "shake_g": 0.5}
+    assert body["stallcurrent"] == {"volts": 12.0, "load_mnm": 10.0, "held": False, "seconds": 0.0}
+    assert body["nuclearbattery"] == {"years": 0.0, "couples": "ageing", "panel_m2": 50.0}
+    wheels = {"tyres_permille": 10.0, "steel_permille": 0.65, "car_wheels": "tyres", "train_wheels": "steel"}
+    assert body["rollingtyre"] == {"speed_km_h": 50.0, **wheels}
+    assert body["atomhop"] == {"way": "lead", "celsius": 18.0, "years": 4.0, "seed": 1896}
+    block = {"width_cm": 4.0, "block_g": 300.0}
+    assert body["deadball"] == {**block, "drop_cm": 10.0, "ball_g": 30.0, "live": 0.8, "dead": 0.17}
+    assert body["freereturn"] == {
+        "course": "landing",
+        "distance_km": 404400.0,
+        "aim_km": 770.0,
+        "push_m_s": 0.0,
+        "push_h": 58.8,
+    }
+    assert body["stackedballs"] == {"drop_m": 1.5, "lower_g": 600.0, "upper_g": 58.0, "floor_e": 0.77, "ball_e": 0.75}
+    from_here = {"height_m": 2.0, "distance_m": 4.2, "angle_deg": 45.0, "speed_m_s": 7.45}
+    assert body["freethrow"] == {**from_here, "angle_error_deg": 1.0, "speed_error_pct": 1.0}
+    assert body["seasalt"] == {"start": "fresh", "loss": "share", "age_myr": 0.0, "rivers": 1.0}
+    yard = {"wagon_t": 80.0, "standing_t": 80.0, "release_m_s": 4.0}
+    assert body["shunting"] == {**yard, "distance_m": 300.0, "resistance_permille": 1.0}
+    assert body["numbersound"] == {"number": 200, "bits": 8, "reference_v": 5.0, "off_pct": 0.0}
+    assert body["nylonrope"] == {
+        "kind": "six_ten",
+        "acid_g": 0.15,
+        "amine_g": 0.22,
+        "taker": "amine",
+        "fineness_mg_m": 10.0,
+        "speed_m_s": 0.5,
+        "stretch": 1.0,
+    }
+    assert body["dropjet"] == {"height_cm": 50.0, "liquid": "water"}
+    assert body["superheavy"] == {"element": "oganesson", "beam": 4.0, "days": 100, "seed": 2006}
+    assert body["lightstring"] == {"supply_v": 230.0, "lamps": 20, "failed": 1, "lamp_w": 1.0, "bridge": 0.0}
+    rowed = {"crew_kg": 84.0, "hull_kg": 14.0, "travel_m": 0.5, "rate": 34.0}
+    assert body["rowingboat"] == {**rowed, "speed_m_s": 4.3}
     assert body["slingshot"] == {"aim_mkm": 1.92, "speed_km_s": 7.6, "angle_deg": 131.0}
     assert body["mars"] == {"day": 0.0, "push_km_s": pytest.approx(2.94517, rel=1e-5)}
     assert body["meteor"] == {"kind": "comet", "diameter_mm": 5.0, "speed_km_s": 59.0, "angle_deg": 45.0}

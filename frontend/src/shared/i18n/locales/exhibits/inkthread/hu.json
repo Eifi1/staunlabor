@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "inkthread": {
+      "at": {
+        "pipe": "Egy tartályból a víz tölcséren át vízszintes üvegcsőbe folyik. Egy vékony csövecske tintát ad hozzá, pont középen. Amíg a víz lassan folyik, a tinta egyenes fonalként húzódik végig a csövön.",
+        "tap": "Nyissa jobban a cső végén lévő csapot. Először egy-egy örvényfolt vonul el, aztán a fonal végleg elszakad, és a szín kitölti a csövet.",
+        "reynolds": "Így írta le Osborne Reynolds 1883-ban. A kép alján látható szám róla kapta a nevét."
+      },
+      "view_pipe": "Tartály, üvegcső és csap; a cső közepén tintafonal; alatta a Reynolds-szám skálája",
+      "view_loss": "A csőméterenkénti nyomásveszteség a sebesség függvényében, egyenes és elszakadt fonallal",
+      "view_edge": "A sebesség, amelynél a fonal elszakad, a cső átmérője szerint",
+      "scene": {
+        "straight": "egyenes fonal",
+        "patches": "örvényfoltok vonulnak el",
+        "torn": "elszakadt fonal",
+        "scale": "Reynolds-szám, Re"
+      },
+      "chart": {
+        "up": "Nyomásveszteség csőméterenként (Pa)",
+        "along": "A víz sebessége (m/s)",
+        "straight": "egyenes",
+        "torn": "elszakadt",
+        "caption": "Pont: az Ön vize. Folytonos vonal: ami ennél a beáramlásnál történik; szaggatott: amennyibe a másiknál kerülne. A színes sávban a veszteség minden örvényfolttal változik, ott a pont helyett vonal áll."
+      },
+      "edge": {
+        "up": "A víz sebessége (m/s)",
+        "along": "A cső átmérője (mm)",
+        "straight": "egyenes",
+        "torn": "elszakadt",
+        "calm": "nyugodt beáramlás"
+      },
+      "play": {
+        "title": "Nyissa ki a csapot",
+        "hint": "Folyassa gyorsabban a vizet, amíg a fonal elszakad. Aztán szűkítse a csövet, hűtse a vizet, vagy tegye nyugodtabbá a beáramlást: kiegyenesedik újra a fonal?",
+        "caption": "Ami mozog: a víz a benne lévő finom szemcsékkel, balról jobbra, és az örvényekben a tinta. A gyorsabb víz gyorsabbnak van rajzolva, de nem méretarányosan. Hogy elszakad-e a fonal, az számított; hogy hol szakad el és hogyan kunkorodik, az rajz.",
+        "inflow": "Beáramlás",
+        "inflows": {
+          "ordinary": "szokásos",
+          "calm": "nagyon nyugodt"
+        },
+        "speeds": {
+          "slow": "Lassan",
+          "faster": "Kicsit gyorsabban",
+          "fast": "Gyorsan"
+        },
+        "speed": "A víz sebessége",
+        "speed_hint": "Az átlagsebesség a csőben. A jel mutatja, meddig marad egyenes a fonal, ha ráfér a skálára.",
+        "width": "A cső átmérője",
+        "water": "A víz hőmérséklete",
+        "water_hint": "A meleg víz hígabb: 50 °C-on valamivel több mint fele olyan viszkózus, mint 20 °C-on.",
+        "reynolds": "Reynolds-szám",
+        "edge": "Egyenes eddig",
+        "litres": "Átfolyás",
+        "viscosity": "Viszkozitás",
+        "loss_straight": "Veszteség, egyenes fonal",
+        "loss_torn": "Veszteség, elszakadt fonal",
+        "loss_torn_note": "Re = 4000-től számítva",
+        "status": {
+          "straight": "A fonal egyenes marad: a Reynolds-szám {{re}}. Ebben a csőben ez {{edge}} m/s-ig tart.",
+          "calm": "A Reynolds-szám {{re}}, a fonal mégis egyenes marad, mert a víz ilyen nyugodtan áramlik be. Itt ez {{edge}} m/s-ig tart.",
+          "patches": "Örvényfoltok vonulnak el, közöttük a fonal egyenes: a Reynolds-szám {{re}}. Itt ez így van {{edge}} és {{high}} m/s között.",
+          "torn": "A fonal elszakadt: a Reynolds-szám {{re}}. Minden méter cső {{times}}-szor annyi nyomásba kerül, mint egyenes fonallal."
+        }
+      },
+      "symbols": {
+        "Re": "Reynolds-szám",
+        "rho": "a víz sűrűsége",
+        "v": "a víz átlagsebessége",
+        "D": "a cső átmérője",
+        "eta": "a víz viszkozitása",
+        "vk": "sebesség, ameddig a fonal egyenes marad",
+        "f": "csősúrlódási tényező",
+        "dp": "nyomásveszteség csőméterenként"
+      },
+      "model": {
+        "intro": "Két dolog verseng a csőben. A tehetetlenség tovább tud vinni és fel tud erősíteni egy zavart, ha az elég nagy; a viszkozitás, a víz belső súrlódása, elsimítja. Osborne Reynolds rájött, hogy az arányuk számít:",
+        "reynolds": "Tehetetlenség a viszkozitással szemben: a gyorsabb víz, a szélesebb cső és a hígabb folyadék is növeli a számot. Nincs mértékegysége.",
+        "edge": "Átrendezve: a sebesség, amelynél a Reynolds-szám eléri a 2300-at. Az oldal 20 mm-es csövében, 20 °C-os vízzel, ez 0,116 m/s.",
+        "borders": "Az oldal rögzített határokkal számol, ahogy a tankönyvek megadják: 2300 alatt egyenes (lamináris), 4000 fölött mindenütt örvények (turbulens), közte örvényfoltok. Ez a szokásosan beáramló vízre igaz. Nagyon nyugodt beáramlásnál a fonal a modellben 13 000-ig egyenes marad, aztán egy csapásra elszakad.",
+        "measured": "A valóságban a határ nem ilyen éles. Reynolds ólomcsövekben, nyugtalan vízzel 2000 közelében talált alsó határt. Vasudevan Mukund és Björn Hof azt mérte meg, honnantól nem halnak ki többé az örvényfoltok, bármilyen hosszú is a cső: 2020 és 2060 között.",
+        "loss": "A súrlódás nyomásba kerül: hátulról jövő nyomás nélkül a víz megállna. Hogy egy méter cső mennyibe kerül, azt a csősúrlódási tényező mondja meg.",
+        "friction": "Fent az egyenes fonalra, Hagen és Poiseuille szerint; lent a sima csőben lévő örvényekre, Blasius által összefoglalt mérések szerint, Re = 100 000-ig használható.",
+        "f_straight": "csősúrlódási tényező egyenes fonalnál",
+        "f_torn": "csősúrlódási tényező elszakadt fonalnál",
+        "numbers": "Az oldal csövében az alsó határnál percenként 2,2 liter folyik; egy 10 literes vödör így 4,6 perc alatt telik meg. Aki szokásos beáramlásnál gyorsabban tölti, annak a modellben örvények vannak a csövében. Egyenes fonalnál a kétszeres sebesség kétszeres nyomásba kerül, az örvényekben 3,4-szeresbe: 80,8 Pa méterenként 0,3 m/s-nál, 271,9 Pa 0,6 m/s-nál.",
+        "energy": "A nyomásveszteség energia is: 1 Pa annyi, mint 1 joule minden köbméter vízre. Egyenes fonalnál a víz rétegei egymáson súrlódnak; különben örvények veszik fel az energiát, és egyre kisebbekre bomlanak. A végén mindkét esetben hő lesz belőle."
+      },
+      "computed": {
+        "closed": "Nincsenek időlépések. Az átmérőből, a sebességből és a hőmérsékletből adódik a Reynolds-szám, abból és a beáramlásból a fonal állapota, a nyomásveszteség pedig zárt képlet. A víz viszkozitását illesztett képlet adja, a sűrűsége 998 kg/m³ marad.",
+        "explicit": "Ugyanaz a két veszteség, behelyettesített Reynolds-számmal: fent (I) egyenes, lent (II) elszakadt fonallal. Fent csak a viszkozitás számít, a sűrűség nem; lent szinte csak a tehetetlenség.",
+        "drawn": "Az örvények rajzoltak, nem számítottak. A hely, ahol a fonal elszakad, Reynolds megfigyelését követi: a sebességgel közeledik a bemenethez, de sosem jutott hozzá közelebb kb. 30 csőátmérőnél.",
+        "left_out": "Kimaradt: a bemenet utáni első szakasz, ahol az áramlás még keresi az alakját, és nagyobb a veszteség; az érdes falak, ívek és szelepek; és hogy mekkora lökés kell a fonal elszakításához. Ezt csak a két beáramlás jelképezi."
+      },
+      "sweet": {
+        "answer": "Amikor a sebesség szorozva az átmérővel elég nagy a viszkozitáshoz képest: a modellben, szokásos beáramlásnál, 2300-as Reynolds-számtól. Ezért fele olyan széles csőben a fonal csak kétszeres sebességnél szakad el: 10 mm-nél 0,23 m/s-tól, 20 mm-nél 0,12 m/s-tól. A meleg víz pedig hamarabb elszakítja: 0,1 m/s-nál 20 °C-on egyenes marad (Re = 1989), 50 °C-on már nem (Re = 3658).",
+        "caption": "A határok 20 °C-os vízre, mindkét tengely tízhatványok szerint. Alsó vonal: eddig egyenes. Felső: innen elszakadt. Közte örvényfoltok vonulnak el. Szaggatott: eddig marad egyenes a fonal nagyon nyugodt beáramlásnál.",
+        "push": "A szám azonban egyedül nem dönt. Reynoldsnak az volt a benyomása, hogy zavar kell ahhoz, hogy a fonal elszakadjon. Ha nagyon nyugodtan engedte be a vizet, a fonal nagyjából 13 000-ig egyenes maradt. Ugyanaz a víz, ugyanabban a csőben, ugyanolyan gyorsan tehát mindkettőre képes: 0,3 m/s-nál egy méter egyenes fonallal 24,1 Pa-ba, elszakadttal 80,8 Pa-ba kerül.",
+        "vessels": "Hogy mennyibe kerül a sima áramlás szűk csövekben, azt ez is mutatja:",
+        "unstir": "1-nél jóval kisebb Reynolds-számnál a tinta még vissza is keverhető:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "inkthread": {
+          "number": {
+            "title": "A Reynolds-szám az oldal csövében: 996",
+            "setting": "20 mm-es cső, 20 °C-os víz, 0,05 m/s.",
+            "reads": "Warwicki Egyetem: a Reynolds-szám a tehetetlenségi és a viszkózus erők aránya. Wikipédia: a 20 °C-os víz 1,0016 mPa·s.",
+            "why": "Azt a számot ellenőrzi, amelyen minden múlik. Az oldal illesztett képletet használ a viszkozitásra, innen a 0,2 % eltérés."
+          },
+          "edge": {
+            "title": "17 mm-es cső: 0,136 m/s-ig egyenes",
+            "setting": "17 mm-es cső, 20 °C-os víz, szokásos beáramlás, 0,13 m/s: épp a határ alatt.",
+            "reads": "Warwicki Egyetem, 1. példa: milyen sebességnél éri el a 20 °C-os víz egy 17 mm-es csőben az elfogadott 2300-as határt?",
+            "why": "A határsebességet egy egyetemi labor példájával ellenőrzi."
+          },
+          "calm": {
+            "title": "Reynolds üvegcsöve, nyugodt víz: 0,627 m/s",
+            "setting": "26,8 mm-es cső, 10 °C-os víz, nagyon nyugodt beáramlás, 0,6 m/s.",
+            "reads": "Reynolds 1883: közel nyugodt vizű üvegcsövekre ez a kritikus érték érvényes, méterben mért átmérővel és °C-ban mért hőmérséklettel.",
+            "why": "A nyugodt beáramlás határát Reynolds saját képletével ellenőrzi. Az oldal 13 000-re kerekít, innen a legfeljebb 2 % eltérés."
+          },
+          "straight": {
+            "title": "Nyomásveszteség, egyenes fonal: 4,01 Pa/m",
+            "setting": "20 mm-es cső, 20 °C-os víz, 0,05 m/s.",
+            "reads": "Wikipédia: lamináris áramlásnál a 64/Re súrlódási tényező a Poiseuille-törvényből következik, amely egzakt megoldásból ered.",
+            "why": "Az egyenes fonalnál fellépő veszteséget ellenőrzi, a táblázat viszkozitásával."
+          },
+          "torn": {
+            "title": "Nyomásveszteség, elszakadt fonal: 80,8 Pa/m",
+            "setting": "20 mm-es cső, 20 °C-os víz, szokásos beáramlás, 0,3 m/s.",
+            "reads": "Wikipédia: Blasius sima csövekre vonatkozó képlete 100 000-es Reynolds-számig érvényes.",
+            "why": "Az örvényekben fellépő veszteséget ellenőrzi, a táblázat viszkozitásával."
+          },
+          "slope": {
+            "title": "Reynolds mérése: a kitevő 1,722",
+            "setting": "20 mm-es cső, 20 °C-os víz, a sebesség 0,3-ról 0,6 m/s-ra duplázva.",
+            "reads": "Reynolds 1883: a határ fölött a veszteség mindkét ólomcsövében a sebesség 1,722-edik hatványával nőtt.",
+            "why": "Azt ellenőrzi egy méréssel, milyen meredeken nő a veszteség az örvényekben. Blasius képletében 1,75 áll, innen az 1,6 % eltérés."
+          }
+        }
+      },
+      "symbols": {
+        "inkthread_Re": "Reynolds-szám",
+        "inkthread_rho": "a víz sűrűsége",
+        "inkthread_v": "a víz átlagsebessége",
+        "inkthread_D": "a cső átmérője",
+        "inkthread_eta": "a víz viszkozitása",
+        "inkthread_vk": "sebesség, ameddig a fonal egyenes marad",
+        "inkthread_P": "a viszkozitás Reynolds-féle mértéke, 0 °C-on 1",
+        "inkthread_T": "a víz hőmérséklete",
+        "inkthread_dp": "nyomásveszteség csőméterenként",
+        "inkthread_dpv": "nyomásveszteség v sebességnél",
+        "inkthread_n": "kitevő: milyen meredeken nő a veszteség a sebességgel"
+      }
+    }
+  }
+}

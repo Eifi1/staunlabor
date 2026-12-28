@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "hashing": {
+      "at": {
+        "task": "Le hanno mandato un file: un contratto, un programma, una foto. È ancora esattamente come quando è partito? Confrontare tutto carattere per carattere è faticoso, e spesso l’originale manca.",
+        "page": "Per questo i file hanno un’impronta: un procedimento fa di un testo di qualsiasi lunghezza un numero di sempre 256 bit, cioè 256 zeri e uno. Cambi qui sotto una sola lettera e guardi che cosa resta dell’impronta."
+      },
+      "view_prints": "Due quadrati di 256 caselle ciascuno, le impronte dei due testi, e un terzo che mostra le caselle in cui differiscono",
+      "view_course": "Grafico: in quanti bit le due impronte differiscono dopo ogni giro, con una linea tratteggiata alla metà",
+      "view_trail": "Due riquadri con una riga per giro: i bit in cui differiscono le nuove parole A ed E dei due testi",
+      "view_search": "Grafico: quanti tentativi servono in media perché un’impronta corta compaia una seconda volta, secondo la sua lunghezza",
+      "play": {
+        "title": "Cambiare una lettera",
+        "hint": "Scriva testi Suoi o scelga una modifica. L’impronta nasce in 64 giri; può farli scorrere uno per uno.",
+        "text": "Testo 1",
+        "text_hint": "Al massimo {{most}} byte. Una lettera senza accento ne occupa uno, una ü due, un carattere cinese tre.",
+        "changed": "Testo 2",
+        "change": "Il testo 2 è il testo 1 con …",
+        "changes": {
+          "letter": "un’altra lettera finale",
+          "swap": "due lettere scambiate",
+          "stop": "un punto alla fine",
+          "none": "nessuna modifica"
+        },
+        "rounds": "Giri calcolati",
+        "rounds_hint": "Dopo 64 giri l’impronta è pronta. Prima si guarda dentro il calcolo in corso.",
+        "caption_prints": "Ogni casella è un bit, piena se è un uno. A destra sono piene le caselle in cui le due impronte differiscono.",
+        "hex_first": "Impronta del testo 1, come la si scrive",
+        "hex_second": "Impronta del testo 2; in grassetto: diverso dall’altra",
+        "caption_course": "Quanti bit differiscono dopo ogni giro. Tratteggiata: la metà, 128 su 256.",
+        "status": {
+          "same": "Due volte lo stesso testo, due volte la stessa impronta.",
+          "none": "Dopo il giro {{round}} di 64 il punto cambiato non è ancora stato di turno: nessuna differenza.",
+          "some": "Dopo il giro {{round}} di 64, bit diversi: {{bits}} su 256.",
+          "full": "Finito: {{bits}} bit su 256 sono diversi, cioè il {{share}} %. I testi non sono uguali."
+        },
+        "tiles": {
+          "bits": "Bit diversi",
+          "share": "Quota",
+          "first_sum": "Somma delle lettere del testo 1",
+          "second_sum": "Somma delle lettere del testo 2"
+        }
+      },
+      "search": {
+        "title": "Cercare un sosia",
+        "hint": "Accorci l’impronta ai suoi primi bit. Allora si trova presto un altro testo con la stessa. La pagina prova in ordine i testi «1», «2», «3» e così via.",
+        "caption": "Linee: quanti tentativi servono in media. Punti: quanti ne sono serviti qui. La scala a sinistra va di dieci volte in dieci volte.",
+        "short": "Lunghezza in bit",
+        "short_hint": "Un bit in più raddoppia il numero delle impronte possibili. Quella intera ha 256 bit.",
+        "own": "Impronta corta del testo 1:",
+        "match": "Il numero {{number}} ha la stessa. Tanti sono stati i tentativi; in media sarebbero {{mean}}.",
+        "twins": "Una coppia qualsiasi arriva molto prima: i numeri {{one}} e {{other}} coincidono, dopo {{other}} tentativi. In media sarebbero {{mean}}."
+      },
+      "chart": {
+        "first": "Testo 1",
+        "second": "Testo 2",
+        "apart": "Differenza",
+        "bits": "Bit diversi",
+        "rounds": "Giri calcolati",
+        "word_a": "nuova parola A",
+        "word_e": "nuova parola E",
+        "tries": "Tentativi",
+        "match": "come il testo 1",
+        "twins": "una coppia qualsiasi",
+        "short": "Lunghezza dell’impronta in bit"
+      },
+      "model": {
+        "intro": "Si calcola con SHA-256, un procedimento pubblicato dal NIST, l’ente di normazione americano. Non c’è nessun segreto: chiunque può ricalcolare l’impronta di un testo e ottiene la stessa.",
+        "words": "Il testo viene scritto come una serie di bit ed esteso a 64 parole di 32 bit, una per giro. Accanto stanno altre otto parole, da a ad h, che cominciano con numeri fissi. A ogni giro ciascuna avanza di un posto e due vengono calcolate di nuovo:",
+        "round": "Le somme traboccano: ciò che supera i 32 bit va perso. Così ogni giro aggiunge una parola del testo e la mescola con tutto ciò che c’era prima.",
+        "turns": "Ruotare e combinare distribuisce un bit cambiato su tre posti.",
+        "spread": "Un esempio: «Staunlabor» e «Staunlabos» differiscono in un solo bit. È di turno al giro 3, e poi 3 bit sono diversi. Dopo il giro 4 sono 21, dopo il giro 5 sono 61, dopo il giro 7 già 127. Il numero non cresce più, oscilla intorno alla metà.",
+        "half": "Più differenza della metà sarebbe di nuovo uno schema: se tutti i bit fossero invertiti, si saprebbe tutto. Se ogni bit è come il lancio di una moneta, in media 128 sono diversi, e per lo più il numero se ne scosta al massimo di circa 8.",
+        "exist": "I sosia devono esistere, perché ci sono più testi che impronte. La domanda è solo quanto a lungo si cerca. O si cerca un testo per un’impronta data:",
+        "match": "Con 12 bit sono 4096 tentativi.",
+        "twins": "Oppure basta una coppia qualsiasi. Allora ogni nuovo testo conta contro tutti i precedenti, e si va molto più in fretta: con 12 bit, in media dopo 81 tentativi.",
+        "whole": "L’impronta intera ha 2²⁵⁶ possibilità, un numero di 78 cifre. Supponiamo che qualcuno provi mille miliardi di testi al secondo: fino alla prima coppia gli servirebbero in media più di 10¹⁹ anni, un numero di 20 cifre.",
+        "older": "Questo vale finché non c’è niente di meglio che provare. Per SHA-1, un procedimento più vecchio, si trovò una scorciatoia: nel 2017 alcuni ricercatori presentarono due file diversi con la stessa impronta. Secondo Wikipedia non si conosce un attacco simile contro lo SHA-256 completo.",
+        "link_birthday": "Perché una coppia qualsiasi arrivi tanto prima lo mostra"
+      },
+      "computed": {
+        "block": "Un testo di al massimo 55 byte sta in un blocco di 64 byte, insieme a un segno di fine e alla sua lunghezza. I file più lunghi vengono elaborati blocco dopo blocco; questa pagina si limita a uno, perché si veda tutto il calcolo.",
+        "look": "Alla fine si sommano alle otto parole i numeri iniziali fissi. La pagina lo fa anche dopo ogni giro precedente. Questi stadi intermedi sono il nostro modo di guardare dentro il calcolo; solo l’ultimo è un’impronta SHA-256.",
+        "count": "Così la pagina conta quanti bit sono diversi dopo r giri.",
+        "search": "Per la ricerca la pagina calcola davvero un’impronta dopo l’altra. Le medie suppongono che ogni impronta sia come estratta a sorte.",
+        "left_out": "Non si mostrano: file di più blocchi, le firme digitali e i procedimenti volutamente lenti per le password."
+      },
+      "sweet": {
+        "answer": "Lo si vede dall’impronta: la si ricalcola e la si confronta con quella annotata prima. Se è diversa, il file è stato modificato. Se è uguale, lo è anche il file, praticamente di sicuro, e per saperlo non è servito l’originale.",
+        "trick": "Il trucco è la valanga. All’inizio un bit cambiato sta solo in due nuove parole. Ogni giro ne costruisce le successive, e dopo pochi giri la differenza è dappertutto. Perciò una piccola modifica non sembra piccola, e nessuno può avvicinarsi a tentoni a un’impronta desiderata.",
+        "caption": "La valanga per i Suoi due testi, una riga per giro, fino al giro scelto: pieno dove i bit delle nuove parole differiscono.",
+        "sweep": "È solo un caso con questa modifica? La pagina ha invertito uno per uno i {{flips}} bit del testo 1. Ogni volta erano diversi tra {{low}} e {{high}} bit dell’impronta, in media {{mean}}.",
+        "trust": "Resta una condizione: l’impronta annotata deve venire da un luogo di cui Lei si fida. Chi sostituisce il file e anche l’impronta accanto passa inosservato.",
+        "passwords": "Anche le password si conservano come impronte, perché un elenco rubato non le riveli subito. Ma SHA-256 da solo è troppo veloce: si potrebbero provare troppe password. Si usano procedimenti volutamente lenti e si mescola a ogni password un numero casuale tutto suo.",
+        "link_barcode": "La somma delle lettere è il controllo più semplice, ma non si accorge se due lettere si scambiano di posto: «Staunlabor» e «Staunlabro» danno entrambi 1051. Una cifra di controllo che si accorge di molti di questi errori la mostra",
+        "link_blockchain": "Impronte che si tengono ferme a vicenda si trovano qui:"
+      },
+      "symbols": {
+        "words": "le otto parole prima del giro, di 32 bit ciascuna",
+        "fresh": "le due nuove parole",
+        "wt": "parola del testo di turno al giro t",
+        "kt": "numero fisso del giro t, dalla radice cubica di un numero primo",
+        "ch": "scelta: dove e ha un uno vale il bit di f, altrimenti quello di g",
+        "maj": "maggioranza: il bit che compare almeno due volte in a, b e c",
+        "sums": "somme intermedie",
+        "turned": "la parola a, ruotata di n posti verso destra; ciò che esce a destra rientra a sinistra",
+        "xor": "o l’uno o l’altro: un uno dove i bit sono diversi",
+        "nbar": "numero medio di bit diversi",
+        "s": "scostamento usuale da esso",
+        "n1": "tentativi in media finché un testo ha l’impronta data",
+        "n2": "tentativi in media finché due testi coincidono",
+        "b": "lunghezza dell’impronta in bit",
+        "nr": "numero di bit diversi dopo r giri",
+        "xy": "parola numero i del testo 1 e del testo 2 dopo r giri",
+        "hi": "numero iniziale fisso, dalla radice di un numero primo",
+        "ones": "conta gli uno di una parola"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hashing": {
+          "abc": {
+            "title": "L’esempio dell’ente di normazione: «abc»",
+            "setting": "Il testo 1 è «abc», tutti i 64 giri.",
+            "reads": "I primi otto caratteri dell’impronta del testo 1, ba7816bf, letti come numero.",
+            "why": "Verifica tutto il calcolo: il NIST ha pubblicato l’impronta di «abc». Un solo errore in 64 giri, e niente tornerebbe più."
+          },
+          "empty": {
+            "title": "Anche il nulla ha un’impronta",
+            "setting": "Il testo 1 è vuoto, tutti i 64 giri.",
+            "reads": "I primi otto caratteri dell’impronta del testo 1, e3b0c442, letti come numero.",
+            "why": "Verifica il segno di fine e la lunghezza: con il testo vuoto il blocco consiste solo di questi."
+          },
+          "halfway": {
+            "title": "Nel mezzo del calcolo: dopo il giro 32",
+            "setting": "Il testo 1 è «abc», 32 giri.",
+            "reads": "I primi otto caratteri dell’impronta del testo 1 al giro 32, ddbd225c, letti come numero.",
+            "why": "Verifica il cursore dei giri: il NIST ha pubblicato anche ogni stadio intermedio.",
+            "step": "Il NIST dà la parola A dopo il giro 32 come 73b33bf5. Come alla fine si somma il numero iniziale 6a09e667; ne risulta ddbd225c."
+          },
+          "half": {
+            "title": "La metà di tutti i bit: 128",
+            "setting": "Il testo 1 è «Staunlabor», ognuno dei suoi 80 bit invertito una volta.",
+            "reads": "La media nella parte sul trucco.",
+            "why": "Verifica la valanga: con un buon procedimento ogni bit cambia con probabilità un mezzo. La media di 80 conteggi può scostarsi dell’1,4 %.",
+            "step": "256 bit, ognuno diverso con probabilità ½: in media 256 · ½ = 128."
+          },
+          "match": {
+            "title": "Un sosia del testo 1: 4096 tentativi",
+            "setting": "L’impronta accorciata a 12 bit.",
+            "reads": "La media nella prima frase sotto il cursore della lunghezza.",
+            "why": "Verifica la linea superiore del grafico.",
+            "step": "Ogni tentativo riesce con probabilità 2⁻¹². Fino al primo successo serve in media il reciproco: 4096."
+          },
+          "twins": {
+            "title": "Una coppia qualsiasi: 81 tentativi",
+            "setting": "L’impronta accorciata a 12 bit.",
+            "reads": "La media nella seconda frase sotto il cursore della lunghezza.",
+            "why": "Verifica la linea inferiore del grafico, il problema del compleanno con 4096 giorni nell’anno.",
+            "step": "La pagina somma termine per termine; qui sta al suo posto la serie del matematico Ramanujan, con M = 4096. Dà 80,88."
+          }
+        }
+      },
+      "symbols": {
+        "hashing_f0": "i primi 32 bit dell’impronta",
+        "hashing_f32": "gli stessi dopo 32 giri",
+        "hashing_h0": "numero iniziale fisso, 6a09e667",
+        "hashing_a32": "parola A dopo il giro 32",
+        "hashing_nbar": "numero medio di bit diversi",
+        "hashing_n1": "tentativi in media fino a un testo con un’impronta data",
+        "hashing_n2": "tentativi in media fino a una coppia uguale qualsiasi",
+        "hashing_b": "lunghezza dell’impronta in bit, qui 12",
+        "hashing_m": "numero delle impronte possibili"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "voronoi": {
+      "at": {
+        "task": "Wells stand on a piece of land, and every house fetches its water from the nearest one. Where does the border between two wells run, and who serves how much land?",
+        "page": "Here you move wells and a house and watch the borders move along. Then let every well move to the middle of its field, again and again: the fields become more even. Drawn as a coat, they recall a reticulated giraffe."
+      },
+      "view_land": "Map: numbered wells, round each its field with straight borders, and a house with its way to the nearest well",
+      "view_coat": "The same fields as a coat: brown patches with light seams between them",
+      "view_chart": "Chart: the typical way to the nearest well after every round, with a dashed line for the limit that equal hexagons set",
+      "play": {
+        "title": "Sharing out land",
+        "hint": "Drag a well or the house to another place, or tap on the land to put the house there. Then start the centring.",
+        "start": "The wells begin",
+        "starts": {
+          "scattered": "at random",
+          "grid": "in a square grid",
+          "london": "as in London in 1854"
+        },
+        "look": "Drawn as",
+        "looks": {
+          "map": "a map",
+          "coat": "a giraffe’s coat"
+        },
+        "rounds": "Rounds",
+        "rounds_hint": "In one round every well moves to the middle of its field, then the land is shared out anew. Between two rounds the wells glide straight on.",
+        "count": "Number of wells",
+        "house_x": "House, from the left edge",
+        "house_y": "House, from the lower edge",
+        "again": "Scatter anew",
+        "caption_map": "Circles: the wells. Crosses: the middles of the fields, where the wells move to. Coloured: the field in which the house stands.",
+        "caption_coat": "The patches are the wells’ fields, with a light seam between them. The wells themselves are not drawn.",
+        "london": "Number 7 is the pump in Broad Street. Before the first round the 13 pumps stand as on John Snow’s map.",
+        "chart_caption": "The dot stands for the land as it is drawn above. With this number of wells nobody gets below the dashed line.",
+        "status": {
+          "own": "The house belongs to well {{well}}, the way is {{near}} m long. To well {{second}} it would be {{far}} m.",
+          "border": "The house stands on a border: to well {{well}} and to well {{second}} it is equally far, {{near}} m.",
+          "corner": "The house stands on a corner: at least three wells are equally far away, {{near}} m, among them well {{well}} and well {{second}}.",
+          "even": "All {{patches}} patches belong to fields of nearly the same size.",
+          "coat": "The largest of the {{patches}} fields is {{ratio}} times as large as the smallest. Centring mostly evens the sizes out."
+        },
+        "tiles": {
+          "typical": "Typical way to the well",
+          "farthest": "Farthest way",
+          "largest": "Largest field",
+          "smallest": "Smallest field"
+        }
+      },
+      "chart": {
+        "axis_y": "Typical way to the nearest well in m",
+        "hexagon": "Limit: nothing but equal hexagons",
+        "axis_x": "Rounds"
+      },
+      "model": {
+        "intro": "The land is a square with sides of 1500 m, which makes 225 hectares. Every spot belongs to the well that is nearest to it, measured as the crow flies. Such a division is called a Voronoi diagram, after the mathematician Georgy Voronoy.",
+        "nearest": "The spot x lies in the field of well i if it is no nearer to any other well j.",
+        "cut": "Where does the border run? With only two wells, exactly in the middle: join them by a line, and through its midpoint draw a second one at right angles to it.",
+        "border": "All spots on this line are equally far from both wells. The formula says: the way from the midpoint to the spot is at right angles to the line that joins the wells.",
+        "corner": "With more wells, one cuts the land once for every other well, each time along that well’s line. What is left is the field: a polygon with straight sides and no corner pointing inwards. At a corner inside the land, three or more wells are equally far away.",
+        "snow": "In 1854 cholera broke out in London’s Soho. The physician John Snow looked into 83 deaths. Only 10 of them were in houses decidedly nearer to another pump, 73 in the area of the pump in Broad Street. And of the ten, five families always fetched their water there all the same, and three children went to school near it.",
+        "line": "Later Snow drew a line round the pump on his map: on it, Broad Street was as far away as one of the surrounding pumps. But he measured the nearest way by road. Our page goes as the crow flies, so the field looks different here.",
+        "giraffe": "The reticulated giraffe has brown patches with many corners, separated by thin light lines. That looks like a Voronoi diagram, but it does not mean that the patches come about this way. One research model lets skin cells divide and act on one another for that; we do not compute it here.",
+        "link_zebra": "Another model for animal coats, with two substances, is shown in"
+      },
+      "computed": {
+        "rule": "The centring goes in rounds: every well moves to the middle of its field, then the land is shared out anew. Stuart Lloyd proposed the method in 1957, for the transmission of signals.",
+        "centre": "The middle is the field’s centroid. One divides the field into triangles, each from the well to one side, and averages their centroids; large triangles count for more.",
+        "typical": "How good is a division? For every spot the page takes the way to its well squared, averages over all the land and takes the root. Long ways therefore count for more than in an ordinary average.",
+        "better": "This is why centring helps: the first part does not depend on the well, the second vanishes when the well stands in the middle. If the land is then shared out anew, every spot gets a well that is at most as far away as before. No round makes the typical way longer.",
+        "hexagon": "Less is not possible: this is how long the typical way would be if all fields were regular hexagons of the same size. László Fejes Tóth proved that n wells in a square never do better. A square cannot be filled that way without remainder, so there is always a gap.",
+        "numbers": "In the example at the start, with 20 wells, the typical way is 247 m at first, 170 m after one round and 138 m after sixty rounds. The limit is 134 m. The largest field shrinks from 29.2 to 13.0 hectares, the smallest grows from 2.8 to 8.8.",
+        "left_out": "Not computed: roads, hills, how much water a well gives and how many people live where. At the edge the land simply ends; wells outside would take something away from the fields there. Wells scattered at random stand at least 90 m apart here."
+      },
+      "sweet": {
+        "trick": "Nobody plans the whole land. Every well knows only its own field and moves to its middle. Yet the whole becomes even, because every move also shifts the borders with the neighbours.",
+        "first": "Most of it happens at once. In the example at the start the typical way gets 109 m shorter in sixty rounds, and the first round alone does 77 m of that.",
+        "grid": "But the method does not necessarily find the best. In the square grid every well already stands in the middle, so nothing moves: 153.1 m, while the limit is 150.2 m. Drag a single well a little to the side and then start. In our trials the grid never came back; it mostly ended at 152.9 m, slightly better.",
+        "link_honeycomb": "Why bees build hexagons is shown in"
+      },
+      "symbols": {
+        "x": "a spot on the land",
+        "pi": "place of well i",
+        "pj": "place of any other well j",
+        "way": "distance as the crow flies",
+        "xb": "a spot on the border",
+        "m": "midpoint between the two wells",
+        "pij": "places of the two wells",
+        "s": "middle of the field, its centroid",
+        "A": "area of the field",
+        "Dk": "area of the triangle between the well and side k",
+        "ck": "centroid of this triangle",
+        "w": "typical way to the nearest well",
+        "F": "area of the whole land",
+        "Zi": "field of well i",
+        "w6": "least possible typical way",
+        "n": "number of wells"
+      }
+    },
+    "checks": {
+      "cases": {
+        "voronoi": {
+          "broad": {
+            "title": "Broad Street’s field: 21.7 ha",
+            "setting": "London in 1854, before the first round.",
+            "reads": "The area of pump 7’s field; the picture shows it coloured.",
+            "why": "Checks the whole division on a field that others have computed: a data package on Snow’s map holds the corners of all 13 fields."
+          },
+          "border": {
+            "title": "On the border between two pumps: 192.3 m",
+            "setting": "London in 1854, the house exactly between pump 6 and pump 7.",
+            "reads": "The way from the house to the second nearest pump.",
+            "why": "Checks that the border lies midway between two wells: the way to the second nearest is as long as that to the nearest.",
+            "step": "The pumps lie 370.7 m apart in one direction and 102.6 m in the other, together √(370.7² + 102.6²) = 384.6 m. Half of that is 192.3 m."
+          },
+          "corner": {
+            "title": "On a corner: three pumps, 284.1 m each",
+            "setting": "London in 1854, the house on the corner between the fields 6, 7 and 8.",
+            "reads": "The way from the house to the nearest pump.",
+            "why": "Checks that at a corner three wells are equally far away: it is the centre of the circle through all three.",
+            "step": "The three pumps form a triangle with sides of 384.6, 470.4 and 562.0 m. The circle through its corners has a radius of 284.1 m."
+          },
+          "square": {
+            "title": "The square grid: 153.1 m",
+            "setting": "Square grid with 16 wells.",
+            "reads": "The typical way to the well.",
+            "why": "Checks the typical way on a field for which it can be worked out by hand.",
+            "step": "Every field is a square with side b = 1500/4 = 375 m and the well in the middle. The mean square of the way is b²/12 in each of the two directions, together b²/6, and 375/√6 = 153.1 m."
+          },
+          "hexagon": {
+            "title": "The limit for 16 wells: 150.2 m",
+            "setting": "Square grid with 16 wells.",
+            "reads": "The dashed line in the chart.",
+            "why": "Checks the limit that equal hexagons set. The number stands in a table, the proof of the limit in the second source."
+          },
+          "halves": {
+            "title": "Two wells divide the land into halves: 484.1 m",
+            "setting": "Two wells scattered at random, after sixty rounds.",
+            "reads": "The typical way to the well.",
+            "why": "Checks the centring up to its rest: two wells that begin anywhere end in the middles of two equal rectangles.",
+            "step": "Each half measures 750 by 1500 m, with the well in the middle: √((750² + 1500²)/12) = 484.1 m."
+          }
+        }
+      },
+      "symbols": {
+        "voronoi_w": "typical way to the well",
+        "voronoi_b": "width of the field",
+        "voronoi_h": "height of the field",
+        "voronoi_A": "area of the field",
+        "voronoi_xk": "corner number k of the field on the map",
+        "voronoi_d": "way from the house to the well",
+        "voronoi_a": "distance between the two pumps",
+        "voronoi_abc": "sides of the triangle of the three pumps",
+        "voronoi_K": "area of this triangle",
+        "voronoi_s": "half the perimeter of this triangle",
+        "voronoi_G": "the hexagon’s number, 0.080187537",
+        "voronoi_F": "area of the land",
+        "voronoi_n": "number of wells"
+      }
+    }
+  }
+}

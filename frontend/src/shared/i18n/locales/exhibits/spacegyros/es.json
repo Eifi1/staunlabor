@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "spacegyros": {
+      "at": {
+        "station": "La Estación Espacial Internacional vuela plana sobre la Tierra. Tiene que ponerse boca abajo sin usar sus motores de cohete. En su armazón giran cuatro ruedas pesadas, los giróscopos, a 6600 vueltas por minuto cada una. Unos motores pueden inclinar sus ejes en cualquier dirección.",
+        "task": "Cuando un motor inclina el eje de un giróscopo, la estación gira a cambio. Eso funciona hasta que todos los giróscopos apuntan al mismo lado. Pruebe con qué rapidez y con qué lentitud puede girar la estación."
+      },
+      "view_scene": "A la izquierda, la estación espacial de lado sobre la Tierra; a la derecha, sus giróscopos alrededor del eje de giro",
+      "view_held": "El momento angular en los giróscopos a lo largo del tiempo",
+      "view_parts": "Lo que da la gravedad, lo que necesita el giro y lo que guardan los giróscopos",
+      "view_need": "Lo máximo que deben guardar los giróscopos según la duración del giro",
+      "scene": {
+        "earth": "Tierra",
+        "flight": "Sentido del vuelo",
+        "pull": "Gravedad: {{torque}} N·m",
+        "gyros": "Los giróscopos",
+        "tilt": "inclinados {{tilt}}°",
+        "full": "llenos al {{share}} %"
+      },
+      "chart": {
+        "held": "Momento angular en los giróscopos (N·m·s)",
+        "full": "llenos",
+        "minutes": "Minutos desde el inicio",
+        "caption": "La curva muestra lo que guardan los giróscopos; en las líneas discontinuas están llenos. La parte gris es la media hora tras el giro. La continuación fina es lo que aún habrían tenido que guardar; puede salirse del dibujo. La línea vertical es el momento del dibujo de arriba.",
+        "spin": "Momento angular (N·m·s)",
+        "given": "de la gravedad",
+        "turning": "para el giro",
+        "rest": "en los giróscopos",
+        "need": "Máximo en los giróscopos (N·m·s)",
+        "length": "Duración del giro en minutos"
+      },
+      "play": {
+        "title": "Gire la estación espacial",
+        "hint": "Elija cuánto y durante cuánto tiempo debe girar la estación, y ponga en marcha. En un segundo pasan diez minutos. Cuando los giróscopos están llenos, todo se detiene.",
+        "caption": "A la izquierda, la estación gira con el morro hacia abajo; la flecha curva es el par de la gravedad. A la derecha, cada flecha lleva un giróscopo. La línea discontinua es el eje de giro, aquí dibujado vertical: a la izquierda apunta hacia usted. Los giróscopos se cierran hacia él como un paraguas.",
+        "minutes": "Duración del giro",
+        "minutes_hint": "es lo que tarda la estación de reposo a reposo",
+        "angle_deg": "Ángulo",
+        "angle_deg_hint": "180° significa boca abajo",
+        "gyros": "Giróscopos en uso",
+        "pull": "La gravedad tira de forma desigual",
+        "pull_hint": "Abajo tira más que arriba, y eso hace girar la estación. Desactivada: como si la Tierra estuviera muy lejos.",
+        "most": "Todo el giro exige como máximo",
+        "capacity": "Los giróscopos pueden guardar",
+        "fastest": "Giro más rápido",
+        "deg_min": "°/min",
+        "hold": "Gravedad al final (con menos: hacia atrás)",
+        "status": {
+          "ready": "La estación está plana y en equilibrio. Sus giróscopos apuntan hacia fuera en todas direcciones y se compensan.",
+          "turning": "A los {{min}} min la estación ha girado {{angle}}°. Los giróscopos están inclinados {{tilt}}° y llenos al {{share}} %.",
+          "full_turning": "A los {{min}} min, a {{angle}}°, todos los giróscopos apuntan al mismo lado: llenos. El giro necesita más impulso del que dan ellos y la gravedad. Ahora tendrían que ayudar los motores de cohete.",
+          "full_pull": "A los {{min}} min, a {{angle}}°, todos los giróscopos apuntan al mismo lado: llenos. La gravedad da más impulso del que necesita el giro. Ahora tendrían que ayudar los motores de cohete.",
+          "full_back": "A los {{min}} min, a {{angle}}°, todos los giróscopos apuntan al mismo lado: llenos. La gravedad tira de la estación hacia atrás demasiado tiempo. Ahora tendrían que ayudar los motores de cohete.",
+          "full_holding": "La estación ha girado {{angle}}°, pero no está en equilibrio. Sujetarla ahí ha llenado los giróscopos: a los {{min}} min todos apuntan al mismo lado.",
+          "holding": "La estación ha girado {{angle}}°, pero no está en equilibrio. La gravedad la hace girar con {{torque}} N·m, y los giróscopos resisten hasta que se llenan a los {{min}} min.",
+          "done": "A los {{min}} min la estación ha girado {{angle}}°. Los giróscopos vuelven a estar vacíos y nada hace girar la estación: puede quedarse así."
+        }
+      },
+      "model": {
+        "intro": "El modelo es la estación espacial de marzo de 2007, de 211 toneladas, como un cuerpo rígido. Gira en el plano de su órbita. Toda rueda en marcha tiene momento angular, un impulso de giro, que apunta a lo largo de su eje. Al principio los ejes de los giróscopos apuntan hacia fuera en todas direcciones, y los momentos angulares se compensan.",
+        "held": "Este es el momento angular que guardan juntos los giróscopos a lo largo del eje de giro cuando cada uno está inclinado δ hacia él.",
+        "limit": "Cada giróscopo tiene 4760 N·m·s. Con δ = 90° los cuatro apuntan al mismo lado y guardan juntos 19 040 N·m·s. No cabe más: se dice que están saturados. Para vaciarlos hace falta un par desde fuera: el de unos motores de cohete o, como en el giro real de marzo de 2007, el de la gravedad.",
+        "gravity": "El par de la gravedad sobre la estación. Plana (0°), vertical (90°) y boca abajo (180°) es cero; a 45° es máximo.",
+        "why": "La gravedad tira un poco más del extremo inferior que del superior. A 45° eso da 57,4 N·m, como tirar de una llave de un metro con el peso de casi 6 kg. Pero no cesa: si la estación se sujeta inclinada a 45°, llena los giróscopos vacíos en 5,5 minutos. Con solo 1° fuera del equilibrio están llenos a las 2,6 horas.",
+        "balance": "Lo que guardan los giróscopos: todo lo que la gravedad ha dado hasta entonces, menos lo que la estación necesita para girar.",
+        "empty": "En 180° la gravedad recupera en la segunda mitad lo que dio en la primera. Al final los giróscopos están vacíos. En 90° falta la segunda mitad: por este camino el giro nunca sale en el modelo, dure lo que dure (de 20 a 240 minutos).",
+        "real": "La estación real no volaba del todo plana: sus masas están torcidas, y según estos números en equilibrio está inclinada 8,2°. Voló a 8,5° y a 8°. La página cuenta el ángulo desde el equilibrio.",
+        "to_wheel": "En vez de inclinar el eje, también se puede hacer girar una rueda más deprisa. Así lo hace un telescopio espacial:",
+        "to_swivel": "Inclinar una rueda en marcha y girar al hacerlo también funciona en una silla:"
+      },
+      "computed": {
+        "numbers": "La masa y los momentos de inercia están en un informe sobre el vuelo de marzo de 2007; el momento angular de un giróscopo, en unas actas de la NASA de 2010. El momento de inercia dice cuánto cuesta hacer girar algo: alrededor del eje de giro son 37,9 millones de kg·m². La estación tarda 91 minutos en dar una vuelta a la Tierra.",
+        "path": "El camino está fijado: el giro empieza y termina con suavidad y es más rápido en el medio.",
+        "integral": "La página calcula la integral con la regla de Simpson en 120 trozos, y halla el momento en que los giróscopos están llenos dividiendo por la mitad una y otra vez. Todo lo demás es una fórmula cerrada.",
+        "without": "Sin gravedad solo cuenta el giro, y por este recorrido suave no se puede hacer más deprisa que esto. Para 180° con cuatro giróscopos son 208,5 minutos.",
+        "left_out": "No se tiene en cuenta que un giro así también saca un poco la estación de su plano, el empuje del aire tenue, los paneles solares que giran, cómo reparte el control real el trabajo entre los giróscopos ni con qué rapidez se pueden inclinar. El camino del giro y la media hora posterior los ha elegido la página."
+      },
+      "sweet": {
+        "answer": "Inclina los ejes de sus giróscopos. El impulso de giro que ganan los giróscopos en un sentido, lo gana la estación en el otro. De inclinarlos se encargan motores eléctricos; no hace falta combustible. Pero la estación pesa mucho: aunque los cuatro apunten al mismo lado, su impulso solo alcanza para 1,7° por minuto.",
+        "gravity": "Sin embargo, en un giro de 180° en 80 minutos gira en el medio a 4,5° por minuto. Es posible porque la gravedad ayuda: tiende a poner vertical la estación. Hasta ahí impulsa el giro, después lo frena. Los giróscopos solo guardan la diferencia.",
+        "parts": "El giro de 180° en 80 minutos: la gravedad da hasta 60 400 N·m·s, el giro necesita hasta 49 600, y en los giróscopos quedan como máximo 14 800. Línea discontinua: llenos.",
+        "window": "Por eso no puede ser ni demasiado rápido ni demasiado lento. En 60 minutos el giro necesita demasiado, y los giróscopos ya están llenos a los 12 minutos. En 120 minutos la gravedad da demasiado, y están llenos a los 41 minutos. En el modelo sale en 73 a 86 minutos, con tres giróscopos solo en 82 y con dos, nunca.",
+        "need": "Lo máximo que deben guardar cuatro giróscopos para 180°, según la duración. Solo bastan donde la curva está por debajo de la línea discontinua.",
+        "flown": "La estación real giró 180° el 3 de marzo de 2007, sin combustible y con solo tres giróscopos. Lo hizo de otra manera: alrededor de su eje vertical, de modo que después volaba hacia atrás, por un camino curvo calculado de antemano, en 10 000 segundos, algo más de 2,7 horas. Los giróscopos nunca pasaron del 76 %. El mismo giro con motores de cohete había costado dos meses antes unos 50 kg de combustible."
+      },
+      "symbols": {
+        "H": "momento angular que guardan juntos los giróscopos",
+        "h": "momento angular de un giróscopo",
+        "N": "número de giróscopos",
+        "delta": "ángulo que cada uno está inclinado hacia el eje de giro",
+        "M": "par de la gravedad",
+        "n": "velocidad angular de la estación en su órbita",
+        "dJ": "diferencia entre el mayor y el menor momento de inercia en el plano del giro",
+        "theta": "ángulo que la estación ha girado hasta ahora",
+        "J": "momento de inercia de la estación alrededor del eje de giro",
+        "t": "tiempo desde el inicio",
+        "dtheta": "velocidad angular del giro",
+        "Theta": "ángulo de todo el giro",
+        "T": "duración del giro",
+        "Tmin": "duración mínima sin gravedad, por este recorrido"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacegyros": {
+          "capacity": {
+            "title": "Cuatro giróscopos guardan 18 981 N·m·s",
+            "setting": "Cuatro giróscopos, todos inclinados al mismo lado.",
+            "reads": "Informe de la NASA de 2003: cada giróscopo tiene 4745 N·m·s, y cuatro juntos guardan como máximo 18 981. Una ponencia de 2010 da 4760 a un giróscopo; con eso calcula la página.",
+            "why": "Comprueba cuándo están llenos los giróscopos."
+          },
+          "torque": {
+            "title": "Un giróscopo hace girar con 258 N·m",
+            "setting": "Un giróscopo cuyo eje se inclina a 3,1° por segundo.",
+            "reads": "Ponencia de 2010: un giróscopo puede dar un par de 258 N·m. Informe de la NASA de 2003: no se inclina a más de 3,1° por segundo.",
+            "why": "Comprueba el momento angular de un giróscopo con el par que da al inclinarlo."
+          },
+          "balance": {
+            "title": "La estación vuela inclinada 8,5°",
+            "setting": "Los momentos de inercia de marzo de 2007.",
+            "reads": "Informe sobre el vuelo: antes del giro la estación estaba inclinada 8,5°, después 8°.",
+            "why": "Comprueba el equilibrio desde el que cuenta la página. La estación real compensa también el empuje del aire tenue; por eso se admite un 5 % de diferencia."
+          },
+          "hold": {
+            "title": "Inclinada a 45°: 57,4 N·m",
+            "setting": "45° en 30 minutos; la gravedad al final.",
+            "reads": "Informe de la NASA de 2003: el par de la gravedad se deduce de 3n² y de los momentos de inercia; estos están en el informe sobre el vuelo de 2007, y n, en un trabajo sobre giros así.",
+            "why": "Comprueba el par de la gravedad.",
+            "step": "En el plano del giro, 3n² por el producto vectorial se convierte en la fórmula de arriba. ΔJ es la distancia entre las dos soluciones de la ecuación cuadrática de los momentos principales de inercia, 29,1 millones de kg·m²; con sen 90° = 1 quedan 57,4 N·m."
+          },
+          "still": {
+            "title": "Sin gravedad: 180° en 209 minutos",
+            "setting": "180° en 209 minutos, gravedad desactivada.",
+            "reads": "Informe sobre el vuelo: el momento de inercia alrededor del eje transversal.",
+            "why": "Comprueba lo que exige el giro por sí solo.",
+            "step": "Por el camino de esta página el giro es en el medio el doble de rápido que de media, es decir, 2Θ/T. Por el momento de inercia son 18 999 N·m·s, algo menos de lo que caben en cuatro giróscopos."
+          },
+          "back": {
+            "title": "Boca abajo los giróscopos vuelven a estar vacíos",
+            "setting": "180° en 80 minutos.",
+            "reads": "Informe de la NASA de 2003: el par de la gravedad se deduce de 3n², de los momentos de inercia y de la dirección hacia la Tierra. Así pues, depende solo de cómo está orientada la estación respecto a la Tierra.",
+            "why": "Comprueba la integral del par.",
+            "step": "A cada ángulo antes de 90° le corresponde uno después, en el que la gravedad hace girar igual de fuerte en sentido contrario y por el que la estación pasa igual de rápido. En todo el giro se compensa todo: 0 N·m·s."
+          }
+        }
+      },
+      "symbols": {
+        "spacegyros_H": "momento angular que guardan juntos los giróscopos",
+        "spacegyros_h": "momento angular de un giróscopo",
+        "spacegyros_M": "par de la gravedad",
+        "spacegyros_n": "velocidad angular de la estación en su órbita",
+        "spacegyros_theta": "ángulo que la estación ha girado hasta ahora",
+        "spacegyros_dJ": "diferencia entre el mayor y el menor momento de inercia en el plano del giro",
+        "spacegyros_J": "momento de inercia de la estación alrededor del eje de giro",
+        "spacegyros_Theta": "ángulo de todo el giro",
+        "spacegyros_t": "tiempo desde el inicio",
+        "spacegyros_ddelta": "velocidad angular con que se inclina el eje",
+        "spacegyros_T": "par de un giróscopo sobre la estación",
+        "spacegyros_eps": "ángulo que la estación está inclinada en equilibrio",
+        "spacegyros_Ixz": "producto de inercia: lo torcidas que están las masas",
+        "spacegyros_Iz": "momento de inercia alrededor del eje vertical",
+        "spacegyros_Ix": "momento de inercia alrededor del eje largo",
+        "spacegyros_time": "duración del giro"
+      }
+    }
+  }
+}

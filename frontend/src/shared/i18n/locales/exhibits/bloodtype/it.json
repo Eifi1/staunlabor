@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "bloodtype": {
+      "at": {
+        "family": "Una madre con il gruppo sanguigno A, un padre con B, e il loro figlio ha 0, nessuno dei due. Non è un errore: ognuno porta il gene del gruppo sanguigno in doppio e trasmette anche ciò che in lui non si vede.",
+        "play": "Lei sceglie che cosa portano i genitori e vede i loro possibili figli. Sotto si legge quale sangue è compatibile con chi e quanto sono frequenti i gruppi."
+      },
+      "view_family": "Un quadrato di quattro caselle: che cosa portano la madre e il padre e quali gruppi sanguigni possono avere i figli",
+      "view_giving_cells": "Una tabella: i globuli rossi di chi sono compatibili con chi",
+      "view_giving_plasma": "Una tabella: il plasma di chi è compatibile con chi",
+      "view_people": "Quanto sono frequenti i quattro gruppi sanguigni, secondo il modello e contati in Svizzera",
+      "names": {
+        "O": "0",
+        "A": "A",
+        "B": "B",
+        "AB": "AB",
+        "AA": "AA",
+        "AO": "A0",
+        "BB": "BB",
+        "BO": "B0",
+        "OO": "00"
+      },
+      "family": {
+        "mother": "Madre",
+        "father": "Padre",
+        "group": "gruppo {{group}}",
+        "caption": "Sul bordo sta ciò che porta ciascun genitore, nelle caselle i quattro figli ugualmente probabili. Tratteggiato: uno 0. Non si nota se accanto c’è A o B."
+      },
+      "giving": {
+        "donor": "Donatore",
+        "receiver": "Ricevente",
+        "against": "anti-{{mark}}",
+        "none": "nessuno",
+        "caption_cells": "Segno di spunta: compatibile. Croce: un anticorpo del ricevente incontra il suo marcatore. I triangoli sono il marcatore A, i quadrati il B, una Y è un anticorpo. Il ricevente scelto è incorniciato. Qui manca il fattore Rh.",
+        "caption_plasma": "Segno di spunta: compatibile. Croce: un anticorpo del donatore incontra il suo marcatore nel ricevente. I triangoli sono il marcatore A, i quadrati il B, una Y è un anticorpo. Il ricevente scelto è incorniciato."
+      },
+      "people": {
+        "counted": "contati: {{share}}",
+        "caption": "Barre: quote secondo il modello con i suoi valori per A e B. Rombi: contati tra le reclute dell’esercito svizzero tra il 2004 e il 2015. A colori i gruppi da cui il ricevente scelto potrebbe ricevere qualcosa."
+      },
+      "play": {
+        "title": "Scelga i genitori e il ricevente",
+        "hint": "Dia a entrambi i genitori uno 0 nascosto e poi lo tolga. Cerchi quindi una coppia i cui figli non hanno mai il gruppo di un genitore. Passi dai globuli rossi al plasma: la tabella si capovolge.",
+        "mother": "La madre porta",
+        "father": "Il padre porta",
+        "receiver": "Gruppo del ricevente",
+        "product": "Si dona",
+        "products": {
+          "cells": "Globuli rossi",
+          "plasma": "Plasma"
+        },
+        "a": "Frequenza della forma A",
+        "a_hint": "Si contano i geni, non le persone: su cento geni del gruppo sanguigno, tanti sono A. Segno: Svizzera.",
+        "b": "Frequenza della forma B",
+        "b_hint": "Ciò che non è A o B è 0. Segno: Svizzera.",
+        "tiles": "Ciò che non si vede",
+        "unknown": "Figlio con 0 se dei genitori si conoscono solo A e B",
+        "unknown_note": "in media su tutte queste coppie nel modello",
+        "hidden_a": "Persone con A che nascondono uno 0",
+        "hidden_b": "Persone con B che nascondono uno 0",
+        "two": "AB se A e B fossero due geni separati",
+        "two_note": "il modello ha un gene in tre forme",
+        "status": {
+          "children": "Gruppi possibili dei figli: {{chances}}.",
+          "foreign": "Non presente in nessuno dei genitori: {{groups}}.",
+          "familiar": "Tutto ciò si trova anche nei genitori.",
+          "cells": "Con {{receiver}} sono compatibili i globuli rossi di {{donors}}, nel modello il {{share}} delle persone.",
+          "plasma": "Con {{receiver}} è compatibile il plasma di {{donors}}, nel modello il {{share}} delle persone."
+        }
+      },
+      "model": {
+        "answer": "Il gene del gruppo sanguigno esiste in tre forme: A, B e 0. Ognuno ne ha due, una dalla madre e una dal padre. A e B si manifestano entrambe, 0 solo se accanto non c’è altro. Chi porta A0 ha quindi il gruppo A e nasconde uno 0. Se entrambi i genitori ne nascondono uno, un figlio può ereditare due volte 0, e allora ha il gruppo 0.",
+        "child": "Ogni genitore trasmette una delle sue due forme, ciascuna con la stessa probabilità. Se ognuno porta esattamente uno 0, la probabilità è ½ per ½, cioè il 25 %. Il caso opposto: genitori con AB e 00 hanno solo figli con A o B, mai con il proprio gruppo.",
+        "cells": "A e B sono marcatori sui globuli rossi. Nel plasma, il liquido del sangue, ci sono anticorpi contro quello dei due marcatori che non si ha. I globuli rossi sono compatibili se il ricevente non ha anticorpi contro di loro. Quelli di 0 non portano né A né B, perciò sono compatibili con tutti e quattro i gruppi. Con AB sono compatibili i globuli rossi di tutti e quattro.",
+        "plasma": "Con il plasma è il contrario, perché lì gli anticorpi vengono dal donatore. Il plasma di AB non contiene nessuno dei due ed è compatibile con tutti e quattro i gruppi. Quello di 0 li contiene entrambi ed è compatibile solo con 0.",
+        "real": "Questo è il principio, non un’istruzione. Qui manca per esempio il fattore Rh. Trasfusione CRS Svizzera precisa che in una trasfusione è indispensabile tenere conto dei gruppi sanguigni del donatore e del ricevente.",
+        "link_peas": "La stessa eredità con solo due forme:"
+      },
+      "computed": {
+        "intro": "La pagina conta le quattro caselle del quadrato. Quanto sono frequenti i gruppi deriva da quanto sono frequenti le tre forme A, B e 0 tra tutti i geni della popolazione. Qui si chiamano p, q e r e insieme danno 1.",
+        "shares": "È la regola di Hardy e Weinberg: ognuno pesca due volte dalla stessa urna. Il gruppo A è fatto di AA e A0, e A0 nasce in due modi, da cui il due. La regola vale se le coppie si formano senza badare al gruppo sanguigno e nessuno arriva o se ne va.",
+        "unknown": "Ogni frazione è la probabilità che un genitore con A o con B trasmetta uno 0. Con i valori iniziali, nel modello nascondono uno 0 l’81,6 % delle persone con A e il 94,6 % delle persone con B. Se dei genitori si conoscono solo A e B, il loro figlio ha il gruppo 0 con una probabilità del 19,3 %.",
+        "counted": "All’inizio ci sono il 28,8 % di A e il 7,3 % di B, calcolati dai gruppi sanguigni di 122 925 reclute dell’esercito svizzero. Il modello ne ricava il 40,8 % con 0, il 45,1 % con A, il 9,9 % con B e il 4,2 % con AB. Il conteggio ha dato 40,9, 45,2, 9,8 e 4,1 %.",
+        "left_out": "Sono tralasciati il fattore Rh e tutti gli altri sistemi di gruppi sanguigni, i sottogruppi di A e B, le nuove mutazioni e forme rare come il tipo Bombay e cis-AB. Con tali forme perfino un genitore con AB può avere un figlio con 0. Un gruppo sanguigno sorprendente da solo non prova quindi nulla sulla parentela."
+      },
+      "sweet": {
+        "puzzle": "Emil von Dungern e Ludwik Hirszfeld mostrarono nelle famiglie che i gruppi sanguigni si ereditano. Pensavano a due geni separati, uno per A e uno per B. Questo spiegava quasi tutto.",
+        "two": "Con due geni separati, A non avrebbe nulla a che fare con B. La quota di AB sarebbe allora un prodotto: tutti quelli che hanno A per tutti quelli che hanno B. Con i numeri svizzeri darebbe il 6,9 % di AB. Se ne contarono il 4,1 %.",
+        "bernstein": "Nel 1924 il matematico Felix Bernstein propose un solo gene in tre forme. Lo si può verificare semplicemente contando: dai gruppi 0, A e B si ricava quanto è frequente ogni forma, e i tre valori devono dare insieme 1. Anche le famiglie gli davano ragione: con due geni, genitori con AB potrebbero facilmente avere un figlio con 0, e questo non si trovò.",
+        "roots": "Il gruppo 0 ce l’hanno r² delle persone, quindi r ne è la radice. A e 0 insieme sono (p + r)², B e 0 insieme (q + r)². Per le reclute p + q + r dà così 1,000.",
+        "wartime": "Non tutti i conteggi tornano così bene. Per 275 664 appartenenti all’esercito svizzero e alla protezione antiaerea degli anni dal 1940 al 1945 la somma è 1,004. Invece delle circa 10 300 persone con AB attese se ne trovarono 8327, cioè il 3,0 % invece del 3,7 %. Gli autori dello studio ritengono possibile che allora più gruppi siano stati determinati in modo errato; non possono quantificarlo."
+      },
+      "symbols": {
+        "P0": "probabilità di un figlio con il gruppo 0",
+        "n1": "quanti 0 porta la madre: 0, 1 o 2",
+        "n2": "quanti 0 porta il padre: 0, 1 o 2",
+        "S0": "quota di persone con il gruppo 0",
+        "SA": "quota di persone con il gruppo A",
+        "SB": "quota di persone con il gruppo B",
+        "SAB": "quota di persone con il gruppo AB",
+        "p": "frequenza della forma A tra i geni",
+        "q": "frequenza della forma B tra i geni",
+        "r": "frequenza della forma 0 tra i geni",
+        "P": "probabilità di un figlio con 0 se dei genitori si conoscono solo A e B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bloodtype": {
+          "quarter": {
+            "title": "A e B, e un figlio su quattro ha 0",
+            "setting": "Madre A0, padre B0.",
+            "reads": "La probabilità di un figlio con il gruppo 0.",
+            "why": "Verifica il quadrato sulla coppia di cui parla la pagina.",
+            "step": "La madre trasmette il suo 0 con probabilità ½, il padre il suo allo stesso modo. I due si incontrano in un figlio su quattro: ½ · ½ = 25 %."
+          },
+          "neither": {
+            "title": "AB e 0: nessun figlio come i genitori",
+            "setting": "Madre 00, padre AB.",
+            "reads": "La probabilità di un figlio con A o B.",
+            "why": "Verifica il caso opposto con la tabella di Trasfusione CRS Svizzera: per 0 e AB riporta solo «A o B»."
+          },
+          "ab": {
+            "title": "Il 4,1 % ha AB",
+            "setting": "I valori iniziali, 28,8 % di A e 7,3 % di B.",
+            "reads": "La quota di persone con AB.",
+            "why": "Verifica la regola di Hardy e Weinberg sul gruppo più raro. La pagina dà il 4,2 %, il conteggio tra le reclute svizzere il 4,1 %."
+          },
+          "cells": {
+            "title": "Globuli rossi per A: dall’86,1 %",
+            "setting": "Ricevente A, globuli rossi.",
+            "reads": "La quota di persone i cui globuli rossi sono compatibili.",
+            "why": "Verifica insieme la tabella e le quote: sono compatibili A e 0, tra le reclute il 45,2 e il 40,9 %. La pagina dà l’85,9 %."
+          },
+          "plasma": {
+            "title": "Plasma per B: dal 13,9 %",
+            "setting": "Ricevente B, plasma.",
+            "reads": "La quota di persone il cui plasma è compatibile.",
+            "why": "Verifica la tabella capovolta: sono compatibili B e AB, tra le reclute il 9,8 e il 4,1 %. La pagina dà il 14,1 %."
+          },
+          "unknown": {
+            "title": "Noti solo A e B: 19,3 % per 0",
+            "setting": "I valori iniziali, 28,8 % di A e 7,3 % di B.",
+            "reads": "La probabilità di un figlio con 0, in media su tutte le coppie con A e B.",
+            "why": "Verifica quante volte uno 0 è nascosto.",
+            "step": "Le persone con A sono AA (p²) o A0 (2pr). Solo le seconde trasmettono uno 0, una volta su due: pr diviso per p² + 2pr è r/(p + 2r), qui 0,408. Per B è allo stesso modo 0,473. Il prodotto è 0,193."
+          }
+        }
+      },
+      "symbols": {
+        "bloodtype_PA": "probabilità di un figlio con il gruppo A",
+        "bloodtype_PB": "probabilità di un figlio con il gruppo B",
+        "bloodtype_DA": "quota di persone i cui globuli rossi sono compatibili con A",
+        "bloodtype_DB": "quota di persone il cui plasma è compatibile con B",
+        "bloodtype_P0": "probabilità di un figlio con il gruppo 0",
+        "bloodtype_S0": "quota di persone con il gruppo 0",
+        "bloodtype_SA": "quota di persone con il gruppo A",
+        "bloodtype_SB": "quota di persone con il gruppo B",
+        "bloodtype_SAB": "quota di persone con il gruppo AB",
+        "bloodtype_p": "frequenza della forma A tra i geni",
+        "bloodtype_q": "frequenza della forma B tra i geni",
+        "bloodtype_r": "frequenza della forma 0 tra i geni",
+        "bloodtype_P": "probabilità di un figlio con 0 se dei genitori si conoscono solo A e B"
+      }
+    }
+  }
+}

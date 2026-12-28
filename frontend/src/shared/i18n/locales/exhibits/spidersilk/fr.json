@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spidersilk": {
+      "at": {
+        "web": "Un insecte vole en plein dans une toile orbiculaire. À gauche, vous voyez la toile de face, à droite de côté. En couleur, le fil qu’il touche : l’un de ceux qui vont du centre au bord comme les rayons d’une roue.",
+        "thread": "Le fil radial s’étire jusqu’à l’arrêt de l’insecte, puis le tire en arrière. La barre du bas montre où se trouve l’énergie : dans le mouvement, dans le fil étiré ou dans la chaleur.",
+        "real": "Rendez l’insecte plus lourd ou plus rapide jusqu’à ce que le fil casse. Une vraie toile a plus à offrir que ce seul fil : les fils voisins, un cadre qui cède, la spirale de capture collante et l’air."
+      },
+      "view_scene": "Toile orbiculaire de face et de côté ; un insecte étire le fil radial touché ; en dessous, une barre avec l’énergie",
+      "view_chart": "Contrainte dans le fil selon son étirement, à l’aller et au retour",
+      "view_trick": "Oscillation de l’insecte au cours du temps, dans la soie d’araignée et dans un fil qui rebondit comme du caoutchouc",
+      "scene": {
+        "motion": "mouvement",
+        "stretch": "étirement",
+        "heat": "chaleur"
+      },
+      "chart": {
+        "up": "contrainte (MPa)",
+        "across": "étirement (%)",
+        "caption": "Le point est le fil. En trait plein, l’aller jusqu’à la rupture (croix) ; en pointillé, le retour de la première traction. Le fil garde sous forme de chaleur l’aire entre les deux ; s’il casse, c’est toute l’aire."
+      },
+      "trick": {
+        "up": "hors de la toile (cm)",
+        "across": "temps (s)",
+        "silk": "soie d’araignée",
+        "rubber": "comme du caoutchouc",
+        "caption": "Le même insecte dans deux fils qui tirent aussi fort à l’aller. L’un garde en chaleur la moitié de l’énergie de chaque traction, l’autre seulement 5 %."
+      },
+      "play": {
+        "title": "Un insecte vole dans la toile",
+        "hint": "« Voler » envoie l’insecte dans la toile, au ralenti. Changez ensuite sa masse, sa vitesse ou le fil, et renvoyez-le.",
+        "fly": "Voler",
+        "caption": "À gauche, la toile de face, avec moins de tours de spirale qu’en réalité. À droite, le fil radial touché, de côté et à l’échelle, le cadre en haut et le moyeu en bas ; l’insecte est dessiné plus grand.",
+        "places": {
+          "start": "Comme au début",
+          "heavy": "Insecte lourd",
+          "two": "Lourd, deux fils",
+          "rubber": "Comme du caoutchouc"
+        },
+        "mass_mg": "Masse de l’insecte",
+        "mass_mg_hint": "les insectes que des chercheurs ont capturés près de toiles pesaient 91 mg en moyenne",
+        "speed_m_s": "Vitesse",
+        "speed_m_s_hint": "ces insectes volaient à 1,3 m/s en moyenne",
+        "threads": "Fils radiaux touchés",
+        "threads_hint": "un grand insecte, ou un insecte près du centre, en touche plusieurs",
+        "diameter_um": "Épaisseur du fil",
+        "diameter_um_hint": "un micromètre est un millième de millimètre",
+        "loss_pct": "Part changée en chaleur",
+        "loss_pct_hint": "la soie d’araignée jusqu’à 70 %, le caoutchouc moins de 5 % par traction",
+        "energy": "Énergie de l’insecte",
+        "capacity": "Ne casse qu’à",
+        "needed": "Fils qu’il faudrait",
+        "reach": "La toile cède de",
+        "strain": "Étirement du fil",
+        "stop": "Temps jusqu’à l’arrêt",
+        "stop_torn": "Temps jusqu’à la rupture",
+        "force": "Plus grande force sur l’insecte",
+        "weights": "Cette force, en fois son poids",
+        "after": "Vitesse au retour",
+        "after_torn": "Vitesse après la rupture",
+        "status": {
+          "ready": "L’insecte apporte {{energy}} µJ. Pour casser, il en faut {{capacity}} µJ.",
+          "coming": "L’insecte vole vers la toile à {{v}} m/s.",
+          "out": "{{cm}} cm, {{v}} m/s : le fil s’étire et freine l’insecte.",
+          "back": "{{cm}} cm, {{v}} m/s : le fil tire l’insecte en arrière, mais ne rend pas tout. Chaleur jusqu’ici : {{heat}} %.",
+          "through": "{{cm}} cm, {{v}} m/s : l’insecte colle, traverse et étire le fil à nouveau. Chaleur jusqu’ici : {{heat}} %.",
+          "torn": "Cassé après {{most}} cm. L’insecte poursuit son vol à {{v}} m/s. Fils nécessaires pour le retenir : {{needed}}.",
+          "caught": "Pris. Après {{pulls}} tractions, il reste au plus un centième de l’énergie. La toile a cédé au plus de {{most}} cm."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, l’insecte touche un fil radial en son milieu, perpendiculairement à la toile. Le fil est fixé au moyeu et au cadre. L’insecte l’étire en V, et plus il va loin, plus le fil tire fort en arrière.",
+        "energy": "L’insecte s’arrête quand le fil a absorbé toute son énergie de mouvement. Ce que le fil absorbe est l’aire sous sa courbe dans le graphique.",
+        "strain": "Voilà l’étirement du fil quand l’insecte l’a tiré de y hors de la toile. Même dans la toile au repos, il est légèrement tendu.",
+        "force": "Les deux moitiés du fil tirent l’insecte en arrière, chacune en biais. Au début, elles tirent presque uniquement de côté et freinent à peine ; quand l’insecte s’éloigne, la force croît vite.",
+        "numbers": "Au début, un insecte de 91 mg à 2 m/s apporte une énergie de 182 µJ. Le fil s’étire de 19,4 % et cède de 5,9 cm. Au bout de 38 ms, l’insecte est arrêté. La force reste petite : 13,7 mN au plus, environ 15 fois son poids.",
+        "silk": "Puis le fil tire l’insecte en arrière. Un ressort ou un élastique rendrait presque tout, et l’insecte repartirait presque aussi vite qu’il est venu. La soie d’araignée en garde une grande partie sous forme de chaleur.",
+        "back": "C’est la vitesse à laquelle l’insecte revient à travers la toile. Si le fil garde la moitié, c’est 1,41 au lieu de 2 m/s.",
+        "glue": "Il est donc bien renvoyé, mais moins fort. La colle fait le reste : elle retient l’insecte sur la toile, et chaque nouvelle traction coûte encore la moitié. Après 7 tractions, il reste au plus un centième ; avec un fil qui ne garde que 5 %, il en faut 90.",
+        "tear": "Un insecte de 300 mg apporte 600 µJ ; dans le modèle, le fil n’en supporte que 371 µJ. Il casse quand la toile a cédé de 7,1 cm, et l’insecte poursuit à 1,24 m/s. Deux fils ensemble le retiennent.",
+        "whole": "Le reste de la toile demeure intact. Dans un calcul avec une toile complète, les dégâts se limitaient au fil sur lequel on tirait, et des essais sur la toile d’une épeire diadème l’ont confirmé. Même avec jusqu’à un dixième des fils en moins, la toile résistait presque autant."
+      },
+      "computed": {
+        "curve": "La courbe de la soie en trois morceaux : raide jusqu’à 2 % d’étirement, puis souple et de plus en plus raide jusqu’à 17 %, puis abrupte jusqu’à la rupture à 27 %. Des chercheurs l’ont ajustée à des essais de traction sur la soie de l’épeire diadème.",
+        "motion": "En haut l’aller, en bas le retour : le fil y tire moins fort au même étirement, exactement de la part changée en chaleur.",
+        "steps": "Le point le plus éloigné découle de la seule énergie, cherché par moitiés. Le temps est la somme de 48 morceaux par traction ; au retour, il passe plus lentement, car la force est plus petite.",
+        "chosen": "La toile est composée à partir de deux espèces : la courbe de la soie est celle de l’épeire diadème, la longueur du fil (18,3 cm) et sa tension au repos sont celles d’une autre araignée à toile orbiculaire, Argiope radon. Les 50 % de chaleur sont ce que des chercheurs ont supposé pour toutes les toiles dans leur calcul ; on a mesuré jusqu’à 70 %.",
+        "left_out": "Laissés de côté : les fils voisins, qui aident, et ce que cèdent le cadre et le moyeu ; la spirale de capture et l’air, qui d’après les mesures apportent rarement plus de 30 % et 10 % ; qu’un fil fortement étiré reste plus long et plus souple ; le poids et les mouvements de l’insecte. Ici, la colle tient toujours."
+      },
+      "sweet": {
+        "answer": "Parce que la soie ne rend qu’une partie de l’énergie. Elle s’étire beaucoup, freine l’insecte sur plusieurs centimètres et, dans le modèle, change en chaleur la moitié de son énergie à chaque traction. Il repart donc chaque fois moins fort, et la colle le retient pendant ce temps dans la toile.",
+        "why": "Solide et extensible à la fois : seules les deux qualités réunies avalent beaucoup d’énergie. Un fil solide mais rigide subirait une grande force après un court trajet ; un fil mou offrirait trop peu de résistance.",
+        "one": "Ce sont les fils radiaux qui font le travail, pas la spirale collante. Si l’un casse, il ne manque que ce fil à la toile, et elle continue de capturer.",
+        "eggcatch": "Ici aussi, un long freinage aide contre une grande force :",
+        "shockabsorber": "Une voiture aussi a besoin de quelque chose qui change le balancement en chaleur :",
+        "rubber": "Le fil qui rend presque tout :"
+      },
+      "symbols": {
+        "m": "masse de l’insecte",
+        "v": "vitesse au choc",
+        "n": "nombre de fils touchés",
+        "V": "volume d’un fil",
+        "w": "travail par mètre cube de soie jusqu’à cet étirement",
+        "epsilon": "étirement du fil, en part de sa longueur",
+        "epsilon0": "étirement dans la toile au repos",
+        "y": "distance de l’insecte à la toile",
+        "a": "moitié de la longueur du fil",
+        "F": "force sur l’insecte",
+        "A": "section d’un fil",
+        "sigma": "contrainte dans le fil",
+        "v1": "vitesse au retour",
+        "H": "part changée en chaleur",
+        "sigma_n": "contrainte dans le premier, le deuxième et le troisième morceau",
+        "x": "étirement au-delà de 0,02",
+        "z": "étirement au-delà de 0,17"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spidersilk": {
+          "strength": {
+            "title": "Le fil casse à 1200 MPa",
+            "setting": "La soie du début, étirée jusqu’à la rupture à 27 %.",
+            "reads": "Cranford et d’autres donnent pour la soie de l’épeire diadème une contrainte de rupture de 1200 MPa, et toutes les valeurs de la courbe.",
+            "why": "Vérifie que les trois morceaux de la courbe se raccordent et finissent au bon endroit. Un dix-millième est admis, car les valeurs imprimées sont arrondies."
+          },
+          "toughness": {
+            "title": "Jusqu’à la rupture, la soie absorbe 168 MJ/m³",
+            "setting": "La soie du début, étirée jusqu’à la rupture à 27 %.",
+            "reads": "Agnarsson et d’autres donnent environ 150 MJ/m³ pour ce type de soie d’araignée, plus que l’acier et le kevlar.",
+            "why": "Vérifie l’aire sous la courbe, dont découle tout le reste. La valeur de comparaison est arrondie et vaut pour les araignées en général, pas pour cette soie ; 15 % sont admis."
+          },
+          "impact": {
+            "title": "Un insecte lourd apporte 1500 µJ",
+            "setting": "750 mg à 2 m/s, le plus gros insecte du calcul des chercheurs.",
+            "reads": "Harmer et d’autres : des masses de 50 à 750 mg à 2 m/s correspondent à des énergies de 100 à 1500 µJ.",
+            "why": "Vérifie l’énergie et ses unités, des milligrammes aux microjoules. 10⁻⁹ est admis."
+          },
+          "reach": {
+            "title": "Le fil cède de 5,9 cm",
+            "setting": "Les valeurs du début : 91 mg, 2 m/s, un fil.",
+            "reads": "Cranford et d’autres : la courbe de la soie. Harmer et d’autres : les fils radiaux absorbent la plus grande partie de l’énergie.",
+            "why": "Vérifie par un second chemin la recherche du point le plus éloigné, par la force et non par l’aire. Un millionième est admis, l’erreur des petits pas.",
+            "step": "La force des deux moitiés du fil est recalculée tous les centièmes de millimètre et multipliée par le pas. L’insecte s’arrête là où la somme atteint ses 182 µJ : à 5,9 cm."
+          },
+          "back": {
+            "title": "Retour à 1,41 au lieu de 2 m/s",
+            "setting": "Les valeurs du début ; la soie garde la moitié de l’énergie.",
+            "reads": "Sensenig et d’autres ont calculé pour toutes les toiles avec une part de 0,5 perdue dans le fil.",
+            "why": "Vérifie qu’il reste plus de la vitesse que de l’énergie. 10⁻⁹ est admis.",
+            "step": "Il reste la moitié de l’énergie. Elle croît avec le carré de la vitesse, donc il reste de la vitesse la racine d’un demi : 2 · √0,5 = 1,41 m/s."
+          },
+          "rubber": {
+            "title": "Comme du caoutchouc : 90 tractions au lieu de 7",
+            "setting": "Le même insecte ; le fil ne garde que 5 % de chaque traction.",
+            "reads": "Sensenig et d’autres : le caoutchouc perd moins de 5 % de l’énergie par cycle.",
+            "why": "Vérifie que chaque traction coûte la même part. On compare un nombre entier.",
+            "step": "Après k tractions, il reste la part 0,95 à la puissance k. Elle passe sous un centième dès que k dépasse ln 0,01 / ln 0,95 = 89,8, donc après 90 tractions."
+          }
+        }
+      },
+      "symbols": {
+        "spidersilk_epsilon": "étirement du fil, en part de sa longueur",
+        "spidersilk_m": "masse de l’insecte",
+        "spidersilk_v": "vitesse au choc",
+        "spidersilk_H": "part changée en chaleur",
+        "spidersilk_sigma": "contrainte dans le fil",
+        "spidersilk_w": "travail par mètre cube de soie jusqu’à la rupture",
+        "spidersilk_E": "énergie de mouvement de l’insecte",
+        "spidersilk_y": "trajet jusqu’à l’arrêt",
+        "spidersilk_y1": "position à l’aller, de 0 à y",
+        "spidersilk_F": "force des fils étirés sur l’insecte",
+        "spidersilk_v1": "vitesse au retour",
+        "spidersilk_k": "nombre de tractions jusqu’à ce qu’il reste un centième"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lightmill": {
+      "at": {
+        "bulb": "Eine Glaskugel, fast leergepumpt. Darin sitzt auf einer Spitze ein Rädchen mit vier Flügeln, jeder auf der einen Seite schwarz und auf der anderen verspiegelt. Fällt Licht hinein, dreht es sich, und die schwarzen Seiten weichen zurück.",
+        "page": "In der Zeichnung steht neben der Kugel ein einzelner Flügel, von der Kante gesehen, mit den zwei Kräften, die an ihm schieben. Darunter sehen Sie seine schwarze Seite von vorn. Lassen Sie Luft in die Kugel oder pumpen Sie sie ab, und achten Sie darauf, wann das Rad läuft."
+      },
+      "view_scene": "Eine Glaskugel mit einem Rad aus vier Flügeln; daneben ein Flügel von der Kante, an dem das Gas von der schwarzen Seite her schiebt und das Licht vom Spiegel her",
+      "view_chart": "Diagramm: Der Stoss des Gases wächst mit dem Druck, ist bei wenigen Pascal am stärksten und nimmt dann wieder ab; der Stoss des Lichts ist bei jedem Druck gleich",
+      "view_rim": "Drei schwarze Flügel: Bei 100 Pa schiebt das Gas nur auf einem dünnen Rand, bei 3 Pa auf einem breiten, bei 0.1 Pa auf der ganzen Fläche",
+      "scene": {
+        "gas": "Gas: {{n}} nN",
+        "light": "Licht: {{n}} nN",
+        "rim": "Hier schiebt es:",
+        "rpm": "U/min"
+      },
+      "chart": {
+        "gas": "Stoss des Gases auf einen Flügel, in nN",
+        "light": "Stoss des Lichts, andersherum",
+        "needed": "so viel hält das Lager zurück",
+        "axis": "Druck in der Kugel in Pa"
+      },
+      "rim": {
+        "caption": "Farbig: wo das Gas ungefähr schiebt, und wie stark, in voller Sonne. Der Rand bei 100 Pa ist nur 0.09 mm breit und hier dicker gezeichnet."
+      },
+      "play": {
+        "title": "Pumpen Sie die Kugel leer",
+        "hint": "Verändern Sie den Druck und schauen Sie, bei wie viel Luft das Rad läuft. Stellen Sie danach die Reibung auf 0 und pumpen Sie so weit wie möglich.",
+        "pressure": "Druck in der Kugel",
+        "pressure_hint": "Die Luft draussen hat rund 100 000 Pa.",
+        "light": "Licht",
+        "light_hint": "1000 W/m² sind volle Sonne. Hier kommt sie von allen Seiten gleich.",
+        "gap": "Schwarz wärmer als Spiegel, in voller Sonne",
+        "gap_hint": "Gemessen wurden 0.1 bis 0.5 K. Je besser der Flügel isoliert, desto mehr ist es.",
+        "vane": "Durchmesser eines Flügels",
+        "vane_hint": "15 mm haben wir gewählt. Üblich sind Plättchen von rund 1 cm²; rund wären das 11 mm.",
+        "friction": "Reibung im Lager",
+        "friction_hint": "1 nN·m ist angenommen. Bei 0 dreht sich das Rad ohne jede Reibung.",
+        "to_end": "Endtempo",
+        "caption": "Der Pfeil des Gases zeigt gegen die schwarze Seite, der des Lichts gegen den Spiegel. Zehnmal mehr Kraft macht einen Pfeil nur um ein Stück länger. Die Punkte stehen für das Gas, gezählt sind sie nicht. Schneller als 45 U/min wird das Rad nicht gezeichnet, die Zahl stimmt trotzdem.",
+        "chart_caption": "Der Punkt ist Ihre Mühle. Die schwarzen Seiten fliehen, wo das Gas stärker schiebt als Licht und Lager zusammen. Schiebt das Licht stärker als Gas und Lager zusammen, dreht das Rad andersherum. Jeder Strich ist zehnmal so viel wie der vorige.",
+        "tiles": {
+          "gas": "Stoss des Gases",
+          "light": "Stoss des Lichts",
+          "end": "Tempo am Ende",
+          "settle": "Zeit bis zu zwei Dritteln davon",
+          "path": "Weg zwischen zwei Stössen",
+          "best": "Druck, bei dem das Gas am stärksten schiebt"
+        },
+        "status": {
+          "flees": "Das Gas schiebt {{times}}-mal so stark wie das Licht. Die schwarzen Seiten fliehen, am Ende mit {{rpm}} Umdrehungen in der Minute.",
+          "light_wins": "Hier schiebt das Licht stärker als der Rest Gas. Die schwarzen Seiten gehen voran, am Ende mit {{rpm}} Umdrehungen in der Minute.",
+          "dark": "Im Dunkeln wird keine Seite wärmer als die andere, und das Rad bleibt stehen.",
+          "too_thin": "Das Rad bleibt stehen: Es ist zu wenig Gas da, um die Reibung zu überwinden.",
+          "too_dense": "Das Rad bleibt stehen: In so dichtem Gas schiebt nur noch der äusserste Rand der Flügel, und das reicht nicht gegen die Reibung.",
+          "too_weak": "Das Rad bleibt stehen, und kein anderer Druck hilft. Es braucht mehr Licht, wärmere oder grössere Flügel oder weniger Reibung."
+        }
+      },
+      "model": {
+        "intro": "Licht schiebt wirklich. Den Spiegel stösst es aber stärker als die schwarze Seite, denn vom Spiegel prallt es ab, und im Schwarz bleibt es stecken. Triebe das Licht die Mühle an, müssten die schwarzen Seiten also vorangehen:",
+        "light": "Auf den Spiegel drückt das Licht doppelt so stark, übrig bleibt einmal I/c. In voller Sonne sind das 3.3 μPa, auf einem Flügel von 15 mm 0.59 nN. Mehr kann es nicht sein: Hier schluckt das Schwarz alles, und der Spiegel wirft alles zurück.",
+        "link_lightsail": "Wo Licht doch als Antrieb taugt:",
+        "warm": "Was schiebt dann? Das Schwarz schluckt Licht und wird etwas wärmer als der Spiegel. Moleküle, die es berühren, fliegen schneller weg und stossen es dabei stärker zurück. Das allein genügt aber nicht: Vor der warmen Seite ist das Gas dünner, und es treffen weniger Moleküle auf. In dichtem Gas hebt sich das mitten auf dem Flügel auf.",
+        "rim": "Am Rand geht diese Rechnung nicht auf. Dort treffen sich Moleküle von beiden Seiten, und das Gas kriecht um die Kante herum von der kalten zur warmen Seite. Auf einem Streifen, etwa so breit wie der Weg eines Moleküls zwischen zwei Stössen, bleibt ein Druck auf die schwarze Seite übrig.",
+        "gas": "So stark schiebt das Gas einen Flügel, von der warmen zur kalten Seite. Die Zahl f wächst, je dünner die Luft ist, von fast null bis 1.57. Bei 3 Pa und 0.5 K sind es 62 nN, rund hundertmal so viel, wie das Licht schiebt.",
+        "between": "Darum gibt es einen besten Druck. In dichtem Gas schiebt nur der Rand; in dünnem schiebt die ganze Fläche, aber es sind kaum noch Moleküle da. Im Modell ist der Stoss bei rund 3 Pa am stärksten, das ist rund 34 000-mal weniger als draussen. Am schnellsten läuft das Rad schon bei 1.5 Pa, weil dünnere Luft auch weniger bremst. Unter 0.2 Pa und über rund 200 Pa steht es still; diese Grenzen hängen an der Reibung, die wir angenommen haben.",
+        "history": "William Crookes baute die Mühle 1873 und glaubte, das Licht treibe sie an. 1876 beobachtete Arthur Schuster, dass auf die Glaskugel eine Kraft in der Gegenrichtung wirkt. Der Antrieb musste also in der Kugel stecken. 1901 zeigte Pjotr Lebedew, dass die Flügel in sehr gutem Vakuum stehen bleiben. Mit feineren Geräten wurde im selben Jahr auch der Druck des Lichts gemessen."
+      },
+      "computed": {
+        "source": "Wie stark ein Gas eine dünne, runde Scheibe schiebt und bremst, haben Forscher der Universität Kyoto 2025 und 2026 ausgerechnet, von dichter Luft bis fast zur Leere. Das Modell nimmt ihre Tabellen für jeden der vier Flügel. Alles hängt an einer Zahl, die sagt, wie dünn die Luft für den Flügel ist:",
+        "thin": "κ ist gross, wenn die Moleküle weit fliegen, bevor sie zusammenstossen. Bei 3 Pa sind es 2.2 mm.",
+        "end": "Das Rad wird schneller, bis die Luft so stark bremst, wie das Gas nach Abzug von Licht und Lager schiebt. Die Zahl h ist der Widerstand der Luft aus denselben Tabellen. So geschrieben gilt es, wenn die schwarzen Seiten fliehen. Bei 3 Pa sind es 14 Umdrehungen in der Minute.",
+        "settles": "Das Tempo nähert sich dem Ende immer langsamer. Nach der Zeit τ fehlt noch gut ein Drittel; bei 3 Pa ist das nach 31 s.",
+        "assumed": "Angenommen ist dreierlei: Der Unterschied an Wärme wächst im gleichen Mass wie das Licht. Das Lager bremst bei jedem Tempo gleich stark. Und ein Flügel wiegt so viel wie Glimmer von 0.1 mm Dicke.",
+        "real": "Eine Messung von 1876 passt nur zum Teil: Bei 200 Umdrehungen in der Minute wirkten auf alle vier Flügel rund 2 μN. Mit 0.5 K kommt das Modell bei keinem Druck über 21 Umdrehungen, auch nicht ohne Reibung. Mit 5 K werden es bei 1 Pa rund 200, bei 1.8 μN. Kraft und Tempo passen also zusammen, aber nur, wenn die Flügel damals viel wärmer wurden als die später gemessenen.",
+        "left_out": "Nicht gerechnet sind die Dicke der Flügel, die nahe Glaswand, die Luft, die ein Flügel dem nächsten zuweht, eckige Flügel und Licht von nur einer Seite. Die Kyoter Rechnung kennt nur eine Zahl für Zähigkeit und Wärmeleitung der Luft. Wir haben die Zähigkeit genommen; mit der Wärmeleitung lägen alle Drücke rund 1.4-mal höher. Und kühlt man eine Mühle rasch ab, dreht sie eine Weile rückwärts, weil dann die schwarzen Seiten kälter sind. Das zeigt die Seite nicht."
+      },
+      "sweet": {
+        "trick": "Der Trick ist die fast leere Kugel. Zu viel Luft, und nur ein hauchdünner Rand wird geschoben. Zu wenig, und es ist kaum jemand da, der schiebt. Dazwischen reicht ein halbes Grad Unterschied, um das Rad zu drehen:",
+        "light_wins": "Und das Licht? Stellen Sie die Reibung auf 0 und pumpen Sie auf 0.001 Pa. Unter 0.008 Pa schiebt das Licht im Modell stärker als das Gas, und das Rad dreht sich andersherum. Es kommt aber fast nicht vom Fleck: Bei 0.001 Pa dauert es acht Stunden bis zu zwei Dritteln des Endtempos. Mit der angenommenen Reibung bliebe es stehen, denn sie hält 21-mal so viel zurück, wie das Licht schiebt.",
+        "link_gasspeeds": "Wie schnell die Moleküle sind, die da stossen:"
+      },
+      "symbols": {
+        "FL": "Stoss des Lichts auf einen Flügel, zur schwarzen Seite hin",
+        "I": "Licht auf jede Seite, höchstens 1000",
+        "c": "Lichtgeschwindigkeit, 299 792 458",
+        "A": "Fläche eines Flügels",
+        "FG": "Stoss des Gases auf einen Flügel, von der schwarzen Seite weg",
+        "p": "Druck in der Kugel",
+        "L": "Radius eines Flügels, 0.0075",
+        "dT": "so viel wärmer ist die schwarze Seite",
+        "T": "Temperatur des Gases, 293.15",
+        "f": "Zahl aus der Tabelle, je nach κ",
+        "kappa": "wie dünn die Luft für den Flügel ist",
+        "mu": "Zähigkeit der Luft, 0.0000182",
+        "v": "Mass für das Tempo der Moleküle, 410",
+        "Rs": "Gaskonstante der Luft, 287",
+        "ne": "Tempo am Ende",
+        "a": "Arm von der Achse bis zur Mitte eines Flügels, 0.02",
+        "FB": "was das Lager je Flügel zurückhält",
+        "h": "Widerstand der Luft, aus den Tabellen",
+        "M": "Drehmoment der Reibung im Lager",
+        "n": "Tempo des Rads",
+        "t": "Zeit",
+        "n0": "Tempo zu Beginn",
+        "tau": "Zeit, bis noch gut ein Drittel fehlt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightmill": {
+          "light": {
+            "title": "Stoss des Lichts auf einen Flügel: 0.59 nN",
+            "setting": "Volle Sonne von allen Seiten, Flügel von 15 mm.",
+            "reads": "Der Stoss des Lichts.",
+            "why": "Prüft, wie stark Licht höchstens schiebt, und in welche Richtung.",
+            "step": "Auf den Spiegel drückt das Licht mit 2 I/c, auf das Schwarz mit I/c. Übrig bleibt I/c: 1000 W/m² durch die Lichtgeschwindigkeit, mal 1.77 cm²."
+          },
+          "push": {
+            "title": "Stoss des Gases bei κ = 1: 45.4 nN",
+            "setting": "0.996 Pa, volle Sonne, 0.5 K.",
+            "reads": "Der Stoss des Gases.",
+            "why": "Prüft die Kraft an einer Zeile der Tabelle aus Kyoto: Dort ist f = 0.95034."
+          },
+          "thin": {
+            "title": "Fast keine Luft: 0.075 nN",
+            "setting": "0.001 Pa, volle Sonne, 0.5 K.",
+            "reads": "Der Stoss des Gases.",
+            "why": "Prüft den Grenzfall ohne Zusammenstösse zwischen Molekülen. Dort ist f genau π/2, und die ganze Fläche wird geschoben. Bei 0.001 Pa fehlt daran noch ein halbes Tausendstel."
+          },
+          "speed": {
+            "title": "Endtempo ohne Reibung: 18.8 U/min",
+            "setting": "1.99 Pa, volle Sonne, 0.5 K, Reibung 0.",
+            "reads": "Das Tempo am Ende.",
+            "why": "Prüft den Widerstand der Luft an einer zweiten Arbeit: Das Modell nimmt ihn aus der Tabelle der Tempi von 2026, der erwartete Wert aus der Tabelle der Kräfte von 2025.",
+            "step": "Bei κ = 0.5 schiebt das Gas mit 58.6 nN, das Licht mit 0.59 nN dagegen. Der Widerstand h = 5.3814 gleicht das bei 3.9 cm/s aus, und auf einem Arm von 2 cm sind das 18.8 Umdrehungen in der Minute."
+          },
+          "dense": {
+            "title": "Anlaufen in dichtem Gas: 23.4 s",
+            "setting": "300 Pa, Flügel von 15 mm.",
+            "reads": "Die Zeit bis zu zwei Dritteln des Endtempos.",
+            "why": "Prüft den Grenzfall dichter Luft: Dort bremst sie eine Scheibe mit 16 μ L U, nach Stokes. Das Modell setzt die Tabelle fort, die an ihrem Rand noch 1.2 % darunter liegt."
+          },
+          "best": {
+            "title": "Wo das Gas am stärksten schiebt: ℓ/2L ≈ 0.1",
+            "setting": "3.26 Pa, Flügel von 15 mm.",
+            "reads": "Der Weg zwischen zwei Stössen, geteilt durch den Durchmesser des Flügels.",
+            "why": "Prüft das Modell an gemessenen Platten in Argon und Helium. Es kommt auf 0.14. Der Gipfel ist flach: Bei 0.1 schiebt das Gas noch 98 % so stark. Darum sind 40 % Abweichung erlaubt."
+          }
+        }
+      },
+      "symbols": {
+        "lightmill_FG": "Stoss des Gases auf einen Flügel, von der schwarzen Seite weg",
+        "lightmill_FL": "Stoss des Lichts auf einen Flügel, zur schwarzen Seite hin",
+        "lightmill_p": "Druck in der Kugel",
+        "lightmill_L": "Radius eines Flügels, 0.0075",
+        "lightmill_dT": "so viel wärmer ist die schwarze Seite",
+        "lightmill_T": "Temperatur des Gases, 293.15",
+        "lightmill_a": "Arm von der Achse bis zur Mitte eines Flügels, 0.02",
+        "lightmill_mu": "Zähigkeit der Luft, 0.0000182",
+        "lightmill_I": "Licht auf jede Seite, höchstens 1000",
+        "lightmill_c": "Lichtgeschwindigkeit, 299 792 458",
+        "lightmill_f": "Zahl aus der Tabelle, je nach κ",
+        "lightmill_n": "Tempo des Rads",
+        "lightmill_h": "Widerstand der Luft, aus den Tabellen",
+        "lightmill_v": "Mass für das Tempo der Moleküle, 410",
+        "lightmill_tau": "Zeit, bis noch gut ein Drittel fehlt",
+        "lightmill_sigma": "Masse eines Flügels je Fläche, 0.28",
+        "lightmill_l": "Weg eines Moleküls zwischen zwei Stössen"
+      }
+    }
+  }
+}

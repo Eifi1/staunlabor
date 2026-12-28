@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "missingsquare": {
+      "at": {
+        "task": "Sur la table, il y a quatre pièces de carton quadrillé : deux triangles et deux pièces en L. Ensemble, elles ressemblent à un grand triangle de 13 carreaux de large et 5 de haut.",
+        "page": "Disposez les mêmes pièces autrement : le même triangle réapparaît, mais un carreau est maintenant vide. Déplacez les pièces et cherchez la différence."
+      },
+      "view_pieces": "Deux triangles et les carreaux sur un fond quadrillé, ensemble un grand triangle ; après le déplacement, un carreau est vide et entouré d’un trait épais",
+      "view_edge": "Le bord oblique des deux dispositions face à une ligne droite en pointillé, très étiré : un coude au-dessus, un coude au-dessous, un demi-carreau chaque fois",
+      "play": {
+        "title": "Déplacer les pièces",
+        "hint": "Déplacez les pièces et comptez les carreaux. Essayez ensuite une figure plus petite et une plus grande.",
+        "size": "Largeur × hauteur en carreaux",
+        "moved": "Déplacement",
+        "width": "Largeur sur le papier",
+        "width_hint": "Telle serait la largeur de toute la figure sur le papier. Elle décide seulement de la taille d’un carreau en millimètres.",
+        "caption": "Les nombres au bord comptent les carreaux. Jusqu’à 13 × 5, les carreaux forment deux pièces ; dans les figures plus grandes, chacun se déplace seul.",
+        "answer": "Le carreau est caché dans le bord oblique. Il n’est droit dans aucune des deux dispositions : dans la première, il se creuse un peu, dans l’autre, il se bombe un peu.",
+        "edge_caption": "Le bord oblique des deux dispositions, comparé à une ligne droite (en pointillé). Les hauteurs sont très étirées. Chacune des deux surfaces vaut un demi-carreau ; ensemble, elles sont le carreau vide.",
+        "status": {
+          "full": "Deux triangles et {{squares}} carreaux ressemblent ensemble à un grand triangle. Que se passe-t-il si on les déplace ?",
+          "moving": "Les mêmes pièces passent dans l’autre disposition.",
+          "gap": "Les mêmes pièces, mais un carreau est vide : il y a {{places}} places pour {{squares}} carreaux."
+        },
+        "tiles": {
+          "pieces": "Toutes les pièces, en carreaux",
+          "triangle": "Vrai triangle, en carreaux",
+          "outline": "La figure telle quelle, en carreaux",
+          "strip": "Largeur de la bande"
+        }
+      },
+      "scene": {
+        "above": "l’autre : 1/{{wide}} de carreau trop haut",
+        "below": "la première : 1/{{wide}} de carreau trop bas",
+        "stretched": "hauteurs étirées {{times}} fois"
+      },
+      "model": {
+        "intro": "Les deux triangles semblent avoir la même pente. Cela se calcule, avec l’exemple connu de 13 sur 5 carreaux.",
+        "slopes": "La pente est la hauteur divisée par la largeur. Un triangle a 3/8 = 0,375, l’autre 2/5 = 0,4. C’est presque pareil, mais pas tout à fait. Nous les appelons ici le plat et le raide.",
+        "kink": "Là où les deux se touchent, le bord oblique a donc un coude de 1,245 degré. Avec le triangle plat dans l’angle aigu, le bord passe sous la ligne droite. Avec le raide à cet endroit, il passe au-dessus.",
+        "area": "Voici la surface de toutes les pièces : 12 et 5 carreaux pour les triangles, 15 pour le rectangle, soit 32. Un vrai triangle de 13 sur 5 en aurait 32,5. La première figure est donc déjà trop petite d’un demi-carreau.",
+        "rectangles": "Sous le triangle du haut, il reste toujours un rectangle. D’abord il mesure 5 sur 3 carreaux, soit 15. Après le déplacement, il mesure 8 sur 2, soit 16. Mais il n’y en a que 15 pour le remplir.",
+        "answer": "Rien n’a donc disparu. Les pièces ont gardé leur taille, mais la seconde figure est plus grande que la première d’un carreau : son bord oblique passe un peu plus à l’extérieur."
+      },
+      "computed": {
+        "off": "Voici l’écart entre le coude et la ligne droite d’un angle à l’autre, mesuré à la verticale. Pour 13 sur 5, c’est un treizième de carreau, au-dessous dans la première disposition, au-dessus dans l’autre.",
+        "strip": "Entre la ligne droite et chacun des deux bords se trouve un triangle très plat, aussi long que la figure est large. Chacun a une surface d’un demi-carreau, la bande entière en a donc un. Cela vaut pour les six figures.",
+        "width": "Voici la largeur de la bande, mesurée en travers : la surface d’un carreau, répartie le long du grand côté de la bande. Ce côté est le bord oblique du plus grand triangle. Avec des carreaux de 20 mm, 13 sur 5 ne donne que 2,3 mm.",
+        "left_out": "Ne sont pas comptés : l’épaisseur des traits, la précision de la découpe et le moment où l’œil remarque le coude. Dans les figures à partir de 21 sur 8, les carreaux sont séparés, car nous n’avons pas de source pour une découpe en deux pièces."
+      },
+      "sweet": {
+        "trick": "Les deux figures ressemblent au même triangle, mais aucune n’en est un. Entre leurs bords obliques se trouve une bande longue et mince, qui a exactement la surface du carreau vide. Un trou se voit tout de suite ; une bande large de 2,3 mm échappe facilement.",
+        "fibonacci": "Les côtés des pièces mesurent 2, 3, 5, 8 et 13 carreaux. Ce sont des nombres de Fibonacci : chacun est la somme des deux précédents. Avec les suivants de la suite, les deux rectangles diffèrent de nouveau d’exactement un carreau.",
+        "larger": "Les grandes figures le cachent mieux. Pour 5 sur 2, le coude est de 8,13 degrés. Pour 55 sur 21, il n’est plus que de 0,07 degré, et sur un papier de 26 cm de large, la bande mesure alors 0,13 mm. Le carreau lui-même y mesure 4,7 mm.",
+        "history": "Selon Martin Gardner, ce casse-tête a été inventé en 1953 par le magicien amateur new-yorkais Paul Curry. Un autre du même genre, avec un échiquier découpé, a été publié par le mathématicien Oskar Schlömilch dès 1868.",
+        "golden": "Plus la figure est grande, plus les deux pentes s’approchent de 0,382. Ce nombre est lié au nombre d’or. Avec ses longueurs, les pentes seraient égales et aucun carreau ne resterait vide. Pour en savoir plus :"
+      },
+      "symbols": {
+        "m1": "pente du triangle plat",
+        "m2": "pente du triangle raide",
+        "b1": "largeur du triangle plat, en carreaux",
+        "h1": "hauteur du triangle plat, en carreaux",
+        "b2": "largeur du triangle raide, en carreaux",
+        "h2": "hauteur du triangle raide, en carreaux",
+        "A": "surface de toutes les pièces, en carreaux",
+        "d": "écart entre le coude et la ligne droite, en carreaux",
+        "B": "largeur de toute la figure, en carreaux",
+        "H": "hauteur de toute la figure, en carreaux",
+        "S": "surface de la bande, en carreaux",
+        "w": "largeur de la bande",
+        "k": "côté d’un carreau",
+        "b": "largeur du plus grand triangle, en carreaux",
+        "h": "hauteur du plus grand triangle, en carreaux"
+      }
+    },
+    "checks": {
+      "cases": {
+        "missingsquare": {
+          "pieces": {
+            "title": "Toutes les pièces font 32 carreaux",
+            "setting": "13 × 5, 26 cm de large, sans déplacement.",
+            "reads": "La surface de toutes les pièces, en carreaux.",
+            "why": "Vérifie que la première figure n’est déjà pas un vrai triangle. Celui-ci aurait 32,5 carreaux."
+          },
+          "hole": {
+            "title": "Avec le trou, cela fait 33",
+            "setting": "13 × 5, 26 cm de large, pièces déplacées.",
+            "reads": "La surface de la figure, carreau vide compris.",
+            "why": "Vérifie que la seconde figure est plus grande que la première d’exactement un carreau."
+          },
+          "angle": {
+            "title": "Le coude : 1,245 degré",
+            "setting": "13 × 5, 26 cm de large, sans déplacement.",
+            "reads": "L’angle entre les pentes des deux triangles.",
+            "why": "Vérifie de combien le bord oblique est plié. La source le calcule pour l’échiquier, qui a les deux mêmes pentes."
+          },
+          "strip": {
+            "title": "La bande vaut un carreau",
+            "setting": "13 × 5, 26 cm de large, pièces déplacées.",
+            "reads": "La surface entre les bords obliques des deux dispositions, en carreaux.",
+            "why": "Vérifie la réponse à la question de la page. Elle est calculée à partir des quatre angles de la bande."
+          },
+          "width": {
+            "title": "La bande a 2,34 mm de large",
+            "setting": "13 × 5, 26 cm de large, pièces déplacées.",
+            "reads": "La largeur de la bande, mesurée en travers.",
+            "why": "Vérifie à quel point le carreau est étalé. Les sources donnent la surface et les côtés de la bande, pas sa largeur.",
+            "step": "Un carreau mesure 260/13 = 20 mm. Le grand côté de la bande mesure √73 = 8,544 carreaux. Une surface de 1 divisée par 8,544, fois 20 mm, donne 2,341 mm."
+          },
+          "larger": {
+            "title": "34 × 13 a aussi un carreau de trop",
+            "setting": "34 × 13, 26 cm de large, pièces déplacées.",
+            "reads": "La surface de la figure, carreau vide compris.",
+            "why": "Vérifie la règle des nombres de Fibonacci sur une figure plus grande. La source dit que les deux rectangles diffèrent toujours de 1.",
+            "step": "Les triangles ont 21 · 8/2 = 84 et 13 · 5/2 = 32,5 carreaux, le plus grand rectangle 21 · 5 = 105. Cela fait 221,5 en tout. Le plus petit rectangle a 13 · 8 = 104, un de moins."
+          }
+        }
+      },
+      "symbols": {
+        "missingsquare_A": "surface de toutes les pièces, en carreaux",
+        "missingsquare_Agap": "surface de la figure avec son trou, en carreaux",
+        "missingsquare_b1": "largeur du triangle plat",
+        "missingsquare_h1": "hauteur du triangle plat",
+        "missingsquare_b2": "largeur du triangle raide",
+        "missingsquare_h2": "hauteur du triangle raide",
+        "missingsquare_delta": "angle du coude",
+        "missingsquare_S": "surface de la bande, en carreaux",
+        "missingsquare_w": "largeur de la bande",
+        "missingsquare_k": "côté d’un carreau",
+        "missingsquare_b": "largeur du plus grand triangle",
+        "missingsquare_h": "hauteur du plus grand triangle"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "tumbledryer": {
+      "at": {
+        "wash": "Cinque chili di bucato escono fradici dal risciacquo, con quasi sette litri d’acqua. Prima la macchina centrifuga: l’acqua vola via in gocce. Quello che resta tra le fibre deve poi evaporare, nell’asciugatrice o sullo stendino.",
+        "set": "La caraffa di sinistra raccoglie l’acqua centrifugata, quella di destra rappresenta il vapore. Sotto crescono due barre: l’elettricità per l’una e per l’altro. Scelga come si asciuga il bucato e regoli la velocità della centrifuga."
+      },
+      "view_scene": "Un carico di bucato perde la sua acqua, prima con la centrifuga, poi asciugando; due barre mostrano l’elettricità necessaria",
+      "view_chart": "Elettricità per litro d’acqua: centrifuga, asciugatrice a pompa di calore, a espulsione, a condensazione",
+      "scene": {
+        "wet": "Fradicio",
+        "spin": "Centrifuga",
+        "dry": "Asciugatura",
+        "done": "Asciutto",
+        "left": "Nel bucato: {{water}}",
+        "liquid": "liquida",
+        "vapour": "come vapore",
+        "heat": "tratteggio: calore per evaporare, {{energy}}"
+      },
+      "ways": {
+        "spin": "Centrifuga",
+        "condenser": "Asciugatrice a condensazione",
+        "vented": "Asciugatrice a espulsione",
+        "heatpump": "Asciugatrice a pompa di calore",
+        "line": "Stendino"
+      },
+      "dryers": {
+        "condenser": "Condensa",
+        "vented": "Espulsione",
+        "heatpump": "Pompa di calore",
+        "line": "Stendino"
+      },
+      "play": {
+        "title": "Prima centrifugare, poi asciugare",
+        "hint": "Lasci asciugare il bucato e confronti le due caraffe con le due barre. Poi cambi asciugatrice.",
+        "caption": "Le caraffe mostrano dove va l’acqua. Quella tratteggiata rappresenta il vapore, come se fosse di nuovo acqua. Le barre mostrano l’elettricità, entrambe sulla stessa scala. Il tempo è accorciato, e qui l’acqua se ne va a ritmo costante.",
+        "rpm": "Velocità della centrifuga",
+        "rpm_unit": "giri/min",
+        "rpm_hint": "A 1000 giri/min l’acqua che resta pesa il 60 % del bucato asciutto, a 1400 il 50 % e a 1600 ancora il 45 %. I dati sono della Wikipedia in tedesco. Tra l’uno e l’altro la pagina traccia linee rette.",
+        "load": "Bucato asciutto",
+        "dryer": "Si asciuga con",
+        "spin_litre": "Elettricità per litro, centrifuga",
+        "dry_litre": "Elettricità per litro, asciugatura",
+        "less": "Acqua residua in meno che a 1000 giri/min",
+        "saved": "Elettricità risparmiata rispetto a 1000 giri/min",
+        "status": {
+          "wet": "Fradicio: {{load}} kg di bucato contengono {{wet}} d’acqua.",
+          "spin": "Centrifuga: acqua uscita {{spun}}, elettricità {{spin}}.",
+          "dry": "Asciugatura: acqua evaporata {{dried}}, elettricità {{dry}}.",
+          "dry_line": "Sullo stendino: acqua evaporata {{dried}}, senza elettricità. L’aria ha dato {{heat}} di calore.",
+          "done": "Asciutto. Centrifuga: {{spun}} per {{spin}}. Asciugatura: {{dried}} per {{dry}}, {{times}} volte tanto per litro.",
+          "done_line": "Asciutto. Centrifuga: {{spun}} per {{spin}}. Lo stendino: {{dried}} senza elettricità, con {{heat}} di calore dall’aria."
+        }
+      },
+      "model": {
+        "intro": "Nella centrifuga l’acqua resta liquida. Viene solo spinta fuori dal tessuto e vola via. Asciugando diventa vapore, e per questo ogni particella deve strapparsi alle sue vicine. Ciò costa calore, anche se l’acqua non bolle mai.",
+        "vapour": "Questo è il calore che serve all’acqua per evaporare. A 25 °C sono 0,68 kWh per ogni litro.",
+        "fling": "Questa è l’energia di movimento che porta con sé ogni chilogrammo d’acqua che lascia il bordo del cestello. A 1400 giri/min, con un cestello di 50 cm, sono 37 m/s e solo 0,19 Wh, meno di un tremillesimo del calore per farlo evaporare.",
+        "motor": "Una macchina vera ha bisogno di molto di più per centrifugare: il motore mette in moto cestello e bucato e li fa girare per minuti contro l’attrito e l’aria. Uno studio americano del 1981 calcola 50 Wh per poco più di due litri. Sono 22 Wh per litro, e restano pochi.",
+        "dryers": "Un’asciugatrice a espulsione scalda l’aria, la soffia attraverso il bucato e poi all’aperto. Una a condensazione raffredda l’aria umida finché l’acqua torna liquida, e la riscalda di nuovo. Entrambe richiedono circa una volta e mezza il calore di evaporazione, perché una parte del calore va anche persa.",
+        "pump": "Quando il vapore torna acqua, restituisce tutto quel calore. Una pompa di calore lo raccoglie dal suo lato freddo e con esso scalda l’aria dal suo lato caldo. Perciò le basta meno elettricità del calore che l’evaporazione richiede: il 48 %. L’apparecchio migliore ci metteva 134 minuti invece di 76. Nell’UE, dal 1° luglio 2025, possono essere immesse sul mercato soltanto nuove asciugatrici a pompa di calore."
+      },
+      "computed": {
+        "water": "Nello studio del 1981 il bucato fradicio contiene 1,36 volte il suo peso asciutto in acqua. Era metà cotone e metà poliestere. Il cotone puro ne trattiene di più; se dopo la centrifuga ne restasse altrettanta, la parte tolta sarebbe maggiore. In questa pagina un chilogrammo d’acqua vale un litro.",
+        "left": "Questa è l’acqua che resta dopo la centrifuga. A 1400 giri/min pesa la metà del bucato asciutto.",
+        "spin": "Per la centrifuga vale lo stesso valore a ogni velocità: 22 Wh per litro. Viene da una macchina a 525 giri/min, e lo studio stesso ha solo stimato i 50 Wh, un quinto dell’elettricità della macchina. Una macchina veloce di oggi può richiederne di più o di meno. Il confronto cambia poco: anche cinque volte quel valore sarebbe solo un nono di quanto richiede un’asciugatrice a espulsione.",
+        "cycle": "Per le asciugatrici la pagina prende i migliori apparecchi da 7 kg dall’allegato di un regolamento UE del 2023. Il loro consumo è una media tra carico pieno e mezzo carico. Diviso per l’acqua che se ne va, dà l’elettricità per chilogrammo.",
+        "heat": "Il calore di evaporazione segue questa formula, adattata a valori misurati. Più l’acqua è calda, meno ne serve. La pagina calcola con 25 °C.",
+        "left_out": "Non è contata l’elettricità del lavaggio stesso, che scalda soprattutto acqua. Anche i carichi piccoli, gli apparecchi vecchi e le ultime gocce, che le fibre trattengono con più forza, richiedono di più per litro. La pagina non calcola quanto dura il tutto, tanto meno sullo stendino: lì decidono vento, sole e umidità."
+      },
+      "sweet": {
+        "answer": "La centrifuga getta fuori l’acqua, asciugare la trasforma in vapore. Gettarla fuori costa qui 22 Wh per litro, farla evaporare con una resistenza circa 1000 Wh. Dei quasi sette litri in cinque chili di bucato, la centrifuga ne toglie il 63 % e richiede 95 Wh. Per i due litri e mezzo che restano, l’asciugatrice a condensazione richiede 2,62 kWh.",
+        "caption": "Elettricità per un litro d’acqua. La linea tratteggiata è il calore che l’evaporazione richiede. Solo la pompa di calore resta al di sotto, perché recupera questo calore.",
+        "half": "Ecco perché il mezzo litro vale la pena: con 1400 invece di 1000 giri/min resta mezzo litro in meno in cinque chili di bucato. L’asciugatrice a condensazione risparmia così 513 Wh, quella a pompa di calore 152 Wh. La centrifuga in più è già sottratta.",
+        "saved": "Si risparmia l’acqua che l’asciugatrice non deve più far evaporare, moltiplicata per la differenza tra le due vie.",
+        "line": "E lo stendino? Anche lì il resto richiede 1,70 kWh di calore, quanto in ogni asciugatrice. Solo che viene dall’aria e dal sole invece che dalla presa. Per questo il bucato bagnato sembra freddo al vento.",
+        "links": "Che cosa scuote la macchina durante la centrifuga, come il calore sale e come raffredda l’evaporazione:"
+      },
+      "symbols": {
+        "Q": "il calore per evaporare",
+        "m": "l’acqua che resta nel bucato dopo la centrifuga",
+        "h": "il calore che serve a un chilogrammo d’acqua per evaporare",
+        "Ek": "l’energia di movimento dell’acqua",
+        "m_out": "l’acqua che vola via",
+        "v": "la velocità al bordo del cestello",
+        "w": "l’acqua residua come parte del bucato asciutto",
+        "M": "il bucato asciutto",
+        "e": "l’elettricità per un chilogrammo d’acqua",
+        "E": "l’elettricità di un ciclo di asciugatura, in media",
+        "w_cycle": "l’acqua all’inizio come parte del bucato asciutto, 0,6",
+        "M_rated": "il carico pieno, 7 kg",
+        "g1": "il peso del carico pieno nella media, 0,24",
+        "g2": "il peso del mezzo carico nella media, 0,76",
+        "mu": "la massa molare dell’acqua, 18,02",
+        "tau": "la temperatura assoluta in migliaia di kelvin, qui 0,298",
+        "dE": "l’elettricità risparmiata",
+        "dm": "l’acqua che l’asciugatrice non deve più far evaporare",
+        "ed": "l’elettricità dell’asciugatrice per chilogrammo d’acqua",
+        "es": "l’elettricità della centrifuga per chilogrammo d’acqua"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tumbledryer": {
+          "vapour": {
+            "title": "Far evaporare un chilogrammo d’acqua: 678 Wh",
+            "setting": "Acqua a 25 °C.",
+            "reads": "Il calore di evaporazione per chilogrammo.",
+            "why": "Confronta la formula con la tabella accanto: 2441 kJ. La pagina trova 2443 kJ, cioè 679 Wh."
+          },
+          "old": {
+            "title": "Un’asciugatrice del 1981: 970 Wh per chilogrammo",
+            "setting": "Un’asciugatrice a espulsione. Nello studio: 7 libbre di bucato, asciugate una volta dal 77 % d’acqua, una volta dal 40 %.",
+            "reads": "L’elettricità dell’asciugatrice a espulsione per chilogrammo d’acqua.",
+            "why": "Confronta il valore di oggi con una misura di oltre quarant’anni fa. La pagina trova 991, poco più del 2 % in più. Sono due apparecchi diversi, e lo studio asciugava un misto di cotone e poliestere, solo fino a circa il 5 % d’acqua. Oggi si asciuga cotone fino allo 0 %. Il buon accordo è quindi in parte un caso."
+          },
+          "condenser": {
+            "title": "L’asciugatrice a condensazione: 1048 Wh per chilogrammo",
+            "setting": "Il miglior apparecchio da 7 kg secondo il regolamento UE.",
+            "reads": "L’elettricità dell’asciugatrice per chilogrammo d’acqua.",
+            "why": "Verifica come il consumo di un ciclo diventa l’elettricità per chilogrammo d’acqua.",
+            "step": "Carico pieno: il 60 % di 7 kg sono 4,2 kg d’acqua; mezzo carico: 2,1 kg. La media è 0,24 · 4,2 + 0,76 · 2,1 = 2,604 kg. 2730 Wh / 2,604 kg = 1048 Wh per chilogrammo."
+          },
+          "spin": {
+            "title": "Centrifugare: 22 Wh per chilogrammo",
+            "setting": "La macchina dello studio del 1981.",
+            "reads": "L’elettricità della centrifuga per chilogrammo d’acqua.",
+            "why": "Verifica il valore che la pagina usa per la centrifuga. Il testo dello studio divide per tutte le 9,5 libbre d’acqua, anche quelle che restano nel bucato; la sua figura 1 mostra che ne escono solo 4,95.",
+            "step": "4,95 libbre sono 2,245 kg. 50 Wh / 2,245 kg = 22,3 Wh per chilogrammo."
+          },
+          "half": {
+            "title": "Il mezzo litro: 0,5 kg d’acqua in meno",
+            "setting": "5 kg di bucato, 1400 invece di 1000 giri/min.",
+            "reads": "L’acqua risparmiata all’asciugatrice.",
+            "why": "Verifica l’esempio che dà il nome alla pagina.",
+            "step": "A 1000 giri/min resta il 60 % di 5 kg, cioè 3 kg; a 1400 ancora il 50 %, cioè 2,5 kg. La differenza è 0,5 kg."
+          },
+          "heatpump": {
+            "title": "Con la pompa di calore: 0,82 kWh per il resto",
+            "setting": "5 kg di bucato, centrifugato a 1400 giri/min, asciugatrice a pompa di calore.",
+            "reads": "L’elettricità per asciugare.",
+            "why": "Verifica la via dal consumo nel regolamento UE fino alla barra del disegno.",
+            "step": "Un ciclo richiede in media 0,85 kWh per 2,604 kg d’acqua. Nel bucato ne restano 2,5 kg: 2,5 · 0,85 / 2,604 = 0,816 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "tumbledryer_e": "l’elettricità per un chilogrammo d’acqua",
+        "tumbledryer_E": "l’elettricità di un ciclo",
+        "tumbledryer_m": "l’acqua",
+        "tumbledryer_M": "il bucato asciutto; per le asciugatrici il carico pieno, 7 kg",
+        "tumbledryer_w": "l’acqua all’inizio come parte del bucato asciutto, 0,6",
+        "tumbledryer_g1": "il peso del carico pieno nella media, 0,24",
+        "tumbledryer_g2": "il peso del mezzo carico nella media, 0,76",
+        "tumbledryer_h": "il calore che serve a un grammo d’acqua per evaporare",
+        "tumbledryer_mu": "la massa molare dell’acqua, 18,02",
+        "tumbledryer_tau": "la temperatura assoluta in migliaia di kelvin, qui 0,298",
+        "tumbledryer_E12": "l’elettricità per il carico più bagnato e per il più asciutto",
+        "tumbledryer_w12": "l’acqua all’inizio come parte del bucato asciutto, nei due casi",
+        "tumbledryer_dm": "l’acqua risparmiata all’asciugatrice",
+        "tumbledryer_Q": "l’elettricità per asciugare"
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "shortestflight": {
+      "at": {
+        "globe": "Davanti a Lei c’è un globo. Uno spillo è piantato a Zurigo, uno a Tokyo, e tra i due corre un filo. A metà strada lo trattiene il Suo dito. Accanto c’è una carta del mondo su cui si vede lo stesso filo.",
+        "you": "Sposti il dito verso nord o verso sud e cerchi il punto in cui il filo è più corto. Poi guardi la carta: che cosa è diventata lì la via più corta?"
+      },
+      "view_flight": "A sinistra una carta del mondo, a destra un globo; su entrambi lo stesso filo tra due città, un anello che lo trattiene e, tratteggiata, la linea retta della carta",
+      "view_chart": "Un grafico: la lunghezza del filo secondo la latitudine a cui il dito lo trattiene, una curva con un solo punto più basso",
+      "towns": {
+        "zurich": "Zurigo",
+        "tokyo": "Tokyo",
+        "san_francisco": "San Francisco",
+        "new_york": "New York",
+        "sydney": "Sydney",
+        "valparaiso": "Valparaíso",
+        "shanghai": "Shanghai",
+        "a": "A",
+        "b": "B"
+      },
+      "scene": {
+        "map": "Carta",
+        "globe": "Globo"
+      },
+      "play": {
+        "title": "Tendere il filo",
+        "hint": "Il filo colorato è lo stesso sulla carta e sul globo. L’anello è il Suo dito: lo tiri in su o in giù, sulla carta o sul globo.",
+        "start": "Da",
+        "goal": "A",
+        "tighten": "Tendi il filo",
+        "to_line": "Retta della carta",
+        "caption": "Il globo è visto da esattamente sopra la metà della via più corta. Tratteggiata su entrambe le immagini è la linea che sulla carta è retta: la via che tiene sempre la stessa rotta.",
+        "finger": "Latitudine del dito",
+        "finger_hint": "Quanto a nord (più) o a sud (meno) dell’equatore il dito trattiene il filo. Resta sul meridiano a metà tra le due longitudini.",
+        "string": "Il Suo filo",
+        "great": "Via più corta",
+        "line": "Linea retta della carta",
+        "furthest": "Via più corta: latitudine più lontana dall’equatore",
+        "leave": "Via più corta: rotta alla partenza",
+        "arrive": "Via più corta: rotta all’arrivo",
+        "course": "Linea retta della carta: rotta",
+        "status": {
+          "tight": "{{start}}–{{goal}}: il filo è teso e lungo {{km}} km. Sulla sfera non c’è via più corta.",
+          "slack": "{{start}}–{{goal}}: il Suo filo è lungo {{km}} km, {{more}} km più del necessario.",
+          "line": "La linea retta della carta è {{extra}} km più lunga della via più corta.",
+          "line_same": "Qui la linea retta della carta è lunga praticamente quanto la via più corta."
+        }
+      },
+      "chart": {
+        "km": "Lunghezza del filo, km",
+        "lat": "Latitudine del dito, nord",
+        "on_line": "Retta della carta: {{km}} km",
+        "tight": "teso: {{km}} km"
+      },
+      "sweet": {
+        "trick": "L’arco non è un arco. Visto da esattamente sopra, il filo teso è dritto, e curva è la linea che sulla carta era retta. La carta inganna perché allunga il nord e il sud: a 60° di latitudine la carta di Mercatore disegna ogni chilometro due volte più lungo che all’equatore. Perciò una via per l’estremo nord sembra lunga ed è corta.",
+        "caption": "Quanto è lungo il filo da Zurigo a Tokyo, secondo la latitudine a cui il dito lo trattiene. Nel punto più basso è teso.",
+        "why": "Ecco perché gli aerei volano ad arco: sono le vie più corte. Da Zurigo a Tokyo sono 9595 km. La linea retta della carta sarebbe lunga 10 988 km, cioè 1393 km o circa il 15 % in più.",
+        "greenland": "E la Groenlandia? La via più corta per Tokyo non passa di lì, ma sopra la Siberia, fino a 65,8° nord. Sopra la Groenlandia passa invece la via più corta da Zurigo a San Francisco. Eppure ci sono voli per Tokyo sopra la Groenlandia. Durante la guerra fredda l’Unione Sovietica era chiusa ai più, e molte compagnie volavano via Anchorage, in Alaska, e lì facevano rifornimento. Da Zurigo sarebbero 13 296 km. Anche oggi molte compagnie non possono sorvolare la Russia, e perciò una rotta da Londra a Tokyo passa di nuovo sopra la Groenlandia."
+      },
+      "model": {
+        "intro": "Qui la Terra è una sfera di 6371 km di raggio. Un filo teso sulla sua superficie segue un cerchio massimo: un cerchio il cui centro è il centro della Terra. Se si taglia la Terra lungo il filo, il taglio passa per il suo centro.",
+        "great": "Questa è la lunghezza della via più corta. Prima viene l’angolo tra le due città visto dal centro della Terra. Moltiplicato per il raggio della Terra dà la distanza.",
+        "line": "Questa è la lunghezza della linea retta della carta. La carta di Mercatore disegna ogni latitudine a un’altezza y. Dalle due altezze segue la rotta β, che resta la stessa per tutta la via, e da questa la lunghezza. Questa linea si chiama lossodromia.",
+        "numbers": "Esattamente verso est o verso ovest, lungo un parallelo, la frazione diventa zero su zero. Allora la linea è lunga semplicemente R · cos φ · Δλ.",
+        "course": "Sulla via più corta la rotta gira di continuo, tranne all’equatore e lungo un meridiano. Ma questo prodotto resta lo stesso. Più si è vicini al polo, più cos φ è piccolo e più la rotta punta a est o a ovest. Dove punta esattamente a est o a ovest, la via è nel punto più lontano dall’equatore.",
+        "course_numbers": "Da Zurigo a Tokyo si parte con rotta 37°, verso nord-est, e si arriva con 150°, da nord-nord-ovest. La linea retta della carta tiene sempre 97°. La rotta si conta da nord in senso orario: 90° è l’est, 180° il sud.",
+        "when": "Non ogni arco fa risparmiare molto. Da Zurigo a New York sono 302 km. Da Tokyo a Sydney è meno di 1 km, perché la via va quasi esattamente a sud. All’equatore e lungo i meridiani le due linee coincidono. Si risparmia molto lontano dall’equatore e su lunghe vie verso est o ovest: a 60° di latitudine un quarto di giro della Terra è più lungo dell’8,7 % sulla retta della carta.",
+        "real": "I voli reali seguono il filo solo all’incirca. Evitano gli spazi aerei chiusi e sfruttano il vento: tra Tokyo e Los Angeles, per esempio, conviene volare verso est con la corrente a getto, anche se la via è più lunga, e verso ovest piuttosto sul cerchio massimo.",
+        "map": "Perché nessuna carta piana può mostrare giuste tutte le vie è spiegato qui:"
+      },
+      "computed": {
+        "string": "Il Suo dito divide il filo in due pezzi. Ognuno è teso ed è per conto suo un pezzo di cerchio massimo. La pagina calcola i due angoli e li somma.",
+        "length": "Tanto è lungo il filo, dalla partenza al dito e dal dito alla meta.",
+        "best": "Qui il filo è teso: a questa latitudine il cerchio massimo taglia il meridiano del dito. Tra Zurigo e Tokyo sono 65,7°. Il pulsante «Tendi il filo» porta lì il dito.",
+        "way": "Così la pagina trova ogni punto di un pezzo di filo. Le frecce vanno dal centro della Terra ai due capi e vengono mescolate in modo che la nuova freccia finisca di nuovo sulla superficie.",
+        "left_out": "Le città sono i loro aeroporti; solo Valparaíso e Shanghai si trovano dove le mette l’esempio della fonte. Manca lo schiacciamento della Terra: secondo la fonte le distanze sulla sfera si scostano di meno dell’1 %. Mancano anche il vento, le aerovie, gli spazi aerei chiusi e la quota di volo. Le coste vengono dai dati di pubblico dominio di Natural Earth e sono grossolane."
+      },
+      "symbols": {
+        "d": "lunghezza della via più corta",
+        "c": "angolo tra le due città visto dal centro della Terra",
+        "phi12": "latitudini di partenza e meta",
+        "dlam": "differenza delle due longitudini",
+        "R": "raggio della Terra, 6371 km",
+        "phi": "latitudine",
+        "l": "lunghezza della linea retta della carta",
+        "alpha1": "rotta alla partenza, da nord in senso orario",
+        "L": "lunghezza del filo",
+        "c12": "angoli dei due pezzi di filo visti dal centro della Terra",
+        "y": "altezza di una latitudine sulla carta di Mercatore, in raggi della Terra disegnata",
+        "beta": "rotta della linea retta, rispetto al nord",
+        "alpha": "rotta in quel punto, da nord in senso orario",
+        "phi1": "latitudine della partenza",
+        "phimax": "latitudine a cui l’intero cerchio è più lontano dall’equatore",
+        "phim": "latitudine a cui il dito tocca il filo teso",
+        "p": "freccia dal centro della Terra a un punto del filo, lunga un raggio terrestre",
+        "s": "quota del pezzo già percorsa, da 0 a 1",
+        "ab": "frecce dal centro della Terra ai due capi del pezzo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "shortestflight_d": "lunghezza della via più corta",
+        "shortestflight_c": "angolo tra le due città visto dal centro della Terra",
+        "shortestflight_phi12": "latitudini di partenza e meta",
+        "shortestflight_dlam": "differenza delle due longitudini",
+        "shortestflight_R": "raggio della Terra, 6371 km",
+        "shortestflight_phi": "latitudine",
+        "shortestflight_l": "lunghezza della linea retta della carta",
+        "shortestflight_alpha1": "rotta alla partenza, da nord in senso orario",
+        "shortestflight_L": "lunghezza del filo",
+        "shortestflight_c12": "angoli dei due pezzi di filo visti dal centro della Terra",
+        "shortestflight_z": "parte della rotta verso est",
+        "shortestflight_n": "parte della rotta verso nord",
+        "shortestflight_alpha0": "rotta con cui il cerchio taglia l’equatore",
+        "shortestflight_sigma": "percorso sul cerchio dall’equatore, come angolo",
+        "shortestflight_phif": "latitudine del dito, 60°"
+      },
+      "cases": {
+        "shortestflight": {
+          "distance": {
+            "title": "Quasi mezzo giro della Terra",
+            "setting": "Da Valparaíso a Shanghai.",
+            "reads": "168,56° · π / 180° · 6371 km = 18 743 km.",
+            "why": "Verifica la via più corta con l’esempio svolto della fonte."
+          },
+          "course": {
+            "title": "La rotta alla partenza",
+            "setting": "Da Valparaíso a Shanghai.",
+            "reads": "360° − 94,41° = 265,59°, quasi esattamente a ovest.",
+            "why": "Verifica in quale direzione parte il filo teso. La fonte conta in negativo verso ovest, la pagina in senso orario da nord."
+          },
+          "sixty_great": {
+            "title": "Un quarto di giro a 60° nord, teso",
+            "setting": "Da A, a 60° nord e 0° di longitudine, a B, a 60° nord e 90° est.",
+            "reads": "2485 miglia nautiche · 1,852 km = 4602 km. La pagina ha 4605 km.",
+            "why": "Verifica la via più corta tra due luoghi alla stessa latitudine. La Terra della fonte è un po’ più piccola, perciò è ammesso lo 0,1 %."
+          },
+          "sixty_line": {
+            "title": "Lo stesso quarto, dritto sulla carta",
+            "setting": "Da A, a 60° nord e 0° di longitudine, a B, a 60° nord e 90° est.",
+            "reads": "2700 miglia nautiche · 1,852 km = 5000 km. La pagina ha 5004 km.",
+            "why": "Verifica la linea retta della carta, qui il parallelo stesso. È dell’8,7 % più lunga della via più corta. La fonte scrive 8,5 %, ma le sue due lunghezze danno 8,7 %."
+          },
+          "furthest": {
+            "title": "Il punto di svolta a sud",
+            "setting": "Da Valparaíso a Shanghai.",
+            "reads": "sin φ = −cos 56,74° = −0,5484, quindi φ = −33,26°.",
+            "why": "Verifica la latitudine più lontana dall’equatore. Da Valparaíso la via va dapprima ancora un po’ verso sud.",
+            "step": "La fonte conta il percorso sul cerchio dall’equatore: comincia a σ = −96,76° e finisce a 71,8°. In mezzo c’è −90°, il punto più a sud. Lì si applica la formula della fonte."
+          },
+          "string": {
+            "title": "Il filo con una piega",
+            "setting": "Da Zurigo a Tokyo, il dito a 60° nord.",
+            "reads": "4348 km + 5315 km = 9663 km.",
+            "why": "Verifica con una seconda formula la lunghezza del filo quando il dito lo trattiene.",
+            "step": "La fonte dà l’angolo tra due luoghi. Qui lo si calcola due volte, da Zurigo al dito e dal dito a Tokyo, ogni volta su metà della differenza di longitudine, 65,92°. La pagina stessa usa un’altra formula."
+          }
+        }
+      }
+    }
+  }
+}

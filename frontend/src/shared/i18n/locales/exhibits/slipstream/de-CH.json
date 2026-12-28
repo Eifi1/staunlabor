@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "slipstream": {
+      "at": {
+        "line": "Bei einem Mannschaftszeitfahren fahren die Rennvelos in einer Reihe, das Vorderrad nur rund 15 cm hinter dem Hinterrad des Vordermanns. Wer vorne fährt, muss die Luft zur Seite schieben. Die anderen fahren in Luft, die schon ein Stück weit mitzieht.",
+        "watch": "Nach einer Weile schert der Vorderste aus, lässt sich zurückfallen und hängt sich hinten an. So kommt jeder einmal nach vorn und kann sich danach erholen."
+      },
+      "view_line": "Velofahrer in einer Reihe von der Seite, über jedem Platz ein Balken für seinen Luftwiderstand",
+      "view_gap": "Der Luftwiderstand am ersten, zweiten und letzten Platz über dem Abstand",
+      "view_group": "Die Geschwindigkeit einer Gruppe, die sich vorne ablöst, über der Zahl der Fahrer",
+      "scene": {
+        "drag": "Luftwiderstand; gestrichelt: wer allein fährt, 100 %"
+      },
+      "chart": {
+        "place": "Platz {{n}}",
+        "gap_axes": "Luftwiderstand über dem Abstand der Räder",
+        "group_axes": "Geschwindigkeit (km/h) über der Zahl der Fahrer",
+        "caption": "100 % hat, wer allein fährt. Die Punkte stammen aus einer Strömungsrechnung, die Linien dazwischen sind von dieser Seite. Der senkrechte Strich ist der eingestellte Abstand; die Achse unten ist gestaucht, von 5 cm bis 5 m."
+      },
+      "play": {
+        "title": "Hintereinander fahren",
+        "hint": "Vergleichen Sie die Balken: Wer hat es am leichtesten? Vergrössern Sie dann den Abstand, oder nehmen Sie mehr Fahrer dazu.",
+        "caption": "Die Reihe fährt nach links. Abstände und Velos haben denselben Massstab. Die Balken gehören zu den Plätzen, nicht zu den Fahrern: Der farblich abgesetzte Fahrer kommt an jedem Platz einmal vorbei. Der getönte Bereich deutet den Windschatten nur an. Die Ablösung geht hier viel schneller als im Rennen, der Boden zieht zehnmal zu langsam vorbei.",
+        "starts": {
+          "pair": "Zu zweit",
+          "four": "Zu viert",
+          "nine": "Zu neunt",
+          "wide": "5 m Abstand"
+        },
+        "riders": "Fahrer",
+        "riders_hint": "So viele fahren in einer Reihe",
+        "gap_m": "Abstand der Räder",
+        "gap_m_hint": "Vom Hinterrad zum nächsten Vorderrad. 15 cm kommen in Rennen vor; noch näher nennen die Forscher gefährlich",
+        "speed_km_h": "Geschwindigkeit",
+        "speed_km_h_hint": "Die Anteile am Luftwiderstand bleiben hier gleich; der Anteil der Reifen ändert sich",
+        "alone_w": "Leistung, allein",
+        "first_w": "Leistung an Platz 1",
+        "second_w": "Leistung an Platz 2",
+        "last_w": "Leistung am letzten Platz",
+        "easiest": "Platz mit dem kleinsten Widerstand",
+        "air_pct": "Platz 2: als käme die Luft nur mit",
+        "turns": "Wenn sich alle vorne ablösen",
+        "mean_pct": "Mittlerer Luftwiderstand",
+        "mean_w": "Mittlere Leistung",
+        "group_km_h": "Tempo mit der Leistung von «allein»",
+        "status": {
+          "pair": "Platz 2 spart {{second}} % der Leistung, die man allein bräuchte.",
+          "line": "Platz 2 spart {{second}} % der Leistung, die man allein bräuchte, Platz {{place}} spart {{last}} %.",
+          "turns": "Lösen sich alle vorne gleich lange ab, fahren sie mit der Leistung, die allein für {{alone}} km/h reicht, {{group}} km/h."
+        }
+      },
+      "sweet": {
+        "answer": "Vom Luftwiderstand gut ein Drittel, von der Leistung etwas weniger. Mit 15 cm Abstand hat der Zweite von vieren in der Rechnung noch 62 % des Luftwiderstands, den er allein hätte. Bei 40 km/h braucht er 170 W statt 247 W, also 31 % weniger. Der Vierte kommt mit 139 W aus, 44 % weniger. Die Reifen rollen im Windschatten nicht leichter; darum spart man bei der Leistung weniger als beim Luftwiderstand.",
+        "behind": "Hinter einem Velo zieht die Luft ein Stück weit mit. Der Zweite hat so viel Luftwiderstand, als käme ihm die Luft nur mit 79 % der Fahrgeschwindigkeit entgegen. Dieser Schatten reicht weit: Auch mit 5 m Abstand bleiben dem Zweiten nur 71 %. Und sogar der Vorderste hat etwas davon, 2.4 %: Hinter seinem Rücken saugt sonst ein Unterdruck, und der Nächste füllt ihn zum Teil auf.",
+        "turns": "Vorne fahren ist also der teuerste Platz, und darum löst man sich ab. Wer gleich lange an jedem Platz fährt, hat zu viert im Mittel 64 % des Luftwiderstands. Mit den 247 W, die allein 40 km/h ergeben, fahren die vier im Modell 45.9 km/h.",
+        "caption": "So schnell fährt eine Gruppe, wenn jeder im Mittel so viel leistet wie einer allein bei 40 km/h. Abstand 15 cm.",
+        "speed": "Zu neunt halbiert sich der Luftwiderstand fast, auf 51 %. Doppelt so schnell wird die Gruppe damit nicht: Sie fährt 49.2 km/h, 23 % schneller. Denn die Leistung gegen die Luft wächst mit der dritten Potenz der Geschwindigkeit."
+      },
+      "model": {
+        "intro": "Die Luft drückt vorne auf den Fahrer und saugt hinten an ihm. Im Windschatten ist beides schwächer: Die Luft kommt langsamer an, und hinter ihm fehlt weniger Druck. Wie viel übrig bleibt, sagt der Anteil s; allein ist er 1.",
+        "drag": "Der Luftwiderstand wächst mit dem Quadrat der Geschwindigkeit. Der Windschatten verkleinert ihn um einen festen Anteil; dass dieser bei jeder Geschwindigkeit gleich ist, nimmt die Seite an.",
+        "front": "Das kleinste s hat nicht immer der Letzte. Bis zu fünf Fahrern ist es bei den gerechneten Abständen so, denn der Schatten wird bis etwa zum fünften breiter und höher. In längeren Reihen hat es meist der Vorletzte oder der davor am leichtesten: Dem Letzten fehlt jemand, der hinter ihm den Unterdruck füllt.",
+        "power": "Leistung ist Kraft mal Geschwindigkeit. Zum Luftwiderstand kommt der Rollwiderstand der Reifen. Er hängt am Gewicht und bleibt im Windschatten gleich.",
+        "power_numbers": "Allein bei 40 km/h gehen im Modell 44 W von 247 W in die Reifen, 18 %. Bei 20 km/h sind es 46 %. Darum lohnt sich der Windschatten vor allem, wenn es schnell geht: Der Zweite von vieren spart bei 20 km/h 21 % der Leistung, bei 60 km/h 35 %.",
+        "measured": "Stimmt das mit wirklichen Fahrern überein? Beim Zweiten ungefähr, weiter hinten weniger. Auf der Strasse brauchten Fahrer bei 40 km/h hinter einem anderen 27 % weniger Sauerstoff (± 7 %); im Modell sind es 29 % weniger Leistung, was nicht ganz dasselbe ist. Hinter zwei oder vier anderen sparten sie aber auch nicht mehr, im Modell schon. Am Ende einer Gruppe von acht waren es dagegen 39 % (± 6 %), im Modell am Ende einer Reihe von acht 48 %. Auf der Rennbahn gab der Zweite bei 60 km/h 70.8 % der Leistung des Vordersten, im Modell sind es 67 %; der Vierte 64.0 %, im Modell 52 %. Die Seite zeigt also eher, was bei ruhiger Fahrt in genauer Linie möglich ist.",
+        "peloton": "Noch mehr spart ein dichtes Feld, in dem viele nebeneinander und versetzt fahren: Dieselbe Forschungsgruppe errechnete für 121 Fahrer im Mittel 21 bis 22 % des Luftwiderstands eines einzelnen.",
+        "to_vformation": "Gänse fliegen nicht hintereinander, sondern schräg versetzt, und sparen auf andere Weise:",
+        "to_pedal": "Wie lange die Beine welche Leistung geben:"
+      },
+      "computed": {
+        "table": "Den Luftwiderstand rechnet diese Seite nicht selbst. Blocken, Toparlar, van Druenen und Andrianne haben 2018 die Strömung um zwei bis neun Fahrer berechnet, für fünf Abstände von 5 cm bis 5 m und bei 54 km/h. Dazwischen legt die Seite gerade Linien, über dem Logarithmus des Abstands. Im Windkanal hatte das Modell eines einzelnen Fahrers, umgerechnet auf volle Grösse, 33.43 N Widerstand, gerechnet waren es 33.60 N. Bei vieren wich die Rechnung stärker ab: Der Zweite hatte im Windkanal, am Diagramm abgelesen, rund 19 N statt der berechneten 21 N.",
+        "group": "Wer gleich lange an jedem Platz fährt, hat im Mittel den Mittelwert aller Anteile. Gesucht ist die Geschwindigkeit, bei der diese mittlere Leistung so gross ist wie die eines einzelnen Fahrers bei der eingestellten Geschwindigkeit.",
+        "solved": "Die Seite findet sie durch Halbieren: Sie probiert die Mitte zwischen zu langsam und zu schnell, sechzigmal nacheinander.",
+        "left_out": "Weggelassen: Seitenwind (dann fährt man versetzt); Steigungen; was die Kette verliert; unterschiedlich grosse Fahrer; das Zurückfallen neben der Reihe; und dass man den Abstand nie genau hält. Auch in der Rechnung der Forscher bewegten sich die Beine nicht. Angenommen sind 8 kg für das Velo und der Rollwiderstand; der Fahrer wiegt wie das vermessene Vorbild 72 kg."
+      },
+      "symbols": {
+        "v": "Geschwindigkeit der Fahrer",
+        "n": "Zahl der Fahrer",
+        "mean": "mittlerer Anteil über alle Plätze",
+        "P0": "Leistung, wenn man allein fährt",
+        "R": "Rollwiderstand der Reifen",
+        "F": "Luftwiderstand",
+        "s": "Anteil des Luftwiderstands, der im Windschatten bleibt",
+        "k": "Luftwiderstand eines einzelnen Fahrers durch das Quadrat der Geschwindigkeit",
+        "rho": "Dichte der Luft, 1.225 bei 15 °C",
+        "cwA": "Widerstandsfläche von Fahrer und Velo, 0.2426",
+        "P": "Leistung an den Rädern",
+        "Cr": "Rollwiderstandsbeiwert, 0.005",
+        "m": "Masse von Fahrer und Velo, 80",
+        "g": "Fallbeschleunigung",
+        "sn": "Anteil am letzten Platz"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "slipstream_v": "Geschwindigkeit der Fahrer",
+        "slipstream_n": "Zahl der Fahrer",
+        "slipstream_mean": "mittlerer Anteil über alle Plätze",
+        "slipstream_P0": "Leistung, wenn man allein fährt",
+        "slipstream_R": "Rollwiderstand der Reifen",
+        "slipstream_si": "Anteil des Luftwiderstands an Platz i",
+        "slipstream_e": "Ersparnis an Leistung am zweiten Platz",
+        "slipstream_q": "Leistung des Zweiten im Verhältnis zum Ersten",
+        "slipstream_t": "mittlere Leistung in der Gruppe im Verhältnis zu allein",
+        "slipstream_P1": "Leistung an Platz 1",
+        "slipstream_P2": "Leistung an Platz 2",
+        "slipstream_Pi": "Leistung an Platz i",
+        "slipstream_a": "mittlerer Luftwiderstand durch das Quadrat der Geschwindigkeit"
+      },
+      "cases": {
+        "slipstream": {
+          "nine": {
+            "title": "Neun in einer Reihe: im Mittel 51 %",
+            "setting": "9 Fahrer, 15 cm Abstand.",
+            "reads": "Blocken und andere: Der mittlere Luftwiderstand der Reihe sinkt mit neun Fahrern auf etwa 51 %.",
+            "why": "Prüft, ob die Seite die Werte der einzelnen Fahrer richtig übernommen und gemittelt hat."
+          },
+          "wide": {
+            "title": "5 m Abstand: noch 71 %",
+            "setting": "5 Fahrer, 5 m Abstand.",
+            "reads": "Blocken und andere: Bei 5 m Abstand liegt das Mittel für fünf Fahrer bei nur 71 %.",
+            "why": "Prüft das andere Ende des Schiebers für den Abstand."
+          },
+          "oxygen": {
+            "title": "Gemessen auf der Strasse: 27 % weniger Sauerstoff",
+            "setting": "2 Fahrer, 15 cm Abstand, 40 km/h.",
+            "reads": "McCole und andere: Hinter einem Fahrer sank bei 40 km/h die Sauerstoffaufnahme um 27 % (± 7 %).",
+            "why": "Prüft die Ersparnis des Zweiten an Menschen. Verglichen wird Leistung mit Sauerstoff, darum ist so viel erlaubt, wie die Messung schwankt."
+          },
+          "track": {
+            "title": "Gemessen auf der Rennbahn: 70.8 % für den Zweiten",
+            "setting": "4 Fahrer, 15 cm Abstand, 60 km/h.",
+            "reads": "Broker, Kyle und Burke: vorne 607 W, an Platz 2 430 W, das sind 70.8 %.",
+            "why": "Prüft die Leistung an Platz 2 gegen eine Verfolgermannschaft. Wie nahe sie auffuhr, steht in der Zusammenfassung nicht, darum sind 8 % erlaubt."
+          },
+          "team": {
+            "title": "Zu viert: etwa 75 % der Leistung",
+            "setting": "4 Fahrer, 15 cm Abstand, 60 km/h.",
+            "reads": "Broker, Kyle und Burke: Ein Mitglied der Mannschaft braucht etwa 75 % der Energie eines Einzelfahrers bei gleicher Geschwindigkeit.",
+            "why": "Prüft das Ablösen. Das Modell kommt auf 67 %, weil es dem Dritten und Vierten mehr schenkt, als auf der Bahn gemessen wurde; erlaubt sind 12 %."
+          },
+          "speed": {
+            "title": "Vier mit der Leistung von 40 km/h: 45.9 km/h",
+            "setting": "4 Fahrer, 15 cm Abstand, 40 km/h.",
+            "reads": "Blocken und andere: Allein sind es im Windkanal 33.43 N; die Anteile der vier stehen in ihrer Abbildung 10.",
+            "why": "Prüft, ob das Halbieren die richtige Geschwindigkeit findet.",
+            "step": "Das Mittel der vier Anteile, 97.6, 61.8, 50.2 und 46.6 %, ist 64.05 %. Damit ist die Gleichung a·v³ + R·v = P₀ eine kubische ohne Quadratglied. Die Formel von Cardano löst sie genau, ohne Probieren; mal 3.6 ergibt km/h."
+          }
+        }
+      }
+    }
+  }
+}

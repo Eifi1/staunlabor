@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "lightstring": {
+      "at": {
+        "strings": "Három fényfüzér ugyanannyi és ugyanolyan teljesítményű kis izzóval ugyanarra a feszültségre van kötve. Mindháromban ugyanazok az izzók égtek ki; ezeket kereszt jelöli.",
+        "gap": "A felső füzér teljesen elsötétül. A középsőben egy áthidalás zárja a hézagot, és a megmaradt izzók kissé fényesebben égnek. Az alsóból csak a kiégett izzók fénye hiányzik. Égessen ki továbbiakat is."
+      },
+      "view_strings": "Három fényfüzér ugyanazokkal a kiégett izzókkal: sorosan, sorosan áthidalással, párhuzamosan",
+      "view_chart": "Egy izzó fénye és élettartama a saját feszültségének 100–120 %-án",
+      "scene": {
+        "plain": "Sorosan",
+        "bridged": "Sorosan, áthidalással",
+        "parallel": "Párhuzamosan",
+        "each": "{{volts}} V izzónként",
+        "dark": "sötét, nincs áram"
+      },
+      "chart": {
+        "up": "A szokásos százaléka",
+        "along": "Az izzó feszültsége, %",
+        "light": "Fény",
+        "life": "Élettartam"
+      },
+      "play": {
+        "title": "Kiég egy izzó",
+        "hint": "Égessen ki izzókat, és hasonlítsa össze a három füzért. Azután változtassa meg, hány izzó van egy füzérben.",
+        "caption": "Balra a csatlakozódugó, mellette az oda- és a visszavezető drót. Sárga: az izzó ég, udvara a fényével nő, legfeljebb háromszoros fényig. Kereszt: kiégett. Színes ív: az áthidalás. Szaggatott drót: nem folyik áram.",
+        "burn": "Egy kiég",
+        "replace": "Mind cseréje",
+        "failed": "Kiégett izzók",
+        "lamps": "Izzók füzérenként",
+        "lamps_hint": "Sorosan minden izzó a feszültség rá eső részére készült, párhuzamosan az egészre.",
+        "bridge": "Az áthidalás ellenállása",
+        "bridge_hint": "Egy égő izzóhoz képest. 0 %: tiszta rövidzár. 100 %-nál a többinek semmi sem változik; egy 1980-as szabadalom nagyjából ilyen áthidalást ír le.",
+        "supply": "Feszültség",
+        "supply_hint": "A konnektorban Svájcban 230 V van, az USA-ban 120 V.",
+        "power": "Teljesítmény izzónként",
+        "power_hint": "A saját feszültségén. A kezdeti egy wattot ehhez az oldalhoz választottuk.",
+        "figures": "Áthidalással, és az áramok összevetve",
+        "life": "A többi élettartama",
+        "string_light": "Az egész füzér fénye",
+        "whole": "Áram, minden izzó ép",
+        "bridged": "Áram áthidalással",
+        "parallel": "Áram párhuzamosan",
+        "status": {
+          "whole": "Minden füzérben mind a {{lamps}} izzó ég. Sorosan mindegyikre {{own}} V jut.",
+          "more": "Sorosan minden sötét. Áthidalással {{left}} izzó ég tovább, mindegyik {{own}} V helyett {{volts}} V-tal és {{light}}-szoros fénnyel. Párhuzamosan a többi úgy ég, mint előtte.",
+          "rough": "Sorosan minden sötét. Áthidalással {{left}} izzó ég tovább, mindegyik {{own}} V helyett {{volts}} V-tal. Ennyivel a saját feszültségük fölött a fény és az élettartam itt már csak durva becslés. Párhuzamosan a többi úgy ég, mint előtte.",
+          "same": "Sorosan minden sötét. Áthidalással {{left}} izzó ég tovább, mindegyik {{own}} V-tal, mint előtte: az áthidalásra annyi feszültség jut, mint korábban az izzóra. Párhuzamosan a többi úgy ég, mint előtte."
+        }
+      },
+      "model": {
+        "intro": "Az áramnak zárt út kell: a konnektortól oda és vissza. Sorosan ez az egyetlen út minden izzón átvezet. Ha egy izzószál kiég, az út megszakad, mégpedig mindegyik számára.",
+        "row": "Sorosan az egyforma izzók megosztoznak a feszültségen. 230 V-on 20 izzóra egyenként 11,5 V jut, és pontosan erre készültek. Egyetlen ilyen izzó közvetlenül a konnektorra kötve kiégne.",
+        "power": "Az egész füzér által felvett áram. Ugyanannyi, bárhogyan kötik is az izzókat: 20 darab 1 W-os izzónál 87 ezred amper. Sorosan ez az egész áram minden izzón átfolyik, párhuzamosan mindegyiken csak a huszada, 4,3 ezred.",
+        "beside": "Párhuzamosan minden izzó önállóan áll a két drót között, a teljes feszültségen. Ha egy kiesik, csak a saját árama hiányzik. A többi megtartja feszültségét, áramát és fényét.",
+        "real": "Akkor miért kötik mégis sorba? Mert a kis izzók csak néhány voltot bírnak, és így nem kell transzformátor. Az USA-ban, 120 V-on, elterjedtek az 50 darab, egyenként 2,5 V-os izzóból álló készletek. A teljes feszültségre készült nagy izzók ott párhuzamosan vannak kötve."
+      },
+      "computed": {
+        "intro": "Azt a feszültséget keressük, amely az áthidalt füzérben minden megmaradt izzóra jut. Ebből következik az áram, a fény és az élettartam.",
+        "current": "A nagyobb feszültség több áramot hajt át az izzószálon, de nem ugyanolyan arányban: a szál forróbb lesz, és a forró volfrám rosszabbul vezet. A kitevőt az izzólámpák egy ökölszabálya adja.",
+        "bridge": "A sorban lévő feszültségek összege a konnektor feszültsége. Ha az áthidalásnak nincs ellenállása, minden a többi izzónak marad. Különben a megoldást felezéssel keressük.",
+        "limits": "Forrásuk szerint az ökölszabályok csak néhány százaléknyi feszültségeltérésre érvényesek. A német Wikipédia 20 %-kal több feszültségig mutatja a fényt és az élettartamot: a fény megduplázódik, az élettartam 95 %-kal csökken. Ez az oldal ott 1,86-szoros fényt és 5,4 % élettartamot számol. Még feljebb a számok csak támpontok.",
+        "left_out": "Kimarad a drótok ellenállása, az áthidalás záródásának pillanata, a bekapcsolási áramlökés és az izzók közti apró eltérés. Minden lámpa izzószálas. A világító diódák nem ezeket a szabályokat követik."
+      },
+      "sweet": {
+        "answer": "Sorosan csak egy út van az áram számára. Egyetlen kiégett izzó megszakítja, ezért sötétül el az egész füzér. Párhuzamosan minden izzónak saját útja van, és csak a kiégett hiányzik.",
+        "skin": "Sok soros kötésre szánt kis izzó trükkje: az izzószál mellett egy vékony szigetelő hártyával bevont drót van, például eloxált alumíniumból. Amíg az izzó ég, ott csak néhány volt van, és a hártya kitart. Ha a szál elszakad, nem folyik több áram, és a többi izzóra nem jut feszültség. A konnektor teljes feszültsége a hézagra kerül. Ez átüti a hártyát, és a drót újra zárja az utat.",
+        "volts": "Ezután kevesebb izzó osztozik ugyanazon a feszültségen. Ha 20-ból egy hiányzik, a többire 11,5 V helyett 12,1 V jut. Itt az áthidalásnak nincs ellenállása.",
+        "powers": "Már egy kicsivel több feszültség is sokat számít. Az ökölszabályok szerint 5,3 %-kal több feszültség (20/19-szeres) 19 %-kal több fényt ad, de az élettartamnak csak 44 %-a marad.",
+        "caption": "Mit tesz a nagyobb feszültség egy izzólámpával, az ökölszabályok szerint. A szaggatott vonal pontjai az Ön áthidalt füzérét mutatják; 120 % fölött hiányoznak.",
+        "string": "A meglepetés: eggyel kevesebb izzóval ez a füzér összességében 13 %-kal fényesebb, mint előtte, és 3 %-kal több áramot vesz fel.",
+        "next": "A megmaradt izzók viszont gyorsabban öregszenek. Ha 20-ból egy hiányzik, az élettartam 44 %-a marad, kettőnél 19 %, háromnál 7 %. Egy 50 izzós füzérben egyetlen izzó kevesebbet számít: ott 72 % marad.",
+        "pulled": "Az áthidalt füzér is elsötétülhet egészen: ha egy áthidalás nem zár, vagy ha egy izzó laza vagy hiányzik, hiszen az áthidalás benne van. Egyes füzérekben van egy megjelölt izzó is, áthidalás nélkül. Ez biztosítékként működik, ha több másik már kiesett.",
+        "links": "Miért égnek ki az izzók, hogyan hidal át egy dióda sorba kötött napelemeket, és mit tesz egy biztosíték:"
+      },
+      "symbols": {
+        "U": "a konnektor feszültsége",
+        "n": "az izzók száma a füzérben",
+        "k": "a kiégett izzók száma",
+        "U0": "az a feszültség, amelyre a sor egy izzója készült",
+        "UL": "a feszültség minden megmaradt izzón",
+        "I": "a füzér árama, amikor minden izzó ég",
+        "P": "egy izzó teljesítménye a saját feszültségén",
+        "L": "egy megmaradt izzó fénye a korábbihoz képest",
+        "D": "az élettartama a saját feszültségén mérthez képest",
+        "Ip": "a párhuzamos füzér árama",
+        "IL": "a megmaradt izzókon átfolyó áram",
+        "RB": "egy áthidalás ellenállása"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lightstring_U": "a konnektor feszültsége",
+        "lightstring_n": "az izzók száma a füzérben",
+        "lightstring_k": "a kiégett izzók száma",
+        "lightstring_U0": "az a feszültség, amelyre a sor egy izzója készült",
+        "lightstring_UL": "a feszültség minden megmaradt izzón",
+        "lightstring_I": "a füzér árama, amikor minden izzó ég",
+        "lightstring_P": "egy izzó teljesítménye a saját feszültségén",
+        "lightstring_L": "egy megmaradt izzó fénye a korábbihoz képest",
+        "lightstring_D": "az élettartama a saját feszültségén mérthez képest",
+        "lightstring_LK": "az egész áthidalt füzér fénye a korábbihoz képest"
+      },
+      "cases": {
+        "lightstring": {
+          "four": {
+            "title": "Négy izzó 12 V-on: egyenként 3 V",
+            "setting": "Négy ép izzó, 12 V.",
+            "reads": "Az egy izzóra jutó feszültség sorosan.",
+            "why": "Azt ellenőrzi, hogy egyforma izzók egyenlően osztoznak a feszültségen."
+          },
+          "twenty": {
+            "title": "20 izzó 120 V-on: egyenként 6 V",
+            "setting": "20 ép izzó egy amerikai konnektoron, 120 V.",
+            "reads": "Az egy izzóra jutó feszültség sorosan.",
+            "why": "Ennyit bír az áthidalás hártyája, amíg az izzó ég. A szám egy ilyen áthidalásokról szóló szabadalomból való."
+          },
+          "mini": {
+            "title": "50 miniizzó: 0,17 A",
+            "setting": "50 darab 0,425 W-os izzó 120 V-on, azaz 2,5 V szorozva 0,17 A-rel.",
+            "reads": "Az egész füzér árama.",
+            "why": "Egy elterjedt kis izzóval vet össze. Az oldal 0,177 A-t számol, mert úgy veszi, hogy az izzók pontosan 2,4 V-ra, a 120 V ötvenedére készültek."
+          },
+          "brighter": {
+            "title": "20 %-kal több feszültség: kétszeres fény",
+            "setting": "Tizenkettőből két izzó kiégett és át van hidalva: a megmaradt tízre 20 %-kal több feszültség jut.",
+            "reads": "Egy megmaradt izzó fénye a korábbihoz képest.",
+            "why": "Az ökölszabályt a határán egy második forrással veti össze. Az oldal 1,86-ot számol; a forrás egy diagramról olvassa le, hogy „megduplázódik”."
+          },
+          "shorter": {
+            "title": "20 %-kal több feszültség: az élettartam 5 %-a",
+            "setting": "Tizenkettőből két izzó kiégett és át van hidalva: a megmaradt tízre 20 %-kal több feszültség jut.",
+            "reads": "Egy megmaradt izzó élettartama a saját feszültségén mérthez képest.",
+            "why": "A legmeredekebb ökölszabályt ellenőrzi. A forrás „95 %-kal” kevesebbet mond; az oldal 0,054-et számol."
+          },
+          "whole": {
+            "title": "Eggyel kevesebb izzó, és a füzér fényesebb",
+            "setting": "20 izzóból egy kiégett, áthidalásának nincs ellenállása.",
+            "reads": "Az egész füzér fénye a korábbihoz képest.",
+            "why": "Az oldal legmeglepőbb eredményét ellenőrzi.",
+            "step": "Minden megmaradt izzóra 20/19 = 1,0526-szoros feszültség jut, és 1,0526 a 3,4-ediken = 1,191-szeres fényt ad. 20 izzóból 19 maradt: 0,95 · 1,191 = 1,13."
+          }
+        }
+      }
+    }
+  }
+}

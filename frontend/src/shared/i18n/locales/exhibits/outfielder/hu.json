@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "outfielder": {
+      "at": {
+        "ball": "Egy labda magasan repül egy futó felé, aki 45 m-re áll. Előtte ér le, nála vagy mögötte? Az első fél másodpercben a három repülés szinte egyforma.",
+        "rule": "Dobassa el a labdát, és figyeljen. A futó nem ismeri sem a labda sebességét, sem a helyet, ahol leér. Csak egy dologra ügyel: milyen gyorsan emelkedik a labda a szeme előtt. Ezt az ütemet tartja egyformán, miközben előre vagy hátra fut.",
+        "others": "Azután adja ugyanezt a labdát a többieknek: annak, aki a látószöget tartja, annak, aki levegő nélkül számolja ki a pályát, és annak, aki állva marad."
+      },
+      "view_scene": "A labda és a futó oldalról",
+      "view_image": "Milyen magasan látja a futó a labdát, az idő függvényében",
+      "view_trick": "Mit lát három álló néző",
+      "play": {
+        "title": "Dobás és futás",
+        "hint": "A futó először csak néz, azután indul. Minden változtatás visszateszi a labdát a dobóhoz.",
+        "throw": "Dobás",
+        "caption": "Oldalról, méretarányosan: balra a dobó, jobbra a futó. A pontok negyed másodpercenként mutatják a labdát, a vékony vonalak fél másodpercenként a futó tekintetét. A jel a talajon a kiindulási helye, a kereszt az a hely, ahol a labda szemmagasságba ér. Számok a talajon: méter a dobótól.",
+        "which": "Melyik labda",
+        "balls": {
+          "short": "Rövid labda",
+          "right": "Pont felé",
+          "over": "Hosszú labda"
+        },
+        "act": "Mihez igazodik a futó",
+        "runners": {
+          "rule": "Emelkedjen egyenletesen",
+          "angle": "A szög tartása",
+          "parabola": "Számolás levegő nélkül",
+          "stand": "Állva marad"
+        },
+        "speed_m_s": "A labda sebessége",
+        "speed_m_s_hint": "a dobáskor",
+        "angle_deg": "A dobás meredeksége",
+        "angle_deg_hint": "szög a talaj felett",
+        "drag_per_m": "A levegő fékezése",
+        "drag_per_m_hint": "0: nincs levegő; 0,007: krikettlabda",
+        "top_m_s": "A futó legfeljebb ennyit bír",
+        "top_m_s_hint": "előre és hátra egyaránt",
+        "wait_s": "Először csak néz",
+        "wait_s_hint": "amíg el nem indul",
+        "land": "A labda leér ennyinél",
+        "vacuum": "Levegő nélkül ennyi volna",
+        "most": "Leggyorsabb futás",
+        "rate_start": "A kép emelkedése induláskor",
+        "rate_end": "A kép emelkedése a vége előtt",
+        "status": {
+          "ready": "A labda még a dobónál van. A futó 45 m-re áll.",
+          "look": "{{t}} s: a futó csak néz.",
+          "forward": "{{t}} s: előre fut, {{v}} m/s sebességgel.",
+          "back": "{{t}} s: hátrafelé fut, {{v}} m/s sebességgel.",
+          "still": "{{t}} s: áll.",
+          "caught_forward": "{{t}} s után elkapta. Közben még {{v}} m/s sebességgel fut előre.",
+          "caught_back": "{{t}} s után elkapta. Közben még {{v}} m/s sebességgel fut hátrafelé.",
+          "caught_still": "{{t}} s után elkapta, állva.",
+          "front": "Nem kapta el: {{t}} s után a labda {{miss}} m-rel előtte ér le.",
+          "behind": "Nem kapta el: {{t}} s után a labda {{miss}} m-rel mögötte ér le."
+        }
+      },
+      "image": {
+        "axis": "A labda képe, cm a látóhatár felett",
+        "seconds": "másodperc",
+        "runner": "amit a futó lát",
+        "standing": "amit állva látna",
+        "caption": "Egy képzelt üveglapon mérve, 1 m-re a szemtől. Az egyenes vonal azt jelenti: a kép egyenletesen emelkedik. Ha a vonal felül kifut vagy megszakad, a labda a fej fölött vagy mögötte van."
+      },
+      "trick": {
+        "short": "előtte ér le",
+        "right": "hozzá érkezik",
+        "over": "mögötte ér le",
+        "caption": "Három labda, 22,3, 24,0 és 25,7 m/s sebességgel, valaki szemével, aki egy helyben áll. Ha a kép lassul és süllyed, előre kell mennie; ha jól láthatóan gyorsul, hátra. Levegőben egy kicsit a középső labdánál is gyorsul, amely hozzá érkezik."
+      },
+      "model": {
+        "intro": "Képzeljen el egy üveglapot 1 m-re a futó szeme előtt. Ezen a labda képe a látóhatártól felfelé emelkedik. Hogy milyen magasan áll, az attól függ, milyen magasan és milyen messze van a labda.",
+        "image": "A kép magassága az üveglapon, méterben: a labda magassága a szem felett, osztva a talajon mért távolságával. Ez a látószög tangense.",
+        "chapman": "Seville Chapman 1968-ban megmutatta: ha a labda levegő nélkül repül, a képe pontosan ott emelkedik egyenletesen, ahol le fog érni. A magasság és a távolság ugyanabban a pillanatban, a földet éréskor lesz nulla; a kettő hányadosa olyan érték, amely az idővel egyenletesen nő.",
+        "rule": "Ebből szabály lesz minden más helyre: fusson úgy, hogy a kép se ne gyorsuljon, se ne lassuljon.",
+        "why": "Miért vezet ez a labdához: a kép ekkor mindvégig valahol a látóhatár és a fej fölötti függőleges között áll. Amikor a labda szemmagasságba süllyed, a távolságnak is nullára kell csökkennie. Ha a labda előbb érne le, a kép a látóhatáron volna; ha átrepülne, a végtelenbe emelkedne.",
+        "numbers": "Az oldal rövid labdája 3,0 s-ig repül, és a dobótól 40,1 m-re ér le, 4,9 m-rel a kiindulási hely előtt. Induláskor a képe másodpercenként 33 cm-t emelkedik, és ez így is marad. Ebben a modellben a futó centiméterre pontosan ott van, és közben még 2,6 m/s sebességgel fut. Hogy hol ér le a labda, azt sosem tudta.",
+        "air": "A levegőről semmit sem kell tudnia. Aki fél másodperccel a dobás után levegő nélkül számolja ki a pályát, azt hiszi, hogy a rövid labda pont felé tart, alig mozdul, és 4,9 m-rel elvéti. A középső labdánál 6,6 m-rel túl messzire fut hátra. Állítsa a levegő fékezését 0-ra, és igaza lesz.",
+        "studies": "Peter McLeod és Zoltan Dienes gyakorlott elkapókat filmezett (1996-os tanulmány). Ők úgy futottak, hogy a kép szinte egyenletesen emelkedett, és az elkapáskor többnyire még mozgásban voltak, nem pedig a helyszínen vártak. 2009-ben Philip Fink és munkatársai egy virtuális világban repülés közben változtatták meg a labdák pályáját: akik megszerezték a labdát, hozzáigazították a futásukat. Ez a dobásból előre kiszámított hely ellen szól."
+      },
+      "computed": {
+        "ball": "A labdát 1/240 másodperces lépésekben számoljuk, nehézségi erővel és levegővel. A levegő a sebesség négyzetével fékez.",
+        "drag": "A labda gyorsulása: a nehézségi erő lefelé és a levegő fékezése a repülés irányával szemben. Krikettlabdánál k értéke méterenként 0,007.",
+        "wanted": "Így kell a futónak gyorsulnia, hogy a kép üteme ne változzon. Úgy adódik, hogy y/r-t kétszer deriváljuk az idő szerint, és nullával tesszük egyenlővé.",
+        "legs": "A lába legfeljebb 4 m/s²-re képes, és sosem többre a beállított sebességnél. Mindkettőt mi választottuk, nem mérés eredménye. Ha ez nem elég, utána annak a képnek az ütemét tartja, amelyet akkor lát. Elkapta: a labda legfeljebb 1 m-re ér le a szemétől.",
+        "left_out": "Kihagytuk az oldalirányú utat; itt a labda egyenesen a futó felé jön. Hogy az emberek ott hogyan választják meg az útjukat, az kevésbé világos. A modell futója ráadásul hiba és késés nélkül lát; a valódi szem csak nagyjából ismeri fel, hogy valami gyorsul-e. Hiányzik a pörgés, a szél és a kéz utolsó mozdulata is."
+      },
+      "sweet": {
+        "answer": "Nem tudjuk, és nem is kell tudni. Úgy futunk, hogy a labda a szemünk előtt egyenletesen emelkedjen. Aki ezt végig tartja, és elég gyors, épp akkor találkozik a labdával, amikor az leér.",
+        "see": "A kép már állva is elárulja az irányt: ha lassul, a labda Ön előtt ér le; ha jól láthatóan gyorsul, Ön mögött. Levegőben akkor is gyorsul egy kicsit, ha a labda pontosan Önhöz érkezik: az oldal középső labdájánál másodpercenként 38-ról 46 cm-re.",
+        "angle": "Gyakran azt mondják, a szabály a látószög tartása. Ha valaki kezdettől fogva tartja, először rossz irányba fut: a rövid labdánál ebben a modellben 7,0 m-t hátra, holott a labda elöl ér le. A szögnek nőnie kell, csak egyre lassabban.",
+        "rulerdrop": "Hogy mennyi idő alatt felel a kéz a szemnek, itt megmérheti:",
+        "golfball": "És hogy miért fékezi a levegő ennyire a labdát:"
+      },
+      "symbols": {
+        "alpha": "a labdára irányuló látószög a látóhatár felett",
+        "y": "a labda magassága a szem felett",
+        "r": "a labda távolsága a futó előtt, a talajon mérve",
+        "t": "a dobás óta eltelt idő",
+        "g": "nehézségi gyorsulás, 9,81",
+        "vx": "a labda sebessége a talaj mentén",
+        "a": "a labda gyorsulása",
+        "k": "a levegő fékezése",
+        "v": "a labda sebessége (vektor)",
+        "u": "a futó gyorsulása, a dobótól távolodva pozitív",
+        "ax": "a labda gyorsulása a talaj mentén",
+        "ay": "a labda gyorsulása felfelé",
+        "vy": "a labda sebessége felfelé",
+        "rdot": "a távolság növekedésének üteme"
+      }
+    },
+    "checks": {
+      "cases": {
+        "outfielder": {
+          "front": {
+            "title": "A rövid labda: 40 m",
+            "setting": "22,3 m/s, 45°, a levegő mint egy krikettlabdánál.",
+            "reads": "McLeod és Dienes: ez a labda 5 m-rel a 45 m-re álló elkapó előtt ér le.",
+            "why": "A repülést és a levegő fékezését ellenőrzi. A forrás egész métereket ad; fél méter megengedett."
+          },
+          "behind": {
+            "title": "A hosszú labda: 50 m",
+            "setting": "25,7 m/s, 45°, ugyanaz a levegő.",
+            "reads": "McLeod és Dienes: ez a labda 5 m-rel az elkapó mögött ér le.",
+            "why": "Azt ellenőrzi, hogy a repülés jól nő-e a sebességgel. Fél méter megengedett."
+          },
+          "steep": {
+            "title": "A meredek labda: 36 m",
+            "setting": "24 m/s, 64°, ugyanaz a levegő.",
+            "reads": "McLeod és Dienes: a második kísérletben ez a labda 36 m-t repült.",
+            "why": "Valódi repüléssel vet össze. A számítás 34,9 m-t ad, 3 %-kal kevesebbet; hogy a levegő épp ezt a labdát mennyire fékezte, ott nem szerepel. Megengedett: 4 %."
+          },
+          "no_air": {
+            "title": "Ugyanez levegő nélkül: 46 m",
+            "setting": "24 m/s, 64°, nincs levegő.",
+            "reads": "McLeod és Dienes: parabolán körülbelül 46 m lett volna.",
+            "why": "A fékezés nélküli repülést ellenőrzi. Fél méter megengedett."
+          },
+          "even": {
+            "title": "A kép egyenletesen emelkedik: másodpercenként 33 cm",
+            "setting": "21,0 m/s, 45°, nincs levegő; a labda pontosan a futónál ér le, aki állva marad.",
+            "reads": "Chapman, McLeod és Dienes szerint: a kép pontosan akkor nem gyorsul és nem lassul, ha az elkapó ott áll, ahol a labda le fog érni.",
+            "why": "Röviddel az elkapás előtt ellenőrzi, hogy a kép még ugyanolyan gyorsan emelkedik-e, mint az elején. Megengedett: 10⁻⁹.",
+            "step": "A labda T ideig van a levegőben. Magassága g·t·(T − t)/2, távolsága a leérés helyétől v·cos α·(T − t). Osztáskor T − t kiesik, és g·t/(2·v·cos α) marad."
+          },
+          "meets": {
+            "title": "A szabály a labdához vezet: 0 m eltérés",
+            "setting": "A hosszú labda, a futó a szabály szerint.",
+            "reads": "McLeod és Dienes: aki így fut, abban a pillanatban halad át a helyen, amikor a labda odaér, bármennyire fékez is a levegő.",
+            "why": "Azt ellenőrzi, milyen messze van a futó a labdától, amikor az leér. Megengedett: 1 cm."
+          }
+        }
+      },
+      "symbols": {
+        "outfielder_x": "a hely, ahol a labda leér",
+        "outfielder_a": "a labda gyorsulása",
+        "outfielder_v": "a labda sebessége",
+        "outfielder_alpha": "a dobás meredeksége",
+        "outfielder_g": "nehézségi gyorsulás",
+        "outfielder_k": "a levegő fékezése",
+        "outfielder_beta": "a labdára irányuló látószög",
+        "outfielder_t": "idő"
+      }
+    }
+  }
+}

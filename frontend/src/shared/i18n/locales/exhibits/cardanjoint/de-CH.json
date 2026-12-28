@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "cardanjoint": {
+      "at": {
+        "shafts": "Drei Wellen hintereinander, verbunden durch zwei Kreuzgelenke. Jedes Gelenk besteht aus zwei Gabeln und einem Kreuz dazwischen. So darf eine Welle schräg an die nächste anschliessen und dreht sie trotzdem mit. Solche Kardanwellen bringen zum Beispiel in Lastwagen die Drehung vom Getriebe zur Antriebsachse.",
+        "watch": "Die erste Welle, der Antrieb, dreht ganz gleichmässig. Schauen Sie auf die mittlere: Zweimal in jeder Umdrehung eilt sie voraus, zweimal bleibt sie zurück. Und die letzte, der Abtrieb?"
+      },
+      "shafts": {
+        "drive": "Antrieb",
+        "middle": "Mitte",
+        "last": "Abtrieb"
+      },
+      "view_shafts": "Drei Wellen mit zwei Kreuzgelenken, darunter für jede Welle ein Zeiger mit ihrer Drehzahl in diesem Augenblick",
+      "view_speed": "Die Drehzahl der drei Wellen über eine Umdrehung des Antriebs",
+      "view_lead": "Wie weit jedes der zwei Gelenke seine Welle voraus- oder zurückbringt, über eine Umdrehung",
+      "chart": {
+        "axes": "Drehwinkel des Antriebs",
+        "caption": "Wie schnell sich jede Welle im Vergleich zum Antrieb dreht, über eine Umdrehung des Antriebs; 1.0× heisst gleich schnell. Der senkrechte Strich ist dieser Augenblick."
+      },
+      "trick": {
+        "first": "1. Gelenk",
+        "second": "2. Gelenk",
+        "both": "beide",
+        "caption": "So weit bringt jedes Gelenk seine Welle voraus (oben) oder zurück (unten), wenn beide um 40° geknickt sind. Zusammen ergibt es null."
+      },
+      "play": {
+        "title": "Gleichmässig drehen",
+        "hint": "Vergleichen Sie jeden Zeiger mit dem gestrichelten, der gleichmässig dreht. Strecken Sie dann ein Gelenk gerade, oder verdrehen Sie die Gabeln der mittleren Welle.",
+        "caption": "Oben die drei Wellen schräg von vorn, an jeder ein Zeiger, in den Gelenken die Kreuze. Unten dieselben Zeiger, entlang der Welle gesehen; gestrichelt, wo sie bei gleichmässiger Drehung stünden. Eine Umdrehung dauert hier {{seconds}} s, viel länger als bei der eingestellten Drehzahl.",
+        "starts": {
+          "pair": "Beide gleich",
+          "single": "Nur eines geknickt",
+          "crossed": "Gabeln verdreht",
+          "unequal": "Ungleich geknickt"
+        },
+        "first_deg": "Knick am ersten Gelenk",
+        "first_deg_hint": "Bei 0° liegen Antrieb und Mitte in einer Geraden",
+        "second_deg": "Knick am zweiten Gelenk",
+        "second_deg_hint": "Er knickt zurück: Sind beide gleich, liegt der Abtrieb parallel zum Antrieb",
+        "twist_deg": "Gabeln der Mitte verdreht um",
+        "twist_deg_hint": "Bei 0° stehen die zwei Gabeln der mittleren Welle in einer Linie",
+        "rpm": "Drehzahl des Antriebs",
+        "rpm_hint": "Umdrehungen pro Minute, kurz 1/min. Die Zeichnung läuft immer gleich langsam",
+        "middle_low": "Mitte, am langsamsten",
+        "middle_high": "Mitte, am schnellsten",
+        "last_low": "Abtrieb, am langsamsten",
+        "last_high": "Abtrieb, am schnellsten",
+        "middle_lead_deg": "Mitte, vor und zurück je",
+        "last_lead_deg": "Abtrieb, vor und zurück je",
+        "like_deg": "Wie ein einziges Gelenk mit",
+        "middle_rad_s2": "Mitte, stärkste Beschleunigung",
+        "status": {
+          "middle_even": "Die mittlere Welle dreht gleichmässig mit {{rpm}} 1/min.",
+          "middle_nearly": "Die mittlere Welle dreht fast gleichmässig mit {{rpm}} 1/min.",
+          "middle_varies": "Die mittlere Welle schwankt zweimal pro Umdrehung zwischen {{low}} und {{high}} 1/min.",
+          "last_even": "Der Abtrieb dreht gleichmässig mit {{rpm}} 1/min.",
+          "last_nearly": "Der Abtrieb dreht fast gleichmässig mit {{rpm}} 1/min.",
+          "last_varies": "Der Abtrieb schwankt zwischen {{low}} und {{high}} 1/min, wie hinter einem einzigen Gelenk mit {{like}}° Knick."
+        }
+      },
+      "sweet": {
+        "answer": "Weil das zweite Gelenk das Ruckeln des ersten wieder wegnimmt. Hinter einem geknickten Kreuzgelenk dreht die Welle nicht gleichmässig: Bei 40° eilt sie bis zu 7.6° voraus und bleibt dann ebenso weit zurück. Das zweite Gelenk macht denselben Fehler, aber eine Vierteldrehung versetzt. Wo das erste die Welle vorausbringt, nimmt das zweite genau so viel zurück.",
+        "set": "Das klappt nur, wenn beides stimmt: gleiche Knicke, und die zwei Gabeln der mittleren Welle in einer Linie. Sind sie um 90° verdreht, addieren sich die Fehler: Bei zweimal 40° schwankt der Abtrieb zwischen 587 und 1704 1/min statt immer 1000. Auch ungleiche Knicke rächen sich. 40° und 30° wirken nicht wie ein Rest von 10°, sondern wie ein einzelnes Gelenk mit 27.8°.",
+        "parallel": "Gleiche Knicke ergeben sich von selbst, wenn Antrieb und Abtrieb parallel liegen. Darum darf die Achse eines Fahrzeugs beim Federn auf und ab gehen: Beide Knicke ändern sich gleich, solange die Wellen parallel bleiben.",
+        "still": "Die mittlere Welle ruckelt weiter, auch wenn man es am Abtrieb nicht merkt. Bei 40° und 1000 1/min wird sie mit bis zu 6319 rad/s² beschleunigt, bei dreifacher Drehzahl neunmal so stark. Das belastet die Lager. Bei Vorderrädern, die lenken und antreiben, hilft auch das zweite Gelenk nicht: Eingeschlagen steht das Rad nicht mehr parallel zum Antrieb, die Knicke werden ungleich. Darum nimmt man dort Gelenke, die von sich aus gleichmässig drehen.",
+        "to_sundial": "Hooke erkannte, dass die Welle hinter einem Gelenk so ungleichmässig dreht, wie der Schatten über eine Sonnenuhr wandert. Für eine liegende Sonnenuhr auf 47.5° Nord müsste das Gelenk um 42.5° geknickt sein. Eine andere Sonnenuhr:",
+        "to_gears": "Auch Zahnräder ruckeln, wenn ihre Zähne die falsche Form haben:",
+        "to_differential": "Wo die Kardanwelle endet, wird die Drehung auf zwei Räder verteilt:"
+      },
+      "model": {
+        "cross": "Das Kreuz hat zwei Arme, die immer im rechten Winkel stehen. Der eine steckt in der Gabel der treibenden Welle, der andere in der Gabel der getriebenen. Jeder Arm läuft in einer Ebene um, senkrecht zu seiner Welle. Sind die Wellen gegeneinander geknickt, sind es auch diese Ebenen, und gleich grosse Schritte in der einen sind in der anderen ungleich gross.",
+        "angles": "Weil die Arme im rechten Winkel bleiben, hängen die beiden Drehwinkel so zusammen. Gezählt wird ab der Stellung, in der die treibende Gabel in der Ebene des Knicks liegt.",
+        "speeds": "Daraus folgt, wie schnell die getriebene Welle im Vergleich zur treibenden dreht. Am schnellsten ist sie, wenn die treibende Gabel in der Ebene des Knicks liegt, am langsamsten eine Vierteldrehung später. Beides kommt zweimal pro Umdrehung vor.",
+        "numbers": "Bei 40° und 1000 1/min schwankt die mittlere Welle zwischen 766 und 1305 1/min, rund 33-mal in der Sekunde. Die 40° sind hier so gross gewählt, damit man es sieht. Bei 10° sind es nur 985 bis 1015 1/min.",
+        "together": "Zwei Gelenke hintereinander treiben den Abtrieb so an wie ein einziges mit dem Knick βₑ. Fall (a): Die Gabeln der mittleren Welle stehen in einer Linie; β₁ ist hier der grössere Knick. Fall (b): Sie sind um 90° verdreht. Bei (a) mit gleichen Knicken ist βₑ null, und der Abtrieb dreht gleichmässig.",
+        "history": "Das Kreuzgelenk war lange bekannt, und man nahm an, die Welle dahinter drehe genau wie die davor. Robert Hooke mass im 17. Jahrhundert nach und fand die Schwankung, wie Allan Mills 2007 beschrieb. 1683 schlug Hooke zwei Gelenke mit einer Welle dazwischen vor."
+      },
+      "computed": {
+        "chain": "Für jeden Augenblick rechnet die Seite den Winkel hinter dem ersten Gelenk aus und setzt ihn in das zweite ein. Stehen die Gabeln der mittleren Welle in einer Linie, beginnt das zweite Gelenk eine Vierteldrehung versetzt. Angenähert wird nichts, jede Grösse hat ihre Formel.",
+        "spread": "So weit schwankt der Abtrieb: zwischen e⁻ˣ-mal und eˣ-mal der Drehzahl des Antriebs. Bei gleichen Knicken und Gabeln in einer Linie ist x null. Diese Formel ist hier hergeleitet, eine Quelle dafür fand sich nicht.",
+        "jolt": "So stark wird die Welle hinter dem ersten Gelenk beschleunigt (Plus) und gebremst (Minus). Die Drehzahl des Antriebs geht im Quadrat ein.",
+        "left_out": "Weggelassen sind Reibung, Spiel, die Masse der Wellen und dass sie sich verdrehen. Der Antrieb dreht im Modell immer gleichmässig; in einer Maschine wirkt das Ruckeln auf ihn zurück. Gezeichnet ist, wie der Abtrieb zurückknickt. Würde er in derselben Ebene weiterknicken, drehte er genauso."
+      },
+      "symbols": {
+        "theta": "Drehwinkel der treibenden Gabel, ab der Ebene des Knicks",
+        "phi": "Drehwinkel der getriebenen Welle",
+        "beta": "Knick zwischen den beiden Wellen",
+        "omega1": "Winkelgeschwindigkeit der treibenden Welle",
+        "alpha": "Winkelbeschleunigung der getriebenen Welle",
+        "omega2": "Winkelgeschwindigkeit der getriebenen Welle",
+        "beta1": "Knick am ersten Gelenk",
+        "beta2": "Knick am zweiten Gelenk",
+        "betae": "Knick des einen Gelenks, das gleich wirkt",
+        "x": "Mass für die Schwankung des Abtriebs",
+        "c1": "Kosinus des ersten Knicks",
+        "c2": "Kosinus des zweiten Knicks",
+        "delta": "Verdrehung der Gabeln der mittleren Welle",
+        "A": "Anteil der verdrehten Gabeln",
+        "B": "Anteil der ungleichen Knicke"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cardanjoint_theta": "Drehwinkel der treibenden Gabel, ab der Ebene des Knicks",
+        "cardanjoint_phi": "Drehwinkel der getriebenen Welle",
+        "cardanjoint_beta": "Knick zwischen den beiden Wellen",
+        "cardanjoint_omega1": "Winkelgeschwindigkeit der treibenden Welle",
+        "cardanjoint_alpha": "Winkelbeschleunigung der getriebenen Welle",
+        "cardanjoint_n1": "Drehzahl des Antriebs",
+        "cardanjoint_nmax": "grösste Drehzahl hinter den Gelenken",
+        "cardanjoint_n3": "Drehzahl des Abtriebs",
+        "cardanjoint_q": "ganze Schwankung, durch die Drehzahl des Antriebs geteilt"
+      },
+      "cases": {
+        "cardanjoint": {
+          "faster": {
+            "title": "Ein Gelenk mit 25°: 110.34 statt 100",
+            "setting": "Nur das erste Gelenk geknickt, 25°; 100 1/min.",
+            "reads": "Die grösste Drehzahl ist die des Antriebs, geteilt durch den Kosinus des Knicks.",
+            "why": "Prüft die Schwankung hinter einem Gelenk an einem durchgerechneten Beispiel."
+          },
+          "permitted": {
+            "title": "Erlaubt sind ± 6 %: höchstens 19.64°",
+            "setting": "Nur das erste Gelenk geknickt, 19.64° (angezeigt 20°); 500 1/min.",
+            "reads": "Das Vorlesungsskript nimmt ± 6 % als ganze Schwankung von 12 % und findet dazu 19.64°.",
+            "why": "Prüft die ganze Schwankung, von der kleinsten bis zur grössten Drehzahl. Der Knick ist im Skript gerundet, darum sind 0.2 % erlaubt."
+          },
+          "flywheel": {
+            "title": "Die stärkste Beschleunigung: 3080 rad/s²",
+            "setting": "Beide Gelenke 20°, Gabeln in einer Linie; 1500 1/min. Verglichen wird die mittlere Welle.",
+            "reads": "Das Vorlesungsskript findet die Stellung mit der stärksten Beschleunigung und dort 3080.29 rad/s².",
+            "why": "Prüft das Ruckeln der mittleren Welle. Das Skript rechnet mit gerundeten 157 rad/s, darum sind 0.2 % erlaubt."
+          },
+          "double": {
+            "title": "Zwei gleiche Gelenke: wieder 1500 1/min",
+            "setting": "Beide Gelenke 20°, Gabeln in einer Linie; 1500 1/min.",
+            "reads": "Bei gleichen Knicken und richtig gesetzten Gabeln dreht die letzte Welle so schnell wie die erste.",
+            "why": "Prüft die Antwort auf die Frage dieser Seite: Auch die grösste Drehzahl des Abtriebs ist die des Antriebs."
+          },
+          "crossed": {
+            "title": "Gabeln verdreht: doppelt so schnell",
+            "setting": "Beide Gelenke 45°, Gabeln um 90° verdreht; 1000 1/min.",
+            "reads": "Hinter einem einzigen Gelenk mit 60° wird die Welle bis zu doppelt so schnell wie der Antrieb.",
+            "why": "Prüft, dass sich zwei falsch gesetzte Gelenke verstärken, und das Rechnen mit einem einzigen Gelenk an ihrer Stelle.",
+            "step": "Um 90° verdreht, sind beide Gelenke im selben Augenblick am schnellsten: 1/cos 45° mal 1/cos 45° ist 2. Das ist 1/cos 60°, also dasselbe wie bei einem Gelenk mit 60°."
+          },
+          "lead": {
+            "title": "So weit eilt die mittlere Welle voraus: 7.6°",
+            "setting": "Beide Gelenke 40°, Gabeln in einer Linie; 1000 1/min.",
+            "reads": "Stachel: Der Tangens des Drehwinkels hinter dem Gelenk ist der des Drehwinkels davor, geteilt durch den Kosinus des Knicks.",
+            "why": "Prüft den Winkel, den man an den Zeigern sieht, nicht nur die Drehzahl.",
+            "step": "Am weitesten voraus ist die Welle, wenn sie gerade so schnell dreht wie der Antrieb. Dann ist tan θ die Wurzel aus cos β, und θ und φ ergänzen sich zu 90°. Der Vorsprung ist also 90° minus zweimal θ."
+          }
+        }
+      }
+    }
+  }
+}

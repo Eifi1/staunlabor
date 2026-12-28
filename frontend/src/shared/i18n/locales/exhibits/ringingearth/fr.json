@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "ringingearth": {
+      "at": {
+        "globe": "Vous avez devant vous un globe terrestre, peu après l’un des plus forts séismes jamais mesurés. Il ne tremble pas seulement là où le séisme a eu lieu : la boule entière s’étire et se comprime.",
+        "act": "Choisissez un son et regardez le globe osciller selon sa forme. Laissez ensuite passer les jours, déplacez le point de mesure et arrêtez la rotation de la Terre.",
+        "known": "De telles oscillations ont été mesurées sans équivoque pour la première fois après le grand séisme du Chili de 1960. Après celui de Sumatra, le 26 décembre 2004, on a pu suivre un son pendant trois mois, jusqu’au grand séisme suivant dans la région."
+      },
+      "view_globe": "Le globe terrestre selon la forme du son choisi",
+      "view_record": "L’oscillation du sol au point de mesure pendant les 20 premiers jours",
+      "view_trick": "Ce qui reste de chacun des quatre sons après 60 jours au plus",
+      "scene": {
+        "quake": "Séisme",
+        "listener": "Point de mesure",
+        "reach": "Oscillation au point de mesure",
+        "days": "Jours après le séisme",
+        "left": "Ce qui reste du son"
+      },
+      "play": {
+        "title": "Frapper la Terre",
+        "hint": "La Terre vient d’être frappée. Si vous déplacez le temps à la main, la forme s’arrête au sommet de son oscillation.",
+        "caption": "Deux couleurs : là où le sol est plus haut qu’au repos et là où il est plus bas. En tirets : la Terre au repos. Les oscillations sont démesurément exagérées, une oscillation entière est dessinée comme un cinquième du rayon terrestre. Les signes creux sont sur la face cachée. À 6 h par s, l’image ne montre que les sommets.",
+        "caption_record": "Les oscillations sont si serrées qu’elles remplissent une bande. 100 % correspond à la première oscillation au lieu du séisme. Trait et point : maintenant.",
+        "tone": "Quel son",
+        "tones": {
+          "football": "Ballon ovale, 54 min",
+          "pear": "Poire, 36 min",
+          "four": "Toupie, 26 min",
+          "breathing": "Souffle, 20 min"
+        },
+        "quake": "Séisme",
+        "quakes": {
+          "sumatra": "Sumatra 2004",
+          "chile": "Chili 1960"
+        },
+        "earth": "La Terre",
+        "earths": {
+          "turns": "tourne",
+          "still": "est immobile"
+        },
+        "speeds": {
+          "600": "10 min par s",
+          "1800": "30 min par s",
+          "21600": "6 h par s"
+        },
+        "days": "Temps après le séisme",
+        "days_hint": "déplace le temps et l’arrête",
+        "days_unit": "jours",
+        "lat_deg": "Point de mesure : latitude",
+        "lat_deg_hint": "nord positif, sud négatif ; au début Zurich",
+        "lon_deg": "Point de mesure : longitude",
+        "lon_deg_hint": "est positif, ouest négatif",
+        "period": "Une oscillation",
+        "heard": "Un million de fois plus vite",
+        "half": "À la moitié après",
+        "distance": "Du séisme au point de mesure",
+        "sound_hint": "les sons, un million de fois plus rapides ; un jour dure alors 0,09 s",
+        "ring_one": "Ce son",
+        "ring_all": "Les quatre",
+        "status": {
+          "here": "Après {{d}} jours : là où le son est le plus fort, il reste {{left}} % de la première oscillation, au point de mesure {{here}} %.",
+          "still": "Après {{d}} jours : au point de mesure, le sol est en ce moment presque immobile pour ce son. Là où il est le plus fort, il reste {{left}} %.",
+          "everywhere": "Après {{d}} jours : partout sur la Terre, il reste {{left}} % de la première oscillation.",
+          "gone": "Après {{d}} jours : il reste moins de 1 % de ce son."
+        }
+      },
+      "model": {
+        "intro": "Une cloche ne peut osciller que selon certaines formes, chacune avec sa propre hauteur. Il en va de même pour une boule. Un fort séisme est le coup qui lance toutes les formes à la fois ; ensuite, chacune oscille pour elle-même et s’éteint.",
+        "tone": "L’oscillation d’un son, en part de la première au lieu du séisme : l’extinction, la forme et l’oscillation elle-même. Q dit avec quelle lenteur le son s’éteint ; l compte les lignes où le sol reste immobile.",
+        "names": "Pour l = 0, la forme est la même partout : la Terre entière grossit et rétrécit, elle « respire ». Pour l = 2, elle s’étire et se comprime comme un ballon de rugby. Les spécialistes parlent eux aussi du mode de respiration et du mode ballon ; poire et toupie sont nos noms pour l = 3 et l = 4.",
+        "football": "La forme du son le plus lent. Elle vaut 1 au lieu du séisme et exactement à l’opposé, −0,5 sur l’anneau entre les deux. À 54,7° et à 125,3°, elle est nulle : le sol n’y monte ni ne descend.",
+        "turning": "Comme la Terre tourne, le son le plus lent est en réalité fait de cinq sons, très proches, entre 299,98 et 318,47 µHz. Ensemble, ils sonnent comme un seul dont la forme se déplace lentement vers l’ouest, un peu comme le plan d’un pendule de Foucault dans l’hémisphère Nord.",
+        "round": "Avec des écarts égaux δ entre les cinq sons, un tour dure 1/δ. Pour 4,62 µHz, cela fait 60 heures. C’est pourquoi le son enfle et faiblit en un même lieu.",
+        "pole": "À Zurich, l’oscillation atteint ainsi 41 % de la première au lieu du séisme après 1,25 jour, un demi-tour, mais seulement 3 % après 0,85 jour. Aux pôles, on ne remarque rien de ce déplacement, car la forme y tourne simplement autour du point de mesure."
+      },
+      "computed": {
+        "solved": "Tout est ici en formules toutes faites ; rien n’est calculé pas à pas. On obtient la forme qui se déplace en poussant vers l’ouest, le long du parallèle du séisme, le point autour duquel elle est disposée.",
+        "angle": "L’angle entre le point de mesure et le point autour duquel la forme est disposée. Au début, ce point est le lieu du séisme.",
+        "half": "Le temps au bout duquel il ne reste que la moitié de l’oscillation : 4,2 jours pour le ballon ovale, 16,7 jours pour le souffle.",
+        "data": "Les hauteurs et Q viennent du modèle terrestre PREM, dans le tableau de Masters et Widmer de 1995. Après le séisme de 2004, on a mesuré pour le ballon ovale 98 ± 6 heures jusqu’à la moitié ; dans le modèle, il en faut 101. Le souffle dure, d’après les mesures, un peu plus longtemps que dans le modèle : Q = 5579 ± 140 au lieu de 5319. H. Weidner a lu les cinq sons dans des enregistrements de gravimètres. Que la forme se déplace, nous le déduisons de leurs écarts presque égaux et de la rotation de la Terre ; Weidner lui-même en doute.",
+        "chosen": "Le coup, c’est nous qui l’avons choisi : droit vers le bas, en un seul lieu, et tous les sons commencent avec la même force. Un vrai séisme glisse en biais le long d’une grande faille et lance chaque son différemment.",
+        "left_out": "Nous laissons de côté des milliers d’autres sons, dont ceux où la Terre se tord. D’autres sons se divisent aussi ; nous ne le montrons que pour le plus lent. Et nous ne disons pas de combien le sol se soulève vraiment."
+      },
+      "sweet": {
+        "answer": "Oui. Frappée assez fort, la Terre entière oscille, mais bien trop lentement pour nos oreilles. Le plus grave de ses sons fait 309 oscillations en un million de secondes. Un million de fois plus vite, cela donnerait 309 Hz, en plein dans l’étendue d’une voix chantée.",
+        "fading": "Comme pour une cloche, les sons s’éteignent plus ou moins vite. Dans ce modèle, tous commencent avec la même force. Après 30 jours, il reste moins de 1 % du ballon ovale, mais 29 % du souffle : la roche y est presque seulement comprimée et peu cisaillée, et il se perd ainsi peu d’énergie.",
+        "caption": "Quatre sons qui commencent avec la même force dans le modèle.",
+        "use": "La hauteur et l’extinction dépendent de ce dont la Terre est faite à l’intérieur. C’est de sons comme ceux-ci que vient l’indice le plus fort que la graine, au centre de la Terre, est solide.",
+        "churchbell": "Une cloche que l’on entend vraiment, et la note qu’elle n’a pas :",
+        "quake": "Avant que la Terre n’oscille tout entière, des ondes la traversent :",
+        "foucault": "Ici aussi, une oscillation se déplace parce que la Terre tourne :"
+      },
+      "symbols": {
+        "u": "oscillation du sol, en part de la première au lieu du séisme",
+        "f": "oscillations par seconde",
+        "t": "temps après le séisme",
+        "Q": "facteur de qualité : plus il est grand, plus le son dure",
+        "Pl": "forme du son (polynôme de Legendre)",
+        "l": "nombre de lignes où le sol reste immobile",
+        "Delta": "angle, vu du centre de la Terre, entre le point de mesure et le milieu de la forme",
+        "P2": "forme du son le plus lent",
+        "TU": "temps que met la forme à faire le tour de la Terre",
+        "delta": "écart entre l’un des cinq sons et le suivant",
+        "place": "latitude et longitude du point de mesure",
+        "axis": "latitude et longitude du milieu de la forme",
+        "half": "temps jusqu’à la moitié de l’oscillation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ringingearth": {
+          "slowest": {
+            "title": "Le son le plus lent : 53,9 minutes",
+            "setting": "Ballon ovale, séisme de Sumatra, mesure à Zurich.",
+            "reads": "Okal et Stein donnent pour ce son une période de 3232 s.",
+            "why": "Vérifie la hauteur du modèle terrestre par une valeur dont des sismologues se sont servis pour analyser le séisme de 2004. Toléré : 0,1 %."
+          },
+          "breathing": {
+            "title": "Le souffle : 20,5 minutes",
+            "setting": "Souffle, séisme de Sumatra, mesure à Zurich.",
+            "reads": "Okal et Stein donnent pour ce son une période de 1227 s.",
+            "why": "Vérifie le son où la Terre entière grossit et rétrécit. Toléré : 0,1 %."
+          },
+          "half": {
+            "title": "Le ballon ovale s’éteint : la moitié après 101 heures",
+            "setting": "Ballon ovale, 4 jours après le séisme de Sumatra.",
+            "reads": "À partir de cent mesures, Weidner a trouvé 98,28 ± 5,60 heures jusqu’à la moitié de l’oscillation.",
+            "why": "Vérifie l’extinction par des mesures faites après le séisme de 2004. Toléré : 5,7 %, l’erreur de la mesure."
+          },
+          "long": {
+            "title": "Le souffle dure plus longtemps : la moitié après 16,7 jours",
+            "setting": "Souffle, 17 jours après le séisme de Sumatra.",
+            "reads": "Okal et Stein ont mesuré pendant des semaines Q = 5579 ± 140, pour une période de 1227 s.",
+            "why": "Vérifie combien de temps reste le son le plus durable ; le modèle terrestre l’éteint un peu trop vite. Toléré : 5 %, le double de l’erreur de mesure."
+          },
+          "turn": {
+            "title": "La forme se déplace : un tour en 60 heures",
+            "setting": "Ballon ovale, 2,5 jours après le séisme de Sumatra, la Terre tourne.",
+            "reads": "Dans l’enregistrement de Strasbourg, Weidner voit un motif qui se répète toutes les 60 ± 0,5 heures.",
+            "why": "Vérifie la durée d’un tour, tirée des écarts entre les cinq sons, par le rythme d’un enregistrement. Que la forme se déplace est notre interprétation ; Weidner en doute. Toléré : 0,83 %, l’erreur de cette valeur."
+          },
+          "five": {
+            "title": "Cinq sons additionnés : −41 % à Zurich",
+            "setting": "Ballon ovale, 1,25 jour après le séisme de Sumatra, mesure à Zurich, la Terre tourne.",
+            "reads": "Weidner donne les cinq hauteurs, Masters et Widmer l’extinction, Wikipédia la règle selon laquelle la forme se compose de cinq parts.",
+            "why": "Vérifie que l’unique forme mobile de la page équivaut à cinq sons fixes côte à côte. Toléré : 10⁻⁹.",
+            "step": "Chacun des cinq sons m = −2 à 2 a sa force au séisme et à Zurich, ensemble a = −0,155 pour m = 0 et 0,043 et 0,171 pour chacun de ±1 et ±2. Avec des écarts égaux de 4,62 µHz, ils se décalent pendant 30 heures ; additionnés et affaiblis, ils donnent −0,407."
+          }
+        }
+      },
+      "symbols": {
+        "ringingearth_T": "durée d’une oscillation",
+        "ringingearth_f": "oscillations par seconde",
+        "ringingearth_Q": "facteur de qualité : plus il est grand, plus le son dure",
+        "ringingearth_half": "temps jusqu’à la moitié de l’oscillation",
+        "ringingearth_round": "temps que met la forme à faire le tour de la Terre",
+        "ringingearth_delta": "écart entre l’un des cinq sons et le suivant",
+        "ringingearth_u": "oscillation au point de mesure, en part de la première au séisme",
+        "ringingearth_t": "temps après le séisme",
+        "ringingearth_m": "numéro du son, de −2 à 2",
+        "ringingearth_a": "force de ce son au point de mesure",
+        "ringingearth_phi": "avance de ce son sur les autres, en angle",
+        "ringingearth_lambda": "différence de longitude entre le séisme et le point de mesure, en angle"
+      }
+    }
+  }
+}

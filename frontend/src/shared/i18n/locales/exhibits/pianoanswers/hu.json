@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pianoanswers": {
+      "at": {
+        "piano": "Ha lenyomja a zongora jobb oldali pedálját, a tompítók elemelkednek a húroktól. Énekeljen most erőteljesen egy hangot a hangszer belsejébe, majd hallgasson el: a zongora tovább szól, pedig senki sem ütött le billentyűt.",
+        "sing": "Fent az énekhang részhangjait látja, lent a 88 billentyűt, és minden billentyű fölött egy oszlopot: milyen erősen rezeg a húrja. Nyomja meg az „Éneklés” gombot: az oszlopok nőnek, amíg a hang szól, aztán lassan süllyednek.",
+        "helmholtz": "Hermann von Helmholtz kétszer is leírja a kísérletet a hangérzetekről szóló könyvében: egyetlen, némán lenyomott billentyűvel és minden tompítót felemelve. Itt mindkettőt beállíthatja. A másodiknál még az énekelt magánhangzó is visszajött."
+      },
+      "play": {
+        "title": "Énekeljen a zongorába",
+        "hint": "Váltson magánhangzót, és figyelje, melyik húr felel a legerősebben. Aztán énekeljen néhány centtel a billentyű mellett.",
+        "sing": "Éneklés",
+        "stop": "Leállítás",
+        "voice": "Hang",
+        "voice_whistle": "fütty",
+        "voice_a": "„á”",
+        "voice_i": "„í”",
+        "voice_u": "„ú”",
+        "free": "Szabad húrok",
+        "free_pedal": "mind (pedál)",
+        "free_one": "egy billentyű",
+        "key": "Énekelt hang",
+        "key_hint": "Billentyűként számolva, balról. Az A4 a 49. billentyű, 440 Hz; a C4 az egyvonalas C. A nevek nemzetköziek: a B itt a magyar H.",
+        "cents": "Eltérés a billentyűtől",
+        "cents_hint": "Centben (ct), a félhang századrészeiben. ±50-nél a hang pontosan két billentyű közé esik.",
+        "held": "Lenyomott billentyű",
+        "held_hint": "Lassan, leütés nélkül lenyomva: csak ez a húr szabad.",
+        "sing_s": "Éneklés hossza",
+        "sing_hint": "Ennyi ideig tartja a hangot, itt teljesen egyenletesen.",
+        "ring_s": "A húr utánzengése",
+        "ring_hint": "Amíg a rezgése tizedére, 20 dB-lel csökken. Klaus Wogram 3,4 s-ot mért egy kis pianínó D3 hangján; itt minden húrra ugyanaz az idő érvényes.",
+        "sound_hint": "Először állítsa halkra a hangerőt, aztán nyomja meg az „Éneklés” gombot. Tiszta szinuszhangok szólnak: előbb az énekhang, utána a húrok. Hogy a zongora milyen hangos az énekhez képest, azt mi választottuk.",
+        "caption": "Nyugalomban a kép azt a pillanatot mutatja, amikor az énekhang elhallgat. 0 dB: így rezeg az a húr, amely pontosan az énekelt hangra van hangolva, és a hang legerősebb részhangja hajtja. A szaggatott vonaltól fölfelé számít itt a húr felelőnek; −40 dB alatt nincs rajz.",
+        "tuning_caption": "Az énekelt billentyű húrja, amelyet egy mellette lévő tiszta hang hajt: hány decibel hiányzik a pontos találathoz képest. Szaggatottan: hol van most az Ön hangja.",
+        "sung_tile": "Énekelt hang",
+        "meets_tile": "A hang leginkább ébresztő részhangja",
+        "gap_tile": "A húr részhangjának eltérése",
+        "tenth_tile": "Eltérés, amely az energia tizedét hagyja",
+        "status": {
+          "own": "Felelő húrok száma: {{number}}. A legerősebb: {{loudest}}, az énekelt hang húrja, {{db}} dB.",
+          "other": "Felelő húrok száma: {{number}}. A legerősebb: {{loudest}}, {{db}} dB: a húr {{string_partial}}. részhangja találkozik az énekhang {{voice_partial}}. részhangjával. Az énekelt hang húrja, {{own}}: {{own_db}} dB.",
+          "none": "Egyik húr sem éri el a {{least}} dB-t. A legközelebb {{loudest}} jut, {{db}} dB: egyetlen erős részhangpár sem találkozik elég pontosan.",
+          "one_answers": "{{loudest}} felel, {{db}} dB: a húr {{string_partial}}. részhangja találkozik az énekhang {{voice_partial}}. részhangjával.",
+          "one_silent": "{{loudest}} szinte mozdulatlan, {{db}} dB: leginkább az énekhang {{voice_partial}}. részhangja hat a húr {{string_partial}}. részhangjára; a kettő {{gap}} centre van egymástól.",
+          "one_weak": "{{loudest}} szinte mozdulatlan, {{db}} dB: leginkább az énekhang {{voice_partial}}. részhangja hat a húr {{string_partial}}. részhangjára. De még pontos találatnál is túl gyenge ahhoz, hogy ezt a húrt felébressze."
+        }
+      },
+      "view": {
+        "piano": "Az énekhang részhangjai, a billentyűzet, és minden billentyű fölött a húr rezgésének erőssége",
+        "tuning": "Milyen erősen rezeg a húr, ha a hang mellette van",
+        "voice": "Énekhang",
+        "stops": "a hang elhallgat",
+        "sings": "{{seconds}} s óta énekel",
+        "silent": "{{seconds}} s óta csend",
+        "whole": "egészben rezeg",
+        "parts": "részekben rezeg",
+        "beside": "a hang eltérése a húrtól, cent"
+      },
+      "model": {
+        "intro": "Az énekelt hang nem egyetlen hang, hanem sor: az f alaphang és a többszörösei, a részhangok. A húr is többféleképpen rezeg: egészben, két félben, három részben. Ott felel, ahol az egyik sor valamelyik frekvenciája a másik sor egyikére esik.",
+        "partials": "A húr részhangjai majdnem a többszörösöknél vannak. Mivel az acél kissé merev, valamivel fölöttük.",
+        "pushes": "Az énekhang a rezonánslapot rázza, a lap pedig minden húr végét. Egy-egy lökés parányi. Ha a húr ütemében érkeznek, összeadódnak. Ha mellette, a későbbiek kioltják a korábbiakat.",
+        "gathered": "Ennyi gyűlt össze az S éneklési idő után, teljes lökések másodperceiben mérve. Pontos találatnál a δ távolság nulla, és G a legnagyobb.",
+        "fading": "Hogy milyen gyorsan hal el a húr, az a T időből következik, amely alatt a rezgése tizedére csökken.",
+        "level": "Egy húr oszlopa: az összes részhangpár együtt, ahhoz a húrhoz mérve, amely pontosan az énekelt hangon van. A magas húrok többet gyűjtenek, mert rajtuk a lökések gyakrabban futnak oda-vissza.",
+        "voice": "A részhangok erőssége a beszélő csövek modelljéből való: ugyanabból a zümmögésből a száj á-t, í-t vagy ú-t formál azzal, hogy más-más részhangot emel ki. A füttynek itt csak egy van.",
+        "left_out": "Kimaradt: nincs ennyire egyenletes énekhang; az igazi ingadozik, és így több húrt érint, mindegyiket rövidebb ideig. A rezonánslap itt minden hangot egyformán vesz át. A magas részhangok valójában gyorsabban elhalnak, sok billentyűnek két-három húrja van, a legfelsőknek tompítója sincs, és a húrok egymást is ébresztik. Hogy melyik milyen hangos a szobában, azt az oldal nem számolja."
+      },
+      "computed": {
+        "system": "Az oldal nem magát a rezgést számolja, hanem azt, ami összegyűlik benne. A lökés elfut a húr túlsó végéig, egy rezgésnyi idő múlva kissé gyengébben visszaér, és találkozik a következővel.",
+        "trips": "Az éneklés alatti összes oda-vissza út összege. Az A3-nál ez két másodperc alatt 440 út; az összeg jó közelítéssel a fenti G képletet adja.",
+        "solved": "Mind a 88 húrnál és az énekhang minden részhangjánál 5000 Hz-ig megkeresi az oldal a húr két legközelebbi részhangját, és négyzetösszegként összeadja őket. Amikor a hang elhallgat, minden oszlop egyformán gyorsan süllyed: 20 dB-t a T idő alatt."
+      },
+      "sweet": {
+        "answer": "A zongora azért énekel vissza, mert minden húr pontosan azt veszi ki a hangjából, amit maga is rezegni tud, és tovább zengeti, amikor Ön már elhallgatott.",
+        "vowels": "Ezért nem mindig az énekelt hang húrja felel a legerősebben. Ebben a modellben ugyanaz az A3 „í”-vel leginkább az A3 húrt ébreszti, „ú”-val az A4-et, „á”-val pedig az E4-et, amelynek a hangját Ön nem is énekelte. Minden magánhangzó más húrokat hagy szólni, így a hanggal együtt a magánhangzó is visszajön.",
+        "patience": "És minél tovább zeng egy húr, annál pontosabban kell eltalálni. Az A3-nál, tíz másodperc éneklés után az energia tizede marad, ha a hang 28,6 centtel téved, és a húr 0,3 s-ig zeng. 3,4 s-nál ehhez elég 2,5 cent, 10 s-nál 0,9 cent. Ahol sokáig gyűlnek a lökések, ott a kis hiba is kioltja őket idővel.",
+        "caption": "Ugyanaz az A3 húr három utánzengési idővel, mindig tíz másodpercig tiszta hanggal hajtva. Decibelben a pontos találat alatt.",
+        "sharp": "Hosszú éneklésnél ez minden együtt rezgő testre igaz: minél több N rezgést végez magában, míg az energiája tizede marad, annál keskenyebb mindkét oldalon a Δf ablak. Helmholtz táblázatot is közöl róla.",
+        "third": "Ezért a zongora hangolása is megmutatkozik. Az énekhang ötödik részhangja az alaphang oktávjaival tiszta nagytercet alkot, a billentyűk terce azonban 13,7 centtel tágabb. Ha „á”-val A3-at énekel, a C♯6 −38 dB-lel szinte mozdulatlan marad, pedig papíron az volna az ötödik részhang.",
+        "links": "Bővebben:"
+      },
+      "symbols": {
+        "fkn": "a k húr n-edik részhangjának frekvenciája",
+        "n": "a húr részhangjának sorszáma",
+        "fk": "a k húr legmélyebb hangja",
+        "k": "billentyű, balról számolva",
+        "B": "a húr merevsége, mértékegység nélkül",
+        "G": "összegyűlt lökések",
+        "delta": "a két részhang távolsága, másodpercenkénti szögként",
+        "alpha": "milyen gyorsan hal el a húr",
+        "S": "az éneklés ideje",
+        "i": "képzetes egység",
+        "m": "az énekhang részhangjának sorszáma",
+        "f": "énekelt hang",
+        "T": "utánzengés a rezgés tizedéig",
+        "Lk": "a k húr oszlopa",
+        "Ak": "az összes részhangpár együtt",
+        "am": "az m-edik részhang erőssége, a legerősebb 1",
+        "u": "a húr rezgésének sebessége",
+        "v": "milyen gyorsan mozgatja a húrláb",
+        "j": "az oda-vissza út sorszáma",
+        "Df": "hiba, amely az energia tizedét hagyja",
+        "N": "rezgések száma, míg az energia tizede marad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pianoanswers": {
+          "shared": {
+            "title": "A közös felhang",
+            "setting": "„á” az A4-en, csak az E4 lenyomva, utánzengés 0,3 s.",
+            "reads": "Az énekhang harmadik és a húr negyedik részhangja egyaránt 1320 Hz-nél van.",
+            "why": "Azt ellenőrzi, hogy az oldal a megfelelő párt találja-e meg. Az oldalon a kettő 3,8 centre van egymástól, mert a húr temperált és kissé merev: 3,4 s utánzengéssel az E4 −34 dB-en maradna, ezért itt rövid."
+          },
+          "undertone": {
+            "title": "Egy duodecimával mélyebben énekelve",
+            "setting": "„í” az F2-n, csak a C4 lenyomva.",
+            "reads": "Az énekhangnak az a részhangja, amely a C4-et ébreszti: a harmadik.",
+            "why": "Helmholtz kísérletét ellenőrzi, a húrra tett faforgáccsal: akkor ugrik a legnagyobbat, ha olyan hangot ütnek le, amelynek a húr részhangja. Az F az általa említettek között van."
+          },
+          "window": {
+            "title": "Helmholtz táblázata: nyolcadhang",
+            "setting": "Fütty az A2-n, tíz másodperc, utánzengés 0,691 s (kijelezve 0,7).",
+            "reads": "Ha egy test 38 rezgés alatt az energiája tizedére csökken, akkor egy nyolcadhanggal eltérő hangtól is csak tizedet kap: 25 cent.",
+            "why": "Az utánzengés és a pontosság kapcsolatát ellenőrzi. A táblázat kerekített, ezért 1 % megengedett."
+          },
+          "third": {
+            "title": "A mellétaláló terc",
+            "setting": "„á” az A3-on, csak a C♯6 lenyomva.",
+            "reads": "A billentyűk terce 13,69 centtel tágabb a tisztánál, ahol az ötödik részhang van.",
+            "why": "A húrok helyét ellenőrzi: egyenletesen temperáltak, az énekhang viszont pontos többszörösökből áll."
+          },
+          "trips": {
+            "title": "Lökésről lökésre számolva",
+            "setting": "Fütty 10 centtel az A3 fölött, csak az A3 lenyomva, két másodperc, utánzengés 3,4 s.",
+            "reads": "Az A3 oszlopa: 17,0 dB-lel a pontosan eltalált húr alatt.",
+            "why": "Az összegyűlt lökések képletét ellenőrzi egy második úton.",
+            "step": "Helmholtz csak annyit mond, hogy nagyon sok kis lökésnek kell összegyűlnie. Itt mindegyik külön fut oda-vissza, közben veszít egy keveset, és a fázisával számít; ugyanez az összeg a fütyült hangon lévő húrra a nulla. Az oldal egyenletes áramnak veszi a lökéseket, ezért 0,1 % megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "pianoanswers_m": "az énekhang részhangjának sorszáma",
+        "pianoanswers_f": "énekelt hang",
+        "pianoanswers_T": "utánzengés a rezgés tizedéig",
+        "pianoanswers_N": "rezgések száma, míg az energia tizede marad",
+        "pianoanswers_S": "az éneklés ideje",
+        "pianoanswers_j": "az oda-vissza út sorszáma",
+        "pianoanswers_fs": "közös frekvencia",
+        "pianoanswers_fC": "a C4 húr hangja",
+        "pianoanswers_Delta": "a billentyűk terce a tiszta fölött",
+        "pianoanswers_L": "az A3 oszlopa",
+        "pianoanswers_P": "a lökések összege",
+        "pianoanswers_s": "a húr hangja",
+        "pianoanswers_q": "ami egy oda-vissza út után a lökésből marad"
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "neutronbrake": {
+      "at": {
+        "neutron": "A neutron, a building block of atomic nuclei without electric charge, flies through a material and hits one nucleus after another. Fresh from a nuclear fission it travels at about 20,000 km/s.",
+        "page": "Here you choose the nucleus and watch hit by hit. Off lead the neutron bounces almost as fast as it came. The nucleus of ordinary hydrogen weighs almost exactly as much as the neutron: hit in the middle, it flies on in the neutron’s place, and the neutron stands still."
+      },
+      "view_hit": "A neutron hits an atomic nucleus",
+      "view_journey": "Energy of the neutron after each hit",
+      "view_transfer": "Share of the energy given away, by the mass of the nucleus",
+      "play": {
+        "title": "Hit by hit",
+        "hint": "Let the neutron hit hydrogen, and then lead. After that take aim yourself: right in the middle.",
+        "again": "New neutron",
+        "end": "To the end",
+        "nucleus": "Nucleus (mass, neutron = 1)",
+        "nuclei": {
+          "hydrogen": "Hydrogen (1)",
+          "deuterium": "Heavy hydrogen (2)",
+          "carbon": "Carbon (12)",
+          "oxygen": "Oxygen (16)",
+          "lead": "Lead (207)"
+        },
+        "way": "How the neutron hits",
+        "way_chance": "By chance",
+        "way_aimed": "Aimed",
+        "offset": "Distance from the middle",
+        "offset_hint": "0 hits right in the middle; at 1 the two balls would only just graze. Aimed, every hit is the same, which nobody can do in reality.",
+        "hits": "Hits so far",
+        "hits_hint": "Slide to skip hits.",
+        "loss_tile": "Loss per hit, on average",
+        "loss_aimed_tile": "Loss per hit",
+        "total_tile": "Hits of this neutron to the end",
+        "mean_tile": "Hits, average of many neutrons",
+        "status": {
+          "start": "No hit yet: {{energy}}, {{speed}} km/s. Hits this neutron still needs to the end: {{total}}.",
+          "flying": "After hit {{hits}} of {{total}}: {{energy}}, {{speed}} km/s. That is {{share}}% of the speed at the start.",
+          "thermal": "After hit {{hits}}, the last: {{energy}}, {{speed}} km/s. The neutron now counts as slowed: it has no more energy than fits the warmth of a room.",
+          "stopped": "A single hit, and the neutron stands still. The nucleus, just as heavy, now has all its energy."
+        }
+      },
+      "scene": {
+        "before": "Before",
+        "after": "After",
+        "neutron": "Neutron",
+        "nucleus": "Nucleus:",
+        "caption": "Dashed the neutron’s path before the hit, solid the paths after it, all shown for the same time: the shorter a track, the slower. Before each hit the neutron is drawn equally fast again, however slow it already is. The heavier the nucleus, the larger the ball; real nuclei do not look like this."
+      },
+      "journey": {
+        "hits": "Hits",
+        "warm": "As warm as a room: 0.025 eV",
+        "caption": "This neutron’s energy after each hit; each line upwards is a thousand times more. Pale: what is still to come. Dashed: how it goes down on average over many neutrons. The scale ends at 0.001 eV; whatever is lower stands on its floor.",
+        "caption_aimed": "This neutron’s energy after each hit; each line upwards is a thousand times more. Pale: what is still to come. Aimed, each hit takes the same share. The scale ends at 0.001 eV; a neutron standing still is drawn there, too."
+      },
+      "transfer": {
+        "lost": "Energy given away in one hit",
+        "mass": "Mass of the nucleus (neutron = 1)",
+        "caption": "Solid: hit in the middle. Dashed: on average, when chance does the hitting. H hydrogen, D heavy hydrogen, C carbon, O oxygen, Pb lead. No atomic nucleus is lighter than hydrogen’s; the left part holds for balls."
+      },
+      "sweet": {
+        "equal": "What matters is not that the nucleus is heavy but that it is equally heavy. Only then can one hit take everything from the neutron. A partner a hundred times heavier takes as little as one a hundred times lighter, 4% at most.",
+        "why": "A very heavy nucleus hardly gives way; the neutron bounces off like a ball off a wall. A very light partner shoots away and can take only little with it. With equal weights the two swap roles, like two billiard balls: one stops, the other rolls on.",
+        "count": "In this model a neutron needs this many hits on average until it is slowed: 19 on hydrogen, 26 on heavy hydrogen, 116 on carbon, 152 on oxygen, 1890 on lead."
+      },
+      "model": {
+        "push": "In an elastic collision the momentum and the kinetic energy of the two together stay the same. How much of it the neutron gives away depends on two things only: how heavy the nucleus is and how near the middle it is hit.",
+        "kept": "This is the share of its energy the neutron keeps: least when it hits the middle (b = 0), all of it when it only grazes (b = 1). At equal mass α is zero, for lead 0.98.",
+        "chance": "In a material nobody takes aim. The neutron hits every spot of the nucleus’s disc with equal chance, and so every loss between zero and the largest possible is equally likely.",
+        "mean": "On average half of the largest possible loss is gone: 50% of the energy on hydrogen, 14% on carbon, just under 1% on lead.",
+        "water": "So water slows because of its hydrogen: two out of three of its atoms are hydrogen. The oxygen nuclei take only 11% per hit from the neutron on average. Paraffin and many plastics hold a lot of hydrogen, too.",
+        "real": "In reality a heavy nucleus is not quite as powerless as here. A fast neutron can excite it and lose far more energy that way than by merely bouncing off. Once it has become too slow for that, only the bouncing is left.",
+        "caught": "Slowed does not mean gone: even a slow neutron flies on until a nucleus captures it. And this page counts hits, not centimetres; how far it flies between two of them differs from material to material.",
+        "to_cradle": "Balls of equal weight that pass everything on:",
+        "to_reactor": "What neutrons do in a reactor:",
+        "to_shielding": "Against other radiation lead does help:"
+      },
+      "computed": {
+        "system": "No differential equation runs here, just one calculation after another: each hit multiplies the energy by the share that is kept. Chance draws b² evenly between 0 and 1. The count goes from 2 MeV down to 0.025 eV or less, an eighty-millionth.",
+        "decrement": "Because the shares multiply, one counts in logarithms: ξ is how much the logarithm of the energy falls per hit on average. For hydrogen (α = 0) ξ = 1, for lead 0.0096.",
+        "count": "N is the usual formula; for hydrogen it gives 18.2. On average it takes a little more, because the last hit mostly overshoots the mark: 19.2. Here the extra is never more than one hit.",
+        "halving": "A trap: on hydrogen a hit halves the energy on average, and halving 26 times or so gets there. Yet 19 hits are enough on average, because a few direct hits take almost everything and save many others.",
+        "drawn": "Smooth balls are the picture. For real nuclei every loss up to the largest is equally likely as long as the neutron, seen from the common centre of mass, bounces off equally often in all directions. The page assumes this at every energy. The masses are rounded to whole neutron masses.",
+        "left_out": "Left out: that a neutron can excite heavy nuclei and be captured, that the nuclei move themselves, which counts at the end of the way, and that the hydrogen in water is bound in molecules."
+      },
+      "symbols": {
+        "energies": "energy of the neutron before and after the hit",
+        "E": "energy of the neutron before the hit",
+        "b": "distance from the middle, 0 to 1 (1: a graze)",
+        "alpha": "smallest share of the energy that can remain",
+        "A": "mass of the nucleus in neutron masses",
+        "loss": "energy lost per hit, on average",
+        "xi": "average fall of ln E per hit",
+        "N": "number of hits by the usual formula",
+        "mean": "number of hits, average of many neutrons",
+        "ends": "energy at the start and at the mark"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "neutronbrake_E": "energy of the neutron before the hit",
+        "neutronbrake_A": "mass of the nucleus in neutron masses",
+        "neutronbrake_loss": "energy lost per hit, on average",
+        "neutronbrake_xi": "average fall of ln E per hit",
+        "neutronbrake_N": "number of hits by the usual formula",
+        "neutronbrake_mean": "number of hits, average of many neutrons",
+        "neutronbrake_ends": "energy at the start and at the mark",
+        "neutronbrake_v": "speed of the neutron before and after the hit",
+        "neutronbrake_speed": "speed of the neutron",
+        "neutronbrake_joule": "energy of the neutron (0.025 eV = 4.0·10⁻²¹ J)",
+        "neutronbrake_m": "mass of the neutron"
+      },
+      "cases": {
+        "neutronbrake": {
+          "kick": {
+            "title": "Back off lead",
+            "setting": "Lead, aimed at the middle, one hit.",
+            "reads": "The nucleus is 207 times as heavy. The neutron keeps 206/208 of its speed, 99%, and flies back.",
+            "why": "Checks the hit against the formula for two balls that meet head-on. The size only: the neutron turns back."
+          },
+          "half": {
+            "title": "Half on hydrogen",
+            "setting": "Hydrogen, hit by chance.",
+            "reads": "On average the neutron loses half its energy.",
+            "why": "Checks the average loss against MIT’s lecture, which gets it from the even distribution."
+          },
+          "hydrogen": {
+            "title": "18 hits on hydrogen",
+            "setting": "Hydrogen, hit by chance; the usual formula.",
+            "reads": "From 2 MeV to 0.025 eV: ln 80,000,000 = 18.2, over ξ = 1.",
+            "why": "Checks the usual number of hits against Wikipedia’s table, which gives whole hits."
+          },
+          "carbon": {
+            "title": "114 hits on carbon",
+            "setting": "Carbon, hit by chance; the usual formula.",
+            "reads": "With A = 12, ξ = 0.158, and 18.2 over 0.158 gives 115.3.",
+            "why": "Checks the formula for ξ. The table takes ξ = 0.1589 and so comes to a good one hit less."
+          },
+          "slow": {
+            "title": "The mark as a speed",
+            "setting": "A neutron of exactly 0.025 eV. There is nothing to set.",
+            "reads": "The energy and the mass give the speed: 2.19 km/s.",
+            "why": "Checks how energy is turned into speed, as the status line shows it."
+          },
+          "mean": {
+            "title": "One hit more than usual",
+            "setting": "Hydrogen, hit by chance, average of many neutrons.",
+            "reads": "Exactly one hit is added to ln 80,000,000 = 18.2: 19.2.",
+            "why": "Checks the extra to the usual formula where it can be worked out by hand.",
+            "step": "At equal mass E′/E is spread evenly between 0 and 1. Then the hits, marked one after another on ln E, fall like random events, one per unit on average. So 18.2 of them lie above the mark on average, and the hit that goes below it comes on top."
+          }
+        }
+      }
+    }
+  }
+}

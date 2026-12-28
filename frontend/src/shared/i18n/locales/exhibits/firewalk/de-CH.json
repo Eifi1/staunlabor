@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "firewalk": {
+      "at": {
+        "beds": "Zwei Unterlagen sind gleich heiss, 500 °C: links ein Bett aus glühender Holzkohle, rechts ein massiver Block aus nichtrostendem Stahl. Über beiden schwebt ein nackter Fuss. Beide Füsse setzen gleichzeitig auf und bleiben eine halbe Sekunde stehen, so lange, wie ein zügiger Schritt höchstens dauert.",
+        "page": "Die Seite zeigt diesen einen Schritt in Zeitlupe und vergrössert die wenigen Millimeter, auf die es ankommt. Alles ist gerechnet.",
+        "burns": "Auch auf Glut verbrennen sich Menschen die Füsse, manche schwer. Die Seite erklärt, warum heisses Metall noch schlimmer wäre. Sie ist keine Anleitung und sagt nicht, Glut sei ungefährlich."
+      },
+      "view_beds": "Zwei Füsse, einer auf glühenden Kohlen, einer auf einem gleich heissen Block; darunter je ein Schnitt durch Haut und Unterlage in den Farben ihrer Temperatur",
+      "view_profile": "Diagramm: Temperatur beiderseits der Berührungsfläche, für die Glut und für den Block",
+      "view_heat": "Diagramm: Wärme in der Haut während des Schritts; die Kurve des Blocks steigt viel steiler als die der Glut",
+      "play": {
+        "title": "Ein Schritt in Zeitlupe",
+        "hint": "Starten Sie die Zeitlupe und schauen Sie auf die Schnitte unter den Füssen. Wählen Sie danach einen anderen Block oder eine andere Temperatur.",
+        "caption": "Oben stehen die Füsse auf. Darunter ist die Berührungsstelle stark vergrössert: über der weissen Linie die Haut, darunter die Unterlage. Die Farben sind Temperaturen. Was sich bewegt, ist Wärme: Sie dringt in die Haut vor, und die Unterlage kühlt von der Linie her ab.",
+        "profile_caption": "Temperatur in °C beiderseits der Berührungsfläche (senkrechter Strich). Je steiler eine Linie links davon abfällt, desto schlechter liefert die Unterlage Wärme nach.",
+        "block": "Block neben der Glut",
+        "embers": "Glut",
+        "time": "Zeit seit dem Aufsetzen",
+        "step_s": "Dauer des Schritts",
+        "step_s_hint": "Nach dem Physiker David Willey dauert ein zügiger Schritt eine halbe Sekunde oder weniger.",
+        "bed_c": "Temperatur beider Unterlagen",
+        "bed_c_hint": "Bis 600 °C: Bei 660 °C schmilzt Aluminium.",
+        "wood_kg_m3": "Dichte des Holzes vor dem Brand",
+        "wood_kg_m3_hint": "450 kg/m³ sind unsere Annahme. Schwereres Holz gibt dichtere Glut.",
+        "blocks": {
+          "steel": "Stahl",
+          "granite": "Granit",
+          "aluminium": "Aluminium"
+        },
+        "status": {
+          "start": "Beide Unterlagen sind {{bed}} °C heiss, noch berührt sie kein Fuss. Wie viel Wärme gibt jede der Haut in einem Schritt?",
+          "now": "Nach {{ms}} ms: Glut {{ember}} J/cm², {{block}} {{other}} J/cm². Das ist {{times}}-mal so viel."
+        },
+        "tiles": {
+          "below": "{{name}}: Haut in 0.1 mm Tiefe",
+          "drawn": "{{name}}: Wärme kommt aus",
+          "same_s": "{{name}}: so viel wie die Glut nach",
+          "same_c": "{{name}}: gleiche Wirkung mit"
+        }
+      },
+      "scene": {
+        "skin": "Haut",
+        "surface": "Hautoberfläche",
+        "axis_depth": "Tiefe in mm: links Unterlage, rechts Haut",
+        "axis_time": "Zeit seit dem Aufsetzen in ms"
+      },
+      "model": {
+        "intro": "Wo zwei Körper sich berühren, stellt sich sofort eine Temperatur zwischen ihren beiden ein. Sie liegt näher bei dem Körper, der an seiner Oberfläche leichter Wärme aufnimmt oder nachliefert. Wie leicht, sagt die Wärmeeindringzahl e.",
+        "effusivity": "Die Wärmeeindringzahl ist die Wurzel aus dem Produkt von Wärmeleitfähigkeit, Dichte und Wärmekapazität.",
+        "poor": "Die Glut leitet Wärme 163-mal schlechter als der Stahl, und verkohltes Holz ist voller Poren und darum 53-mal weniger dicht. Dass ein Kilogramm Glut mehr Wärme fasst als ein Kilogramm Stahl, macht das nicht wett. In W·s½/(m²·K) hat die Glut 127, die Haut 1000, der Stahl 7630.",
+        "touching": "Die Temperatur an der Berührungsfläche ist das Mittel der beiden, gewichtet mit den Wärmeeindringzahlen. Sie bleibt gleich, solange beide Körper dick genug sind.",
+        "numbers": "Für Haut von 32 °C auf Unterlagen von 500 °C heisst das: 85 °C auf der Glut, 446 °C auf dem Stahl. Die Haut kühlt die Oberfläche der Glut. Der Stahl dagegen heizt die Haut fast auf seine eigene Temperatur.",
+        "heat": "Die Wärme, die bis zur Zeit t in die Haut gegangen ist, wächst mit der Wurzel der Zeit: In der vierfachen Zeit ist es doppelt so viel.",
+        "share": "In einer halben Sekunde sind es auf der Glut 4.2 J für jeden Quadratzentimeter, auf dem Stahl 33.0 J, also 7.9-mal so viel. Sind beide Unterlagen gleich heiss, hängt dieses Verhältnis im Modell weder von ihrer Temperatur noch von der Zeit ab. Granit gibt 6.2-mal so viel wie die Glut, Aluminium 8.5-mal.",
+        "depth": "Die Glut gibt nur aus ihrem äussersten Millimeter; was tiefer liegt, kommt in dieser Zeit kaum nach. Im Stahl kommt die Wärme aus 2.7 mm Tiefe, im Aluminium aus 13 mm."
+      },
+      "computed": {
+        "intro": "Haut und Unterlage gelten als so dick, dass ein Schritt an ihrer fernen Seite nichts ändert. Dann hat die Wärmeleitungsgleichung eine geschlossene Lösung, und die Seite setzt nur Zeit und Stoff ein.",
+        "profile": "Die Temperatur in der Haut in der Tiefe x. In der Unterlage gilt dasselbe mit ihrer Temperatur und ihrem α.",
+        "reach": "So tief ist die Änderung bis zur Zeit t ungefähr vorgedrungen.",
+        "ember": "Messwerte für ein Glutbett haben wir nicht gefunden. An seiner Stelle steht verkohltes Holz bei 500 °C, wie es Eurocode 5 für Holz im Brand angibt: 0.090 W/(m·K), 1200 J/(kg·K) und 33 % der Dichte des trockenen Holzes. Dass dieses 450 kg/m³ wiegt, ist unsere Annahme. Mit 300 kg/m³ wird die Haut an der Oberfläche 76 °C warm, und der Stahl gibt 9.4-mal so viel wie die Glut; mit 900 kg/m³ sind es 103 °C und 5.8-mal. Die Stoffwerte bleiben bei jeder Temperatur gleich. Mit denen, die dieselbe Tabelle für 600 °C nennt, wären es auf Glut von 500 °C 102 statt 85 °C.",
+        "others": "Die Werte von Stahl, Granit und Aluminium stammen aus der Stoffdatenbank von Thermtest, die der Haut aus einer Tabelle von Lasance (Electronics Cooling, 2007). Die Haut ist zu Beginn 32 °C warm.",
+        "left_out": "Nicht gerechnet sind die Asche auf der Glut und die Lücken zwischen den Kohlen, wegen denen nur ein Teil der Sohle aufliegt; die dicke Hornhaut der Sohle, Schweiss und Blut; dass Glut weiterbrennt und an der Haut kleben kann; und die Schritte davor. Auch die Strahlung fehlt. Wo die Haut einer schwarzen Fläche von 500 °C nur gegenübersteht, kämen in einer halben Sekunde 1.0 J auf den Quadratzentimeter, etwa ein Viertel dessen, was die Berührung bringt. Ob sich jemand verbrennt, rechnet die Seite nicht aus.",
+        "tested": "Die Tests der Seite rechnen die ersten 50 ms auf der Glut ein zweites Mal, in Schichten von einem Hundertstelmillimeter, und finden dieselbe Wärme auf ein Prozent genau. David Willey von der Universität Pittsburgh in Johnstown schreibt, Haut leite nur etwa viermal besser als grobe Holzkohle; hier ist es 4.4-mal."
+      },
+      "sweet": {
+        "answer": "Glut ist heiss, aber sie hat an ihrer Oberfläche wenig Wärme bereit und liefert sie langsam nach. Darum gibt sie der Haut im Modell nur ein Achtel dessen, was gleich heisser Stahl in derselben Zeit gibt. Anders gesagt: Der Stahl hat schon nach 8 ms so viel abgegeben wie die Glut in der ganzen halben Sekunde. Und Stahl von nur 92 °C würde die Haut gleich stark erwärmen wie die Glut von 500 °C.",
+        "caption": "Wärme in J auf jeden Quadratzentimeter Haut während Ihres Schritts. Die punktierte Linie ist, was die Glut im ganzen Schritt gibt. Der Punkt zeigt, wann der Block so viel gegeben hat.",
+        "burns": "Harmlos ist das nicht. Im Modell ist die Haut auf der Glut nach einer halben Sekunde in einem Zehntelmillimeter Tiefe 74 °C warm. Schaden beginnt laut einem Bericht des amerikanischen National Bureau of Standards (1981) bei 44 °C. Wie schwer er wird, hängt davon ab, wie weit die Haut darüber kommt und wie lange; bei genau 44 °C dauert es Stunden. Bei einer Zeremonie in Keelung in Taiwan verbrannten sich zwölf Menschen die Fusssohlen. Bei acht von ihnen waren es Verbrennungen mindestens zweiten Grades auf mehr als einem Prozent der Körperoberfläche.",
+        "london": "Andere kamen besser davon. 1935 und 1937 liess ein Rat der Universität London Feuerläufe untersuchen, 1935 auf Eichenglut von etwa 430 °C. Drei der Läufer blieben laut Willey unverletzt, die übrigen hatten schlimmstenfalls kleine Blasen. Der Rat erklärte es mit der geringen Wärmeleitfähigkeit des glühenden Holzes und der kurzen Berührung, nicht mit Glauben oder übernatürlichen Kräften. Dass es milder ausging als im Modell, passt zu dem, was es weglässt: Asche, Lücken und Hornhaut.",
+        "link_contact": "Dieselbe Rechnung bei Zimmertemperatur erklärt, warum sich Metall kalt anfühlt:",
+        "link_sauna": "Wie wenig Wärme heisse Luft der Haut gibt, zeigt"
+      },
+      "symbols": {
+        "e": "Wärmeeindringzahl (Effusivität)",
+        "k": "Wärmeleitfähigkeit",
+        "rho": "Dichte",
+        "c": "spezifische Wärmekapazität",
+        "Tm": "Temperatur an der Berührungsfläche",
+        "T1": "Temperatur der Unterlage",
+        "T2": "Temperatur der Haut vor dem Schritt",
+        "e1": "Wärmeeindringzahl der Unterlage",
+        "e2": "Wärmeeindringzahl der Haut",
+        "Q": "Wärme, die je Fläche in die Haut gegangen ist",
+        "t": "Zeit seit dem Aufsetzen",
+        "T": "Temperatur in der Tiefe x",
+        "erfc": "komplementäre Fehlerfunktion: fällt von 1 an der Oberfläche auf 0 in der Tiefe",
+        "x": "Tiefe unter der Oberfläche",
+        "alpha": "Temperaturleitfähigkeit",
+        "delta": "Tiefe, bis zu der die Änderung gekommen ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firewalk": {
+          "conducts": {
+            "title": "Haut gegen Holzkohle",
+            "setting": "Die Haut der Seite und verkohltes Holz bei 500 °C.",
+            "reads": "Haut oder Fleisch leitet Wärme nur etwa viermal besser als grobe Holzkohle.",
+            "why": "Prüft den wichtigsten Stoffwert der Glut an einer Quelle, die mit der Tabelle nichts zu tun hat: 0.40 durch 0.090 ist 4.4. Die Quelle sagt «etwa», darum sind 12 % Abweichung erlaubt."
+          },
+          "touching": {
+            "title": "Die Haut auf der Glut",
+            "setting": "Glut von 500 °C aus Holz von 450 kg/m³, Haut von 32 °C.",
+            "reads": "Zwei dicke Körper, die sich berühren, treffen sich beim Mittel ihrer Temperaturen, gewichtet mit den Wärmeeindringzahlen.",
+            "why": "Prüft die Zahl unter dem linken Schnitt: 84.6 °C. Ohne die Gewichte wären es 266 °C."
+          },
+          "drawn": {
+            "title": "Der äusserste Millimeter",
+            "setting": "Dieselbe Glut nach 0.5 s.",
+            "reads": "Die Eindringtiefe ist ungefähr 2√(α·t).",
+            "why": "Prüft, aus welcher Tiefe die Glut ihre Wärme holt: 1.005 mm. Nur weil das viel weniger ist als die Dicke einer Kohle, darf die Rechnung sie als beliebig dick behandeln."
+          },
+          "heat": {
+            "title": "Wärme eines Schritts",
+            "setting": "Haut von 32 °C, 0.5 s auf Glut von 500 °C.",
+            "reads": "Wird die Oberfläche eines dicken Körpers auf fester Temperatur gehalten, fliesst im Mittel bis zur Zeit t₁ der Wärmestrom (2/√π)·k·(T₀ − Tᵢ)/√(α·t₁) hinein.",
+            "why": "Prüft die Wärme in der Haut: 41 974 J/m², also 4.2 J/cm². Die Seite rechnet sie aus der Glut, die Quelle hier aus der Haut; beide müssen gleich sein.",
+            "step": "Die Berührung hält die Oberfläche der Haut auf Tₘ. Mit T₀ = Tₘ und mal der Zeit wird aus dem mittleren Strom die Wärme Q = 2·e₂·(Tₘ − T₂)·√(t/π)."
+          },
+          "below": {
+            "title": "Ein Zehntelmillimeter tief",
+            "setting": "Dieselbe Haut nach 0.5 s, 0.1 mm unter der Oberfläche.",
+            "reads": "In einem dicken Körper mit fester Oberflächentemperatur ist T = Tᵢ + (T₀ − Tᵢ)·erfc(x/(2√(α·t))).",
+            "why": "Prüft die Temperatur in der Tiefe, 74.2 °C, und damit die Farben und Linien der Zeichnungen.",
+            "step": "T₀ ist die Temperatur an der Berührungsfläche aus der gewichteten Formel, Tᵢ sind die 32 °C der Haut."
+          },
+          "steel": {
+            "title": "Stahl gegen Glut",
+            "setting": "Beide 500 °C heiss, je 0.5 s.",
+            "reads": "Die Wärme in die Haut wächst mit dem Abstand der Berührungstemperatur von der Haut.",
+            "why": "Prüft die Antwort der Seite: 7.87-mal so viel Wärme. Wer nur die Wärmeleitfähigkeiten vergleicht, käme auf 163.",
+            "step": "Setzt man die Berührungstemperatur in Q ein, kürzen sich Zeit und Temperaturen weg. Es bleibt ein Verhältnis aus den drei Wärmeeindringzahlen."
+          }
+        }
+      },
+      "symbols": {
+        "firewalk_k1": "Wärmeleitfähigkeit der Glut",
+        "firewalk_k2": "Wärmeleitfähigkeit der Haut",
+        "firewalk_Tm": "Temperatur an der Berührungsfläche",
+        "firewalk_T1": "Temperatur der Unterlage",
+        "firewalk_T2": "Temperatur der Haut vor dem Schritt",
+        "firewalk_e1": "Wärmeeindringzahl der Unterlage",
+        "firewalk_e2": "Wärmeeindringzahl der Haut",
+        "firewalk_delta": "Tiefe, bis zu der die Änderung gekommen ist",
+        "firewalk_alpha": "Temperaturleitfähigkeit",
+        "firewalk_t": "Zeit seit dem Aufsetzen",
+        "firewalk_Q": "Wärme, die je Fläche in die Haut gegangen ist",
+        "firewalk_T": "Temperatur in der Tiefe x",
+        "firewalk_erfc": "komplementäre Fehlerfunktion: fällt von 1 an der Oberfläche auf 0 in der Tiefe",
+        "firewalk_x": "Tiefe unter der Oberfläche",
+        "firewalk_alpha2": "Temperaturleitfähigkeit der Haut",
+        "firewalk_QS": "Wärme vom Stahl",
+        "firewalk_QG": "Wärme von der Glut",
+        "firewalk_eS": "Wärmeeindringzahl des Stahls",
+        "firewalk_eG": "Wärmeeindringzahl der Glut"
+      }
+    }
+  }
+}

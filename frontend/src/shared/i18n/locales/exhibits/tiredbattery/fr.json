@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "tiredbattery": {
+      "at": {
+        "torch": "Une lampe de poche s’éteint. On en sort la pile et on la met dans une horloge murale : l’horloge fait tic-tac comme si de rien n’était.",
+        "set": "Ici, une pile se trouve entre les deux appareils. Videz-la et voyez lequel abandonne le premier. Réglez aussi ce dont la lampe a besoin et le froid qu’il y fait."
+      },
+      "view_scene": "Une pile entre une lampe de poche et une horloge murale",
+      "view_power": "La puissance de la pile selon le courant, avec le besoin de la lampe",
+      "view_voltage": "La tension selon la charge, au repos et dans la lampe",
+      "scene": {
+        "torch": "Lampe de poche",
+        "clock": "Horloge",
+        "lit": "éclaire",
+        "dark": "éteinte",
+        "runs": "marche",
+        "stopped": "arrêtée"
+      },
+      "power": {
+        "up": "Puissance",
+        "along": "Courant",
+        "need": "La lampe veut {{power}} W",
+        "caption": "La courbe montre ce que la pile fournit à chaque courant. En pâle : elle y est sous 0,8 V et la lampe abandonne. Le point est la lampe allumée. Si la partie vive de la courbe reste entièrement sous la ligne tiretée, il fait noir."
+      },
+      "voltage": {
+        "up": "Tension",
+        "along": "Charge restante",
+        "clock": "dans l’horloge",
+        "torch": "dans la lampe"
+      },
+      "play": {
+        "title": "Une pile, deux appareils",
+        "hint": "Laissez la charge s’épuiser ou déplacez le curseur. Ensuite : jusqu’où va la même pile par grand froid, ou avec une lampe plus faible ?",
+        "caption": "Les deux appareils avec la même pile : que feraient-ils maintenant ? Sous la pile figurent sa charge et sa tension au repos, donc sans appareil. Les aiguilles tournent seulement pour montrer que l’horloge marche, pas à leur vraie allure.",
+        "charge": "Charge restante",
+        "power": "Puissance de la lampe",
+        "power_hint": "Ce que la lampe exige de la pile. Son électronique garde la lumière constante et a besoin d’au moins 0,8 V. La valeur est choisie ici.",
+        "celsius": "Température dans la lampe",
+        "celsius_hint": "Le froid augmente la résistance dans la pile. L’horloge est dans la pièce, cela ne la concerne pas.",
+        "frost": "Gel",
+        "warm": "Au chaud",
+        "inner": "Résistance interne",
+        "most": "Au plus pour la lampe",
+        "heat": "Reste en chaleur dans la pile",
+        "torch_left": "La lampe éclaire encore",
+        "clock_left": "L’horloge marche encore",
+        "clock_drop": "L’horloge abaisse la tension de",
+        "status": {
+          "both": "Charge {{charge}} % : la lampe reçoit ses {{need}} W sous {{under}} V. La pile ne peut pas donner plus de {{most}} W. L’horloge marche aussi.",
+          "dark": "Charge {{charge}} % : trop faible pour la lampe. Il lui faut {{need}} W et la pile n’en donne que {{most}} W. L’horloge marchera encore {{days}} d.",
+          "light": "Charge {{charge}} % : maintenant, l’horloge est arrêtée. Sous 1,2 V, elle ne marche pas et, même au repos, la pile n’a plus que {{rest}} V au mieux. À cette faible lampe, cela suffit encore.",
+          "none": "Charge {{charge}} % : les deux sont arrêtés. Même au repos, la pile n’a plus que {{rest}} V au mieux, trop peu pour l’horloge, et avec {{most}} W elle donne trop peu de puissance pour la lampe."
+        }
+      },
+      "model": {
+        "intro": "Une pile ne contient pas seulement une tension, mais aussi une résistance : le courant doit traverser la pile elle-même. On se la représente comme une source de tension parfaite suivie d’une résistance.",
+        "drop": "Plus le courant est fort, plus la pile perd de tension en elle-même. Sans courant, on mesure toute la tension, même sur une pile fatiguée.",
+        "power": "La puissance pour l’appareil est la tension multipliée par le courant. Le dernier terme est la chaleur qui reste dans la pile. Elle croît avec le carré du courant et finit par manger le gain : plus de courant donne alors moins de puissance, et non davantage.",
+        "most": "C’est le plus que la pile puisse donner à la lampe sans tomber sous 0,8 V. Quand elle s’use, sa tension au repos baisse et sa résistance monte : 0,45 Ω pleine, 0,61 Ω à moitié vide, 0,90 Ω vide. Les deux abaissent la limite, de 1,40 W à 0,27 W.",
+        "cold": "Le froid agit comme l’âge. Energizer écrit qu’il freine les réactions chimiques et rend les ions de l’électrolyte moins mobiles ; à −20 °C, la résistance d’une pile neuve est dans son diagramme 2,7 fois celle à 20 °C. Dans ce modèle, même une pile pleine ne donne alors plus que 0,52 W. Mais aucune charge n’est perdue : au chaud, la puissance revient.",
+        "chemistry": "Dans une pile alcaline, ce sont le zinc et le dioxyde de manganèse qui s’usent. Le zinc devient de l’oxyde de zinc, et le dioxyde de manganèse reçoit les électrons. Energizer attribue la hausse de la résistance à des sous-produits qui se forment à la surface des électrodes et aux substances qui viennent à manquer."
+      },
+      "computed": {
+        "intro": "Les courbes de la pile sont mesurées, non calculées. En 2004, Texas Instruments a vidé une pile AA à 330 mW constants et relevé la tension au repos et en charge. Wikipédia donne les deux courbes pour chaque dixième de la charge ; entre eux, cette page trace des droites.",
+        "inner": "La résistance découle des deux tensions : ce qui manque en charge, divisé par le courant. Qu’elle reste la même pour des courants plus forts ou plus faibles est une hypothèse. Les 330 mW ont sans doute été mesurés à la sortie du convertisseur qui élève la tension ; la pile a alors fourni un peu plus, et sa résistance serait un peu plus petite.",
+        "under": "La tension dans la lampe allumée. Si elle baisse, l’électronique tire plus de courant pour garder la même puissance, ce qui abaisse encore la tension. Avec une pile pleine et 1 W, elle est de 1,22 V.",
+        "hours": "La durée d’éclairage est la somme de 200 petits pas de la charge. La charge totale est prise à 2 Ah : c’est ce qu’une pile AA de Duracell a donné à 0,25 W, selon sa fiche technique, avant d’atteindre 0,8 V.",
+        "compared": "Est-ce juste ? À 0,5 W, la lampe tient ici 3,8 h ; la pile de Duracell a tenu 3,7 h. À 1 W, ce n’est ici que 0,5 h, là-bas environ 0,9 h : dans le modèle, des lampes aussi fortes s’éteignent trop tôt. Et la pile de Texas Instruments elle-même a tenu environ 5,2 h à 330 mW au lieu de 6,7 h. Les piles diffèrent.",
+        "left_out": "On laisse de côté le fait qu’une pile récupère pendant une pause, qu’elle donne plus de charge à faible courant et qu’elle en perd aussi un peu d’elle-même au fil des ans. Une lampe plus ancienne, à ampoule et sans électronique, ne s’éteindrait pas d’un coup : elle faiblirait peu à peu."
+      },
+      "sweet": {
+        "answer": "Une pile n’est jamais vide que pour un appareil donné : quand elle ne peut plus lui fournir sa puissance sous une tension suffisante. Pour la lampe de 1 W, dans ce modèle, c’est déjà le cas quand il reste 77 % de la charge ; à une pile de Duracell, d’après le diagramme du fabricant, il en restait alors environ 60 %. L’horloge marche encore 370 jours avec elle.",
+        "caption": "La même pile, pleine au bord gauche, vide au bord droit. Dans l’horloge, elle garde presque sa tension au repos ; dans la lampe de 1 W, celle-ci s’effondre. Les points montrent où l’appareil s’arrête, les lignes tiretées combien de volts il lui faut.",
+        "torch": "Juste avant de s’éteindre, la lampe tire 1,25 A, et 41 % du travail reste en chaleur dans la pile. Un instant plus tard, aucun courant ne peut plus fournir ce watt sans que la tension tombe sous 0,8 V. L’horloge, elle, demande moins d’un quatre-millième de cela. Elle n’abaisse même pas la tension d’un dixième de millivolt.",
+        "clock": "Voilà combien de temps dure la charge. Le calcul prend 150 µA et au moins 1,2 V. Ces valeurs viennent de la fiche technique d’un mouvement d’horloge à deux piles AA, avec balancier et sonnerie ; l’entraînement du balancier n’y est pas compris, et ici une seule pile ne fait tourner que les aiguilles. Au repos, elle a 1,2 V jusqu’à ce qu’il reste 10 %. Une pile neuve y suffit 500 jours. Des mouvements plus économes marchent plus longtemps.",
+        "tester": "C’est pourquoi un voltmètre sur une pile au repos trompe : à 77 %, il affiche encore 1,37 V dans ce modèle. Energizer conseille de mesurer la tension en charge, pour une pile de 1,5 V sur environ 10 Ω.",
+        "links": "D’où vient la tension, ce qui bouge dans une batterie rechargeable et ce que représente une petite consommation sur un an :"
+      },
+      "symbols": {
+        "V": "la tension que reçoit l’appareil",
+        "V0": "la tension de la pile au repos",
+        "r": "la résistance dans la pile",
+        "I": "le courant",
+        "P": "la puissance que reçoit l’appareil",
+        "Vmin": "la tension minimale dont la lampe a besoin, 0,8 V",
+        "VT": "la tension dans l’essai, sous 330 mW",
+        "PT": "la puissance dans l’essai, 0,33 W",
+        "t": "la durée de marche de l’appareil",
+        "Q": "la charge utilisable ; 1 Ah vaut 3600 coulombs",
+        "Pmax": "la plus grande puissance que la pile puisse donner à la lampe"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "tiredbattery_V": "la tension que reçoit l’appareil",
+        "tiredbattery_V0": "la tension de la pile au repos",
+        "tiredbattery_r": "la résistance dans la pile",
+        "tiredbattery_I": "le courant",
+        "tiredbattery_P": "la puissance que reçoit l’appareil",
+        "tiredbattery_Vmin": "la tension minimale dont la lampe a besoin, 0,8 V",
+        "tiredbattery_VT": "la tension dans l’essai, sous 330 mW",
+        "tiredbattery_PT": "la puissance dans l’essai, 0,33 W",
+        "tiredbattery_t": "la durée de marche de l’appareil",
+        "tiredbattery_Q": "la charge utilisable ; 1 Ah vaut 3600 coulombs",
+        "tiredbattery_f": "combien de fois la résistance est plus élevée par ce froid qu’à 20 °C",
+        "tiredbattery_Vm": "la tension moyenne dans la lampe"
+      },
+      "cases": {
+        "tiredbattery": {
+          "loaded": {
+            "title": "À moitié vide sous 330 mW : 1,12 V",
+            "setting": "Charge 50 %, une lampe de 0,33 W, 20 °C.",
+            "reads": "La tension dans la lampe.",
+            "why": "Vérifie que la page restitue la mesure. Ce n’est pas une preuve indépendante : la résistance vient du même tableau."
+          },
+          "tester": {
+            "title": "Un cinquième restant, testé : 1,1 V",
+            "setting": "Charge 20 %. Sur 10 Ω, 1,1 V font une puissance de 0,121 W ; c’est ce que tire ici la lampe.",
+            "reads": "La tension dans la lampe.",
+            "why": "Compare avec la règle pratique d’Energizer. La page donne 1,17 V : c’est une autre pile, et la source dit « environ »."
+          },
+          "half": {
+            "title": "Une lampe de 0,5 W : 3,7 h",
+            "setting": "Pile pleine, une lampe de 0,5 W, 20 °C.",
+            "reads": "Combien de temps la lampe éclaire avant de s’éteindre.",
+            "why": "Compare avec une pile de Duracell jusqu’à 0,8 V, lu sur le diagramme de sa fiche technique. La page donne 3,79 h."
+          },
+          "dark": {
+            "title": "Quand la lampe s’éteint : à 77 %",
+            "setting": "Une lampe de 1 W, 20 °C.",
+            "reads": "La charge qui reste à l’extinction.",
+            "why": "Vérifie la réponse de la page : la charge à laquelle on obtient encore tout juste 1 W sous 0,8 V.",
+            "step": "À 80 %, le côté gauche vaut 0,8 · 0,58 = 0,464 et le droit 0,423 : cela suffit. À 70 %, ce sont 0,432 et 0,509 : cela ne suffit pas. L’excédent passe donc de 0,041 à −0,077 et s’annule après 0,35 du chemin, à 76,5 %."
+          },
+          "frost": {
+            "title": "Pile pleine par gel : 1,2 Ω",
+            "setting": "Pile pleine, −20 °C dans la lampe.",
+            "reads": "La résistance dans la pile.",
+            "why": "Vérifie comment la page fait entrer le froid dans la résistance.",
+            "step": "De l’essai : (1,59 − 1,49) · 1,49 / 0,33 = 0,4515 Ω à 20 °C. Le diagramme d’Energizer a 0,4 Ω à −20 °C et 0,15 Ω à 20 °C, soit 2,67 fois plus : 1,204 Ω."
+          },
+          "clock": {
+            "title": "Une pile neuve dans l’horloge : 500 jours",
+            "setting": "Pile pleine.",
+            "reads": "Combien de jours l’horloge marche encore.",
+            "why": "Vérifie la durée de marche de l’horloge. La fiche technique promet « ≥ 6 mois », mais pour un mouvement à deux piles qui sonne aussi et entraîne un balancier. On n’en reprend que les 150 µA sans balancier et les 1,2 V, ici pour une seule pile.",
+            "step": "Sur 2 Ah, 90 % sont utilisables jusqu’à ce que la tension au repos tombe à 1,2 V : 1,8 Ah. Divisé par 0,00015 A, cela fait 12000 h, soit 500 jours."
+          }
+        }
+      }
+    }
+  }
+}

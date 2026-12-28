@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "hairraiser": {
+      "at": {
+        "ball": "Un motor mueve una cinta ancha de goma. Sube por una columna hasta una bola metálica hueca y vuelve a bajar. Sobre la bola hay una cabellera. Al poco tiempo los pelos se levantan, como si todos quisieran alejarse unos de otros.",
+        "belt": "La goma no roza los pelos. Es una cinta transportadora: abajo se carga y arriba, dentro de la bola, un peine metálico le quita la carga. Así llega carga a la bola, trozo a trozo. Aquí usted ajusta la cinta, la bola, el aire y los pelos.",
+        "first": "En 1929 Robert Van de Graaff construyó su primer modelo con una lata, una cinta de seda y un motor pequeño. Alcanzó 80 000 voltios."
+      },
+      "view_machine": "Una bola metálica con pelos sobre una columna; dentro, una cinta que sube carga",
+      "view_chart": "Tensión de la bola en el tiempo",
+      "view_inside": "La carga es rechazada desde fuera y por dentro va a la pared",
+      "scene": {
+        "belt": "Cinta",
+        "leak": "Fuga",
+        "outside": "Desde fuera:",
+        "outside_then": "la bola la rechaza.",
+        "inside": "Por dentro:",
+        "inside_then": "nada la rechaza."
+      },
+      "chart": {
+        "voltage": "Tensión de la bola (kV)",
+        "time": "Tiempo desde la bola vacía",
+        "leak": "Fin por fuga: {{kv}} kV",
+        "spark": "Chispa a {{kv}} kV",
+        "caption": "Así se carga la bola vacía, en el tiempo de la máquina. El punto es la bola ahora. Lo que queda fuera del dibujo está escrito arriba con una flecha."
+      },
+      "play": {
+        "title": "Cinta, bola y pelos",
+        "hint": "Los botones eligen el aire, los deslizadores todo lo demás. El reloj va cinco veces más lento que en la realidad.",
+        "caption": "Los puntos de color son carga: a la derecha de la cinta sube, en la bola se acumula, y la línea discontinua de la izquierda muestra lo que se escapa. Cuando el borde de la bola está lleno de puntos, el aire cede y salta una chispa a la bolita conectada a tierra. Cada pelo dibujado representa muchos. La cinta está dibujada aún más lenta que el reloj.",
+        "full": "Cargar del todo",
+        "charge_uc": "Carga en la cinta",
+        "charge_uc_hint": "en cada metro cuadrado; en una cara el aire no permite más de unos 26,6",
+        "speed_m_s": "Velocidad de la cinta",
+        "speed_m_s_hint": "aquí la cinta mide 5 cm de ancho",
+        "leak_gohm": "Resistencia de la fuga",
+        "leak_gohm_hint": "cuanto mayor, menos se escapa. Los valores del aire húmedo y del seco son supuestos",
+        "radius_cm": "Radio de la bola",
+        "radius_cm_hint": "una bola mayor aguanta más tensión",
+        "hairs_cm2": "Pelos por centímetro cuadrado",
+        "hairs_cm2_hint": "en una cabeza hay de media más de 200",
+        "hair_cm": "Longitud de los pelos",
+        "hair_cm_hint": "aquí un pelo tiene 0,07 mm de grosor",
+        "current": "La cinta trae",
+        "leak": "La fuga pone fin a",
+        "spark": "Chispa a",
+        "hair_from": "El pelo se levanta desde",
+        "lift": "Tirón en un pelo, en pesos de pelo",
+        "ball_charge": "Carga de la bola",
+        "energy": "Energía de la bola",
+        "drag": "La bola frena la cinta con",
+        "drag_note": "el motor da para ello {{w}} W",
+        "airs": {
+          "start": "Aire del inicio",
+          "damp": "Aire húmedo",
+          "dry": "Aire seco"
+        },
+        "status": {
+          "empty": "La bola está vacía.",
+          "climb": "La bola está a {{kv}} kV y subiendo: la cinta trae más de lo que se escapa. Termina a {{end}} kV.",
+          "steady": "La bola está a {{kv}} kV, y ahí se queda: se escapa tanto como trae la cinta.",
+          "falls": "La bola está a {{kv}} kV y bajando a {{end}} kV: se escapa más de lo que trae la cinta.",
+          "to_spark": "La bola está a {{kv}} kV. A {{end}} kV el aire cede y una chispa vacía la bola.",
+          "spark": "La bola está a {{kv}} kV: el aire no aguanta más. Si la cinta sigue, salta la chispa."
+        },
+        "hair": {
+          "up": "El pelo de la coronilla está de punta.",
+          "down": "El pelo de la coronilla está tumbado."
+        }
+      },
+      "model": {
+        "intro": "Tres cosas deciden la tensión: lo que trae la cinta, el sitio que tiene la bola para la carga y lo que vuelve a escaparse.",
+        "belt": "En cada segundo la cinta trae la carga que lleva el trozo que ha pasado. Cuánta hay ya en la bola no aparece en la fórmula.",
+        "ball": "La tensión es la carga dividida por la capacidad, y la capacidad de una bola aislada crece con su radio.",
+        "numbers": "Con los valores iniciales de la página son 5 µA, una corriente minúscula. Pero la bola, de 15 cm de radio, solo tiene 16,7 pF. Cada centímetro de cinta trae 0,01 µC y la sube 0,6 kV. Si no se perdiera nada, 167 porciones así darían ya cien mil voltios.",
+        "leak": "Una parte se escapa por la cinta, la columna y el aire; en el modelo, tanto más cuanto mayor es la tensión. Esta sube hasta que la fuga se lleva tanto como trae la cinta: a U = R·I, 100 kV con los valores iniciales.",
+        "spark": "Si la fuga es pequeña, el límite lo pone el aire. Con unos 30 kV por centímetro conduce. Una bola lisa de 15 cm de radio llegaría así a 450 kV como mucho; en realidad el agujero, la columna y los pelos adelantan la chispa.",
+        "motor": "La cinta sube su carga en contra del rechazo de la bola. Para eso trabaja el motor: con los valores iniciales y a 100 kV, con 0,5 W, y la cinta va entonces 0,1 N más dura que vacía.",
+        "hair_intro": "La carga llega hasta las puntas de los pelos. Las cargas iguales se rechazan, y así cada metro cuadrado de la superficie recibe un tirón hacia fuera. Los pelos se reparten ese tirón.",
+        "hair": "Un pelo de la coronilla se levanta en cuanto su parte del tirón supera su peso. Con los valores iniciales ocurre desde 50 kV, y a 100 kV el tirón es cuatro veces el peso.",
+        "head": "Con los valores iniciales la bola lleva 5 pelos por centímetro cuadrado. Tan densos como en una cabeza, con 200, unos pelos de 20 cm no se levantarían en este modelo hasta 318 kV. Donde hay pocos pelos sueltos, a cada uno le toca más tirón. El modelo calcula una cabellera sobre la bola, no una persona que la toca.",
+        "to_kelvin": "También unas gotas que caen pueden llevar carga a un recipiente hasta que salta la chispa:",
+        "to_doorhandle": "Lo que una chispa pasa a una persona:"
+      },
+      "computed": {
+        "climb": "Así va la tensión desde un valor U₀ hacia R·I. Con los valores iniciales τ = 0,33 s; un segundo después de la bola vacía se llega a 95 kV. Si antes alcanza el límite del aire, la página la pone a cero y todo vuelve a empezar.",
+        "assumed": "Son supuestos el ancho, la velocidad y la carga de la cinta, y la fuga. El valor inicial de la fuga, 20 GΩ, está elegido para que salgan 100 kV. Una máquina didáctica de la Case Western Reserve University da unos 5 µA y 150 kV en un día seco; a eso le corresponden 30 GΩ.",
+        "left_out": "Se omite: cómo recibe la cinta su carga abajo, la carga que baja por el otro lado, que el polvo, las puntas y los propios pelos dejan escapar mucho más a alta tensión, la rigidez y la inercia de los pelos y el tirón más fuerte en el borde de la cabellera."
+      },
+      "sweet": {
+        "answer": "Porque la cinta entrega su carga dentro de la bola. Desde fuera, la bola cargada rechazaría cualquier carga más. Pero dentro de una bola metálica hueca no se nota nada de su carga. Allí cada porción pasa de la cinta a la pared y se va enseguida al exterior, por llena que esté ya la bola. Así crece la tensión porción a porción.",
+        "caption": "A la izquierda, la carga viene de fuera y es rechazada. A la derecha está dentro de la bola hueca, donde no hay campo, y va a la pared.",
+        "motor": "La goma, pues, no crea la tensión: solo transporta. La energía viene del motor: en la subida la bola empuja la cinta hacia atrás, tanto más cuanto más llena está."
+      },
+      "symbols": {
+        "I": "corriente que trae la cinta",
+        "sigma": "carga en cada metro cuadrado de cinta",
+        "w": "ancho de la cinta",
+        "v": "velocidad de la cinta",
+        "U": "tensión de la bola",
+        "Q": "carga de la bola",
+        "C": "capacidad de la bola",
+        "eps": "constante eléctrica",
+        "r": "radio de la bola",
+        "t": "tiempo",
+        "R": "resistencia de la fuga",
+        "Umax": "tensión máxima en el aire",
+        "Emax": "campo con el que el aire conduce",
+        "P": "potencia del motor para la carga",
+        "F": "fuerza con la que la bola frena la cinta",
+        "n": "pelos en cada metro cuadrado",
+        "m": "masa de un pelo",
+        "g": "aceleración de caída libre",
+        "U0": "tensión al principio",
+        "tau": "constante de tiempo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hairraiser": {
+          "ball": {
+            "title": "Una bola de 30 cm: 450 kV",
+            "setting": "Radio 15 cm; el aire conduce a 30 kV/cm.",
+            "reads": "Wikipedia: una bola pulida de 30 cm de diámetro llegaría a unos 450 kV.",
+            "why": "Comprueba el límite que pone el aire."
+          },
+          "capacity": {
+            "title": "Capacidad con 20 cm de radio: 22,24 pF",
+            "setting": "La bola del inicio, pero con 20 cm de radio.",
+            "reads": "Wikipedia da 22,24 pF para la bola de un generador de cinta con 20 cm de radio.",
+            "why": "Comprueba cuánta carga hace falta para un voltio. La página da 22,25 pF; la última cifra de la fuente es algo baja."
+          },
+          "belt": {
+            "title": "La cinta no lleva más: 6,64 µA",
+            "setting": "Cinta de 5 cm de ancho, 5 m/s, con toda la carga que el aire permite en una cara.",
+            "reads": "De Queiroz: la corriente es la mayor carga por superficie por la superficie que mueve la cinta en un segundo.",
+            "why": "Comprueba la corriente de la cinta. La fuente redondea a 26,55 µC/m²; por eso se admite una milésima de diferencia."
+          },
+          "dryday": {
+            "title": "Un día seco: 150 kV",
+            "setting": "La cinta del inicio con 5 µA, fuga de 30 GΩ.",
+            "reads": "La máquina didáctica de la Case Western Reserve University da unos 5 µA y carga su bola a unos 150 kV.",
+            "why": "Comprueba dónde termina la subida por la fuga.",
+            "step": "Al final se escapa tanto como trae la cinta. 150 kV entre 5 µA son 30 GΩ; con esa fuga la página debe volver a dar 150 kV."
+          },
+          "climb": {
+            "title": "Tras una constante de tiempo: 63,2 kV",
+            "setting": "La máquina con los valores iniciales, 0,33 s después de la bola vacía.",
+            "reads": "Wikipedia: tras el tiempo R·C un condensador tiene un 63,2 % de su tensión final.",
+            "why": "Comprueba la subida en el tiempo.",
+            "step": "Una corriente fija junto a una resistencia carga como una tensión fija R·I a través de la misma resistencia. El 63,2 % de 100 kV son 63,2 kV."
+          },
+          "stands": {
+            "title": "Desde aquí el pelo se levanta: 50,3 kV",
+            "setting": "5 pelos por centímetro cuadrado, de 20 cm de largo y 0,07 mm de grosor, sobre la bola del inicio.",
+            "reads": "Wikipedia: la superficie de un conductor recibe un tirón de ε₀E²/2. El grosor y la densidad del pelo están medidos.",
+            "why": "Comprueba desde qué tensión se levanta un pelo.",
+            "step": "El tirón sobre un metro cuadrado se reparte entre n pelos y se iguala al peso de uno. Con E = U/r y despejando U sale la fórmula."
+          }
+        }
+      },
+      "symbols": {
+        "hairraiser_U": "tensión de la bola",
+        "hairraiser_r": "radio de la bola",
+        "hairraiser_E": "campo con el que el aire conduce",
+        "hairraiser_eps": "constante eléctrica",
+        "hairraiser_C": "capacidad de la bola",
+        "hairraiser_I": "corriente que trae la cinta",
+        "hairraiser_w": "ancho de la cinta",
+        "hairraiser_v": "velocidad de la cinta",
+        "hairraiser_R": "resistencia de la fuga",
+        "hairraiser_t": "tiempo",
+        "hairraiser_n": "pelos en cada metro cuadrado",
+        "hairraiser_m": "masa de un pelo",
+        "hairraiser_g": "aceleración de caída libre"
+      }
+    }
+  }
+}

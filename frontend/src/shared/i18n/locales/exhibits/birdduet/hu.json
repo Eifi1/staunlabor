@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "birdduet": {
+      "at": {
+        "bird": "Egyes énekesmadarak egyszerre két hangot adnak ki, és a kettőnek nem kell összeillenie. Egy ausztráliai fuvolázó varjúnál (Gymnorhina tibicen) bal oldalon 1538 Hz-et, jobb oldalon 1775 Hz-et mértek: ez nagyjából két és fél félhang távolság, ilyen lépés a zongorán nincs.",
+        "organ": "A madarak hangszerve, a szirinx nem fent, a torokban van, hanem lent, ahol a légcső két ágra válik. Az énekesmadaraknál mindkét ágban külön pár húsos párna ül, az ajkak. Ha levegő áramlik köztük, rezegni kezdenek.",
+        "page": "Az oldal mindkettőt mutatja: balra a légcső elágazását a rezgő ajkakkal, jobbra a hangmagasságokat az idő mentén, mint egy szonogramon. Alattuk az a hang látható, amelyet a két oldal együtt ad."
+      },
+      "play": {
+        "title": "Két hang, mindegyik magában",
+        "hint": "Emelkedjen az egyik hang, süllyedjen a másik. Azután zárja el az egyik oldalt.",
+        "way": "A két oldal énekel",
+        "way_duet": "egyszerre",
+        "way_relay": "egymás után",
+        "open": "Nyitva",
+        "open_both": "mindkettő",
+        "open_left": "csak a bal",
+        "open_right": "csak a jobb",
+        "magpie": "Fuvolázó varjú",
+        "mockingbird": "Sokszavú poszáta",
+        "semitones": "fh",
+        "left_hz": "Bal hang, kezdet",
+        "left_hz_hint": "Ilyen magasan énekel a bal oldal a szótag elején.",
+        "left_glide": "A bal hang csúszása",
+        "left_glide_hint": "Félhangban (fh), az egész szótag alatt; a mínusz lefelé jelent. 12 félhang egy oktáv, vagyis kétszeres frekvencia.",
+        "right_hz": "Jobb hang, kezdet",
+        "right_hz_hint": "Ilyen magasan énekel a jobb oldal a szótag elején.",
+        "right_glide": "A jobb hang csúszása",
+        "right_glide_hint": "Félhangban (fh), az egész szótag alatt; a mínusz lefelé jelent.",
+        "high_hz": "Kezdet, jobb oldal",
+        "high_hz_hint": "A kardinálispinty az ilyen szótagokat 6–7 kHz-en, vagyis 6000–7000 Hz-en kezdi.",
+        "switch_hz": "Váltás balra",
+        "switch_hz_hint": "Ennél a magasságnál veszi át a bal oldal. A kardinálispintynél többnyire 3500 és 4000 Hz között.",
+        "low_hz": "Vég, bal oldal",
+        "low_hz_hint": "A kardinálispinty nagyjából 2000 Hz-ig csúszik le.",
+        "time": "Időpont a szótagban",
+        "time_hint": "A szótag itt fél másodpercig tart. Ezt mi választottuk.",
+        "listen": "Meghallgatás",
+        "sound_hint": "Először vegye halkra a hangerőt. A szótagot valódi tempójában hallja, két tiszta szinuszhangból. Ez nem madárfelvétel.",
+        "caption": "A szirinx hátulról nézve, tízszeresen lassítva; az ajkak ennél is százszor lassabban és erősen felnagyítva mozognak. Vastag vonalak: a két oldal hangmagassága. Szaggatott: így haladna a jobb hang, ha a bal felhangja volna. Lent a hang tíz ezredmásodperce, színessel a lüktetése, amikor mindkét oldal szól.",
+        "left_tile": "Bal oldal",
+        "right_tile": "Jobb oldal",
+        "difference_tile": "Különbség",
+        "swell_tile": "Lüktetéstől lüktetésig",
+        "status": {
+          "moves": "A jobb hang eleinte {{from}}, a végén {{to}} félhanggal van a bal fölött (mínusz: alatta). Egyetlen hang felhangjai megtartanák a távolságukat.",
+          "kept": "A jobb hang végig {{from}} félhanggal van a bal fölött (mínusz: alatta). Pusztán a vonalak alapján egyetlen hang két felhangja is lehetne.",
+          "same": "Mindkét oldal ugyanazt a hangot énekli: csak egy hallatszik.",
+          "only_left": "Csak a bal oldal van nyitva, ezért egyetlen hang szól: az elején {{from}} Hz, a végén {{to}} Hz.",
+          "only_right": "Csak a jobb oldal van nyitva, ezért egyetlen hang szól: az elején {{from}} Hz, a végén {{to}} Hz.",
+          "relay_both": "A jobb oldal {{high}} kHz-en kezd, {{change}} kHz-nél a bal veszi át, és {{low}} kHz-ig énekel lefelé. Ebben a modellben nem látszik varrat.",
+          "relay_left": "Csak a bal oldal van nyitva: hiányzik az eleje {{high}} és {{change}} kHz között, csak utána szól, {{low}} kHz-ig.",
+          "relay_right": "Csak a jobb oldal van nyitva: a hang {{high}} és {{change}} kHz között csúszik, majd megszakad. A {{low}} kHz-ig tartó rész hiányzik."
+        }
+      },
+      "view": {
+        "label": "A szirinx, két oldalának hangmagassága és a hang",
+        "windpipe": "Légcső",
+        "left": "bal",
+        "right": "jobb",
+        "sings": "énekel",
+        "silent": "néma",
+        "sound": "Hang, 10 ms az időpont körül"
+      },
+      "model": {
+        "intro": "A modellben mindkét oldal tiszta szinuszhangot énekel, egyforma hangosan, és egyik sem hat a másikra. A szótag alatt mindkét hang úgy csúszik, ahogyan a fül a lépéseket méri: egyenlő idők alatt ugyanannyi félhangot. A képen, amelynek magassága oktávokra van osztva, ebből egyenes vonal lesz.",
+        "glide": "A hangmagasság a t időpontban: az egész szótag után g félhangot mozdult el, és tizenkettő megkétszerezi a frekvenciát.",
+        "sum": "A hang két szinuszrezgés összege. Átírva egyetlen gyors rezgés, amelynek kitérése lassabban nő és csökken.",
+        "swell": "A hang másodpercenként annyiszor erősödik fel, amennyivel a két frekvencia eltér. A fuvolázó varjúnál ez 1775 − 1538 = 237-szer, vagyis 4,2 ms-onként. A kutatók pontosan ezt a mintát találták a felvételen, miközben mindkét oldal énekelt.",
+        "interval": "A két hang távolsága félhangban. A frekvenciák aránya számít, nem a különbségük.",
+        "overtones": "Egyetlen hangban is több hang szól: a felhangjai, a legalacsonyabb frekvencia két-, három-, négyszeresén. Ha a hang csúszik, mind vele csúsznak, és minden arány megmarad. A jobb hang itt kezdetben egy oktávval van a bal fölött, és lehetne annak első felhangja. A végén három félhang marad: erre egyetlen hang nem képes.",
+        "left_out": "Kimaradtak az egyes oldalak saját felhangjai, a légcső és a csőr hatása a hangra, a lélegzet, és minden, amit az egyik oldal a másikkal tesz. A szótag hosszát és menetét mi választottuk; mért érték csak a két választható madár hangpárja. A sokszavú poszátánál is a jobb oldalról jött a magasabb hang."
+      },
+      "computed": {
+        "no_steps": "Semmit sem időlépésekben számolunk: a hangmagasság, a hang és a lüktetés minden időpontra közvetlenül képletekből adódik.",
+        "turns": "Hányszor lengett ki egy oldal a t időpontig: a hangmagasság az idő mentén összegezve. Ha a hang nem változik (g = 0), ez egyszerűen a frekvencia szorozva az idővel.",
+        "change": "Ha az oldalak egymás után énekelnek, ez a képlet mondja meg, a szótag mekkora része után veszi át a bal. 7-ről 3,75-ön át 2 kHz-ig ez majdnem pontosan a fele.",
+        "sound": "Amit hall, ugyanez az összeg, értékről értékre kiszámítva; csak az eleje és a vége van lágyítva, hogy ne pattanjon."
+      },
+      "sweet": {
+        "answer": "A madárnak két hangforrása van. Hangszerve a légcső elágazásánál ül, és mindkét ágnak saját ajkai vannak, amelyeket külön állít be. Ezért emelkedhet az egyik hang, miközben a másik süllyed.",
+        "human": "Az ember is meg tud szólaltatni két hangot egyszerre: a felhangéneklésben. Száját és garatját úgy formálja, hogy saját hangjának egyik felhangja erősen kiemelkedjen. A második hang azonban mindig az első többszöröse marad.",
+        "relay": "A két forrás egymás után is hasznos. A kardinálispinty olyan szótagokat énekel, amelyek 6 vagy 7 kHz-en kezdődnek, és egy lendülettel 2 kHz-ig csúsznak le. A magas részt a jobb oldal énekli, a mélyet a bal; többnyire 3,5 és 4 kHz között vált, olyan pontosan, hogy sem a fül, sem a szonogram nem árulja el a varratot.",
+        "canary": "A kanárinál is másképp vannak hangolva az oldalak: a körülbelül 2,6 kHz alatti hangok többnyire balról, a körülbelül 3,5 kHz fölöttiek jobbról jönnek.",
+        "caution": "A szonogram két vonala mégsem bizonyít két oldalt. A sokszavú poszátánál olyan hangokat is találtak, amelyekben egyetlen oldal adott ki egyszerre két, össze nem tartozó hangot. Ez csak akkor lett biztos, amikor a légáramot oldalanként külön mérték. Az itteni modell ezt az esetet nem ismeri.",
+        "links": "Rokon témák:"
+      },
+      "symbols": {
+        "f": "hangmagasság a t időpontban",
+        "f0": "hangmagasság a szótag elején",
+        "g": "csúszás az egész szótag alatt, félhangban",
+        "t": "a szótag kezdete óta eltelt idő",
+        "T": "a szótag hossza",
+        "p": "hang; egy oldal magában 1 kitérésű",
+        "n": "rezgések száma a t időpontig",
+        "nL": "a bal oldal eddigi rezgései",
+        "nR": "a jobb oldal eddigi rezgései",
+        "I": "a hangok távolsága, félhangban",
+        "fL": "a bal hang frekvenciája",
+        "fR": "a jobb hang frekvenciája",
+        "tw": "a váltás időpontja",
+        "fh": "hangmagasság az elején, jobb oldal",
+        "fw": "hangmagasság a váltáskor",
+        "fl": "hangmagasság a végén, bal oldal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "birdduet": {
+          "magpie": {
+            "title": "A fuvolázó varjú, megmérve",
+            "setting": "Bal 1538 Hz, jobb 1775 Hz, mindkettő állandó.",
+            "reads": "A két hang 237 Hz-cel tér el, és a felvételen másodpercenként ennyiszer erősödött fel a hang.",
+            "why": "Azt ellenőrzi, hogy a két oldal egyszerűen összeadódik: a kutatók is így olvasták ki a felvételükből."
+          },
+          "period": {
+            "title": "Lüktetéstől lüktetésig",
+            "setting": "A fuvolázó varjú ugyanazon két hangja.",
+            "reads": "Két felerősödés között 4,2 ms telik el.",
+            "why": "A kép alján látható időt ellenőrzi. A forrás egy tizedesjegyet ad meg, ezért 1,2 % eltérés megengedett."
+          },
+          "mockingbird": {
+            "title": "A sokszavú poszáta, megmérve",
+            "setting": "Bal 2145 Hz, jobb 2695 Hz, mindkettő állandó.",
+            "reads": "A különbség 550 Hz, ugyanannyi, mint a mért lüktetés.",
+            "why": "Ugyanezt ellenőrzi egy másik madárral és más hangokkal."
+          },
+          "interval": {
+            "title": "A billentyűk között",
+            "setting": "A fuvolázó varjú két hangja.",
+            "reads": "A jobb hang 2,48 félhanggal van a bal fölött, majdnem félúton két és három billentyű között.",
+            "why": "Az oldalon félhangban megadott távolságot ellenőrzi.",
+            "step": "A forrás csak a két frekvenciát adja meg. A kérdés, hogy arányuk az oktáv mekkora része: a 2 kitevőjét ismételt felezéssel szorítjuk be, majd tizenkettővel szorozzuk. Az oldal logaritmussal számol."
+          },
+          "relay": {
+            "title": "A kardinálispinty félúton vált",
+            "setting": "Egymás után: 7000 Hz-ről 3750 Hz-en át, amely a megadott tartomány közepe, 2000 Hz-ig.",
+            "reads": "A jobb oldal része a szótagból: 0,498, majdnem pontosan a fele.",
+            "why": "Azt ellenőrzi, mikor vált színt a kép. Hogy a hang egyenlő idők alatt ugyanannyi félhangot esik, a mi feltevésünk.",
+            "step": "A forrás csak a kezdetet, a váltást és a véget adja meg. Itt a hangmagasság egyforma, egy tízezrednyi lépésekben süllyed, és megszámoljuk, hány kell a váltásig és hány a végéig."
+          }
+        }
+      },
+      "symbols": {
+        "birdduet_Df": "a két hang különbsége",
+        "birdduet_fR": "jobb hang",
+        "birdduet_fL": "bal hang",
+        "birdduet_Ts": "idő két felerősödés között",
+        "birdduet_I": "a hangok távolsága, félhangban",
+        "birdduet_S": "a jobb oldal része a szótagból",
+        "birdduet_N": "lépések az f hangmagasságig",
+        "birdduet_f": "elért hangmagasság",
+        "birdduet_q": "amennyit egy lépés a magasságból meghagy"
+      }
+    }
+  }
+}

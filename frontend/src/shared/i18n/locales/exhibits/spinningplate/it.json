@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "spinningplate": {
+      "view_scene": "Il piatto sulla punta della bacchetta, di lato e un po’ dall’alto",
+      "view_axis": "L’asse del piatto dall’alto, con il percorso degli ultimi secondi",
+      "view_chart": "La rotazione necessaria secondo l’altezza del baricentro, per un disco e per un cerchio",
+      "at": {
+        "plate": "Una bacchetta sta in verticale e sulla sua punta gira un piatto. Finché gira veloce, sta tranquillo. Poi rallenta, comincia a barcollare e scivola giù.",
+        "row": "Nel numero da circo molti piatti così stanno in fila. Quando uno barcolla, l’artista corre a rilanciarlo. Qui c’è un solo piatto, e la bacchetta sta ferma."
+      },
+      "play": {
+        "title": "Lanciare, guardare, rilanciare",
+        "hint": "Faccia girare il piatto. Quando rallenta, lo rilanci prima che scivoli. Ogni cursore lo rimette sulla bacchetta.",
+        "caption": "In scala, visto un po’ dall’alto. Il punto colorato è dipinto e mostra la rotazione; oltre 6 giri al secondo manca, perché farebbe solo sfarfallio. L’altro punto è il baricentro.",
+        "spin": "Lanciare",
+        "shape": "Il peso sta",
+        "shapes": {
+          "disc": "Ovunque (disco)",
+          "hoop": "Sul bordo (cerchio)"
+        },
+        "height_m": "Baricentro sopra la punta",
+        "turns_s": "Rotazione al lancio",
+        "radius_m": "Raggio del piatto",
+        "point_m": "Raggio della punta",
+        "lean_deg": "Inclinazione iniziale",
+        "needed": "Rotazione necessaria",
+        "now": "Rotazione adesso",
+        "loss": "Perdita ogni secondo",
+        "left": "Scende alla rotazione necessaria tra",
+        "round": "Un giro del barcollio",
+        "seconds": "Tempo da quando è posato",
+        "status": {
+          "enough": "{{turns}} giri al secondo; con poca inclinazione ne servono {{needed}}. La rotazione scenderà sotto questo valore tra {{left}} s.",
+          "free": "{{turns}} giri al secondo; con poca inclinazione ne servono {{needed}}. Senza attrito il piatto non rallenta.",
+          "slow": "Troppo lento: servono {{needed}} giri al secondo. Il piatto è inclinato di {{tilt}}°.",
+          "hangs": "Il baricentro pende sotto la punta: questo piatto resta sulla bacchetta anche senza girare.",
+          "level": "Il baricentro è proprio sulla punta: il peso non ribalta il piatto e non lo raddrizza.",
+          "off": "Scivolato dopo {{t}} s, a {{turns}} giri al secondo. Ne servivano {{needed}}.",
+          "tilted": "Scivolato dopo {{t}} s, a {{turns}} giri al secondo. {{needed}} bastano solo con poca inclinazione; così inclinato, al piatto ne servivano di più."
+        },
+        "height_m_hint": "Sotto lo zero il baricentro pende sotto la punta, come con un incavo profondo.",
+        "turns_s_hint": "Giri al secondo. Il lancio porta il piatto a questo valore.",
+        "radius_m_hint": "Dal centro al bordo.",
+        "point_m_hint": "Il piatto striscia su questa superficie. I 3 mm iniziali sono un’ipotesi. A 0 non c’è attrito.",
+        "lean_deg_hint": "Nessuno posa il piatto perfettamente orizzontale."
+      },
+      "scene": {
+        "turns": "giri al secondo",
+        "tilt": "inclinato di"
+      },
+      "axis": {
+        "upright": "verticale",
+        "now": "adesso",
+        "limit": "scivola a {{limit}}°",
+        "caption": "Dove punta l’asse del piatto, visto dall’alto. Con abbastanza rotazione gira vicino al centro, con troppo poca va verso l’esterno."
+      },
+      "chart": {
+        "turns": "Giri al secondo necessari",
+        "height": "Baricentro sopra la punta in cm",
+        "hangs": "pende: nessuno",
+        "disc": "disco",
+        "hoop": "cerchio",
+        "caption": "Per un piatto di 12 cm di raggio. A sinistra della linea tratteggiata il baricentro è sotto la punta."
+      },
+      "sweet": {
+        "trick": "La rotazione trasforma la caduta in uno scarto di lato: il peso tira in basso il piatto inclinato, ma il suo asse va di lato e gira attorno alla verticale. Per un dato piatto, quanta rotazione serve dipende da quanto il baricentro sta sopra la punta. Un incavo al centro lo abbassa. Se sta sotto la punta, il piatto pende come un cappello e non ha bisogno di girare.",
+        "numbers": "Il piatto di questa pagina ha 12 cm di raggio e il baricentro 1 cm sopra la punta. Nel modello gli servono 0,84 giri al secondo. Con 2 cm sono 1,24, con 4 cm 2,00. Se tutto il peso è sul bordo, con 1 cm ne bastano 0,59. A un piatto più largo ne servono meno: a un disco di 20 cm di raggio, 0,50 con 1 cm. Quanto pesa il piatto non conta."
+      },
+      "model": {
+        "intro": "Qui il piatto è un corpo rigido e rotondo che può girare in ogni direzione attorno alla punta della bacchetta. Il peso vuole ribaltarlo. Mentre gira ha un momento angolare, lo slancio di una rotazione, e una forza può cambiarne la direzione solo a poco a poco. Se questo basta, lo decide la velocità di rotazione.",
+        "least": "Se il piatto gira più veloce di quanto chiede questa formula, una piccola inclinazione resta piccola. Al di sotto cresce. A un piatto posato già inclinato ne serve un po’ di più, a 10° circa il 6 % in più. Sotto la radice sta ciò che ribalta, sotto la linea di frazione ciò che trattiene. Se h è zero o negativa, non serve girare.",
+        "inertia_intro": "A e C dicono quanto è difficile mettere in rotazione il piatto: sono i suoi momenti d’inerzia, qui per chilogrammo. La massa si semplifica, perché tira nella stessa misura in cui resiste.",
+        "inertia": "Attorno al proprio asse conta quanto lontano dal centro sta il peso. Di traverso un piatto piano ne ha la metà; si aggiunge la distanza del baricentro dalla punta.",
+        "numbers": "Per il piatto di questa pagina C = 0,0072 m² e A = 0,0037 m². Ne risultano 5,3 rad/s, cioè 0,84 giri al secondo. Con il baricentro a soli 2,5 mm sopra la punta sono 0,42: circa la metà con un quarto dell’altezza.",
+        "rub_intro": "La punta è una piccola superficie, e lì il piatto striscia.",
+        "rub": "È la velocità di rotazione che l’attrito toglie ogni secondo se il piatto preme allo stesso modo su tutta la superficie. Non dipende da quanto veloce gira il piatto.",
+        "rub_numbers": "Con μ = 0,3 per legno su legno e una punta ipotizzata di 3 mm di raggio, il piatto perde ogni secondo 0,13 giri al secondo. Lanciato a 3, dopo 16,6 s è troppo lento e dopo 17,8 s scivola giù. Con 6 mm la rotazione è insufficiente già dopo 8,3 s. Qui nessuno l’ha misurato.",
+        "end": "Qui il piatto si considera scivolato a 27° di inclinazione: tanto dev’essere ripida un’asse perché il legno cominci a scivolare sul legno. Questo limite è una nostra ipotesi; un incavo trattiene più a lungo un piatto vero. Senza rotazione ci arriva in 0,64 s.",
+        "to_fingerball": "Una palla, in più, rotola sulla punta del dito:",
+        "to_gyroscope": "Lo stesso scarto di lato con una ruota appesa a un filo:",
+        "left_out": "Tralasciati: la mano che muove la bacchetta in cerchio per rilanciare il piatto o la porta sotto di esso; la flessione della bacchetta; l’aria; il fatto che l’attrito smorza anche il barcollio; e la vera forma di un piatto, con piede e incavo. Per molti numeri esistono inoltre piatti con un cuscinetto a sfere in cui si infila la bacchetta. Quelli non possono cadere."
+      },
+      "computed": {
+        "system": "Lo stato sono due frecce: l’asse del piatto e il suo momento angolare rispetto alla punta. Entrambi cambiano secondo queste equazioni, anche con forte inclinazione.",
+        "steps": "Sopra: il momento angolare trascina l’asse. Sotto: il peso cambia il momento angolare di traverso all’inclinazione, e l’attrito gliene toglie una parte lungo l’asse. Il punto indica la variazione nel tempo, × il prodotto vettoriale. α è la perdita vista sopra.",
+        "small_intro": "Con una piccola inclinazione si risolve a mano. Visto dall’alto, l’asse sta nel punto u accanto alla verticale.",
+        "small": "L’ultimo termine spinge u verso l’esterno, quello di mezzo devia di lato ogni movimento. Se ω è abbastanza grande, l’equazione ha solo soluzioni che girano in tondo; da qui segue la rotazione necessaria.",
+        "solved": "Il browser calcola le equazioni a passi di un millisecondo con il metodo classico di Runge e Kutta, gli stessi passi del server. Sotto 0,5 rad/s il modello riduce a poco a poco l’attrito, perché un piatto fermo non tremi."
+      },
+      "symbols": {
+        "least": "velocità di rotazione necessaria (2π per i giri al secondo)",
+        "A": "momento d’inerzia di traverso all’asse attorno alla punta, per chilogrammo",
+        "C": "momento d’inerzia attorno all’asse del piatto, per chilogrammo",
+        "g": "accelerazione di caduta libera, 9,80665 m/s²",
+        "h": "altezza del baricentro sopra la punta",
+        "c": "numero per la distribuzione del peso: 1/2 disco, 1 cerchio",
+        "R": "raggio del piatto",
+        "alpha": "velocità di rotazione che l’attrito toglie ogni secondo",
+        "mu": "coefficiente d’attrito, qui 0,3",
+        "a": "raggio della punta della bacchetta",
+        "e": "asse del piatto, una freccia di lunghezza 1",
+        "L": "momento angolare rispetto alla punta, per chilogrammo",
+        "z": "freccia di lunghezza 1 verso l’alto",
+        "u": "posizione dell’asse accanto alla verticale, dall’alto, come numero complesso",
+        "i": "unità immaginaria: un quarto di giro",
+        "omega": "velocità di rotazione del piatto attorno al suo asse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinningplate": {
+          "needed": {
+            "title": "La rotazione necessaria: 0,84 al secondo",
+            "setting": "Il piatto di questa pagina: un disco di 12 cm di raggio, il baricentro 1 cm sopra la punta.",
+            "reads": "Fowler, da Landau: una trottola verticale è stabile se il quadrato della sua velocità di rotazione supera 4·I₁′·M·g·ℓ diviso per I₃².",
+            "why": "Verifica la soglia di cui parla la pagina. È ammesso 10⁻⁹.",
+            "step": "Per chilogrammo un disco ha C = 0,12²/2 = 0,0072 m². Di traverso è la metà, spostata di 0,01 m: A = 0,0036 + 0,0001 = 0,0037 m². Sostituendo si ottiene 5,29 rad/s."
+          },
+          "hoop": {
+            "title": "Il peso sul bordo: 0,59 al secondo",
+            "setting": "Lo stesso piatto come cerchio: tutto il peso sul bordo.",
+            "reads": "La stessa condizione di Fowler; Wikipedia: un anello sottile ha m·r² attorno al suo asse e la metà di traverso.",
+            "why": "Verifica che il peso sul bordo riduce la rotazione necessaria. È ammesso 10⁻⁹.",
+            "step": "C = 0,12² = 0,0144 m², A = 0,0072 + 0,0001 = 0,0073 m². Sostituendo si ottiene 3,72 rad/s."
+          },
+          "lasts": {
+            "title": "Quanto basta la rotazione: 16,6 s",
+            "setting": "Il piatto di questa pagina, lasciato a 3 giri al secondo su una punta di 3 mm di raggio.",
+            "reads": "Mechanics Map: su una superficie circolare a pressione uniforme il momento dell’attrito è 2/3·μ·F·R. OpenStax: il legno scivola sul legno con 0,3.",
+            "why": "Verifica la simulazione con i suoi passi di tempo: quando la rotazione scende sotto quella necessaria. È ammesso 10⁻⁶.",
+            "step": "Il momento diviso per il momento d’inerzia dà 0,817 rad/s ogni secondo, cioè 0,130 giri al secondo. Da 3 a 0,842 passano 16,59 s."
+          },
+          "nod": {
+            "title": "Un po’ troppo lento: oscilla fino a 23°",
+            "setting": "Il 98 % della rotazione necessaria, senza attrito, lasciato a 0,1° dalla verticale.",
+            "reads": "Esercizio di Fowler: una trottola verticale troppo lenta si inclina, torna indietro e così via. L’angolo massimo è dato da cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Verifica la simulazione con forte inclinazione: appena sotto la soglia un piatto senza attrito non cade, si inclina e torna. È ammesso 1 ‰, perché qui parte da 0,1°."
+          },
+          "round": {
+            "title": "Un giro dell’asse: circa 2 s",
+            "setting": "Un giroscopio di 5 cm di raggio, il baricentro 5 cm sopra la punta, 20 giri al secondo, senza attrito.",
+            "reads": "OpenStax, esempio 11.10: il disco di 5,0 cm di raggio a 20 giri al secondo impiega 2,0 s per un giro.",
+            "why": "Verifica quanto veloce gira in tondo l’asse. La formula del libro vale se questo moto è molto più lento della rotazione; per un giroscopio quasi verticale la pagina dà 1,88 s. Perciò è ammesso il 7 %."
+          },
+          "hangs": {
+            "title": "Un piatto che pende oscilla: 0,90 s",
+            "setting": "Il piatto di questa pagina senza rotazione, il baricentro 2 cm sotto la punta.",
+            "reads": "OpenStax, 15.4: un corpo il cui baricentro pende a distanza l sotto il perno oscilla con T = 2π√(I/(m·g·l)).",
+            "why": "Verifica l’altro lato della soglia: se il baricentro pende, il piatto torna indietro invece di ribaltarsi. È ammesso 10⁻⁹.",
+            "step": "Per chilogrammo il momento d’inerzia è 0,0036 + 0,02² = 0,0040 m². Quindi T = 0,897 s."
+          }
+        }
+      },
+      "symbols": {
+        "spinningplate_least": "velocità di rotazione necessaria",
+        "spinningplate_C": "momento d’inerzia attorno all’asse, per chilogrammo",
+        "spinningplate_A": "momento d’inerzia di traverso all’asse attorno alla punta, per chilogrammo",
+        "spinningplate_g": "accelerazione di caduta libera",
+        "spinningplate_h": "altezza del baricentro sopra la punta",
+        "spinningplate_omega": "velocità di rotazione",
+        "spinningplate_f": "giri al secondo necessari",
+        "spinningplate_t": "tempo fino alla rotazione necessaria",
+        "spinningplate_alpha": "velocità di rotazione che l’attrito toglie ogni secondo",
+        "spinningplate_mu": "coefficiente d’attrito",
+        "spinningplate_a": "raggio della punta della bacchetta",
+        "spinningplate_theta": "inclinazione massima",
+        "spinningplate_T": "durata di un giro dell’asse",
+        "spinningplate_swing": "durata di un’oscillazione",
+        "spinningplate_l": "profondità del baricentro sotto la punta"
+      }
+    }
+  }
+}

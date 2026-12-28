@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "loopingpendulum": {
+      "at": {
+        "string": "Una taza de 300 g y una tuerca de acero de 10 g cuelgan de los dos extremos de un hilo, y el hilo pasa por encima de un lápiz. A un lado cuelga la taza. La tuerca, en el otro extremo, se sujeta de lado, de modo que el hilo hasta ella queda horizontal.",
+        "release": "Entonces se suelta la tuerca. La taza cae. La tuerca, treinta veces más ligera, pasa por debajo del lápiz y gira a toda prisa a su alrededor, el hilo se enrolla y la taza queda colgando por encima del suelo."
+      },
+      "view_scene": "Un lápiz visto por su extremo con un hilo encima: a la derecha la taza cuelga sobre el suelo, en el otro extremo está la tuerca con su trayectoria",
+      "view_height": "La altura de la taza sobre el suelo a lo largo del tiempo",
+      "view_pull": "El tirón de la tuerca, lo que el hilo sostiene con él y el peso de la taza a lo largo del tiempo",
+      "scene": {
+        "turns": "{{n}} vueltas al lápiz"
+      },
+      "chart": {
+        "mug": "la taza",
+        "plain": "si la tuerca solo colgara recta",
+        "height": "Altura sobre el suelo (cm)",
+        "time": "Tiempo (s)",
+        "caption": "A qué altura está la taza sobre el suelo. A trazos, la misma taza si la tuerca colgara recta y no girara, calculada sin aire. La línea vertical es el instante de la imagen.",
+        "holds": "esto sostiene el hilo",
+        "weight": "peso de la taza",
+        "nut": "tirón de la tuerca",
+        "axes": "Fuerza (N) según el tiempo (s)"
+      },
+      "play": {
+        "title": "Soltar",
+        "hint": "«Soltar» libera la tuerca, a cámara lenta. Ajuste la taza, el hilo, el lápiz y el rozamiento, y dónde está la tuerca al principio; después vuelve a estar sujeta.",
+        "release": "Soltar",
+        "caption": "Se mira el extremo del lápiz. La línea de color es el camino de la tuerca. El hilo y las alturas están a escala; el lápiz, la tuerca y la taza están dibujados más grandes. La tuerca pasa por delante del hilo de la taza. Al principio hay bajo la taza tanto aire como nueve décimas partes del hilo hasta la tuerca.",
+        "starts": {
+          "side": "Tuerca de lado",
+          "straight": "Tuerca colgando recta",
+          "slippery": "Sin rozamiento"
+        },
+        "mug_g": "Masa de la taza",
+        "mug_g_hint": "La tuerca tiene 10 g",
+        "below_deg": "Hilo de la tuerca, bajo la horizontal",
+        "below_deg_hint": "0° es horizontal; a 90° la tuerca cuelga recta",
+        "mu": "Coeficiente de rozamiento",
+        "mu_hint": "0,34 se midió para hilo de cometa sobre aluminio; con 0 el hilo desliza sin rozar",
+        "string_m": "Hilo del lápiz a la tuerca",
+        "string_m_hint": "El suelo se mueve con él: nueve décimas partes por debajo de la taza",
+        "rod_mm": "Grosor del lápiz",
+        "rod_mm_hint": "Más grueso: menos vueltas con el mismo hilo",
+        "deepest": "La taza baja hasta",
+        "stop": "Primera parada a los",
+        "alone": "En reposo, la tuerca la sostendría desde estas vueltas",
+        "at_stop": "En la primera parada de la taza",
+        "at_end": "Al final (la taza no se paró nunca)",
+        "stop_turns": "Vueltas al lápiz",
+        "pull": "Tirón de la tuerca: su peso por",
+        "grip": "El rozamiento lo multiplica por",
+        "nut_speed": "Velocidad de la tuerca",
+        "given": "Energía que cedió la taza",
+        "heat": "De ella, calor en el lápiz",
+        "nut_energy": "De ella, en la tuerca",
+        "mug_energy": "De ella, aún en la taza",
+        "air": "De ella, al aire",
+        "status": {
+          "ready": "La tuerca está sujeta. Bajo la taza hay {{above}} cm de aire.",
+          "sinks": "La taza baja a {{speed}} m/s. El hilo da {{turns}} vueltas al lápiz.",
+          "rises": "La tuerca vuelve a subir la taza, a {{speed}} m/s. El hilo da {{turns}} vueltas al lápiz.",
+          "rests": "La taza está quieta, a {{above}} cm del suelo. El hilo da {{turns}} vueltas al lápiz.",
+          "held": "La taza cuelga quieta, a {{above}} cm del suelo. El hilo está enrollado, con {{turns}} vueltas al lápiz.",
+          "floor": "A los {{time}} s la taza está en el suelo.",
+          "pencil": "A los {{time}} s la tuerca está junto al lápiz y el hilo aún desliza. Aquí termina el modelo.",
+          "loose": "A los {{time}} s el hilo está flojo o se separa del lápiz. Aquí termina el modelo.",
+          "time": "A los {{time}} s la tuerca sigue en camino. La página no calcula más allá."
+        }
+      },
+      "model": {
+        "intro": "La taza que cae tira del hilo por encima del lápiz, y el trozo libre hasta la tuerca se acorta. El tirón del hilo apunta casi exactamente hacia el lápiz y no frena el giro. Por eso la tuerca gira más deprisa, como quien encoge los brazos en una pirueta.",
+        "pirouette": "El momento angular de la tuerca respecto al lápiz se mantiene más o menos igual mientras la gravedad y el aire cuentan poco: con la mitad de hilo, cuatro veces más vueltas por segundo.",
+        "pirouette_numbers": "Mientras la taza frena, el hilo libre se acorta de 23,5 a 11,5 cm, y la tuerca da 11,6 vueltas por segundo en vez de 3,3.",
+        "to_platform": "La pirueta para probarla uno mismo:",
+        "pull": "El hilo tiene que sujetar la tuerca en su camino, y con la misma fuerza tira la tuerca del hilo. Hilo más corto y giro más rápido: ese tirón crece muy deprisa. El peso de la tuerca y el movimiento de la taza se añaden en el cálculo.",
+        "capstan": "Donde el hilo toca el lápiz, roza. Cuando desliza hacia la taza, tira de ella con más fuerza que la tuerca en su lado, y ese factor crece con cada trozo más de hilo enrollado.",
+        "capstan_numbers": "Con un coeficiente de rozamiento de 0,34, una vuelta entera hace el tirón 8,5 veces mayor. Solo con su peso, la tuerca sostendría la taza a partir de 1,6 vueltas.",
+        "to_capstan": "El mismo rozamiento sujeta un barco a su bolardo:",
+        "holds": "La taza se frena y queda sujeta en cuanto el tirón de la tuerca por ese factor alcanza al menos el peso de la taza.",
+        "energy": "La energía que la taza cede al bajar está, en la parada, en la tuerca, en calor en el lápiz y en el aire.",
+        "energy_numbers": "La taza cede 1,38 J. De ellos, 0,99 J se vuelven calor en el lápiz, es decir, el 71 %. La tuerca tiene 0,36 J y vuela a 8,4 m/s. El pequeño resto se lo lleva el aire.",
+        "measured": "Collin Dannheim y otros cuatro lo midieron, con 100 g y 10 g sobre una barra de aluminio: la masa pesada bajó 0,37 m y se paró a los 0,40 s. Esta página llega a 0,38 m y 0,39 s; para ello, la longitud del hilo y el ángulo se leyeron en su figura. También es suyo el coeficiente 0,34. Para un lápiz no se encontró ninguno medido."
+      },
+      "computed": {
+        "intro": "Bastan tres magnitudes: la longitud del hilo libre, el ángulo en que el hilo toca el lápiz y la velocidad de la taza. El hilo no se estira: lo que baja la taza y lo que se enrolla le falta al trozo libre.",
+        "system": "Arriba, la tuerca a lo largo del hilo; en medio, la tuerca de través; abajo, la taza. Un punto sobre un símbolo es su cambio por segundo. Entre los dos tirones está el rozamiento de arriba, y en todas partes se añade la resistencia del aire.",
+        "solved": "No hay una fórmula hecha para esto. La página calcula en pasos de una milésima de segundo como mucho y comprueba en cada parada si el hilo aguanta o vuelve a deslizar. Termina cuando la tuerca está a 1 cm del lápiz, cuando la taza está abajo, cuando el hilo se afloja y, como muy tarde, a los 4 s.",
+        "left_out": "Se deja fuera: el peso y el estiramiento del hilo (en el experimento medido la masa pesada rebotó un poco); el hilo que se monta sobre sí mismo; que la tuerca debe volar algo de lado para no dar con el hilo de la taza; que un hilo en reposo puede agarrar mejor que uno que desliza. La resistencia del aire es una estimación."
+      },
+      "sweet": {
+        "answer": "Porque dos cosas crecen a la vez. La tuerca gira cada vez más deprisa con un hilo cada vez más corto y tira cada vez más fuerte. Y el hilo rodea cada vez más el lápiz, de modo que el rozamiento multiplica ese tirón.",
+        "both": "Poco antes de 0,3 s la tuerca tira con 11,3 veces su peso, y el rozamiento lo multiplica por 2,73: en total, 31 veces. La taza pesa solo 30 veces más que la tuerca: empieza a frenar. A los 0,35 s y 47 cm se para, a 7 cm del suelo, antes de que el hilo haya dado una vuelta entera. La tuerca tira entonces con 61 veces su peso, y el rozamiento lo multiplica por 7,2.",
+        "caption": "Cada marca de la izquierda es diez veces la de debajo. Donde el hilo sostiene más de lo que pesa la taza, esta empieza a frenar (primera línea de puntos). En la segunda está parada.",
+        "slippery": "¿Hacen falta las dos cosas? Sin rozamiento, en el modelo la taza también se para, a 1 cm del suelo, porque la tuerca tira entonces con 716 veces su peso. Pero nada sujeta el hilo, y la tuerca vuelve a subir la taza de un tirón, hasta 7 cm por debajo de donde empezó. Si la tuerca solo cuelga recta, nada gira, y la taza está abajo a los 0,37 s. El giro frena, el rozamiento sujeta.",
+        "heavier": "Una taza más pesada baja más, pero no mucho: una de 100 g, 38 cm; una de 600 g, 50 cm."
+      },
+      "symbols": {
+        "T1": "tirón del hilo en el lado de la tuerca",
+        "T2": "tirón del hilo en el lado de la taza",
+        "mu": "coeficiente de rozamiento",
+        "theta": "ángulo en que el hilo toca el lápiz",
+        "M": "masa de la taza",
+        "m": "masa de la tuerca",
+        "g": "aceleración de la caída libre",
+        "l": "hilo libre del lápiz a la tuerca",
+        "spin": "velocidad angular de la tuerca",
+        "s": "lo que baja la taza",
+        "Em": "energía de la tuerca, movimiento y altura",
+        "Q": "calor en el lápiz",
+        "W": "energía cedida al aire",
+        "u": "velocidad de la taza hacia arriba",
+        "R": "radio del lápiz"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loopingpendulum": {
+          "drop": {
+            "title": "Medido: baja 0,37 m",
+            "setting": "100 g contra 10 g, una barra de 12,5 mm, coeficiente de rozamiento 0,34; 58,5 cm de hilo, 22,6° bajo la horizontal.",
+            "reads": "Dannheim y otros: en su modelo la masa pesada baja 0,37 m, y midieron también 0,37 m.",
+            "why": "Comprueba todo el proceso con un experimento. La longitud del hilo y el ángulo se han leído en la figura del trabajo y la resistencia del aire es una estimación; por eso se admite un 5 %."
+          },
+          "stop": {
+            "title": "Calculado: parada a los 0,38 s",
+            "setting": "El mismo experimento: 100 g contra 10 g.",
+            "reads": "Dannheim y otros: en su cálculo la masa pesada se para a los 0,38 s; midieron 0,40 s.",
+            "why": "Comprueba el tiempo hasta la primera parada, con los mismos datos leídos."
+          },
+          "wound": {
+            "title": "Enrollado: 5,5 vueltas",
+            "setting": "El mismo experimento: 100 g contra 10 g.",
+            "reads": "Dannheim y otros: en la parada quedan libres 0,196 m de hilo, que toca la barra en 4,738 rad; cada trozo más se enrolla en ella.",
+            "why": "Comprueba cuántas vueltas da el hilo hasta 1 cm de la barra. Se admite un 8 %, porque la longitud del hilo y el ángulo son leídos."
+          },
+          "straight": {
+            "title": "Tuerca recta: 0,448 s hasta el suelo",
+            "setting": "Taza de 100 g, la tuerca cuelga recta, 54 cm hasta el suelo.",
+            "reads": "Dannheim y otros: si las dos masas cuelgan verticales, la pesada baja con una aceleración constante que depende de g, del coeficiente de rozamiento y de la relación de las masas.",
+            "why": "Comprueba el rozamiento y la caída sin el giro. La fórmula deja fuera el aire; por eso se admite un 1 %."
+          },
+          "alone": {
+            "title": "En reposo sostiene desde 1,59 vueltas",
+            "setting": "Taza 300 g, tuerca 10 g, coeficiente de rozamiento 0,34.",
+            "reads": "Wikipedia: lo que sostiene un hilo enrollado crece de forma exponencial con el coeficiente de rozamiento y el número de vueltas.",
+            "why": "Comprueba por separado el rozamiento en el lápiz."
+          },
+          "energy": {
+            "title": "La energía cuadra: 1,38 J",
+            "setting": "El comienzo de la página: taza 300 g, tuerca de lado.",
+            "reads": "Dannheim y otros: los tirones de los dos lados son distintos porque el hilo roza en la barra.",
+            "why": "Comprueba los pasos del cálculo: si faltara una fuerza, la suma no saldría.",
+            "step": "En la parada la taza ha cedido su peso por su recorrido, 2,943 N por 0,470 m. Eso deben sumar la energía de la tuerca, el calor en el lápiz (la diferencia de los dos tirones por lo que ha deslizado) y el trabajo contra el aire. La página cuenta los tres por separado."
+          }
+        }
+      },
+      "symbols": {
+        "loopingpendulum_m": "masa ligera (aquí la tuerca)",
+        "loopingpendulum_M": "masa pesada (aquí la taza)",
+        "loopingpendulum_mu": "coeficiente de rozamiento",
+        "loopingpendulum_g": "aceleración de la caída libre",
+        "loopingpendulum_s": "lo que baja la masa pesada",
+        "loopingpendulum_l": "hilo libre en la parada",
+        "loopingpendulum_theta": "ángulo del hilo sobre la barra en la parada",
+        "loopingpendulum_R": "radio de la barra",
+        "loopingpendulum_t": "tiempo hasta la parada",
+        "loopingpendulum_n": "vueltas",
+        "loopingpendulum_a": "aceleración de la taza",
+        "loopingpendulum_tf": "tiempo hasta el suelo",
+        "loopingpendulum_h": "altura sobre el suelo",
+        "loopingpendulum_Em": "energía de la tuerca",
+        "loopingpendulum_Q": "calor en el lápiz",
+        "loopingpendulum_W": "energía cedida al aire"
+      }
+    }
+  }
+}

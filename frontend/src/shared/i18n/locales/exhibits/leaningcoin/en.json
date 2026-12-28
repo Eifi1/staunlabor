@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "leaningcoin": {
+      "view_scene": "The coin from behind and its trace on the table from above",
+      "view_lean": "The coin’s lean over time, with a coin on a rail beside it",
+      "view_bends": "The radius of the bend over the speed, for three leans",
+      "at": {
+        "coin": "A coin rolls across the table on its edge. It is let go leaning a little and aimed straight ahead.",
+        "bend": "It neither falls over nor rolls straight on: it turns off to the side it leans to. In time it slows, the curves get tighter, and in the end it curls round on the spot, almost lying down."
+      },
+      "play": {
+        "title": "Let it go leaning, and watch",
+        "hint": "Set the speed and the lean and let the coin go. On the left you see it from behind, on the right its trace from above.",
+        "caption": "Left: the coin from behind, the dashed line upright. Right: the table from above with the trace of the point the coin stands on. There the coin is drawn larger than to scale where it would be too small otherwise.",
+        "roll": "Let go",
+        "time": "Time",
+        "time_hint": "Seconds since the coin was let go. Slide to look at one place of the path.",
+        "speed_m_s": "Speed when let go",
+        "speed_m_s_hint": "How fast the coin sets off straight ahead.",
+        "lean_deg": "Lean when let go",
+        "lean_deg_hint": "How far the coin leans; 0° would be upright.",
+        "slowing_1_s": "Slowing",
+        "slowing_1_s_hint": "The share of the spin about its own axis the coin loses each second. At 0 it keeps its energy. An assumption, not a measurement.",
+        "diameter_mm": "Diameter",
+        "diameter_mm_hint": "The Swiss five-franc coin has 31.45 mm.",
+        "bend": "Radius of the bend now",
+        "speed": "Speed of the coin’s middle",
+        "grip": "Friction coefficient needed",
+        "circle": "Steady circle",
+        "upright": "Stable upright from",
+        "rail": "On the rail, down after",
+        "status": {
+          "ready": "The coin leans {{lean}}° and is to set off straight ahead at {{speed}} m/s.",
+          "ready_slow": "The coin leans {{lean}}° and is to set off straight ahead at {{speed}} m/s. That is less than {{upright}} m/s: so slowly it would not roll stably even upright.",
+          "straight": "It leans {{lean}}° and rolls almost straight on.",
+          "bend": "It leans {{lean}}° and rolls a bend of {{radius}} cm radius. Rounds so far: {{turns}}.",
+          "over": "The calculation ends after {{time}} s. The coin leans {{lean}}°, rounds: {{turns}}.",
+          "down": "After {{time}} s it lies almost flat: leaning {{lean}}°, rounds: {{turns}}."
+        }
+      },
+      "scene": {
+        "behind": "From behind",
+        "above": "From above"
+      },
+      "lean": {
+        "lean": "Lean (°)",
+        "time": "Time (s)",
+        "rail": "on a rail",
+        "caption": "The solid line is the rolling coin, the dashed one the same coin with a rail that keeps it from turning."
+      },
+      "bends": {
+        "speed": "Speed (m/s)",
+        "radius": "Radius (cm)",
+        "caption": "The steady circle at leans of 5, 10 and 20°. Dashed: here even a small knock would take the coin off the circle. The upright line is the speed from which it rolls stably upright."
+      },
+      "symbols": {
+        "theta": "lean from the vertical",
+        "tilt": "how fast the coin tips",
+        "Omega": "turning of the coin about the vertical, so how fast it turns off",
+        "dOmega": "how fast the turning-off grows",
+        "omega": "spin of the coin about its own axis",
+        "ddtheta": "how fast the tipping grows",
+        "g": "acceleration of gravity",
+        "a": "radius of the coin",
+        "v": "speed of the coin’s middle",
+        "b": "radius of the circle the coin’s middle rolls",
+        "domega": "how fast the spin about its own axis changes",
+        "s": "slowing, share per second"
+      },
+      "model": {
+        "intro": "A rolling coin is a gyroscope. When its weight tries to tip it to the side, it does not simply give way: while it tips it begins to turn off, towards the side it leans to.",
+        "turn": "While the coin tips, its turning grows, and the more so the faster it rolls.",
+        "hold": "The first term is the weight, which tips the coin. The second is the turning while it rolls: it rights the coin. If the coin rolls fast enough, it balances the weight.",
+        "rail": "So the bend is no detour before the fall, it prevents the fall. Force the same coin along a straight rail and no speed helps it: from a lean of 5° it is down after 0.16 s in the model.",
+        "to_gyroscope": "That a gyroscope gives way sideways can be felt in the hand:",
+        "to_countersteer": "A motorcyclist leans into a bend as well:",
+        "circle_intro": "With a matching speed and lean the coin rolls a circle on which nothing changes any more.",
+        "circle": "The faster and the tighter the circle, the further the coin has to lean. Most of the gyroscope is in the number 3/2: without the coin’s spin it would be 1. The last fraction counts only in very tight circles.",
+        "circle_numbers": "At 0.5 m/s and 5° the circle has a radius of 44 cm. A body with no spinning mass would go round a tighter circle of 29 cm at the same lean. Let go straight ahead, the coin first swings about a slightly greater lean, at this speed some seven times a second.",
+        "upright_intro": "Even an almost upright coin needs speed.",
+        "upright": "Only faster than this does a coin roll stably upright: a small knock then merely makes it swing. A disc four times as large needs twice the speed.",
+        "upright_numbers": "For the five-franc coin that is 0.23 m/s, for a full disc 70 cm across 1.07 m/s. With the page’s first settings the coin has slowed to 0.22 m/s after 3 s. Its lean, only 13° after 2 s, is then 24°, and 36° after 4 s.",
+        "to_disk": "What comes next, when the disc circles on its edge almost flat:",
+        "left_out": "Left out are slipping, the coin’s thickness, its milled edge, the air and the give of the table. A real coin loses its speed in a more involved way than here, and where the table is smooth it slides away. Our slowing takes only the spin about the coin’s own axis. Calculated beyond this page’s 6 s, the coin therefore does not lie down as a real one does: after 25 s it circles almost on the spot, leaning just under 60°."
+      },
+      "computed": {
+        "loop": "The computer lets a thin, full disc roll without slipping, in steps of half a thousandth of a second, until 6 s are over or the coin leans 80°. It then counts as down.",
+        "spin": "To the two equations above comes a third for the spin about its own axis. Its last term, the slowing, is our assumption; without it the energy would stay.",
+        "grip": "The acceleration of the coin’s middle tells how large the friction coefficient between edge and table has to be. On the steady circle of the page’s first settings it is 0.06, in the course of the 6 s up to 0.46."
+      },
+      "sweet": {
+        "trick": "Half the speed, a quarter of the radius: at the same lean the circle shrinks almost with the square of the speed. That is why a coin is seen to roll wide curves and then suddenly to curl up, though it slows only gently.",
+        "numbers": "At a lean of 5° the circle measures 44 cm at 0.5 m/s and 11 cm at 0.25 m/s. Leaning twice as far, at 10° and 0.5 m/s, it is 22 cm."
+      }
+    },
+    "checks": {
+      "cases": {
+        "leaningcoin": {
+          "upright": {
+            "title": "Stable upright from 0.23 m/s",
+            "setting": "The five-franc coin, 31.45 mm across.",
+            "reads": "McDonald and McDonald, equation (52): straight ahead, a disc rolls stably only if the square of its spin is greater than g/(2(2k + 1)a); k is 1/4 for a full disc.",
+            "why": "Checks the speed from which the page calls the coin stable. Allowed: 10⁻⁹."
+          },
+          "swing": {
+            "title": "The lean swings to and fro in 0.143 s",
+            "setting": "Leaning half a degree, 0.5 m/s, no slowing.",
+            "reads": "McDonald and McDonald, equation (51): the oscillation of a disc that rolls straight ahead and gets a small knock.",
+            "why": "Checks the run in time: measured is the time to the first turning point, times two. Allowed: 10⁻³, since the formula holds strictly only for a vanishing lean."
+          },
+          "circle": {
+            "title": "A circle of 20 cm",
+            "setting": "A lean of 10° and the speed that 20 cm needs, 0.48 m/s.",
+            "reads": "McDonald and McDonald, equation (29): the turning about the vertical on a circle of radius b at a given lean.",
+            "why": "Checks the page’s circle. The page goes the other way, from speed and lean to the radius. Allowed: 10⁻⁹.",
+            "step": "The speed is the turning times the radius. Equation (29) with b = 20 cm gives 0.48 m/s; from that the page has to find 20 cm again. Its radius is the trace’s and is larger by a·sin θ."
+          },
+          "limit": {
+            "title": "Up to 71.4° to the table every circle holds",
+            "setting": "A lean of 18.6°, which is 71.4° to the table, and 0.13 m/s.",
+            "reads": "Batista, equation (5): up to 71.4° between disc and table the steady circle is stable at every radius. In the source’s text the values of k for disc and hoop are swapped; its formula gives 71.4° for k = 1/4, the full disc.",
+            "why": "Checks where the page draws circles dashed. Allowed: 7·10⁻⁴, since the source gives one decimal."
+          },
+          "rail": {
+            "title": "Down on the rail in 0.157 s",
+            "setting": "A lean of 5°; the coin cannot turn off.",
+            "reads": "McDonald and McDonald, equation (24): the equation of motion for the lean.",
+            "why": "Checks the run in time up to the large lean of 80°. Allowed: 2·10⁻⁶, the accuracy of the two calculations.",
+            "step": "Without turning, only the weight is left of equation (24). The energy gives the speed of tipping at every lean, and the times from 5° to 80° add up to 0.157 s."
+          }
+        }
+      },
+      "symbols": {
+        "leaningcoin_g": "acceleration of gravity",
+        "leaningcoin_a": "radius of the coin",
+        "leaningcoin_k": "shape of the disc: 1/4 for a full, thin disc",
+        "leaningcoin_omega": "spin of the coin about its own axis",
+        "leaningcoin_theta": "lean from the vertical",
+        "leaningcoin_b": "radius of the circle of the coin’s middle",
+        "leaningcoin_v0": "least stable speed, upright",
+        "leaningcoin_T": "time of one swing of the lean",
+        "leaningcoin_v": "speed of the coin’s middle",
+        "leaningcoin_alpha": "angle between coin and table"
+      }
+    }
+  }
+}

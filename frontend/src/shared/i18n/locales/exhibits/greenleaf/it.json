@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "greenleaf": {
+      "at": {
+        "leaf": "Una foglia, tagliata di traverso, sta al sole. Vi cadono 100 fotoni, particelle di luce, per ogni colore: blu, verde e rosso. Ogni fascio è largo quanti sono i suoi fotoni: si vede quanti la foglia ne rimanda, quanti ne trattiene e quanti escono sotto.",
+        "play": "Faccia sparire il verde della foglia, la clorofilla, come in autunno, oppure scelga una foglia chiara o scura. Osservi il verde e il rosso: che cosa torna quando la foglia ingiallisce?",
+        "real": "Si dice spesso che le piante non sanno che farsene del verde. Per le foglie intere non è così: una foglia comune trattiene circa il 90 % della luce rossa e blu e circa il 70-80 % di quella verde, scrive il botanico Ichiro Terashima dell’Università di Tokyo."
+      },
+      "play": {
+        "title": "Una foglia al sole",
+        "hint": "Lasci arrivare l’autunno, scelga una foglia o muova i cursori.",
+        "leaf": "Foglia",
+        "leaves": {
+          "light": "Chiara",
+          "usual": "Comune",
+          "dark": "Scura",
+          "autumn": "Autunno"
+        },
+        "caption": "La foglia ha il colore con cui si vede dal lato del sole. I fasci sono disegnati separati per colore e arrotondati a fotoni interi.",
+        "spectrum_caption": "Quanta luce resta a ogni lunghezza d’onda. È l’avvallamento nel verde a dare il colore alla foglia.",
+        "chlorophyll": "Clorofilla",
+        "chlorophyll_hint": "Il verde della foglia, milionesimi di grammo su un centimetro quadrato di foglia. 40 è comune.",
+        "carotenoids": "Carotenoidi",
+        "carotenoids_hint": "Pigmenti gialli. Nell’autunno di questa pagina restano come sono.",
+        "status": {
+          "count": "Di 100 fotoni verdi, {{kept}} restano nella foglia, {{back}} tornano indietro e {{through}} la attraversano.",
+          "green": "La foglia appare verde.",
+          "yellow": "La foglia appare gialla.",
+          "pale": "La foglia è quasi senza colore."
+        },
+        "tiles": {
+          "chlorophyll": "Verde assorbito dalla clorofilla stessa",
+          "once": "Verde che resterebbe in un solo passaggio",
+          "of_back": "Verde in tutto ciò che torna",
+          "middle": "A 550 nm resta nella foglia",
+          "middle_once": "A 550 nm, un solo passaggio"
+        }
+      },
+      "scene": {
+        "blue": "100 blu",
+        "green": "100 verdi",
+        "red": "100 rossi",
+        "back": "{{n}} tornano",
+        "kept": "{{n}} restano",
+        "through": "{{n}} passano"
+      },
+      "chart": {
+        "leaf": "nella foglia",
+        "once": "le stesse sostanze, un solo passaggio",
+        "kept": "Della luce resta, %",
+        "nm": "Lunghezza d’onda, nm",
+        "kept_green": "Del verde resta, %",
+        "amount": "Clorofilla, µg/cm²"
+      },
+      "view_leaf": "Una foglia in sezione con fasci di luce blu, verde e rossa",
+      "view_spectrum": "Grafico: quanta luce resta nella foglia, secondo la lunghezza d’onda",
+      "view_amount": "Grafico: quanta luce verde resta, secondo la quantità di clorofilla",
+      "model": {
+        "intro": "Il verde della foglia è la clorofilla, qui i due tipi, a e b, insieme. Assorbe molto il blu e il rosso e poco il verde: meno di tutto a 525 nm, circa venti volte meno che nel rosso più forte, a 675 nm. Si aggiungono i carotenoidi, pigmenti gialli che assorbono solo il blu e un po’ di verde, e il resto secco della foglia.",
+        "strength": "Quanto fortemente le sostanze della foglia assorbono insieme la luce di una lunghezza d’onda: per ciascuna, la sua forza per la quantità presente.",
+        "once": "Se la luce attraversasse una sola volta e in linea retta queste sostanze, distribuite in modo uniforme in qualcosa di limpido, vi resterebbe questa parte: del verde il 49 %.",
+        "leaf": "Ma una foglia non è un vetro limpido. Tra le sue cellule c’è aria, e a ogni confine la luce viene deviata e rimandata. Così va avanti e indietro e incontra di continuo clorofilla: il 49 % diventa il 79 %. Nel blu non cambia quasi nulla, perché dopo il primo passaggio è già sparito quasi tutto.",
+        "photon": "Dei 79 fotoni verdi la clorofilla stessa ne assorbe 54, i carotenoidi e il resto della foglia gli altri. I carotenoidi ne cedono una parte alla clorofilla. Quanta, questa pagina non lo calcola.",
+        "autumn": "Quando la clorofilla sparisce, la foglia trattiene solo 11 fotoni rossi invece di 91, ma ancora 93 di quelli blu, per via dei carotenoidi. Il rosso e il verde, che ora tornano entrambi, l’occhio li vede insieme come giallo. In natura in autunno di solito calano anche i carotenoidi, ma la clorofilla più in fretta. Rossa una foglia lo diventa per altri pigmenti, gli antociani, che qui mancano.",
+        "to_leaf": "Quanta luce serve a una foglia per vivere e che cosa le porta un fotone verde:",
+        "to_dyecolour": "Da dove viene il colore dei carotenoidi:"
+      },
+      "symbols": {
+        "S": "quanto fortemente assorbe la foglia intera",
+        "k": "quanto fortemente assorbono la clorofilla (g) e i carotenoidi (y)",
+        "C": "quanta clorofilla e quanti carotenoidi ci sono su un centimetro quadrato di foglia",
+        "kd": "quanto fortemente assorbe il resto secco della foglia",
+        "Cd": "resto secco su un centimetro quadrato di foglia, 0,012",
+        "A1": "parte della luce che resterebbe in un solo passaggio diritto",
+        "tau": "parte della luce che attraversa una lastra senza essere assorbita",
+        "K": "quanto fortemente assorbe una lastra: S diviso per 1,4",
+        "x": "variabile della somma, da K in su",
+        "TR": "parte della luce che una lastra lascia passare e parte che rimanda",
+        "tin": "parte della luce che entra nella lastra da fuori",
+        "tout": "parte della luce che esce da una faccia dall’interno",
+        "r": "l’altra parte, rimandata all’interno"
+      },
+      "computed": {
+        "plates": "La foglia è calcolata come una pila di 1,4 lastre con aria in mezzo. È il modello PROSPECT di Stéphane Jacquemoud e Frédéric Baret, con la tabella della sua versione D del 2017. Il numero di lastre non deve essere intero: dice quanto la foglia è frammentata all’interno.",
+        "tau": "Quale parte della luce attraversa una lastra quando arriva da ogni lato. La luce obliqua ha un cammino più lungo, perciò qui c’è più di un semplice calo.",
+        "plate": "Ciò che una lastra lascia passare e ciò che rimanda. La luce va avanti e indietro tra le due facce; il denominatore somma tutti questi giri.",
+        "pile": "Le lastre sono impilate con una formula di George Gabriel Stokes del 1862. Su quella in alto la luce cade da direzioni fino a 40° dalla verticale, sull’altra da ogni lato. Si calcola ogni 5 nm da 400 a 700 nm, per il colore fino a 780 nm.",
+        "light": "La luce del sole è quella di un corpo incandescente a 5800 K: un joule tra 400 e 700 nm porta 4,56 µmol di fotoni. Circa il 28 % sono blu, il 35 % verdi e il 36 % rossi; i confini sono a 500 e 600 nm. Dalla luce che torna si calcola il colore della foglia come lo vede un occhio.",
+        "left_out": "Sono tralasciati i pigmenti rossi e bruni, la cera e i peli, la differenza tra pagina superiore e inferiore e il fatto che la clorofilla sta in granuli. La foglia comune, con 40 e 10 µg/cm², ha i valori abituali di un altro modello di foglia, SCOPE; quella chiara, quella scura e quella autunnale sono una nostra scelta."
+      },
+      "sweet": {
+        "trick": "Il trucco è la deviazione. La clorofilla assorbe così poco il verde che in un solo passaggio diritto, in questo modello, resterebbero solo 49 fotoni verdi su 100. Nella foglia la luce viene sballottata e ripassa più volte: ne restano 79. Con il doppio della clorofilla e gli stessi carotenoidi sarebbero solo 9 in più.",
+        "caption": "Quanto verde resta secondo la quantità di clorofilla; i carotenoidi sono sempre un quarto di essa. I punti sono la foglia comune.",
+        "seen": "La foglia appare lo stesso verde, perché l’occhio vede solo ciò che torna. Del blu sono 4 fotoni su 100, del rosso 5, del verde 10. Così il 53 % dei fotoni rimandati è verde; nella luce del sole è il 35 %. Inoltre di giorno l’occhio è più sensibile al verde.",
+        "why": "Perché la clorofilla non assorbe molto anche il verde? Ichiro Terashima ci vede un vantaggio: la luce blu e quella rossa restano quasi tutte nelle cellule vicine alla faccia superiore, quella verde arriva anche alle più profonde. Un modello di Trevor Arp e altri, del 2020, indica un altro motivo: così l’energia che la pianta assorbe oscilla meno. Sono entrambe spiegazioni, non prove."
+      }
+    },
+    "checks": {
+      "cases": {
+        "greenleaf": {
+          "green": {
+            "title": "Una foglia comune trattiene circa il 75 % del verde",
+            "setting": "Clorofilla 40, carotenoidi 10 µg/cm².",
+            "reads": "Quanta luce verde, da 500 a 600 nm, resta nella foglia.",
+            "why": "Verifica il punto principale della pagina. Terashima indica circa il 70-80 % per una foglia comune; si confronta con il valore di mezzo."
+          },
+          "red": {
+            "title": "Del rosso ne trattiene circa il 90 %",
+            "setting": "La stessa foglia: clorofilla 40, carotenoidi 10 µg/cm².",
+            "reads": "Quanta luce rossa, da 600 a 700 nm, resta nella foglia.",
+            "why": "Verifica che il rosso e il verde tornino insieme nella stessa foglia: una quantità sbagliata di clorofilla sposterebbe entrambi."
+          },
+          "thick": {
+            "title": "Una foglia spessa e scura trattiene fino all’80-90 % del verde",
+            "setting": "Clorofilla 80, carotenoidi 20 µg/cm²: il doppio che nella foglia comune.",
+            "reads": "Quanta luce verde resta nella foglia.",
+            "why": "Verifica l’altro estremo: una rassegna indica fino all’80-90 % per foglie spesse. Quanto pigmento abbia una foglia così non lo dice; il doppio è una nostra scelta. Il confronto è con il valore di mezzo, l’85 %; il modello arriva a poco meno del 90 %."
+          },
+          "autumn": {
+            "title": "Senza clorofilla, a 550 nm resta il 15 %",
+            "setting": "Clorofilla 0, carotenoidi 2 µg/cm².",
+            "reads": "Quanta luce di 550 nm resta nella foglia.",
+            "why": "Verifica la foglia senza il suo verde. Sono state misurate foglie autunnali giallo pallido di vite americana: fino al 15 %. I carotenoidi sono presi da una foglia rossa della stessa pianta."
+          },
+          "photons": {
+            "title": "Un joule di luce solare porta 4,56 µmol di fotoni",
+            "setting": "Luce di un corpo a 5800 K, da 400 a 700 nm. La foglia non conta.",
+            "reads": "Quanti fotoni ha un joule di questa luce; il numero si trova nella parte sul calcolo.",
+            "why": "Verifica la luce solare con cui si pesa ogni colore. I fotoni blu portano più energia di quelli rossi; dimenticarlo farebbe contare male."
+          },
+          "once": {
+            "title": "Un solo passaggio tratterrebbe il 35,7 % a 550 nm",
+            "setting": "Clorofilla 40, carotenoidi 10 µg/cm², resto secco 0,012 g/cm².",
+            "reads": "Ciò che le stesse sostanze tratterrebbero se la luce le attraversasse una volta in linea retta.",
+            "why": "Verifica la linea tratteggiata con cui si confronta la foglia. Nella foglia è il 71 % a 550 nm.",
+            "step": "La tabella dà 0,009309 e 0,004189 cm²/µg e 2,3 cm²/g a 550 nm. Moltiplicati per le quantità e sommati: 0,3724 + 0,0419 + 0,0276 = 0,4419. Secondo la legge di Beer passa e elevato a meno quel numero, il 64,3 %; il resto, il 35,7 %, rimane."
+          }
+        }
+      },
+      "symbols": {
+        "greenleaf_A": "parte della luce che resta nella foglia",
+        "greenleaf_R": "parte che la foglia rimanda",
+        "greenleaf_T": "parte che attraversa la foglia",
+        "greenleaf_n": "fotoni per joule",
+        "greenleaf_lambda": "lunghezza d’onda media, pesata con l’energia",
+        "greenleaf_h": "costante di Planck",
+        "greenleaf_c": "velocità della luce",
+        "greenleaf_NA": "costante di Avogadro: particelle in una mole",
+        "greenleaf_A1": "parte della luce che resterebbe in un solo passaggio diritto",
+        "greenleaf_S": "quanto fortemente assorbe la foglia intera",
+        "greenleaf_k": "quanto fortemente assorbono la clorofilla (g) e i carotenoidi (y)",
+        "greenleaf_C": "quanta clorofilla e quanti carotenoidi ci sono su un centimetro quadrato di foglia",
+        "greenleaf_kd": "quanto fortemente assorbe il resto secco della foglia",
+        "greenleaf_Cd": "resto secco su un centimetro quadrato di foglia, 0,012"
+      }
+    }
+  }
+}

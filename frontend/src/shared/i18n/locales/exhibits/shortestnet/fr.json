@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "shortestnet": {
+      "at": {
+        "task": "Quatre villes se trouvent aux coins d’un rectangle. On doit pouvoir aller de chacune à toutes les autres, en construisant le moins de route possible. Les routes peuvent aussi se croiser en pleine campagne.",
+        "page": "Ici, vous déplacez deux croisements et lisez combien de route il faut au réseau. Ou vous laissez faire un film de savon : entre deux plaques de verre munies de quatre tiges, il se contracte tout seul."
+      },
+      "view_map": "Carte : quatre villes A à D aux coins d’un rectangle, reliées par deux croisements au milieu ; en tirets, trois côtés du rectangle",
+      "view_chart": "Diagramme : la longueur du réseau pour chaque distance entre les deux croisements, à gauche l’un au-dessus de l’autre, à droite côte à côte ; une bille montre le réseau de la carte",
+      "play": {
+        "title": "Déplacer les croisements",
+        "hint": "Écartez les croisements et observez la longueur. Lancez ensuite le film de savon. Essayez aussi avec un rectangle qui n’est pas tout à fait carré.",
+        "way": "Les deux croisements sont",
+        "ways": {
+          "across": "côte à côte",
+          "up": "l’un au-dessus de l’autre"
+        },
+        "gap": "Distance entre les croisements",
+        "gap_hint": "À 0 km, c’est un seul croisement au milieu ; à la plus grande distance, les croisements sont sur deux côtés du rectangle.",
+        "width": "Largeur du rectangle",
+        "height": "Hauteur du rectangle",
+        "caption": "Trait épais : le réseau. Tirets : les trois côtés les plus courts du rectangle, qui relient aussi les villes. Les flèches montrent où le film de savon tire les croisements ; au repos, elles disparaissent.",
+        "chart_caption": "La bille représente le réseau de la carte. Au milieu, c’est un seul croisement. Le film de savon roule toujours vers le bas, dans la vallée la plus proche.",
+        "status": {
+          "cross": "Toutes les routes se rejoignent en un seul croisement, soit {{length}} km. Le long des trois côtés en tirets, ce serait {{sides}} km. Peut-on faire plus court ?",
+          "close": "Le réseau mesure {{length}} km. Entre les deux routes qui vont d’un croisement aux villes, il y a {{angle}}°, moins de 120° : les croisements sont trop proches.",
+          "wide": "Le réseau mesure {{length}} km. Entre les deux routes qui vont d’un croisement aux villes, il y a {{angle}}°, plus de 120° : les croisements sont trop éloignés.",
+          "slope": "Le réseau mesure {{length}} km. Avec ce rectangle et dans cette direction, il raccourcit à mesure que les croisements se rapprochent. Le film de savon les réunit, puis les écarte dans l’autre direction.",
+          "best": "Impossible de faire plus court : {{length}} km, soit {{saved}} km de moins que par les trois côtés. Aux deux croisements, les routes forment partout des angles de 120°.",
+          "trap": "Ici aussi, il y a partout 120°, et tout petit déplacement allonge le réseau. Pourtant, avec {{length}} km, il est trop long de {{more}} km : dans l’autre direction, ce serait {{shortest}} km."
+        },
+        "tiles": {
+          "length": "Longueur du réseau",
+          "sides": "Trois côtés",
+          "cross": "Avec un seul croisement",
+          "angle": "Angle entre les routes vers les villes"
+        }
+      },
+      "scene": {
+        "angle": "Angle aux croisements : {{angle}}°"
+      },
+      "chart": {
+        "axis_y": "Longueur du réseau en km",
+        "sides": "trois côtés",
+        "up": "l’un sur l’autre",
+        "across": "côte à côte",
+        "axis_x": "Distance entre les croisements en km"
+      },
+      "table": {
+        "towns": "Villes",
+        "ways": "réseaux possibles",
+        "caption": "Voilà combien de réseaux il y a si l’on construit autant de croisements qu’il peut y en avoir d’utiles : deux de moins que de villes."
+      },
+      "model": {
+        "intro": "On cherche le réseau dont la longueur totale est la plus petite. Le pays est plat et vide, les routes sont droites. Les deux croisements se trouvent sur la ligne médiane du rectangle, à égale distance du milieu.",
+        "length": "Voilà combien de route il faut au réseau : le tronçon entre les croisements et quatre routes de même longueur vers les villes.",
+        "pull": "Si les croisements s’écartent, le tronçon entre eux s’allonge et les routes vers les villes raccourcissent. On peut imaginer que chaque route tire aussi fort sur son croisement, comme un élastique tendu dont la traction ne dépendrait pas de la longueur.",
+        "balance": "Le croisement est au repos quand les deux routes vers les villes tirent ensemble vers l’extérieur autant que l’autre vers l’intérieur. C’est le cas à θ = 60°, donc à 120° entre les deux routes. Les trois angles du croisement sont alors égaux.",
+        "film": "C’est exactement ce que fait un film de savon. Entre deux plaques de verre munies de tiges, il contracte chaque paroi avec la même force, et moins il y a de paroi, moins il contient d’énergie. Vues d’en haut, les parois sont les routes.",
+        "two": "Mais le film de savon ne cherche pas, il ne fait que glisser vers le bas. Si le grand côté mesure moins de 1,73 fois le petit, il y a deux vallées, et la plus proche n’est pas toujours la plus profonde. Dans de vrais essais avec trois ou quatre tiges, le film a trouvé le plus souvent le réseau le plus court, mais pas toujours, et moins souvent avec davantage de tiges.",
+        "link_film": "Ce que fait un film de savon entre deux anneaux :"
+      },
+      "computed": {
+        "rest": "À cette distance, les tractions s’équilibrent. Si a est plus petit que c/√3, il n’y a pas de position de repos dans cette direction : les croisements se rejoignent au milieu et s’écartent dans l’autre.",
+        "shortest": "Voilà la longueur du réseau le plus court. Ses croisements se trouvent le long du grand côté. Dans le carré, les deux directions se valent.",
+        "numbers": "Pour le carré de 100 km de côté, trois côtés demandent 300 km, un seul croisement 282,8 km et le réseau le plus court 273,2 km, soit 8,9 % de moins que les trois côtés. Pour 100 sur 75 km, le plus court mesure 229,9 km ; si les croisements sont le long du petit côté, le film de savon s’arrête à 248,2 km.",
+        "pace": "Voilà à quelle vitesse la page laisse tirer le film de savon, calcul fait pas à pas : plus la traction est forte, plus c’est rapide. L’allure v de 100 km/s est choisie librement. Dans un essai avec de vrais films, le glissement a parfois duré une dizaine de secondes.",
+        "many": "Avec quatre villes, il n’y a que peu de réseaux à comparer. Avec n villes, au plus n − 2 croisements supplémentaires sont utiles, et trois routes se rejoignent à chacun. La question est de savoir qui est relié à qui.",
+        "count": "Voilà combien il y a de façons de relier n villes par n − 2 croisements.",
+        "hard": "On peut vite en écarter beaucoup, et pour chacune on sait calculer la meilleure place des croisements. Mais personne ne connaît de méthode qui trouve à coup sûr le réseau le plus court pour un nombre quelconque de villes et dont l’effort ne croisse que modérément. Un réseau presque aussi court se trouve bien plus facilement.",
+        "link_salesman": "La question du circuit le plus court est tout aussi difficile :",
+        "left_out": "Non calculé : d’autres positions des villes, les montagnes et les rivières, les routes qui existent déjà, et combien de gens veulent aller où. Les vrais films de savon s’accrochent aussi à des tiges épaisses ou enferment des bulles ; cela n’arrive pas ici."
+      },
+      "sweet": {
+        "trick": "On raccourcit le réseau en y ajoutant quelque chose : des croisements que personne n’a demandés. Deux villes y utilisent le même tronçon de route au lieu d’en avoir besoin d’un chacune.",
+        "nudge": "C’est l’angle qui dit combien de route commune est bonne. À moins de 120°, deux routes sont si proches l’une de l’autre qu’un tronçon commun vaut la peine. À plus de 120°, le tronçon commun est devenu trop long. C’est pourquoi chaque croisement finit avec le même angle, quelle que soit la taille du rectangle.",
+        "price": "Peu de route ne veut pas dire trajets courts. Dans le carré, il y a 157,7 km de A à C par le réseau le plus court, mais seulement 141,4 km par un seul croisement.",
+        "most": "Combien peut-on économiser ainsi au maximum ? Avec trois villes en triangle équilatéral, c’est 13,4 %. Qu’aucune disposition des villes ne donne plus, Edgar Gilbert et Henry Pollak l’ont conjecturé en 1968. Une démonstration de 1990 avait une lacune, la question reste ouverte.",
+        "link_honeycomb": "Dans le rayon de miel aussi, trois parois se rejoignent chaque fois à 120° :"
+      },
+      "symbols": {
+        "L": "longueur de tout le réseau",
+        "d": "distance entre les deux croisements",
+        "a": "côté du rectangle le long duquel se trouvent les croisements",
+        "c": "l’autre côté",
+        "theta": "moitié de l’angle entre les deux routes vers les villes",
+        "d0": "distance entre les croisements au repos",
+        "L0": "longueur du réseau le plus court",
+        "l": "grand côté du rectangle",
+        "k": "petit côté",
+        "t": "temps",
+        "v": "allure du film de savon sur cette page, 100",
+        "Z": "nombre de réseaux",
+        "n": "nombre de villes, au moins 3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "shortestnet": {
+          "square": {
+            "title": "Quatre villes en carré : 273,2 km",
+            "setting": "100 sur 100 km, croisements côte à côte, à 42,3 km l’un de l’autre.",
+            "reads": "La longueur du réseau.",
+            "why": "Vérifie la réponse à la question de la page. Pour un carré de côté 1, la source donne la longueur 1 + √3."
+          },
+          "sides": {
+            "title": "Trois côtés du carré : 300 km",
+            "setting": "100 sur 100 km, un seul croisement.",
+            "reads": "La longueur des trois côtés.",
+            "why": "Vérifie ce à quoi la page compare : le réseau sans croisement supplémentaire, qui mesure 3 dans la source pour le côté 1."
+          },
+          "angle": {
+            "title": "Au croisement, il y a 120°",
+            "setting": "140 sur 80 km, croisements côte à côte, à 93,8 km l’un de l’autre.",
+            "reads": "L’angle entre les deux routes vers les villes.",
+            "why": "Vérifie que, dans un rectangle qui n’est pas un carré aussi, la position de repos a l’angle que les sources donnent pour tout croisement supplémentaire."
+          },
+          "trap": {
+            "title": "Le film de savon s’arrête à 248,2 km",
+            "setting": "100 sur 75 km, croisements l’un au-dessus de l’autre, d’abord au milieu. Lancez le film de savon.",
+            "reads": "La longueur à laquelle il s’immobilise.",
+            "why": "Vérifie que le film peut s’arrêter dans une vallée qui n’est pas la plus profonde. Le réseau le plus court mesure 229,9 km.",
+            "step": "Chaque ville est à 50 km de la ligne médiane où se trouvent les croisements : quatre routes de 50/sin 60° = 57,74 km, entre eux 75 − 2 · 50/tan 60° = 17,26 km. 230,94 + 17,26 = 248,2 km."
+          },
+          "turn": {
+            "title": "Le film de savon change de direction : 236,6 km",
+            "setting": "150 sur 50 km, croisements l’un au-dessus de l’autre, à 50 km l’un de l’autre. Lancez le film de savon.",
+            "reads": "La longueur à laquelle il s’immobilise.",
+            "why": "Vérifie le rectangle long et étroit : l’un au-dessus de l’autre, il n’y a pas de repos ; les croisements se rejoignent et s’écartent côte à côte.",
+            "step": "Chaque ville est à 25 km de la ligne médiane où se trouvent les croisements : quatre routes de 25/sin 60° = 28,87 km, entre eux 150 − 2 · 25/tan 60° = 121,13 km. 115,47 + 121,13 = 236,6 km."
+          },
+          "count": {
+            "title": "Dix villes : 2 027 025 réseaux possibles",
+            "setting": "Comme au début ; le nombre se trouve dans le tableau plus bas.",
+            "reads": "Le nombre de réseaux à huit croisements.",
+            "why": "Vérifie la vitesse à laquelle croît le nombre de réseaux possibles. La source compte des arbres généalogiques à dix extrémités, c’est le même problème."
+          }
+        }
+      },
+      "symbols": {
+        "shortestnet_L": "longueur du réseau",
+        "shortestnet_l": "grand côté du rectangle",
+        "shortestnet_k": "petit côté",
+        "shortestnet_a": "côté le long duquel se trouvent les croisements",
+        "shortestnet_c": "l’autre côté",
+        "shortestnet_theta": "moitié de l’angle entre les deux routes vers les villes",
+        "shortestnet_Z": "nombre de réseaux",
+        "shortestnet_n": "nombre de villes"
+      }
+    }
+  }
+}

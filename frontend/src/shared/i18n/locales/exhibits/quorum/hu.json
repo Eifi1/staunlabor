@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "quorum": {
+      "at": {
+        "see": "Ön előtt egy parányi, 0,1 mm széles vízkocka van, benne világító baktériumokkal. A pálcikák a baktériumok, a narancssárga pontok egy jelzőanyag, amelyet mindegyikük kibocsát. Kezdetben óránként egyszer cserélődik a víz, és egy magában sötét marad. Ha elegen vannak, néhány órán belül mind kigyúl.",
+        "set": "Indítsa el az időt: egy másodperc egy órának felel meg, és a baktériumok szaporodnak. Utána dobjon ki tízből kilencet, vagy állítsa be, milyen gyakran cserélődik a víz."
+      },
+      "view_cube": "Vízkocka baktériumokkal és a jelzőanyagukat mutató pontokkal, mellette oszlop a fénynek",
+      "view_chart": "Diagram: a végső fény a baktériumok száma szerint, egy fekvő S, és egy pont a kocka mostani állapotának",
+      "view_trick": "Három kocka: egy baktérium magában sötét marad, tizenhárom világít, és egy magában, szinte álló vízben szintén világít",
+      "scene": {
+        "light": "Fény"
+      },
+      "chart": {
+        "light": "Fény, %",
+        "cells": "Baktériumok a kockában"
+      },
+      "play": {
+        "title": "Gyújtsa ki a fényeket",
+        "hint": "Indítsa el az időt, és figyelje, mikor gyúlnak ki a fények. Egy másodperc egy óra.",
+        "caption": "A baktériumok a rajzon kicsit nagyobbak a valóságosnál és egyenletesen vannak elszórva, számuk egészre kerekítve. 40 nmol/l fölött már nem jön több pont.",
+        "chart_caption": "Ilyen fényes lesz a végén, ha a számuk nem változik. A szaggatott szakaszon semmi sem marad meg: alatta sötét lesz, fölötte világos. A pont a kocka most.",
+        "out": "10-ből 9 ki",
+        "number": "A baktériumok száma",
+        "grow": "nő",
+        "stay": "nem változik",
+        "settle": "Kivárás",
+        "cells": "Baktériumok a kockában",
+        "cells_hint": "Átlag, ezért törtszám is lehet. Egy a kockában azt jelenti: egymillió minden milliliterben. A csúszka megállítja az időt.",
+        "loss": "Ilyen gyakran cserélődik a víz",
+        "loss_hint": "A víz magával viszi a jelzőanyagot, de ebben a modellben a baktériumokat nem.",
+        "feedback": "Erősítés",
+        "feedback_hint": "Egy világító baktérium az alapmennyiségen felül ennyiszer annyit bocsát ki. 0-nál mind mindig ugyanannyit ad.",
+        "status": {
+          "dark": "Baktériumok a kockában: {{cells}}. Jelzőanyag: {{signal}} nmol/l. Sötét van, a teljes fény {{light}} %-a ég.",
+          "dim": "Baktériumok a kockában: {{cells}}. Jelzőanyag: {{signal}} nmol/l. Halványan dereng, a teljes fény {{light}} %-a ég.",
+          "bright": "Baktériumok a kockában: {{cells}}. Jelzőanyag: {{signal}} nmol/l. Világítanak, a teljes fény {{light}} %-a ég.",
+          "closed": "A víz sosem cserélődik: a jelzőanyag egyre csak gyűlik.",
+          "will_light": "Ha ennyien maradnak, a fények még kigyúlnak.",
+          "will_dark": "Ha ennyien maradnak, a fények újra kialszanak.",
+          "either": "Ennyinél mindkettő lehetséges: a sötétek sötétek maradnak, a világítók tovább világítanak."
+        },
+        "tiles": {
+          "on": "A fények kigyúlnak ettől",
+          "off": "A fények kialszanak ez alatt",
+          "making": "Jelzőanyag baktériumonként, az alapmennyiség hányszorosa",
+          "rest": "Végső fény ennyi baktériumnál",
+          "room": "Kocka mindegyiknek, amikor kigyúlnak",
+          "alone": "Egy magában is világít, ha a víz ritkábban cserélődik, mint"
+        }
+      },
+      "model": {
+        "intro": "Minden baktérium kibocsát egy anyagot, amelyet a többi is érzékel. A biológusok ezt quorum sensingnek hívják, az érvényes szavazáshoz szükséges legkisebb létszám nyomán. Ebben a modellben a kocka jól el van keverve: mind ugyanannyit érzékelnek.",
+        "balance": "Ilyen gyorsan változik a jelzőanyag: amit együtt kibocsátanak, mínusz amit a víz elvisz. Egy sötét baktérium óránként 0,178 nmol/l-t tesz hozzá, egy teljesen világító tízszer annyit.",
+        "switch": "A teljes fény ekkora része ég: 4 nmol/l-nél 9 %, 10 nmol/l-nél a fele, 25 nmol/l-nél 91 %.",
+        "loop": "A fény és a jelzőanyag gyártója ugyanazon a génszakaszon van. Aki világít, az ezért több jelzőanyagot is bocsát ki, és attól mind erősebben világítanak. Így lesz a lassú emelkedésből szinte ugrás: ezen az oldalon 9 óra után még csak a fény 4 %-a ég, két órával később már 92 %-a.",
+        "memory": "Visszafelé másképp megy. Ha a víz óránként egyszer cserélődik, a fények 12,3 baktériumtól gyúlnak ki, de csak 10,2 alatt alszanak ki újra. A kettő között az számít, mi volt előtte. Ilyen emlékezetet mértek is, olyan bélbaktériumokon, amelyek a világító baktérium génjeit kapták: 50 nmol/l-ig másképp viselkedtek aszerint, hogy be voltak-e már kapcsolva. Ott azonban más úton jön létre, amelyet ez a modell elhagy.",
+        "source": "A számok Burkhard Hensétől és kollégáitól származnak, a Vibrio fischeri nevű tengeri baktériumra. Nem pontosak: a küszöb nagyjából 10 nmol/l, a tízszerest pedig egy másik fajról vették át. A kocka már ennek az oldalnak az ötlete."
+      },
+      "computed": {
+        "steps": "Az idő legfeljebb 0,01 h hosszú lépésekben halad, Runge és Kutta módszerével. A baktériumok 2,2 h alatt duplázódnak meg, mint abban a tenyészetben, amelyből a számok származnak. A kockában 1000-nél a modell megállítja őket.",
+        "folds": "Minden jelzőanyag-mennyiséghez tartozik egy baktériumszám, amely éppen fenntartja. Több jelzőanyaggal ez a szám először nő, aztán csökken, majd megint nő. Ahol megfordul, ott ugrik a fény. Ez ennek az egyenletnek a két megoldása.",
+        "jump": "Ugrás csak akkor van, ha az erősítés 4,4-nél nagyobb. Az alatt a fény folyamatosan nő a számukkal.",
+        "left_out": "Sok minden kimaradt. Az igazi baktériumok különböznek: ugyanannyi jelzőanyagnál egyesek erősen világítanak, mások alig. Van egy második jelzőanyaguk is, és a jeltől a fényig idő telik el. Egy jól elkevert kockán kívül az anyagnak ráadásul előbb el kell terjednie."
+      },
+      "sweet": {
+        "answer": "Nem tudják, és egyikük sem számol. Mindegyik csak azt érzékeli, mennyi jelzőanyag van körülötte. A sok baktérium sokat bocsát ki. De egyetlen baktérium körül is összegyűlhet elég, ha a víz alig visz el valamit.",
+        "rule": "9-es erősítésnél az a szám, amelytől mind világítanak, a vízcserével egyforma arányban nő. Óránként egy cserénél 12,3 baktérium; ekkor mindegyiknek egy 43 µm-es kocka jut. Ha a víz ritkábban cserélődik, mint nagyjából 12 óránként, egy is elég.",
+        "single": "Kutatók egy másik fajjal, a Pseudomonas aeruginosával próbálták ki. A sejteket körülbelül 100 µm³-es cseppecskékbe zárták, ez egy 4,6 µm-es kocka. 10 h után az egyetlen sejtből indult csoportok 20 %-a bekapcsolt. Rosemary Redfield biológus már 2002-ben felvetette, hogy a baktériumok így nem is a számukat ellenőrzik, hanem azt, hogy amit kibocsátanak, rögtön eltűnik-e.",
+        "squid": "A nyílt tengeren a világító baktériumok olyan ritkán vannak, hogy sötétek maradnak. Egy kis tintahal, az Euprymna scolopes világítószervében 1000–10 000 is juthat egy ilyen kockára. Reggelente nagyjából 90 %-ukat kilöki, és éjszakára visszanőnek. A fényük álcázza: alulról nézve kevésbé vet árnyékot.",
+        "links": "Mások, akik együtt gyúlnak ki, és egy másik fény, amelynek küszöbe van:"
+      },
+      "trick": {
+        "alone": "1 baktérium",
+        "company": "13 baktérium",
+        "still": "1 baktérium",
+        "water": "Vízcsere {{rate}}/h",
+        "light": "Fény {{light}} %",
+        "caption": "Ilyen fényes lesz a modellben a végén, ha a számuk nem változik. Jobbra a víz csak 20 óránként cserélődik."
+      },
+      "symbols": {
+        "x": "a jelzőanyag koncentrációja a kockában",
+        "t": "az idő",
+        "a": "ennyit bocsát ki a kockába egy sötét baktérium; 0,178",
+        "N": "a baktériumok száma a kockában",
+        "b": "az erősítés; az oldal elején 9",
+        "h": "a teljes fény égő része, 0 és 1 között",
+        "g": "ilyen gyakran cserélődik a víz",
+        "K": "a küszöb: ennyi jelzőanyagnál ég a fény fele; 10",
+        "n": "milyen meredek a kapcsoló; 2,5",
+        "u": "rövidítés a küszöbhöz mért jelzőanyagra",
+        "Non": "ennyi baktérium kell a kockába, hogy mind kigyúljon"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quorum": {
+          "culture": {
+            "title": "12 óra után a küszöbön: 10 nmol/l",
+            "setting": "0,39 baktérium a kockában, szaporodnak. Nincs vízcsere, erősítés 0, 12 h.",
+            "reads": "A jelzőanyag 12 h után.",
+            "why": "A szaporodást és a kibocsátást ellenőrzi azon a tenyészeten, amelyből az alapmennyiség származik: 12 h után minden nanoliterre 18 baktérium jutott. A forrás elhagyja a kezdeti baktériumokat; az oldal beszámítja őket, és 9,79 nmol/l-t kap."
+          },
+          "tenfold": {
+            "title": "Bekapcsolva: tízszer annyi",
+            "setting": "1000 baktérium a kockában, számuk nem változik. A víz óránként egyszer cserélődik, erősítés 9.",
+            "reads": "A végső jelzőanyag, osztva az erősítés nélküli végsővel.",
+            "why": "Azt ellenőrzi, hogy a teljesen világító baktériumok tízszer annyi jelzőanyagot bocsátanak ki, mint a sötétek. Így szabták meg a modell szerzői."
+          },
+          "on": {
+            "title": "12,32 baktériumtól kigyúlnak a fények",
+            "setting": "A víz óránként egyszer cserélődik, erősítés 9. Beállítva 13 baktérium a sötétből indulva, 24 h után.",
+            "reads": "Az a szám, amelytől nem lehet sötétben maradni.",
+            "why": "A fordulópontot más úton ellenőrzi: a legnagyobb számot keresi, amely sötétben megmarad, az oldal egyenlete nélkül.",
+            "step": "3,90 nmol/l-nél a fény 8,66 %-a ég, és minden baktérium az alapmennyiség 1,779-szeresét bocsátja ki. 3,90 osztva 0,1778-szor 1,779-cel: 12,32. Kicsit több vagy kevesebb jelzőanyaggal a szám kisebb."
+          },
+          "off": {
+            "title": "Csak 10,22 alatt alszanak ki újra",
+            "setting": "A víz óránként egyszer cserélődik, erősítés 9. Beállítva 11 baktérium, amelyek már világítottak, 24 h után.",
+            "reads": "Az a szám, amely alatt nem lehet világosban maradni.",
+            "why": "Az emlékezetet ellenőrzi: 11 baktériumnál csak azok világítanak tovább, amelyek már világítottak.",
+            "step": "10,22 nmol/l-nél a fény 51,3 %-a ég, és minden baktérium az alapmennyiség 5,621-szeresét bocsátja ki. 10,22 osztva 0,1778-szor 5,621-gyel: 10,22. Kicsit több vagy kevesebb jelzőanyaggal a szám nagyobb."
+          },
+          "room": {
+            "title": "Hely mindegyiknek: egy 43,3 µm-es kocka",
+            "setting": "Az oldal kezdete: a víz óránként egyszer cserélődik, erősítés 9.",
+            "reads": "Annak a kockának az éle, amely egy baktériumnak jut, amikor a fények kigyúlnak.",
+            "why": "Az átszámítást ellenőrzi a számról a távolságra. Egy baktérium csak néhány mikrométer hosszú: nem kell tolongás.",
+            "step": "12,32 köbgyöke 2,310. 100 µm osztva 2,310-zel: 43,3 µm."
+          },
+          "fill": {
+            "title": "Egy óra erősítés nélkül: 1,124 nmol/l",
+            "setting": "10 baktérium, számuk nem változik. A víz óránként egyszer cserélődik, erősítés 0, 1 h.",
+            "reads": "A jelzőanyag 1 h után.",
+            "why": "Az időlépéseket ellenőrzi egy kézzel is megoldható eseten: egy edény egyenletesen telik, miközben szivárog.",
+            "step": "A végén 10-szer 0,1778, vagyis 1,778 nmol/l lenne. Egy csere ideje alatt ennek 63,2 %-a gyűlik össze: 1,124 nmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "quorum_x": "a jelzőanyag koncentrációja a kockában",
+        "quorum_a": "ennyit bocsát ki a kockába egy sötét baktérium; 0,178",
+        "quorum_N": "a baktériumok száma a kockában",
+        "quorum_g": "ilyen gyakran cserélődik a víz",
+        "quorum_b": "az erősítés; az oldal elején 9",
+        "quorum_h": "a teljes fény égő része, 0 és 1 között",
+        "quorum_t": "az idő",
+        "quorum_Non": "ennyi baktérium kell a kockába, hogy mind kigyúljon",
+        "quorum_r": "ilyen gyorsan szaporodnak a baktériumok; 0,32",
+        "quorum_Noff": "ennyi baktérium alatt a kockában kialszanak a fények",
+        "quorum_Nx": "ennyi baktérium tartja fenn éppen az x jelzőanyagot",
+        "quorum_d": "annak a kockának az éle, amely egynek-egynek jut"
+      }
+    }
+  }
+}

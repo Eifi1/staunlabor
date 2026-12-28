@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "crackedglass": {
+      "at": {
+        "glass": "On verse de l’eau bouillante dans un verre épais et froid. Un instant, rien ne se passe, puis on entend un claquement et une fissure traverse la paroi. Un verre mince supporte souvent la même eau.",
+        "page": "Vous voyez ici un morceau de la paroi en coupe : à gauche l’eau, à droite l’air. La moitié du haut montre comment la chaleur progresse vers l’extérieur, celle du bas où le verre est comprimé (bleu) et où il est étiré (orange). Si la traction devient trop forte, la paroi se fend."
+      },
+      "view_wall": "Coupe d’une paroi de verre entre l’eau et l’air : en haut la température, en bas compression et traction",
+      "view_chart": "Diagramme : la traction maximale selon l’épaisseur de la paroi pour deux sortes de verre, et la traction que le verre supporte",
+      "play": {
+        "title": "Verser l’eau",
+        "hint": "Laissez couler l’eau. Ensuite, amincissez la paroi, réchauffez le verre à l’avance ou prenez l’autre verre.",
+        "kinds": {
+          "soda": "Sodocalcique",
+          "boro": "Borosilicaté"
+        },
+        "spoon": "Avec cuillère",
+        "wall_mm": "Épaisseur de la paroi",
+        "water_c": "Température de l’eau",
+        "glass_c": "Température du verre",
+        "strength_mpa": "Traction que le verre supporte",
+        "strength_mpa_hint": "Elle dépend de la rayure la plus profonde, chaque verre supporte donc une traction différente. La valeur de départ est supposée.",
+        "transfer": "Transfert de chaleur de l’eau",
+        "transfer_hint": "C’est la chaleur que l’eau donne à la paroi par mètre carré et par degré. Les valeurs typiques pour l’eau vont de 500 à 10 000 : peu quand elle est immobile, beaucoup quand elle coule. La valeur de départ est supposée.",
+        "caption": "L’épaisseur de la paroi est agrandie à l’échelle. L’orange est le plus vif dès 18 MPa de traction, le bleu dès 36 MPa de compression. Chaque remplissage dure ici 8 s, quelle que soit sa durée réelle ; le tracé de la fissure est libre.",
+        "chart_caption": "Plus la paroi est épaisse, plus la traction est forte. Le point est la paroi choisie. S’il est au-dessus de la ligne pointillée, elle se fend.",
+        "status": {
+          "ready": "L’eau est prête à {{water}} °C, le verre est partout à {{glass}} °C. Rien n’est encore sous contrainte.",
+          "same": "L’eau et le verre sont tous deux à {{water}} °C. Il ne se passe rien.",
+          "hot": "Après {{seconds}} s : {{inner}} °C dedans, {{outer}} °C dehors. La face extérieure est étirée à {{pull}} MPa ; ce verre supporte {{bears}} MPa.",
+          "cold": "Après {{seconds}} s : {{inner}} °C dedans, {{outer}} °C dehors. La face intérieure est étirée à {{pull}} MPa ; ce verre supporte {{bears}} MPa.",
+          "cracked_hot": "Le verre se fend après {{seconds}} s. La traction sur la face extérieure a atteint {{bears}} MPa, il n’en supporte pas plus.",
+          "cracked_cold": "Le verre se fend après {{seconds}} s. La traction sur la face intérieure a atteint {{bears}} MPa, il n’en supporte pas plus.",
+          "at_once": "Le verre se fend dès le premier dixième de seconde. La traction sur la face intérieure a atteint {{bears}} MPa, il n’en supporte pas plus.",
+          "held_hot": "Le verre tient. La traction a été la plus forte après {{when}} s, avec {{most}} MPa sur la face extérieure ; il aurait supporté {{bears}} MPa.",
+          "held_cold": "Le verre tient. La traction a été la plus forte après {{when}} s, avec {{most}} MPa sur la face intérieure ; il aurait supporté {{bears}} MPa."
+        },
+        "tiles": {
+          "peak": "Traction maximale, sans fissure",
+          "when": "Traction maximale après",
+          "bears": "Saut que la paroi supporte",
+          "biot": "Nombre de Biot",
+          "spoon": "Une cuillère refroidit l’eau de"
+        }
+      },
+      "scene": {
+        "above": "En haut : dedans {{inner}} °C, dehors {{outer}} °C",
+        "below": "En bas : dedans {{inner}} MPa, dehors {{outer}} MPa",
+        "water": "Eau",
+        "air": "Air",
+        "squeezed": "comprimé",
+        "pulled": "étiré"
+      },
+      "chart": {
+        "soda": "Sodocalcique : traction maximale en MPa",
+        "boro": "Borosilicaté : traction maximale en MPa",
+        "bears": "Traction que le verre supporte",
+        "axis": "Épaisseur de la paroi en mm"
+      },
+      "model": {
+        "lag": "Le verre conduit mal la chaleur. Quand l’eau chaude arrive, la face intérieure est vite chaude, alors que la face extérieure n’en sait encore rien. Le verre chaud a besoin de plus de place.",
+        "held": "Mais l’intérieur et l’extérieur ne font qu’une pièce. La face intérieure chaude voudrait se dilater et la face extérieure froide la retient : elle est comprimée. En retour, la face extérieure est étirée. Le verre supporte bien la compression et mal la traction, car celle-ci ouvre chaque fine rayure.",
+        "stress": "Chaque couche est d’autant plus étirée qu’elle est plus froide que la moyenne de la paroi. Dans le verre sodocalcique, le verre ordinaire, chaque degré compte pour 0,79 MPa.",
+        "thick": "Dans une paroi mince, la chaleur est presque aussitôt dehors et les écarts restent petits. Une paroi épaisse traîne longtemps derrière. Dans le modèle, l’eau bouillante dans un verre à 20 °C étire une paroi de 2 mm à 9,6 MPa au plus, une paroi de 8 mm jusqu’à 15,5 MPa. On suppose que le verre supporte 13 MPa : alors une paroi de 4 mm résiste, une paroi de 5 mm se fend.",
+        "biot": "Le nombre de Biot compare la facilité avec laquelle la chaleur entre dans le verre à la difficulté de le traverser. S’il est bien plus petit que 1, la paroi se réchauffe presque uniformément. Ici, il vaut 2 pour 2 mm et 8 pour 8 mm.",
+        "kinds": "Le verre borosilicaté, celui des récipients de laboratoire, se dilate par degré d’un bon tiers seulement. La même paroi de 8 mm faite de ce verre est étirée à 4,9 MPa au plus et tient dans le modèle.",
+        "cold": "L’inverse est pire. Si de l’eau à 20 °C entre dans un verre à 100 °C, la face intérieure rétrécit aussitôt et la traction se trouve là où est l’eau. Avec 35 MPa, elle devient plus de deux fois plus forte. La paroi de 2 mm se fend alors aussi.",
+        "link_tear": "Comment une contrainte figée peut même renforcer un verre, c’est ce que montre"
+      },
+      "computed": {
+        "wall": "On calcule un morceau de paroi plane. Dès le premier instant, de l’eau à température fixe se trouve à l’intérieur, et dehors aucune chaleur ne se perd dans l’air. Comme le verre est fermé tout autour, la paroi peut se dilater, mais pas se courber.",
+        "series": "Voilà la température de la paroi en chaque point et à chaque instant. Chaque terme de la somme s’éteint de son côté, les plus fins d’abord. La page en compte 120.",
+        "formula": "Pour l’eau chaude, il existe une règle pratique de Lu et Fleck, juste ici à 1 % près. σ₀ serait la traction si une face était déjà toute chaude et le reste encore froid : 63 MPa pour un saut de 80 K. Même dans la paroi la plus épaisse, il en arrive au plus 31 % sur la face extérieure.",
+        "assumed": "Le transfert de chaleur de 1000 W/(m²·K) et les 13 MPa que le verre supporte sont supposés. Les deux décident s’il se fend : à 500 W/(m²·K), la paroi de 8 mm tiendrait aussi, avec 12,8 MPa et de justesse.",
+        "measured": "Les chercheurs Bradt et Martens ont calculé quel saut rapide de température supporte la vaisselle de cuisson : environ 56 K en verre sodocalcique et environ 183 K en verre borosilicaté, soit 3,3 fois plus. La paroi de 8 mm supporte ici 67 et 212 K, soit 3,2 fois plus. Le rapport ne dépend pas des 13 MPa supposés, les deux valeurs si.",
+        "left_out": "Non calculés : le fond et le bord, où la paroi est plus épaisse ou courbe et où beaucoup de verres se fendent d’abord ; le refroidissement de l’eau contre le verre ; les rayures qui grandissent lentement sous traction ; les contraintes restées de la fabrication ; le chemin de la fissure."
+      },
+      "sweet": {
+        "answer": "Le verre se fend à partir de sa face froide, pas là où se trouve l’eau chaude. L’intérieur se dilate et déchire l’extérieur.",
+        "sooner": "Épais veut dire plus facilement, pas plus tôt. Si le verre ne supportait que 8 MPa, la paroi de 2 mm se fendrait aussi dans le modèle, et dès 0,8 s ; celle de 8 mm seulement après 4,1 s. Mais la forte traction est le plus souvent épargnée à la paroi mince.",
+        "spoon": "Et la cuillère dans le verre ? Il y a une centaine d’années, un ouvrage de référence pour élèves écrivait déjà qu’une cuillère en argent prend la première chaleur. Calcul fait, une cuillère en acier de 30 g refroidit 200 g d’eau bouillante de 1,3 K. La traction passe de 15,5 à 15,2 MPa, et le verre se fend quand même.",
+        "splash": "Même si la cuillère ne refroidissait que la première gorgée de 20 g, et cela d’un coup, ce serait 11,5 K. Si l’eau restait ainsi, elle étirerait encore trop, à 13,2 MPa. Aide-t-elle en brisant le jet ? La page ne le calcule pas ; nous n’avons trouvé aucune mesure.",
+        "warm": "La température du verre compte davantage. S’il est à 40 au lieu de 20 °C, il est étiré à 11,6 MPa au plus, et la paroi de 8 mm tient dans le modèle.",
+        "link_steam": "Combien de chaleur contiennent l’eau chaude et la vapeur, c’est ce que montre"
+      },
+      "symbols": {
+        "s": "contrainte dans une couche, traction positive",
+        "E": "module de Young, 70 000",
+        "alpha": "dilatation par degré, 9 · 10⁻⁶",
+        "nu": "coefficient de Poisson, 0,2",
+        "mean": "température moyenne de la paroi",
+        "T": "température de la couche",
+        "Bi": "nombre de Biot",
+        "h": "transfert de chaleur de l’eau à la paroi",
+        "H": "épaisseur de la paroi",
+        "k": "conductivité thermique du verre, 1",
+        "TW": "température de l’eau",
+        "T0": "température du verre au départ",
+        "beta": "solutions de la deuxième ligne, une par terme",
+        "Cn": "poids de chaque terme",
+        "x": "distance à la face extérieure",
+        "kappa": "diffusivité thermique du verre, 5,6 · 10⁻⁷",
+        "t": "temps depuis le remplissage",
+        "smax": "traction maximale sur la face extérieure",
+        "s0": "traction si une face était toute chaude et le reste froid",
+        "dT": "écart entre l’eau et le verre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "crackedglass": {
+          "hot": {
+            "title": "Eau chaude : 15,5 MPa sur la face extérieure",
+            "setting": "Paroi 8 mm, verre 20 °C, eau 100 °C, verre sodocalcique.",
+            "reads": "La traction maximale, sans fissure.",
+            "why": "Vérifie tout le calcul avec la formule que Lu et Fleck ont ajustée à leur solution exacte. Elle est juste ici à 6 pour mille ; 1 % est admis."
+          },
+          "cold": {
+            "title": "Eau froide : 34 MPa sur la face intérieure",
+            "setting": "Paroi 8 mm, verre 100 °C, eau 20 °C, verre sodocalcique.",
+            "reads": "La traction maximale, sans fissure.",
+            "why": "Vérifie le cas inverse avec la formule pour l’eau froide. C’est une approximation ; le modèle donne 35 MPa, 3 % sont admis."
+          },
+          "when": {
+            "title": "Maximale après 16 s",
+            "setting": "Paroi 8 mm, verre 20 °C, eau 100 °C, verre sodocalcique.",
+            "reads": "Le temps jusqu’à la traction maximale, sans fissure.",
+            "why": "Vérifie à quelle vitesse la chaleur traverse la paroi. Le modèle donne 17,5 s, un dixième plus tard que l’approximation ; 12 % sont admis. La traction ne change guère autour de ce moment."
+          },
+          "ratio": {
+            "title": "Le verre borosilicaté supporte 3,3 fois plus",
+            "setting": "Paroi 8 mm, verre borosilicaté, comparé au verre sodocalcique.",
+            "reads": "Le saut que la paroi supporte, divisé par celui du verre sodocalcique.",
+            "why": "Vérifie la comparaison des deux verres avec le calcul de Bradt et Martens pour la vaisselle de cuisson. Le modèle donne 3,2 ; 10 % sont admis."
+          },
+          "spoon": {
+            "title": "La cuillère prend 1,3 K",
+            "setting": "Cuillère de 30 g à 20 °C, eau de 200 g à 100 °C.",
+            "reads": "De combien la cuillère refroidit l’eau.",
+            "why": "Vérifie combien de chaleur la cuillère peut prendre au plus. Les deux masses sont supposées.",
+            "step": "Par degré, la cuillère stocke 30 · 0,466 = 14,0 J, l’eau 200 · 4,181 = 836 J. Des 80 K d’écart, l’eau perd la part 14,0/850 : 1,3 K."
+          }
+        }
+      },
+      "symbols": {
+        "crackedglass_s": "traction maximale",
+        "crackedglass_S0": "traction si une face avait déjà tout à fait changé et le reste pas du tout",
+        "crackedglass_E": "module de Young, 70 000",
+        "crackedglass_alpha": "dilatation par degré, 9 · 10⁻⁶",
+        "crackedglass_nu": "coefficient de Poisson, 0,2",
+        "crackedglass_dT": "écart entre l’eau et le verre, 80",
+        "crackedglass_Bi": "nombre de Biot, 8",
+        "crackedglass_t": "temps jusqu’à la traction maximale",
+        "crackedglass_H": "épaisseur de la paroi, 0,008",
+        "crackedglass_kappa": "diffusivité thermique du verre, 5,6 · 10⁻⁷",
+        "crackedglass_r": "rapport des deux sauts",
+        "crackedglass_dTB": "saut que supporte le verre borosilicaté, 330",
+        "crackedglass_dTK": "saut que supporte le verre sodocalcique, 100",
+        "crackedglass_delta": "refroidissement de l’eau",
+        "crackedglass_dTS": "écart entre l’eau et la cuillère, 80",
+        "crackedglass_m": "masse de la cuillère, 30",
+        "crackedglass_c": "chaleur massique de l’acier, 0,466",
+        "crackedglass_M": "masse de l’eau, 200",
+        "crackedglass_cW": "chaleur massique de l’eau, 4,181"
+      }
+    }
+  }
+}

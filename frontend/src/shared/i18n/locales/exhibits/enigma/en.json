@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "enigma": {
+      "at": {
+        "task": "The German military enciphered its radio messages with the Enigma before and during the Second World War. You press a key, and a lamp shows a different letter. Press the same key again, and mostly another lamp lights up, because a rotor turns at every press.",
+        "page": "Type A again and again and watch for the lamp that never lights. After that you have an intercepted message before you and may guess where a word stands in it."
+      },
+      "view_machine": "The machine: three windows with the rotors’ letters and below them 26 lamps, one of them lit",
+      "view_path": "The current’s way from the key through plugboard and rotors to the reflector and back along other wires to the lamp",
+      "view_tally": "Chart: how often each of the 26 lamps lights up when the same letter is typed a thousand times",
+      "view_crib": "A stretch of the message, below it the guessed word, and a strip with every place where it could lie",
+      "play": {
+        "title": "At the machine",
+        "hint": "Press the keys. Left to run, the machine types the last letter again and again.",
+        "caption_machine": "At the top, the windows of the three rotors. Yellow: the lamp that is lit. Ringed in colour: the letter pressed. Its lamp stays dark.",
+        "caption_path": "The current’s way at the last press: in from the key on the right, through the reflector at the far left, back to the lamp along other wires. The dots are the contacts A to Z, from top to bottom.",
+        "status": {
+          "none": "Press a key.",
+          "lit": "Key {{number}}: {{typed}} pressed, {{lit}} lights up.",
+          "full": "The sheet is full. Last, {{typed}} was pressed and {{lit}} lit up."
+        },
+        "keys": "Keys",
+        "text": "Text typed",
+        "text_hint": "Only the letters A to Z, at most {{most}}.",
+        "typed": "Typed",
+        "lit": "Lit up",
+        "rotor": {
+          "left": "Left rotor",
+          "middle": "Middle rotor",
+          "right": "Right rotor"
+        },
+        "start": {
+          "left": "Left start",
+          "middle": "Middle start",
+          "right": "Right start"
+        },
+        "cables": "Cables on the plugboard",
+        "cables_hint": "Every cable swaps two letters, before the rotors and once more after them. The page sets the pairs.",
+        "count": "This many cables can be plugged in {{plugs}} ways. With the rotors that makes {{total}} settings."
+      },
+      "crib": {
+        "title": "Look for a word in the message",
+        "hint": "Slide the guessed word along under the message. Where the same letter stands under itself, the word cannot lie there.",
+        "caption": "Boxed: letters that meet themselves. The strip below shows every place: filled means impossible, empty means possible. The arrow marks the place chosen.",
+        "place": "Place of the word",
+        "next": "Next possible place",
+        "left": "Left: {{left}} of {{places}} places. By pure chance it would be about {{expected}}.",
+        "word": "Guessed word",
+        "word_hint": "Only A to Z, at most {{most}} letters.",
+        "words": "Words to try",
+        "message": "Message",
+        "messages": {
+          "own": "From this machine",
+          "textbook": "Wikipedia’s example"
+        },
+        "notes": {
+          "own": "The page made up the plain text, in German: a post reports that nothing has happened (“Keine besonderen Ereignisse”). It is enciphered with the setting above.",
+          "absent": "The page knows the plain text, and this word is not in it. So a possible place proves nothing yet.",
+          "textbook": "The example from the article on breaking the Enigma. It tries three places, here places 3 to 5."
+        },
+        "verdict": {
+          "empty": "Write a word.",
+          "clash": "Place {{at}}: impossible. Meeting itself: {{letters}}.",
+          "free": "Place {{at}}: no letter meets itself. The word may stand here.",
+          "true": "Place {{at}}: no letter meets itself, and here the word really stands."
+        }
+      },
+      "chart": {
+        "reflector": "Reflector",
+        "board": "Plugs",
+        "lit": "How often the lamp lights up",
+        "lamp": "Lamp",
+        "message": "Message",
+        "word": "Guessed word",
+        "place": "Place of the word"
+      },
+      "model": {
+        "intro": "A rotor is a disc with 26 contacts on each side. Inside, 26 wires join them criss-cross, and so every rotor makes one letter into another. Three rotors stand side by side, the plugboard before them, the reflector behind them. It sends the current back through all the rotors.",
+        "steps": "Before each letter the right rotor turns by one step. At a certain point it takes the middle one along, and that one the left one in the same way. So the whole wiring changes from letter to letter.",
+        "way": "The current goes in, is sent to another contact in the reflector and runs back through the same parts.",
+        "twice": "That is handy: if G becomes P, then in the same position P becomes G. The receiver sets his machine the same way and simply types in the cipher text. But it has a price.",
+        "never": "For A to come out as A, the current would have to come back on the very wire it went in by. The reflector would have to join a contact to itself. But it always joins two different ones, 13 pairs.",
+        "keys": "The number of settings was not to blame. Three of five rotors are chosen in some order, which makes 60 possibilities. Each rotor has 26 positions, together 17,576. Then there is the plugboard.",
+        "count": "With ten cables there are about 1.59 · 10²⁰ settings. Trying them all was hopeless.",
+        "chance": "How much does it help that no letter meets itself? At a wrong place the letters stand above one another as if by chance. Each then meets itself in one case out of 26.",
+        "left": "Of 100 wrong places a word of 4 letters survives about 85, one of 25 letters about 38. So long words help the most. This is an average; a single message strays from it.",
+        "poles": "The Enigma was first broken in Poland. In late 1932 the mathematician Marian Rejewski worked out the wiring of the rotors without having seen the military machine: with the mathematics of permutations, and with documents from a spy that French intelligence supplied. In July 1939 the Poles showed their methods to the French and the British.",
+        "bombe": "At Bletchley Park people then looked for words that had to be in the plain text. Once the place was found, Alan Turing’s machine, the “bombe”, went through all 17,576 positions of a rotor order. A position that led to a contradiction was out. People examined what was left.",
+        "habits": "Habit helped. A post in North Africa regularly reported “Keine besonderen Ereignisse”, nothing to report. Without such faults in its use the Enigma would, in the view of the cryptologist Robert Churchhouse, almost certainly not have been broken."
+      },
+      "computed": {
+        "tables": "The page uses the published wiring of rotors I to V and of reflector B. Each is a table of 26 letters. When a rotor has turned, its table shifts:",
+        "shift": "One goes on by the turn, reads off the table and goes back again. On the way back the table is read the other way round.",
+        "stepping": "A quirk of the mechanism is included: when the middle rotor itself stands at its turnover point, it moves on again at the next press, together with the left one.",
+        "left_out": "Left out are the adjustable rings on the rotors (here they all stand at A), the navy’s machine with four rotors, and everything that came after the place was found. From the place to the day’s key there was still much work."
+      },
+      "sweet": {
+        "answer": "With mathematics, with a spy’s documents, with machines and with the habits of the radio operators. And with a flaw in the Enigma itself: no letter ever becomes itself.",
+        "trick": "The trick is to strike out the impossible. One guesses a word that must be in the message and slides it along underneath. If a letter meets itself anywhere, the word does not lie there. That takes neither the setting nor the machine, only paper.",
+        "caption": "{{letter}} typed a thousand times, with your setting from above. Dashed: 40, if everything were spread evenly over the 25 other lamps. Above {{letter}} there is no bar.",
+        "keys": "So a huge number of settings does not protect by itself. A small pattern that always holds tells the opponent something with every message.",
+        "link_caesar": "How a much simpler cipher is broken:"
+      },
+      "symbols": {
+        "x": "letter pressed",
+        "e": "letter that lights up",
+        "w": "the way in: plugboard and three rotors",
+        "wback": "the same way back",
+        "u": "the reflector",
+        "y": "the contact where the current reaches the reflector, W(x)",
+        "n": "number of cables",
+        "kn": "ways to plug in n cables",
+        "z": "number of all settings",
+        "f": "places left on average",
+        "s": "number of all places",
+        "m": "number of the word’s letters",
+        "a": "contact where the current arrives, from 0 to 25",
+        "aback": "contact where it leaves the rotor",
+        "wiring": "the rotor’s table",
+        "d": "the rotor’s turn, from 0 to 25 steps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "enigma": {
+          "lamp": {
+            "title": "G becomes P",
+            "setting": "Rotors I, II, III, start AAZ, no cable, G typed.",
+            "reads": "The yellow lamp, as its number in the alphabet.",
+            "why": "Checks the current’s whole way: Tony Sale, the first curator of the museum at Bletchley Park, worked this example rotor by rotor."
+          },
+          "double": {
+            "title": "The double step",
+            "setting": "Rotors I, II, III, start ADU, no cable, A typed three times.",
+            "reads": "The three windows, BFX, as numbers in the alphabet one after another: 2, 06, 24.",
+            "why": "Checks the mechanism: the middle rotor moves twice in a row, from D to E and straight on to F."
+          },
+          "plugs": {
+            "title": "Ten cables on the plugboard",
+            "setting": "Ten cables.",
+            "reads": "The first number under the cables’ slider.",
+            "why": "Checks in how many ways ten pairs of 26 letters can be plugged."
+          },
+          "orders": {
+            "title": "Without cables only a million",
+            "setting": "No cable.",
+            "reads": "The second number under the cables’ slider.",
+            "why": "Checks the rotors’ share: their order and their positions.",
+            "step": "60 orders times 17,576 positions make 1,054,560. Without cables nothing is added."
+          },
+          "clashes": {
+            "title": "Wikipedia’s example",
+            "setting": "Message from Wikipedia, KEINEBESONDERENEREIGNISSE at place 5.",
+            "reads": "The number of boxed letters.",
+            "why": "Checks the sliding: in the article three letters are red at this place, O, E and S."
+          },
+          "never": {
+            "title": "A never lights up for A",
+            "setting": "The setting from the start, A a thousand times.",
+            "reads": "The bar above A in the section on the trick.",
+            "why": "Checks the weakness that helped in the search for guessed words."
+          }
+        }
+      },
+      "symbols": {
+        "enigma_e": "letter that lights up; P is the 16th of the alphabet",
+        "enigma_windows": "the letters in the windows, from left to right",
+        "enigma_n": "number of cables, here 10",
+        "enigma_kn": "ways to plug in n cables",
+        "enigma_z0": "number of settings without cables",
+        "enigma_c5": "letters that meet themselves at place 5",
+        "enigma_ha": "how often lamp A lights up"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "treerings": {
+      "at": {
+        "beam": "Egy régi házban van egy gerenda. Az évgyűrűit meg lehet számolni, de azok csak azt árulják el, meddig nőtt a fa, azt nem, hogy mikor. A mikor a mintázatban rejlik: jó évben széles gyűrű nő, rossz évben keskeny, és ez egy vidék sok fáján egyszerre van így.",
+        "page": "Itt öt fadarab van. Az 1. fa élő fából való, a mintát a 2025 utáni télen vették: az utolsó gyűrűje tehát 2025-ben nőtt. Hogy a többi mikor nőtt, azt csak a mintázatuk árulja el. Csúsztassa őket egymás után a naptár mentén, amíg a gyűrűk össze nem illenek. Ezeket a fákat a számítógép növesztette, nem mérési adatok."
+      },
+      "view_match": "A kézben tartott fa a gyűrűivel, alatta a gyűrűszélességei a naptáréi fölött",
+      "view_calendar": "A t érték a naptár minden helyén, alatta a fák sávokként az évek fölött",
+      "view_chain": "Négy deszka, mindegyik fél hosszal nyúlik messzebbre vissza, mint az előző",
+      "match": {
+        "wood": "{{wood}}. fa",
+        "last": "utolsó gyűrű: {{year}}",
+        "calendar": "a naptár eddig",
+        "hand": "fa a kézben"
+      },
+      "whole": {
+        "axis": "t, ha az utolsó gyűrű ebben az évben nőtt",
+        "caption": "Fent: mennyire illik a fa az egyes helyekre; szaggatva t = 3,5. Lent: a rögzített fák teli sávként, szaggatva a kézben tartott fa."
+      },
+      "trick": {
+        "today": "ma",
+        "back": "egyre messzebb vissza",
+        "caption": "Egyik deszkának sem kell öregnek lennie. Ahol kettő egymás fölött van, mindkettő ugyanazokat az éveket élte át; ott a mintázatuk összeillik."
+      },
+      "play": {
+        "title": "Fát fa mellé illeszteni",
+        "hint": "Hagyja a fát a ▶ gombbal végigsiklani a naptár mentén, vagy tolja maga. Ha illik, rögzítse; utána jön a következő, régebbi.",
+        "caption": "Fent a kézben tartott fa, minden gyűrű olyan vastag, amilyenre nőtt. Alatta a gyűrűszélességek, mindegyik a szomszédaihoz mérve: ha a két vonal együtt megy fel és le, az évek egyeznek.",
+        "to_best": "A legjobb helyre",
+        "fix": "Rögzítés itt",
+        "undo": "Az utolsó fa levétele",
+        "another": "Más fák",
+        "again": "Kezdés az élő fától",
+        "lag": "Visszatolva ennyivel",
+        "lag_hint": "Ennyi évvel 2025 előtt nőtt volna ennek a fának az utolsó gyűrűje. Minden hely sorra kerül, ahol legalább 30 közös év van.",
+        "years": "év",
+        "rings": "Gyűrűk fánként",
+        "rings_hint": "Minél több a gyűrű, annál messzebbre nyúlik vissza minden fa. A változtatás újrakezdi a naptárt.",
+        "overlap": "Közös évek",
+        "overlap_hint": "Ennyi év közös valójában minden fában és az előzőben. Minél kevesebb, annál könnyebben téveszt meg a véletlen.",
+        "share": "Az időjárás része",
+        "share_hint": "A gyűrűk ingadozásából ennyi közös minden fában. A többi az egyes fák saját sorsa.",
+        "calendar_years": "A naptár eddig, év",
+        "t": "t ezen a helyen",
+        "r": "Egyezés, r",
+        "chance_one": "Ilyen jól egy rossz helyen",
+        "chance_any": "Ilyen jól az összes közül bárhol",
+        "status": {
+          "lies": "{{wood}}. fa, utolsó gyűrű {{year}}: {{compared}} év összevetve, t = {{t}}.",
+          "best": "Sehol sem illik jobban.",
+          "weak": "Sehol sem illik jobban, de t 3,5 alatt van: erre nem lehet építeni.",
+          "chance": "Ez 3,5 vagy több, mégis jobban illik egy másik helyre.",
+          "none": "Ez 3,5 alatt van, és egy másik helyre jobban illik.",
+          "done": "Mind az öt fa a helyére került. Az Ön naptára szerint az 5. fa legrégebbi gyűrűjének éve {{year}}.",
+          "right": "Ez helyes, és a többi fa is jó helyen van.",
+          "wrong": "Rossz helyre tett fák: {{wrong}} a(z) {{of}} közül. Valójában ennek a gyűrűnek az éve {{truth}}."
+        }
+      },
+      "model": {
+        "intro": "A fiatal fa széles gyűrűket növeszt, az öreg keskenyeket. Ez a lassú változás semmit sem mond az időjárásról. Ezért nem maga a szélesség számít, hanem az, hogy egy gyűrű szélesebb vagy keskenyebb-e a szomszédainál.",
+        "index": "Minden szélességet elosztunk annak az öt gyűrűnek az átlagával, amelyeknek a közepén áll, és a százalékérték logaritmusát vesszük. Így írta le M. G. L. Baillie és J. R. Pilcher 1973-ban Belfastban. Mindkét végen két gyűrű kiesik.",
+        "slide": "Ezután a fát évről évre végigtoljuk a naptár mentén. Minden helyen az r szám mondja meg, mennyire megy együtt fel és le a két sor: az 1 pontosan egyformát jelent, a 0 azt, hogy nincs kapcsolat.",
+        "t": "Ugyanaz az r többet nyom, ha több évet vetettünk össze. Ettől lesz belőle t. Az 1973-as program t = 3,5-től jelzett egy helyet.",
+        "example": "A kezdeti fákkal a 2. fa akkor illik a legjobban, ha az utolsó gyűrűje 1965-ben nőtt: 56 év összevetve, r = 0,61, t = 5,60. Az élő fával egy vonalba téve csak t = 0,33-ig jut.",
+        "many": "Aki sok helyen keres, könnyebben talál véletlen egyezést. p egy rossz helyre vonatkozik, P arra, hogy M rossz hely közül valahol megtörténik.",
+        "chance": "Ebben a modellben egyetlen rossz hely 56 évvel az esetek 0,26 %-ában éri el a t = 3,5 értéket, 91 közül valamelyik már 21 %-ában. 12 000 helyen, egyenként 100 évvel, még a t = 5 is 34 % eséllyel fordulna elő véletlenül, a t = 6 pedig 1,6 % eséllyel.",
+        "forests": "A számítógép százszor növesztett más fákat, és minden fát a legjobb helyére tett. 60 közös évvel az egész lánc 76-szor volt helyes, 30-cal csak 12-szer, 90-nel minden alkalommal.",
+        "real": "A szakemberek sem bíznak egyetlen t-ben. Az oxfordi laboratórium azt írja, hogy a 3,5 feletti értékek jelentősnek számítanak, de gyakoriak a 4-es és 5-ös értékű hamis egyezések. Ezért több, 5, 6 vagy nagyobb értéket akar látni független naptárakból, és a görbéket szemmel is összeveti.",
+        "felled": "Így az utolsó megmaradt gyűrű évét kapjuk meg. Ha kívül ott a kéreg, ez a kivágás éve. Ha a külső szíjács hiányzik, becsülni kell: Észak-Anglia régi tölgy épületfáinál ugyanez a laboratórium 12–45 szíjácsgyűrűvel számol (a fák 95 %-ára)."
+      },
+      "computed": {
+        "grown": "Az öt fa véletlen számokból nő. A számítógép minden évre húz egy időjárást, amely mindegyiket éri, és minden gyűrűre valamit, amit csak az a fa él át.",
+        "width": "Az ilyen korú fa gyűrűszélessége, szorozva egy véletlen ingadozással. ρ az időjárás része. A helyes helyen nagyjából ugyanennyi két különálló fa r-je is.",
+        "calendar": "A naptár az összes már rögzített fa átlaga, évről évre. Ha valamelyik rossz helyen van, a naptár továbbviszi a hibát.",
+        "student": "Hogy a véletlen milyen gyakran ér el egy t-t, az a Student-eloszlás táblázataiban áll. A szomszédos gyűrűkkel való összevetés azonban összeköti az egymást követő éveket; ezért rossz helyeken a t itt 1,20-szor annyira szóródik, mint a táblázatban, és az oldal ezt beszámítja. A helyeket függetlennek veszi, ami csak nagyjából igaz.",
+        "left_out": "Kimaradt: a több évig tartó időjárás, a szíjács és a kéreg, a hiányzó és a kettős gyűrűk, más fajok és vidékek fái, a rovarkár. Egy igazi naptár ráadásul minden évben sok fán alapul, nem egyen vagy kettőn."
+      },
+      "sweet": {
+        "answer": "A gerendát nem megszámoljuk, hanem odaillesztjük. Széles és keskeny gyűrűinek mintázata csak a saját korába illik. Az élő fánál ismert az utolsó gyűrű éve. A gerenda, amelynek vele közös évei vannak, messzebbre nyúlik vissza, a következő pedig még messzebbre.",
+        "length": "Ennyi évet fed le n fa egyenként R gyűrűvel, ha mindegyiknek O közös éve van az előzővel.",
+        "long": "Öt olyan fa, mint a kezdetiek, 360 évet ad. A Hohenheimi Egyetem tölgyei és fenyői 12 460 éves naptárt adnak, amely a mához csatlakozik. Ennek az oldalnak a fáival, 120 gyűrűvel és 60 közös évvel, ez 207 fából álló lánc volna.",
+        "zurich": "Az európai naptár legrégebbi részét zürichi leletek is támogatják: 253 fenyőtuskó a földből. A fák 41–506 évig éltek, és az utolsó jégkorszak végén nőttek.",
+        "links": "Mit árul el ugyanaz a fa a szenével, miért hoz a sok próbálkozás véletlen találatokat, és hogyan jut fel a víz a fába:"
+      },
+      "symbols": {
+        "x": "az i-edik gyűrű összevetett értéke",
+        "w": "a gyűrű szélessége",
+        "m": "a körülötte lévő öt gyűrű átlaga",
+        "k": "távolság az i-edik gyűrűtől, gyűrűben",
+        "t": "az egyezés súlya",
+        "r": "egyezés, −1 és 1 között",
+        "N": "az összevetett évek száma",
+        "P": "valószínűség bármelyik helyre",
+        "p": "valószínűség egy helyre",
+        "M": "a helyek száma",
+        "g": "a fa korához tartozó szélesség",
+        "z": "a véletlen ingadozás",
+        "rho": "az időjárás része, 0 és 1 között",
+        "a": "az év időjárása, minden fának ugyanaz",
+        "b": "amit csak ez a fa él át",
+        "L": "a naptár hossza",
+        "R": "gyűrűk fánként",
+        "n": "a fák száma",
+        "O": "közös évek",
+        "years": "év"
+      }
+    },
+    "checks": {
+      "cases": {
+        "treerings": {
+          "table": {
+            "title": "A táblázat egy sora: 0,05 %",
+            "setting": "100 szabadsági foknál t = 3,390, ez 102 összevetett év. A kezdet áll be.",
+            "reads": "Wikipédia, a Student-eloszlás táblázata: 100 szabadsági foknál t az esetek 99,95 %-ában 3,390 alatt van, vagyis 0,05 %-ában fölötte.",
+            "why": "Azt vizsgálja, hogyan lesz az oldalon t-ből valószínűség. Megengedett 0,3 %, mert a táblázat t-t három tizedesre kerekíti."
+          },
+          "hundred": {
+            "title": "Száz próba: 99,4 %",
+            "setting": "100 független próba, mindegyik 5 % eséllyel talál véletlenül. A kezdet áll be.",
+            "reads": "Wikipédia: 100 független, egyenként 5 %-os tesztnél a legalább egy hamis találat valószínűsége körülbelül 99,4 %.",
+            "why": "Az egy helyről a sok helyre való átmenetet vizsgálja. Megengedett 0,05 %, mert a forrás kerekít."
+          },
+          "slope": {
+            "title": "Ugyanaz a t más úton: 5,60",
+            "setting": "A kezdeti fák, a 2. fa a helyes helyén, 60 évvel vissza.",
+            "reads": "Baillie és Pilcher: minden szélesség az öt gyűrű átlagának százaléka lesz, majd ennek logaritmusa; ekkor t = r · √(N − 2)/√(1 − r²).",
+            "why": "Együtt vizsgálja a szélességek átszámítását, az évek párosítását és t-t. Megengedett 10⁻⁹.",
+            "step": "Minden közös évre az egyik fa értékét a másikéval szemben ábrázoljuk, és meghúzzuk a legjobb egyenest. A meredeksége, osztva annak standard hibájával, pontosan ez a t."
+          },
+          "spread": {
+            "title": "A rossz helyek 1,20-szor annyira szóródnak",
+            "setting": "60 erdő közös időjárás nélkül, a 2. fa minden helye; közülük egy áll be.",
+            "reads": "Baillie és Pilcher: minden szélességet annak az öt gyűrűnek az átlagával vetnek össze, amelyeknek a közepén áll.",
+            "why": "Azt vizsgálja, mennyire ingadozik t a rossz helyeken. Megengedett 4 %: csak 60 erdőről van szó, és a Student-eloszlás is kissé szélesebb 1-nél.",
+            "step": "Ha egy véletlen sorból levonjuk öt tag átlagát, az 1, 2, 3 és 4 évre lévő tagokat −0,3, −0,35, 0,1 és 0,05 köti össze. Két ilyen sort összevetve a szórás √(1 + 2 · a négyzetek összege) = √1,45 = 1,204 lesz."
+          },
+          "right": {
+            "title": "A helyes helyen: átlagosan t = 5,4 az 5,5-del szemben",
+            "setting": "60 erdő 60 % közös időjárással, a 2. fa a helyes helyén; a kezdeti áll be.",
+            "reads": "Baillie és Pilcher: t = r · √(N − 2)/√(1 − r²), N összevetett évvel.",
+            "why": "Azt vizsgálja, hogy a fákban annyi-e a közös, amennyit a csúszka mond. Megengedett 8 %: egyetlen t 1-nél többet ingadozik, és 60-at átlagolunk.",
+            "step": "Ha az ingadozás 60 %-a az időjárás és 40 %-a a saját véletlen, két fa r = 0,6-del megy együtt. 60 közös évből 56 marad az összevetésre: 0,6 · √54/0,8 = 5,51."
+          },
+          "oldest": {
+            "title": "A legrégebbi gyűrű: 1666",
+            "setting": "A kezdeti fák, mindegyik a legjobb helyére téve.",
+            "reads": "Wikipédia: ha az egymást követő, átfedő fák mintázata összeillik, hosszú naptárak építhetők belőlük.",
+            "why": "Az egész láncot vizsgálja: ha a keresés akár csak az utolsó fát egy évvel rossz helyre tenné, más év jönne ki.",
+            "step": "Minden fának 120 gyűrűje van, és 60 közös az előzővel, tehát 60 évvel nyúlik messzebbre vissza. Az ötödik utolsó gyűrűje 4 · 60 = 240 évvel 2025 előtt nőtt, az első 119 évvel korábban: 1666."
+          }
+        }
+      },
+      "symbols": {
+        "treerings_t": "az egyezés súlya",
+        "treerings_N": "az összevetett évek száma",
+        "treerings_p": "valószínűség egy helyre",
+        "treerings_P": "legalább egy találat valószínűsége",
+        "treerings_b": "a legjobb egyenes meredeksége",
+        "treerings_sb": "a meredekség standard hibája",
+        "treerings_e": "az i-edik pont távolsága az egyenestől",
+        "treerings_x": "az egyik fa értéke az i-edik évben",
+        "treerings_xmean": "ezeknek az értékeknek az átlaga",
+        "treerings_sigma": "t szórása rossz helyeken",
+        "treerings_rho": "az időjárás része",
+        "treerings_J": "a legrégebbi gyűrű éve",
+        "treerings_R": "gyűrűk fánként",
+        "treerings_O": "közös évek"
+      }
+    }
+  }
+}

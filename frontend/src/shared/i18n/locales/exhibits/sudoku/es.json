@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "sudoku": {
+      "at": {
+        "rule": "Un sudoku tiene 81 celdas, y algunas ya están rellenas. En cada fila, en cada columna y en cada bloque de tres por tres celdas va cada cifra del 1 al 9 exactamente una vez.",
+        "page": "Aquí ve cómo lo resuelve un ordenador, cifra a cifra. A veces tiene que adivinar. Entonces solo descubre más tarde que se equivocó, y retira todo hasta ese punto. Usted elige cuánto razona y también puede introducir un sudoku propio.",
+        "history": "La forma actual la ideó muy probablemente el estadounidense Howard Garns, un arquitecto jubilado. Apareció por primera vez en 1979, con el nombre de «Number Place». El nombre sudoku viene de Japón."
+      },
+      "view_board": "Sudoku de 81 celdas: las pistas y las cifras que ha puesto la búsqueda",
+      "view_trail": "Gráfico: cuántas celdas estaban rellenas tras cada uno de los últimos pasos",
+      "view_ways": "Barras para cuatro sudokus y tres maneras de buscar: cuántas cifras se ponen hasta la solución",
+      "trail_axis": "los últimos 200 pasos",
+      "cell": {
+        "empty": "Fila {{row}}, columna {{column}}: vacía",
+        "clue": "Fila {{row}}, columna {{column}}: {{digit}}, pista",
+        "found": "Fila {{row}}, columna {{column}}: {{digit}}, puesta por la búsqueda"
+      },
+      "place": "Fila {{row}}, columna {{column}}",
+      "units": {
+        "row": "la fila {{number}}",
+        "column": "la columna {{number}}",
+        "box": "el bloque {{number}}"
+      },
+      "puzzles": {
+        "easy": "Fácil",
+        "medium": "Medio",
+        "hard": "17 pistas",
+        "trap": "La trampa",
+        "empty": "Vacío"
+      },
+      "ways": {
+        "turn": "Por orden",
+        "fewest": "Celda más justa",
+        "think": "Razonando"
+      },
+      "play": {
+        "title": "Observar al ordenador",
+        "hint": "Haga resolver el sudoku, primero despacio. Elija luego otra manera de buscar y compare cuántas veces tiene que retroceder el ordenador.",
+        "solve": "Resolver",
+        "clues_only": "Volver a las pistas",
+        "finish": "Hasta la solución",
+        "puzzle": "Sudoku",
+        "way": "¿Dónde pone la cifra siguiente?",
+        "pace": "Ritmo",
+        "paces": {
+          "slow": "Para mirar",
+          "fast": "Rápido",
+          "full": "Muy rápido"
+        },
+        "board_caption": "En negrita: pistas. En color: puestas por la búsqueda, con marco donde cabían varias cifras. En rojo: callejón sin salida; a ritmo rápido solo se muestra al parar.",
+        "trail_caption": "Cuántas celdas están rellenas. Cada bajada es una retirada de un callejón sin salida.",
+        "own": "Un sudoku propio: toque una celda y luego una cifra. Las cifras grises no caben ahí.",
+        "pad": "Cifra para la celda elegida",
+        "erase": "Borrar la pista",
+        "given": "Pistas",
+        "given_note": "al menos 17 para una única solución",
+        "sets": "Cifras puestas",
+        "sets_note": "todas, también las erróneas",
+        "tries": "Intentos",
+        "tries_note": "cifras en celdas donde cabían varias",
+        "backs": "Retiradas",
+        "backs_note": "porque no se podía seguir",
+        "ways_left": "Si se rellena lo que se deduce sin adivinar y se da a cada una de las demás celdas una de las cifras que aún caben, hay {{ways}} maneras de hacerlo.",
+        "ways_none": "Este sudoku sale sin adivinar.",
+        "status": {
+          "start": "Se parte de las pistas.",
+          "turn": "{{place}}: el {{digit}} es la cifra más pequeña que cabe aquí.",
+          "digit": "{{place}}: aquí ya solo cabe el {{digit}}.",
+          "place": "{{place}}: en {{unit}}, el {{digit}} ya solo tiene sitio aquí.",
+          "guess": "{{place}}: aquí caben {{many}} cifras. Se prueba el {{digit}}.",
+          "next": "{{place}}: ahora le toca al {{digit}}.",
+          "back": "{{place}}: se retira el {{digit}}.",
+          "stuck": "Callejón sin salida. {{place}}: aquí ya no cabe ninguna cifra.",
+          "stuck_unit": "Callejón sin salida. En {{unit}} ya no hay sitio para el {{digit}}.",
+          "solved": "Resuelto. Cifras puestas: {{sets}}; de ellas, retiradas: {{backs}}.",
+          "none_found": "Todo probado: este sudoku no tiene solución. Cifras puestas: {{sets}}.",
+          "long": "Ya van {{sets}} cifras puestas y aún no hay solución. La búsqueda puede seguir.",
+          "full": "Las 81 celdas están rellenas y todo es correcto.",
+          "one": "Pistas: {{given}}. Hay exactamente una solución.",
+          "none": "Pistas: {{given}}. Así ya no hay solución, aunque todavía no choquen dos cifras.",
+          "several": "Pistas: {{given}}. Hay más de una solución.",
+          "several_few": "Pistas: {{given}}. Hay más de una solución. Con menos de 17 pistas nunca es única.",
+          "open": "Pistas: {{given}}. Cuántas soluciones hay, la página no lo ha averiguado en un tiempo razonable."
+        }
+      },
+      "sweet": {
+        "answer": "Así resuelve un ordenador un sudoku: pone una cifra que cabe según las reglas y sigue hasta que ya no se puede. Entonces retira las últimas cifras, hasta una celda en la que era posible otra, y prueba esa. No se salta nada. Si hay una solución, tarde o temprano la encuentra.",
+        "where": "El truco está en dónde pone la cifra siguiente. «Por orden» toma siempre la primera celda vacía. «Celda más justa» toma aquella en la que caben menos cifras: quien adivina ahí se equivoca menos. «Razonando» busca además, antes de adivinar, una cifra a la que solo le quede un sitio en una fila, una columna o un bloque.",
+        "caption": "Cifras puestas hasta la solución. Desde la izquierda hasta el final de la barra más larga, el número se multiplica por diez cinco veces. En gris: interrumpido tras 100 000 cifras.",
+        "hard": "En el sudoku «17 pistas», la búsqueda por orden no ha llegado ni siquiera tras 100 000 cifras. Con la celda más justa son 481 cifras; razonando, 127, y solo 25 de ellas son intentos.",
+        "trap": "«La trampa» está construida contra la búsqueda por orden. Su primera fila está del todo vacía y la solución ahí es 987654321. Quien empieza por las cifras pequeñas llega allí el último: tras 100 000 cifras, en la primera celda sigue habiendo un 2. La celda más justa tampoco ayuda mucho: necesita 45 267 cifras. Quien razona no tiene que adivinar ni una vez.",
+        "link_queens": "La misma manera de buscar, en un tablero de ajedrez y dibujada como un árbol:"
+      },
+      "model": {
+        "rule": "Dos cifras iguales no pueden estar en la misma fila, la misma columna ni el mismo bloque. Para cada celda cuentan, pues, solo las celdas que «ve».",
+        "peers": "Cada celda ve otras 20: 8 en su fila, 8 en su columna y 4 más en su bloque. Toque una celda y quedan sombreadas en gris.",
+        "open": "En una celda cabe lo que ninguna de esas 20 contiene. Si queda una sola cifra, es segura. Si no queda ninguna, la búsqueda está en un callejón sin salida.",
+        "fillings": "Tantas maneras hay, en el sudoku «17 pistas», de dar a cada celda vacía una de las cifras que aún caben, una vez relleno todo lo que se deduce sin adivinar. Recorrerlas todas es imposible. Pero cada cifra puesta descarta algo en 20 vecinas, y un callejón sin salida elimina de golpe todas las maneras que empiezan así.",
+        "proper": "Un sudoku correcto tiene exactamente una solución. La misma búsqueda sirve para comprobarlo: se la deja seguir tras la primera solución y se mira si aparece otra.",
+        "seventeen": "Para eso pueden bastar 17 pistas, pero no 17 cualesquiera. Quite una cualquiera en el sudoku «17 pistas» y enseguida hay varias soluciones.",
+        "proof": "Que 16 nunca bastan lo anunciaron Gary McGuire, Bastian Tugemann y Gilles Civario en 2012. Hicieron que ordenadores buscaran en cada sudoku completo un rompecabezas de 16 pistas, los equivalentes una sola vez, y no encontraron ninguno. Esta página no repite ese cálculo."
+      },
+      "computed": {
+        "step": "Un paso pone una cifra, retira una o constata un callejón sin salida. Con cada cifra puesta, la búsqueda recuerda qué otras serían posibles en la celda. En la retirada quita cifra tras cifra, primero la última, hasta que haya una de esas esperando. En informática se llama backtracking o vuelta atrás.",
+        "balance": "Al final, las 81 celdas están llenas. La segunda línea vale para el sudoku «17 pistas» razonando.",
+        "count": "Las reglas para razonar vienen de un programa de Peter Norvig. En el mismo sudoku él cuenta 25 posibilidades en 9 celdas, y aquí son las mismas. Si un sudoku propio tiene exactamente una solución, la página lo comprueba de nuevo tras cada cifra; tras 10 000 cifras puestas se rinde.",
+        "left_out": "Se han dejado fuera razonamientos más finos, por ejemplo con dos celdas en las que solo caben las mismas dos cifras, y programas más rápidos. Las personas suelen resolver sudokus con razonamientos así, y no les gusta adivinar."
+      },
+      "symbols": {
+        "n": "número de celdas que ve una celda",
+        "M": "cifras que caben en la celda z",
+        "S": "cifras que ya están en las 20 celdas vistas",
+        "z": "una celda vacía",
+        "P": "número de maneras de rellenar las celdas vacías",
+        "m": "número de cifras que caben en la celda z",
+        "v": "número de pistas",
+        "g": "cifras puestas",
+        "r": "cifras retiradas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sudoku": {
+          "peers": {
+            "title": "Veinte celdas a la vista",
+            "setting": "Sudoku «17 pistas», elegida la celda del centro.",
+            "reads": "Se cuentan las celdas sombreadas en gris, en promedio sobre las 81 celdas: 20 (Norvig).",
+            "why": "Comprueba las filas, columnas y bloques en los que se apoya toda la búsqueda."
+          },
+          "fillings": {
+            "title": "Un número de 39 cifras",
+            "setting": "Sudoku «17 pistas», antes de buscar.",
+            "reads": "Norvig multiplica el número de cifras posibles de cada celda y obtiene 4,628 · 10³⁸.",
+            "why": "Comprueba qué cifras caben en cada celda: una sola de más o de menos daría otro número."
+          },
+          "guesses": {
+            "title": "Bastan 25 intentos",
+            "setting": "Sudoku «17 pistas», razonando, hasta la solución.",
+            "reads": "El programa de Norvig examina 25 posibilidades en este sudoku.",
+            "why": "Comprueba toda la búsqueda: dónde adivina, en qué orden y cuándo da la vuelta."
+          },
+          "easy": {
+            "title": "Sin adivinar nada",
+            "setting": "Sudoku «Fácil», razonando, hasta la solución.",
+            "reads": "Norvig resuelve este sudoku solo con las dos reglas, es decir, con 0 intentos.",
+            "why": "Comprueba que la búsqueda no adivina donde algo es seguro."
+          },
+          "trap": {
+            "title": "Nueve, ocho, siete…",
+            "setting": "Sudoku «La trampa», razonando, hasta la solución.",
+            "reads": "La primera fila de la solución, leída como un número: 987 654 321 (Wikipedia).",
+            "why": "Comprueba que al final está la solución correcta."
+          },
+          "sixteen": {
+            "title": "Dieciséis nunca bastan",
+            "setting": "Sudoku «17 pistas», con una pista menos.",
+            "reads": "Cada una de las 17 pistas se omite una vez. De los 17 sudokus con 16 pistas, ninguno tiene exactamente una solución (McGuire, Tugemann y Civario).",
+            "why": "Comprueba el recuento de soluciones con un teorema demostrado. La página no demuestra el teorema."
+          }
+        }
+      },
+      "symbols": {
+        "sudoku_n": "número de celdas que ve una celda",
+        "sudoku_p": "número de maneras de rellenar las celdas vacías",
+        "sudoku_m": "número de cifras que caben en la celda z",
+        "sudoku_t": "intentos: cifras en celdas donde cabían varias",
+        "sudoku_z": "primera fila de la solución como número",
+        "sudoku_e": "sudokus con 16 pistas y exactamente una solución"
+      }
+    }
+  }
+}

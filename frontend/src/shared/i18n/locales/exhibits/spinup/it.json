@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "spinup": {
+      "at": {
+        "discs": "Due dischi d’acciaio uguali stanno sullo stesso asse, ciascuno largo 30 cm e pesante 2 kg. Il disco 1 fa 600 giri al minuto, il disco 2 è fermo.",
+        "press": "Lei li preme l’uno contro l’altro. Slittano, il disco 1 rallenta e il disco 2 si mette in moto, finché entrambi girano alla stessa velocità. Così fa presa anche una frizione."
+      },
+      "view_scene": "I due dischi di fronte, in mezzo entrambi di lato sul loro asse, sotto una barra: dove si trova l’energia di movimento",
+      "view_speed": "Le velocità di rotazione dei due dischi nel tempo",
+      "view_power": "La potenza dello sfregamento nel tempo, con tre forze diverse",
+      "scene": {
+        "first": "Disco 1",
+        "second": "Disco 2",
+        "heat": "Calore"
+      },
+      "chart": {
+        "speed": "Velocità di rotazione (giri/min)",
+        "time": "per questo tempo sfregano",
+        "power": "Calore al secondo (W)",
+        "caption": "Le due velocità vanno dritte l’una verso l’altra finché sono una sola. Il cuneo colorato in mezzo è lo slittamento: di quanto un disco gira più dell’altro. La linea verticale è l’istante nell’immagine."
+      },
+      "play": {
+        "title": "Premere i dischi",
+        "hint": "«Premi» avvicina i due dischi, al rallentatore. Imposti la forza, la massa del secondo disco e la velocità di entrambi prima del contatto; dopo una modifica i dischi sono di nuovo separati.",
+        "press": "Premi",
+        "caption": "A sinistra e a destra i dischi, visti entrambi dallo stesso lato; il quarto colorato mostra che girano. In mezzo entrambi di lato: si avvicinano, le frecce premono e, dove sfregano, la giunzione è colorata. La barra mostra dove si trova ora l’energia iniziale. Il disco più pesante è disegnato più spesso, non in scala.",
+        "rpm": "giri/min",
+        "starts": {
+          "still": "Disco 2 fermo",
+          "along": "Gira insieme a metà velocità",
+          "against": "Gira al contrario"
+        },
+        "press_n": "Forza di pressione",
+        "press_n_hint": "coefficiente d’attrito 0,25: 20 N danno una coppia di 0,5 N·m",
+        "second_kg": "Massa del disco 2",
+        "second_kg_hint": "il disco 1 ha 2 kg; entrambi sono grandi uguali",
+        "first_rpm": "Velocità del disco 1",
+        "first_rpm_hint": "prima di premere",
+        "second_rpm": "Velocità del disco 2",
+        "second_rpm_hint": "prima di premere; con il segno meno gira al contrario",
+        "common": "Alla fine entrambi girano a",
+        "time": "Durata dello sfregamento",
+        "slipped": "Slittamento in giri",
+        "heat": "Calore",
+        "first_change": "L’energia del disco 1 cambia di",
+        "second_change": "L’energia del disco 2 cambia di",
+        "warming": "L’acciaio si scalda di",
+        "status": {
+          "ready_still": "Il disco 1 gira a {{n1}} giri/min, il disco 2 è fermo. Non si toccano ancora.",
+          "ready": "Il disco 1 gira a {{n1}} giri/min, il disco 2 a {{n2}} giri/min. Non si toccano ancora.",
+          "same": "Entrambi girano già alla stessa velocità, a {{n}} giri/min. Premere non cambia nulla: nulla slitta, nulla si scalda.",
+          "apart": "Non si toccano ancora: ciascuno gira come girava.",
+          "rubbing": "Sfregano: il disco 1 gira a {{n1}} giri/min, il disco 2 a {{n2}} giri/min, e {{heat}} J sono già calore.",
+          "stopped": "Dopo {{time}} s entrambi sono fermi. Tutta l’energia di movimento, {{heat}} J, è calore.",
+          "done": "Dopo {{time}} s entrambi girano a {{n}} giri/min. Il {{share}} % dell’energia di movimento è calore: {{heat}} J."
+        }
+      },
+      "model": {
+        "intro": "Nel modello entrambi sono dischi d’acciaio pieni di 15 cm di raggio. Si toccano con tutta la faccia, e nient’altro li frena: né cuscinetti, né aria, né motore.",
+        "inertia": "Il momento d’inerzia dice quanto è difficile mettere in rotazione un disco: per un disco pieno, metà della massa per il raggio al quadrato.",
+        "common": "L’attrito frena un disco con la stessa forza con cui spinge l’altro. Perciò il momento angolare dei due insieme, momento d’inerzia per velocità angolare, resta uguale. Da qui segue a che velocità girano entrambi alla fine.",
+        "lost": "Il momento angolare resta, l’energia di movimento no. Cresce con il quadrato della velocità, e due dischi a metà velocità ne hanno insieme solo la metà di uno a velocità piena.",
+        "heat": "Il calore: contano solo i due momenti d’inerzia e il quadrato della differenza delle velocità angolari. La forza di pressione non compare.",
+        "share": "Se il disco 2 era fermo, la quota di calore è uguale alla quota del disco 2 nell’intero momento d’inerzia.",
+        "numbers": "Dischi uguali: 50 %. Un secondo disco di 6 kg: 75 %, uno di 0,2 kg: 9,1 %. Anche allora diventa calore più di quanto il disco fermo riceva come energia di movimento: 4,0 J contro 3,7 J.",
+        "torque": "La coppia dell’attrito fra due dischi pieni premuti ovunque con la stessa forza.",
+        "time": "Per questo tempo sfregano: più grande è la coppia, più è breve.",
+        "grip": "Premuti con forza doppia, girano uguali dopo 0,71 s invece di 1,41 s e slittano di 3,5 giri invece di 7,1. Il doppio della coppia su metà del percorso dà lo stesso calore, 22,2 J.",
+        "engine": "Un motore che mantiene la sua velocità agisce come un disco 1 molto pesante. Allora, nel modello, diventa calore proprio quanto il disco fermo riceve come energia di movimento: di nuovo la metà di ciò che il motore cede per questo.",
+        "warm": "22,2 J sono pochi: distribuiti in modo uniforme su entrambi i dischi, scaldano l’acciaio di soli 0,012 °C. La mano non lo sente. All’inizio però il calore sta nelle facce che sfregano, e queste per breve tempo si scaldano di più; di quanto, la pagina non lo calcola."
+      },
+      "computed": {
+        "closed": "Finché i dischi slittano, nel modello la coppia è sempre la stessa. Perciò entrambe le velocità cambiano in modo uniforme, e tutto si scrive in forma chiusa, senza passi di tempo.",
+        "system": "La stessa coppia frena un disco e spinge l’altro finché le due velocità angolari sono uguali. Se il disco 2 è il più veloce, i segni si invertono.",
+        "speeds": "velocità angolari dei due dischi",
+        "slip": "Il calore è la coppia per l’angolo di cui i dischi slittano l’uno rispetto all’altro.",
+        "left_out": "Tralasciati: l’attrito dei cuscinetti e dell’aria; il fatto che il coefficiente d’attrito cambi con la velocità e il calore (il calcolo usa 0,25) e che la forza di pressione debba prima stabilirsi; l’usura e il rumore; dove si trova il calore nei dischi. Un coefficiente variabile cambierebbe la durata dello sfregamento, ma non l’energia che il movimento perde."
+      },
+      "sweet": {
+        "answer": "Va nelle facce che sfregano e lì diventa calore. La coppia è uguale su entrambi i dischi, ma intanto il disco 1 gira più del disco 2: 10,6 giri contro 3,5. Perciò il disco 1 cede il triplo dell’energia che il disco 2 riceve, 33,3 J contro 11,1 J. Il resto, 22,2 J, rimane nello sfregamento.",
+        "grip": "Premere più forte non aiuta. Ogni secondo si produce più calore, ma finisce prima:",
+        "caption": "Il calore prodotto ogni secondo quando si premono i due dischi uguali con 10, 20 o 40 N. Alto e breve o basso e lungo: ogni triangolo ha la stessa area, 22,2 J.",
+        "less": "Con gli stessi due dischi si perde meno solo tenendo piccola la differenza delle velocità. Se il disco 2 gira già insieme a metà velocità, si produce un quarto del calore, 5,6 J. Se i dischi uguali girano l’uno contro l’altro alla stessa velocità, tutto diventa calore ed entrambi si fermano.",
+        "ballistic": "Lo stesso in linea retta: una palla resta conficcata in una cassa piena di sabbia, la quantità di moto resta, l’energia di movimento no."
+      },
+      "symbols": {
+        "I": "momento d’inerzia",
+        "m": "massa del disco",
+        "R": "raggio dei dischi",
+        "I1": "momento d’inerzia del disco 1",
+        "I2": "momento d’inerzia del disco 2",
+        "w1": "velocità angolare del disco 1 prima di premere",
+        "w2": "velocità angolare del disco 2 prima di premere",
+        "w": "velocità angolare comune alla fine",
+        "Q": "calore",
+        "E": "energia di movimento prima di premere",
+        "T": "coppia dell’attrito",
+        "mu": "coefficiente d’attrito",
+        "F": "forza di pressione",
+        "t": "durata dello sfregamento",
+        "phi": "angolo di cui i dischi slittano l’uno rispetto all’altro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinup": {
+          "common": {
+            "title": "Due volani: 150 giri/min",
+            "setting": "Disco 1 a 600 giri/min, disco 2 fermo e di 6 kg, cioè il triplo del momento d’inerzia.",
+            "reads": "OpenStax: un volano gira senza attrito a 600 giri/min; un secondo, fermo, con momento d’inerzia triplo, vi cade sopra. Per la conservazione del momento angolare entrambi girano a 150 giri/min.",
+            "why": "Verifica la velocità comune con l’esempio di un manuale."
+          },
+          "lost": {
+            "title": "Gli stessi volani: ¾ persi",
+            "setting": "Disco 1 a 600 giri/min, disco 2 fermo e di 6 kg.",
+            "reads": "OpenStax: tre quarti dell’energia cinetica iniziale si perdono nell’accoppiare i due volani.",
+            "why": "Verifica la quota di calore con lo stesso esempio."
+          },
+          "time": {
+            "title": "Finché girano uguali: 0,707 s",
+            "setting": "Due dischi uguali di 2 kg, 600 giri/min contro uno fermo, premuti con 40 N: 1 N·m.",
+            "reads": "Gopinath e Mayuram: l’innesto è completo quando le due velocità angolari sono uguali; la formula dà il tempo necessario. Wikipedia: il momento d’inerzia di un disco pieno è ½·m·r².",
+            "why": "Verifica la durata dello sfregamento con la formula di un corso di costruzione di macchine."
+          },
+          "heat": {
+            "title": "Già in moto a metà velocità: 5,55 J",
+            "setting": "Due dischi uguali di 2 kg, 600 e 300 giri/min.",
+            "reads": "Gopinath e Mayuram: l’energia che una frizione assorbe slittando dipende solo dalle inerzie e dalle velocità angolari.",
+            "why": "Verifica il calore quando entrambi i dischi girano già."
+          },
+          "torque": {
+            "title": "Coppia d’attrito a 20 N: 0,5 N·m",
+            "setting": "Dischi di 15 cm di raggio, premuti con 20 N.",
+            "reads": "Mechanics Map: il momento d’attrito di una faccia circolare piena è due terzi per il coefficiente d’attrito per la forza per il raggio. Gopinath e Mayuram calcolano una frizione con coefficiente d’attrito 0,25.",
+            "why": "Verifica la coppia dell’attrito."
+          },
+          "against": {
+            "title": "L’uno contro l’altro: tutto calore, 88,8 J",
+            "setting": "Due dischi uguali di 2 kg, entrambi a 600 giri/min, ma in versi opposti.",
+            "reads": "Wikipedia: se due corpi restano attaccati dopo un urto, perdono ½·mₐ·m_b/(mₐ + m_b)·|uₐ − u_b|² di energia cinetica.",
+            "why": "Verifica il calore con la formula dell’urto in cui due corpi restano attaccati.",
+            "step": "Nella rotazione i momenti d’inerzia prendono il posto delle masse, e le velocità angolari quello delle velocità. Fra +600 e −600 giri/min ci sono 1200 giri/min, cioè 125,7 rad/s; con 0,0225 kg·m² per disco risultano 88,8 J, quanto avevano entrambi prima."
+          }
+        }
+      },
+      "symbols": {
+        "spinup_I1": "momento d’inerzia del disco 1",
+        "spinup_I2": "momento d’inerzia del disco 2",
+        "spinup_w1": "velocità angolare del disco 1",
+        "spinup_w2": "velocità angolare del disco 2",
+        "spinup_T": "coppia dell’attrito",
+        "spinup_Q": "calore",
+        "spinup_n": "velocità di rotazione comune",
+        "spinup_n1": "velocità di rotazione del disco 1",
+        "spinup_E": "energia di movimento prima di premere",
+        "spinup_t": "durata dello sfregamento",
+        "spinup_mu": "coefficiente d’attrito",
+        "spinup_F": "forza di pressione",
+        "spinup_R": "raggio dei dischi"
+      }
+    }
+  }
+}

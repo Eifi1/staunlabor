@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "liftsafety": {
+      "at": {
+        "rope": "Egy liftfülke lóg a nyitott aknában. Ön elvágja a kötelet, és a fülke zuhan. Fent egy kis kerék forog vele, a sebességhatároló. Ha túl gyors lesz, megállítja a saját vékony kötelét.",
+        "wedge": "A vékony kötélen két ék lóg a sínek mellett. Lemaradnak, miközben a fülke tovább esik, és beszorulnak a fülke és a sín közé. A nagy kép az egyiket mutatja közelről. Állítsa meredekebbre, amíg már nem tart.",
+        "real": "Egy igazi lift több kötélen lóg; a Wikipédia szerint mindegyik egymaga elbírja a teljes terhet és még egy negyedet. Itt egyszerre szakad el mind, és az ellensúly sem számít többé."
+      },
+      "view_scene": "Nyitott liftakna, a fülke a kötelén vagy zuhanás közben; mellette közelről egy ék a sín és a fülke között",
+      "view_chart": "A fülke sebessége a megtett esés függvényében",
+      "view_trick": "Hányszor erősebben szorít az ék, mint amennyivel tartják, a szöge függvényében",
+      "chart": {
+        "up": "sebesség (m/s)",
+        "across": "megtett esés (cm)",
+        "caption": "A teljes esés, a pont a fülke. A színes sávban kell megállnia a kaliforniai előírás szerint a teljes terhű fülkének; könnyebbre ez nem érvényes."
+      },
+      "trick": {
+        "up": "ennyiszer erősebben szorít, mint ahogy tartják",
+        "across": "az ék szöge",
+        "holds": "magától tart",
+        "caption": "0,2-es súrlódásra. A határtól jobbra az ék csak addig szorít, amíg a határoló kötele tartja; minél közelebb a határhoz, annál erősebben. Balra tőle már nincs szüksége a kötélre."
+      },
+      "play": {
+        "title": "A kötél elvágása",
+        "hint": "A „Vágás” lassítva ejti le a fülkét. Állítsa utána meredekebbre az éket vagy kisebbre a súrlódást, és vágja el újra.",
+        "cut": "Vágás",
+        "caption": "Balra az akna, magasságban méretarányos, szaggatva a fülke padlója az elején. Jobbra közelről egy ék (színes) a sín és a fülke között: a szöge valódi, a sín vonásai lassabban haladnak el, mint a valóságban. A síntől jobbra a szemközti fékpofa.",
+        "places": {
+          "start": "Mint az elején",
+          "steep": "Meredek ék",
+          "oily": "Olajos sín",
+          "empty": "Üres fülke"
+        },
+        "angle_deg": "Az ék szöge",
+        "angle_deg_hint": "minél kisebb, annál karcsúbb az ék",
+        "mu": "Súrlódás a sínen",
+        "mu_hint": "súrlódási tényező; egy próbapadon az egyik fékanyagra 0,198-at mértek",
+        "spring_kn": "A rugó ereje",
+        "spring_kn_hint": "legfeljebb ennyivel szorít egy éket a sínhez",
+        "load_kg": "Terhelés",
+        "load_kg_hint": "emberek és poggyász; az üres fülke 1000 kg",
+        "trip_m_s": "A határoló kiold",
+        "trip_m_s_hint": "Kaliforniában legfeljebb 1,42 m/s egy 1 m/s sebességű liftnél",
+        "grip": "Az ék magától tart eddig",
+        "press": "Szorítóerő ékenként",
+        "brake": "Fékezőerő",
+        "weight": "A fülke súlya",
+        "felt": "A padló nyomása, súlyának hányszorosa",
+        "drop": "Esés a határoló kioldásáig",
+        "slide": "Út a beszorulástól",
+        "least": "Előírás, legalább",
+        "most": "Előírás, legfeljebb",
+        "status": {
+          "ready": "A kötél tart. Ha elszakad, a határoló {{drop}} cm esés után old ki.",
+          "falling": "{{cm}} cm, {{v}} m/s: a fülke szabadon esik.",
+          "tripped": "{{cm}} cm, {{v}} m/s: a határoló megállította a kötelét. Az ékek lemaradnak, és közelednek a sínhez.",
+          "biting": "{{cm}} cm, {{v}} m/s: az ékek a sínen vannak, és feszítik a rugót.",
+          "braking": "{{cm}} cm, {{v}} m/s: a fék teljes erővel fog. A padló a súly {{felt}}-szeresével nyom.",
+          "failing": "{{cm}} cm, {{v}} m/s: az ékek súrlódnak, de nem elég erősen.",
+          "stopped": "{{cm}} cm és {{s}} s után a fülke áll. Az ék magától tart.",
+          "stopped_helped": "{{cm}} cm és {{s}} s után a fülke áll. Az ék egyedül nem tartana, túl meredek: a határoló kötele tartja.",
+          "bottom_slip": "Lent az ütközőnél, {{v}} m/s sebességgel. Az ék túl meredek ehhez a súrlódáshoz: a lejtő visszatolja, és túl gyengén szorít.",
+          "bottom_weak": "Lent az ütközőnél, {{v}} m/s sebességgel. Az ékek annyira szorítanak, amennyire a rugó engedi, és ez itt nem elég."
+        }
+      },
+      "model": {
+        "intro": "A modellben minden kötél ugyanabban a pillanatban szakad el, és az addig álló fülke szabadon esik. A határoló kiold, amint túl gyors. Nem a kötelet figyeli, csak a sebességet.",
+        "drop": "Ennyit esett a fülke, mire eléri a v sebességet. 1,42 m/s-nál ez 10,3 cm.",
+        "wedge": "Most a határoló tartja a kötelét, és vele az ékeket. A fülke elesik mellettük, és a lejtője a sínhez tolja őket. Ott két erő hat az ékre: a sín súrlódása beljebb húzza, a lejtő visszatolja. Mindkettő a szorítással nő. Ezért nem az erő dönt, hanem a szög.",
+        "bind": "Ha az ék elég karcsú, a súrlódás győz: magától behúzódik, és ott marad. 0,2-es súrlódási tényezőnél ez 11,3°-ig igaz.",
+        "steep": "Ha meredekebb, csak annyira szorít, amennyire a határoló kötele tartani tudja. 15°-nál 250 N húzásból 3,7 kN szorítóerő lesz, a rugó erejének nagyjából a tizede.",
+        "spring": "A magától behúzódó ék egyre erősebben szorítana, és egy csapásra állítaná meg a fülkét. Ezért rugóra támaszkodik: az korlátozza a szorítást, és az ékek csúsznak a sínen, amíg a fülke meg nem áll.",
+        "brake": "Négy felület súrlódik: a két ék és a két szemközti fékpofa.",
+        "slowing": "Ennyi sebességet veszít a fülke másodpercenként. Ha a fékezőerő kisebb a súlynál, a fék ellenére gyorsul.",
+        "numbers": "A kezdeti értékekkel: 12,7 cm után az ékek a sínhez érnek, 36,6 cm és 0,45 s után a fülke áll. 17,7 kN súlya ellen 28 kN fékezőerő hat; a padló a súly 1,6-szeresével nyom. Ugyanez a fék keményebb az üres fülkével: ott 2,9-szeres.",
+        "rule": "Az érintkezéstől a fülke 23,9 cm-t csúszik. A kaliforniai előírás ehhez a sebességhez, teljes teherrel, 10,3 és 55,0 cm közötti utat kér. A rövidebb túl kemény lenne: a legrövidebb út a szabadesés teljes gyorsulásával való fékezésnek felel meg.",
+        "otis": "Elisha Otis 1854-ben mutatta be biztonsági liftjét New Yorkban. 1861-es szabadalmában rugók két kilincset nyomnak fogaslécekbe, amint a kötél már nem húz. Ez az elszakadt kötélre felel, nem a sebességre, és egy fogon tart, csúszás nélkül."
+      },
+      "computed": {
+        "closed": "Nincs időlépés: az esés három szakaszból áll, és mindegyikben zárt alakban ismert a hely. Előbb a szabadesés, aztán az ékek behúzódása, végül egyenletes fékezés.",
+        "going_in": "Amíg az ék feszíti a rugót, a fékezőerő egyenletesen nő az úttal. Ez egy rezgés egyenlete; csak az első darabja kell.",
+        "chosen": "Választott, nem mért értékek: 3 mm rés az ék és a sín között, 2 mm rugóút, ékenként 250 N húzás a határoló kötelén és a rugó ereje. A fülke az ellensúlyról szóló oldalé: üresen 1000 kg, 800 kg teher. Az akna 3 m után véget ér.",
+        "left_out": "Kimaradt: a még tartó kötelek és az ellensúly; hogy a súrlódás változik a sebességgel, a hővel és az olajjal, és az elinduláshoz nagyobb erő kell, mint a csúszáshoz; az ék mögötti görgők, amelyek maguk is súrlódnak kissé, és csökkentik a határszöget; amit az alsó ütköző még felfog."
+      },
+      "sweet": {
+        "answer": "Ha minden kötél elszakad, ezen az oldalon a fülke 10,3 cm-t esik, mire a határoló kiold, és 36,6 cm után áll. Két ék tartja, amelyeket a saját esése húz be a fülke és a sín közé.",
+        "why": "A trükk a kis szög. Minél erősebben szorít az ék, annál jobban húzza be a súrlódás, és annál erősebben szorít. Senkinek sem kell nyomnia, se motor, se áram. A határoló vékony kötele csak a sínig viszi.",
+        "limit": "Miért nem még karcsúbb? A 3°-os ék csak 5,7 cm-rel a kioldás után éri el a sínt, a 7°-os már 2,4 cm után. A meredekebb viszont kényes: ha a súrlódás 0,1-re csökken, a határ 5,7°, és a 7°-os ék már nem tart magától.",
+        "governor": "Hogyan érzi a szabályozó a sebességet, azt gőzgépes őse mutatja:",
+        "liftweight": "Ugyanez a lift, amíg a kötelek tartanak:",
+        "climbingrope": "Itt is valami engedékeny fogja fel az esést:"
+      },
+      "symbols": {
+        "alpha": "az ék szöge",
+        "mu": "súrlódási tényező az ék és a sín között",
+        "N": "erő, amellyel egy ék a sínt szorítja",
+        "Z": "a határoló kötelének húzása egy éken",
+        "F": "fékezőerő teljesen megfeszített rugónál",
+        "a": "a fülke lassulása",
+        "m": "a fülke tömege a teherrel",
+        "g": "nehézségi gyorsulás, 9,81",
+        "h": "esés a határoló kioldásáig",
+        "v": "sebesség, amelynél a határoló kiold",
+        "x": "a fülke útja az érintkezéstől",
+        "s": "út, amelyen az ék megfeszíti a rugót"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liftsafety_v": "sebesség, amelynél a határoló kiold",
+        "liftsafety_g": "nehézségi gyorsulás, 9,81",
+        "liftsafety_mu": "súrlódási tényező az ék és a sín között",
+        "liftsafety_N": "erő, amellyel egy ék a sínt szorítja",
+        "liftsafety_h": "esés a határoló kioldásáig",
+        "liftsafety_Z": "a határoló kötelének húzása egy éken",
+        "liftsafety_alpha": "az ék szöge",
+        "liftsafety_m": "a fülke tömege a teherrel",
+        "liftsafety_F": "fékezőerő teljesen megfeszített rugónál",
+        "liftsafety_s": "út, amelyen az ék megfeszíti a rugót",
+        "liftsafety_alpha0": "legnagyobb szög, amelynél az ék magától tart",
+        "liftsafety_V": "a határoló kioldási sebessége láb/percben",
+        "liftsafety_S": "leghosszabb megengedett fékút, lábban",
+        "liftsafety_S1": "legrövidebb megengedett fékút, lábban",
+        "liftsafety_H": "teljes út a kötélszakadástól a megállásig",
+        "liftsafety_r": "út teljes fékezőerővel"
+      },
+      "cases": {
+        "liftsafety": {
+          "drop": {
+            "title": "Az esés a határoló kioldásáig: 10,3 cm",
+            "setting": "A kezdeti értékek: a határoló 1,42 m/s-nál old ki.",
+            "reads": "OpenStax: szabadesésben a sebesség négyzete 2g-szer az úttal nő. Kaliforniai előírás: percenként 200 lábas liftnél a határoló legkésőbb 280-nál old ki.",
+            "why": "Az esés első részét ellenőrzi. Megengedett: 10⁻⁹."
+          },
+          "bind": {
+            "title": "11,3°-ig az ék magától tart",
+            "setting": "A kezdeti súrlódási tényező, 0,2.",
+            "reads": "Wikipédia: az ék megszorul, ha a szöge kisebb a súrlódási tényező arkusz tangensénél. Egy liftfék szabadalma leírja, hogyan húzza beljebb a súrlódás az éket.",
+            "why": "A határszöget ellenőrzi. Megengedett: 10⁻⁹."
+          },
+          "steep": {
+            "title": "A meredek ék csak 3,7 kN-nal szorít",
+            "setting": "15°-os ék 0,2-es súrlódási tényezővel; a határoló kötele 0,25 kN-nal húzza.",
+            "reads": "Wikipédia: az ék csak a súrlódási tényező arkusz tangense alatt szorul meg; a 15° fölötte van.",
+            "why": "Azt ellenőrzi, mi marad a szorításból önzárás nélkül. Megengedett: 10⁻⁹.",
+            "step": "A sín mentén három erő tart egyensúlyt az éken: a Z húzás és a μN súrlódás befelé, a lejtő N·tan α-val kifelé. Tehát N·tan α = μN + Z, és N = 0,25/(tan 15° − 0,2) = 3,68 kN."
+          },
+          "longest": {
+            "title": "A leghosszabb megengedett fékút: 1,72 m",
+            "setting": "A határoló 3,175 m/s-nál old ki, ez 625 láb percenként.",
+            "reads": "A kaliforniai előírás táblázata: legfeljebb 5 láb 8 hüvelyk, ez 1,727 m. A képletet is megadja.",
+            "why": "Az ábra felső határát a nyomtatott táblázattal veti össze. Az egész hüvelykre kerekít; megengedett: 2%."
+          },
+          "shortest": {
+            "title": "A legrövidebb megengedett fékút: 0,51 m",
+            "setting": "A határoló 3,175 m/s-nál old ki, ez 625 láb percenként.",
+            "reads": "Ugyanez a táblázat: legalább 1 láb 8 hüvelyk, ez 0,508 m.",
+            "why": "Az ábra alsó határát ellenőrzi. A táblázat egész hüvelykre kerekít; megengedett: 2%."
+          },
+          "energy": {
+            "title": "A teljes út az energiából: 36,6 cm",
+            "setting": "A kezdeti értékek: 1800 kg, 7°-os ék, 28 kN fékezőerő.",
+            "reads": "Kaliforniai előírás: ha a fék teljesen behúzott, az ereje nagyjából egyenletes. OpenStax: az előtte lévő szabadesés.",
+            "why": "Az esés mindhárom szakaszát együtt ellenőrzi, idő nélkül. Megengedett: 10⁻⁹.",
+            "step": "Amit a nehézségi erő a teljes H úton végez, azt a fék eldörzsöli: a rugó feszítése közben átlagosan a fél erő hat, utána az egész. A rugó megfeszítéséig 14,35 cm; teljes erővel 22,28 cm következik, összesen 36,63 cm."
+          }
+        }
+      }
+    }
+  }
+}

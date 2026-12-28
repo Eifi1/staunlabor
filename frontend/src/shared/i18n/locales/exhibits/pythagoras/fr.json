@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "pythagoras": {
+      "at": {
+        "wheel": "Sur une roue se trouve un triangle et, sur chacun de ses côtés, une boîte plate, aussi haute que large et profonde de 3 cm. Les deux petites boîtes sont pleines d’eau, la grande est vide.",
+        "page": "Faites faire un demi-tour à la roue. L’eau passe par deux ouvertures, aux coins du triangle, dans la troisième boîte. En manque-t-il, en reste-t-il, ou le compte est-il juste ?"
+      },
+      "view_wheel": "Une roue avec un triangle ; sur chaque côté du triangle, une boîte plate avec de l’eau, qui passe de deux boîtes dans la troisième",
+      "view_chart": "Graphique : plus l’angle entre les côtés a et b est grand, moins l’eau remplit la troisième boîte",
+      "view_shear": "Les carrés posés sur les petits côtés d’un triangle rectangle glissent, poussés de biais, dans le carré posé sur le grand côté",
+      "chart": {
+        "axis_share": "Eau en % de la place dans la boîte sur c",
+        "axis_angle": "Angle entre a et b",
+        "too_much": "trop d’eau",
+        "too_little": "pas assez d’eau"
+      },
+      "play": {
+        "title": "Basculez la roue",
+        "hint": "Laissez la roue basculer et attendez que l’eau soit au repos. Changez ensuite l’angle ou la forme des boîtes et basculez-la de nouveau.",
+        "caption": "Les nombres disent combien d’eau contient chaque boîte. Les points aux extrémités du côté c sont les ouvertures. L’image est toujours aussi grande que la roue le permet.",
+        "chart_caption": "Le point est votre triangle. Sur la ligne pointillée horizontale, la troisième boîte est juste pleine.",
+        "shape": "Boîtes sur les côtés",
+        "angle": "Angle entre a et b",
+        "angle_hint": "Le repère est à 90°, l’angle droit. Chaque changement remplit de nouveau les boîtes sur a et b.",
+        "side_a": "Côté a",
+        "side_b": "Côté b",
+        "turn": "Rotation de la roue",
+        "turn_hint": "À 0°, la boîte sur c est en haut, à 180° en bas.",
+        "shapes": {
+          "square": "Carrés",
+          "triangle": "Triangles",
+          "strip": "Bandes de même hauteur"
+        },
+        "tiles": {
+          "area_a": "Aire sur a",
+          "area_b": "Aire sur b",
+          "area_c": "Aire sur c",
+          "side_c": "Côté c"
+        },
+        "status": {
+          "ready": "Les boîtes sur a et b sont pleines à ras bord, {{water}} L en tout. La boîte sur c est vide.",
+          "between": "La boîte sur c contient {{now}} L et a de la place pour {{room}} L. Les deux autres contiennent {{left}} L.",
+          "fits": "Les {{water}} L sont tous dans la boîte sur c. Elle est pleine à ras bord, et il ne reste rien dans les deux autres.",
+          "gap": "Toute l’eau est dans la boîte sur c, et il y aurait encore de la place pour {{gap}} L.",
+          "over": "La boîte sur c est pleine à ras bord, et {{left}} L restent dans les deux autres."
+        }
+      },
+      "shear": {
+        "slider": "Déplacer les carrés",
+        "caption": "À 0 %, les carrés sont sur leurs côtés. Jusqu’à 33 %, on les pousse de biais, jusqu’à 67 %, ils glissent vers le bas, jusqu’à 100 %, on les pousse encore une fois. Leurs aires ne changent à aucun moment."
+      },
+      "model": {
+        "intro": "Toutes les boîtes ont la même profondeur. L’eau mesure donc des aires : une boîte d’aire double contient deux fois plus. Que les deux petites remplissent exactement la grande, c’est le théorème de Pythagore :",
+        "theorem": "Les carrés sur les deux petits côtés sont ensemble aussi grands que le carré sur le grand. Avec 30, 40 et 50 cm : 900 cm² et 1600 cm² font 2500 cm², et 2,7 L et 4,8 L font 7,5 L. Cela vaut pour tout triangle rectangle, long et mince ou aussi large que haut.",
+        "other": "Sans angle droit, le compte n’est pas juste. Combien il manque ou il reste, c’est la loi des cosinus qui le dit :",
+        "cosines": "À 90°, le cosinus est nul, et la formule devient le théorème de Pythagore. Avec a = 30 cm et b = 40 cm, il reste à 60° pas moins de 3,6 L sur 7,5 L, et à 120° la même quantité de place demeure libre. À 89° déjà, 0,13 L n’entrent plus.",
+        "shapes": "Il n’est pas nécessaire que ce soient des carrés. Avec des triangles équilatéraux, le compte est juste aussi, de même qu’avec des demi-disques ou des étoiles, pourvu que les trois aient la même forme et ne diffèrent que par la taille :",
+        "similar": "Chacune de ces figures est une part fixe du carré sur son côté ; le triangle équilatéral, par exemple, vaut 0,433 fois le carré. Ce facteur se trouve des deux côtés et ne change rien.",
+        "strips": "Des bandes qui ont toutes 20 cm de haut n’ont en revanche pas la même forme. Leur aire ne croît qu’avec la longueur. L’eau suffirait juste si a et b ensemble étaient aussi longs que c. Mais le chemin par le coin est toujours plus long : avec 30, 40 et 50 cm, il reste 1,2 L.",
+        "link_scaling": "Pourquoi il importe tant que les aires croissent comme le carré de la longueur :",
+        "history": "La règle est plus ancienne que son nom. En Mésopotamie, elle était répandue plus de mille ans avant Pythagore. Une tablette d’argile de cette région, écrite entre 1800 et 1600 av. J.-C., donne, selon la lecture habituelle, la diagonale 42,426 pour un carré de côté 30. C’est juste à moins d’un dix-millième près. Ce que Pythagore lui-même a apporté au théorème est discuté.",
+        "link_papersize": "Le rapport de la diagonale au côté du carré, la racine de 2, se trouve aussi dans chaque feuille A4 :"
+      },
+      "computed": {
+        "level": "La page calcule cent fois par seconde. Elle cherche d’abord à quelle hauteur se trouve l’eau dans chaque boîte tournée : elle coupe l’intervalle en deux jusqu’à ce que l’aire sous la surface soit la bonne. Puis elle laisse passer l’eau par chaque ouverture, de la surface la plus haute à la plus basse :",
+        "pour": "Plus la différence de hauteur est grande, plus l’eau coule vite ; c’est la loi de Torricelli. Si la surface la plus haute est sous l’ouverture, rien ne coule.",
+        "full": "Quand la boîte sur c est pleine, les deux autres s’égalisent à travers elle. Les ouvertures ont ici 4 cm². Ce nombre est choisi : il fixe la durée du transvasement, mais pas son résultat.",
+        "left_out": "Ne sont pas calculés l’épaisseur des parois, l’air qui doit sortir des boîtes, le ballottement et les gouttes qui restent dans les coins. Dans une vraie roue, il peut donc manquer un peu."
+      },
+      "sweet": {
+        "trick": "On peut glisser les deux petits carrés dans le grand sans changer leur aire. Déplacez le curseur vers la droite :",
+        "steps": "Poussez une pile de papier de biais, il y a toujours autant de papier. C’est pareil ici : la base et la hauteur restent, donc l’aire reste. À la fin, les deux carrés sont côte à côte, en bandes, et remplissent le grand sans lacune.",
+        "strips": "La bande venue de a est aussi large que l’ombre du côté a sur le grand côté, celle venue de b que l’ombre de b. Avec 30, 40 et 50 cm, cela fait 18 cm et 32 cm, en tout 50 cm. Euclide a démontré le théorème vers 300 av. J.-C. avec ces mêmes bandes.",
+        "only": "Pourquoi faut-il l’angle droit ? La première poussée fait du carré une figure penchée qui a deux côtés verticaux. Ils n’ont exactement la longueur de c que si l’angle est droit. Pour tout autre angle, la bande devient trop courte ou trop longue."
+      },
+      "symbols": {
+        "ab": "les deux côtés de l’angle",
+        "c": "le côté opposé à l’angle",
+        "gamma": "angle entre a et b",
+        "k": "aire de la figure sur un côté de longueur 1",
+        "pq": "largeur des bandes que deviennent les carrés sur a et b",
+        "dV": "eau qui passe par une ouverture en un pas",
+        "S": "aire de l’ouverture, 4 (choisie)",
+        "g": "accélération de la pesanteur, 981",
+        "h": "différence de hauteur des deux surfaces ; si la plus basse est sous l’ouverture, la hauteur au-dessus de celle-ci",
+        "dt": "durée d’un pas, 0,01"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pythagoras": {
+          "triple": {
+            "title": "Trois nombres entiers : 20, 21 et 29",
+            "setting": "a = 20 cm, b = 21 cm, 90°, carrés, roue basculée.",
+            "reads": "Le côté c.",
+            "why": "Vérifie le théorème sur un triangle dont les trois côtés sont entiers : 400 et 441 font 841, soit 29 fois 29."
+          },
+          "tablet": {
+            "title": "La diagonale de la tablette d’argile : 42,426",
+            "setting": "a = b = 30 cm, 90°, carrés, roue basculée.",
+            "reads": "Le côté c, la diagonale d’un carré de côté 30.",
+            "why": "Vérifie avec un nombre que quelqu’un a écrit il y a plus de 3500 ans : 42, 25 soixantièmes et 35 parts sur 3600."
+          },
+          "acute": {
+            "title": "Sans angle droit, 60° : 36,06 cm",
+            "setting": "a = 30 cm, b = 40 cm, 60°, carrés, roue basculée.",
+            "reads": "Le côté c.",
+            "why": "Vérifie la loi des cosinus. Le cosinus de 60° est 1/2, donc c² = 900 + 1600 − 1200 = 1300."
+          },
+          "triangles": {
+            "title": "Des triangles équilatéraux au lieu de carrés : 1082,5 cm²",
+            "setting": "a = 30 cm, b = 40 cm, 90°, triangles équilatéraux, roue basculée.",
+            "reads": "Les aires sur a et b ensemble.",
+            "why": "Vérifie si le théorème vaut aussi pour d’autres formes : les deux petits triangles ensemble doivent être aussi grands que celui sur 50 cm."
+          },
+          "poured": {
+            "title": "Vraiment transvasé : 7,5 L",
+            "setting": "a = 30 cm, b = 40 cm, 90°, carrés, roue basculée, jusqu’à ce que l’eau soit au repos.",
+            "reads": "L’eau dans la boîte sur c.",
+            "why": "Vérifie qu’aucune eau ne se perd en route et que tout entre dans la troisième boîte.",
+            "step": "Le théorème dit que le carré sur c est aussi grand que les deux autres ensemble. 50 cm sur 50 cm sur 3 cm de profondeur font 7500 cm³, soit 7,5 L."
+          },
+          "strips": {
+            "title": "Bandes de même hauteur : 1,2 L de trop",
+            "setting": "a = 30 cm, b = 40 cm, 90°, bandes de 20 cm de haut, roue basculée, jusqu’à ce que l’eau soit au repos.",
+            "reads": "L’eau qui reste dans les boîtes sur a et b.",
+            "why": "Vérifie le cas où le compte ne doit pas être juste : les bandes n’ont pas la même forme.",
+            "step": "Le théorème ne vaut que pour des figures de même forme. Pour des bandes de même hauteur, seules les longueurs comptent : 30 + 40 − 50 = 20 cm de trop, fois 20 cm de haut, fois 3 cm de profondeur font 1200 cm³, soit 1,2 L."
+          }
+        }
+      },
+      "symbols": {
+        "pythagoras_a": "côté a",
+        "pythagoras_b": "côté b",
+        "pythagoras_c": "côté c",
+        "pythagoras_gamma": "angle entre a et b",
+        "pythagoras_A": "aire du triangle équilatéral sur c",
+        "pythagoras_V": "volume de l’eau",
+        "pythagoras_d": "profondeur des boîtes, 3",
+        "pythagoras_s": "hauteur des bandes, 20"
+      }
+    }
+  }
+}

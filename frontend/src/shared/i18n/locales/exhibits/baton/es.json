@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "baton": {
+      "at": {
+        "throw": "Alguien lanza hacia arriba un bastón con un pomo pesado en un extremo y una punta ligera en el otro. El bastón da volteretas, y sus extremos trazan curvas alocadas en el aire.",
+        "mark": "En el bastón hay una marca de color que se puede desplazar. Junto con el bastón vuela una pelota pequeña. Mueva la marca hasta que se quede con la pelota durante todo el vuelo.",
+        "twirl": "El bastón de twirling también tiene un extremo de goma grande y otro pequeño, pero debe equilibrarse justo en el medio. El nuestro es desigual a propósito."
+      },
+      "view_scene": "El vuelo visto de lado: el bastón que da vueltas con su marca, el camino de esta y el arco de la pelota lanzada a la vez",
+      "view_riding": "El mismo bastón, visto por alguien que vuela con la pelota",
+      "view_trick": "Lo que cada punto del bastón necesita además de la gravedad, del pomo a la punta",
+      "scene": {
+        "mark": "marca y su camino",
+        "ball": "pelota lanzada a la vez"
+      },
+      "riding": {
+        "caption": "Visto desde la pelota, en el mismo instante: ella está quieta y el bastón gira de manera uniforme a su alrededor. En color, el círculo de la marca; a trazos, los de los dos extremos."
+      },
+      "trick": {
+        "caption": "Línea continua, el bastón de la página; a trazos, uno de la misma masa con dos extremos iguales. Cada uno tiene un único punto que no necesita más que la gravedad.",
+        "axis": "necesario además de la gravedad (m/s²)",
+        "ball_end": "en el pomo",
+        "tip_end": "en la punta"
+      },
+      "play": {
+        "title": "Lanzar y mover la marca",
+        "hint": "«Lanzar» hace volar el bastón y la pelota. Mueva la marca, también durante el vuelo o después: su camino se dibuja de nuevo al instante.",
+        "throw": "Lanzar",
+        "caption": "Visto de lado, a escala. El anillo es la marca, la línea detrás de él su camino; a trazos, el arco de la pelota. En tono pálido, el bastón tal como estaba tras cada octavo del vuelo.",
+        "mark_m": "Lugar de la marca",
+        "mark_m_hint": "medido desde el extremo con el pomo",
+        "ball_kg": "Pomo",
+        "ball_kg_hint": "0 g: sin pomo",
+        "tip_kg": "Punta",
+        "tip_kg_hint": "0 g: sin punta",
+        "rod_kg": "Varilla",
+        "rod_kg_hint": "igual de gruesa en todas partes; 0 g: casi sin masa",
+        "length_m": "Longitud",
+        "length_m_hint": "de extremo a extremo",
+        "turns_s": "Vueltas",
+        "turns_s_hint": "por segundo",
+        "up_m_s": "Lanzamiento hacia arriba",
+        "up_m_s_hint": "velocidad del centro de masas al soltar",
+        "along_m_s": "Lanzamiento hacia un lado",
+        "along_m_s_hint": "0 m/s: recto hacia arriba",
+        "places": {
+          "ball": "En el pomo",
+          "middle": "En el medio",
+          "balance": "En el centro de masas",
+          "tip": "En la punta"
+        },
+        "balance": "Centro de masas, desde el pomo",
+        "off": "Marca apartada",
+        "extra": "La marca necesita además",
+        "peak": "Punto más alto de la pelota",
+        "flight": "Tiempo de vuelo",
+        "inertia": "Momento de inercia",
+        "momentum": "Momento angular",
+        "status": {
+          "ready": "Aún sin lanzar. La marca está a {{off}} cm de la pelota.",
+          "ready_on": "Aún sin lanzar. La marca está justo en la pelota, en el centro de masas.",
+          "flying": "{{t}} s, {{turns}} vueltas: la marca gira alrededor de la pelota a {{off}} cm de ella.",
+          "flying_on": "{{t}} s, {{turns}} vueltas: la marca se queda con la pelota y vuela por su arco.",
+          "flying_still": "{{t}} s: el bastón no gira, todos sus puntos vuelan por arcos iguales, uno al lado del otro.",
+          "done": "De nuevo a la altura del lanzamiento tras {{t}} s, {{turns}} vueltas: la marca giró alrededor de la pelota a {{off}} cm de ella.",
+          "done_on": "De nuevo a la altura del lanzamiento tras {{t}} s, {{turns}} vueltas: la marca voló exactamente por el arco de la pelota.",
+          "done_still": "De nuevo a la altura del lanzamiento tras {{t}} s: sin girar, todos los puntos del bastón volaron por arcos iguales, uno al lado del otro."
+        }
+      },
+      "model": {
+        "intro": "En el modelo el bastón es una varilla rígida y recta con la masa repartida por igual, con un pomo y una punta, ambos calculados como puntos. Gira en un solo plano.",
+        "balance": "El centro de masas es la media de todos los lugares, ponderada por la masa. La varilla cuenta como si estuviera en su propio medio. Donde está ese punto, el bastón se equilibra sobre un dedo.",
+        "forces": "En vuelo la gravedad tira de cada parte. Además las partes se sujetan entre sí, pero cada una de esas fuerzas tiene en el bastón su fuerza contraria, igual de grande. En la suma solo queda la gravedad, y el centro de masas vuela como una pelota lanzada.",
+        "arc": "El arco del centro de masas: hacia un lado de manera uniforme, hacia arriba cada vez más despacio y luego hacia abajo, una parábola.",
+        "point": "Cualquier otro punto recorre además un círculo alrededor del centro de masas. Cuanto más lejos está, mayor es el círculo; en el propio centro de masas s = a, y solo queda el arco.",
+        "numbers": "En el lanzamiento de la página el pomo pesa 120 g, la varilla 100 g y la punta 30 g. El centro de masas está a 22,4 cm del pomo y a 12,6 cm del medio. Sube 1,27 m y vuelve a la altura del lanzamiento tras 1,02 s; para entonces el bastón ha dado 2,04 vueltas. Estos valores los hemos elegido, no medido.",
+        "extra": "Para mantenerse en su círculo, un punto necesita, además de la gravedad, un tirón hacia el centro del círculo. En el medio del bastón son aquí 19,9 m/s², en la punta 75,2 m/s², más de siete veces la gravedad. Ese tirón lo ejerce el bastón. En el centro de masas es nulo.",
+        "bat": "El físico David Kagan lo dibujó para un bate de béisbol que el profesional Hanley Ramirez hizo girar por el aire tras su golpe: imagen por imagen, a partir de un vídeo. Las posiciones parecen un lío; el centro de masas por sí solo avanza como una pelota lanzada. Es un esbozo, algunas posiciones se distinguían mal."
+      },
+      "computed": {
+        "closed": "Sin pasos de tiempo: el lugar de cada punto está en forma cerrada para cada instante, arco más círculo. Por eso la marca se puede mover incluso en pleno vuelo.",
+        "flight": "La altura máxima y el tiempo de vuelo dependen solo de lo rápido que sube el centro de masas al soltar. El giro y las masas no intervienen.",
+        "spin": "La gravedad no tiene brazo de palanca respecto al centro de masas. Por eso el momento angular, aquí 0,232 kg·m²/s, se mantiene durante todo el vuelo, y con él el giro. El momento de inercia cuenta cada masa con el cuadrado de su distancia al centro de masas.",
+        "left_out": "Se deja fuera: el aire; el tamaño del pomo y de la punta; cómo se dobla la varilla; cualquier giro fuera del plano de la imagen. Tampoco aparece la mano: el lanzamiento empieza con el bastón horizontal y a la velocidad elegida."
+      },
+      "sweet": {
+        "answer": "Es el centro de masas: el punto en el que el bastón se equilibra sobre un dedo. En este bastón está a 22,4 cm del pomo, no en el medio, a 35,0 cm.",
+        "why": "Ninguna parte del bastón puede sacar al bastón entero de su camino: lo que una tira de la otra, la otra lo tira de vuelta. Por eso la media de todas las masas vuela como una pelota. Cualquier otro punto tiene que dar además vueltas en círculo, y para eso el bastón tira de él, con más fuerza cuanto más lejos está del centro de masas.",
+        "middle": "El punto está en el medio solo si los dos extremos pesan lo mismo. Haga más pesado el pomo y se acercará a él. En cambio, no lo mueve lo alto, lo lejos ni lo rápido que gire el lanzamiento. Solo si el bastón no gira en absoluto no se delata: entonces todos los puntos vuelan por arcos iguales.",
+        "racket": "Aquí el bastón gira dócilmente en un plano. Una raqueta lanzada puede hacer más:",
+        "highjump": "Un cuerpo que en vuelo se dobla alrededor de su centro de masas:",
+        "sweetspot": "Otro punto especial de un bastón, aquel en el que un golpe deja quieto el mango:"
+      },
+      "symbols": {
+        "a": "centro de masas, medido desde el pomo",
+        "L": "longitud del bastón",
+        "m0": "masa de la varilla",
+        "m1": "masa del pomo",
+        "m2": "masa de la punta",
+        "XY": "lugar del centro de masas, hacia un lado y hacia arriba",
+        "xy": "lugar del punto, hacia un lado y hacia arriba",
+        "u": "velocidad del centro de masas hacia un lado",
+        "w": "velocidad del centro de masas hacia arriba al soltar",
+        "t": "tiempo desde que se suelta",
+        "g": "aceleración de caída libre, 9,81 m/s²",
+        "s": "lugar del punto, medido desde el pomo",
+        "omega": "velocidad angular, 2π por las vueltas por segundo",
+        "z": "aceleración que el punto necesita además de la gravedad",
+        "h": "altura máxima sobre el lanzamiento",
+        "T": "tiempo de vuelo hasta volver a la altura del lanzamiento",
+        "D": "momento angular respecto al centro de masas",
+        "I": "momento de inercia respecto al centro de masas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "baton": {
+          "peak": {
+            "title": "Lo más alto del arco: 1,27 m",
+            "setting": "El lanzamiento de la página: 5 m/s hacia arriba.",
+            "reads": "OpenStax: la altura máxima es el cuadrado de la velocidad hacia arriba dividido por 2g. Wikipedia: la gravedad estándar es 9,80665 m/s².",
+            "why": "Comprueba a qué altura está el centro de masas a mitad de camino con la fórmula de un proyectil: 1,2746 m. Se permite 10⁻⁹."
+          },
+          "balance": {
+            "title": "Dos pesos, tres a uno: un cuarto de la longitud",
+            "setting": "Una varilla sin masa de 80 cm con 150 g en un extremo y 50 g en el otro.",
+            "reads": "Wikipedia: con solo dos partículas el centro de masas está en (m₁r₁ + m₂r₂)/(m₁ + m₂).",
+            "why": "Comprueba el lugar del centro de masas: a 20 cm del extremo pesado. Se permite 10⁻⁹."
+          },
+          "bare": {
+            "title": "La varilla sola: 0,009 kg·m²",
+            "setting": "Una varilla de 60 cm y 300 g sin pomo y sin punta.",
+            "reads": "OpenStax: el momento de inercia de una varilla delgada respecto a su centro de masas es un doceavo de mL².",
+            "why": "Comprueba el momento de inercia de la varilla por sí sola. Se permite 10⁻⁹."
+          },
+          "pair": {
+            "title": "Solo dos pesos: 0,024 kg·m²",
+            "setting": "La misma varilla sin masa de 80 cm con 150 g y 50 g.",
+            "reads": "Wikipedia: dos masas puntuales a la distancia x tienen respecto a su centro de masas el momento de inercia m₁m₂/(m₁ + m₂) · x².",
+            "why": "Comprueba lo que los dos extremos aportan al momento de inercia. Se permite 10⁻⁹."
+          },
+          "circle": {
+            "title": "El tirón en la punta: 75,2 m/s²",
+            "setting": "El lanzamiento de la página, la marca en la punta, a 47,6 cm del centro de masas; dos vueltas por segundo.",
+            "reads": "Wikipedia: la fuerza hacia el centro del círculo es m·r·ω².",
+            "why": "Comprueba lo que la punta necesita además de la gravedad: ω² por 0,476 m. Se permite 10⁻⁹."
+          },
+          "mean": {
+            "title": "La media del bastón cae como una pelota: 1,215 m",
+            "setting": "El lanzamiento de la página, 0,4 s después de soltar.",
+            "reads": "OpenStax: el centro de masas de un cohete de fuegos artificiales que ha estallado es un proyectil, su camino una parábola. Kagan: el centro de masas del bate se mueve exactamente como una pelota lanzada con la misma velocidad y dirección.",
+            "why": "Comprueba que pomo, varilla y punta estén dibujados donde su media cae en el arco de la pelota. Se permite 10⁻⁹.",
+            "step": "El pomo, el medio de la varilla y la punta están a tres alturas distintas. Ponderadas con 120, 100 y 30 g y divididas por 250 g, dan una sola altura. Una pelota lanzada hacia arriba a 5 m/s está tras 0,4 s a 5 · 0,4 − 9,80665 · 0,4²/2 = 1,215 m."
+          }
+        }
+      },
+      "symbols": {
+        "baton_I": "momento de inercia respecto al centro de masas",
+        "baton_L": "longitud del bastón",
+        "baton_m1": "masa del pomo",
+        "baton_m2": "masa de la punta",
+        "baton_w": "velocidad hacia arriba al soltar",
+        "baton_g": "aceleración de caída libre",
+        "baton_h": "altura máxima sobre el lanzamiento",
+        "baton_a": "centro de masas, desde el pomo",
+        "baton_m": "masa de la varilla",
+        "baton_z": "aceleración además de la gravedad",
+        "baton_omega": "velocidad angular",
+        "baton_r": "distancia de la punta al centro de masas",
+        "baton_mi": "masa del pomo, la varilla o la punta",
+        "baton_yi": "altura de esa parte",
+        "baton_t": "tiempo desde que se suelta"
+      }
+    }
+  }
+}

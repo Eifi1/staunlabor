@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "feedbackhowl": {
+      "at": {
+        "howl": "Someone walks up to the loudspeaker with the microphone. Nobody speaks, and yet in an instant a shrill tone swells up. One step back, and it is gone.",
+        "you": "Here you see the way of the sound, slowed down a great deal. The arc is the sound running from the loudspeaker to the microphone. Through cable and amplifier it then goes back without delay. The bars below are the tones that fit this way. Change the distance, the amplification and the direction."
+      },
+      "view_howl": "On the left the loudspeaker, on the right the microphone, between them the sound and below the amplifier; under it bars: how strong each fitting tone is now",
+      "view_loop": "What every tone gains or loses in one round, over its frequency; dots at the tones that fit the way",
+      "scene": {
+        "bars": "How strong the fitting tones are now",
+        "turn": "after {{turns}} rounds, {{time}} ms"
+      },
+      "chart": {
+        "loop": "Gain in one round",
+        "grows": "gets louder",
+        "fades": "gets quieter"
+      },
+      "play": {
+        "title": "Make it howl",
+        "hint": "What do you think: what helps more, a step back or turning the microphone away?",
+        "pictures": {
+          "near": "Too near",
+          "step_back": "Step back",
+          "turned": "Turn the microphone",
+          "edge": "On the edge"
+        },
+        "caption": "One arc is one round of the sound. The distance is drawn squeezed. In colour is the tone that gains most or loses least. The dashed line is the loudest the loudspeaker can do.",
+        "loop_caption": "The curve is our assumption for the whole equipment. Only at the dots does a tone help itself. If one lies above the zero line, it builds up.",
+        "sliders": {
+          "distance_m": "Distance",
+          "distance_m_hint": "From the loudspeaker to the microphone. Half the distance brings 6 dB.",
+          "gain_db": "Amplification",
+          "gain_db_hint": "What one round brings at a distance of 1 m with the microphone pointing at the loudspeaker.",
+          "angle_deg": "Microphone turned away by",
+          "angle_deg_hint": "0° means it points at the loudspeaker. With the omnidirectional microphone, turning changes nothing here.",
+          "favourite_hz": "Favourite tone of the equipment",
+          "favourite_hz_hint": "Microphone and loudspeaker together render this tone best."
+        },
+        "pattern": "The microphone hears",
+        "patterns": {
+          "cardioid": "mainly front (cardioid)",
+          "omni": "all round (omni)"
+        },
+        "status": {
+          "howls": "It howls: the tone of {{tone}} Hz gains {{change}} dB in every round. After {{turns}} rounds, that is {{time}}, the loudspeaker is at its limit.",
+          "howls_slowly": "It will howl, but slowly: the tone of {{tone}} Hz gains only {{change}} dB in every round. The loudspeaker is at its limit after {{turns}} rounds, that is {{time}}. The picture does not run that long.",
+          "edge": "Right on the edge: the tone of {{tone}} Hz comes back practically as loud after every round.",
+          "fades": "No howl: even the strongest tone, {{tone}} Hz, loses {{change}} dB in every round. After {{time}} it is 60 dB quieter."
+        },
+        "tiles": {
+          "tone": "Strongest tone",
+          "tone_note": "{{swings}} oscillations in one round",
+          "loop": "Gain per round",
+          "loop_note": "of the strongest tone; with a minus, a loss",
+          "rate": "Gain per second",
+          "rate_note": "up to the limit",
+          "growing": "Tones that gain",
+          "growing_note": "so many get louder at first",
+          "turn": "One round",
+          "turn_note": "for this long the sound is on its way",
+          "spacing": "From tone to tone",
+          "spacing_note": "how far apart the fitting tones lie",
+          "pattern": "Direction of the microphone",
+          "pattern_note": "what it takes from the loudspeaker’s sound",
+          "silent": "Surely silent from",
+          "silent_note": "this distance on, in the model"
+        },
+        "sound_hint": "Turn the volume low first: the tone is shrill. You hear the five strongest tones as pure sine tones at their true pitch; only their swelling is slowed down as in the picture. No microphone is used, nothing is stored and nothing is sent."
+      },
+      "sweet": {
+        "answer": "From the noise that is always there. A rustle or a breath contains a little of every tone. The microphone picks it up, the loudspeaker plays it louder, and the microphone hears it again. If a tone comes back stronger after every round, it grows without a stop until the loudspeaker can do no more.",
+        "winner": "That many tones become one is the work of repetition. Only if a whole number of oscillations fits into one round does the tone meet itself in step. And among those that fit, the one wins that the equipment renders best. At 50 cm it is 5.9 dB per round in the model: after 11 rounds or 16 ms it is at the limit.",
+        "moves": "That is why the tone changes when the microphone is moved. At 50 cm it is 2746 Hz here, at 60 cm 2288 Hz. At 65 cm another tone has taken over, at 2640 Hz.",
+        "cures": "Against the howl helps whatever brings the gain below zero: more distance, less amplification, or a microphone that hears poorly to the back and points away from the loudspeaker. Going back from 50 cm to 2 m costs 12 dB, turning away by 120° just as much here. And whoever speaks closer to the microphone needs less amplification."
+      },
+      "model": {
+        "loop": "The sound goes round: from the loudspeaker through the air to the microphone and back through the amplifier. Two questions decide what becomes of a tone. Does it fit into the round? And does it come back stronger than it left?",
+        "fits": "A tone fits if a whole number of its oscillations has room in one round. Then every round strengthens the one before.",
+        "gain": "The gain of one round is the sum of amplification, way, direction of the microphone and the equipment’s preference. Above zero the tone grows, below zero it dies away.",
+        "numbers": "At the start the microphone stands 50 cm in front of the loudspeaker. The sound takes 1.46 ms for that, so the fitting tones lie 686 Hz apart. Six of them gain, and the one at 2746 Hz most.",
+        "rate": "How fast the tone grows also depends on how long a round takes. Half a decibel too much already makes 50 dB a second at 10 ms.",
+        "limit": "Nothing grows for ever. When the loudspeaker is at its limit, the gain of the loudest tone falls to zero, and it stays as it is. The others fall behind. In reality the waves are cut off at the top then, and overtones are added.",
+        "real": "A real room has not one way but thousands, by walls, ceiling and floor. Besides, microphone, loudspeaker and electronics shift the oscillations. So the howling tones lie elsewhere than here, and often it howls far from the loudspeaker too. The rule remains: in step and above zero.",
+        "names": "The howl is also called the Larsen effect, after the Dane Søren Absalon Larsen. The condition for step and gain bears the name of the physicist Heinrich Barkhausen. Guitarists call up the howl on purpose: for David Bowie’s “Heroes” Robert Fripp is said to have marked on the floor where each note comes.",
+        "to_reverb": "What sound does in a room without an amplifier is shown by",
+        "to_microphone": "How sound becomes a voltage is shown by",
+        "to_loudspeaker": "And how current becomes sound again is shown by",
+        "to_silence": "Sound can also cancel out when it comes in opposite step:"
+      },
+      "computed": {
+        "source": "The spacing of the fitting tones and the growth per second follow a technical note by the company Rane from 2005, in which the equipment consists only of an amplification and a delay. The sound travels at 343.2 m/s, as at 20 °C.",
+        "pattern": "A cardioid hears what an omnidirectional and a figure-of-eight microphone hear together in equal parts. From the side half the sound pressure is left, that is 6 dB less. Right behind nothing would be left; we reckon with −25 dB there, because no microphone is quite deaf. For the omnidirectional microphone R is zero.",
+        "fall": "Beside its favourite tone the equipment renders more weakly: 6 dB at one octave, 24 dB at two. This shape is our assumption.",
+        "levels": "Every tone begins 60 dB below the limit and gains the same in every round. What the strongest would gain beyond the limit is taken off all of them.",
+        "chosen": "Chosen by us are the quiet beginning, the equipment’s preference and the kind of limit: all tones are turned down alike. Cable and amplifier take no time here. We leave out tones above 8000 Hz.",
+        "left_out": "Not in the model are the echoes of the room, the shift of the oscillations in the devices, the directivity and the size of the loudspeaker, the overtones of overdriving and the delay of digital devices."
+      },
+      "symbols": {
+        "fn": "frequency of fitting tone number n",
+        "n": "whole number: oscillations in one round",
+        "tau": "duration of one round",
+        "d": "distance from the loudspeaker to the microphone",
+        "c": "speed of sound",
+        "G": "gain in one round",
+        "V": "amplification: gain at a distance of 1 m",
+        "R": "contribution of the microphone’s direction, zero or negative",
+        "B": "what the equipment loses beside its favourite tone",
+        "lg": "logarithm to base 10",
+        "r": "growth of the level in time",
+        "theta": "angle by which the microphone is turned away",
+        "f": "frequency",
+        "F": "favourite tone of the equipment",
+        "Ln": "level of tone number n against the limit",
+        "k": "number of rounds",
+        "Gn": "gain of tone number n per round",
+        "Gmax": "largest gain of all fitting tones",
+        "D": "what would go beyond the limit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "feedbackhowl": {
+          "spacing": {
+            "title": "A round of 10 ms: a tone every 100 Hz",
+            "setting": "Distance 3.432 m, amplification 11.2 dB, favourite tone 2500 Hz.",
+            "reads": "One over the duration of a round gives the spacing of the fitting tones.",
+            "why": "Checks which tones fit. With half an oscillation as the step instead of a whole one, half would come out."
+          },
+          "growth": {
+            "title": "Half a decibel, 50 dB a second",
+            "setting": "Distance 3.432 m, amplification 11.2 dB, favourite tone 2500 Hz.",
+            "reads": "Gain per round divided by the duration of a round.",
+            "why": "Checks the growth. The favourite tone fits exactly here, so the equipment takes nothing away."
+          },
+          "decay": {
+            "title": "3 dB too little: the tone dies away",
+            "setting": "Distance 5.148 m, amplification 11.2 dB, favourite tone 2000 Hz.",
+            "reads": "The loss per round divided by 15 ms gives −200 dB a second.",
+            "why": "Checks the sign: below zero the tone must die away."
+          },
+          "half_way": {
+            "title": "Half the distance",
+            "setting": "Distance 57.2 cm instead of 114.4 cm, favourite tone 3000 Hz.",
+            "reads": "Half the distance means twice the sound pressure, so 6.02 dB more per round.",
+            "why": "Checks the law of distance. Whoever takes the energy instead of the pressure but keeps the factor 20 gets 12 dB."
+          },
+          "from_the_side": {
+            "title": "A cardioid, from the side",
+            "setting": "Cardioid, turned away by 90°.",
+            "reads": "From the side the cardioid hears half the pressure it hears from the front.",
+            "why": "Checks the direction of the microphone. A table gives −6 dB, rounded.",
+            "step": "The source says that the cardioid is made of an omnidirectional and a figure-of-eight part. In equal parts that gives ½ · 1 + ½ · 0 = ½ from the side, and 20 lg ½ is −6.02 dB."
+          },
+          "turns": {
+            "title": "120 rounds to the limit",
+            "setting": "Distance 3.432 m, amplification 11.2 dB, favourite tone 2500 Hz.",
+            "reads": "From a thousandth of the largest sound pressure the tone grows round by round.",
+            "why": "Checks the number of rounds by counting instead of with the logarithm.",
+            "step": "The sources say that the tone grows up to the limit, and give 0.5 dB per round as an example. The beginning at −60 dB is our choice. 60 over 0.5 is 120 rounds; at 10 ms they take 1.2 s."
+          }
+        }
+      },
+      "symbols": {
+        "feedbackhowl_df": "spacing of the fitting tones",
+        "feedbackhowl_tau": "duration of one round",
+        "feedbackhowl_G": "gain in one round",
+        "feedbackhowl_r": "growth of the level in time",
+        "feedbackhowl_dG": "difference in gain",
+        "feedbackhowl_d": "the two distances, d₁ the smaller",
+        "feedbackhowl_R": "contribution of the microphone’s direction",
+        "feedbackhowl_theta": "angle by which the microphone is turned away",
+        "feedbackhowl_k": "number of rounds",
+        "feedbackhowl_lg": "logarithm to base 10"
+      }
+    }
+  }
+}

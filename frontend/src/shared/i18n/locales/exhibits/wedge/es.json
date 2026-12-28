@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "wedge": {
+      "at": {
+        "wood": "La madera resiste bien a lo largo y mucho peor a través de las fibras. Para rajarla se golpea desde arriba y, sin embargo, las mitades se van a izquierda y derecha. Ese giro lo hace la cuña.",
+        "page": "Aquí hay una cuña en el extremo de un tronco, visto de lado. Una flecha es el empuje desde arriba; las otras dos, lo que de él actúa hacia el lado sobre cada mitad. Ajuste el ángulo y el rozamiento, golpee y luego suelte la cuña."
+      },
+      "view_log": "Una cuña en el extremo de un tronco, con flechas para el empuje hacia abajo y los dos empujes laterales",
+      "view_chart": "Gráfico: el empuje lateral según el ángulo de la cuña, con y sin rozamiento; sombreado donde una cuña se queda clavada por sí sola",
+      "view_work": "Dos barras: qué parte del trabajo abre la grieta con la cuña fina y con el mazo de rajar, y qué parte se lleva el rozamiento",
+      "play": {
+        "title": "Golpear y soltar",
+        "hint": "Compare la cuña fina con el mazo de rajar y suelte los dos. Repítalo con un coeficiente de rozamiento de 0,3. Tras cada cambio, la cuña vuelve a estar bajo su empuje.",
+        "strike": "Golpear",
+        "let_go": "Soltar",
+        "thin": "Cuña fina, 15°",
+        "maul": "Mazo de rajar, 35°",
+        "angle": "Ángulo de la cuña",
+        "angle_hint": "El ángulo entero entre las dos caras. Los mazos de rajar tienen de 30 a 35°. Los 15° de la cuña fina son elección nuestra.",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "El rozamiento entre cuña y madera, dividido por la fuerza que las aprieta. La madera lisa y seca sobre superficies duras y lisas tiene de 0,3 a 0,5; la muy húmeda, de 0,7 a 0,9.",
+        "push": "Empuje hacia abajo",
+        "push_hint": "Con cuánta fuerza empuja la cuña hacia abajo en el instante que muestra el dibujo. 1 kN es más o menos el peso de 100 kg.",
+        "depth": "Profundidad en la madera",
+        "caption": "El ángulo, la profundidad y la abertura están a escala, y las flechas entre sí también; las laterales miden como mucho algo más del doble que la de arriba. La página no calcula cuánto se adelanta la grieta a la cuña. La entrada y la salida van aquí a una velocidad cómoda de mirar.",
+        "chart_caption": "Qué parte del empuje actúa hacia el lado sobre cada mitad, según el ángulo. El punto es la cuña ajustada; por encima de 4 se queda en el borde superior. Sombreado: en el modelo, estas cuñas se quedan clavadas por sí solas.",
+        "status": {
+          "pushed": "{{push}} kN hacia abajo dan {{side}} kN hacia el lado en cada mitad. Sin rozamiento serían {{smooth}} kN.",
+          "pushed_smooth": "{{push}} kN hacia abajo dan {{side}} kN hacia el lado en cada mitad. Aquí el rozamiento quita muy poco o nada.",
+          "holds": "Suelta, y queda clavada: con {{angle}}° la cuña es más fina que {{stick}}°, y hasta ahí la sujeta el rozamiento. Sacarla requiere {{pull}} N.",
+          "out": "Suelta, y la madera la expulsa con {{pull}} N: el rozamiento solo sujeta cuñas de hasta {{stick}}°, y esta tiene {{angle}}°.",
+          "little": "menos de 1"
+        },
+        "tiles": {
+          "side": "Hacia el lado, cada mitad",
+          "smooth": "lo mismo sin rozamiento",
+          "face": "Fuerza sobre cada cara",
+          "gap": "Abertura arriba",
+          "opens": "Trabajo que abre la grieta",
+          "stick": "queda clavada hasta",
+          "pull": "Fuerza para sacarla",
+          "pull_none": "sale por sí sola"
+        }
+      },
+      "scene": {
+        "down": "Hacia abajo",
+        "sideways": "Al lado, cada mitad",
+        "let_go": "Suelta",
+        "pull": "Para sacarla",
+        "gap": "Abertura arriba: {{gap}} mm"
+      },
+      "chart": {
+        "axis_y": "Empuje lateral dividido por el de arriba",
+        "smooth": "sin rozamiento",
+        "rough": "con rozamiento",
+        "axis_x": "Ángulo de la cuña en grados"
+      },
+      "work": {
+        "thin": "Cuña fina, {{deg}}°",
+        "maul": "Mazo de rajar, {{deg}}°",
+        "shares": "{{opens}} % abre la grieta, {{rubs}} % se va en rozamiento",
+        "caption": "En qué se va el trabajo del empuje, con un coeficiente de rozamiento de 0,4. En color, la parte que separa las mitades."
+      },
+      "model": {
+        "answer": "Un hacha raja la madera porque su cabeza es una cuña. Desvía hacia los lados el empuje de arriba, justo donde la madera peor resiste: las fibras no se cortan, se separan.",
+        "faces": "La madera aprieta las dos caras de la cuña, en ángulo recto con ellas. En una cuña fina las caras están casi verticales, por eso esa fuerza apunta casi del todo hacia el lado y apenas hacia arriba. Un empuje pequeño desde arriba la equilibra.",
+        "sideways": "Esto es lo que actúa sobre cada mitad. Sin rozamiento, la cuña fina de 15° convierte 4 kN hacia abajo en 15,2 kN hacia el lado, 3,8 veces más. Con un coeficiente de rozamiento de 0,4 quedan solo 3,6 kN: menos de lo que llega de arriba.",
+        "cap": "El rozamiento pone además un límite. Con un coeficiente de 0,4, en el modelo cada mitad recibe como mucho 1,25 veces el empuje, por fina que sea la cuña. Con 5° son 1,11 veces; sin rozamiento serían 11,5 veces.",
+        "sticks": "Pasado el golpe, el rozamiento sujeta la cuña mientras sea más fina que el doble del ángulo de rozamiento. Con un coeficiente de 0,4 son 43,6°, y las dos herramientas de la página se quedan clavadas. Pero sacar la cuña fina requiere 1817 N, y el mazo de rajar solo 368 N, la quinta parte.",
+        "dry": "La madera seca, con coeficientes de 0,3 a 0,5, sujeta en el modelo cuñas de hasta 33 o de hasta 53°. Un mazo de rajar de 35° está en medio: con 0,3 la madera lo expulsa con 82 N, con 0,5 se queda clavado.",
+        "link_hammernail": "De dónde sale una fuerza tan grande al golpear lo muestra",
+        "link_screwthread": "Que el rozamiento sujete un plano inclinado lo aprovecha también"
+      },
+      "computed": {
+        "closed": "La página calcula con fórmulas cerradas, sin pasos de tiempo. Mira un solo instante, en el que todas las fuerzas sobre la cuña se equilibran.",
+        "balance": "En cada cara actúan la fuerza con que aprieta la madera y el rozamiento, que se opone al movimiento. Hacia arriba, las dos juntas deben sostener el empuje. Hacia el lado, el rozamiento quita algo a la primera. Reunido todo, sale la fórmula con el ángulo de rozamiento.",
+        "assumed": "Dos supuestos son nuestros: el rozamiento estático y el de deslizamiento tienen el mismo coeficiente, y al soltar la cuña la madera aprieta con la misma fuerza con que se la separó. Si la grieta se adelanta mucho a la cuña, aprieta mucho menos, y la cuña queda más floja.",
+        "left_out": "No se calcula si la madera se raja ni cuándo, hasta dónde llega la grieta, los nudos, un filo romo, las caras curvas ni el peso de la cuña. La página no dice, pues, cuánta fuerza hace falta para rajar una madera concreta."
+      },
+      "sweet": {
+        "trick": "La cuña fina empuja más hacia el lado. ¿Por qué es ancho entonces un mazo de rajar? A la misma profundidad abre la grieta 2,4 veces más: 25,2 en vez de 10,5 mm a 40 mm de profundidad. Hacia el lado empuja con 2,4 en vez de 3,6 kN, algo menos de un tercio menos. Y se pierde menos trabajo en rozamiento.",
+        "share": "Arriba está cuánto abre la cuña la madera; abajo, qué parte del trabajo lo hace. Con un coeficiente de rozamiento de 0,4 es el 23 % en la cuña fina y el 39 % en el mazo de rajar. Sin nada de rozamiento sería el 100 % con cualquier ángulo.",
+        "measured": "En ensayos con varas finas de avellano y cuñas de acero de 7 a 40° ocurrió algo parecido: las cuñas más finas necesitaron el mayor trabajo para la misma superficie rajada; las anchas, en cambio, una fuerza mayor durante un momento. Los investigadores señalan el rozamiento como lo que domina al rajar con cuñas."
+      },
+      "symbols": {
+        "Q": "empuje hacia el lado sobre cada mitad",
+        "P": "empuje hacia abajo",
+        "alpha": "ángulo de la cuña, de cara a cara",
+        "phi": "ángulo de rozamiento",
+        "mu": "coeficiente de rozamiento",
+        "Z": "fuerza para sacar la cuña",
+        "N": "fuerza que aprieta cada cara",
+        "w": "anchura de la abertura arriba",
+        "z": "profundidad de la cuña en la madera",
+        "eta": "parte del trabajo que abre la grieta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wedge": {
+          "length": {
+            "title": "Sin rozamiento: 11 518 N sobre cada cara",
+            "setting": "Ángulo 20°, coeficiente de rozamiento 0, empuje 4 kN.",
+            "reads": "La fuerza sobre cada cara.",
+            "why": "Comprueba la regla básica de la cuña: esa fuerza dividida por el empuje es la longitud de la cara dividida por la anchura del dorso."
+          },
+          "sticks": {
+            "title": "Hasta 61,9° una cuña queda clavada",
+            "setting": "Coeficiente de rozamiento 0,6.",
+            "reads": "El mayor ángulo con el que la cuña se sostiene por sí sola.",
+            "why": "Comprueba el límite: el rozamiento sujeta una cuña más fina que el doble del ángulo de rozamiento. arctan 0,6 es 30,96°. La frase siguiente de la lección y Wikipedia dan solo la mitad; pero con rozamiento en las dos caras de la cuña es el doble, como dice la propia desigualdad de la lección."
+          },
+          "balance": {
+            "title": "Con rozamiento: 3225 N hacia el lado",
+            "setting": "Ángulo 20°, coeficiente de rozamiento 0,4, empuje 4 kN.",
+            "reads": "El empuje hacia el lado sobre cada mitad.",
+            "why": "Comprueba la fórmula con el ángulo de rozamiento frente a las dos fuerzas de cada cara, sumadas una a una.",
+            "step": "Hacia arriba, las dos caras sostienen el empuje: N = 4000/(2 · (0,1736 + 0,4 · 0,9848)) = 3524 N. Hacia el lado quedan 3524 · (0,9848 − 0,4 · 0,1736) = 3225 N."
+          },
+          "pull": {
+            "title": "1817 N para soltar la cuña",
+            "setting": "Ángulo 15°, coeficiente de rozamiento 0,4, empuje 4 kN.",
+            "reads": "La fuerza para sacarla.",
+            "why": "Comprueba lo clavada que queda la cuña si la madera aprieta con la misma fuerza con que se la separó.",
+            "step": "La fuente calcula una cuña con una sola cara inclinada. La nuestra son dos mitades así, espalda con espalda. En cada cara R = 3564/cos 14,3° = 3678 N, y las dos juntas sujetan con 2 · 3678 · sen 14,3° = 1817 N."
+          },
+          "gap": {
+            "title": "La abertura mide 25,2 mm",
+            "setting": "Ángulo 35°, profundidad 40 mm.",
+            "reads": "La anchura de la abertura arriba.",
+            "why": "Comprueba cuánto abre la cuña la madera.",
+            "step": "En la fuente, una cara inclinada desplaza a su pareja tan α cuando la cuña avanza 1. Aquí las dos caras tienen la mitad del ángulo: 2 · 40 · tan 17,5° = 25,2 mm."
+          },
+          "work": {
+            "title": "El mazo de rajar aprovecha 0,385 del trabajo",
+            "setting": "Ángulo 35°, coeficiente de rozamiento 0,4, empuje 4 kN.",
+            "reads": "La parte del trabajo que abre la grieta.",
+            "why": "Comprueba esa parte desde el otro lado: todo lo que el rozamiento no se lleva.",
+            "step": "Cuando la cuña avanza 1, la madera se desliza por cada cara 1/cos 17,5° = 1,049. Allí el rozamiento es 0,4 · 2932 = 1173 N. Las dos caras se llevan 2 · 1173 · 1,049 / 4000 = 0,615 y quedan 0,385."
+          }
+        }
+      },
+      "symbols": {
+        "wedge_Q": "empuje hacia el lado sobre cada mitad",
+        "wedge_P": "empuje hacia abajo",
+        "wedge_alpha": "ángulo de la cuña, de cara a cara",
+        "wedge_phi": "ángulo de rozamiento",
+        "wedge_mu": "coeficiente de rozamiento",
+        "wedge_Z": "fuerza para sacar la cuña",
+        "wedge_N": "fuerza que aprieta cada cara",
+        "wedge_w": "anchura de la abertura arriba",
+        "wedge_z": "profundidad de la cuña en la madera",
+        "wedge_eta": "parte del trabajo que abre la grieta",
+        "wedge_R": "fuerza de la madera sobre cada cara, con rozamiento"
+      }
+    }
+  }
+}

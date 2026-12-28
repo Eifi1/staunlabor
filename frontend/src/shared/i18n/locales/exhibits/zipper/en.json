@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "zipper": {
+      "at": {
+        "zip": "Two cloth tapes each carry a row of teeth. Every tooth has a knob on one side and a hollow on the other. Closed, each knob sits in the hollow of the next tooth. Pulling across does not help, yet with one finger on the slider the zip opens.",
+        "page": "Here you see it from above, with a see-through slider. Let it run. Then bend the rows less and less until it sticks."
+      },
+      "view_scene": "Two rows of teeth from above: on the left they interlock, in the see-through slider they bend apart, on the right they are open",
+      "view_bars": "Three bars to one scale: the gap in the straight row, what a tooth with its knob needs, the gap on the bend",
+      "view_chart": "Chart: the gap between two teeth over the radius of the bend; the gentler the bend, the narrower the gap",
+      "scene": {
+        "hooks": "Knobs in their hollows: {{hooks}} of {{all}}"
+      },
+      "bars": {
+        "straight": "Gap in the straight row: {{mm}}",
+        "needed": "A tooth with its knob needs: {{mm}}",
+        "opening": "Gap on the bend: {{mm}}"
+      },
+      "chart": {
+        "up": "Gap between two teeth in mm",
+        "needed": "dashed: what a tooth needs",
+        "axis": "Radius of the bend in mm",
+        "caption": "The dot is the slider as the page starts. In the shaded area a tooth gets through; further right the slider sticks."
+      },
+      "play": {
+        "title": "Let the slider run",
+        "hint": "The slider runs to the end, and back the next time. Make the bend gentler or the knob higher and see when it sticks.",
+        "missing": "Missing tooth",
+        "missings": {
+          "none": "none",
+          "one": "one"
+        },
+        "kind": "Teeth of",
+        "kinds": {
+          "brass": "brass",
+          "coil": "coil"
+        },
+        "size": "Size",
+        "closed": "Closed length",
+        "closed_hint": "This much of the zip is closed, from the left end. When the slider sticks, it cannot be moved here either.",
+        "bend": "Radius of the bend",
+        "bend_hint": "How tightly the slider bends the tapes. A small radius is a tight bend. Mark at 8 mm: the page’s start, assumed.",
+        "knob": "Height of the knob",
+        "knob_hint": "How deep one tooth reaches into the next. The hollow is as deep. Mark at 0.5 mm: assumed.",
+        "reach": "Knob in front of the tape",
+        "reach_hint": "How far the knob stands out from the tape’s edge. The further out on the bend, the more the teeth spread.",
+        "angle": "Angle of the slider",
+        "angle_hint": "How steeply the slider’s walls lead away from the closed row. Mark at 25°: assumed.",
+        "side": "Pull across on each tape",
+        "side_hint": "How hard, say, a full bag pulls the tapes apart at the slider: the two arrows. Mark at 20 N: the weight of two kilograms.",
+        "caption": "The coloured teeth interlock; the next one at the slider has a colour of its own. Spacing, knobs and bend are to scale, the shape of the teeth is simplified. The dark wedge in the middle is the slider’s tongue.",
+        "bars_caption": "The dashed line marks what a tooth needs. If the lowest bar reaches it, the tooth gets through.",
+        "tiles": {
+          "widest": "Gentlest bend that will do: radius",
+          "tilt": "Angle between two neighbours",
+          "needed_tilt": "Angle needed",
+          "whole": "Straight, 20 cm would have to grow by",
+          "holds": "Must hold across at least",
+          "runs": "Slider may take at most",
+          "times": "Holding to sliding, times",
+          "close": "Closing against the pull across",
+          "drift": "Pull across drives the slider open with"
+        },
+        "status": {
+          "stuck": "The slider sticks. On this bend the gap is {{opening}} mm wide; a tooth with its knob needs {{needed}} mm.",
+          "open": "Open: no knob sits in a hollow. At the slider the gap is {{opening}} mm wide; a tooth needs {{needed}} mm.",
+          "closed": "Closed: all {{all}} knobs sit in their hollows. In the straight row none can get out, in this model.",
+          "way": "{{hooks}} of {{all}} knobs are held. At the slider the gap is {{opening}} mm wide and a tooth needs {{needed}} mm: one after another gets through."
+        }
+      },
+      "model": {
+        "teeth": "Between two neighbours of one row there is always a tooth of the other. In the straight row it has hardly any play. To get out it would need room for a knob on both sides, on one for its own, on the other for its neighbour’s:",
+        "locked": "Here the play is 0.14 mm; twice 0.5 mm would be needed. The tooth is locked, and so is every other.",
+        "bend": "The slider bends both tapes outwards. The teeth stand on the outer side of the bend and spread like fingers. At the tape their distance stays the same; at the knob in front it grows:",
+        "opening": "As the page starts, the gap grows from 1.34 to 2.29 mm. At the slider a tooth only ever has to pass one knob, for which it needs 1.70 mm. It gets through.",
+        "missing": "With a tooth missing, 29 knobs are held instead of 31. The two teeth facing the hole are held on one side only. In the model the slider still runs on, for it only ever needs one tooth. How much weaker the spot is, the model does not work out.",
+        "history": "Gideon Sundbäck was granted the patent on like teeth with hollow and knob in 1917. He put ten or eleven to an inch instead of four. When a zip no longer closes, a worn slider is often the reason."
+      },
+      "computed": {
+        "closed_form": "Everything is in closed formulas; no time runs along. Setting the gap equal to what a tooth needs gives the gentlest bend that will still do:",
+        "widest": "Here this is 21.2 mm. Two neighbours then stand at 6.9° to each other. This angle depends only on the knob, the play and how far the knob stands from the tape.",
+        "slider": "The slider is a wedge as well. If something pulls the tapes apart, they press on its slanting walls. With friction, closing takes the force F, and let go, the pull across drives it open with F′:",
+        "wedge": "With 20 N on each tape and 25° this gives 29.4 N for closing and 9.7 N driving it open. If the angle is smaller than the friction angle of 11.3°, the slider stays put and F′ no longer applies. That is why many sliders have a small lock that reaches between the teeth.",
+        "link_wedge": "Why a wedge sticks or slips out is shown by:",
+        "assumed": "The spacing of the teeth, ten to an inch, comes from a source. Assumed are their thickness of 1.2 mm, the knob, the bend, the angle and the friction coefficient 0.2. One knob is counted at a time, because at the slider a tooth passes first one neighbour and then the other. If both knobs had to be clear at once, the radius could be only 8.9 mm.",
+        "left_out": "Left out is that teeth and tape give way. Real teeth can flex a little and snap over one another. In a coil zip they are the turns of a plastic wire; single teeth are drawn there too. The forces for holding and sliding are not worked out but come from a table for equipment bought by US agencies."
+      },
+      "sweet": {
+        "answer": "It holds because in the straight row every tooth is held fast by its neighbours. To free them all at once, 20 cm of zip would have to grow by 68 mm in the model, which is 34 %.",
+        "trick": "The trick is the bend. At the slider a tooth only ever has to pass one knob, and for that 14 % is enough. The bend gives it at the knobs without stretching the tape. For this two neighbours need to turn by a mere 6.9° against each other.",
+        "forces": "How large the difference can be is shown by a table of 1998 for purchases by US agencies. A brass zip of size 5 must hold at least 578 N across, the weight of 59 kg. Its slider may take 11 N at most. That is 52 times less.",
+        "link_sewing": "It is sewn on with a seam that also closes loop by loop:"
+      },
+      "symbols": {
+        "s": "play of a tooth in the straight row",
+        "P": "distance from one tooth of a row to the next",
+        "t": "thickness of a tooth without its knob",
+        "h": "height of the knob",
+        "g": "gap between two neighbours on the bend, at the knobs",
+        "w": "distance of the knob from the tape’s edge",
+        "R": "radius of the bend",
+        "theta": "angle between two neighbours",
+        "F": "force for closing",
+        "Fopen": "force that drives the slider open",
+        "S": "pull across on each tape",
+        "alpha": "angle of the slider’s walls",
+        "mu": "friction coefficient, 0.2",
+        "phi": "friction angle"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zipper_P": "distance from one tooth of a row to the next",
+        "zipper_t": "thickness of a tooth without its knob",
+        "zipper_h": "height of the knob",
+        "zipper_w": "distance of the knob from the tape’s edge",
+        "zipper_R": "radius of the bend",
+        "zipper_theta": "angle between two neighbours",
+        "zipper_F": "force for closing",
+        "zipper_Fopen": "force that drives the slider open",
+        "zipper_S": "pull across on each tape",
+        "zipper_alpha": "angle of the slider’s walls",
+        "zipper_mu": "friction coefficient, 0.2",
+        "zipper_n": "teeth to an inch",
+        "zipper_N": "force at right angles to each wall",
+        "zipper_Fq": "force across that the zip must hold at least",
+        "zipper_Fz": "force the slider may take at most"
+      },
+      "cases": {
+        "zipper": {
+          "pitch": {
+            "title": "Spacing of the teeth: 2.54 mm",
+            "setting": "The page’s start.",
+            "reads": "The angle between two neighbours times the radius of the bend.",
+            "why": "Checks that the spacing of the teeth is kept at the tape: ten to an inch."
+          },
+          "holds": {
+            "title": "Brass, size 5: holds 578 N across",
+            "setting": "The page’s start.",
+            "reads": "What the zip must hold across at least.",
+            "why": "Checks that the table is read and turned into newtons correctly: 130 pounds."
+          },
+          "runs": {
+            "title": "Coil, size 5: slider 8.9 N at most",
+            "setting": "As at the start, with coil teeth.",
+            "reads": "What the slider may take at most.",
+            "why": "Checks the table’s other line with the other kind of teeth: 2 pounds."
+          },
+          "bend": {
+            "title": "The gentlest bend: 21.2 mm radius",
+            "setting": "The page’s start.",
+            "reads": "The largest radius at which a tooth still gets through.",
+            "why": "Checks the condition the whole page rests on. No source read gives it as a formula.",
+            "step": "At the knobs there must be room for two thicknesses and one knob: 2·1.2 + 0.5 = 2.9 mm. At the tape there are 2.54 mm. The difference of 0.36 mm over a distance of 3 mm gives the angle 0.12. The radius is 2.54 mm / 0.12 = 21.2 mm."
+          },
+          "close": {
+            "title": "Closing against 20 N: 29.4 N",
+            "setting": "The page’s start.",
+            "reads": "The force for closing against the pull across.",
+            "why": "Checks the slider as a wedge with friction on both walls.",
+            "step": "Across, 20 N must be met: N·(cos 25° − 0.2·sin 25°) = 20 N, so N = 24.3 N. Along the zip the two walls together give 2·24.3 N·(sin 25° + 0.2·cos 25°) = 29.4 N."
+          },
+          "drift": {
+            "title": "The pull across drives the slider open: 9.7 N",
+            "setting": "The page’s start.",
+            "reads": "The force with which the pull across drives the slider open.",
+            "why": "Checks that friction now holds back the opening. As early as 1913 Sundbäck described how pulling the ends apart makes the slider run down.",
+            "step": "Friction changes direction: N·(cos 25° + 0.2·sin 25°) = 20 N, so N = 20.2 N. Along the zip 2·20.2 N·(sin 25° − 0.2·cos 25°) = 9.7 N are left."
+          }
+        }
+      }
+    }
+  }
+}

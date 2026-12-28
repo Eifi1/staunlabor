@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stallcurrent": {
+      "at": {
+        "motor": "Un pequeño motor eléctrico hace girar un tambor. Funciona a 12 V, y el tambor tira de su eje con un par de 10 mN·m. Dos mordazas pueden sujetarlo sin que nadie corte la corriente.",
+        "page": "Sujete el eje y fíjese en tres cosas: la corriente escrita sobre el cable, la barra que muestra qué pasa con los 12 V y el bobinado del motor, que cambia de color. El reloj va tan rápido como en la realidad."
+      },
+      "view_motor": "Un motor conectado a una fuente, con un tambor y dos mordazas; debajo, cómo se reparte la tensión y cuánto se ha calentado el bobinado",
+      "view_chart": "Gráfico: la corriente baja en línea recta cuanto más rápido gira el motor; es máxima en reposo",
+      "view_warm": "Gráfico: temperatura del bobinado en los primeros diez segundos; sujeto a 12 V sube hasta 100 °C, girando apenas cambia",
+      "rpm": "rpm",
+      "scene": {
+        "winding": "bobinado {{n}} °C",
+        "back": "contratensión del motor: {{n}} V",
+        "rest": "el resto, mueve la corriente: {{n}} V"
+      },
+      "chart": {
+        "current": "corriente en amperios, según la velocidad",
+        "lasting": "soportable de forma continua: {{n}} A",
+        "axis_speed": "vueltas por minuto"
+      },
+      "warm": {
+        "held": "sujeto, a 12 V",
+        "half": "sujeto, a 6 V",
+        "turning": "girando, a 12 V, carga 10 mN·m",
+        "axis": "tiempo en segundos",
+        "caption": "Temperatura del bobinado en °C, desde el motor frío. La línea continua termina a 100 °C, donde se detiene el cálculo."
+      },
+      "play": {
+        "title": "Sujetar y soltar",
+        "hint": "Sujete el motor en marcha y cuente los segundos. La próxima vez suéltelo a tiempo, o sujételo con menos tensión.",
+        "shaft": "El eje",
+        "shafts": {
+          "free": "libre",
+          "held": "sujeto"
+        },
+        "volts": "Tensión de la fuente",
+        "load_mnm": "Carga en el eje",
+        "load_hint": "Con unos {{n}} mN·m el motor se pararía ahora por sí solo.",
+        "caption": "A la izquierda la fuente, en el centro el motor abierto con su bobinado, a la derecha el tambor, que aquí gira cien veces más despacio que en la realidad. Cuanta más corriente pasa, más rápido corren los trazos por los cables. La barra inferior muestra la temperatura del bobinado, hasta la máxima permitida, 100 °C.",
+        "chart_caption": "Cuanto más despacio gira el motor, más corriente pasa; a la izquierda del todo está parado. El punto es el motor ahora. Si se queda por encima de la línea discontinua, el bobinado acaba superando los 100 °C.",
+        "not_soon": "no en el primer minuto",
+        "too_hot": "más de 100 °C",
+        "tiles": {
+          "in": "Potencia consumida",
+          "heat": "De ella, calor en el bobinado",
+          "out": "De ella, para la carga",
+          "efficiency": "Rendimiento",
+          "limit": "De frío a 100 °C",
+          "settled": "Bobinado al cabo de mucho tiempo"
+        },
+        "status": {
+          "turning": "El motor gira. Su contratensión anula {{back}} de los {{volts}} V, y pasan {{current}} A. El bobinado está a {{temp}} °C.",
+          "over": "El motor gira y pasan {{current}} A. Es más de lo que el bobinado soporta de forma continua ({{lasting}} A). Está a {{temp}} °C y con el tiempo superaría los {{limit}} °C.",
+          "held": "El eje está parado y no hay contratensión. Los {{volts}} V enteros mueven la corriente: {{current}} A. Eso da {{heat}} W de calor, y el bobinado está a {{temp}} °C.",
+          "cool": "El eje está parado y los {{volts}} V enteros mueven la corriente: {{current}} A. Eso da {{heat}} W de calor. El bobinado está a {{temp}} °C; con tan poca tensión no llegaría a {{limit}} °C.",
+          "heavy": "La carga es excesiva: el motor está parado aunque nadie lo sujeta. Los {{volts}} V enteros mueven la corriente, {{current}} A, y eso da {{heat}} W de calor. El bobinado está a {{temp}} °C.",
+          "limit": "{{time}} s después del arranque en frío, el bobinado está a {{limit}} °C, lo máximo que permite la hoja de datos. La página se detiene aquí; desde el principio, el motor vuelve a estar frío."
+        }
+      },
+      "model": {
+        "intro": "En un motor, unos hilos se mueven por el campo de un imán. En ellos aparece una tensión, igual que en una dinamo. Se opone a la fuente y crece con la velocidad; por eso se llama contratensión o fuerza contraelectromotriz. Solo lo que queda de la tensión de la fuente mueve la corriente:",
+        "current": "La corriente es la tensión sobrante dividida por la resistencia. A 4494 vueltas por minuto, este motor da 11,0 V de contratensión. De 12 V queda 1,0 V, y pasan 0,45 A.",
+        "held": "Si el eje está parado, no hay contratensión. Entonces los 12 V enteros mueven la corriente por la pequeña resistencia de 2,18 Ω, y pasan 5,5 A, doce veces más que con la carga de 10 mN·m.",
+        "heat": "La corriente calienta el hilo por el que pasa. El calor crece con el cuadrado de la corriente: aquí, doce veces más corriente da unas 147 veces más calor.",
+        "square": "Mientras el motor gira, 0,45 W se convierten en calor en el bobinado y 4,7 W van a la carga. Parado no mueve nada, y los 66 W enteros se vuelven calor.",
+        "away": "Ese calor tiene que pasar del bobinado a la carcasa, y eso es lento: incluso a 100 °C el bobinado solo entrega 24 W, mientras le llegan 51 W. Al principio se calienta 17 °C cada segundo, y a los 6,7 s alcanza en el modelo los 100 °C. Girando, ni al cabo de mucho tiempo pasaría de 33 °C.",
+        "insulation": "Por eso se quema un motor atascado: los hilos del bobinado están aislados entre sí, y un aislante demasiado caliente envejece muy deprisa. Para este motor, la hoja de datos da 100 °C como temperatura máxima; ahí se detiene la página. Lo que ocurre más allá no se calcula.",
+        "link_dynamo": "La misma tensión, esta vez buscada:"
+      },
+      "computed": {
+        "motor": "El motor es de catálogo: un RE 25 de maxon para 12 V, de 130 g, según su hoja de datos de 2005. Cuánta corriente necesita lo decide su carga:",
+        "load": "El par crece con la corriente. A la carga se suma el rozamiento del propio motor, que por sí solo necesita 0,026 A. Gira justo a la velocidad con la que pasa esa corriente. Si ni toda la tensión basta para ella, se para.",
+        "copper": "El cobre caliente conduce peor. A 100 °C el bobinado tiene un 29 % más de resistencia que a 25 °C. Por eso la corriente del motor parado baja de 5,5 a 4,3 A, y para detenerlo ya no hacen falta 128 mN·m, sino 99 mN·m.",
+        "warms": "Dos depósitos de calor, el bobinado y la carcasa: el calor de la corriente pasa primero a la carcasa y luego al aire a 25 °C. Se calcula en pasos de 0,05 s como máximo.",
+        "sheet": "De la hoja de datos salen la resistencia, el par por amperio, la corriente sin carga y las cifras del calor. Con ellas el modelo calcula la corriente que el bobinado soporta de forma continua, 1,25 A, y el mejor rendimiento, 87 %. Ambos figuran también en la hoja de datos; los ejemplos los comparan.",
+        "assumed": "La hoja de datos no dice cuánto calor almacena la carcasa. Se supone que son 130 g de hierro. En los primeros segundos importa poco: cuando el bobinado sujeto a 12 V llega a 100 °C, la carcasa se ha calentado menos de 2 °C.",
+        "left_out": "No se calculan el breve arranque del motor, los imanes, que en caliente se debilitan algo, ni los puntos del bobinado más calientes que otros. Toda la resistencia se trata como cobre, aunque una parte está en las escobillas que llevan la corriente al bobinado.",
+        "mains": "Los motores de la red de corriente alterna suelen construirse de otro modo y aquí no se calculan. También ellos toman mucha corriente mientras están parados. Por eso la luz puede bajar un instante cuando arranca un motor grande.",
+        "link_homopolar": "De dónde viene la fuerza de un motor:"
+      },
+      "sweet": {
+        "trick": "Un motor regula él mismo su corriente. Si se le carga más, gira un poco más despacio. Su contratensión baja, y la corriente crece justo lo que la carga exige. Este freno solo actúa mientras gira. Si se sujeta, desaparece.",
+        "voltage": "Con la mitad de tensión pasa por el motor parado la mitad de corriente, y se produce la cuarta parte del calor: a los diez segundos está solo a 52 °C. A 3,5 V, en el modelo, este motor podría incluso quedarse parado sin llegar nunca a 100 °C.",
+        "start": "También al encenderlo, un motor está quieto un instante y toma toda la corriente. Como este pequeño motor acelera muy deprisa, apenas se calienta.",
+        "best": "Donde mejor aprovecha la corriente es con poca carga. Con 8 mN·m, en el modelo, el 87 % de la potencia se convierte en movimiento; es más o menos una dieciseisava parte de la carga que detiene el motor frío.",
+        "link_fuse": "Lo que protege los cables del exceso de corriente:"
+      },
+      "symbols": {
+        "I": "Corriente por el bobinado",
+        "U": "Tensión de la fuente",
+        "k": "Contratensión por velocidad angular, 0,0234",
+        "omega": "Velocidad angular, 2π por las vueltas por segundo",
+        "R": "Resistencia del bobinado",
+        "P": "Calor en cada segundo",
+        "M": "Par de la carga",
+        "Mf": "Par del rozamiento en el motor",
+        "kt": "Par por amperio, el mismo número que arriba, 0,0234",
+        "R25": "Resistencia a 25 °C, 2,18 Ω",
+        "alpha": "Aumento de la resistencia por grado, 0,00385",
+        "T": "Temperatura del bobinado",
+        "TG": "Temperatura de la carcasa",
+        "t": "Tiempo",
+        "C": "Calor que calienta el bobinado un grado, 3,87",
+        "CG": "Lo mismo para la carcasa, 58,4 (supuesto)",
+        "r": "Resistencia térmica del bobinado a la carcasa, 3,1",
+        "rG": "Resistencia térmica de la carcasa al aire, 14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stallcurrent": {
+          "stall": {
+            "title": "Corriente del motor parado: 5,5 A",
+            "setting": "12 V, el eje sujeto, el motor frío.",
+            "reads": "La corriente sobre el cable.",
+            "why": "Comprueba que sin contratensión solo la resistencia limita la corriente. La hoja de datos da 5500 mA."
+          },
+          "idle": {
+            "title": "Velocidad sin carga: 4860 por minuto",
+            "setting": "12 V, el eje libre, sin carga.",
+            "reads": "La velocidad junto al tambor.",
+            "why": "Comprueba que el motor acelera hasta que su contratensión casi anula la fuente. El valor de k está redondeado; por eso se admite medio por ciento de diferencia."
+          },
+          "best": {
+            "title": "Mejor rendimiento: 87 %",
+            "setting": "12 V, carga 8,25 mN·m, el motor frío.",
+            "reads": "El rendimiento.",
+            "why": "Comprueba cómo se reparte la potencia entre movimiento, rozamiento y calor. La hoja de datos redondea a un tanto por ciento entero."
+          },
+          "lasting": {
+            "title": "Corriente que el bobinado soporta de forma continua: 1,25 A",
+            "setting": "12 V, carga 28,6 mN·m: con ella pasa casi exactamente esa corriente.",
+            "reads": "La línea discontinua del gráfico.",
+            "why": "Comprueba con qué corriente el bobinado queda justo a 100 °C al cabo de mucho tiempo. La hoja de datos da 1250 mA."
+          },
+          "joule": {
+            "title": "Calor en el motor parado: 66 W",
+            "setting": "12 V, el eje sujeto, el motor frío.",
+            "reads": "El calor en el bobinado.",
+            "why": "Comprueba la ley de Joule con toda la tensión."
+          },
+          "time": {
+            "title": "De frío a 100 °C: 6,7 s",
+            "setting": "12 V, el eje sujeto hasta que la página se detiene.",
+            "reads": "El tiempo tras el cual el bobinado está a 100 °C.",
+            "why": "Comprueba el cálculo por pasos con un segundo método más sencillo. Este tiempo no se ha medido.",
+            "step": "En cada diezmilésima de segundo: calor que entra, 144 / R(T); calor que sale, la diferencia con la carcasa entre 3,1 K/W. Lo que queda, dividido por 3,87 J/K, calienta el bobinado. Tras 67 025 de esos pasos está a 100 °C."
+          }
+        }
+      },
+      "symbols": {
+        "stallcurrent_U": "Tensión de la fuente",
+        "stallcurrent_k": "Contratensión por velocidad angular, 0,0234",
+        "stallcurrent_I": "Corriente por el bobinado",
+        "stallcurrent_P": "Calor en cada segundo",
+        "stallcurrent_T": "Temperatura del bobinado",
+        "stallcurrent_TG": "Temperatura de la carcasa",
+        "stallcurrent_t": "Tiempo",
+        "stallcurrent_C": "Calor que calienta el bobinado un grado, 3,87",
+        "stallcurrent_CG": "Lo mismo para la carcasa, 58,4 (supuesto)",
+        "stallcurrent_r": "Resistencia térmica del bobinado a la carcasa, 3,1",
+        "stallcurrent_rG": "Resistencia térmica de la carcasa al aire, 14",
+        "stallcurrent_R": "Resistencia a 25 °C, 2,18 Ω",
+        "stallcurrent_RT": "Resistencia del bobinado a la temperatura T",
+        "stallcurrent_I0": "Corriente sin carga, 0,026 A",
+        "stallcurrent_IA": "Corriente del motor parado",
+        "stallcurrent_n0": "Velocidad sin carga",
+        "stallcurrent_eta": "Mejor rendimiento",
+        "stallcurrent_Tm": "Temperatura máxima del bobinado, 100 °C",
+        "stallcurrent_TU": "Temperatura del aire, 25 °C",
+        "stallcurrent_Rm": "Resistencia del bobinado a 100 °C, 2,81 Ω"
+      }
+    }
+  }
+}

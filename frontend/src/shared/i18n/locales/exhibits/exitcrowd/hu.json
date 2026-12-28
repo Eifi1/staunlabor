@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "exitcrowd": {
+      "view_room": "A terem felülről: 120 ember körként, jobbra az ajtó",
+      "view_out": "Hányan vannak kint, az idő függvényében",
+      "view_paces": "Mennyi idő kell 120 embernek aszerint, milyen gyorsan akar menni mindenki",
+      "view_pillars": "Mennyi idő kell 120 embernek, ha oszlop áll az ajtó előtt, a távolsága szerint",
+      "at": {
+        "crowd": "Egy termet lát felülről. Minden kör egy ember, akkora, amilyen széles a válla. Mindenki a jobb oldali ajtón akar kijutni, és minél erősebb a szín, annál jobban nyomják az illetőt.",
+        "try": "Előbb hagyja, hogy mindenki kényelmesen sétáljon, aztán siessen, végül fusson. Mikor ürül ki leghamarabb a terem? Utána állítson egy oszlopot az ajtó elé."
+      },
+      "room": {
+        "caption": "Aki átjutott az ajtón, szürke lesz. Az ajtó mellett a szélessége áll."
+      },
+      "out": {
+        "axis_time": "másodperc",
+        "axis_out": "kijutott emberek",
+        "caption": "Minden lépcső valaki, aki kijut. Ahol a vonal vízszintes, ott minden elakadt. Vékonyan mögötte: az utolsó futás, amely véget ért."
+      },
+      "paces": {
+        "axis_pace": "kívánt tempó, m/s",
+        "axis_time": "másodperc, míg mindenki kint van"
+      },
+      "pillars": {
+        "axis_gap": "az oszlop távolsága az ajtótól, m",
+        "middle": "oszlop középen",
+        "aside": "oszlop oldalt"
+      },
+      "play": {
+        "title": "Mindenki kifelé",
+        "hint": "Változtassa a tempót, és hasonlítsa össze az előző futással. Keveréskor más emberek állnak fel.",
+        "again": "Keverés",
+        "pace": "Ilyen gyorsan akar menni mindenki",
+        "pace_hint": "1 m/s kényelmes séta, 5 m/s futás.",
+        "pillar": "Oszlop az ajtó előtt",
+        "pillars": {
+          "none": "Nincs",
+          "middle": "Középen",
+          "aside": "40 cm-rel oldalt"
+        },
+        "gap": "Szabad hely az oszlop és az ajtó között",
+        "gap_hint": "Az oszlop 60 cm vastag.",
+        "status": {
+          "ready": "{{people}} ember áll készen. Mindenki {{pace}} m/s-mal akar az ajtóhoz menni.",
+          "going": "Kint: {{out}}, {{time}} s után.",
+          "stuck": "{{idle}} s óta senki sem jut át.",
+          "out": "Mind a {{people}} ember kint van, {{time}} s után.",
+          "shut": "Kint: {{out}}. Aztán egy percig senki sem jutott át: az ajtó eldugult, a futás itt véget ér."
+        },
+        "out_tile": "Kint",
+        "longest_tile": "Leghosszabb szünet az ajtónál",
+        "drive_tile": "Ekkora erővel nyomul, aki nem jut tovább",
+        "row_tile": "Hányan nyomuljanak egymás mögött, míg ketten összeérnek"
+      },
+      "sweet": {
+        "answer": "Mert az emberek beékelődnek az ajtó elé. Aki nyugodtan megy, távolságot tart, és átjut. Aki tolakszik, a többiekhez préselődik, és ahol a testek egymáshoz súrlódnak, ott már senki sem csúszik el könnyen a másik mellett. Ilyenkor az ajtó előtt egy pillanatra megáll egy emberekből álló ív, míg valaki át nem csúszik.",
+        "paces": "Ebben a modellben 120 embernek átlagosan {{slow}} s kell, ha mindenki 1 m/s-mal akar menni, és csak {{best}} s, ha 2 m/s-mal. Ha mindenki 5 m/s-mal akar kijutni, megint {{fast}} s kell.",
+        "paces_caption": "Minden tempónál tíz csoport: a pont az átlaguk, a vonal azt mutatja, mennyire szórnak.",
+        "drill": "Emberekkel is kipróbálták. Pamplonai kutatók 85 egyetemistát küldtek át egy 75 cm széles ajtón. Mindnyájukra átszámítva {{calm}} ± {{calm_half}} s kellett, amikor nem lökdösődhettek, és {{pushing}} ± {{pushing_half}} s, amikor mértékkel igen. A két tartomány átfedi egymást, de ugyanennek a csoportnak a további kísérletei is ezt mutatták. Akik ott lökdösődhettek, azok viszont gyorsabban is közeledtek az ajtóhoz: a kísérletek nem választják szét a sietséget és a lökdösődést.",
+        "pillar": "És egy oszlop az ajtó előtt? Ebben a modellben minden tenyérnyi hely számít. 4 m/s-nál a 120 embernek oszlop nélkül átlagosan {{free}} s kell. Ha az oszlop 80 cm-re áll az ajtó közepe előtt, {{near}} s. 1 m távolságnál tíz csoportból csak {{through}} jut ki teljesen, és ezeknek {{far}} s kell. A modell három szerzője azt írja, hogy az oldalra eltolt oszlopok segítenek. Itt a középtől 40 cm-rel oldalra álló oszlop nem hozott egyértelmű nyereséget, és az ajtótól 80 cm-re tíz csoportból egy bent rekedt.",
+        "pillars_caption": "Mindig tíz csoport, 4 m/s-nál. Szaggatva: az átlag oszlop nélkül. Ahol az ajtó eldugult, csak a kijutott csoportok számítanak.",
+        "soldiers": "Emberekkel ebből kevés maradt. Több pamplonai kísérletsorozatban, az egyikben 180 katonával, az oszlop nem változtatott észrevehetően az időn. Mások kis előnyt találtak. Amit itt lát, az modell, nem tanács vészhelyzetre."
+      },
+      "model": {
+        "intro": "A modell Dirk Helbing, Farkas Illés és Vicsek Tamás munkája 2000-ből. Benne minden ember egy korong, amely az ajtóhoz akar jutni, és távolságot tart a többiektől.",
+        "motion": "Mindenki körülbelül fél másodperc alatt igazítja a sebességét ahhoz a tempóhoz, amellyel menni szeretne. Ehhez jönnek a többiek, a falak és az oszlop erői.",
+        "two": "Két ember között egy erő távol tartja őket egymástól, egy másik pedig súrlódást okoz. Ez nem mind mechanika: távolról ez a helyigény.",
+        "pair": "Fent: a távolságtartás, amely közeledéskor gyorsan nő, és a testek nyomása. Lent: a súrlódás. A nyomás és a súrlódás csak akkor hat, ha ketten összeérnek, vagyis ha d kisebb, mint r.",
+        "touch": "Aki áll és tovább akar menni, annál erősebben nyomul, minél gyorsabban menne: 240 N 1,5 m/s-nál, 640 N 4 m/s-nál. Ha többen állnak egymás mögött, ez összeadódik.",
+        "row": "Ennyien kell hogy nyomuljanak egymás mögött, míg a legelsőhöz, aki áll, hozzáérnek. 1 m/s-nál 13-an, 4 m/s-nál már csak 4-en. Ezért súrlódnak össze sokkal hamarabb azok, akik sietnek.",
+        "wedge": "Az ajtó előtt mindenki egy pont felé nyomul. Ott úgy támaszkodnak egymásnak, mint egy boltív kövei, és a súrlódás fogva tartja őket. A három kutató csak elég erős súrlódásnál találta meg a jelenséget.",
+        "silo_link": "A szemek is egymásnak és a falnak támaszkodnak:",
+        "queue_link": "Várakozás tolongás nélkül, amikor sorban kerülnek sorra:",
+        "jam_link": "Az úton is elakad az ember, pedig semmi sincs az útjában:"
+      },
+      "computed": {
+        "steps": "Az oldal két ezredmásodperces lépésekben számol. Minden lépésben meghatározza a 120 emberre ható összes erőt, aztán a sebességüket, végül a helyüket.",
+        "euler": "Előbb az új sebesség a gyorsulásból, aztán az új hely az új sebességből.",
+        "own": "A testsúly, az erők és a vállszélesség a három kutatótól származik. Náluk 200 ember volt egy 15 m hosszú és széles teremben, és ott a görbe már körülbelül 1,5 m/s-nál megfordul. A cikkükben nincs benne, hogyan állnak fel az emberek az elején, és hogyan céloznak az ajtóra vagy kerülik meg az oszlopot: ezt az oldal maga választotta, ahogy a 10 m széles termet is.",
+        "chaos": "Az ilyen tolongás kaotikus: ha valaki egy milliméterrel arrébb indul, megváltozik, ki mikor jut ki. Egyetlen csoport ezért keveset mond. „A trükk” rész görbéi mindig tízet foglalnak össze. Hogy az oszlop mögötti ajtó teljesen eldugul-e, még attól is függ, milyen finoman számolunk.",
+        "left_out": "Sok minden kimarad: itt senki sem esik el, senki sem sérül meg, senki sem beszél vagy enged előre mást, és mindenki egyforma nehéz és egyformán siet. A szín csak azt mutatja, hogy az embereket jobban vagy kevésbé nyomják. Valódi erőkre a modellt nem ellenőrizték."
+      },
+      "symbols": {
+        "m": "egy ember tömege, 80 kg",
+        "v": "sebesség",
+        "dv": "gyorsulás",
+        "v0": "az a tempó, amellyel mindenki menne",
+        "e": "az ajtó iránya",
+        "tau": "ennyi idő alatt veszi fel a tempót, 0,5 s",
+        "f": "a többiek, a falak és az oszlop erői",
+        "fn": "a két embert távol tartó erő",
+        "ft": "súrlódás, erre merőlegesen",
+        "r": "a két sugár összege",
+        "d": "a középpontjaik távolsága",
+        "A": "az összeérés pillanatában ható erő, 2000 N",
+        "B": "ekkora távolságon csökken bő harmadára, 0,08 m",
+        "k": "mennyire állnak ellen a testek a nyomásnak",
+        "kappa": "milyen erősen súrlódnak a testek",
+        "slip": "ilyen gyorsan csúsznak el egymás mellett",
+        "n": "egymás mögött nyomulók, felfelé kerekítve",
+        "x": "hely",
+        "dt": "egy lépés, 0,002 s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "exitcrowd": {
+          "drive": {
+            "title": "240 N 1,5 m/s-nál",
+            "setting": "Mindenki 1,5 m/s-mal akar menni.",
+            "reads": "A tömeg szorozva a kívánt tempóval, osztva az igazodás idejével.",
+            "why": "Azt ellenőrzi, mekkora erővel nyomul, aki nem jut tovább.",
+            "step": "A forrás megadja a mozgásegyenletet és az értékeket. Aki áll, annak nulla a sebessége, és 80 · 1,5 / 0,5 marad."
+          },
+          "space": {
+            "title": "2 m/s-nál 15 cm hely marad",
+            "setting": "Mindenki 2 m/s-mal akar menni.",
+            "reads": "Az a távolság, ahol a nyomulás és a távolságtartás egyforma erős.",
+            "why": "Azt ellenőrzi, hogy egyvalaki még nem ér az előtte állóhoz.",
+            "step": "Egy ember 80 · 2 / 0,5 = 320 N erővel nyomul. A távolságtartás 2000 N-nál kezdődik, és 8 cm-enként bő harmadára csökken: 0,08 · ln(2000/320) = 0,147 m."
+          },
+          "row": {
+            "title": "4 m/s-nál négyen elegek, hogy ketten összeérjenek",
+            "setting": "Mindenki 4 m/s-mal akar menni.",
+            "reads": "Az összeéréskor ható erő osztva egy ember erejével.",
+            "why": "Azt ellenőrzi, miért súrlódnak össze hamarabb a sietők.",
+            "step": "Mindenki 80 · 4 / 0,5 = 640 N erővel nyomul, és az egymás mögötti erők összeadódnak. 2000 / 640 = 3,125: hárman nem elegek, négyen igen."
+          },
+          "push": {
+            "title": "Egy centiméterre egymásba nyomva: 3466 N",
+            "setting": "Nincs mit beállítani: ez a két összeérő ember közti erő.",
+            "reads": "A távolságtartás és a testek nyomása együtt.",
+            "why": "Azt az erőt ellenőrzi a forrás képletével, amellyel az oldal minden lépésben számol."
+          },
+          "pushing": {
+            "title": "Kísérlet lökdösődéssel: 32 s 85 főre",
+            "setting": "Nincs mit beállítani: ez „A trükk” rész egyetemistákkal végzett kísérlete.",
+            "reads": "Az emberek száma szorozva a fejenkénti idővel.",
+            "why": "Azt az időt ellenőrzi, amelyet az oldal a kísérletből közöl.",
+            "step": "A forrás fejenként 0,38 s-ot és 85 egyetemistát ad meg. Összeszorozva 32,3 s."
+          },
+          "more": {
+            "title": "A lökdösődés a kísérletben mintegy 19%-kal több időbe került",
+            "setting": "Nincs mit beállítani: ezek a két kísérlet átlagai.",
+            "reads": "A fejenkénti idő lökdösődéssel, osztva a nélküle mérttel, mínusz egy.",
+            "why": "Azt ellenőrzi, hogy a lökdösődés emberekkel is tovább tartott. Mindkét időnek van hibahatára, ezért a különbség csak nagyjából ismert.",
+            "step": "A forrás fejenként 0,38 és 0,32 s-ot ad meg: 0,38 / 0,32 = 1,1875."
+          }
+        }
+      },
+      "symbols": {
+        "exitcrowd_F": "egy ember nyomulásának ereje",
+        "exitcrowd_m": "egy ember tömege, 80 kg",
+        "exitcrowd_v0": "az a tempó, amellyel mindenki menne",
+        "exitcrowd_tau": "ennyi idő alatt veszi fel a tempót, 0,5 s",
+        "exitcrowd_A": "az összeérés pillanatában ható erő, 2000 N",
+        "exitcrowd_B": "ekkora távolságon csökken bő harmadára, 0,08 m",
+        "exitcrowd_fn": "a két embert távol tartó erő",
+        "exitcrowd_n": "egymás mögött nyomulók, felfelé kerekítve",
+        "exitcrowd_k": "mennyire állnak ellen a testek a nyomásnak",
+        "exitcrowd_s": "a két ember közt maradó hely",
+        "exitcrowd_u": "ennyire nyomódnak egymásba, 0,01 m",
+        "exitcrowd_T": "idő, míg mindenki kint van",
+        "exitcrowd_N": "az emberek száma",
+        "exitcrowd_tp": "fejenkénti idő lökdösődéssel",
+        "exitcrowd_tc": "fejenkénti idő lökdösődés nélkül"
+      }
+    }
+  }
+}

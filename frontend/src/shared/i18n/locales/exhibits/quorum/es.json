@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "quorum": {
+      "at": {
+        "see": "Ante usted hay un diminuto cubo de agua, de 0,1 mm de ancho, con bacterias luminosas dentro. Los bastoncitos son las bacterias; los puntos naranjas, una sustancia señal que suelta cada una de ellas. Al principio el agua se cambia una vez por hora, y una sola queda a oscuras. Cuando hay suficientes, en pocas horas se encienden todas.",
+        "set": "Deje correr el tiempo: un segundo equivale a una hora, y las bacterias se multiplican. Eche después a nueve de cada diez, o ajuste cada cuánto cambia el agua."
+      },
+      "view_cube": "Un cubo de agua con bacterias y puntos para su señal, y al lado una columna para la luz",
+      "view_chart": "Gráfico: la luz final según el número de bacterias, una S tumbada, y un punto para el cubo ahora",
+      "view_trick": "Tres cubos: una bacteria sola queda a oscuras, trece brillan, y una sola en agua casi quieta también brilla",
+      "scene": {
+        "light": "Luz"
+      },
+      "chart": {
+        "light": "Luz, %",
+        "cells": "Bacterias en el cubo"
+      },
+      "play": {
+        "title": "Haga que se enciendan",
+        "hint": "Ponga en marcha el tiempo y fíjese en cuándo se encienden las luces. Un segundo es una hora.",
+        "caption": "Las bacterias están dibujadas algo grandes y repartidas por igual, y su número, redondeado a enteros. A partir de 40 nmol/l ya no se añaden puntos.",
+        "chart_caption": "Así de claro acaba si el número no cambia. En el tramo discontinuo nada se mantiene: por debajo se apaga, por encima se enciende. El punto es el cubo ahora.",
+        "out": "Fuera 9 de 10",
+        "number": "Número de bacterias",
+        "grow": "crece",
+        "stay": "no cambia",
+        "settle": "Esperar",
+        "cells": "Bacterias en el cubo",
+        "cells_hint": "Es una media, por eso también puede haber fracciones. Una en el cubo significa un millón en cada mililitro. El control detiene el tiempo.",
+        "loss": "Cuántas veces cambia el agua",
+        "loss_hint": "El agua se lleva la señal, pero en este modelo no las bacterias.",
+        "feedback": "Amplificación",
+        "feedback_hint": "Una bacteria encendida suelta además tantas veces la cantidad básica. Con 0, todas sueltan siempre lo mismo.",
+        "status": {
+          "dark": "Bacterias en el cubo: {{cells}}. Señal: {{signal}} nmol/l. Está oscuro, al {{light}} % de la luz plena.",
+          "dim": "Bacterias en el cubo: {{cells}}. Señal: {{signal}} nmol/l. Hay un brillo débil, al {{light}} % de la luz plena.",
+          "bright": "Bacterias en el cubo: {{cells}}. Señal: {{signal}} nmol/l. Brillan, al {{light}} % de la luz plena.",
+          "closed": "El agua no cambia nunca: la señal se sigue acumulando.",
+          "will_light": "Si el número no cambia, las luces aún se encenderán.",
+          "will_dark": "Si el número no cambia, las luces volverán a apagarse.",
+          "either": "Con este número caben las dos cosas: las oscuras siguen oscuras y las encendidas siguen encendidas."
+        },
+        "tiles": {
+          "on": "Se encienden a partir de",
+          "off": "Se apagan por debajo de",
+          "making": "Señal por bacteria, en veces la cantidad básica",
+          "rest": "Luz final con este número",
+          "room": "Cubo para cada una al encenderse",
+          "alone": "Una sola brilla si el agua cambia menos de"
+        }
+      },
+      "model": {
+        "intro": "Cada bacteria suelta una sustancia que también notan las demás. Los biólogos lo llaman quorum sensing, o percepción de quórum, por el número mínimo para que una votación sea válida. En este modelo el cubo está bien mezclado: todas notan lo mismo.",
+        "balance": "Así de rápido cambia la señal: lo que sueltan todas juntas menos lo que se lleva el agua. Una bacteria oscura añade 0,178 nmol/l por hora; una encendida del todo, diez veces más.",
+        "switch": "Esta parte de la luz plena está encendida: el 9 % con 4 nmol/l, la mitad con 10 nmol/l, el 91 % con 25 nmol/l.",
+        "loop": "La luz y lo que fabrica la señal están en el mismo tramo de genes. Por eso la que brilla suelta también más señal, y con ella brillan más todas. Así, una subida lenta se vuelve casi un salto: en esta página, a las 9 horas solo está encendido el 4 % de la luz, y dos horas después el 92 %.",
+        "memory": "El camino de vuelta es otro. Si el agua cambia una vez por hora, las luces se encienden a partir de 12,3 bacterias, pero no se apagan hasta bajar de 10,2. Entre medias cuenta lo que hubo antes. Una memoria así se ha medido en bacterias intestinales con genes de las luminosas: hasta 50 nmol/l se comportaban de forma distinta según estuvieran ya encendidas o no. Pero allí surge por otra vía, que este modelo deja fuera.",
+        "source": "Los números son de Burkhard Hense y sus colegas, para la bacteria marina Vibrio fischeri. No son exactos: el umbral está en torno a 10 nmol/l, y el factor diez lo tomaron de otra especie. Lo del cubo es cosa de esta página."
+      },
+      "computed": {
+        "steps": "El tiempo avanza en pasos de 0,01 h como máximo, con el método de Runge y Kutta. Las bacterias se duplican cada 2,2 h, como en el cultivo del que salen los números. Al llegar a 1000 en el cubo, el modelo las detiene.",
+        "folds": "A cada cantidad de señal le corresponde un número de bacterias que la mantiene justo. Con más señal, ese número primero sube, luego baja y después vuelve a subir. Donde cambia de sentido, la luz salta. Son las dos soluciones de esta ecuación.",
+        "jump": "Solo hay salto si la amplificación pasa de 4,4. Por debajo, la luz crece de forma continua con el número.",
+        "left_out": "Falta mucho. Las bacterias reales son distintas entre sí: con la misma señal, unas brillan mucho y otras apenas. Tienen además una segunda señal, y de la señal a la luz pasa un tiempo. Y fuera de un cubo bien removido, la sustancia primero tiene que extenderse."
+      },
+      "sweet": {
+        "answer": "No lo saben, y ninguna cuenta. Cada una solo nota cuánta señal hay a su alrededor. Muchas bacterias sueltan mucha. Pero también alrededor de una sola puede juntarse bastante, si el agua apenas se lleva nada.",
+        "rule": "Con una amplificación de 9, el número a partir del cual brillan todas crece en la misma medida que el cambio de agua. Con un cambio por hora son 12,3 bacterias; cada una tiene entonces para sí un cubo de 43 µm. Si el agua cambia menos de una vez cada 12 horas, más o menos, basta con una.",
+        "single": "Unos investigadores lo probaron con otra especie, Pseudomonas aeruginosa. Encerraron las células en gotitas de unos 100 µm³, como un cubo de 4,6 µm. A las 10 h se había encendido el 20 % de los grupos que empezaron con una sola célula. Ya en 2002 la bióloga Rosemary Redfield propuso que las bacterias no comprueban así cuántas son, sino si lo que sueltan desaparece enseguida.",
+        "squid": "En mar abierto las bacterias luminosas están tan dispersas que quedan a oscuras. En el órgano luminoso de un pequeño calamar, Euprymna scolopes, puede haber entre 1000 y 10 000 por cada cubo como este. Cada mañana expulsa cerca del 90 %, y para la noche han vuelto a crecer. Su luz lo camufla: visto desde abajo, hace menos sombra.",
+        "links": "Otros que se encienden juntos, y otra luz con umbral:"
+      },
+      "trick": {
+        "alone": "1 bacteria",
+        "company": "13 bacterias",
+        "still": "1 bacteria",
+        "water": "Cambio {{rate}}/h",
+        "light": "Luz {{light}} %",
+        "caption": "Así de claro acaba en el modelo si el número no cambia. A la derecha el agua solo cambia cada 20 horas."
+      },
+      "symbols": {
+        "x": "la concentración de la señal en el cubo",
+        "t": "el tiempo",
+        "a": "lo que suelta en el cubo una bacteria oscura; 0,178",
+        "N": "el número de bacterias en el cubo",
+        "b": "la amplificación; 9 al empezar la página",
+        "h": "la parte de la luz plena, de 0 a 1",
+        "g": "cuántas veces cambia el agua",
+        "K": "el umbral: con esta señal está encendida la mitad de la luz; 10",
+        "n": "lo brusco que es el interruptor; 2,5",
+        "u": "abreviatura de la señal, medida por el umbral",
+        "Non": "las bacterias en el cubo que hacen falta para que se enciendan todas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "quorum": {
+          "culture": {
+            "title": "En el umbral a las 12 horas: 10 nmol/l",
+            "setting": "0,39 bacterias en el cubo, que se multiplican. Sin cambio de agua, amplificación 0, 12 h.",
+            "reads": "La señal a las 12 h.",
+            "why": "Comprueba el crecimiento y lo que sueltan con el cultivo del que sale la cantidad básica: a las 12 h había 18 bacterias por nanolitro. La fuente deja fuera las del principio; la página las cuenta y obtiene 9,79 nmol/l."
+          },
+          "tenfold": {
+            "title": "Encendidas: diez veces más",
+            "setting": "1000 bacterias en el cubo, su número no cambia. El agua cambia una vez por hora, amplificación 9.",
+            "reads": "La señal final, dividida por la final sin amplificación.",
+            "why": "Comprueba que las bacterias encendidas del todo sueltan diez veces más señal que las oscuras. Así lo fijaron los autores del modelo."
+          },
+          "on": {
+            "title": "A partir de 12,32 bacterias se encienden",
+            "setting": "El agua cambia una vez por hora, amplificación 9. Se ajustan 13 bacterias desde la oscuridad, tras 24 h.",
+            "reads": "El número a partir del cual no se puede seguir a oscuras.",
+            "why": "Comprueba el punto de retorno por otro camino: se busca el mayor número que se mantiene a oscuras, sin la ecuación de la página.",
+            "step": "Con 3,90 nmol/l está encendido el 8,66 % de la luz, y cada bacteria suelta 1,779 veces la cantidad básica. 3,90 dividido por 0,1778 por 1,779 da 12,32. Con algo más o algo menos de señal el número es menor."
+          },
+          "off": {
+            "title": "No se apagan hasta bajar de 10,22",
+            "setting": "El agua cambia una vez por hora, amplificación 9. Se ajustan 11 bacterias que ya brillaban, tras 24 h.",
+            "reads": "El número por debajo del cual no se puede seguir brillando.",
+            "why": "Comprueba la memoria: con 11 bacterias solo siguen brillando las que ya brillaban.",
+            "step": "Con 10,22 nmol/l está encendido el 51,3 % de la luz, y cada bacteria suelta 5,621 veces la cantidad básica. 10,22 dividido por 0,1778 por 5,621 da 10,22. Con algo más o algo menos de señal el número es mayor."
+          },
+          "room": {
+            "title": "Sitio para cada una: un cubo de 43,3 µm",
+            "setting": "El inicio de la página: el agua cambia una vez por hora, amplificación 9.",
+            "reads": "La arista del cubo que tiene cada bacteria para sí cuando se encienden las luces.",
+            "why": "Comprueba el paso del número a la distancia. Una bacteria mide solo unos micrómetros: no hace falta que estén apretadas.",
+            "step": "La raíz cúbica de 12,32 es 2,310. 100 µm divididos por 2,310 dan 43,3 µm."
+          },
+          "fill": {
+            "title": "Una hora sin amplificación: 1,124 nmol/l",
+            "setting": "10 bacterias, su número no cambia. El agua cambia una vez por hora, amplificación 0, 1 h.",
+            "reads": "La señal tras 1 h.",
+            "why": "Comprueba los pasos de tiempo con un caso que se resuelve a mano: un recipiente que se llena por igual mientras pierde agua.",
+            "step": "Al final serían 10 por 0,1778, es decir, 1,778 nmol/l. Tras el tiempo de un cambio está el 63,2 %: 1,124 nmol/l."
+          }
+        }
+      },
+      "symbols": {
+        "quorum_x": "la concentración de la señal en el cubo",
+        "quorum_a": "lo que suelta en el cubo una bacteria oscura; 0,178",
+        "quorum_N": "el número de bacterias en el cubo",
+        "quorum_g": "cuántas veces cambia el agua",
+        "quorum_b": "la amplificación; 9 al empezar la página",
+        "quorum_h": "la parte de la luz plena, de 0 a 1",
+        "quorum_t": "el tiempo",
+        "quorum_Non": "las bacterias en el cubo que hacen falta para que se enciendan todas",
+        "quorum_r": "lo rápido que se multiplican las bacterias; 0,32",
+        "quorum_Noff": "por debajo de estas bacterias en el cubo se apagan las luces",
+        "quorum_Nx": "las bacterias que mantienen justo la señal x",
+        "quorum_d": "la arista del cubo que tiene cada una para sí"
+      }
+    }
+  }
+}

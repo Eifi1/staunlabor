@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "hollowwire": {
+      "at": {
+        "bar": "Durch eine dicke Kupferstange fliesst Wechselstrom. Er kehrt ständig um, im Stromnetz fünfzigmal in der Sekunde hin und her. Daneben liegt die gleiche Stange, aber ihre Mitte ist herausgebohrt.",
+        "page": "Sie bestimmen, wie weit das Loch ist und wie schnell der Strom wechselt. Darunter lesen Sie, wie viel Metall noch da ist und wie gross der Widerstand der hohlen Stange ist, verglichen mit der vollen."
+      },
+      "view_bars": "Zwei Querschnitte: links die volle Stange, rechts die hohle, mit dem Strom in jedem Augenblick eingefärbt",
+      "view_chart": "Diagramm: Widerstand der hohlen Stange, verglichen mit der vollen, über der Weite des Lochs, einmal bei Ihrer Frequenz und einmal mit Gleichstrom",
+      "scene": {
+        "solid": "Volle Stange",
+        "hollow": "Hohle Stange",
+        "resistance": "Widerstand {{value}}",
+        "metal": "Metall {{value}}"
+      },
+      "chart": {
+        "now": "Bei Ihrer Frequenz",
+        "steady": "Mit Gleichstrom",
+        "axis": "Loch, in % des Durchmessers"
+      },
+      "play": {
+        "title": "Voll oder hohl",
+        "hint": "Bohren Sie die Stange auf und sehen Sie auf ihren Widerstand. Wechseln Sie dann die Frequenz.",
+        "presets": {
+          "mains": "Stromnetz, 50 Hz",
+          "hob": "Induktionsherd, 25 kHz",
+          "radio": "Radio, 1 MHz"
+        },
+        "hole_pct": "Loch, Anteil am Durchmesser",
+        "frequency_hz": "Frequenz",
+        "frequency_hz_hint": "Wie oft in der Sekunde der Strom hin- und herfliesst. Bei 1 Hz verhält er sich hier fast wie Gleichstrom.",
+        "diameter_mm": "Dicke der Stange",
+        "metals": {
+          "copper": "Kupfer",
+          "aluminium": "Aluminium"
+        },
+        "caption": "Der Strom im Querschnitt, die eine Farbe hin, die andere zurück, je kräftiger, desto dichter; jede Stange für sich gemessen an ihrem stärksten Strom am Rand. Eine Schwingung dauert hier immer 4 Sekunden. Die gestrichelte Linie liegt eine Eindringtiefe unter der Oberfläche. Beide Stangen sind immer gleich gross gezeichnet.",
+        "chart_caption": "Der Widerstand der hohlen Stange, 100 % ist die volle Stange bei gleicher Frequenz. Der Punkt ist Ihre Stange, ein Dreieck am oberen Rand heisst: noch höher, als das Diagramm reicht.",
+        "status": {
+          "solid_even": "Noch kein Loch. Der Strom fliesst in der Mitte fast so dicht wie am Rand, mit {{middle}} % der Stromdichte dort. Hier wird das ganze Metall gebraucht.",
+          "solid_less": "Noch kein Loch. In der Mitte beträgt die Stromdichte nur noch {{middle}} % von der am Rand. Bohren Sie die Mitte heraus.",
+          "solid_empty": "Noch kein Loch. In der Mitte beträgt die Stromdichte weniger als 1 % von der am Rand. Bohren Sie die Mitte heraus.",
+          "same": "Das Loch nimmt {{saved}} % des Metalls weg, und der Widerstand ändert sich um weniger als ein halbes Prozent.",
+          "falls": "Das Loch nimmt {{saved}} % des Metalls weg, und der Widerstand sinkt sogar, um {{change}} %.",
+          "cheap": "Das Loch nimmt {{saved}} % des Metalls weg, und der Widerstand steigt um {{change}} %. Mit Gleichstrom wären es {{steady}} %.",
+          "dear": "Das Loch nimmt {{saved}} % des Metalls weg, und der Widerstand steigt um {{change}} %, mit Gleichstrom um {{steady}} %. Der Strom hätte das Metall gebraucht."
+        },
+        "tiles": {
+          "skin": "Eindringtiefe",
+          "wall": "Wand der hohlen Stange",
+          "middle": "Stromdichte in der Mitte der vollen Stange, verglichen mit dem Rand",
+          "times": "Volle Stange: Widerstand gegenüber Gleichstrom"
+        }
+      },
+      "model": {
+        "intro": "Ein Strom hat ein Magnetfeld, um den Leiter herum und in ihm drin. Ändert sich der Strom, so ändert sich das Feld, und das erzeugt im Metall eine Spannung, die den Strom bremst. In der Mitte ist sie am grössten, darum weicht der Strom nach aussen aus. Wie tief er noch reicht, sagt die Eindringtiefe.",
+        "skin": "Die Eindringtiefe: In einer dicken Stange ist die Stromdichte so tief unter der Oberfläche auf gut ein Drittel gefallen.",
+        "sizes": "In Kupfer sind das 9.2 mm bei 50 Hz, 0.41 mm bei 25 kHz und 0.065 mm bei 1 MHz. Viermal so schnell heisst halb so tief.",
+        "layer": "Eine Stange, die viel dicker ist als die Eindringtiefe, hat ungefähr den Widerstand, den ein Rohr mit einer Wand von einer Eindringtiefe bei Gleichstrom hätte. Bei 5 cm und 25 kHz trifft das im Modell auf 1 % genau zu.",
+        "strands": "Ein Rohr lässt sich schlecht biegen. In Spulen nimmt man darum viele dünne Drähte, jeder für sich isoliert und so verflochten, dass jeder einmal aussen und einmal innen liegt: Hochfrequenzlitze. Ein einzelner Draht von 0.1 mm ist bei 25 kHz bis in die Mitte vom Strom gefüllt. Im Bündel stören sich die Drähte gegenseitig, so gut wie einzeln leiten sie nicht. Das Modell rechnet nur die Stange."
+      },
+      "computed": {
+        "intro": "Gerechnet wird in Eindringtiefen: x ist der Abstand von der Achse, geteilt durch die Eindringtiefe. Dann steckt weder das Metall noch die Frequenz mehr in den Gleichungen. Die Stromdichte ist eine komplexe Zahl, ihr zweiter Teil gibt an, wie weit der Strom dort hinterherhinkt.",
+        "system": "Nach aussen wächst die Stromdichte um so stärker, je mehr Strom weiter innen fliesst: Q steht für diesen Strom. An der Achse oder am Rand des Lochs ist Q null.",
+        "steps": "Von dort geht die Rechnung in Schritten von höchstens einem Vierzigstel einer Eindringtiefe bis zur Oberfläche, mit dem Verfahren von Runge und Kutta. Tiefer als 30 Eindringtiefen gilt das Metall als leer.",
+        "ratio": "Der Widerstand, verglichen mit der vollen Stange bei Gleichstrom. Es zählt der Teil der Spannung, der mit dem ganzen Strom im Takt ist; der andere erzeugt keine Wärme.",
+        "compared": "Die Zahlen stimmen mit gedruckten Tabellen überein, die aber auch gerechnet sind. Eine Messung haben wir nicht verglichen. Wikipedia führt aus einem Handbuch für einen Kupferleiter von 10 cm² bei 60 Hz einen um 23 % höheren Widerstand als mit Gleichstrom an. Das Modell kommt bei 20 °C auf 32 %, bei 75 °C auf 23 %, denn warmes Kupfer leitet schlechter. Für welche Temperatur und welchen Aufbau des Leiters das Handbuch gilt, wissen wir nicht.",
+        "left_out": "Weggelassen: der Leiter, in dem der Strom zurückfliesst, und alle anderen in der Nähe, denn sie drängen den Strom auf eine Seite; die Erwärmung der Stange; magnetische Metalle wie Eisen, in denen die Haut viel dünner ist."
+      },
+      "sweet": {
+        "answer": "Der wechselnde Strom bremst sich selbst, und in der Mitte am stärksten. In einer 5 cm dicken Kupferstange ist die Stromdichte in der Mitte bei 50 Hz noch 32 % von der am Rand. Bei 25 kHz bleibt die Mitte im Modell leer, und die volle Stange hat 31-mal so viel Widerstand wie mit Gleichstrom. Ein Rohr mit einer Wand von 2.5 mm, also 19 % des Metalls, leitet dann gleich gut.",
+        "lag": "Was bei 50 Hz noch in der Mitte fliesst, kommt zu spät: eine Viertelschwingung nach dem ganzen Strom. Ist dieser am stärksten, fliesst in der Mitte fast nichts. Sie erwärmt das Metall und trägt doch kaum zum Strom bei. Ohne sie geht es im Modell sogar besser: Ein Loch von 2 cm nimmt 16 % des Kupfers weg, und der Widerstand sinkt um 4 %. Am kleinsten ist er mit einer Wand von rund 15 mm, gut anderthalb Eindringtiefen. Wird sie viel dünner, steigt er steil.",
+        "used": "Darum nimmt man in Schaltanlagen für sehr grosse Ströme Rohre statt voller Stangen. Im Kabel zu Hause lohnt sich das nicht: In einem Kupferdraht von 1.4 mm fliesst der Strom bei 50 Hz in der Mitte so dicht wie am Rand.",
+        "link_line": "Freileitungen haben oft einen Kern aus Stahl. Er trägt das Seil; den Strom führt fast ganz das Aluminium, das viel besser leitet. Wie viel unterwegs verloren geht:",
+        "link_hob": "Beim Induktionsherd heizt der Strom in der dünnen Haut des Pfannenbodens:",
+        "link_cellar": "Nach demselben Gesetz dringen Sommer und Winter in den Boden ein, schwächer und später, je tiefer:"
+      },
+      "symbols": {
+        "delta": "Eindringtiefe",
+        "rho": "spezifischer Widerstand des Metalls",
+        "f": "Frequenz des Stroms",
+        "mu": "magnetische Feldkonstante",
+        "D": "Durchmesser der Stange",
+        "R": "Widerstand mit Wechselstrom",
+        "i": "imaginäre Einheit, eine Viertelschwingung Vorsprung",
+        "l": "Länge der Stange",
+        "J": "Stromdichte, komplex",
+        "Q": "Mass für den Strom, der weiter innen fliesst, komplex",
+        "x": "Abstand von der Achse, in Eindringtiefen",
+        "x0": "wo das Metall beginnt: an der Achse oder am Rand des Lochs",
+        "X": "Radius der Stange, in Eindringtiefen",
+        "R0": "Widerstand der vollen Stange mit Gleichstrom"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hollowwire_delta": "Eindringtiefe",
+        "hollowwire_rho": "spezifischer Widerstand des Metalls",
+        "hollowwire_f": "Frequenz des Stroms",
+        "hollowwire_mu": "magnetische Feldkonstante",
+        "hollowwire_D": "Durchmesser der Stange",
+        "hollowwire_R": "Widerstand mit Wechselstrom",
+        "hollowwire_i": "imaginäre Einheit, eine Viertelschwingung Vorsprung",
+        "hollowwire_R0": "Widerstand desselben Leiters mit Gleichstrom",
+        "hollowwire_g": "Wert der Tabelle bei x",
+        "hollowwire_x": "Kennzahl der Tabelle, hier 4.2",
+        "hollowwire_z": "komplexer Radius der Stange, in Eindringtiefen",
+        "hollowwire_J01": "Bessel-Funktionen nullter und erster Ordnung",
+        "hollowwire_beta": "Wandstärke, in Eindringtiefen",
+        "hollowwire_tau": "Wandstärke des Rohrs",
+        "hollowwire_Rinf": "Widerstand mit einer sehr dicken Wand",
+        "hollowwire_RV": "Widerstand der vollen Stange",
+        "hollowwire_h": "Durchmesser des Lochs, geteilt durch den der Stange"
+      },
+      "cases": {
+        "hollowwire": {
+          "depth": {
+            "title": "Die Haut bei 1 MHz: 65.2 µm",
+            "setting": "Kupferstange, 10 mm dick, 1 MHz, voll.",
+            "reads": "Die Eindringtiefe in Kupfer.",
+            "why": "Prüft die Eindringtiefe an einer Tabelle."
+          },
+          "solid": {
+            "title": "Die volle Stange bei 60 Hz: 1.752-mal",
+            "setting": "Kupferstange, 50 mm dick, 60 Hz, voll.",
+            "reads": "Wie viel grösser der Widerstand mit Wechselstrom ist als mit Gleichstrom.",
+            "why": "Prüft den Widerstand der vollen Stange an einer Tabelle des amerikanischen Bureau of Standards von 1924. Die Kennzahl ist hier 4.198, die Tabelle hat 4.2."
+          },
+          "bessel": {
+            "title": "Dieselbe Stange bei 50 Hz: 1.615-mal",
+            "setting": "Kupferstange, 50 mm dick, 50 Hz, voll.",
+            "reads": "Wie viel grösser der Widerstand mit Wechselstrom ist als mit Gleichstrom.",
+            "why": "Prüft die schrittweise Rechnung an der geschlossenen Formel mit Bessel-Funktionen, hier als Reihe von Hand summiert."
+          },
+          "thin_tube": {
+            "title": "Ein dünnes Rohr: 1.898-mal",
+            "setting": "Kupferstange, 60 mm dick, 7565 Hz, Loch 95 % des Durchmessers.",
+            "reads": "Wie viel grösser der Widerstand mit Wechselstrom ist als mit Gleichstrom.",
+            "why": "Prüft das Rohr an der Tabelle für eine ebene Wand, zwei Eindringtiefen dick. Das Modell kommt auf 1.875, denn sein Rohr ist rund; 2 % sind erlaubt."
+          },
+          "best_wall": {
+            "title": "Die beste Wand: 0.917-mal der vollen Stange",
+            "setting": "Kupferstange, 60 mm dick, 4667 Hz, Loch 95 % des Durchmessers.",
+            "reads": "Der Widerstand des Rohrs, geteilt durch den der vollen Stange.",
+            "why": "Prüft, dass ein Rohr besser leiten kann als die volle Stange. Das Modell kommt auf 0.919, denn sein Rohr ist rund; ein halbes Prozent ist erlaubt.",
+            "step": "Die Formel der ebenen Wand, geteilt durch die Wandstärke, gibt den Widerstand gegenüber einer sehr dicken Wand. Am kleinsten ist er bei π/2 Eindringtiefen: sinh π durch (cosh π + 1) gibt 0.917. Die Tabelle zeigt dasselbe: 1.468 bei 1.6 geteilt durch 1.6."
+          },
+          "slow": {
+            "title": "Ein langsamer Strom: 1.333-mal",
+            "setting": "Kupferstange, 10 mm dick, 1 Hz, Loch 50 % des Durchmessers.",
+            "reads": "Der Widerstand der hohlen Stange, geteilt durch den der vollen.",
+            "why": "Prüft, dass bei langsamem Strom nur zählt, wie viel Metall übrig ist.",
+            "step": "Bei 1 Hz ist die Eindringtiefe 65 mm, viel mehr als die Stange dick ist. Ein halb so weites Loch nimmt ein Viertel der Fläche weg, es bleiben drei Viertel: 1 durch 0.75 gibt 1.333."
+          }
+        }
+      }
+    }
+  }
+}

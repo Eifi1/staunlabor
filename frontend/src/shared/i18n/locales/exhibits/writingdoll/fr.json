@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "writingdoll": {
+      "at": {
+        "doll": "À un petit pupitre est assise une poupée de 70 cm qui écrit avec une plume d’oie. Pierre Jaquet-Droz, son fils Henri-Louis et Jean-Frédéric Leschot l’ont construite, avec deux autres, entre 1768 et 1774. À Neuchâtel, elle écrit encore aujourd’hui.",
+        "discs": "À l’intérieur tournent des disques au bord ondulé. Sur le bord repose une pointe qui monte et descend avec lui, et des leviers transmettent ce mouvement à la main. Trois disques suffisent : un pour la gauche et la droite, un pour le haut et le bas, et un qui lève la plume du papier.",
+        "page": "Ici, vous découpez de tels disques pour un mot, et aussi pour votre nom, de votre propre écriture. Ce que vous écrivez reste sur cette page : rien n’est enregistré ni envoyé."
+      },
+      "view_scene": "La poupée en train d’écrire ; au-dessous, les trois disques et leurs pointes",
+      "view_board": "Une feuille vide pour écrire vous-même",
+      "view_chart": "De combien montent les trois pointes, du début à la fin du mot",
+      "view_trick": "Le même mot, écrit par des disques portant 1, 8 et 40 tracés",
+      "discs": {
+        "across": "gauche et droite",
+        "up": "haut et bas",
+        "lift": "lever la plume"
+      },
+      "play": {
+        "title": "Laissez-la écrire",
+        "hint": "Les disques tournent et la main écrit. Serrez davantage de « tracés sur un disque » et regardez ce que devient le mot. Avec « Écrire vous-même », vous découpez les disques pour votre nom.",
+        "caption": "En pâle, le mot tel qu’il doit être ; en couleur, ce qu’écrit la plume. Au-dessous, les trois disques, en fait superposés sur un même axe, chacun avec sa pointe ronde ; le trait sur le disque marque le début du mot. Les leviers entre les pointes et la main ne sont pas dessinés.",
+        "word": "Mot",
+        "shape_hi": "hi",
+        "shape_a": "a",
+        "shape_w": "W",
+        "shape_own": "Le vôtre",
+        "draw": "Écrire vous-même",
+        "cut": "Couper les disques",
+        "wipe": "Effacer la feuille",
+        "cancel": "Retirer la feuille",
+        "write_here": "Écrivez ici, trait par trait",
+        "pieces": "Tracés sur un disque",
+        "pieces_hint": "chacun aussi long que celui-ci, l’un après l’autre sur un tour",
+        "base_mm": "Plus petit rayon des disques",
+        "base_hint": "de l’axe au centre de la pointe à son plus bas",
+        "tip_mm": "Arrondi de la pointe",
+        "tip_hint": "son rayon ; une lime tout aussi ronde coupe le bord",
+        "furthest": "Écart maximal de la plume",
+        "dragged": "Trajet en l’air écrit malgré tout",
+        "steepest": "Montée la plus raide des pointes",
+        "room": "Bord par tracé",
+        "largest": "Plus grand rayon",
+        "way": "Trajet de la plume",
+        "status": {
+          "true": "La main écrit le mot comme il doit être, à moins de 0,1 mm près.",
+          "rounded": "Les virages serrés se perdent : la plume s’écarte jusqu’à {{far}} mm.",
+          "drags": "La plume s’écarte jusqu’à {{far}} mm et reste sur le papier pendant environ {{share}} % du trajet en l’air.",
+          "never": "La plume ne quitte plus le papier et s’écarte jusqu’à {{far}} mm.",
+          "draw": "Écrivez sur la feuille autant de traits que vous voulez. « Couper les disques » en fait trois disques."
+        }
+      },
+      "chart": {
+        "caption": "De combien chaque pointe monte au-dessus de son point le plus bas : en pâle, ce qu’il faut à la main ; en couleur, ce qu’en fait la pointe ronde. À droite, la plus grande montée nécessaire à la main ; le trait vertical est l’instant de l’image du haut.",
+        "axis": "trajet de la plume, du début à la fin"
+      },
+      "trick": {
+        "caption": "Trois fois le même mot, écrit par des disques que se partagent n = 1, 8 et 40 tracés ; en pâle, tel qu’il doit être. Plus petit rayon 30 mm, pointe 1 mm."
+      },
+      "model": {
+        "intro": "Le modèle décompose le trajet de la main en deux directions, et chacune a son disque. La main va partout à la même vitesse, en l’air aussi, et revient à la fin à son départ. Pour le mot « hi », cela fait 161 mm en tout.",
+        "rim": "Le bord est l’écriture : là où la main doit être plus à droite, le centre de la pointe est plus loin de l’axe. Un levier rend le trajet de la main trois fois plus grand que celui de la pointe. Pour le haut et le bas, il en va de même avec la hauteur.",
+        "turn": "Voilà de combien le disque a tourné quand la part u du tracé est écrite. Si n tracés se partagent le disque, il ne reste à chacun que la n-ième partie d’un tour.",
+        "lift": "Le troisième disque a des parties hautes et basses. Sur les hautes, sa pointe est 4 mm plus loin, et la plume est en l’air. Si la pointe monte de moins de 1 mm, la plume touche le papier.",
+        "steep": "À quel point la pointe doit grimper, comparé au chemin tout autour. Deux fois plus de tracés sur le disque, c’est la même montée sur moitié moins de bord : la tangente double. Un disque plus grand la réduit.",
+        "round": "La pointe est ronde, et une lime tout aussi ronde a coupé le bord ; avec cette pointe, on ne peut pas être plus précis. Dans un creux, la lime trouve sa place. Mais un pic vers l’extérieur, elle le lime à la montée puis à la descente, et son sommet disparaît.",
+        "loss": "Voilà à peu près ce qui manque à la main à un pic aux deux flancs également raides, comme le pic central d’un W. Avec des flancs doux, ce n’est presque rien ; avec des flancs raides, cela croît vite.",
+        "numbers": "Seul sur un disque de 30 mm de plus petit rayon, le mot « hi » dispose de 188 mm de bord, mesurés à cet endroit. La montée la plus raide est de 34°, et avec une pointe de 1 mm la plume ne s’écarte nulle part de 0,1 mm. Avec huit tracés, c’est 24 mm de bord chacun, 80° et jusqu’à 3,5 mm d’écart. Avec quarante, il reste 4,7 mm de bord, et la plume s’écarte jusqu’à 19 mm.",
+        "history": "Selon Wikipédia, la poupée de Neuchâtel a un tel système pour chaque lettre et écrit des textes allant jusqu’à 40 caractères. Lequel vient ensuite, c’est une roue qui en décide, et on peut la regarnir : une autre phrase n’exige pas de nouveaux disques. C’est pourquoi on la compte parmi les lointains ancêtres de l’ordinateur. Nous n’avons pas trouvé les dimensions de ses disques dans les sources lues ; celles d’ici sont notre choix."
+      },
+      "computed": {
+        "places": "La page calcule tout le trajet en 600 points également espacés. Il n’y a pas de pas de temps : on coupe d’abord chaque bord, puis on y pose la pointe en chaque point. Votre propre écriture suit la même voie.",
+        "cut": "Le bord : dans chaque direction, il reste ce que la lime ronde épargne sur tout son trajet, d’où le plus petit k. φ parcourt les endroits d’où la lime atteint encore cette direction.",
+        "rest": "La pointe : elle repose sur le point du bord qui la pousse le plus loin, d’où le plus grand r′. Là où r′ est plus petit que le r d’avant, il manque un bout à la main.",
+        "left_out": "Laissés de côté : le jeu, le frottement et l’usure ; ce qui presse les pointes sur le bord ; le fait qu’un levier pivote en arc. On ne calcule pas non plus que la poupée appuie plus ou moins, trempe la plume et la secoue, ni comment la roue choisit une lettre."
+      },
+      "sweet": {
+        "answer": "La poupée ne sait pas écrire, elle lit. Le mouvement d’une main qui écrit est contenu dans le bord de ses disques ; les pointes le palpent, et la main refait le mouvement, chaque fois le même.",
+        "room": "Un tel bord est une mémoire, et elle finit par être pleine. Si davantage d’écriture se presse sur le même disque, les pics deviennent plus raides, et la pointe ronde ne les rend plus. Avec le mot « hi » et nos dimensions, la plume s’écarte déjà jusqu’à 3,5 mm avec huit tracés par disque, et à partir de 15 elle ne quitte plus le papier.",
+        "letters": "Un disque plus grand ou une pointe plus fine aide : avec 60 mm de rayon et une pointe de 0,2 mm, il reste 2,4 mm pour quarante tracés. Ou bien on donne à chaque lettre ses propres disques, comme dans la poupée de Neuchâtel. Ses constructeurs l’ont-ils fait pour cette raison ? Nous ne le savons pas.",
+        "epicycles": "Des cercles posés sur des cercles peuvent aussi conserver une ligne :",
+        "robotarm": "Un bras robotisé n’a pas de disques. Il calcule la position que doivent prendre ses articulations :"
+      },
+      "symbols": {
+        "r": "distance du centre de la pointe à l’axe",
+        "r0": "plus petit rayon : cette distance à l’endroit le plus bas",
+        "x": "distance de la main au bord gauche du mot",
+        "L": "levier : combien de fois le trajet de la main est plus grand, ici 3",
+        "theta": "angle dont le disque a tourné",
+        "n": "tracés sur un disque",
+        "u": "part du tracé, de 0 à 1",
+        "alpha": "montée de la pointe par rapport au chemin tout autour",
+        "delta": "ce qui manque à la main au pic",
+        "rho": "rayon de la pointe ronde et de la lime",
+        "k": "distance du bord à l’axe",
+        "phi": "angle jusqu’à un endroit voisin",
+        "felt": "où se tient vraiment le centre de la pointe, depuis l’axe"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "writingdoll_r": "distance du centre de la pointe à l’axe",
+        "writingdoll_r0": "plus petit rayon : cette distance à l’endroit le plus bas",
+        "writingdoll_L": "levier : combien de fois le trajet de la main est plus grand, ici 3",
+        "writingdoll_n": "tracés sur un disque",
+        "writingdoll_alpha": "montée de la pointe par rapport au chemin tout autour",
+        "writingdoll_delta": "ce qui manque à la main au pic",
+        "writingdoll_rho": "rayon de la pointe ronde et de la lime",
+        "writingdoll_b": "largeur du mot",
+        "writingdoll_h": "montée de la pointe sur ce tronçon",
+        "writingdoll_u": "part du tracé que prend ce tronçon",
+        "writingdoll_a": "bord par tracé, mesuré au plus petit rayon"
+      },
+      "cases": {
+        "writingdoll": {
+          "largest": {
+            "title": "Le bord s’écarte le plus là où finit le W : 40,7 mm",
+            "setting": "Un W de 32 mm de large, seul sur des disques de 30 mm de plus petit rayon.",
+            "reads": "Plus petit rayon plus montée de la pointe. Le levier triple, la pointe monte donc d’un tiers de la largeur.",
+            "why": "Vérifie, à son point le plus éloigné, la règle qui fait chaque bord."
+          },
+          "steepest": {
+            "title": "La montée la plus raide : 14,9°",
+            "setting": "Le W seul sur le disque, plus petit rayon 30 mm.",
+            "reads": "La montée divisée par le tronçon de bord où elle se fait.",
+            "why": "Le plus raide ici n’est pas la lettre, mais le troisième disque, qui lève la plume.",
+            "step": "Le W a quatre traits de 17 mm et 32 mm de retour, 100 mm en tout. Dans le premier quart du retour, 8 % du total, le disque lève de 4 mm : tan α = 4/30 divisé par 2π · 0,08, soit 0,265."
+          },
+          "crowded": {
+            "title": "Huit W sur le disque : 64,8°",
+            "setting": "Le même W, mais huit tracés sur un disque.",
+            "reads": "La montée divisée par le tronçon de bord où elle se fait.",
+            "why": "Huit fois moins de bord, c’est une tangente huit fois plus grande, pas un angle huit fois plus grand.",
+            "step": "La tangente d’avant multipliée par huit : 0,265 · 8 = 2,12, soit 64,8°."
+          },
+          "corner": {
+            "title": "Ce qui manque au pic central du W : 0,47 mm",
+            "setting": "Huit W sur des disques de 60 mm de plus petit rayon, pointe de 1 mm.",
+            "reads": "Un cercle entre deux flancs également raides n’atteint pas leur sommet.",
+            "why": "Le calcul à la main prend les flancs pour droits. Sur le disque ils sont courbes, c’est pourquoi 3 % d’écart sont admis.",
+            "step": "Chaque flanc monte de 5 mm sur 17 % du tracé, à 65 mm de l’axe : tan α = 0,576. Le cercle reste ρ · (1/cos α − 1) = 0,154 mm sous le sommet, et le levier en fait 0,46 mm."
+          },
+          "room": {
+            "title": "Quarante lettres sur un disque : 4,7 mm de bord chacune",
+            "setting": "Quarante W sur des disques de 30 mm de plus petit rayon.",
+            "reads": "La circonférence au plus petit rayon, partagée entre tous.",
+            "why": "C’est le nombre maximal de lettres que la poupée écrit. Sur un seul disque, chacune aurait moins d’un demi-centimètre.",
+            "step": "2π · 30 mm font 188,5 mm ; divisé par 40, cela donne 4,71 mm. Le rayon est notre choix, le 40 vient de Wikipédia."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "motojump": {
+      "at": {
+        "jump": "A motocross bike leaves the ramp and its nose drops, faster than it should. Nothing touches the ground any more. Still, there is something the rider can do: twist the throttle or press the rear brake.",
+        "act": "Let it jump and choose “Throttle” or “Brake” in mid-flight. The wheel runs up or stops, and the whole machine goes on turning differently. The arc it flies stays the same.",
+        "riders": "Riders know this. A guide for mountain bikers taking up motocross (“Lee Likes Bikes”, 2007) puts it like this: front too low, some throttle; front too high, some rear brake. This page explains why it works; it is no riding instruction."
+      },
+      "view_scene": "The jump from the side",
+      "view_close": "The motorbike close up, below it the angular momentum of wheel and machine",
+      "view_trick": "Tilt at the landing, depending on when the rider acts",
+      "close": {
+        "up": "nose up",
+        "down": "nose down",
+        "wheel": "rear wheel",
+        "bike": "bike and rider",
+        "both": "together",
+        "caption": "Dashed: the horizontal; coloured: the tilt of the landing slope. The arrows show how engine or brake turns wheel and machine against each other. The bars are angular momenta: what one gains the other loses. The line in the rear wheel turns eight times slower than the wheel."
+      },
+      "trick": {
+        "axis": "Nose at the landing",
+        "moment": "throttle or brake after … seconds",
+        "throttle": "throttle",
+        "slope": "landing slope",
+        "nothing": "do nothing",
+        "brake": "brake",
+        "caption": "For the jump the page starts with: the earlier the rider acts, the further its tilt at the landing is from what it would be had he done nothing. At the dot it comes down exactly as steep as the slope falls away."
+      },
+      "play": {
+        "title": "Jump and open the throttle",
+        "hint": "In flight “Throttle” and “Brake” act at once, as long as nothing has been done yet. Chosen before the jump, they act at the moment set. For a jump in which you pick the moment yourself, choose “Nothing” first.",
+        "leap": "Jump",
+        "act": "What the rider does",
+        "caption": "To scale, from the side. Dashed: the path of the centre of mass; pale: the motorbike where it was before. Rider and ground are sketches.",
+        "at_s": "Throttle or brake after",
+        "at_s_hint": "time since leaving the ramp",
+        "speed_m_s": "Speed at take-off",
+        "speed_m_s_hint": "the rims of the wheels roll as fast",
+        "ramp_deg": "Steepness of the ramp",
+        "ramp_deg_hint": "the motorbike takes off with this tilt",
+        "rate_deg_s": "Turning at take-off",
+        "rate_deg_s_hint": "positive: the nose rises; negative: it drops",
+        "slope_deg": "Fall of the landing slope",
+        "slope_deg_hint": "0°: the landing is level",
+        "top_m_s": "Wheel at most",
+        "top_m_s_hint": "speed of the wheel’s rim at which the gear ends",
+        "torque_nm": "Torque on the wheel",
+        "torque_nm_hint": "how hard engine or brake turns",
+        "wheel_kg_m2": "Moment of inertia of the wheel",
+        "wheel_kg_m2_hint": "about its axle",
+        "body_kg_m2": "Moment of inertia of the machine",
+        "body_kg_m2_hint": "motorbike with rider, about the axis across",
+        "flight": "Time of flight",
+        "land": "Nose at the landing",
+        "untouched": "Nose with nothing done",
+        "gain": "Turning gained",
+        "spin": "It acts for",
+        "total": "Angular momentum together",
+        "status": {
+          "ready_none": "Still on the ramp, the nose {{ramp}}° up. Nothing is planned: choose for yourself in flight.",
+          "ready_throttle": "Still on the ramp, the nose {{ramp}}° up. Planned: throttle after {{at}} s.",
+          "ready_brake": "Still on the ramp, the nose {{ramp}}° up. Planned: brake after {{at}} s.",
+          "ready_late": "Still on the ramp, the nose {{ramp}}° up. At {{at}} s the motorbike has already landed: nothing will be done.",
+          "free": "{{t}} s: nose at {{pitch}}°. The rear wheel runs freely.",
+          "throttle": "{{t}} s: nose at {{pitch}}°. The wheel runs up and pushes the nose upwards.",
+          "brake": "{{t}} s: nose at {{pitch}}°. The wheel is being braked and takes the nose down with it.",
+          "no_room": "{{t}} s: nose at {{pitch}}°. The wheel is already turning as fast as the gear allows: throttle does nothing.",
+          "at_top": "{{t}} s: nose at {{pitch}}°. The wheel gets no faster: that is all the throttle has to give.",
+          "locked": "{{t}} s: nose at {{pitch}}°. The wheel stands still: that is all the brake has to give.",
+          "over": "Landed after {{t}} s, nose at {{pitch}}°: turned over, not on its wheels.",
+          "along": "Landed after {{t}} s, nose at {{pitch}}°: nearly as steep as the slope, both wheels almost at once.",
+          "front": "Landed after {{t}} s, nose at {{pitch}}°, {{off}}° lower than the slope: the front wheel first.",
+          "rear": "Landed after {{t}} s, nose at {{pitch}}°, {{off}}° higher than the slope: the rear wheel first."
+        },
+        "actions": {
+          "none": "Nothing",
+          "throttle": "Throttle",
+          "brake": "Brake"
+        }
+      },
+      "model": {
+        "intro": "In the air only gravity pulls, and it acts at the centre of mass: it cannot turn the motorbike. So the turning as a whole, the angular momentum, stays the same. But the engine sits in the machine. If it turns the wheel forwards, the wheel turns it backwards just as hard, and with it frame and rider.",
+        "kept": "The wheel’s angular momentum forwards, less the machine’s backwards: this sum does not change in flight. If the wheel gets faster, the nose has to rise faster or drop more slowly.",
+        "gain": "This is how much turning the machine gains when the wheel gets faster by Δω; in braking Δω is negative and the nose drops. The wheel is light and small, the machine heavy and long: that is why much turning of the wheel makes little tilt.",
+        "numbers": "In the page’s jump the wheel has 32.2 kg·m²/s at take-off and the machine 47.1, because its nose is dropping; 79.3 together. Throttle after 0.3 s brings the wheel to 108 km/h, and the machine gains 30.9° per second. It lands with the nose at −4.1° instead of −33.2°. The brake at the same moment takes 30.0° per second from it, and it lands at −61.4°.",
+        "limit": "Only the change of the wheel’s speed counts, not how fast it is turning. Once the gear is at its end, more throttle is no use; once the wheel stands still, more braking is no use. But the turning gained stays until the landing.",
+        "car": "A study has worked out the same for an off-road car of 1383 kg with four motors (DART, 2026): in one second of flight its nose can be raised by about 12.4° at most. This page’s motorbike would manage 28.8° in one second with the values we chose. Both are calculations, not measurements.",
+        "chosen": "We found no figures for a motocross bike. The rear wheel (0.638 kg·m², radius 29.7 cm) comes from a road motorcycle model of TU Munich, the moment of inertia of machine and rider (60 kg·m²) from a paper on racing motorcycles. Ramp, slope, speed, gear, torque and the dropping nose are our choice."
+      },
+      "computed": {
+        "start": "The time of flight until the centre of mass is as high again as at take-off, and the turning of the wheel, which rolls on the ramp without slipping.",
+        "landing": "The tilt at the landing: the ramp, plus the turning from take-off over the whole flight, plus the gain for the time that is left. During the time τ it is still building up, so that counts half. The formula holds if engine or brake is done before the landing.",
+        "closed": "There is a ready formula for every moment, also while the wheel is running up and when the landing comes in between. No time step is needed.",
+        "left_out": "Left out: the rider, who leans forwards or back and turns the machine that way too; the turning parts of the engine, which help or hinder depending on which way they turn; the front wheel, which runs on freely and keeps its angular momentum; the air and the suspension. The motorbike counts as landed here when its centre of mass is as high again as at take-off."
+      },
+      "sweet": {
+        "answer": "It pushes itself off its own rear wheel. If the engine makes the wheel faster, the machine turns backwards and the nose rises; if the wheel is braked, its spin passes into the machine and the nose drops. The guide quoted above calls this gyroscopic force; none is needed.",
+        "early": "The gain is a turning, not an angle: it goes on growing until the landing. That is why the moment decides. In the page’s jump throttle after 0.81 s fits the slope exactly. Opened after just 0.3 s, the nose lands 15.9° too high, after a full 1 s 5.8° too low.",
+        "force": "How hard one twists the grip changes little. With 100 or 600 N·m the machine gains the same 30.9° per second, only it takes 0.32 instead of 0.05 s; the landing shifts from −7.5° to −3.3°.",
+        "reactionwheel": "A space telescope turns in just this way, with a wheel inside it:",
+        "wheelie": "On the ground throttle lifts the front wheel for another reason:",
+        "cat": "And whoever has no wheel at all turns with his own body:"
+      },
+      "symbols": {
+        "D": "angular momentum together, forwards positive",
+        "J": "moment of inertia of the rear wheel",
+        "Omega": "turning of the wheel forwards, seen from outside",
+        "I": "moment of inertia of motorbike and rider",
+        "q": "turning of the machine, nose upwards",
+        "dq": "turning gained, nose upwards",
+        "domega": "change in the wheel’s turning, seen from the saddle",
+        "T": "time of flight",
+        "v": "speed at take-off",
+        "alpha": "steepness of the ramp",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "Omega0": "turning of the wheel at take-off",
+        "r": "radius of the rear wheel, 0.297 m",
+        "theta": "tilt of the nose at the landing",
+        "q0": "turning of the machine at take-off",
+        "ta": "moment at which throttle or brake begins",
+        "tau": "time until the wheel changes no more",
+        "M": "torque of engine or brake"
+      }
+    },
+    "checks": {
+      "cases": {
+        "motojump": {
+          "flight": {
+            "title": "The time of flight: 1.29 s",
+            "setting": "The page’s jump: 54 km/h, a ramp of 25°, nothing done.",
+            "reads": "Wikipedia: a throw that ends at the height it began lasts 2v·sin(θ)/g.",
+            "why": "Checks when the page lets the bike land. Allowed: 10⁻⁹."
+          },
+          "rolling": {
+            "title": "The wheel at take-off: 8.04 turns per second",
+            "setting": "The same jump; the wheel runs freely until the landing.",
+            "reads": "DART study: the wheels leave the lip without slip, ω₀ = v₀/r. TU Munich’s model: radius 0.297 m.",
+            "why": "Checks how far the wheel has turned in flight, divided by the time of flight. Allowed: 10⁻⁹."
+          },
+          "budget": {
+            "title": "A car with four motors: 9.4° per second",
+            "setting": "The four wheels as one of 4.8 kg·m², the car of 2043 kg·m²; the wheels get faster by 70 rad/s. The drawing still shows a motorbike.",
+            "reads": "DART study: with a margin of 70 to 95 rad/s the turning can be changed by about 9 to 13° per second.",
+            "why": "Checks the turning gained against the lower end of this range. The study divides by the car alone, the page by car and wheels: that makes 0.23 %. Allowed: 0.3 %."
+          },
+          "reaction": {
+            "title": "The push back of the motors: 135°/s²",
+            "setting": "The same car, 1200 N·m on each wheel, measured after 0.05 s.",
+            "reads": "DART study: what acts on the vehicle is the motors’ torque itself; divided by 2043 kg·m² that gives about 2.35 rad/s².",
+            "why": "Checks how quickly the turning grows while the wheel is running up. Allowed: 10⁻⁹."
+          },
+          "kept": {
+            "title": "Braked, and yet the angular momentum stays: 79.3 kg·m²/s",
+            "setting": "The page’s jump with the brake after 0.3 s.",
+            "reads": "DART study: in flight the angular momentum of vehicle and wheels together is conserved.",
+            "why": "Checks at the landing, with the wheel standing still, that the sum is still the one from take-off. Allowed: 10⁻⁹.",
+            "step": "At take-off the wheel turns at 15/0.297 rad/s, which with 0.638 kg·m² makes 32.2. The nose drops at 45° or π/4 per second, which with 60 kg·m² makes 47.1. Both turn forwards, together 79.3."
+          },
+          "landing": {
+            "title": "The landing in small steps: −4.1°",
+            "setting": "The page’s jump with throttle after 0.3 s.",
+            "reads": "DART study: the torque acts on wheel and vehicle equally hard, in opposite directions. Wikipedia: the time of flight.",
+            "why": "Checks the ready formula for the tilt against a calculation in steps of a hundred-thousandth of a second. Allowed: 0.1 %.",
+            "step": "In every step from 0.3 s on the machine is accelerated by 300/60 and the wheel by 300/0.638 rad/s², until the wheel’s rim runs past the saddle at 30 m/s. The turnings of all the steps, added to the ramp’s 25°, give the tilt."
+          }
+        }
+      },
+      "symbols": {
+        "motojump_J": "moment of inertia of the wheel",
+        "motojump_I": "moment of inertia of the vehicle",
+        "motojump_v": "speed at take-off",
+        "motojump_r": "radius of the wheel",
+        "motojump_q0": "turning at take-off, nose upwards",
+        "motojump_alpha": "steepness of the ramp",
+        "motojump_T": "time of flight",
+        "motojump_M": "torque on the wheel",
+        "motojump_g": "acceleration of free fall",
+        "motojump_n": "turns of the wheel per second",
+        "motojump_dq": "turning gained",
+        "motojump_domega": "change in the wheel’s turning",
+        "motojump_qdot": "growth of the turning",
+        "motojump_D": "angular momentum together, forwards positive",
+        "motojump_theta": "tilt at the landing",
+        "motojump_q": "turning of the machine, nose upwards",
+        "motojump_t": "time since take-off"
+      }
+    }
+  }
+}

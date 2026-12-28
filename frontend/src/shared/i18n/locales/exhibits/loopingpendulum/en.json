@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "loopingpendulum": {
+      "at": {
+        "string": "A mug of 300 g and a steel nut of 10 g hang on the two ends of a string, and the string lies over a pencil. The mug hangs on one side. The nut at the other end is held out sideways, so that the string to it is level.",
+        "release": "Then the nut is let go. The mug falls. The nut, thirty times lighter, swings through under the pencil and whirls round it, the string winds itself up, and the mug is left hanging above the floor."
+      },
+      "view_scene": "A pencil seen from its end with a string over it: the mug hangs above the floor on the right, at the other end is the nut with its path",
+      "view_height": "The mug's height above the floor over time",
+      "view_pull": "The nut's pull, what the string holds with it, and the mug's weight over time",
+      "scene": {
+        "turns": "{{n}} times round the pencil"
+      },
+      "chart": {
+        "mug": "the mug",
+        "plain": "if the nut only hung straight down",
+        "height": "Height above the floor (cm)",
+        "time": "Time (s)",
+        "caption": "How high the mug is above the floor. Dashed, the same mug if the nut hung straight down and did not whirl, worked out without air. The upright line is the moment in the picture.",
+        "holds": "this much the string holds",
+        "weight": "weight of the mug",
+        "nut": "pull of the nut",
+        "axes": "Force (N) over time (s)"
+      },
+      "play": {
+        "title": "Letting go",
+        "hint": "“Let go” frees the nut, in slow motion. Set the mug, the string, the pencil and the friction, and where the nut is at the start; after that it is held again.",
+        "release": "Let go",
+        "caption": "Looking at the end of the pencil. The coloured line is the nut's path. String and heights are to scale; pencil, nut and mug are drawn larger. The nut flies past in front of the mug's string. At the start there is as much air under the mug as nine tenths of the string to the nut.",
+        "starts": {
+          "side": "Nut to the side",
+          "straight": "Nut hangs straight",
+          "slippery": "No friction"
+        },
+        "mug_g": "Mass of the mug",
+        "mug_g_hint": "The nut has 10 g",
+        "below_deg": "String to the nut, below level",
+        "below_deg_hint": "0° is level, at 90° the nut hangs straight down",
+        "mu": "Coefficient of friction",
+        "mu_hint": "0.34 was measured for kite string on aluminium; at 0 the string slips without friction",
+        "string_m": "String from pencil to nut",
+        "string_m_hint": "The floor moves along: nine tenths of it below the mug",
+        "rod_mm": "Thickness of the pencil",
+        "rod_mm_hint": "Thicker means fewer turns on the same string",
+        "deepest": "The mug sinks this far",
+        "stop": "First standstill after",
+        "alone": "At rest the nut would hold it from this many turns",
+        "at_stop": "At the mug's first standstill",
+        "at_end": "At the end (the mug never stood still)",
+        "stop_turns": "Turns round the pencil",
+        "pull": "Pull of the nut: its weight times",
+        "grip": "Friction multiplies that by",
+        "nut_speed": "Speed of the nut",
+        "given": "Energy the mug gave up",
+        "heat": "Of it heat at the pencil",
+        "nut_energy": "Of it in the nut",
+        "mug_energy": "Of it still in the mug",
+        "air": "Of it to the air",
+        "status": {
+          "ready": "The nut is held. There are {{above}} cm of air under the mug.",
+          "sinks": "The mug sinks at {{speed}} m/s. The string lies {{turns}} times round the pencil.",
+          "rises": "The nut pulls the mug up again, at {{speed}} m/s. The string lies {{turns}} times round the pencil.",
+          "rests": "The mug stands still, {{above}} cm above the floor. The string lies {{turns}} times round the pencil.",
+          "held": "The mug hangs still, {{above}} cm above the floor. The string is wound up, {{turns}} times round the pencil.",
+          "floor": "After {{time}} s the mug is on the floor.",
+          "pencil": "After {{time}} s the nut is at the pencil, and the string is still slipping. The model ends here.",
+          "loose": "After {{time}} s the string is slack or comes off the pencil. The model ends here.",
+          "time": "After {{time}} s the nut is still on its way. The page computes no longer than that."
+        }
+      },
+      "model": {
+        "intro": "The falling mug pulls string over the pencil, and the free piece up to the nut gets shorter. The string's pull points almost exactly towards the pencil and does not slow the circling. So the nut goes round faster, like someone who draws in the arms in a pirouette.",
+        "pirouette": "The nut's angular momentum about the pencil stays roughly the same as long as gravity and air matter little: with half the string, four times as many turns a second.",
+        "pirouette_numbers": "While the mug is slowing down, the free string shortens from 23.5 to 11.5 cm, and the nut goes round 11.6 times a second instead of 3.3.",
+        "to_platform": "The pirouette to try on oneself:",
+        "pull": "The string has to hold the nut on its path, and just as hard the nut pulls on the string. Shorter string and faster circling: this pull grows steeply. The nut's weight and the mug's motion come on top in the calculation.",
+        "capstan": "Where the string lies on the pencil, it rubs. As it slips towards the mug, it pulls harder on the mug than the nut pulls on its own side, and with every bit more of winding this factor grows.",
+        "capstan_numbers": "With a coefficient of friction of 0.34, one whole turn makes the pull 8.5 times as large. With its mere weight the nut would hold the mug from 1.6 turns on.",
+        "to_capstan": "The same friction holds a ship at its bollard:",
+        "holds": "The mug is slowed and held as soon as the nut's pull times this factor reaches at least the mug's weight.",
+        "energy": "The energy the mug gives up as it sinks is, at the standstill, in the nut, in heat at the pencil and in the air.",
+        "energy_numbers": "The mug gives up 1.38 J. Of these, 0.99 J become heat at the pencil, which is 71 %. The nut has 0.36 J and flies at 8.4 m/s. The air takes the small rest.",
+        "measured": "Collin Dannheim and four others measured it, with 100 g and 10 g over an aluminium rod: the heavy mass sank by 0.37 m and stood still after 0.40 s. This page comes to 0.38 m and 0.39 s; the length of string and the angle were read off their figure for it. The coefficient 0.34 is theirs too. For a pencil no measured one was found."
+      },
+      "computed": {
+        "intro": "Three quantities are enough: the length of the free string, the angle over which the string lies on the pencil, and the mug's speed. The string does not stretch: what the mug sinks and what winds up is missing from the free piece.",
+        "system": "At the top the nut along the string, in the middle the nut across it, at the bottom the mug. A dot over a symbol means its change per second. Between the two pulls stands the friction from above, and the air's drag is added everywhere.",
+        "solved": "There is no ready formula for this. The page computes in steps of at most a thousandth of a second and checks at every standstill whether the string holds or slips again. It ends when the nut is 1 cm from the pencil, when the mug is down, when the string goes slack, and after 4 s at the latest.",
+        "left_out": "Left out: the string's weight and stretch (in the measured experiment the heavy mass bounced a little); string that lies over itself; that the nut has to fly a little askew to get past the mug's string; that a string at rest may grip better than a slipping one. The air's drag is an estimate."
+      },
+      "sweet": {
+        "answer": "Because two things grow at once. The nut whirls ever faster on ever shorter string and pulls ever harder. And the string lies ever further round the pencil, so that friction multiplies this pull.",
+        "both": "Just before 0.3 s the nut pulls with 11.3 times its weight, and friction makes that 2.73 times as much, 31 times in all. The mug weighs only 30 times as much as the nut: it slows down. After 0.35 s and 47 cm it stands still, 7 cm above the floor, before the string has even gone once all the way round. By then the nut pulls with 61 times its weight, and friction makes 7.2 times as much of it.",
+        "caption": "Each mark on the left is ten times the one below. Where the string holds more than the mug weighs, the mug begins to slow (first dotted line). At the second it stands still.",
+        "slippery": "Does it take both? Without friction the mug comes to a stop in the model too, 1 cm above the floor, for the nut then pulls with 716 times its weight. But nothing holds the string, and the nut snatches the mug up again, to 7 cm below where it began. If the nut only hangs straight down, nothing whirls, and the mug is down after 0.37 s. The whirling slows it, the friction keeps it.",
+        "heavier": "A heavier mug sinks further, but not much: one of 100 g by 38 cm, one of 600 g by 50 cm."
+      },
+      "symbols": {
+        "T1": "pull of the string on the nut's side",
+        "T2": "pull of the string on the mug's side",
+        "mu": "coefficient of friction",
+        "theta": "angle over which the string lies on the pencil",
+        "M": "mass of the mug",
+        "m": "mass of the nut",
+        "g": "acceleration of free fall",
+        "l": "free string from pencil to nut",
+        "spin": "angular velocity of the nut",
+        "s": "how far the mug sinks",
+        "Em": "energy of the nut, motion and height",
+        "Q": "heat at the pencil",
+        "W": "energy to the air",
+        "u": "speed of the mug upwards",
+        "R": "radius of the pencil"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loopingpendulum": {
+          "drop": {
+            "title": "Measured: sunk by 0.37 m",
+            "setting": "100 g against 10 g, a rod of 12.5 mm, coefficient of friction 0.34; 58.5 cm of string, 22.6° below level.",
+            "reads": "Dannheim and others: their model lets the heavy mass sink by 0.37 m, and they measured 0.37 m as well.",
+            "why": "Checks the whole run against an experiment. The length of string and the angle are read off the paper's figure and the air's drag is estimated, so 5 % are allowed."
+          },
+          "stop": {
+            "title": "Computed: standstill after 0.38 s",
+            "setting": "The same experiment: 100 g against 10 g.",
+            "reads": "Dannheim and others: their computation has the heavy mass stand still after 0.38 s; they measured 0.40 s.",
+            "why": "Checks the time to the first standstill, with the same values read off."
+          },
+          "wound": {
+            "title": "Wound up: 5.5 turns",
+            "setting": "The same experiment: 100 g against 10 g.",
+            "reads": "Dannheim and others: at the standstill 0.196 m of string are still free, and it lies on over 4.738 rad; every further piece lays itself round the rod.",
+            "why": "Checks how often the string winds up until 1 cm from the rod. 8 % are allowed, since the length of string and the angle are read off."
+          },
+          "straight": {
+            "title": "Nut hangs straight: 0.448 s to the floor",
+            "setting": "Mug of 100 g, the nut hangs straight down, 54 cm to the floor.",
+            "reads": "Dannheim and others: if both masses hang vertically, the heavy one sinks with a constant acceleration that depends on g, the coefficient of friction and the ratio of the masses.",
+            "why": "Checks friction and fall without the whirling. The formula leaves out the air, so 1 % is allowed."
+          },
+          "alone": {
+            "title": "At rest the nut holds from 1.59 turns",
+            "setting": "Mug 300 g, nut 10 g, coefficient of friction 0.34.",
+            "reads": "Wikipedia: what a wound string holds grows exponentially with the coefficient of friction and the number of turns.",
+            "why": "Checks the friction at the pencil by itself."
+          },
+          "energy": {
+            "title": "The energy adds up: 1.38 J",
+            "setting": "The page's start: mug 300 g, nut to the side.",
+            "reads": "Dannheim and others: the pulls on the two sides differ because the string rubs on the rod.",
+            "why": "Checks the steps of the computation: were a force missing, the sum would not come out.",
+            "step": "At the standstill the mug has given up its weight times its way, 2.943 N times 0.470 m. The nut's energy, the heat at the pencil (the difference of the two pulls times the way slipped) and the work against the air must add up to that. The page counts these three one by one."
+          }
+        }
+      },
+      "symbols": {
+        "loopingpendulum_m": "light mass (here the nut)",
+        "loopingpendulum_M": "heavy mass (here the mug)",
+        "loopingpendulum_mu": "coefficient of friction",
+        "loopingpendulum_g": "acceleration of free fall",
+        "loopingpendulum_s": "how far the heavy mass sinks",
+        "loopingpendulum_l": "free string at the standstill",
+        "loopingpendulum_theta": "angle of the string on the rod at the standstill",
+        "loopingpendulum_R": "radius of the rod",
+        "loopingpendulum_t": "time to the standstill",
+        "loopingpendulum_n": "turns",
+        "loopingpendulum_a": "acceleration of the mug",
+        "loopingpendulum_tf": "time to the floor",
+        "loopingpendulum_h": "height above the floor",
+        "loopingpendulum_Em": "energy of the nut",
+        "loopingpendulum_Q": "heat at the pencil",
+        "loopingpendulum_W": "energy to the air"
+      }
+    }
+  }
+}

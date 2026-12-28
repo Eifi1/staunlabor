@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "slipperyice": {
+      "at": {
+        "push": "Zwei gleiche Stahlkugeln, festgehalten, so dass sie gleiten und nicht rollen: eine auf Eis, eine auf Glas. Beide bekommen denselben kleinen Stoss.",
+        "layer": "Auf dem Glas bleibt die Kugel fast sofort stehen, auf dem Eis gleitet sie weiter. Der Unterschied sitzt in der obersten Schicht des Eises: Ihre Moleküle sitzen nicht so fest wie die darunter."
+      },
+      "view_scene": "Von der Seite: oben eine Kugel auf Eis, unten eine auf Glas, darunter ein Massstab in Millimetern",
+      "view_chart": "Die Reibungszahl über der Temperatur des Eises, für die lose Schicht und für die Furche",
+      "view_trick": "Der Druck, unter dem Eis nachgibt, und der Druck, unter dem es schmilzt, über der Temperatur",
+      "scene": {
+        "ice": "Eis, {{c}} °C",
+        "glass": "Glas"
+      },
+      "chart": {
+        "axis_c": "Temperatur des Eises (°C)",
+        "axis_mu": "Reibungszahl",
+        "glass": "Glas",
+        "layer": "lose oberste Schicht",
+        "groove": "Furche im Eis",
+        "measured": "gemessen, Stahlkugel",
+        "caption": "Je kleiner die Reibungszahl, desto glatter. Es zählt die grössere der beiden Kurven, breit hinterlegt; der Punkt ist Ihr Eis. Links bremst die zähe oberste Schicht, rechts die Furche. Die Quadrate, bei −100 und −7 °C, gehören nur zur Stahlkugel."
+      },
+      "trick": {
+        "axis_mpa": "Druck (MPa)",
+        "melts": "unter diesem Druck schmilzt es",
+        "yields": "hier gibt das Eis nach",
+        "joly": "Jolys Kufe, {{mpa}} MPa",
+        "caption": "Langsam gedrückt, mit 3.8 µm/s, gibt Eis nach, bevor es schmilzt; nur wärmer als −1.5 °C ist es umgekehrt. Schnell gedrückt hält es viel mehr aus. Gestrichelt der Druck, den Joly für eine Kufe ausrechnete."
+      },
+      "play": {
+        "title": "Stossen und gleiten lassen",
+        "hint": "«Stossen» gibt beiden Kugeln 10 cm/s mit. Gezeigt wird es zehnmal langsamer. Verändern Sie danach die Temperatur des Eises.",
+        "push": "Stossen",
+        "caption": "Die Wege sind massstäblich, die Kugeln nicht. Die Punkte stehen für Moleküle, viel zu gross gezeichnet: Farbig ist die oberste Eisschicht; je beweglicher sie ist, desto weiter zittern sie. Der dicke Strich ist die Furche; gezeichnet ist sie nur, wenn sie die Kugel bremst.",
+        "temperature_c": "Temperatur des Eises",
+        "temperature_c_hint": "Die Striche: die besten Temperaturen der drei Kugeln",
+        "radius_mm": "Radius der Kugel",
+        "radius_mm_hint": "Eine kleine Kugel drückt sich tiefer ein",
+        "load_n": "Last auf der Kugel",
+        "load_n_hint": "1 N ist das Gewicht von rund 100 g",
+        "friction": "Reibungszahl auf Eis",
+        "best": "Am glattesten bei",
+        "hardness": "Eis gibt nach ab",
+        "melting": "Eis schmilzt ab",
+        "balls": {
+          "steel": "Stahlkugel, 2.4 mm",
+          "small": "Kleine Kugel, 0.75 mm",
+          "large": "Grosse Kugel, 6 mm"
+        },
+        "status": {
+          "ready": "Reibungszahl auf dem Eis {{ice}}, auf dem Glas {{glass}}. Stossen Sie die Kugeln an.",
+          "under_way": "Auf dem Eis gleitet die Kugel noch. Auf dem Glas dauert es nur {{glass}} s.",
+          "slid": "{{ice}} mm auf dem Eis, {{glass}} mm auf dem Glas.",
+          "best": "Glatter wird das Eis für diese Kugel im Modell kaum: Hier treffen sich die beiden Kurven.",
+          "groove": "Gebremst hat die Furche, {{width}} mm breit: Das Eis ist zu weich für diese Kugel.",
+          "layer": "Gebremst hat die oberste Schicht: Je kälter das Eis, desto zäher ist sie."
+        }
+      },
+      "model": {
+        "intro": "Das Modell stammt aus Amsterdam: R. Liefferink und andere massen 2021, wie stark Eis kleine Kugeln bremst. Zwei Dinge bremsen, und im Modell zählt das stärkere.",
+        "surface": "Erstens die oberste Schicht. Ihre Moleküle haben weniger Nachbarn, die sie festhalten, und wechseln leicht den Platz. Je wärmer, desto leichter, und desto kleiner die Reibung. c ist an die Messungen angepasst.",
+        "surface_says": "Bei −100 °C ergibt das 0.44, fast so viel wie Stahl auf Glas; bei −7 °C 0.027. Die Schicht ist dort im Modell 16-mal so beweglich. Simulationen einzelner Moleküle ergaben für deren Beweglichkeit fast dieselbe Energie ΔE wie die Reibung.",
+        "groove": "Zweitens die Furche. Wo die Kugel stärker drückt, als das Eis aushält, sinkt sie ein und schiebt Eis vor sich her. Eine kleine Kugel sinkt tiefer ein als eine grosse.",
+        "hardness": "Wie viel das Eis aushält, hängt von der Temperatur ab: Die Gerade beginnt bei 0 °C mit 19.2 MPa und steigt mit jedem Grad Kälte um rund 1 MPa. Gemessen wurde sie mit einer Kugel, die nur mit 3.8 µm/s eindrang; schneller gedrückt hält Eis viel mehr aus. In den letzten anderthalb Grad unter null gilt sie nicht mehr, dort schmilzt so langsam gedrücktes Eis vorher.",
+        "measured": "Wärme macht die Schicht beweglicher, aber das Eis weicher. Dazwischen liegt eine beste Temperatur: für die Stahlkugel im Modell −7.4 °C, gemessen rund −7 °C, wo laut den Forschern auch die meisten Eisbahnen gehalten werden. Für ein Stück einer echten Kufe massen sie −7.7 ± 2.3 °C, mit einer Reibungszahl von 0.039. Den kleinsten Wert trifft das Modell schlechter: Gemessen wurde für die Stahlkugel 0.01, die Schicht allein ergibt 0.027.",
+        "melting": "Und der Druck? Eis braucht mehr Platz als Wasser, darum schmilzt es unter Druck schon unter null: für jedes Grad braucht es 13.5 MPa.",
+        "melting_says": "Bei −7 °C wären 94.5 MPa nötig. Langsam gedrückt gibt das Eis schon bei 26 MPa nach; erst wärmer als etwa −1.5 °C schmilzt es vorher. Unter etwas Schnellem, einer Kufe etwa, hält es viel mehr aus. Dort lässt sich aus diesen Messungen nicht ablesen, was zuerst geschieht."
+      },
+      "computed": {
+        "larger": "Alles steht in geschlossener Form; nur die beste Temperatur sucht die Seite, indem sie den Bereich immer wieder halbiert, bis sich die beiden Kurven treffen. Die grössere der beiden Reibungen zu nehmen, ist die Vereinfachung dieser Seite, nach den Kurven in der Arbeit.",
+        "way": "Der Stoss gibt 0.1 m/s mit. Die Reibungszahlen auf dem Eis wurden bei 0.38 mm/s gemessen, rund 260-mal langsamer; dass sie auch hier gelten, ist eine Annahme dieser Seite. Die Reibung bremst gleichmässig; die Last kürzt sich weg. Für Stahl auf Glas gilt 0.5, ein typischer Wert für trockene Reibung.",
+        "left_out": "Weggelassen: die Wärme, die beim Reiben entsteht; dass Reibung und Härte des Eises auch vom Tempo abhängen; wie rau die Kugel ist, denn an ihren Spitzen ist der Druck höher; Wasser und Schnee auf dem Eis. Knapp unter null wird die Furche tief, und ihre Formel ist nur noch grob."
+      },
+      "sweet": {
+        "answer": "Auf Eis rutscht man, weil seine oberste Schicht nie ganz fest ist. Eis im Winter ist seinem Schmelzpunkt nahe, und die Moleküle an der Oberfläche wechseln leicht den Platz. Glas im Zimmer ist weit davon entfernt, weich zu werden. Dass es an der Wärme liegt, zeigt die Kälte: Bei −7 °C trägt der Stoss die Kugel im Modell 18.5 mm weit, auf Glas 1.0 mm. Bei −100 °C sind es auch auf dem Eis nur noch 1.2 mm. Gerechnet ist das mit Reibungszahlen, die an viel langsameren Kugeln gemessen wurden.",
+        "pressure": "Lange hiess es, der Druck der Kufe schmelze das Eis. John Joly rechnete 1886 mit 466 Atmosphären, 47 MPa, und kam damit auf einen Schmelzpunkt von −3.5 °C. Schlittschuh laufen kann man aber noch bei −30 °C. Dort wäre nach derselben Rechnung mehr als das Achtfache dieses Drucks nötig.",
+        "debate": "Ganz geklärt ist es nicht. Eine Arbeit von 2026 hält die Reibungswärme für die Hauptursache, sobald etwas schneller als etwa 0.1 m/s gleitet. Die Amsterdamer fanden Eis von −20 °C dagegen auch dann glatt, wenn die Kugel nur einen Tausendstelmillimeter in der Sekunde kroch; da entsteht kaum Wärme.",
+        "to_wire": "Wo der Druck das Eis wirklich schmilzt:",
+        "to_glassmaking": "Bei welcher Hitze Glas weich wird:"
+      },
+      "symbols": {
+        "mu_s": "Reibungszahl der losen Schicht",
+        "c": "angepasster Faktor, 1.5·10⁻⁴",
+        "dE": "Energie für den Platzwechsel, 11 500",
+        "R": "Gaskonstante, 8.314",
+        "T": "Temperatur des Eises über dem absoluten Nullpunkt",
+        "mu_g": "Reibungszahl der Furche",
+        "a": "Radius der Kugel",
+        "N": "Last auf der Kugel",
+        "Ph": "Druck, unter dem das Eis nachgibt",
+        "theta": "Temperatur des Eises",
+        "Pm": "Druck, unter dem das Eis schmilzt",
+        "s": "Weg bis zum Stillstand",
+        "v": "Geschwindigkeit nach dem Stoss",
+        "mu": "Reibungszahl, die grössere der beiden",
+        "g": "Fallbeschleunigung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "slipperyice": {
+          "cold": {
+            "title": "Bei −100 °C: 0.44 gegen gemessene 0.5",
+            "setting": "Eis von −100 °C, eine Stahlkugel von 2.4 mm Radius, 1 N.",
+            "reads": "Weber und andere: Die Reibungszahl 0.5 bei −100 °C ist typisch für trockene Reibung, wie zwischen derselben Stahlkugel und Glas. Liefferink und andere: c = 1.5·10⁻⁴, ΔE = 11.5 kJ/mol.",
+            "why": "Prüft, dass sehr kaltes Eis nicht glatt ist. Erlaubt sind 12 %, denn der Messwert hat eine einzige Stelle, und die Formel wurde an anderen Kugeln angepasst."
+          },
+          "best": {
+            "title": "Die beste Temperatur: −7.4 gegen rund −7 °C",
+            "setting": "Die Stahlkugel von 2.4 mm Radius unter 1 N; eingestellt wird Eis von −7 °C.",
+            "reads": "Weber und andere: Bis etwa −7 °C fällt die Reibungszahl steil, darüber steigt sie wieder stark an.",
+            "why": "Prüft, wo sich die beiden Kurven treffen. Erlaubt sind 7 %, ein halbes Grad, denn die Quelle sagt «etwa»."
+          },
+          "joly": {
+            "title": "Jolys Kufe: 47 MPa für −3.5 °C",
+            "setting": "Eis von −3.5 °C.",
+            "reads": "Rosenberg: Joly rechnete mit einem Druck von 466 Atmosphären und einem Schmelzpunkt von −3.5 °C.",
+            "why": "Prüft den Schmelzdruck gegen Jolys Rechnung von 1886; eine Atmosphäre sind 0.101325 MPa. Erlaubt sind 1.5 %, denn sein Schmelzpunkt hat zwei Stellen."
+          },
+          "yields": {
+            "title": "Wo Schmelzen dem Nachgeben zuvorkommt: −1.5 °C",
+            "setting": "Eis von −1.5 °C.",
+            "reads": "Liefferink und andere: Wärmer als −1.5 °C ist der Druck zum Schmelzen kleiner als die Härte; die Härte ist (−1.01·T + 19.2) MPa.",
+            "why": "Prüft, wo die beiden Drücke gleich sind: −1.54 °C. Erlaubt sind 3.5 %, denn die Quelle rundet auf eine Stelle nach dem Punkt. Beides gilt für eine Kugel, die mit 3.8 µm/s eindringt; schneller gedrückt ist Eis härter."
+          },
+          "groove": {
+            "title": "Die Furche einer kleinen Kugel: 0.132",
+            "setting": "Eis von −10 °C, eine Kugel von 0.75 mm Radius, 2.5 N.",
+            "reads": "Liefferink und andere: Beim Gleiten trägt nur die vordere Hälfte, ½·π·r²; die Tiefe ist r²/2a; die Härte (−1.01·T + 19.2) MPa.",
+            "why": "Prüft die Formel der Furche gegen das Eis, das die Kugel beiseiteschiebt. Erlaubt sind 10⁻⁹.",
+            "step": "Die Härte bei −10 °C ist 29.3 MPa. Aus 2.5 N = 29.3·½·π·r² folgt r. Der Querschnitt der Furche, eine Parabel der Breite 2r, mal die Härte ist die Kraft nach hinten; durch 2.5 N geteilt ist das die Reibungszahl."
+          },
+          "way": {
+            "title": "Der Weg auf Eis von −20 °C: 14.4 mm",
+            "setting": "Das Eis der Seite, −20 °C, und die Stahlkugel.",
+            "reads": "Liefferink und andere: c = 1.5·10⁻⁴, ΔE = 11.5 kJ/mol.",
+            "why": "Prüft den Weg, den die Seite Bild für Bild zeichnet, an seinem Ende. Erlaubt sind 10⁻⁹.",
+            "step": "Bei 253.15 K ist die Reibungszahl 1.5·10⁻⁴·e^(11 500/(8.314·253.15)) = 0.0354. Der Weg ist v²/(2·μ·g) mit 0.1 m/s und 9.80665 m/s²."
+          }
+        }
+      },
+      "symbols": {
+        "slipperyice_mu": "Reibungszahl",
+        "slipperyice_theta": "Temperatur des Eises",
+        "slipperyice_Ph": "Druck, unter dem das Eis nachgibt",
+        "slipperyice_N": "Last auf der Kugel",
+        "slipperyice_a": "Radius der Kugel",
+        "slipperyice_c": "angepasster Faktor",
+        "slipperyice_dE": "Energie für den Platzwechsel",
+        "slipperyice_R": "Gaskonstante",
+        "slipperyice_T": "Temperatur über dem absoluten Nullpunkt",
+        "slipperyice_Pm": "Druck, unter dem das Eis schmilzt",
+        "slipperyice_s": "Weg bis zum Stillstand",
+        "slipperyice_v": "Geschwindigkeit nach dem Stoss",
+        "slipperyice_g": "Fallbeschleunigung"
+      }
+    }
+  }
+}

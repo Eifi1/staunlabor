@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "shortestflight": {
+      "at": {
+        "globe": "In front of you stands a globe. One pin is stuck in Zurich, one in Tokyo, and a string runs between them. Halfway along, your finger holds it. Beside it lies a map of the world on which you see the same string.",
+        "you": "Slide your finger north or south and look for the place where the string is shortest. Then look at the map: what has become of the shortest way there?"
+      },
+      "view_flight": "On the left a map of the world, on the right a globe, on both the same string between two cities, a ring that holds it and, dashed, the map’s straight line",
+      "view_chart": "A chart: the string’s length against the latitude at which the finger holds it, a curve with one lowest point",
+      "towns": {
+        "zurich": "Zurich",
+        "tokyo": "Tokyo",
+        "san_francisco": "San Francisco",
+        "new_york": "New York",
+        "sydney": "Sydney",
+        "valparaiso": "Valparaíso",
+        "shanghai": "Shanghai",
+        "a": "A",
+        "b": "B"
+      },
+      "scene": {
+        "map": "Map",
+        "globe": "Globe"
+      },
+      "play": {
+        "title": "Pull the string tight",
+        "hint": "The coloured string is the same on the map and on the globe. The ring is your finger: pull it up or down, on the map or on the globe.",
+        "start": "From",
+        "goal": "To",
+        "tighten": "Pull it tight",
+        "to_line": "Map’s line",
+        "caption": "The globe is seen from straight above the middle of the shortest way. Dashed on both pictures is the line that is straight on the map: the way that keeps one compass course.",
+        "finger": "Latitude of the finger",
+        "finger_hint": "How far north (plus) or south (minus) of the equator the finger holds the string. It stays on the meridian halfway between the two longitudes.",
+        "string": "Your string",
+        "great": "Shortest way",
+        "line": "The map’s straight line",
+        "furthest": "Shortest way: latitude furthest from the equator",
+        "leave": "Shortest way: course at the start",
+        "arrive": "Shortest way: course on arrival",
+        "course": "The map’s straight line: course",
+        "status": {
+          "tight": "{{start}}–{{goal}}: the string is tight and {{km}} km long. On the ball there is no shorter way.",
+          "slack": "{{start}}–{{goal}}: your string is {{km}} km long, {{more}} km longer than it need be.",
+          "line": "The map’s straight line is {{extra}} km longer than the shortest way.",
+          "line_same": "Here the map’s straight line is practically as long as the shortest way."
+        }
+      },
+      "chart": {
+        "km": "Length of the string, km",
+        "lat": "Latitude of the finger, north",
+        "on_line": "Map’s line: {{km}} km",
+        "tight": "tight: {{km}} km"
+      },
+      "sweet": {
+        "trick": "The bend is not one. Seen from straight above, the tight string lies straight, and what is bent is the line that was straight on the map. The map misleads because it stretches the north and the south: at 60° of latitude Mercator’s map draws every kilometre twice as long as at the equator. That is why a way through the far north looks long and is short.",
+        "caption": "How long the string from Zurich to Tokyo is, depending on the latitude at which the finger holds it. At the lowest point it is tight.",
+        "why": "That is why planes fly such bent routes: they are the shortest ways. From Zurich to Tokyo it is 9595 km. The map’s straight line would be 10 988 km long, which is 1393 km or some 15 % more.",
+        "greenland": "And Greenland? The shortest way to Tokyo does not cross it but Siberia, up to 65.8° north. The shortest way that crosses Greenland is the one from Zurich to San Francisco. All the same, there are flights to Tokyo over Greenland. In the Cold War the Soviet Union was closed to most, and many airlines flew by way of Anchorage in Alaska and refuelled there. From Zurich that would be 13 296 km. Today, too, many airlines may not fly over Russia, and so one route from London to Tokyo leads over Greenland again."
+      },
+      "model": {
+        "intro": "The Earth is a ball of 6371 km radius here. A string lying tight on it follows a great circle: a circle whose centre is the Earth’s centre. Cut the Earth along the string, and the cut goes through its middle.",
+        "great": "This is the length of the shortest way. First comes the angle between the two cities, seen from the Earth’s middle. Times the Earth’s radius it gives the distance.",
+        "line": "This is the length of the map’s straight line. Mercator’s map draws every latitude at a height y. The two heights give the course β, which stays the same all the way, and that gives the length. Such a line is called a rhumb line.",
+        "numbers": "Due east or west along a parallel the fraction becomes naught over naught. Then the line’s length is simply R · cos φ · Δλ.",
+        "course": "On the shortest way the course turns all the time, except on the equator and along a meridian. But this product stays the same. The nearer the pole, the smaller cos φ, and the more the course points east or west. Where it points due east or west, the way is furthest from the equator.",
+        "course_numbers": "From Zurich to Tokyo one sets out on a course of 37°, to the north-east, and arrives on 150°, from the north-north-west. The map’s straight line keeps to 97° all the time. A course is counted clockwise from north: 90° is east, 180° south.",
+        "when": "Not every bend saves much. From Zurich to New York it is 302 km. From Tokyo to Sydney it is less than 1 km, because the way leads almost due south. On the equator and along the meridians both lines are the same. Much is saved far from the equator and on long ways east or west: at 60° of latitude a quarter of the way round the Earth is 8.7 % longer on the map’s line.",
+        "real": "Real flights follow the string only roughly. They keep out of closed airspace and use the wind: between Tokyo and Los Angeles, for instance, it pays to fly east with the jet stream, though the way is longer, and west rather on the great circle.",
+        "map": "Why no flat map can show every way right is told here:"
+      },
+      "computed": {
+        "string": "Your finger divides the string into two parts. Each lies tight and is a piece of a great circle of its own. The page works out both angles and adds them.",
+        "length": "This is how long the string is, from the start to the finger and from the finger to the goal.",
+        "best": "Here the string is tight: this is the latitude at which the great circle crosses the finger’s meridian. Between Zurich and Tokyo it is 65.7°. The button “Pull it tight” slides the finger there.",
+        "way": "This is how the page finds every point of a part of the string. The arrows run from the Earth’s middle to the two ends and are mixed so that the new arrow ends on the surface again.",
+        "left_out": "The cities are their airports; only Valparaíso and Shanghai lie where the source’s worked example has them. The Earth’s flattening is left out: the source says that distances on the ball are within 1 % of the true ones. The wind, the airways, closed airspace and the height of flight are left out as well. The coasts come from Natural Earth’s public-domain data and are coarse."
+      },
+      "symbols": {
+        "d": "length of the shortest way",
+        "c": "angle between the two cities, seen from the Earth’s middle",
+        "phi12": "latitudes of start and goal",
+        "dlam": "difference of the two longitudes",
+        "R": "radius of the Earth, 6371 km",
+        "phi": "latitude",
+        "l": "length of the map’s straight line",
+        "alpha1": "course at the start, clockwise from north",
+        "L": "length of the string",
+        "c12": "angles of the string’s two parts, seen from the Earth’s middle",
+        "y": "height of a latitude on Mercator’s map, in radii of the Earth drawn",
+        "beta": "course of the straight line, from north",
+        "alpha": "course at this place, clockwise from north",
+        "phi1": "latitude of the start",
+        "phimax": "latitude at which the whole circle is furthest from the equator",
+        "phim": "latitude at which the finger touches the tight string",
+        "p": "arrow from the Earth’s middle to a point of the string, one Earth radius long",
+        "s": "share of the part already covered, 0 to 1",
+        "ab": "arrows from the Earth’s middle to the two ends of the part"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "shortestflight_d": "length of the shortest way",
+        "shortestflight_c": "angle between the two cities, seen from the Earth’s middle",
+        "shortestflight_phi12": "latitudes of start and goal",
+        "shortestflight_dlam": "difference of the two longitudes",
+        "shortestflight_R": "radius of the Earth, 6371 km",
+        "shortestflight_phi": "latitude",
+        "shortestflight_l": "length of the map’s straight line",
+        "shortestflight_alpha1": "course at the start, clockwise from north",
+        "shortestflight_L": "length of the string",
+        "shortestflight_c12": "angles of the string’s two parts, seen from the Earth’s middle",
+        "shortestflight_z": "the course’s part to the east",
+        "shortestflight_n": "the course’s part to the north",
+        "shortestflight_alpha0": "course at which the circle crosses the equator",
+        "shortestflight_sigma": "way along the circle from the equator, as an angle",
+        "shortestflight_phif": "latitude of the finger, 60°"
+      },
+      "cases": {
+        "shortestflight": {
+          "distance": {
+            "title": "Almost halfway round the Earth",
+            "setting": "From Valparaíso to Shanghai.",
+            "reads": "168.56° · π / 180° · 6371 km = 18 743 km.",
+            "why": "Checks the shortest way against the source’s worked example."
+          },
+          "course": {
+            "title": "The course at the start",
+            "setting": "From Valparaíso to Shanghai.",
+            "reads": "360° − 94.41° = 265.59°, almost due west.",
+            "why": "Checks in which direction the tight string sets out. The source counts westward as negative, the page clockwise from north."
+          },
+          "sixty_great": {
+            "title": "A quarter round at 60° north, tight",
+            "setting": "From A at 60° north, 0° longitude, to B at 60° north, 90° east.",
+            "reads": "2485 nautical miles · 1.852 km = 4602 km. The page has 4605 km.",
+            "why": "Checks the shortest way between two places on the same latitude. The source’s Earth is a little smaller, so 0.1 % is allowed."
+          },
+          "sixty_line": {
+            "title": "The same quarter, straight on the map",
+            "setting": "From A at 60° north, 0° longitude, to B at 60° north, 90° east.",
+            "reads": "2700 nautical miles · 1.852 km = 5000 km. The page has 5004 km.",
+            "why": "Checks the map’s straight line, here the parallel itself. It is 8.7 % longer than the shortest way. The source writes 8.5 %, but its own two lengths give 8.7 %."
+          },
+          "furthest": {
+            "title": "The turning point in the south",
+            "setting": "From Valparaíso to Shanghai.",
+            "reads": "sin φ = −cos 56.74° = −0.5484, so φ = −33.26°.",
+            "why": "Checks the latitude furthest from the equator. From Valparaíso the way first goes a little further south.",
+            "step": "The source counts the way along the circle from the equator: it begins at σ = −96.76° and ends at 71.8°. In between lies −90°, the southernmost point. There the source’s formula is applied."
+          },
+          "string": {
+            "title": "The string with a kink",
+            "setting": "From Zurich to Tokyo, the finger at 60° north.",
+            "reads": "4348 km + 5315 km = 9663 km.",
+            "why": "Checks the string’s length while the finger holds it, by a second formula.",
+            "step": "The source gives the angle between two places. Here it is worked out twice, from Zurich to the finger and from the finger to Tokyo, each over half the difference in longitude, 65.92°. The page itself uses another formula."
+          }
+        }
+      }
+    }
+  }
+}

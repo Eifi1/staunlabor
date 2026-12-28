@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "lavalamp": {
+      "at": {
+        "lamp": "In einem Glas voll Wasser liegt ein Klumpen Wachs, darunter brennt eine Glühlampe. Nach einer Weile löst sich eine Kugel vom Boden und steigt auf. Oben bleibt sie hängen, dann sinkt sie wieder. So geht es weiter, solange die Lampe brennt.",
+        "page": "Hier sind es drei Kugeln aus Wachs, eine kleine, eine mittlere und eine grosse. Unten ist das Wasser heiss, oben kühler. Beides stellen Sie selbst ein, und auch, wie schwer das Wachs ist."
+      },
+      "view_lamp": "Lavalampe mit drei verschieden grossen Wachskugeln im Wasser; ein Pfeil in jeder Kugel zeigt, ob sie leichter oder schwerer ist als das Wasser daneben",
+      "view_chart": "Diagramm: die Dichte von Wachs und Wasser bei 28 bis 68 °C; die Linie des Wachses fällt steiler und kreuzt die des Wassers",
+      "play": {
+        "title": "Die Lampe einstellen",
+        "hint": "Warten Sie, bis die kleine Kugel aufsteigt. Machen Sie die Lampe dann zu kühl oder zu heiss.",
+        "caption": "Der Pfeil in einer Kugel zeigt, wohin es sie zieht. Am Boden und an der Decke bleibt sie, bis er sich dreht. An der gestrichelten Linie ist das Wasser so warm, dass Wachs von derselben Temperatur gleich schwer wäre.",
+        "chart_caption": "Der volle Punkt ist die mittlere Kugel, der Ring das Wasser neben ihr. Liegt der Punkt tiefer als der Ring, steigt sie. Der graue Streifen reicht von der Temperatur oben bis zu der unten in der Lampe.",
+        "speeds": {
+          "x1": "Echtzeit",
+          "x20": "20-mal schneller",
+          "x60": "60-mal schneller"
+        },
+        "lamps": {
+          "right": "Lampe, die läuft",
+          "cool": "Zu kühl",
+          "hot": "Zu heiss"
+        },
+        "foot_c": "Wasser unten",
+        "drop_k": "Oben kühler um",
+        "heavy_pct": "Schwere Flüssigkeit im Wachs",
+        "heavy_hint": "Ihr Anteil am Gewicht. Ohne sie schwimmt Wachs immer obenauf.",
+        "tiles": {
+          "even": "Gleich schwer bei",
+          "at_foot": "Wachs minus Wasser, unten",
+          "at_top": "Wachs minus Wasser, oben",
+          "small": "Eine Runde, kleine Kugel",
+          "middle": "Eine Runde, mittlere Kugel",
+          "large": "Eine Runde, grosse Kugel"
+        },
+        "no_round": {
+          "lies": "bleibt unten",
+          "floats": "bleibt oben",
+          "goes": "kehrt unterwegs um"
+        },
+        "status": {
+          "warms": "Die mittlere Kugel liegt unten und wird wärmer: {{t}} °C. Bei {{go}} °C steigt sie auf.",
+          "rises": "Die mittlere Kugel steigt auf, {{t}} °C warm.",
+          "cools": "Die mittlere Kugel hängt oben und kühlt ab: {{t}} °C. Bei {{go}} °C sinkt sie.",
+          "sinks": "Die mittlere Kugel sinkt, {{t}} °C warm.",
+          "turns": "Die mittlere Kugel ist {{t}} °C warm. In dieser Lampe kehrt sie um, bevor sie am anderen Ende ist.",
+          "lies": "Selbst unten, wo das Wasser am wärmsten ist, wird dieses Wachs nicht leichter als Wasser: Es sinkt und bleibt liegen.",
+          "floats": "Selbst oben, wo das Wasser am kühlsten ist, wird dieses Wachs nicht schwerer als Wasser: Es steigt und bleibt oben."
+        }
+      },
+      "scene": {
+        "even": "{{t}} °C: gleich schwer",
+        "top": "oben {{t}} °C",
+        "foot": "unten {{t}} °C",
+        "lighter": "leichter als das Wasser daneben",
+        "heavier": "schwerer als das Wasser daneben"
+      },
+      "chart": {
+        "wax": "Wachs mit schwerer Flüssigkeit",
+        "water": "Wasser",
+        "axis": "Temperatur in °C; links Gramm in einem Liter"
+      },
+      "model": {
+        "expands": "Was warm wird, dehnt sich aus: Ein Liter davon wiegt weniger. Das gilt für Wachs und für Wasser, aber Wachs dehnt sich rund doppelt so stark aus. Beim Erwärmen wird es also schneller leicht als das Wasser.",
+        "even": "Darum gibt es eine Temperatur, bei der beide gleich viel wiegen, in dieser Lampe 49.3 °C. Ist das Wachs kälter als das, sinkt es in gleich warmem Wasser; ist es wärmer, schwimmt es auf. Viel ist es nie: Ein Grad daneben macht ein halbes Gramm auf einen Liter aus, der rund ein Kilogramm wiegt.",
+        "push": "So stark zieht es eine Kugel nach oben. Entscheidend ist das Wasser, das gerade neben ihr ist. Ist das Wachs dichter als dieses Wasser, wird F negativ, und die Kugel sinkt.",
+        "round": "Unten ist das Wasser heisser als 49.3 °C, oben kühler. Eine Kugel, die unten liegt, wird warm, leichter als das Wasser und steigt auf. Oben gibt sie ihre Wärme ab, wird schwerer als das Wasser und sinkt. Unten beginnt alles von vorn.",
+        "warms": "Die Kugel nähert sich der Temperatur des Wassers, zuerst schnell und dann immer langsamer. In der Zeit τ schrumpft der Unterschied auf gut ein Drittel.",
+        "waits": "Eine Runde besteht fast nur aus Warten. Die mittlere Kugel braucht im Modell 6.2 Minuten, davon liegt sie zu 93 % unten oder hängt oben; der Weg hinauf dauert 13 Sekunden. Die grosse Kugel ist doppelt so breit wie die kleine und braucht 3.6-mal so lange, weil die Wärme einen weiteren Weg hat und mehr Wachs erwärmen muss."
+      },
+      "computed": {
+        "stuff": "Reines flüssiges Paraffin wiegt bei 40 °C nur 769 g im Liter und schwimmt immer. Gerechnet wird mit Octadecan, einem Paraffin, dessen Werte gut gemessen sind, und mit Tetrachlormethan. Das ist die schwere Flüssigkeit aus dem Patent der Lampe von 1968, rund 60 % dichter als Wasser. Sie ist giftig; Lampen für die USA enthalten sie seit 1970 nicht mehr. Woraus das Wachs heute besteht, halten die Hersteller geheim.",
+        "mix": "Die Dichte des Gemischs: Die beiden Volumen zählen zusammen. Die Dichte des Wassers folgt einer Formel von Kell aus dem Jahr 1975.",
+        "lag": "So lange braucht eine Kugel, um warm zu werden. Die Wärme muss durch die dünne Schicht Wasser an der Kugel und durch das Wachs selbst. Für das Wasser gilt eine Formel von Ranz und Marshall: Bewegt sich die Kugel, geht es schneller.",
+        "moves": "Die Bewegung der Kugel. Mit ihr bewegt sich etwas Wasser, die Hälfte dessen, was sie verdrängt. Den Widerstand gibt die Formel von Schiller und Naumann.",
+        "numbers": "Im Modell verlässt die mittlere Kugel den Boden mit 52.6 °C und die Decke mit 45.7 °C. Eine Runde dauert für die kleine Kugel 3.2, für die grosse 11.8 Minuten. Gerechnet wird in Schritten von einer Zwanzigstelsekunde.",
+        "left_out": "In einer echten Lampe hängt das Wachs unten zusammen, zieht sich zu Säulen und schnürt sich ab; wie gross ein Tropfen wird, bestimmt die Oberflächenspannung, und eine Drahtspirale am Boden hilft den Tropfen, wieder zusammenzufliessen. Hier sind es Kugeln, die sich nicht beachten. Ihre Grösse, die 20 cm Weg und die gleichmässige Abkühlung des Wassers nach oben haben wir gewählt, ebenso den Anteil der schweren Flüssigkeit, 45.4 %. Nicht gerechnet sind die Strömung im Wasser, die Strömung im Innern der Kugeln und das Aufwärmen der Lampe. Um eine ruhende Kugel ist das Wasser hier ganz still. In Wirklichkeit gerät es neben ihr in Bewegung und bringt oder holt die Wärme schneller: Nach einer üblichen Formel dafür wäre das Warten gut 40 % kürzer. Reines Octadecan schmilzt schon bei 28 °C, das Gemisch dieser Seite noch früher; das Wachs einer echten Lampe ist bei Zimmertemperatur fest oder sehr zäh."
+      },
+      "sweet": {
+        "difference": "Nicht die Hitze treibt die Lampe an, sondern der Unterschied. Ist das Wasser überall zu heiss, schwimmt das Wachs oben und bleibt dort. Ist es überall zu kühl, bleibt es liegen. Die Lampe läuft nur, wenn die Temperatur, bei der beide gleich schwer sind, zwischen der unten und der oben liegt. Wärme muss unten hinein und oben wieder hinaus.",
+        "recipe": "Dafür muss das Wachs fast genau so schwer sein wie Wasser. Ein Zehntelprozent mehr von der schweren Flüssigkeit verschiebt die Temperatur schon um 1.3 Grad, ein ganzes Prozent um 14 Grad: Dann bliebe das Wachs in dieser Lampe unten liegen.",
+        "over": "Eine Kugel steigt noch nicht bei 49.3 °C auf. Auch das Wasser unten ist heiss und darum leicht; die Kugel muss 52.6 °C erreichen, um noch leichter zu sein. Oben muss sie umgekehrt auf 45.7 °C abkühlen. Ist sie einmal unterwegs, wird das Wasser um sie mit jedem Zentimeter kühler und schwerer, und das treibt sie weiter hinauf.",
+        "wait": "So lange wartet eine Kugel an einem Ende der Lampe, bis sie sich von der Temperatur T₁ auf T₂ erwärmt oder abgekühlt hat. Je näher T₂ bei der Temperatur des Wassers liegt, desto länger dauert es.",
+        "real": "2009 beschrieben Balázs Gyüre und Imre Jánosi in Budapest eine Lampe aus Salzwasser und Silikonöl, unten geheizt und oben gekühlt. Auch dort stiegen warme Blasen auf, hingen eine Weile oben und sanken kalt zurück, nach einem Bericht darüber zwei Wochen lang wie ein Uhrwerk. In einer gekauften Lampe geht es unregelmässiger zu.",
+        "link_convection": "Auch ohne Wachs bewegt sich eine Flüssigkeit, die von unten geheizt wird:",
+        "link_lake": "Unter vier Grad macht Wasser das Gegenteil und wird beim Abkühlen leichter:"
+      },
+      "symbols": {
+        "F": "Kraft nach oben auf die Kugel",
+        "rhoW": "Dichte des Wassers neben der Kugel",
+        "rho": "Dichte des Wachses",
+        "V": "Volumen der Kugel",
+        "g": "Fallbeschleunigung",
+        "T": "Temperatur der Kugel",
+        "Tw": "Temperatur des Wassers neben ihr",
+        "t": "Zeit",
+        "tau": "Zeit, in der der Unterschied auf gut ein Drittel schrumpft",
+        "h": "Anteil der schweren Flüssigkeit am Gewicht",
+        "rhoL": "Dichte des reinen Wachses",
+        "rhoS": "Dichte der schweren Flüssigkeit",
+        "c": "Wärme, die ein Kilogramm um ein Grad erwärmt",
+        "R": "Radius der Kugel",
+        "alpha": "Wärmeübergang durch das Wasser an der Kugel",
+        "lambda": "Wärmeleitfähigkeit des Wachses",
+        "v": "Geschwindigkeit nach oben",
+        "W": "Widerstand des Wassers",
+        "tWait": "Wartezeit",
+        "T1": "Temperatur der Kugel am Anfang",
+        "T2": "Temperatur, bei der sie sich löst"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "lavalamp_T": "Temperatur",
+        "lavalamp_T0": "Temperatur, bei der beide gleich schwer sind",
+        "lavalamp_rho": "Dichte des Wachses",
+        "lavalamp_rhoW": "Dichte des Wassers",
+        "lavalamp_rhoL": "Dichte des reinen Wachses",
+        "lavalamp_rhoS": "Dichte der schweren Flüssigkeit",
+        "lavalamp_h": "Anteil der schweren Flüssigkeit am Gewicht",
+        "lavalamp_beta": "Ausdehnung des Wassers",
+        "lavalamp_t": "Zeit",
+        "lavalamp_Tw": "Temperatur des Wassers",
+        "lavalamp_tau": "Zeit, die die Kugel braucht, um warm zu werden",
+        "lavalamp_V": "Volumen der Kugel",
+        "lavalamp_v": "Geschwindigkeit",
+        "lavalamp_F": "Kraft nach oben",
+        "lavalamp_W": "Widerstand des Wassers"
+      },
+      "cases": {
+        "lavalamp": {
+          "works": {
+            "title": "Die Lampe arbeitet bei 45 bis 50 °C",
+            "setting": "Die Lampe der Seite.",
+            "reads": "Die Temperatur, bei der Wachs und Wasser gleich schwer sind.",
+            "why": "Prüft, ob das Modell dort umschlägt, wo laut Patent die Lampe läuft. Den Anteil der schweren Flüssigkeit haben wir so gewählt; erlaubt ist der ganze Bereich des Patents, 2.5 Grad nach oben und unten."
+          },
+          "water": {
+            "title": "Wasser dehnt sich bei 50 °C um 0.45 Promille je Grad aus",
+            "setting": "Wasser überall 50 °C.",
+            "reads": "Wie viel leichter Wasser von 49 auf 51 °C wird, je Grad.",
+            "why": "Prüft die Formel für die Dichte des Wassers an einer Tabelle. Deren Werte sind gerundet; erlaubt sind 2 %."
+          },
+          "heavy": {
+            "title": "Die schwere Flüssigkeit ist 60 % dichter als Wasser",
+            "setting": "Die Lampe der Seite.",
+            "reads": "Die Dichte von Tetrachlormethan durch die des Wassers, beide bei 20 °C.",
+            "why": "Prüft die Flüssigkeit, die das Wachs schwer macht. Die Quelle sagt «etwa 60 %»; erlaubt ist 1 %."
+          },
+          "even": {
+            "title": "Gleich schwer bei 49.3 °C, von Hand",
+            "setting": "Die Lampe der Seite.",
+            "reads": "Die Temperatur, bei der Wachs und Wasser gleich schwer sind.",
+            "why": "Prüft die Kreuzung der beiden Linien mit den Dichten des amerikanischen Normeninstituts NIST. Erlaubt ist ein Promille.",
+            "step": "Bei 45 °C wiegt ein Liter Wachs 2.24 g mehr als Wasser, bei 50 °C 0.38 g weniger. Dazwischen gerade verbunden: 45 + 5 · 2.24/(2.24 + 0.38) = 49.28 °C."
+          },
+          "lighter": {
+            "title": "Unten ist das Wachs 2.8 g leichter",
+            "setting": "Wasser unten 55 °C.",
+            "reads": "Um wie viel ein Liter Wachs bei 55 °C leichter ist als ein Liter Wasser.",
+            "why": "Prüft den kleinen Unterschied, der die Lampe antreibt. Erlaubt sind 2 Promille.",
+            "step": "Wachs: 1/(0.546/758.7 + 0.454/1524.9) = 982.9 g. Wasser: 985.7 g. Unterschied: 2.8 g."
+          },
+          "round": {
+            "title": "Eine Runde der mittleren Kugel: 6.2 Minuten",
+            "setting": "Die Lampe der Seite.",
+            "reads": "Eine Runde der mittleren Kugel, vom Boden zum Boden.",
+            "why": "Prüft Erwärmen, Aufsteigen, Abkühlen und Sinken zusammen, mit einem zweiten Rechenverfahren. Erlaubt sind 3 Promille.",
+            "step": "Dieselben Gleichungen für Temperatur und Bewegung, Schritt für Schritt nach Heun, 50 Schritte in der Sekunde, von einem Abheben zum nächsten: 6.21 Minuten."
+          }
+        }
+      }
+    }
+  }
+}

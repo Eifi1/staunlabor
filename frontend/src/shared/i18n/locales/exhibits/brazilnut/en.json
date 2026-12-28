@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "brazilnut": {
+      "view_jar": "A jar from the side: one big nut among 100 small grains",
+      "view_rise": "How high the nut lies after every shake",
+      "view_sizes": "How many shakes it takes until the nut is on top, by its width",
+      "view_held": "A grain on the floor, beside it a disc of the same size and one three times as wide",
+      "at": {
+        "jar": "You are looking at a jar from the side. The big disc is the nut, the small ones are grains. A shake here means: everything is lifted a little and falls back down. The coloured grains are those that lie deeper than the nut.",
+        "try": "Shake it and watch the gap that opens under the nut as things fall. Who gets in first? Then make the nut smaller, until it is only as big as a grain."
+      },
+      "jar": {
+        "nut": "Nut",
+        "caption": "The height on the left is in grain widths."
+      },
+      "rise": {
+        "axis_shakes": "shakes",
+        "axis_height": "height in grain widths",
+        "surface": "surface",
+        "caption": "The line shows the nut’s lowest point, the dashed one the surface of the grains. Faint behind it: the last nut that got to the top."
+      },
+      "sizes": {
+        "axis_size": "width of the nut, in grain widths",
+        "axis_shakes": "shakes until it is on top",
+        "lift": "lifted by {{lift}} grain widths"
+      },
+      "play": {
+        "title": "Shake it",
+        "hint": "When the nut lies on top for the first time, the jar stops. You can go on shaking after that. Mix again fills the grains in differently.",
+        "again": "Mix again",
+        "size": "Width of the nut, in grain widths",
+        "size_hint": "At 1 it is as big as a grain.",
+        "lift": "Height of a shake, in grain widths",
+        "lift_hint": "How far everything is lifted before it falls.",
+        "pace": "Shown",
+        "paces": {
+          "falls": "every fall",
+          "shakes": "fast, results only"
+        },
+        "status": {
+          "ready": "The nut lies at the bottom, with {{grains}} grains around and above it.",
+          "going": "Shakes: {{shakes}}. The nut lies {{height}} grain widths above the floor. Grains deeper than the nut: {{below}}.",
+          "top": "Shakes: {{shakes}}. The nut is on top.",
+          "first": "It first got there at shake {{first}}.",
+          "end": "The experiment ends here."
+        },
+        "shakes_tile": "Shakes",
+        "below_tile": "Grains deeper than the nut",
+        "nut_tile": "Of 100 tries to sink, the nut succeeds in",
+        "grain_tile": "Of 100 tries to sink, a grain succeeds in"
+      },
+      "sweet": {
+        "answer": "In this jar, because small grains slip into the gaps under the nut before it can fall back. Shaking opens small gaps everywhere. For a grain a narrow one is enough. The nut needs room under its whole width, and that is less common. So bit by bit it comes to rest higher, until nothing lies above it. In a real jar other things can play a part, as told further down.",
+        "tries": "This can be counted. In this model a grain succeeds in about one of ten tries to slip deeper, over the whole way up. The nut, three times as wide, succeeds in only about 7 of 100. The difference is small, but it adds up shake after shake.",
+        "sizes": "The wider the nut, the faster it mostly goes. If every shake lifts everything by one grain width, a nut 1.5 grain widths wide is on top here after {{small}} shakes on average, one twice as wide as a grain after {{double}}, and one three times as wide after {{triple}}.",
+        "sizes_caption": "Ten jars each: the dot is their mean, the bar shows how much they scatter.",
+        "equal": "And a disc only as big as the grains? It wanders about, now higher, now lower. Of ten such discs only {{up}} were ever on top within {{shakes}} shakes.",
+        "rolls": "In a real jar there is often something more. In 1993 James Knight, Heinrich Jaeger and Sidney Nagel shook a large glass bead in a cylinder full of small ones. There the whole filling rolled over: up in the middle, and down along the wall in a thin stream. The large bead was carried up and did not fit into the thin stream at the top. In their experiment that was the reason, not the gaps. The jar on this page has walls without friction, so nothing rolls.",
+        "scan": "In 2021 researchers used X-rays to watch real Brazil nuts among peanuts. The mix was not shaken but sheared to and fro. The first nut was in the top tenth after {{one}} cycles, two more after {{three}}. The others stayed below. A nut only rose once it had turned upright far enough.",
+        "weight": "Weight does not count in this model, but in reality it does. In experiments a large, light piece even sank to the bottom as long as there was air between the grains. Without air it rose."
+      },
+      "model": {
+        "intro": "Anthony Rosato and three colleagues described the model in 1987. It knows no forces, only room. After each lift one disc after another, drawn by lot, tries to get a little deeper.",
+        "try": "The new place is a random bit to the left or right and a random bit deeper, never higher.",
+        "free": "The try only counts if the disc overlaps no other there: the middles must be at least as far apart as the two half widths together. The walls and the floor are in the way too.",
+        "wedge": "Why does a single grain hold up a nut? Because the nut overhangs it. If a grain lies beside a disc of the same size, both stay on the floor. A wide nut reaches over the grain and rests on it.",
+        "held_caption": "Both times the middle of the grain is one grain width beside the middle of the other disc. To the left of each stands how high it is held, in grain widths.",
+        "held": "This is how high above the floor a grain holds the nut when its middle is c beside the nut’s. At c = 1 it is {{equal}} for a disc the size of a grain, {{two}} for one twice as wide and {{three}} grain widths for one three times as wide.",
+        "not_sieve": "It is not a sieve. In a sieve small grains fall through between the big ones. Here a single nut lies among nothing but grains, and even a nut 1.5 grain widths wide rises.",
+        "sieve": "Only from this width on does a grain fit through the gap between three nuts that touch: {{sieve}} grain widths. The nut on this page is at most {{most}} grain widths wide.",
+        "sandpile_link": "How steep a heap of grains gets:",
+        "shakerfeed_link": "Shaking can bring other things up too:"
+      },
+      "computed": {
+        "rounds": "The jar holds {{grains}} grains and one nut and is {{box}} grain widths wide. A try reaches at most {{reach}} grain widths to the side and as far down. The fall is over when a round of tries hardly lowers the discs any more.",
+        "top": "The nut counts as on top when its highest point is as high as the surface. The surface is the mean of the ten highest grains. A grain counts as deeper than the nut when its middle is below the nut’s lowest point.",
+        "own": "How wide the jar is, how far a try reaches and when a fall is over is our own choice. With other values the nut needs more shakes or fewer. So the numbers hold for this model and not for your muesli.",
+        "other": "Another model, from 1992, lets a large ball rise only when it is {{other}} times as wide as the small ones. No such limit shows here, and in experiments smaller ones rose too.",
+        "left_out": "Weight, friction, air and the third dimension are left out. A real Brazil nut is also oblong and not a circle."
+      },
+      "symbols": {
+        "place": "place of the disc, in grain widths",
+        "wanted": "place it tries",
+        "lots": "random numbers between 0 and 1",
+        "delta": "farthest try, 0.5 grain widths",
+        "other": "place of another disc",
+        "si": "width of the disc that tries",
+        "sj": "width of the other disc",
+        "h": "height at which the nut is held, in grain widths",
+        "s": "width of the nut, in grain widths",
+        "c": "distance of the middles sideways, in grain widths",
+        "sieve": "width from which grains fit through the gaps, in grain widths"
+      }
+    },
+    "checks": {
+      "cases": {
+        "brazilnut": {
+          "top": {
+            "title": "A nut three times as wide comes to the top",
+            "setting": "The nut is 3 grain widths wide, each shake lifts by 1. Three jars are tested, each shaken at most 100 times.",
+            "reads": "Jars in which the nut is on top, divided by all.",
+            "why": "Checks the first thing the source says: the large ball rises to the top."
+          },
+          "double": {
+            "title": "One only twice as wide comes to the top too",
+            "setting": "The nut is 2 grain widths wide, the rest as before.",
+            "reads": "Jars in which the nut is on top, divided by all.",
+            "why": "Checks that in this model there is no limit at 2 grain widths, as the source says."
+          },
+          "sieve": {
+            "title": "Only from 6.46 on do grains simply fall through",
+            "setting": "Nothing to set: this page has no nuts that wide.",
+            "reads": "Width of the large discs divided by that of the small ones at which a grain just fits into the gap between three.",
+            "why": "Checks that the nut does not rise because grains fall through a sieve."
+          },
+          "alone": {
+            "title": "Alone in the jar the nut sinks unhindered",
+            "setting": "Nothing to set: the nut is 3 grain widths wide and high above the floor, without a single grain.",
+            "reads": "How far it sinks in one try on average.",
+            "why": "Checks the rule for a try. Alone, a nut sinks almost as fast as a grain, which manages 0.243 on average: it is the others that hold it up.",
+            "step": "The source gives the rule: a random bit to the side or down. Downwards that is 0.25 on average. Sideways the nut has 10 − 3 = 7 grain widths, and one try in 28 hits a wall: 0.25 · 27/28 = 0.241."
+          },
+          "held": {
+            "title": "A grain holds the nut 0.73 up",
+            "setting": "Nothing to set: a grain lies on the floor, its middle 1 grain width beside that of a nut 3 grain widths wide.",
+            "reads": "The deepest place the nut can still have.",
+            "why": "Checks the test for overlap, on which every try depends.",
+            "step": "The source only asks that nothing overlaps. The middles are then 2 grain widths apart, 1 of it sideways, so √(4 − 1) = 1.732 in height. Plus 0.5 for the grain, less 1.5 for the nut: 0.732."
+          }
+        }
+      },
+      "symbols": {
+        "brazilnut_p": "share of jars in which the nut comes to the top",
+        "brazilnut_n": "jars in which it is on top",
+        "brazilnut_N": "jars tested, 3",
+        "brazilnut_sieve": "width from which grains fit through the gaps, in grain widths",
+        "brazilnut_d": "mean sinking in one try, in grain widths",
+        "brazilnut_delta": "farthest try, 0.5 grain widths",
+        "brazilnut_b": "width of the jar, 10 grain widths",
+        "brazilnut_s": "width of the nut, 3 grain widths",
+        "brazilnut_h": "height at which the nut is held, in grain widths",
+        "brazilnut_c": "distance of the middles sideways, 1 grain width"
+      }
+    }
+  }
+}

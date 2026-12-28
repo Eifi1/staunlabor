@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "levers": {
+      "view_scene": "A szerszám oldalról: két kar egy csuklón, közöttük a teher, nyilakkal a kéz ereje a karokon és a karoké a terhen",
+      "view_chart": "A teher ereje és útja a kéz erejének és útjának többszöröseként, a teher helye szerint a karon",
+      "at": {
+        "tools": "Három szerszám a konyhából és a fürdőszobából: egy olló, egy diótörő és egy csipesz. Mindegyik két kar egy csuklón. Ön az egyik helyen összenyomja a karokat, azok pedig egy másik helyen összeszorítanak valamit.",
+        "points": "Minden karon három pont számít: a forgáspont a csuklóban, a kéz helye és a teher helye. A teher itt az, amit a karok összeszorítanak. Mozgassa a kezet és a terhet, és nézze meg, mi lesz az erőből és az útból."
+      },
+      "play": {
+        "title": "Szerszámot választani, a terhet mozgatni, összenyomni",
+        "hint": "A diótörőn tolja a terhet a csuklótól távolabb, amíg túl nem ér a kézen. Vagy cserélje fel a kettőt egy nyomással.",
+        "caption": "Méretarányos; az olló kisebbre van rajzolva, mint a másik kettő. Halványan: a nyitott szerszám. A nyilak azt mutatják, mekkora erővel nyomja a kéz mindegyik kart, és mindegyik kar a terhet; hosszuk az erők arányát követi. A teher csak jelzés.",
+        "swap": "Kéz és teher cseréje",
+        "tool": "Szerszám",
+        "tools": {
+          "scissors": "Olló",
+          "nutcracker": "Diótörő",
+          "tweezers": "Csipesz"
+        },
+        "squeezed": "Összenyomva",
+        "squeezed_hint": "A kéz útjának mekkora része van meg. 100 %-nál a szerszám zárva van.",
+        "load_cm": "Csuklótól a teherig",
+        "load_cm_hint": "Milyen messze van a forgásponttól az, amit a karok összeszorítanak.",
+        "hand_cm": "Csuklótól a kézig",
+        "hand_cm_hint": "Milyen messze nyom a kéz a forgásponttól.",
+        "hand_n": "A kéz ereje",
+        "hand_n_hint": "A két kar mindegyikére. A modellben az egész úton ugyanakkora.",
+        "way_mm": "A kéz útja",
+        "way_mm_hint": "Ennyit mozdítja a kéz mindkét kart a nyitott szerszámtól a zártig.",
+        "gain": "A teher ereje osztva a kéz erejével",
+        "load_n": "A teherre ható erő",
+        "load_mm": "A teher útja",
+        "work": "Munka karonként",
+        "joint": "Erő a csuklóban",
+        "status": {
+          "none": "A kéz és a teher ugyanott van: egyikük sincs középen.",
+          "first": "Első fajta: a forgáspont van középen.",
+          "second": "Második fajta: a teher van középen.",
+          "third": "Harmadik fajta: a kéz van középen.",
+          "more": "Több erő, kevesebb út: {{load}} N {{hand}} N helyett, de csak {{way}} mm {{hand_way}} mm helyett.",
+          "less": "Kevesebb erő, több út: csak {{load}} N {{hand}} N helyett, viszont {{way}} mm {{hand_way}} mm helyett.",
+          "same": "Az erő és az út a két helyen gyakorlatilag egyforma.",
+          "cracks": "Egy kemény dió eltörne: elég neki {{nut}} N.",
+          "holds": "Egy kemény dió kitartana: a feltöréséhez a kéznek {{need}} N erővel kellene nyomnia."
+        }
+      },
+      "scene": {
+        "hand": "Kéz:",
+        "load": "Teher:",
+        "pivot": "Forgáspont"
+      },
+      "chart": {
+        "times": "ennyiszerese a kéznél lévőnek",
+        "place": "csuklótól a teherig, cm",
+        "second": "második fajta",
+        "third": "harmadik fajta",
+        "force": "a teherre ható erő",
+        "way": "a teher útja",
+        "caption": "Szerszám, amelynek a végén van a csuklója, a kéz 8 cm-re tőle (szaggatott függőleges vonal). Tőle balra diótörő, jobbra csipesz."
+      },
+      "sweet": {
+        "answer": "A diótörőben a dió közel van a csuklóhoz, a kéz pedig messze kint. Az oldal diótörőjén a kéz négyszer olyan messze van a csuklótól, mint a dió, így ebben a modellben 70 N-ból 280 N lesz. A csipesznél fordítva van: az ujjak a csukló közelében nyomnak, a hegyek messze kint vannak, és 70 N-ból 28 N lesz. Ugyanannak a kemény diónak a feltöréséhez a kéznek a diótörőn 68,5 N kellene, a csipeszen 685 N, tízszer annyi.",
+        "order": "Pedig majdnem ugyanaz a szerszám: két kar, a végén a csukló. Csak a sorrend számít. Aki a terhet a csuklótól távolodva a kézen túlra tolja, a diótörőből csipeszt csinál. A két görbe pontosan ott metszi egymást, ahol a kéz nyom.",
+        "why": "A csipesz ettől még nem rosszabb. Amit erőben veszít, azt útban kapja meg: mindegyik hegy 20 mm-t mozdul, amikor az ujjak mindegyik kart 8 mm-rel nyomják be. Így tágra nyílik és finoman szorít, egy szőrszálhoz vagy szálkához pedig nem is kell több. A diótörőben ezzel szemben mindegyik kar csak 2 mm-t mozdul a diónál."
+      },
+      "model": {
+        "intro": "Az emelő merev kar, amely egy rögzített pont körül fordul el. Az olló, a diótörő és a csipesz két-két ilyen kar, egymás tükörképei egy csuklón. Elég az egyiket kiszámolni: a terhet mindkét oldalról ugyanakkora erő nyomja.",
+        "force": "Az erő és a forgásponttól mért távolság szorzata, a forgatónyomaték, a két helyen egyenlő. Aki kijjebb nyom, annak kevesebb erő kell.",
+        "force_numbers": "Az oldal diótörőjén a kéz 14 cm-re van a csuklótól, a dió 3,5 cm-re: négyszeres erő. A csipeszen 4 cm és 10 cm: 0,4-szeres. Az ollón 8 cm és 4 cm: kétszeres. A pengén előrébb haladva ez csökken, 8 cm-nél már nincs nyereség.",
+        "way": "A két hely ugyanakkora szöggel fordul el, tehát minél kijjebb van, annál hosszabb az útja. Az erő és az út szorzata, a munka, ezért mindkét helyen ugyanannyi: az emelő semmit sem ad ingyen.",
+        "way_numbers": "Ha a kéz 70 N erővel nyom 8 mm-en át, az karonként 0,56 J. A diótörő ebből 280 N-t csinál 2 mm-en, a csipesz 28 N-t 20 mm-en, az olló 140 N-t 4 mm-en.",
+        "first": "Első fajta: a forgáspont a kéz és a teher között van, mint az ollónál, a fogónál és a mérleghintánál. Itt mindkettő lehetséges, több erő vagy több út, aszerint, melyik oldal a hosszabb.",
+        "second": "Második fajta: a teher a forgáspont és a kéz között van, mint a diótörőnél és a sörnyitónál. A kéz mindig kijjebb van, tehát mindig erőt nyerünk.",
+        "to_wheelbarrow": "Ez is a második fajta, a kerék a forgáspontja:",
+        "third": "Harmadik fajta: a kéz a forgáspont és a teher között van, mint a csipesznél és a grillfogónál. Mindig utat nyerünk és erőt veszítünk. Ide tartozik az állkapocs és az alkar is.",
+        "to_forearm": "Harmadik fajtájú emelő csontból és izomból:",
+        "joint": "A csuklónak is tartania kell. Ha középen van, a két erőt együtt viseli, az ollónál 210 N-t. Ha a végén van, a különbségüket: a diótörőnél szintén 210 N-t, a csipesznél 42 N-t.",
+        "left_out": "Kimaradt: a csukló súrlódása, a karok hajlása, a csipeszt nyitó rugó és a karra ferdén nyomó erők. A modellben a kéz az egész úton egyforma erővel nyom; az igazi dió előbb ellenáll, aztán hirtelen törik el. A 274 N egy kemény héjú fajta méréséből származik, szabadon összenyomva. Más dióknak több vagy kevesebb kell, és az is számít, melyik oldalról nyomjuk."
+      },
+      "computed": {
+        "system": "Nincs szükség időlépésekre. Minden egyetlen arányból következik: a kéz távolsága osztva a teher távolságával.",
+        "solved": "Fent a teherre ható erő, középen a teher útja. Lent az az erő, amely a kéznek a kemény dióhoz kellene. Az emelő fajtája a három pont sorrendjéből adódik.",
+        "browser": "A böngésző ezt a csúszkák minden mozdulatánál újra kiszámolja."
+      },
+      "symbols": {
+        "F": "a kéz ereje egy karon",
+        "a": "a kéz távolsága a csuklótól",
+        "N": "a teherre ható erő, mindkét oldalról",
+        "b": "a teher távolsága a csuklótól",
+        "sa": "a kéz útja",
+        "sb": "a teher útja",
+        "J1": "erő a csuklóban, ha középen van",
+        "J23": "erő a csuklóban, ha a végén van",
+        "FW": "a kéz ereje, amely feltör egy kemény diót",
+        "W": "az az erő, amelynél egy kemény dió eltört, 273,96"
+      }
+    },
+    "checks": {
+      "cases": {
+        "levers": {
+          "nut": {
+            "title": "Egy tankönyvi feladat diótörője: 138 font",
+            "setting": "A kéz 5,75 hüvelykre (14,6 cm) a csuklótól, a dió 0,75 hüvelykre (1,9 cm), a kéz ereje 18 font (80,1 N).",
+            "reads": "Den Hartog „Mechanics” című könyvének 18. feladata, megoldás: 18 fontból 138 font lesz, 7,67-szer annyi.",
+            "why": "A teherre ható erőt veti össze egy, a weben közzétett megoldással. 138 font 613,9 N. Megengedett: 10⁻⁹."
+          },
+          "joint": {
+            "title": "Amit a csukló tart: 120 font",
+            "setting": "Ugyanaz a diótörő: 5,75 és 0,75 hüvelyk, 18 font.",
+            "reads": "Ugyanaz a megoldás, b rész: a karokat a végükön összekötő darabot 120 font húzza.",
+            "why": "A csuklóban ható erőt veti össze egy, a weben közzétett megoldással. 120 font 533,8 N. Megengedett: 10⁻⁹."
+          },
+          "scissors": {
+            "title": "Az oldal ollója: 140 N",
+            "setting": "A kéz 8 cm-re a csukló egyik oldalán, a teher 4 cm-re a másikon, 70 N.",
+            "reads": "OpenStax, College Physics 2e, 9.5: a kimenő erő és a bemenő erő aránya az erőkarok aránya, és ez az emelőkre általában igaz.",
+            "why": "Egy első fajtájú emelőt vet össze a tankönyv törvényével. Megengedett: 10⁻⁹."
+          },
+          "half": {
+            "title": "Fele nyereség, kétszeres erő: 10 N",
+            "setting": "A kéz 5 cm-re a csuklótól, a teher 10 cm-re, a kéz ereje 20 N.",
+            "reads": "A Hofstra University munkalapja: a 0,5-szeres erőnyereség azt jelenti, hogy kétszer akkora erő kell.",
+            "why": "Egy harmadik fajtájú emelőt ellenőriz: 10 N-hoz a tehernél a kéznek 20 N-t kell adnia. Megengedett: 10⁻⁹."
+          },
+          "way": {
+            "title": "Kétszeres út: 16 mm",
+            "setting": "Ugyanaz az emelő, 5 és 10 cm; a kéz 8 mm-t mozdul.",
+            "reads": "Ugyanaz a munkalap: az erőnyereség a kéz útja osztva a teher útjával is.",
+            "why": "Az utat ellenőrzi: 0,5-szeres erőnyereségnél a teher kétszer akkora utat tesz meg, mint a kéz. Megengedett: 10⁻⁹."
+          },
+          "walnut": {
+            "title": "A dió a csipeszben: 684,9 N",
+            "setting": "Az oldal csipesze: az ujjak 4 cm-re a csuklótól, a hegyek 10 cm-re.",
+            "reads": "Kermani és mások (2023): egy kemény dió héja szabadon terhelve 273,96 N-nál tört el. OpenStax: az emelő törvénye.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi: mekkora erővel kellene a kéznek a csipeszt nyomnia egy dióhoz. Megengedett: 10⁻⁹.",
+            "step": "Az emelő törvénye a kéz erejére rendezve: a dió ereje szorozva 10 cm-rel, osztva 4 cm-rel, 273,96 N szorozva 2,5-del."
+          }
+        }
+      },
+      "symbols": {
+        "levers_F": "a kéz ereje egy karon",
+        "levers_N": "a teherre ható erő",
+        "levers_a": "a kéz távolsága a csuklótól",
+        "levers_b": "a teher távolsága a csuklótól",
+        "levers_J": "erő a csuklóban",
+        "levers_sa": "a kéz útja",
+        "levers_sb": "a teher útja",
+        "levers_FW": "a kéz ereje, amely feltör egy kemény diót",
+        "levers_W": "az az erő, amelynél egy kemény dió eltört"
+      }
+    }
+  }
+}

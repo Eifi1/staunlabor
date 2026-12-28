@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "applause": {
+      "at": {
+        "hall": "After a good concert the applause patters: everyone claps fast and out of time. All at once the whole hall claps to one beat. Nobody gave it, and after a while it is gone again.",
+        "play": "Here a thousand people sit in a hall. Each has a pace of their own and adjusts a little to what they hear of all the others. First they clap fast, then half as fast, then gradually faster again. That pace is set by us. The beat is set by nobody."
+      },
+      "view_hall": "On the left the hall with people clapping, on the right everyone as a dot on a dial",
+      "view_chart": "How many clapped at once over the last ten seconds, and how well they were in time",
+      "view_trade": "Being in time and the number of claps, by how fast people clap",
+      "play": {
+        "title": "A hall without a conductor",
+        "hint": "Watch and listen to one whole round of applause, 34 seconds long. Then let the hall clap only fast or only half as fast, and change how much people listen to one another.",
+        "mode": "Pace",
+        "modes": {
+          "evening": "Whole applause",
+          "fast": "Fast",
+          "half": "Half as fast"
+        },
+        "count": "People",
+        "again": "New audience",
+        "heed": "Listening to one another",
+        "heed_hint": "By so many claps a second someone who is a quarter of a clap behind speeds up when all the others clap exactly together. At 0 nobody listens to the others.",
+        "spread": "Spread of the paces",
+        "spread_hint": "About two people in three are no further than this from the mean pace.",
+        "rate": "Fast pace",
+        "rate_hint": "Claps a second, the mean of everyone. “Half as fast” is half of it.",
+        "sound_hint": "A noise that swells with every clap. It does not sound like a real hall.",
+        "caption": "Left: heads and hands. On the right each person is a dot on a dial that turns along at the mean pace: those who clap together stand in the same place. The longer the blue arrow, the better they are in time.",
+        "order_tile": "In time, mean over 3 s",
+        "claps_tile": "Claps per person and second",
+        "spread_tile": "Spread of the paces now",
+        "limit_tile": "Listening a beat needs now",
+        "status": {
+          "alone": "Nobody listens to the others. Everyone claps at their own pace, and no beat appears.",
+          "start": "Everyone claps as they please.",
+          "beat": "The hall claps to one beat: {{order}} % in time, at {{pace}} claps a second.",
+          "some": "Some clap to a beat: {{order}} % in time. In a very large hall it would come to {{settles}} % at this pace.",
+          "soon": "Everyone still claps out of time. But at this pace a beat can appear: in a very large hall it would come to {{settles}} % in time.",
+          "fading": "They are a little in time: {{order}} %. At {{pace}} claps a second the paces are too far apart: in a very large hall no beat would last.",
+          "scattered": "Everyone claps out of time. At {{pace}} claps a second the paces are too far apart for a beat."
+        }
+      },
+      "chart": {
+        "time": "seconds",
+        "share": "per cent",
+        "claps": "clapping at the same moment",
+        "order": "in time",
+        "caption": "Each bar counts a twenty-fifth of a second. The steady noise turns into separate bursts with silence between them."
+      },
+      "trade": {
+        "pace": "claps a second",
+        "percent": "per cent",
+        "order": "in time, in a very large hall",
+        "claps": "number of claps, compared with fast",
+        "caption": "With your settings. The dots: at half and at full pace."
+      },
+      "sweet": {
+        "half": "The trick is the half pace. Whoever leaves out every second clap also halves the difference to the neighbour: instead of 4 and 5 claps a second it is 2 and 2.5. Listening evens out small differences, not large ones.",
+        "numbers": "In our hall the paces of fast clapping spread by 0.58 claps a second. A beat would then need a listening of 0.93, and people have only 0.65. At half the pace 0.46 is enough. About ten seconds after the change the beat is there.",
+        "again": "But in time there are only half as many claps, and on average the applause gets quieter. That is how the researchers who measured it explain why the beat is lost: the keen audience wants to be louder, claps faster, and the paces drift apart again. Here a beat lasts only up to 2.8 claps a second. Both at once, loud and in time, works in this model only if people listen to one another more.",
+        "learnt": "How does an audience know that it has to slow down? The model does not say. The researchers suspect that one has to know the game. In Romania and Hungary, where they made their recordings, it was an everyday thing, elsewhere it was rare.",
+        "metronomes": "Metronomes find their beat through a board that moves:",
+        "firefly": "Fireflies that are all equally fast need no half pace:"
+      },
+      "model": {
+        "intro": "Imagine a turning hand for each person. When it points up, they clap. Each hand turns at its own pace and is drawn a little towards the others. This model is Yoshiki Kuramoto's. Zoltán Néda and his colleagues applied it to applause in 2000.",
+        "turning": "How fast a hand turns: at its own pace, plus a pull towards the mean direction of all. Whoever is behind speeds up, whoever is ahead slows down. The pull grows as they get in time: the more have joined, the more they carry along.",
+        "order": "The mean of all hands is an arrow too. Its length says how well they are in time: 1 when all clap at once, close to 0 when they are spread evenly.",
+        "limit_intro": "Whether a beat appears is a contest between the listening and the spread of the paces. Kuramoto's model gives the limit exactly for a hall without end.",
+        "limit": "The listening has to be at least this strong. The limit grows with the spread. Half the pace means half the spread, and so half the limit.",
+        "settled": "Above the limit the hall settles at a fixed value, the r that solves this equation. At half the pace and with the values at the start it is 81 %. The rest is missing because faster people run a little ahead within the beat, and the fastest and slowest do not keep up at all.",
+        "measured": "The researchers measured 73 pupils who clapped one by one. From their figure we read about 4 claps a second for fast and 2 for slow clapping. The spread of the slow clapping was even 2.5 times smaller, not just half as large as here."
+      },
+      "computed": {
+        "system": "The computer works out one equation for each person, a thousand together, 50 times a second. As all listen only to the common arrow, it needs that arrow just a few times a step and does not have to compare every pair.",
+        "step": "One step after Runge and Kutta: four times it is asked how fast the hand turns, and the weighted mean moves it on.",
+        "evening": "“Whole applause” follows a plan: 6 seconds fast, 12 seconds half as fast, then steadily faster for 16 seconds up to the first pace. The researchers, too, imposed the change in their simulation. The computer draws everyone's own pace from a bell curve.",
+        "paper": "The spread of 14.5 % of the pace is taken from their simulation with 70 people. How strongly people in a hall listen to one another we found measured nowhere. Our 0.65 is chosen so that no beat appears when fast, and one does when slow.",
+        "left_out": "Left out: a clap is a short bang and not a pull that acts all the time. One hears the neighbours louder than the last row, sound takes time to cross the hall, and nobody keeps their pace exactly."
+      },
+      "symbols": {
+        "theta": "angle of the hand of person i; at the very top they clap",
+        "t": "time, s",
+        "s": "pace as a share of the fast one: 1 or a half",
+        "omega": "own fast pace of person i, rad/s (one clap is 2π)",
+        "K": "how much people listen to one another, rad/s; the slider shows K divided by 2π",
+        "r": "how well they are in time, from 0 to 1",
+        "psi": "direction of the mean arrow",
+        "N": "number of people",
+        "Kc": "least listening that gives a beat, rad/s",
+        "sigma": "spread of the fast paces (standard deviation), rad/s",
+        "g": "bell curve of the paces about their middle, s",
+        "angle": "angle by which someone is ahead of the beat",
+        "now": "angle of a hand at time t",
+        "h": "length of a step, 0.02 s",
+        "k": "the four turning speeds asked for in one step, rad/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "applause": {
+          "limit": {
+            "title": "How much listening it takes",
+            "setting": "1000 people, all fast: 4 claps a second, spread 14.5 %.",
+            "reads": "Wikipedia, Kuramoto model: the limit is 2 divided by π and by the height of the bell curve in its middle.",
+            "why": "Checks the limit for fast clapping: 0.926 claps a second. The hall listens with only 0.65, so no beat appears."
+          },
+          "paper": {
+            "title": "The researchers' simulation",
+            "setting": "70 people, fast 1 clap a second, spread 1/6.9 of it, listening 0.127; set to half the pace.",
+            "reads": "Néda and others, 2000, equation 4 and section V: with these numbers all clap out of time, and after the halving the beat appears.",
+            "why": "Checks the limit at the fast pace against their equation: 0.231, more than the 0.127 in the hall. Halved it is 0.116, which is less. For the listening the researchers give 0.8 a second. As we read it, that fits their equation only if it is meant in rad/s, but the limit in claps a second: 0.8/2π = 0.127."
+          },
+          "settled": {
+            "title": "How well in time they get",
+            "setting": "1000 people, half as fast: 2 claps a second, spread 14.5 %, listening 0.65.",
+            "reads": "Wikipedia, Kuramoto model: the equation for the value a hall without end settles at.",
+            "why": "Checks its solution, 0.812. By hand r is put into the equation again and again until it no longer changes. The page finds it by halving."
+          },
+          "near": {
+            "title": "Just above the limit",
+            "setting": "1000 people, half as fast, listening 0.467: one per cent above the limit.",
+            "reads": "Wikipedia, Kuramoto model: just above the limit, being in time grows with the root of the distance from it.",
+            "why": "Checks this approximation: 0.177 by hand, 0.175 on the page. Just one per cent above the limit already gives 18 % in time. 2 % are allowed, as the approximation is exact only very close to the limit."
+          },
+          "crowd": {
+            "title": "A thousand people, step by step",
+            "setting": "1000 people, half as fast, listening 0.65; measured after 20 seconds.",
+            "reads": "Wikipedia, Kuramoto model: how well a hall without end is in time.",
+            "why": "Checks the computed run, the mean of three audiences: 0.805 against 0.812. 3 % are allowed, as a thousand drawn paces never give exactly the bell curve."
+          },
+          "quieter": {
+            "title": "In time there are fewer claps",
+            "setting": "1000 people, half as fast, measured after 20 seconds.",
+            "reads": "Néda and others, 2000: the applause gets quieter on average because in time there are fewer claps a second.",
+            "why": "Checks the claps per person and second: 1.97 counted against 2. 2 % are allowed, as the three seconds of counting do not end with a clap.",
+            "step": "Fast means 4 claps a second. With twice the wait between two claps half of them remain: 4 / 2 = 2."
+          }
+        }
+      },
+      "symbols": {
+        "applause_kc": "least listening that gives a beat, claps a second",
+        "applause_g0": "height of the bell curve in its middle, s",
+        "applause_D": "spread of the paces, rad/s",
+        "applause_r": "how well they are in time, from 0 to 1",
+        "applause_k": "how much people listen to one another, claps a second",
+        "applause_g": "bell curve of the paces about their middle, s",
+        "applause_theta": "angle by which someone is ahead of the beat",
+        "applause_mu": "how far the listening is above the limit, as a share of it",
+        "applause_g2": "curvature of the bell curve in its middle, s³",
+        "applause_rbar": "how well they are in time, mean of three audiences",
+        "applause_ri": "how well audience i is in time",
+        "applause_i": "number of the audience, 1 to 3",
+        "applause_n": "claps per person and second",
+        "applause_s": "pace as a share of the fast one, here a half",
+        "applause_f": "fast pace, claps a second"
+      }
+    }
+  }
+}

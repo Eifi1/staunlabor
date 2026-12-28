@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "drone": {
+      "at": {
+        "drone": "Un petit drone flotte dans l’air. Il n’a ni gouvernail ni volet, seulement quatre hélices fixes qui tirent vers le haut. Deux tournent à gauche, deux à droite, toujours en sens contraire de leurs voisines. On ne peut changer que la vitesse de chacune.",
+        "page": "En haut, vous voyez le drone de dessus ; la pointe indique l’avant. Le nombre dans chaque hélice dit combien elle tire de plus ou de moins qu’en vol stationnaire. Choisissez un mouvement, lancez, et regardez quelles hélices tirent plus fort. Que se passe-t-il quand arrive une rafale ?"
+      },
+      "view_scene": "Le drone vu de dessus au-dessus du sol ; en dessous, vu de derrière et de droite, avec la traction de ses quatre hélices",
+      "view_chart": "Diagramme : la poussée des quatre hélices pendant le vol, comparée au vol stationnaire",
+      "view_patterns": "Quatre petits drones vus de dessus avec plus et moins sur les hélices, un par mouvement",
+      "scene": {
+        "above": "De dessus",
+        "behind": "De derrière",
+        "side": "De droite"
+      },
+      "chart": {
+        "order": "Ordre",
+        "gust": "Rafale",
+        "time": "Temps en s",
+        "front_left": "avant g.",
+        "front_right": "avant dr.",
+        "back_left": "arrière g.",
+        "back_right": "arrière dr."
+      },
+      "patterns": {
+        "climb": "monter",
+        "pitch": "pencher en avant",
+        "roll": "pencher à droite",
+        "turn": "pivoter à droite"
+      },
+      "play": {
+        "title": "Cinq secondes de vol",
+        "hint": "Donnez un ordre et lancez le vol. L’inclinaison et la montée valent une seconde, puis une seconde en sens inverse, pour que le drone freine. Il pivote pendant les deux secondes.",
+        "caption": "Montré {{pace}} fois plus lentement ; les hélices tournent bien plus lentement encore sur l’image qu’en réalité. Le drone reste au centre et le sol défile dessous : 25 cm d’une ligne à l’autre. Sur les deux images du bas, les lignes indiquent la hauteur, une tous les 50 cm.",
+        "chart_caption": "La poussée de chaque hélice pendant tout le vol. La ligne est sa poussée en vol stationnaire : au-dessus elle tire plus, en dessous moins. En haut à droite figure la valeur de l’écart maximal.",
+        "orders": {
+          "climb": "Monter",
+          "pitch": "En avant",
+          "roll": "À droite",
+          "turn": "Pivoter"
+        },
+        "pitch_deg": "Inclinaison vers l’avant",
+        "pitch_deg_hint": "En dessous de zéro, il penche vers l’arrière.",
+        "roll_deg": "Inclinaison vers la droite",
+        "roll_deg_hint": "En dessous de zéro, il penche vers la gauche.",
+        "turn_deg_s": "Rotation vers la droite",
+        "turn_deg_s_hint": "Dans le sens des aiguilles d’une montre, vu de dessus. En dessous de zéro, il tourne à gauche.",
+        "climb_m_s2": "Accélération vers le haut",
+        "climb_m_s2_hint": "En dessous de zéro, il descend.",
+        "brake": "Frein du régulateur",
+        "brake_hint": "Avec quelle force le régulateur s’oppose à tout basculement, d’autant plus qu’il est rapide. À zéro, il redresse seulement le drone, sans freiner.",
+        "air": "Air",
+        "air_gust": "avec rafale",
+        "air_calm": "calme",
+        "status": {
+          "ready": "Il est en vol stationnaire : les quatre hélices tirent autant.",
+          "first": "Première seconde : l’ordre vaut tel qu’il est réglé.",
+          "second": "Deuxième seconde : inclinaison et montée sont maintenant commandées à l’inverse.",
+          "turns": "L’ordre est seulement de pivoter.",
+          "none": "Aucun ordre : il reste en vol stationnaire.",
+          "after": "L’ordre est terminé. Il doit maintenant rester horizontal.",
+          "gust": "Une rafale le fait basculer vers la droite.",
+          "after_gust": "La rafale est passée. Le régulateur doit redresser le drone.",
+          "still": "Il est horizontal et immobile, à {{m}} m du départ.",
+          "drifts": "Il est horizontal, mais continue de dériver à {{v}} m/s.",
+          "sways": "Il se balance encore, jusqu’à {{deg}}°.",
+          "tipped": "Après {{t}} s, il a basculé de plus de {{deg}}°. Le modèle s’arrête ici."
+        },
+        "tiles": {
+          "hover": "Poussée par hélice en vol stationnaire",
+          "rpm": "Régime en vol stationnaire",
+          "most": "Poussée la plus forte, stationnaire = 100",
+          "least": "Poussée la plus faible, stationnaire = 100",
+          "top": "Vitesse maximale au sol",
+          "away": "Distance finale au départ",
+          "turned": "Rotation totale à la fin",
+          "tilt": "Plus forte inclinaison dès la rafale",
+          "brake": "Frein minimal nécessaire au régulateur"
+        }
+      },
+      "model": {
+        "intro": "Une hélice pousse de l’air vers le bas et est tirée vers le haut en retour. Cette force s’appelle la poussée. Elle croît avec le carré de la vitesse de rotation :",
+        "thrust": "Deux fois plus vite, c’est quatre fois plus de poussée. Le drone de la page pèse 429 g. En vol stationnaire, chaque hélice en porte un quart, 1,05 N, et fait pour cela environ 3450 tours par minute.",
+        "tilt_intro": "Si les deux hélices arrière tirent plus fort que les deux de devant, l’arrière se lève et le drone bascule vers l’avant. Cet effet de basculement s’appelle le couple. Sur le côté, c’est pareil, avec gauche et droite :",
+        "tilt": "La différence fait basculer, elle ne maintient pas : une fois l’inclinaison voulue atteinte, les quatre tirent de nouveau autant. À 15°, chacune tire 4 % de plus qu’en vol stationnaire, pour que le drone ne descende pas.",
+        "turn_intro": "Chaque hélice tourne contre la résistance de l’air et pousse ainsi le corps dans l’autre sens. En vol stationnaire, deux qui tournent à gauche et deux à droite se compensent. Si une paire tire plus fort, le drone pivote sur lui-même, vu de dessus en sens contraire de cette paire :",
+        "turn": "Ici, pas de long bras de levier. Un newton de différence fait pivoter le drone avec un bras de 3,0 cm, mais le fait basculer avec 12,6 cm. Pivoter demande donc plus de différence que basculer : 4,2 fois plus pour le même couple.",
+        "flight_intro": "Aucune hélice ne peut pousser vers l’avant. Il faut pour cela que tout le drone s’incline : la poussée pointe alors en biais vers l’avant. S’il garde sa hauteur, il accélère de",
+        "flight": "À 15°, cela fait 2,6 m/s². Redevenu horizontal, il continue simplement de voler. Pour s’arrêter, il doit se pencher en arrière aussi longtemps. Dans l’exemple de la page, il atteint ainsi 2,5 m/s et, par air calme, s’arrête après 2,6 m.",
+        "link_helicopter": "Un hélicoptère n’a qu’un grand rotor et en a donc besoin d’un second à l’arrière :"
+      },
+      "computed": {
+        "mix_intro": "Le régulateur calcule à l’inverse. Il sait quelle poussée totale et quels trois couples il veut, et les répartit entre les quatre hélices :",
+        "mix": "Les signes sont les motifs de plus et de moins de l’image dans la partie sur l’astuce. Chaque motif laisse intacts les trois autres mouvements. Le drone peut donc tout faire à la fois tant qu’aucun moteur n’atteint sa limite.",
+        "control_intro": "De lui-même, il ne reste pas droit, car rien ne le ramène à l’horizontale. Un régulateur mesure sans cesse l’inclinaison et le mouvement de bascule et demande un couple :",
+        "control": "La première partie redresse, la seconde freine. La rafale de la page incline le drone de 18°, puis le régulateur le rattrape. Mais il ne tient que l’inclinaison, pas l’endroit : le drone dérive ensuite de côté à 0,7 m/s. Pour rester sur place, il devrait aussi savoir où il est.",
+        "edge_intro": "Sans aucun frein, il se balance de plus en plus dès que quelque chose le pousse. C’est que la poussée suit l’ordre avec un peu de retard : le moteur a besoin de temps pour tourner plus vite. Il ne se calme que si",
+        "edge": "Avec les nombres de la page, la limite est de 2,5 par seconde. À zéro, le drone de l’exemple se renverse après 1,7 s, même sans rafale. La condition découle du critère de Routh et Hurwitz, tant qu’aucun moteur n’atteint sa limite.",
+        "link_autopilot": "La même idée, avec trois parties, garde la vitesse d’une voiture en côte :",
+        "data": "La masse, les bras, l’inertie et la poussée viennent d’un tableau sur le Parrot AR.Drone 2.0 (M. Karahan, 2023), les limites de régime de données sur sa version précédente. Le retard des moteurs, 39 ms, a été mesuré sur un autre petit drone. La force du régulateur et celle de la rafale sont supposées.",
+        "left_out": "Ne sont pas calculés : la résistance de l’air, qui freine un drone en vol, l’influence des trois rotations l’une sur l’autre, qui compte aux fortes inclinaisons, l’effet gyroscopique des hélices et les erreurs des capteurs."
+      },
+      "sweet": {
+        "trick": "Le drone se dirige par des différences. Si celles de l’arrière tirent plus, il bascule et vole vers l’avant. Si celles de gauche tirent plus, il part à droite. Si les deux qui tournent à gauche, placées en diagonale, tirent plus, il pivote à droite. Et si toutes les quatre tirent plus, il monte.",
+        "caption": "Plus : plus de poussée qu’en vol stationnaire. Moins : moins. La pointe indique l’avant.",
+        "count": "Quatre hélices, ce sont quatre nombres que l’on peut choisir librement, juste assez pour quatre mouvements : monter, pencher en avant et de côté, pivoter. Ce drone ne peut pas glisser de côté en restant horizontal.",
+        "lost": "Si un moteur tombe en panne et que le régulateur ne réagit pas, ce drone bascule d’un angle droit en 0,21 s dans le modèle. S’il arrête aussi l’hélice opposée, le drone reste en équilibre. Mais les deux restantes tournent dans le même sens et rien ne les retient : sans résistance de l’air, il fait trois tours par seconde après 0,8 s. Chacune devrait en outre tirer 2,1 N, son maximum.",
+        "real": "De vrais drones ont déjà continué à voler ainsi avec trois hélices, par exemple lors d’essais de l’Université de Zurich et de l’Université de technologie de Delft. Leur régulateur renonce à la rotation et sauve l’inclinaison et la hauteur. Le drone tourbillonne alors à plus de 20 rad/s, plus de trois tours par seconde."
+      },
+      "symbols": {
+        "F": "poussée d’une hélice",
+        "Kf": "facteur de poussée de l’hélice",
+        "Omega": "vitesse angulaire de l’hélice",
+        "M": "couple qui fait basculer vers l’avant",
+        "h": "distance des hélices à la ligne médiane",
+        "F1": "poussée des hélices : 1 avant droite, 2 arrière droite, 3 arrière gauche, 4 avant gauche ; 1 et 3 tournent à gauche",
+        "N": "couple qui fait pivoter à droite",
+        "Km": "facteur de couple de l’hélice",
+        "a": "accélération vers l’avant",
+        "g": "accélération de la pesanteur",
+        "theta": "inclinaison",
+        "Fi": "poussée demandée à l’hélice i",
+        "T": "poussée totale",
+        "R": "couple qui fait basculer à droite",
+        "I": "moment d’inertie autour de l’axe de bascule",
+        "KP": "force avec laquelle le régulateur redresse",
+        "theta0": "inclinaison demandée",
+        "KD": "frein du régulateur",
+        "rate": "vitesse à laquelle change l’inclinaison",
+        "tau": "retard des moteurs"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "drone_g": "accélération de la pesanteur",
+        "drone_Kf": "facteur de poussée de l’hélice",
+        "drone_theta": "inclinaison",
+        "drone_KD": "frein du régulateur",
+        "drone_KP": "force avec laquelle le régulateur redresse",
+        "drone_tau": "retard des moteurs",
+        "drone_Km": "facteur de couple de l’hélice",
+        "drone_m": "masse du drone",
+        "drone_s": "distance depuis le départ",
+        "drone_t": "durée de chaque moitié de l’ordre, 1 s",
+        "drone_n": "régime de l’hélice",
+        "drone_a": "accélération vers le haut",
+        "drone_psi": "angle dont il a pivoté",
+        "drone_r": "vitesse de rotation commandée",
+        "drone_A1": "première oscillation après la rafale",
+        "drone_A2": "oscillation suivante du même côté",
+        "drone_alpha": "accélération angulaire du drone",
+        "drone_Iz": "moment d’inertie autour de l’axe vertical"
+      },
+      "cases": {
+        "drone": {
+          "hover": {
+            "title": "En vol stationnaire : 3300 tours par minute",
+            "setting": "Aucun ordre, frein 10, air calme.",
+            "reads": "Le régime en vol stationnaire.",
+            "why": "Vérifie la masse et le facteur de poussée avec le régime indiqué pour les moteurs. Cette donnée vaut pour la première version du drone, le tableau pour la seconde avec sa carène d’intérieur. D’où une tolérance de 5 %."
+          },
+          "flight": {
+            "title": "10° en avant puis en arrière : 1,73 m",
+            "setting": "Inclinaison vers l’avant 10°, pas d’autre ordre, frein 10, air calme.",
+            "reads": "À quelle distance du départ il se trouve à la fin.",
+            "why": "Vérifie que s’incliner fait avancer et que s’incliner en arrière arrête. À la main, l’inclinaison est immédiate ; dans le modèle, elle prend un instant et dépasse un peu. D’où une tolérance de 1 %.",
+            "step": "9,81 m/s² fois tan 10° font 1,73 m/s². Une seconde d’accélération et une de freinage donnent deux fois la moitié en mètres, soit 1,73 m."
+          },
+          "climb": {
+            "title": "Une seconde de montée, une de freinage : 2 m de haut",
+            "setting": "Accélération vers le haut 2 m/s², pas d’autre ordre, frein 10, air calme.",
+            "reads": "À quelle distance du départ il se trouve à la fin.",
+            "why": "Vérifie que quatre hélices égales ne font que soulever, et que le retard des moteurs ne change rien au trajet.",
+            "step": "2 m/s² pendant une seconde donnent 1 m de trajet et 2 m/s de vitesse. Freiner une seconde ajoute encore 1 m."
+          },
+          "turn": {
+            "title": "45° par seconde pendant deux secondes : 90°",
+            "setting": "Rotation vers la droite 45°/s, pas d’autre ordre, frein 10, air calme.",
+            "reads": "De combien il a pivoté à la fin.",
+            "why": "Vérifie qu’une différence entre les paires ne fait que pivoter : inclinaison et hauteur restent inchangées.",
+            "step": "Ce que le drone perd en se mettant à pivoter, il le rattrape en s’arrêtant. Restent 45° fois deux secondes."
+          },
+          "edge": {
+            "title": "Juste à la limite : il se balance toujours autant",
+            "setting": "Aucun ordre, frein 2,5024, avec rafale.",
+            "reads": "La deuxième oscillation à droite, divisée par la première.",
+            "why": "Vérifie de combien de frein le régulateur a besoin au minimum. Avec moins, le balancement grandit ; avec plus, il s’éteint. Le vol est relevé cinquante fois par seconde, d’où une tolérance de 1 %.",
+            "step": "Le moteur et la bascule donnent ensemble une équation du troisième degré. Selon Routh et Hurwitz, elle s’éteint exactement quand le frein dépasse 64 par s² fois 0,0391 s, soit 2,5024 par seconde."
+          },
+          "spin": {
+            "title": "Deux hélices seulement : 26 rad/s² de rotation",
+            "setting": "Aucun ordre, frein 10, air calme.",
+            "reads": "À quelle vitesse la rotation augmente quand seules deux hélices opposées portent. La page le dit dans son texte ; elle ne montre pas ce vol.",
+            "why": "Vérifie pourquoi il en faut deux qui tournent à gauche et deux à droite : sans une paire, rien ne compense l’effet de rotation de l’autre.",
+            "step": "À elles deux, elles portent 4,21 N. Fois 0,0301 m, le facteur de couple divisé par le facteur de poussée, cela fait 0,127 N·m. Divisé par 0,0048 kg·m², on obtient 26,4 rad/s²."
+          }
+        }
+      }
+    }
+  }
+}

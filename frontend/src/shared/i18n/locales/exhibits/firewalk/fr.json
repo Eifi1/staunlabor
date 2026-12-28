@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "firewalk": {
+      "at": {
+        "beds": "Deux lits sont également chauds, à 500 °C : à gauche du charbon de bois incandescent, à droite un bloc massif d’acier inoxydable. Au-dessus de chacun, un pied nu. Les deux pieds se posent en même temps et restent une demi-seconde, la durée d’un pas vif tout au plus.",
+        "page": "La page montre ce seul pas au ralenti et agrandit les quelques millimètres qui comptent. Tout est calculé.",
+        "burns": "Sur des braises aussi, des gens se brûlent les pieds, parfois gravement. La page explique pourquoi du métal chaud serait pire encore. Elle n’est pas un mode d’emploi et ne dit pas que les braises soient sans danger."
+      },
+      "view_beds": "Deux pieds, l’un sur des braises, l’autre sur un bloc aussi chaud ; sous chacun, une coupe de la peau et du lit aux couleurs de leur température",
+      "view_profile": "Graphique : température des deux côtés de la surface de contact, pour les braises et pour le bloc",
+      "view_heat": "Graphique : chaleur dans la peau pendant le pas ; la courbe du bloc monte bien plus vite que celle des braises",
+      "play": {
+        "title": "Un pas au ralenti",
+        "hint": "Lancez le ralenti et regardez les coupes sous les pieds. Choisissez ensuite un autre bloc ou une autre température.",
+        "caption": "En haut, les pieds se posent. Dessous, l’endroit du contact, fortement agrandi : au-dessus de la ligne blanche la peau, au-dessous le lit. Les couleurs sont des températures. Ce qui bouge est la chaleur : elle avance dans la peau, et le lit se refroidit à partir de la ligne.",
+        "profile_caption": "Température en °C des deux côtés de la surface de contact (trait vertical). Plus une ligne tombe raide à gauche de ce trait, moins le lit sait renouveler la chaleur.",
+        "block": "Bloc à côté des braises",
+        "embers": "Braises",
+        "time": "Temps depuis la pose du pied",
+        "step_s": "Durée du pas",
+        "step_s_hint": "Selon le physicien David Willey, un pas vif dure une demi-seconde ou moins.",
+        "bed_c": "Température des deux lits",
+        "bed_c_hint": "Jusqu’à 600 °C : l’aluminium fond à 660 °C.",
+        "wood_kg_m3": "Masse volumique du bois avant le feu",
+        "wood_kg_m3_hint": "450 kg/m³ est notre hypothèse. Un bois plus lourd donne des braises plus denses.",
+        "blocks": {
+          "steel": "Acier",
+          "granite": "Granit",
+          "aluminium": "Aluminium"
+        },
+        "status": {
+          "start": "Les deux lits sont à {{bed}} °C, et aucun pied ne les touche encore. Combien de chaleur chacun donne-t-il à la peau en un pas ?",
+          "now": "Après {{ms}} ms. Braises : {{ember}} J/cm². {{block}} : {{other}} J/cm². C’est {{times}} fois plus."
+        },
+        "tiles": {
+          "below": "{{name}} : peau à 0,1 mm",
+          "drawn": "{{name}} : la chaleur vient de",
+          "same_s": "{{name}} : autant que les braises en",
+          "same_c": "{{name}} : même effet à"
+        }
+      },
+      "scene": {
+        "skin": "Peau",
+        "surface": "Surface de la peau",
+        "axis_depth": "Profondeur en mm : lit à gauche, peau à droite",
+        "axis_time": "Temps depuis la pose du pied, en ms"
+      },
+      "model": {
+        "intro": "Là où deux corps se touchent s’établit aussitôt une température comprise entre les leurs. Elle est plus proche de celle du corps dont la surface prend ou renouvelle plus facilement la chaleur. Avec quelle facilité, c’est ce que dit son effusivité thermique e.",
+        "effusivity": "L’effusivité est la racine carrée du produit de la conductivité thermique, de la masse volumique et de la capacité thermique.",
+        "poor": "Les braises conduisent la chaleur 163 fois moins bien que l’acier, et le bois carbonisé, plein de pores, est 53 fois moins dense. Qu’un kilogramme de braises contienne plus de chaleur qu’un kilogramme d’acier ne compense pas cela. En W·s½/(m²·K), les braises ont 127, la peau 1000 et l’acier 7630.",
+        "touching": "La température à la surface de contact est la moyenne des deux, pondérée par les effusivités. Elle ne change pas tant que les deux corps sont assez épais.",
+        "numbers": "Pour une peau à 32 °C sur des lits à 500 °C, cela donne 85 °C sur les braises et 446 °C sur l’acier. La peau refroidit la surface des braises. L’acier, lui, chauffe la peau presque jusqu’à sa propre température.",
+        "heat": "La chaleur entrée dans la peau jusqu’au temps t croît comme la racine carrée du temps : en quatre fois plus de temps, il y en a deux fois plus.",
+        "share": "En une demi-seconde, cela fait 4,2 J par centimètre carré sur les braises et 33,0 J sur l’acier, 7,9 fois plus. Si les deux lits sont également chauds, ce rapport ne dépend dans le modèle ni de leur température ni du temps. Le granit donne 6,2 fois ce que donnent les braises, l’aluminium 8,5 fois.",
+        "depth": "Les braises ne donnent que la chaleur de leur millimètre extérieur ; ce qui est plus profond ne suit guère en si peu de temps. Dans l’acier, la chaleur vient de 2,7 mm de profondeur, dans l’aluminium de 13 mm."
+      },
+      "computed": {
+        "intro": "La peau et le lit sont supposés si épais qu’un pas ne change rien à leur face éloignée. L’équation de la chaleur a alors une solution exacte, et la page n’y met que le temps et le matériau.",
+        "profile": "La température dans la peau à la profondeur x. Dans le lit, il en va de même avec sa température et son α.",
+        "reach": "Jusqu’où le changement est arrivé, à peu près, au temps t.",
+        "ember": "Nous n’avons pas trouvé de valeurs mesurées pour un lit de braises. À sa place figure le bois carbonisé à 500 °C tel que l’Eurocode 5 le donne pour le bois en feu : 0,090 W/(m·K), 1200 J/(kg·K) et 33 % de la masse volumique du bois sec. Que celui-ci pèse 450 kg/m³ est notre hypothèse. Avec 300 kg/m³, la surface de la peau atteint 76 °C et l’acier donne 9,4 fois ce que donnent les braises ; avec 900 kg/m³, ce sont 103 °C et 5,8 fois. Les propriétés restent les mêmes à toute température. Avec celles que le même tableau donne pour 600 °C, des braises à 500 °C donneraient 102 au lieu de 85 °C.",
+        "others": "Les valeurs de l’acier, du granit et de l’aluminium viennent de la base de données de Thermtest, celles de la peau d’un tableau de Lasance (Electronics Cooling, 2007). La peau est d’abord à 32 °C.",
+        "left_out": "Ne sont pas calculés : la cendre sur les braises et les vides entre elles, qui ne laissent toucher qu’une partie de la plante du pied ; l’épaisse couche cornée de la plante, la sueur et le sang ; le fait que les braises continuent de brûler et peuvent coller à la peau ; les pas précédents. Le rayonnement manque aussi. Là où la peau ne fait que regarder une surface noire à 500 °C, une demi-seconde apporterait 1,0 J par centimètre carré, environ un quart de ce qu’apporte le contact. La page ne calcule pas si quelqu’un se brûle.",
+        "tested": "Les tests de la page calculent une seconde fois les 50 premières ms sur les braises, en couches d’un centième de millimètre, et trouvent la même chaleur à un pour cent près. David Willey, de l’université de Pittsburgh à Johnstown, écrit que la peau ne conduit qu’environ quatre fois mieux que du charbon de bois grossier ; ici, c’est 4,4 fois."
+      },
+      "sweet": {
+        "answer": "Les braises sont chaudes, mais elles ont peu de chaleur disponible à leur surface et la renouvellent lentement. Dans le modèle, elles ne donnent donc à la peau qu’un huitième de ce que donne dans le même temps un acier aussi chaud. Autrement dit : en 8 ms déjà, l’acier a donné autant que les braises en toute une demi-seconde. Et un acier à 92 °C seulement chaufferait la peau autant que les braises à 500 °C.",
+        "caption": "Chaleur en J sur chaque centimètre carré de peau pendant votre pas. La ligne pointillée est ce que les braises donnent sur tout le pas. Le point montre quand le bloc en a donné autant.",
+        "burns": "Ce n’est pas anodin. Dans le modèle, la peau sur les braises est à 74 °C à un dixième de millimètre de profondeur après une demi-seconde. Les lésions commencent à 44 °C selon un rapport du National Bureau of Standards américain (1981). Leur gravité dépend de combien la peau dépasse ce seuil et pendant combien de temps ; à 44 °C tout juste, il faut des heures. Lors d’une cérémonie à Keelung, à Taïwan, douze personnes se sont brûlé la plante des pieds. Huit d’entre elles avaient des brûlures au moins du deuxième degré sur plus d’un pour cent de la surface du corps.",
+        "london": "D’autres s’en sont mieux tirés. En 1935 et en 1937, un conseil de l’université de Londres a fait étudier des marches sur le feu, celle de 1935 sur des braises de chêne à environ 430 °C. Selon Willey, trois des marcheurs sont restés indemnes et les autres ont eu au pire de petites cloques. Le conseil l’a expliqué par la faible conductivité thermique du bois incandescent et la brièveté du contact, non par la foi ni par des pouvoirs surnaturels. Que ce fût plus doux que dans le modèle s’accorde avec ce qu’il néglige : la cendre, les vides et la couche cornée.",
+        "link_contact": "Le même calcul à température ambiante explique pourquoi le métal paraît froid :",
+        "link_sauna": "Le peu de chaleur que l’air chaud donne à la peau, c’est ce que montre"
+      },
+      "symbols": {
+        "e": "effusivité thermique",
+        "k": "conductivité thermique",
+        "rho": "masse volumique",
+        "c": "capacité thermique massique",
+        "Tm": "température à la surface de contact",
+        "T1": "température du lit",
+        "T2": "température de la peau avant le pas",
+        "e1": "effusivité du lit",
+        "e2": "effusivité de la peau",
+        "Q": "chaleur entrée dans la peau par unité de surface",
+        "t": "temps depuis la pose du pied",
+        "T": "température à la profondeur x",
+        "erfc": "fonction d’erreur complémentaire : tombe de 1 à la surface à 0 en profondeur",
+        "x": "profondeur sous la surface",
+        "alpha": "diffusivité thermique",
+        "delta": "profondeur atteinte par le changement"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firewalk": {
+          "conducts": {
+            "title": "Peau contre charbon de bois",
+            "setting": "La peau de la page et du bois carbonisé à 500 °C.",
+            "reads": "La peau ou la chair ne conduit la chaleur qu’environ quatre fois mieux que du charbon de bois grossier.",
+            "why": "Vérifie la propriété la plus importante des braises sur une source étrangère au tableau : 0,40 divisé par 0,090 fait 4,4. La source dit « environ », d’où un écart admis de 12 %."
+          },
+          "touching": {
+            "title": "La peau sur les braises",
+            "setting": "Braises à 500 °C d’un bois de 450 kg/m³, peau à 32 °C.",
+            "reads": "Deux corps épais qui se touchent se rejoignent à la moyenne de leurs températures, pondérée par leurs effusivités.",
+            "why": "Vérifie le nombre sous la coupe de gauche : 84,6 °C. Sans la pondération, ce serait 266 °C."
+          },
+          "drawn": {
+            "title": "Le millimètre extérieur",
+            "setting": "Les mêmes braises après 0,5 s.",
+            "reads": "La profondeur de pénétration vaut à peu près 2√(α·t).",
+            "why": "Vérifie de quelle profondeur les braises tirent leur chaleur : 1,005 mm. C’est seulement parce que c’est bien moins que l’épaisseur d’un charbon que le calcul peut le traiter comme infiniment épais."
+          },
+          "heat": {
+            "title": "La chaleur d’un pas",
+            "setting": "Peau à 32 °C, 0,5 s sur des braises à 500 °C.",
+            "reads": "Quand la surface d’un corps épais est tenue à une température fixe, le flux de chaleur moyen qui y entre jusqu’au temps t₁ vaut (2/√π)·k·(T₀ − Tᵢ)/√(α·t₁).",
+            "why": "Vérifie la chaleur dans la peau : 41 974 J/m², soit 4,2 J/cm². La page la calcule du côté des braises, la source ici du côté de la peau ; les deux doivent concorder.",
+            "step": "Le contact tient la surface de la peau à Tₘ. Avec T₀ = Tₘ, et multiplié par le temps, le flux moyen devient la chaleur Q = 2·e₂·(Tₘ − T₂)·√(t/π)."
+          },
+          "below": {
+            "title": "À un dixième de millimètre",
+            "setting": "La même peau après 0,5 s, 0,1 mm sous la surface.",
+            "reads": "Dans un corps épais dont la surface est à température fixe, T = Tᵢ + (T₀ − Tᵢ)·erfc(x/(2√(α·t))).",
+            "why": "Vérifie la température dans la peau, 74,2 °C, et avec elle les couleurs et les lignes des dessins.",
+            "step": "T₀ est la température à la surface de contact selon la formule pondérée, Tᵢ les 32 °C de la peau."
+          },
+          "steel": {
+            "title": "Acier contre braises",
+            "setting": "Tous deux à 500 °C, 0,5 s chacun.",
+            "reads": "La chaleur qui entre dans la peau croît avec l’écart entre la température de contact et celle de la peau.",
+            "why": "Vérifie la réponse de la page : 7,87 fois plus de chaleur. Comparer les seules conductivités donnerait 163.",
+            "step": "Quand on met la température de contact dans Q, le temps et les températures se simplifient. Il reste un rapport des trois effusivités."
+          }
+        }
+      },
+      "symbols": {
+        "firewalk_k1": "conductivité thermique des braises",
+        "firewalk_k2": "conductivité thermique de la peau",
+        "firewalk_Tm": "température à la surface de contact",
+        "firewalk_T1": "température du lit",
+        "firewalk_T2": "température de la peau avant le pas",
+        "firewalk_e1": "effusivité du lit",
+        "firewalk_e2": "effusivité de la peau",
+        "firewalk_delta": "profondeur atteinte par le changement",
+        "firewalk_alpha": "diffusivité thermique",
+        "firewalk_t": "temps depuis la pose du pied",
+        "firewalk_Q": "chaleur entrée dans la peau par unité de surface",
+        "firewalk_T": "température à la profondeur x",
+        "firewalk_erfc": "fonction d’erreur complémentaire : tombe de 1 à la surface à 0 en profondeur",
+        "firewalk_x": "profondeur sous la surface",
+        "firewalk_alpha2": "diffusivité thermique de la peau",
+        "firewalk_QS": "chaleur venue de l’acier",
+        "firewalk_QG": "chaleur venue des braises",
+        "firewalk_eS": "effusivité de l’acier",
+        "firewalk_eG": "effusivité des braises"
+      }
+    }
+  }
+}

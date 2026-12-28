@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "basaltcolumns": {
+      "at": {
+        "task": "Al Selciato del Gigante, nell’Irlanda del Nord, circa 40 000 colonne di basalto stanno fitte una accanto all’altra, la maggior parte con sei angoli. Nessuno le ha scolpite: la lava si è raffreddata, contratta e fessurata. Eppure su un lago di lava recente le crepe si incontrano per lo più ad angolo retto, come nel fango secco. Da dove vengono allora i sei angoli?",
+        "page": "Qui Lei guarda le crepe dall’alto. Partono dalla base della colata e crescono passo dopo passo verso l’alto, nella roccia calda. L’immagine mostra il taglio dove si trovano ora le loro punte; il numero in ogni pezzo conta i suoi angoli. Sotto c’è una sola colonna, estratta."
+      },
+      "view_ground": "Le crepe dall’alto: 48 pezzi, ognuno con il suo numero di angoli, colorati quelli con sei",
+      "view_column": "Una sola colonna dal suolo alle punte delle crepe, con accanto una scala dell’altezza",
+      "view_chart": "Diagramma: gli angoli di un pezzo in media, dal suolo fino in cima, e tratteggiati i vicini in media",
+      "corners": "{{corners}} angoli",
+      "play": {
+        "title": "Far crescere le crepe",
+        "hint": "Faccia salire le crepe, oppure sposti il cursore dei passi. Tocchi un pezzo per estrarre la sua colonna.",
+        "again": "Nuovo suolo",
+        "next_column": "Altra colonna",
+        "material": "Che cosa si fende",
+        "materials": {
+          "lava": "Lava di basalto",
+          "starch": "Pasta d’amido"
+        },
+        "striae": "Passi delle crepe",
+        "striae_hint": "Le crepe crescono a scatti. Nel basalto ogni passo lascia una fascia sulle colonne.",
+        "width": "Larghezza delle colonne",
+        "width_hint": "Il diametro di un cerchio con la stessa area. In realtà è il ritmo del raffreddamento a fissare la larghezza; qui Lei sceglie la larghezza e il ritmo ne consegue.",
+        "caption_ground": "Colorati: i pezzi con sei angoli. Con il contorno: la colonna dell’immagine seguente. Conta come angolo del pezzo un angolo sotto i 150°. Ciò che esce da un lato rientra da quello opposto.",
+        "caption_column": "La colonna con il contorno, in basso il suolo, in alto le punte delle crepe. L’altezza è ridotta a circa un quinto; tra due linee sottili ci sono cinque passi.",
+        "caption_starch": "Per l’amido l’immagine è capovolta: la pasta si asciuga dall’alto e le crepe crescono verso il basso.",
+        "caption_chart": "Fin dalla prima immagine un pezzo ha in media sei vicini. Gli angoli li raggiungono salendo.",
+        "status": {
+          "ground": "Al suolo tutte le crepe si incontrano ad angolo retto: ognuno dei {{pieces}} pezzi ha quattro angoli.",
+          "lava": "A {{height}} m dal suolo un pezzo ha in media {{corners}} angoli. Ne hanno esattamente sei {{six}} pezzi su {{pieces}}.",
+          "starch": "A {{height}} mm di profondità nella pasta un pezzo ha in media {{corners}} angoli. Ne hanno esattamente sei {{six}} pezzi su {{pieces}}."
+        },
+        "tiles": {
+          "y_share": "Ampiezze tra 105° e 135°",
+          "stria": "Altezza di un passo",
+          "speed": "Avanzata delle crepe in un giorno",
+          "days": "Tempo fino a qui",
+          "hours": "Tempo fino a qui"
+        }
+      },
+      "chart": {
+        "axis_y": "Numero in media",
+        "neighbours": "Vicini",
+        "corners": "Angoli",
+        "axis_x": "Altezza, in larghezze di colonna"
+      },
+      "model": {
+        "tension": "Il basalto che si raffredda vuole contrarsi, ma la roccia accanto lo trattiene. Così va in tensione finché si fende. Una crepa scarica la tensione soprattutto di traverso, molto meno per il lungo.",
+        "tee": "Perciò una crepa successiva curva fino a incontrare ad angolo retto una precedente, e lì finisce. La giunzione sembra una T. Così è rotto il suolo nel modello: sei crepe lo attraversano del tutto, tutte le altre finiscono su una crepa.",
+        "euler": "In ogni giunzione si incontrano tre tratti di crepa, e ogni tratto separa due vicini. La formula di Eulero ne ricava in media sei vicini, che le crepe siano ad angolo retto o no. Lo zero vale per un suolo senza bordo; con molti pezzi un bordo cambia appena la media.",
+        "corners": "A ogni pezzo spettano due giunzioni. In una T solo due dei tre pezzi hanno un angolo, mentre il bordo del terzo passa diritto: 2 · 2 = 4 angoli. In una stella con tre ampiezze simili l’hanno tutti e tre: 2 · 3 = 6.",
+        "climb": "Ogni passo delle crepe segue il precedente, ma non esattamente. Quale crepa arrivi per prima a una giunzione cambia di continuo. Alla lunga nessuna delle tre prevale, e la giunzione si sposta finché le ampiezze sono uguali, 120° ciascuna. Così lo spiega il fisico Lucas Goehring. Ha misurato questo spostamento in crepe nell’argilla che bagnava e asciugava più e più volte.",
+        "width": "La larghezza delle colonne dipende dal ritmo. Se il freddo penetra lentamente nella lava, lo strato in tensione è spesso e le crepe stanno lontane. Se penetra in fretta, le colonne sono strette.",
+        "speed": "Il ritmo per il raggio della colonna, diviso per la diffusività termica, dà più o meno lo stesso numero per colonne strette e larghe: 0,3 ± 0,1 per colonne di basalto lungo il fiume Columbia. Per colonne larghe 50 cm sono 6,7 cm al giorno.",
+        "kilauea": "Quanto sia approssimativa la regola lo mostra il lago di lava Kilauea Iki, alle Hawaii: lì il fronte avanzò di 0,6 cm al giorno, e le colonne della zona hanno da 1 a 2 m di raggio. Per queste il calcolo dà da 1,7 a 0,8 cm al giorno.",
+        "starch": "L’amido di mais bagnato, asciugandosi, si fende in colonne uguali, solo che qui avanza il secco e non il freddo. In un esperimento le colonne erano larghe circa 2 mm e le crepe avanzavano di 1,6 cm al giorno. Con il numero 0,2, che viene dallo stesso esperimento ed è sicuro solo entro un fattore due, il calcolo dà 1,8 cm.",
+        "link_voronoi": "Un’altra rete dai confini diritti, costruita attorno a punti, si vede in"
+      },
+      "computed": {
+        "start": "Il suolo è un quadrato senza bordo. Sei crepe lo attraversano, 24 stanno tra di esse e altre 24 dividono ogni volta il pezzo più grande; dove di preciso, lo decide la sorte. Poi ogni giunzione viene spostata 130 volte.",
+        "drift": "Ogni giunzione va dove puntano insieme le sue tre crepe. Con tre ampiezze uguali le tre direzioni si annullano. Il secondo termine frena: si oppone a che i pezzi grandi crescano e i piccoli si restringano.",
+        "height": "Un passo è alto 0,14 lunghezze di lato, come misurato su colonne lungo il fiume Columbia. Dopo 130 passi le crepe sono a circa dieci larghezze di colonna: 5,0 m per colonne larghe 50 cm, e questo dopo 74 giorni.",
+        "ours": "La legge dello spostamento è nostra; le fonti descrivono direzione e causa, non una formula. Il suo ritmo è scelto in modo che la rete sia in ordine dopo cinque-dieci larghezze di colonna, come nella lava e nell’amido, e il freno in modo che le aree in cima varino all’incirca come al Selciato del Gigante: circa il 31 % in media su molti suoli, contro il 32 %.",
+        "left_out": "Mancano la tensione stessa, le crepe che si fermano, le colonne che si uniscono o nascono di nuovo e le giunzioni che si scambiano di posto. Vicino al suolo la lava si raffredda più in fretta e i passi sono più bassi; nel modello ritmo e passo sono ovunque uguali. Nella lava vera i pezzi sono dapprima di grandezza molto diversa e poi si uniformano; qui sono simili già al suolo."
+      },
+      "sweet": {
+        "answer": "La lava non mira agli esagoni. Già dopo le prime crepe, ad angolo retto, un pezzo ha in media sei vicini, tanti quanti un mattone nel muro. Solo che non si vede: dove una crepa finisce sul bordo di un pezzo, quel bordo prosegue diritto.",
+        "count": "Crescendo, ogni giunzione prende tre ampiezze simili. Lì il bordo diritto si piega, e ogni vicino riceve un lato tutto suo. Basta poco: sul suolo con cui comincia la pagina una giunzione si sposta in media di 0,16 larghezze di colonna, al massimo di 0,26. In cima ogni pezzo ha lì tanti angoli quanti vicini, e 26 dei 48 pezzi ne hanno esattamente sei.",
+        "real": "Neanche in natura diventano mai tutti esagoni. Al Selciato del Gigante il 70 % delle ampiezze sta tra 105° e 135°, in cima al modello circa l’80 %, un po’ di più o di meno secondo il suolo: riesce quasi sempre più ordinato della pietra. In colonne larghe circa 20 cm alle Hawaii il passaggio dalla T alla stella richiese circa 1 m, cioè cinque larghezze.",
+        "link_honeycomb": "Perché le api costruiscono esagoni lo mostra"
+      },
+      "symbols": {
+        "V": "numero delle giunzioni",
+        "E": "numero dei tratti di crepa tra le giunzioni",
+        "F": "numero dei pezzi",
+        "n": "vicini di un pezzo in media",
+        "e": "angoli di un pezzo in media",
+        "t": "quota delle giunzioni che sono una T",
+        "v": "velocità delle punte delle crepe",
+        "Pe": "numero di Péclet, 0,3 nella lava",
+        "kappa": "diffusività termica del basalto, 6,5 · 10⁻⁷",
+        "b": "larghezza della colonna",
+        "dx": "spostamento di una giunzione in un passo",
+        "u": "direzioni delle tre crepe, ciascuna di lunghezza 1",
+        "Ai": "area del pezzo i presso la giunzione; l’area media è 1",
+        "grad": "spostamento con cui quest’area cresce più in fretta",
+        "h": "altezza delle punte delle crepe dal suolo",
+        "k": "numero dei passi",
+        "w": "lato dell’esagono con l’area della colonna"
+      }
+    },
+    "checks": {
+      "cases": {
+        "basaltcolumns": {
+          "tees": {
+            "title": "Al suolo: quattro angoli",
+            "setting": "Il suolo prima del primo passo.",
+            "reads": "Gli angoli di tutti i 48 pezzi, in media.",
+            "why": "Verifica che crepe ad angolo retto diano pezzi con quattro angoli, benché ognuno abbia in media sei vicini.",
+            "step": "Secondo la formula di Eulero, tre crepe in ogni giunzione danno due giunzioni per pezzo. In una T due dei tre pezzi hanno un angolo. Fanno 2 · 2 = 4."
+          },
+          "neighbours": {
+            "title": "Fin dall’inizio: sei vicini",
+            "setting": "Il suolo prima del primo passo.",
+            "reads": "I vicini di tutti i 48 pezzi, in media; nel diagramma la linea tratteggiata.",
+            "why": "Verifica la rete con la formula di Eulero: dove si incontrano sempre tre crepe, un pezzo ha in media esattamente sei vicini."
+          },
+          "causeway": {
+            "title": "In cima: ampiezze come al Selciato del Gigante",
+            "setting": "Lava di basalto, colonne larghe 50 cm, dopo 130 passi.",
+            "reads": "Di tutte le ampiezze alle giunzioni, la quota tra 105° e 135°.",
+            "why": "Confronta il modello con la pietra. Riesce più ordinato: gli manca ciò che in natura disturba le colonne."
+          },
+          "speed": {
+            "title": "Per colonne larghe 50 cm: 6,7 cm al giorno",
+            "setting": "Lava di basalto, colonne larghe 50 cm.",
+            "reads": "Il ritmo delle crepe a partire dalla larghezza delle colonne.",
+            "why": "Verifica il legame tra larghezza e ritmo.",
+            "step": "Pe = v·R/κ, risolta per la velocità: 0,3 · 6,5 · 10⁻⁷ m²/s diviso 0,25 m fa 7,8 · 10⁻⁷ m/s. Per 86 400 s al giorno sono 6,7 cm."
+          },
+          "height": {
+            "title": "130 passi: circa 10 m di altezza",
+            "setting": "Lava di basalto, colonne larghe 1 m, dopo 130 passi.",
+            "reads": "L’altezza a partire dal numero dei passi e dal lato dell’esagono.",
+            "why": "Verifica l’altezza dei passi: in media una fascia sulla colonna è alta 0,14 lunghezze di lato.",
+            "step": "Un esagono con l’area di un cerchio di 1 m di diametro ha il lato di 0,55 m. 0,14 di questo sono 7,7 cm, e 130 volte tanto sono 10,0 m."
+          },
+          "starch": {
+            "title": "Nell’amido: 1,6 cm al giorno misurati",
+            "setting": "Pasta d’amido, colonne larghe 1,9 mm, dopo 130 passi.",
+            "reads": "Il ritmo delle crepe a partire dall’area delle colonne.",
+            "why": "Confronta il calcolo con un esperimento sull’amido di mais: 0,18 µm al secondo per colonne di 2,9 mm². Il numero di Péclet è sicuro solo entro un fattore due."
+          }
+        }
+      },
+      "symbols": {
+        "basaltcolumns_e": "angoli di un pezzo in media",
+        "basaltcolumns_n": "vicini di un pezzo in media",
+        "basaltcolumns_E": "numero dei tratti di crepa tra le giunzioni",
+        "basaltcolumns_F": "numero dei pezzi",
+        "basaltcolumns_y": "quota delle ampiezze tra 105° e 135°",
+        "basaltcolumns_Ny": "numero delle ampiezze tra 105° e 135°",
+        "basaltcolumns_N": "numero di tutte le ampiezze",
+        "basaltcolumns_v": "avanzata delle crepe in un giorno",
+        "basaltcolumns_Pe": "numero di Péclet: 0,3 nella lava, 0,2 nell’amido",
+        "basaltcolumns_kappa": "diffusività termica del basalto, 6,5 · 10⁻⁷",
+        "basaltcolumns_b": "larghezza della colonna",
+        "basaltcolumns_h": "altezza dopo 130 passi",
+        "basaltcolumns_w": "lato dell’esagono con l’area della colonna",
+        "basaltcolumns_D": "rapidità con cui l’acqua si distribuisce nell’amido che si asciuga, 10⁻⁹",
+        "basaltcolumns_A": "area di una colonna, 2,9 · 10⁻⁶"
+      }
+    }
+  }
+}

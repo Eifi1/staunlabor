@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "rollingtyre": {
+      "at": {
+        "let_go": "A car and a train run side by side on a level, straight line, both at 50 km/h. Then the car goes out of gear, the train switches off its power, and nobody brakes.",
+        "roll": "The car soon slows down and in this model stands still after some 800 m. The train rolls on: a good ten kilometres, for almost half an hour.",
+        "swap": "Here you can also do what does not exist outside: put the car on steel wheels and rails, or the train on tyres and a road."
+      },
+      "view_scene": "A car above, a train below, let go side by side, and under them the way they have rolled",
+      "view_chart": "How fast the car and the train still are after which way",
+      "view_ways": "Four bars: how far the car and the train roll on tyres and on steel wheels",
+      "scene": {
+        "car_tyres": "Car on tyres",
+        "car_steel": "Car on steel wheels",
+        "train_tyres": "Train on tyres",
+        "train_steel": "Train on steel wheels",
+        "stands": "stands",
+        "way": "way since letting go"
+      },
+      "chart": {
+        "speed": "Speed (km/h)",
+        "caption": "This is how fast the two still are after that way. The dots show where they are now."
+      },
+      "play": {
+        "title": "Let them roll",
+        "hint": "“Let go” sets both rolling at the same moment. Then swap the wheels and let go again. Any change puts both back at the start.",
+        "let_go": "Let go",
+        "caption": "The car and the train are drawn far larger than the line, and only two of the train's cars. What counts is the nose: at the start it stands on the dashed line. The clock runs in quick motion.",
+        "car_wheels": "The car's wheels",
+        "train_wheels": "The train's wheels",
+        "wheels": {
+          "tyres": "Tyres",
+          "steel": "Steel"
+        },
+        "lapse": "Quick motion",
+        "speed_km_h": "Speed when let go",
+        "speed_km_h_hint": "The same for both",
+        "tyres_permille": "Rolling resistance of the tyres",
+        "tyres_permille_hint": "In thousandths of the weight. Measured car tyres: 6.2 to 15",
+        "steel_permille": "Rolling resistance of the steel wheels",
+        "steel_permille_hint": "In thousandths of the weight. 0.65 for this page's train, 1.0 to 2.4 in Wikipedia, 0.3 to 0.4 for pure rolling",
+        "car_way": "The car rolls",
+        "train_way": "The train rolls",
+        "car_energy": "Car: per tonne and kilometre",
+        "train_energy": "Train: per tonne and kilometre",
+        "car_slope": "This slope would keep the car going",
+        "train_slope": "This slope would keep the train going",
+        "status": {
+          "ready": "Both run at {{speed}} km/h and have not been let go yet.",
+          "both": "After {{min}} min both are rolling: the car at {{car}} km/h, the train at {{train}} km/h.",
+          "car_stands": "The car stands still after {{car}}. After {{min}} min the train still rolls at {{train}} km/h and has come {{way}}.",
+          "train_stands": "The train stands still after {{train}}. After {{min}} min the car still rolls at {{car}} km/h and has come {{way}}.",
+          "done": "Both stand still: the car after {{car}} and {{car_min}} min, the train after {{train}} and {{train_min}} min."
+        }
+      },
+      "model": {
+        "intro": "Two things slow down whatever rolls: the wheels, which give way under the load, and the air. All the work that reaches the wheels at a steady speed on the level goes into these.",
+        "force": "The wheels hold back with a fixed part of the weight, whatever the speed. This part is called the rolling resistance coefficient. The last term is the air that has to move aside: it grows with the square of the speed. The middle one belongs to the train alone here and is mostly the air it takes in for cooling and ventilation.",
+        "force_numbers": "At 50 km/h the car of 1.8 t is held back by its tyres with 177 N and by the air with 75 N. For the train of 366 t it is 2334 N at the wheels and 2044 N from the air. It is 203 times as heavy, and the force is only 17 times as large.",
+        "energy": "What a tonne costs over a kilometre is the force on that tonne: one newton over one kilometre is one kilojoule.",
+        "energy_numbers": "At 50 km/h that is 140 N on each tonne of car and 12 N on each tonne of train, so 39 Wh and 3.3 Wh for a kilometre: for the train about a twelfth. At 160 km/h a tonne of train, with 52 N, still needs far less than a tonne of car at 50 km/h.",
+        "slope": "Divide the force by the weight and you get the slope on which the speed would just be kept. This holds for gentle slopes.",
+        "slope_numbers": "At 50 km/h the train needs a drop of only 1.2 m over a kilometre, the car needs 14.3 m.",
+        "person": "A tonne of train is not yet a traveller. This page's train has 310 seats. The report its values come from reckons with 55 % of the seats taken. That makes 2.1 t of train for each person, more than a car of 1.8 t with one person in it. Even so, at 50 km/h it is 26 N for each person in the train and 252 N for the one in the car.",
+        "freight": "In service, starting, braking, climbing and the power station count too. For goods traffic in 2024 the German Environment Agency gives 0.22 MJ for a tonne of freight and a kilometre by rail and 1.64 MJ by lorry, with the supply of electricity and fuel included.",
+        "to_cruising": "What the air costs a car over 100 km:",
+        "to_railwheel": "How a steel wheel stays on its rail:",
+        "to_tyrepressure": "How large the spot is where a tyre is pressed flat:"
+      },
+      "computed": {
+        "motion": "Once let go, there is only the force that holds back. It slows the vehicle down, and the slower it is, the smaller the force becomes.",
+        "time": "Add up all the small bits of time from letting go to standing still, and this is the result.",
+        "way": "The same for the way. For the car b is zero and the second part drops out.",
+        "solved": "Both are finished formulas; nothing is approximated step by step. Turned round, they give the speed and the place in the picture for every moment.",
+        "sources": "The train is the Swedish X 2000 with six cars. Its mass and resistance stand in a report of the KTH Royal Institute of Technology in Stockholm: 2350 N at the wheels, which is 0.65 thousandths of the weight, and 43 N·s/m and 7.5 N·s²/m² on top. The 2350 N hold the whole fixed resistance, the friction in the wheel bearings too; the page counts it all as rolling. The car is assumed: 1.8 t, tyres with 10 thousandths, a drag area of 0.65 m².",
+        "left_out": "Left out: slopes, bends, wind, cold tyres, rubbing brakes and the gearbox. The momentum of the turning wheels is missing too; with it both would roll a little further."
+      },
+      "sweet": {
+        "answer": "Because a steel wheel on a steel rail loses almost nothing as it rolls, and because a great many tonnes travel behind a single nose.",
+        "wheels": "A tyre is pressed flat at the bottom and springs back. The rubber does not give back all that the pressing took; the rest turns into heat. Steel deforms far less. On this page the tyres cost 10 thousandths of the weight, the steel wheels 0.65 thousandths, about fifteen times less.",
+        "caption": "This is how far both roll from 50 km/h, on tyres (top) and on steel wheels (bottom).",
+        "swap": "With the wheels almost the whole lead is gone: on tyres the train comes only 954 m, the car 819 m. On steel wheels the car does come 4.66 km, but the train 10.50 km. This second difference is the air: at 50 km/h it pushes on each tonne of car with 42 N, on each tonne of train with 5.6 N.",
+        "real": "Real trains roll very different distances. In Poland a loaded goods train of 2903 t was let roll at 60 km/h; it stood still after 5.05 km. This page's train would come 13.8 km from 60 km/h in the model. Wikipedia gives 1.0 to 2.4 thousandths for steel wheels on rails, and 0.3 to 0.4 for pure rolling alone; this page's value lies in between. With 2 thousandths it would still roll 4.3 km from 50 km/h, five times as far as the car."
+      },
+      "symbols": {
+        "F": "force that holds back",
+        "c": "rolling resistance coefficient, the part of the weight with which the wheels hold back",
+        "m": "mass of the vehicle",
+        "g": "acceleration of free fall",
+        "b": "part that grows evenly with the speed (the train only)",
+        "k": "part of the air that grows with the square of the speed",
+        "v": "speed",
+        "s": "way until standing still",
+        "E": "energy at the wheels",
+        "driven": "way travelled",
+        "i": "slope, height over way",
+        "t": "time",
+        "T": "time until standing still",
+        "v0": "speed when let go",
+        "phi": "auxiliary angle for the speed v",
+        "r": "short for the root in the third line",
+        "F0": "force that holds back when let go"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingtyre": {
+          "report": {
+            "title": "The train at 50 km/h: 4394 N",
+            "setting": "Train on steel wheels, 50 km/h.",
+            "reads": "Lukaszewicz and Andersson: the running resistance is a fixed number, a part with the speed and one with its square; for the X 2000 with six cars 2350, 43 and 7.5.",
+            "why": "Checks the whole force on the train. The page rounds the first value to 0.65 thousandths of the weight, hence a margin of 0.5 %."
+          },
+          "tyres": {
+            "title": "The car's tyres: 177 N",
+            "setting": "Car on tyres with 10 thousandths.",
+            "reads": "Wikipedia: a car of 1000 kg needs around 100 N for rolling on asphalt, 98.1 N to be exact.",
+            "why": "Checks the rolling resistance: at 1800 kg it is 1.8 times as large."
+          },
+          "slow": {
+            "title": "Almost without air: 39 m",
+            "setting": "Car on tyres, 10 km/h.",
+            "reads": "Wikipedia: the wheels hold back with a hundredth of the weight.",
+            "why": "Checks the way where the air hardly counts. It still takes 0.8 % off, hence a margin of 1 %.",
+            "step": "Without air the same force holds back all the time. The energy of motion, half the mass times the speed squared, is used up after the way s: energy divided by force. The mass cancels out."
+          },
+          "way": {
+            "title": "The car stands still after 819 m",
+            "setting": "Car on tyres, 50 km/h.",
+            "reads": "Wikipedia: the force of the tyres and the density of the air.",
+            "why": "Checks the way with the air.",
+            "step": "Over each small bit of the way the speed falls by force times way divided by mass times speed. Added up from 50 km/h to zero, that gives the logarithm."
+          },
+          "time": {
+            "title": "The car stands still after 125 s",
+            "setting": "Car on tyres, 50 km/h.",
+            "reads": "Wikipedia: the force of the tyres and the density of the air.",
+            "why": "Checks the clock in the picture.",
+            "step": "In each small bit of time the speed falls by force times time divided by mass. Added up from 50 km/h to zero, that gives the arc tangent."
+          },
+          "train": {
+            "title": "The train stands still after 10.5 km",
+            "setting": "Train on steel wheels, 50 km/h.",
+            "reads": "Lukaszewicz and Andersson: the three parts of the running resistance. Wikipedia: in a coasting experiment the traction is switched off and the resistance brings the vehicle to a stop.",
+            "why": "Checks the train's way, with the part that grows evenly with the speed.",
+            "step": "As for the car, adding up gives a logarithm. The part that grows evenly takes b times the time divided by 2k off it, and the time T comes from the arc tangent."
+          }
+        }
+      },
+      "symbols": {
+        "rollingtyre_c": "rolling resistance coefficient",
+        "rollingtyre_m": "mass",
+        "rollingtyre_g": "acceleration of free fall",
+        "rollingtyre_v": "speed when let go",
+        "rollingtyre_s": "way until standing still",
+        "rollingtyre_k": "part that grows with the square of the speed",
+        "rollingtyre_b": "part that grows evenly with the speed",
+        "rollingtyre_T": "time until standing still",
+        "rollingtyre_F": "force that holds back",
+        "rollingtyre_A": "fixed part, from the wheels",
+        "rollingtyre_FR": "force with which the tyres hold back"
+      }
+    }
+  }
+}

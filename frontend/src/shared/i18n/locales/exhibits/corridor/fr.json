@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "corridor": {
+      "at": {
+        "figure": "Dans un couloir dessiné se tiennent deux figures, l’une devant à gauche, l’autre loin au fond à droite. Quand elles ont la même taille sur l’image, celle du fond paraît en général plus grande. On appelle ces images illusion de Ponzo, du nom du psychologue italien Mario Ponzo.",
+        "do": "Modifiez la figure du fond jusqu’à ce que les deux paraissent égales, puis demandez la réponse. Recommencez quelques fois, puis avec les arêtes seules, et enfin sans couloir.",
+        "private": "Vos réglages restent sur cette page : rien n’est enregistré, rien n’est envoyé. C’est un jeu de coup d’œil, pas un test de la vue."
+      },
+      "view": {
+        "whole": "Deux figures dans un couloir dessiné avec dalles, portes et lampes, l’une devant à gauche, l’autre au fond à droite",
+        "edges": "Deux figures dans un couloir dont seules les arêtes sont dessinées",
+        "none": "Deux figures sur un fond vide, aux mêmes endroits que dans le couloir",
+        "tries": "Tous les essais sur un axe de −20 % à +40 %, une ligne par décor",
+        "model": "Deux figures de même taille dans le couloir et entre elles, d’une autre couleur, une troisième, dessinée à la taille qu’aurait là-bas celle de devant"
+      },
+      "run": {
+        "title": "Rendez les deux égales",
+        "hint": "La figure de devant est fixe, celle du fond se modifie avec le curseur. C’est la taille sur l’image qui compte, pas celle dans le couloir. La figure de devant change de taille d’un essai à l’autre.",
+        "ground": "Décor",
+        "pick_whole": "Couloir",
+        "pick_edges": "Arêtes seules",
+        "pick_none": "Vide",
+        "tell": "Voir la réponse",
+        "next": "Essai suivant",
+        "clear": "Effacer les essais",
+        "tall": "Taille de la figure du fond",
+        "tall_hint": "En unités du dessin. Elle commence tour à tour trop grande et trop petite.",
+        "caption_set": "La figure de devant ne change pas, celle du fond se modifie.",
+        "caption_told": "En tirets : la taille de la figure de devant sur l’image.",
+        "caption_tries": "Chaque point est un essai : de combien une figure du fond de même taille paraissait plus grande ; moins veut dire plus petite. La bande claire est l’intervalle à 95 % de la moyenne. Ce qui dépasse est placé au bord.",
+        "status": {
+          "set": "Modifiez la figure du fond jusqu’à ce que les deux paraissent égales sur l’image.",
+          "small": "Vous avez fait la figure du fond {{set}} % plus petite que celle de devant. Dessinée de même taille, elle paraissait donc {{larger}} % plus grande.",
+          "tall": "Vous avez fait la figure du fond {{set}} % plus grande que celle de devant. Dessinée de même taille, elle paraissait donc {{larger}} % plus petite.",
+          "exact": "Exact : les deux ont la même taille sur l’image.",
+          "again": "Un seul essai peut être un hasard : faites-en un autre.",
+          "directed": "Moyenne de {{n}} essais : {{mean}} % ± {{band}} %. Le zéro est en dehors : votre erreur a un sens.",
+          "chance": "Moyenne de {{n}} essais : {{mean}} % ± {{band}} %. Le zéro n’est pas en dehors : cela peut encore être un hasard.",
+          "full": "Dix essais avec ce décor suffisent. Choisissez-en un autre ou effacez les essais."
+        }
+      },
+      "play": {
+        "title": "Quelle taille aurait le géant",
+        "hint": "Les deux figures de même couleur ont toujours la même taille sur l’image. Les curseurs disent à quelle distance se tient la seconde et quelle part l’œil en prend en compte.",
+        "own": "Reprendre ma moyenne",
+        "caption": "Devant à gauche et au fond à droite : deux images de même taille. Au milieu : la taille qu’aurait là-bas une figure de 0,90 m, comme celle de devant. Les nombres valent si le couloir était réel.",
+        "far": "Distance de la figure du fond",
+        "far_hint": "À quelle distance elle se tient d’après le dessin. Celle de devant est à 3 m.",
+        "index": "Poids de la profondeur",
+        "index_hint": "À 0 %, seule l’image compte ; à 100 %, l’œil prend le couloir pour réel. 14 % correspond à une mesure, voir plus bas. Une moyenne personnelle sous zéro est reprise comme 0 %.",
+        "height_tile": "Dans le couloir, elle mesurerait",
+        "seen_tile": "Combien de fois plus grande elle paraît",
+        "believed_tile": "Cela correspond à une distance de",
+        "match_tile": "Elle paraît égale, dessinée à",
+        "status": {
+          "beside": "Les deux sont à la même distance : elles ont la même taille et, dans ce modèle, cela se voit aussi.",
+          "flat": "Dans le couloir, la figure du fond mesurerait {{height}} m. Si la profondeur ne compte pas, les deux paraissent quand même égales.",
+          "real": "Dans le couloir, la figure du fond mesurerait {{height}} m. Si la profondeur compte pleinement, elle le paraît aussi : {{larger}} % plus grande que celle de devant.",
+          "between": "Dans le couloir, la figure du fond mesurerait {{height}} m. Dans ce modèle, elle ne paraît que {{larger}} % plus grande que celle de devant."
+        }
+      },
+      "chart": {
+        "seen": "Ce qu’elle paraît",
+        "real": "Ce qu’elle mesurerait",
+        "times": "Fois la figure de devant",
+        "far": "Distance de la figure du fond, m",
+        "caption": "Combien de fois la figure de devant : celle du fond si le couloir était réel, et ce qu’elle paraît selon le modèle. L’écart entre les deux est la profondeur que l’œil ne prend pas en compte."
+      },
+      "model": {
+        "answer": "Ce qui est plus loin donne une image plus petite. Si deux images ont la même taille et qu’une figure se tient plus au fond, celle-ci devrait être plus grande en réalité. L’œil calcule ainsi sans rien demander, et il a le plus souvent raison : c’est pourquoi personne ne rapetisse en s’éloignant de nous. Mais dans le dessin, personne n’est plus au fond. Le calcul se fait quand même, et une partie en reste dans ce que nous voyons.",
+        "giant": "Ce qu’affirme le couloir : à image égale, la taille réelle croît avec la distance. Trois fois plus loin veut dire trois fois plus grand.",
+        "law": "Ce que l’œil en fait : le rapport des distances, à la puissance d’un poids entre 0 et 1. À 0, seule l’image compte ; à 1, tout le couloir.",
+        "numbers": "Dans ce couloir, la figure du fond mesurerait 2,70 m, un géant à côté de celle de devant, avec ses 0,90 m. Elle ne paraît pas si grande. En 2006, Scott Murray, Huseyin Boyaci et Daniel Kersten ont montré deux sphères dans un couloir dessiné : celle du fond paraissait au moins 17 % plus grande. Le poids est réglé sur 14 % pour que notre couloir donne la même chose. C’est comme si la figure se tenait non pas à 9 m, mais seulement à 3,50 m.",
+        "cues": "Enlevez quelque chose au couloir, et l’illusion faiblit. En 2019, Gizem Yildiz et ses collègues ont fait comparer à 16 personnes des anneaux dans un couloir. Avec arêtes et textures, celui du fond paraissait 9,2 % plus grand, avec les arêtes seules 7,2 %, avec les textures seules 4,9 %. Sans les deux, il restait 1,3 %, que l’on ne peut distinguer de zéro avec certitude.",
+        "limits": "Qu’un seul poids vaille pour toute distance est notre hypothèse ; elle a été vérifiée en plein air, pas sur des images. Les 17 % sont une limite inférieure, tirée d’une autre image dont l’article ne donne pas la profondeur en mètres. Que la figure de devant puisse aussi paraître un peu plus petite, le modèle l’ignore. Et les gens diffèrent : votre propre poids peut être plus grand ou plus petit.",
+        "debate": "L’accord n’est pas complet. Une revue de 2022 distingue deux camps. Pour l’un, la profondeur dans l’image produit toutes les illusions de ce genre. Pour l’autre, la forme la plus simple, deux barres entre deux lignes obliques, n’a rien à voir avec la profondeur ; ce qui déciderait là, ce serait l’écart aux lignes, plus proches de la barre du haut."
+      },
+      "symbols": {
+        "H": "taille de la figure du fond si le couloir était réel",
+        "h": "taille de la figure de devant, 0,90 m",
+        "a": "distance de la figure de devant, 3 m",
+        "b": "distance de la figure du fond",
+        "V": "combien de fois celle de devant paraît mesurer celle du fond",
+        "i": "poids de la profondeur, entre 0 et 1",
+        "m": "taille réglée de la figure du fond, divisée par celle de devant",
+        "D": "demi-largeur de l’intervalle à 95 % autour de la moyenne",
+        "t": "valeur de la table de la loi t",
+        "s": "dispersion des essais",
+        "n": "nombre d’essais"
+      },
+      "computed": {
+        "reading": "Voici comment la page lit votre réglage : qui doit réduire la figure du fond jusqu’à ce qu’elle paraisse égale la voyait auparavant plus grande, dans le rapport inverse. Le poids de la profondeur en découle.",
+        "band": "La précision avec laquelle on connaît la moyenne de plusieurs essais dépend de leur dispersion et de leur nombre.",
+        "drawing": "Le couloir est dessiné comme le verrait un seul œil immobile : deux fois plus loin veut dire deux fois plus petit. Le sol, les portes et les lampes suivent la même règle ; seules les figures ne la suivent pas.",
+        "yours": "La page calcule avec vos propres essais. La figure du fond commence tour à tour trop grande et trop petite, parce qu’on a tendance à s’arrêter près du départ."
+      },
+      "sweet": {
+        "turn": "Mettez l’image à l’envers, c’est plus facile avec un téléphone. Dans une expérience que rapporte l’article de 2019, l’illusion était forte quand les lignes se rejoignaient en haut. Retournée, avec le point de fuite en bas, il n’en restait rien. Un sol qui s’éloigne au-dessus de nous se voit rarement dans la vie courante.",
+        "brain": "On peut suivre le géant jusque dans le cerveau. Murray et ses collègues ont mesuré quelle surface les deux sphères occupent dans le premier cortex visuel. Bien qu’égales sur la rétine, celle du fond en occupait davantage.",
+        "room": "Ici, c’est l’inverse : la pièce cache que quelqu’un se tient plus loin, et une personne devient ainsi un nain :",
+        "moon": "La lune aussi paraît plus grande au-dessus de l’horizon que haut dans le ciel, bien que son image ne soit pas plus grande. L’une des explications est la même :",
+        "misjudge": "Deux barres entre des rails, la forme la plus simple de cette illusion, et d’autres longueurs mal estimées :"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "corridor_V0": "la même chose sans arêtes ni textures",
+        "corridor_V1": "part des arêtes seules",
+        "corridor_V2": "part des textures seules",
+        "corridor_V": "combien de fois celle de devant paraît mesurer celle du fond",
+        "corridor_i": "poids de la profondeur, entre 0 et 1",
+        "corridor_b": "distance de la figure du fond",
+        "corridor_a": "distance de la figure de devant, 3 m"
+      },
+      "cases": {
+        "corridor": {
+          "word": {
+            "title": "Le couloir pris pour réel : trois fois plus grand",
+            "setting": "Distance 9 m, poids 100 %.",
+            "reads": "À image égale, la taille vue suit la distance vue, et celle-ci est trois fois plus grande.",
+            "why": "Vérifie une extrémité du modèle avec la règle des manuels qui lie taille et distance."
+          },
+          "index": {
+            "title": "17 % plus grande : poids 0,143",
+            "setting": "Distance 9 m ; le curseur est sur la valeur arrondie de 14 %.",
+            "reads": "Le poids pour lequel une figure trois fois plus lointaine paraît 1,17 fois plus grande.",
+            "why": "Vérifie comment la page tire le poids d’un réglage. La valeur de départ de la page en est tirée ; la mesure ne confirme donc pas le modèle.",
+            "step": "De V = (b/a) à la puissance i, on tire i comme quotient de deux logarithmes, dans n’importe quelle base. Que le couloir dessiné de la mesure ait été aussi profond que le nôtre est supposé : la source ne le dit pas."
+          },
+          "half": {
+            "title": "La moitié du poids : racine de trois",
+            "setting": "Distance 9 m, poids 50 %.",
+            "reads": "La figure du fond paraît 1,73 fois plus grande.",
+            "why": "Vérifie le dernier point de la courbe et la forme de la loi entre ses deux extrémités.",
+            "step": "La source donne la taille réelle comme la taille vue fois (d/t) à la puissance (1 − i). Pour deux images égales, les tailles réelles sont dans le rapport des distances, 3 ; divisé par 3 à la puissance (1 − i), il reste 3 à la puissance i, donc √3 pour i = ½."
+          },
+          "bare": {
+            "title": "Sans couloir : 101,3 % mesurés",
+            "setting": "Poids 0 %.",
+            "reads": "La taille que paraissait avoir l’anneau sur fond vide, en pour cent de l’autre ; le modèle donne 100 %.",
+            "why": "Vérifie que sans profondeur il ne reste rien. La moyenne de 16 personnes n’est connue qu’à environ 1,6 % près ; 100 % est dans cet intervalle."
+          },
+          "cues": {
+            "title": "Arêtes et textures ensemble : 109,2 % mesurés",
+            "setting": "Distance 9 m ; le curseur est sur la valeur arrondie de 10 %.",
+            "reads": "Chacun des deux indices seul, par rapport au fond vide, puis les deux ensemble : le modèle donne 111,0 %.",
+            "why": "Vérifie si les poids de deux indices s’additionnent. C’est juste assez : la mesure est connue à environ 2,4 % près, et le modèle est 1,8 au-dessus."
+          },
+          "earlier": {
+            "title": "Une mesure plus ancienne : 130 %",
+            "setting": "Distance 9 m ; le curseur est sur la valeur arrondie de 25 %.",
+            "reads": "Les arêtes seules faisaient 10 %, les textures seules 20 %, les deux ensemble 30 % ; le modèle donne 132 %.",
+            "why": "La même vérification sur des chiffres de 1969, tels que l’article de 2019 les rapporte. Les textures y agissaient plus que les arêtes ; en 2019, l’écart entre les deux était trop petit pour être sûr."
+          }
+        }
+      }
+    }
+  }
+}

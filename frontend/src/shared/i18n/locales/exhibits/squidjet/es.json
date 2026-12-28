@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "squidjet": {
+      "at": {
+        "squid": "Un calamar flota quieto en el agua. Su cuerpo está dentro de un saco musculoso, el manto, lleno de agua de mar. Ante un peligro, el manto se contrae: el agua sale disparada por un tubo corto, el embudo, y el calamar sale en sentido contrario, con la parte trasera por delante.",
+        "act": "Haga que apriete una vez y vea hasta dónde llega. Dele después más agua, un chorro más rápido o varios impulsos seguidos. Entre dos impulsos tiene que coger agua nueva, y eso lo frena."
+      },
+      "view_scene": "El calamar de lado y, debajo, el camino en longitudes de cuerpo",
+      "view_speed": "La velocidad del calamar durante tres segundos",
+      "view_trick": "La velocidad tras un impulso con el mismo trabajo, según la cantidad de agua",
+      "ruler": "longitudes de cuerpo desde la salida",
+      "speed": {
+        "axis": "Velocidad (m/s)",
+        "time": "tiempo (s)",
+        "caption": "Zona coloreada: el manto aprieta. Después aspira agua y pierde velocidad. Si no sigue otro impulso, solo se desliza."
+      },
+      "trick": {
+        "axis": "Velocidad tras el impulso (m/s)",
+        "water": "agua, en % de la masa del cuerpo",
+        "little": "poca, rápida",
+        "much": "mucha, lenta",
+        "caption": "Cada punto de la curva cuesta el mismo trabajo. Cuanta más agua lanza el calamar, más lento es el chorro y más rápido va él. El punto: el calamar del comienzo de la página."
+      },
+      "play": {
+        "title": "Apretar y salir disparado",
+        "hint": "El calamar empieza en reposo y lleno de agua. Cada impulso dura 0,2 s y cada llenado 0,3 s. Se muestran tres segundos, a cámara lenta.",
+        "go": "Apretar",
+        "caption": "La imagen nada con él: el calamar queda en su sitio, el agua y la regla pasan. En color dentro del cuerpo: el agua del manto. La flecha muestra la velocidad, comparada con la máxima de este recorrido. El calamar es un esbozo y el chorro solo está insinuado.",
+        "water": "Agua en el manto",
+        "water_hint": "en tanto por ciento de la masa del cuerpo",
+        "jet_m_s": "Velocidad del chorro",
+        "jet_m_s_hint": "vista desde el calamar",
+        "jets": "Impulsos",
+        "jets_hint": "seguidos, con un llenado entre ellos",
+        "drag": "Coeficiente de resistencia",
+        "drag_hint": "0: sin resistencia; 0,05: forma hidrodinámica; 0,5: forma tosca",
+        "top": "Velocidad máxima",
+        "lengths": "Velocidad máxima, en longitudes de cuerpo por segundo",
+        "second": "Camino tras 1 s, en longitudes de cuerpo",
+        "end": "Camino tras 3 s, en longitudes de cuerpo",
+        "thrust": "Empuje",
+        "weights": "Empuje, comparado con el peso del cuerpo",
+        "work": "Trabajo de un impulso",
+        "kept": "De él, en el cuerpo tras el primer impulso",
+        "efficiency": "Rendimiento de cohete a la velocidad máxima",
+        "status": {
+          "ready": "El calamar está en reposo, con {{water}} g de agua en el manto y {{body}} g de cuerpo.",
+          "squeeze": "{{t}} s: {{v}} m/s, a {{way}} longitudes de cuerpo de la salida. El manto expulsa agua hacia atrás.",
+          "refill": "{{t}} s: {{v}} m/s, a {{way}} longitudes de cuerpo de la salida. Aspira agua y pierde velocidad.",
+          "glide": "{{t}} s: {{v}} m/s, a {{way}} longitudes de cuerpo de la salida. Lleno de agua, sigue deslizándose.",
+          "done": "Tras {{t}} s: a {{way}} longitudes de cuerpo de la salida, todavía a {{v}} m/s."
+        }
+      },
+      "model": {
+        "intro": "Quien lanza algo recibe un empujón en sentido contrario. Un cohete lanza gas; el calamar, agua. Cuanta más agua sale cada segundo y cuanto más rápida es, mayor es el empuje.",
+        "push": "El empuje es la masa de agua por segundo multiplicada por la velocidad del chorro.",
+        "refill": "El llenado: el agua nueva estaba quieta en el mar y desde ahora tiene que nadar con él. La cantidad de movimiento se reparte entre más masa, así que la velocidad baja; aquí, sin contar la resistencia del agua.",
+        "numbers": "El calamar de la página pesa 350 g y mide 25 cm. Lanza hacia atrás 175 g de agua en 0,2 s a 7 m/s. Eso da un empuje de 6,1 N, 1,8 veces su peso en tierra. En este modelo alcanza así 2,6 m/s, 10,1 longitudes de cuerpo por segundo. Al llenarse baja a 1,6 m/s. Al cabo de un segundo está a 6,4 longitudes de cuerpo; al cabo de tres, a 16,1.",
+        "again": "Con cada impulso más va más rápido, pero gana cada vez menos: 4,0 m/s tras dos impulsos y 5,2 m/s tras seis. Cuanto más rápido va, más de lo ganado le quitan la resistencia y el llenado: tras el primer impulso, algo más de un tercio; tras el sexto, casi todo. El modelo no dice si los músculos de un calamar real pueden dar seis impulsos completos en tres segundos.",
+        "measured": "En el calamar Loligo opalescens se han medido unas 10 longitudes de manto por segundo (Zhu y Xiao, 2022). No es la misma unidad que la nuestra: allí cuenta solo el manto; aquí, el animal entero con sus brazos. Medido por el manto, el calamar del modelo es, pues, más rápido que el real. La velocidad del chorro la elegimos nosotros. Para los calamares se estiman máximos de 6,7 a 11 m/s, y con ellos el modelo da de 9,7 a 15,7 longitudes de cuerpo por segundo.",
+        "chosen": "Los 350 g, los 0,2 s y los 7 m/s son elección nuestra. La cantidad de agua sigue una frase de los investigadores O’Dor y Webber (1991): un animal así no puede respirar sin mover casi la mitad de la masa de su cuerpo."
+      },
+      "computed": {
+        "motion": "Arriba, el impulso: el chorro empuja y el agua retiene. Abajo, el llenado: el agua en reposo frena, porque hay que llevarla a la velocidad del calamar. Una vez lleno, solo queda D.",
+        "drag": "La resistencia crece con el cuadrado de la velocidad. Aquí el cuerpo es un elipsoide, vacío cinco veces más largo que grueso; el agua del manto lo engorda, y con ello crece A.",
+        "steps": "Se calcula en 600 pasos de 5 ms. También se mueve con él algo del agua que lo rodea, una décima parte de la masa del cuerpo. Este valor y el coeficiente 0,05 proceden de un trabajo sobre un robot inspirado en el pulpo (Weymouth y otros, 2014).",
+        "left_out": "No se tiene en cuenta que el chorro real crece y se apaga; aquí es uniforme. Un cuerpo lleno arrastra más agua a su alrededor y al encoger recupera parte de ese movimiento; en el robot, la fuerza fue por ello en el mejor momento un 30 % mayor que el empuje del chorro. Faltan también los brazos, las aletas, un chorro inclinado y las pérdidas en el músculo."
+      },
+      "sweet": {
+        "answer": "Aquí lanza hacia atrás en 0,2 s una cantidad de agua igual a la mitad de lo que pesa su cuerpo sin ella, tiene una forma esbelta y puede repetirlo enseguida. Un cohete tiene que cargar con todo su propelente desde la salida. El calamar nada en el suyo.",
+        "price": "Pero el chorro rápido sale caro. Aquí un impulso cuesta 4,3 J, y solo un 27 % queda después como movimiento en el cuerpo. El resto se va con el agua lanzada y con el agua que rodea al calamar.",
+        "work": "Para la misma cantidad de movimiento p, el doble de agua necesita solo la mitad de trabajo: la velocidad cuenta al cuadrado; la masa, solo una vez.",
+        "same": "Con el mismo trabajo podría lanzar tanta agua como pesa él, a solo 4,9 m/s: alcanzaría 3,1 en vez de 2,6 m/s. Con un 20 % de agua a 11,1 m/s serían 1,8 m/s. Aun así, mucha agua no lo lleva más lejos: tras tres segundos son 15,5 longitudes de cuerpo en vez de 16,1, porque el agua nueva lo hace pesado.",
+        "fish": "Un pez aparta mucha agua despacio con la cola. Según Webber y O’Dor, incluso el mejor calamar puede gastar el doble de energía para alcanzar la mitad de la velocidad de un pez medio. El chorro de huida en sí es mejor que su fama: en calamares adultos que ya estaban nadando, de media el 88 % del trabajo del chorro sirvió para avanzar (York y otros, 2020). Para los peces, el mismo trabajo da del 74 al 97 %. El llenado no está incluido.",
+        "rocket": "Un cohete que también lanza agua:",
+        "rocketequation": "Por qué sale caro llevar el propelente encima:",
+        "propeller": "Empujar mucho y despacio también ahorra con una hélice:"
+      },
+      "symbols": {
+        "F": "empuje",
+        "q": "agua que sale del manto o lo llena por segundo",
+        "u": "velocidad del chorro, vista desde el calamar",
+        "v1": "velocidad antes del llenado",
+        "v2": "velocidad después",
+        "m": "masa del cuerpo",
+        "w": "masa del agua con el manto lleno",
+        "a": "agua de alrededor que nada con él",
+        "M": "todo lo que se mueve con él: cuerpo, agua del manto y de alrededor",
+        "v": "velocidad del calamar",
+        "t": "tiempo",
+        "D": "resistencia del agua",
+        "rho": "densidad del agua de mar",
+        "C": "coeficiente de resistencia",
+        "A": "sección del cuerpo",
+        "E": "trabajo de un impulso",
+        "p": "cantidad de movimiento del agua, vista desde el calamar"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squidjet": {
+          "thrust": {
+            "title": "El empuje: 6,1 N",
+            "setting": "El calamar de la página: 175 g de agua en 0,2 s, chorro a 7 m/s.",
+            "reads": "Wikipedia: el empuje es la masa por segundo multiplicada por la velocidad del chorro. York y otros: máximos de 6,7 a 11 m/s en calamares.",
+            "why": "Comprueba el empuje que muestra la página. Permitido: 10⁻⁹."
+          },
+          "efficiency": {
+            "title": "El rendimiento de un cohete: 65 %",
+            "setting": "El mismo calamar a su velocidad máxima.",
+            "reads": "Zhu y Xiao: 2·V·Vⱼ/(V² + Vⱼ²), igual que en un cohete.",
+            "why": "Comprueba la fórmula con la velocidad que calcula la propia página. Permitido: 10⁻⁹."
+          },
+          "rocket": {
+            "title": "Un impulso sin resistencia: 2,62 m/s",
+            "setting": "El mismo calamar, coeficiente de resistencia 0.",
+            "reads": "Wikipedia: la ecuación del cohete. Weymouth y otros: alrededor se mueve con él una décima parte de la masa.",
+            "why": "Comprueba los pasos de tiempo del impulso. Permitido: 10⁻⁶.",
+            "step": "El agua que se mueve con él cuenta como masa antes y después del impulso: 350 + 175 + 35 = 560 g al principio, 385 g al final. 7 m/s por el logaritmo natural de 560/385 da 2,62 m/s."
+          },
+          "refill": {
+            "title": "Lleno de nuevo: 1,80 m/s",
+            "setting": "El mismo calamar sin resistencia, tras 0,5 s.",
+            "reads": "Wikipedia: la ecuación de movimiento de un cuerpo que recibe masa.",
+            "why": "Comprueba los pasos de tiempo del llenado. Permitido: 10⁻⁶.",
+            "step": "El agua nueva está en reposo y no aporta movimiento, así que masa por velocidad no cambia. 2,62 m/s por 385/560 da 1,80 m/s."
+          },
+          "steps": {
+            "title": "Tres segundos en pasos pequeños: 16,1 longitudes de cuerpo",
+            "setting": "El calamar de la página con resistencia.",
+            "reads": "Wikipedia: la ecuación de movimiento con masa variable y la densidad del agua de mar. Weymouth y otros: coeficiente 0,05 para un elipsoide esbelto.",
+            "why": "Comprueba todo el recorrido con un segundo cálculo, más sencillo. Permitido: 10⁻⁴.",
+            "step": "300 000 pasos de una cienmilésima de segundo: en cada uno, la fuerza del chorro, del agua nueva y de la resistencia cambia un poco la velocidad, y la velocidad cambia el camino."
+          }
+        }
+      },
+      "symbols": {
+        "squidjet_u": "velocidad del chorro, vista desde el calamar",
+        "squidjet_v": "velocidad del calamar",
+        "squidjet_m": "masa del cuerpo",
+        "squidjet_w": "masa del agua con el manto lleno",
+        "squidjet_a": "agua de alrededor que nada con él",
+        "squidjet_v1": "velocidad tras el impulso",
+        "squidjet_M": "todo lo que se mueve con él",
+        "squidjet_F": "empuje",
+        "squidjet_tau": "duración de un impulso",
+        "squidjet_eta": "rendimiento del chorro",
+        "squidjet_v2": "velocidad tras el llenado",
+        "squidjet_t": "tiempo",
+        "squidjet_q": "agua por segundo, hacia fuera o hacia dentro",
+        "squidjet_D": "resistencia del agua"
+      }
+    }
+  }
+}

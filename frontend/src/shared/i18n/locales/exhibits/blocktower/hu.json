@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "blocktower": {
+      "view_night": "Egy daru éjjel tömböket ereszt le, és egy faluban ég a villany",
+      "view_chart": "Mennyit tárol egy kilogramm, ha ilyen magasra emelik, egy akkumulátorcella mellett",
+      "at": {
+        "tower": "Nappal egy daru nehéz tömböket emelt egy emelvényre olyan árammal, amely éppen fölösleges volt. Éjjel újra leereszti őket, egyiket a másik után. A motorja ilyenkor visszafelé jár, generátorként, és ellát egy falut.",
+        "page": "Ön végigengedi az éjszakát, és látja, kitart-e a világítás reggelig. Hogy hány tömb van fent, milyen nehezek, milyen magasan vannak, és hány háztartás függ a darutól, azt Ön állítja be."
+      },
+      "play": {
+        "title": "Átvészelni az éjszakát",
+        "hint": "Indítsa el az éjszakát. Ha túl korán alszik ki a villany, tegyen fel több tömböt, nehezebbeket, vagy emelje őket magasabbra.",
+        "caption": "A kötélen lógó tömb olyan gyorsan süllyed, ahogy a falu fogyasztja az áramot. A fenti vonal az éjszaka, rajta a rövid jel az a pillanat, amikor az utolsó tömb leér. Öt ház jelképezi az egész falut; semmi sem méretarányos.",
+        "enough": "Éppen elég tömb",
+        "too_many": "Az egész éjszakához 200-nál több tömb kellene. Ennyit itt nem lehet egymásra rakni.",
+        "hour": "Az éjszaka órája",
+        "blocks": "Tömbök fent este",
+        "block_t": "Egy tömb tömege",
+        "block_t_hint": "Az Energy Vault ticinói kísérleti tornyának egy tömbje 35 t. Egy autó egy-két tonna.",
+        "lift_m": "Magasság",
+        "lift_m_hint": "Minden tömb ennyit süllyed. A méréshez a kísérleti torony 42 m-re emelte a tömbjét.",
+        "homes": "Háztartások a faluban",
+        "homes_hint": "Mindegyik évi 2190 kWh-t fogyaszt, mint egy tipikus kétfős svájci háztartás. Ez átlagosan 0,25 kW.",
+        "status": {
+          "evening": "Este van, minden tömb fent van: {{blocks}}. Kezdődhet az éjszaka.",
+          "lit": "Óra: {{hour}}. Ég a villany. Leért tömbök: {{down}}, összesen {{blocks}}.",
+          "dark": "Óra: {{hour}}. A falu sötét. Az utolsó tömb ennyi idő után ért le: {{lasts}}.",
+          "morning": "Reggel van, és egész éjjel égett a villany. Leért tömbök: {{down}}, összesen {{blocks}}."
+        },
+        "tiles": {
+          "taken": "Áram egy tömb felemeléséhez",
+          "held": "Fent a tömbben tárolva",
+          "back": "Áram, amelyet visszaad",
+          "baths": "Forró fürdő ennyiből",
+          "time": "Egy tömb ennyi időre elég",
+          "night": "A falu szükséglete éjjel",
+          "needed": "Tömbök az egész éjszakára"
+        }
+      },
+      "scene": {
+        "hour": "Óra: {{hour}} / {{night}}",
+        "left": "Még a tömbökben",
+        "homes": "Háztartás: {{homes}} · {{power}} kW",
+        "blocks": "fent {{up}} · lent {{down}}"
+      },
+      "chart": {
+        "up": "Wh/kg",
+        "along": "ilyen magasra emelve",
+        "cell": "Lítiumcella: {{holds}} Wh/kg",
+        "lake": "Víztározó, {{height}} m",
+        "block": "Tömb, {{height}} m"
+      },
+      "model": {
+        "intro": "Egy tömb felemelése munkába kerül. Ez a munka azután a helyzetében rejlik. Amikor a tömb újra lesüllyed, leadja, és amíg fent van, semmi sem vész el.",
+        "energy": "A tárolt energia ugyanolyan arányban nő, mint a tömeg és mint a magasság.",
+        "numbers": "35 t és 100 m esetén ez 9,53 kWh. Egy kilowattóra 3,6 millió joule; ehhez egy tonnának 367 m-t kell emelkednie.",
+        "losses": "A motor többet vesz fel, mint amennyi a tömbbe jut, a generátor pedig kevesebbet szolgáltat, mint amennyit a tömb lead. A 10,1 kWh-ból 9,53, majd 7,58 kWh lesz.",
+        "tower": "A két arány egy valódi darutól származik. Az Energy Vault cég 2020 decemberében Arbedo-Castionéban 42 m-re emelt egy 35 t-s tömböt. Saját adatai szerint ehhez 4,124 kWh kellett, a tömbben 3,906 kWh volt, és 3,106 kWh jött vissza. Ez az áram valamivel több mint 75 %-a.",
+        "left_out": "Egy valódi torony kevesebbet tud. Ha magukból a tömbökből rakják, a legalsót egyáltalán nem emelik fel, és csak a legfelső megy egészen a tetejéig, átlagosan tehát körülbelül a magasság fele jut egyre. Itt minden tömb a teljes magasságot süllyedi. Kimarad az is, ahogy a daru egyik tömbtől a másikig megy, a szél, és amit a gépek állás közben fogyasztanak."
+      },
+      "computed": {
+        "intro": "Az éjszaka itt tíz óráig tart. Egyik tömb a másik után süllyed, szünet nélkül.",
+        "time": "Ennyi ideig látja el egy tömb a falut. 100 háztartásnál ez 18 perc.",
+        "needed": "Ennyi tömb kell az egész éjszakához; a zárójel azt jelenti, hogy felfelé kerekítünk. 100 háztartásnál ez 33.",
+        "assumed": "Feltételezzük, hogy minden háztartásnak minden órában ugyanannyi kell, és hogy a kísérleti torony két aránya minden tömbre és minden magasságra érvényes. Egy fürdő 130 liter víz, 15-ről 38 °C-ra melegítve."
+      },
+      "sweet": {
+        "answer": "Igen, és az áram körülbelül háromnegyede visszajön. De a súlyok meglepően keveset tárolnak: 35 tonna 100 m magasban két forró fürdőre elég. Ahhoz, hogy 100 háztartás kihúzzon egy éjszakát, 33 ilyen tömbnek kell felmennie, összesen 1155 t. Ugyanehhez a 250 kWh-hoz a kilogrammonként 144 Wh-s lítiumion-cellák körülbelül 1,7 t-t nyomnak.",
+        "caption": "Mindkét tengely tízszeres lépésekben nő. A ferde vonal a világ bármelyik súlya, mert az anyag nem számít. A szaggatott egy kilogrammonként 144 Wh-s lítiumion-cella. Csak 53 km-nél találkoznak, a többet tároló celláknál pedig még feljebb.",
+        "height": "Ilyen magasra kellene emelni ezt az akkumulátorcellát, hogy a helyzetében annyi energia legyen, mint a töltésében: 53 km. Ez hatszor olyan magas, mint a Mount Everest.",
+        "lake": "Súllyal mégis sok áramot tárolnak, mégpedig vízzel. Egy 323 m-rel magasabban fekvő víztározóban egy kilogramm jó háromszor annyit tárol, mint a tömbben 100 m magasan, de még mindig kevesebbet 1 Wh-nál. Egy tóban viszont rengeteg van belőle. A wallisi Nant de Drance felső tava 25 millió köbméteres, olyan nehéz, mint körülbelül 700 000 darab 35 t-s tömb. Az üzemeltető adatai szerint ez 20 millió kilowattóra, elég 80 000 ilyen falusi éjszakára.",
+        "real": "Tömbökkel működő tárolókat mégis építenek. A kínai Rudongban áll egy épület, amelynek 100 000 kWh-t kell tárolnia. Ennek az oldalnak a számaival ehhez körülbelül 13 000 darab 35 t-s tömb kellene, mindegyik 100 m-re emelve.",
+        "links": "A tó mint akkumulátor, áram a saját lábunkból, és a teher a darun:"
+      },
+      "symbols": {
+        "E": "a fent lévő tömbben rejlő energia; 3,6 millió joule egy kilowattóra",
+        "m": "egy tömb tömege",
+        "g": "a nehézségi gyorsulás, 9,81",
+        "h": "a magasság",
+        "Ein": "az áram, amely a motornak az emeléshez kell",
+        "Eout": "az áram, amelyet a generátor süllyedéskor szolgáltat",
+        "up": "az emeléskor megérkező rész, 0,947",
+        "down": "a süllyedéskor visszatérő rész, 0,795",
+        "t": "ennyi ideig elég egy tömb",
+        "P": "a teljesítmény, amelyre a falunak szüksége van",
+        "N": "a tömbök száma az egész éjszakára",
+        "T": "az éjszaka hossza",
+        "e": "az energia, amelyet a feltöltött cella egy kilogrammja tartalmaz"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blocktower_E": "a fent lévő tömbben rejlő energia; 3,6 millió joule egy kilowattóra",
+        "blocktower_m": "egy tömb tömege",
+        "blocktower_g": "a nehézségi gyorsulás, 9,81",
+        "blocktower_h": "a magasság",
+        "blocktower_down": "a süllyedéskor visszatérő rész, 0,795",
+        "blocktower_P": "a teljesítmény, amelyre a falunak szüksége van",
+        "blocktower_N": "a tömbök száma az egész éjszakára",
+        "blocktower_T": "az éjszaka hossza",
+        "blocktower_e": "az energia, amelyet a feltöltött cella egy kilogrammja tartalmaz",
+        "blocktower_Q": "a fürdővíz hője",
+        "blocktower_mw": "a víz tömege; egy liter körülbelül egy kilogramm",
+        "blocktower_c": "a hő, amely egy kilogramm víznek fokonként kell, 4184",
+        "blocktower_dT": "ennyivel lesz melegebb a víz"
+      },
+      "cases": {
+        "blocktower": {
+          "tonne": {
+            "title": "Egy tonna 367 m magasan: 1 kWh",
+            "setting": "Egy 1 t-s tömb, 367 m magasan.",
+            "reads": "Ami fent a tömbben tárolva van.",
+            "why": "A tonnák és méterek átszámítását ellenőrzi kilowattórára. A forrás szerint „körülbelül 367 m”; az oldalon 0,9997 áll."
+          },
+          "tower": {
+            "title": "A kísérleti torony tömbje: 3,906 kWh",
+            "setting": "Egy 35 t-s tömb, 42 m magasan.",
+            "reads": "Ami fent a tömbben tárolva van.",
+            "why": "Egy valódi tömbbel vet össze. Az oldalon 4,004 áll, 2,5 %-kal több: a 35 t és a 42 m kerekített, és a cég nem mondja meg, hogyan jut az értékéhez."
+          },
+          "shaft": {
+            "title": "700 tonna egy aknában: 1900 kWh",
+            "setting": "Egy 700 t-s tömb, 1000 m magasan.",
+            "reads": "Ami fent a tömbben tárolva van.",
+            "why": "Az oldal kezdetétől távol ellenőrzi, hogy az energia a tömeggel és a magassággal nő. A forrás kerekít; az oldalon 1907 áll."
+          },
+          "bath": {
+            "title": "Egy forró fürdő: 3,5 kWh",
+            "setting": "Az oldal kezdete: egy 35 t-s tömb, 100 m magasan.",
+            "reads": "Az áram, amelyet egy tömb visszaad, osztva a fürdők számával.",
+            "why": "A fürdővel való összehasonlítást ellenőrzi. A forrás kerekít; az oldalon 3,475 áll."
+          },
+          "cell": {
+            "title": "Olyan magasan, mint az akkumulátor: 53 km",
+            "setting": "Az oldal kezdete.",
+            "reads": "Az a magasság az ábrán, ahol a két vonal találkozik.",
+            "why": "Az akkumulátorral való összehasonlítást ellenőrzi, amelyen az oldal válasza nyugszik.",
+            "step": "3,6 V · 2 Ah = 7,2 Wh 50 g-ban kilogrammonként 144 Wh, vagyis 518 400 J. Ezt 9,80665 m/s²-tel osztva 52 862 m jön ki. A forrás szerint „50 g alatt”; egy könnyebb cellának még magasabbra kellene mennie."
+          },
+          "night": {
+            "title": "Egy éjszaka a faluban: 33 tömb",
+            "setting": "33 darab 35 t-s tömb, 100 m magasan, 100 háztartás.",
+            "reads": "A tömbök az egész éjszakára.",
+            "why": "Az egész láncot ellenőrzi, a háztartástól a tömbig.",
+            "step": "100 · 2190 kWh / 8760 h · 10 h = 250 kWh. Egy tömb 35 000 · 9,80665 · 100 J = 9,534 kWh-t ad le, ennek 3,106/3,906 része jön vissza: 7,582 kWh. 250 / 7,582 = 32,97, felfelé kerekítve 33."
+          }
+        }
+      }
+    }
+  }
+}

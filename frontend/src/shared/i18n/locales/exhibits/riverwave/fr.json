@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "riverwave": {
+      "at": {
+        "river": "Une rivière file par-dessus un seuil et dévale une rampe. En bas, l’eau mince et rapide rencontre une eau profonde et lente, et à la limite se dresse une vague. Une surfeuse la chevauche et n’avance pas.",
+        "page": "Vous voyez ici la rivière de côté, à la moitié de sa vitesse réelle. Les flocons clairs dérivent avec l’eau, de gauche à droite. La vague court à leur rencontre jusqu’à ce qu’elle ait trouvé sa place sur la rampe."
+      },
+      "view_scene": "Une rivière en coupe longitudinale : une eau mince dévale une rampe et rencontre une eau profonde ; une surfeuse chevauche la vague entre les deux",
+      "view_chart": "Diagramme : la vitesse de l’eau et celle de la vague en chaque point de la rampe ; là où les lignes se croisent, la vague est immobile",
+      "view_heights": "Diagramme : plus la rivière est profonde en bas de la rampe, plus la vague immobile est basse",
+      "scene": {
+        "water": "Eau, vers l’aval : {{speed}} m/s",
+        "wave": "Vague, vers l’amont : {{speed}} m/s",
+        "depths": "Fond avant {{thin}} m, derrière {{deep}} m",
+        "gone": "Plus de vague"
+      },
+      "chart": {
+        "axis": "Distance du haut de la rampe, en m",
+        "water": "Vitesse de l’eau vers l’aval, en m/s",
+        "wave": "Vitesse de la vague à contre-courant, en m/s"
+      },
+      "heights": {
+        "axis": "Profondeur de la rivière en bas de la rampe, en m",
+        "height": "Hauteur de la vague immobile, en m",
+        "caption": "La rivière du départ. Entre les lignes en tirets, la vague tient. À gauche, l’eau l’emporte ; à droite, elle s’échappe par-dessus le seuil."
+      },
+      "play": {
+        "title": "Gardez la vague en place",
+        "hint": "Attendez que la vague soit immobile. Changez alors la profondeur en bas de la rampe et regardez où va la vague.",
+        "caption": "Le lit et les profondeurs d’eau sont à l’échelle. La courbe de la vague, l’écume et la surfeuse sont dessinées librement. Plus l’eau et la vague sont rapides, plus leurs flèches sont longues : quand elles ont la même longueur, la vague est immobile.",
+        "chart_caption": "Là où les lignes se croisent, la vague est immobile. À gauche, l’eau est plus rapide et l’emporte vers le bas ; à droite, c’est la vague qui est plus rapide, et elle remonte. Les points sont la vague en ce moment, le trait gris est la fin de la rampe. L’image s’arrête à 8 m/s.",
+        "level": "Profondeur en bas de la rampe",
+        "level_hint": "La profondeur de la rivière au-delà de la rampe. Dans une vraie rivière, elle dépend du lit plus en aval.",
+        "flow": "Débit par mètre de largeur",
+        "flow_hint": "2 m²/s signifie que 2 m³ passent chaque seconde par mètre de largeur. Ici, la profondeur en bas reste telle que vous la réglez ; dans une vraie rivière, elle monterait aussi.",
+        "ramp": "Hauteur de la rampe",
+        "ramp_hint": "De combien le lit est plus bas à l’extrémité inférieure. La rampe est longue de 4 m.",
+        "bring_back": "Ramener la vague",
+        "tiles": {
+          "lowest": "La vague tient à partir d’une profondeur de",
+          "highest": "et jusqu’à une profondeur de",
+          "step": "Hauteur de la vague immobile",
+          "froude": "Nombre de Froude devant elle",
+          "power": "Puissance qu’elle engloutit"
+        },
+        "status": {
+          "drowned": "La rivière est trop profonde en bas : la vague a remonté la rampe et passé le seuil. Elle peut tenir jusqu’à {{highest}} m.",
+          "swept": "La rivière n’est pas assez profonde en bas : l’eau a emporté la vague. Elle peut tenir à partir de {{lowest}} m.",
+          "stands": "La vague est immobile. L’eau se rue vers elle à {{water}} m/s, et elle court tout aussi vite à contre-courant.",
+          "creeps": "À {{water}} m/s, la vague et l’eau vont presque à la même vitesse. La vague ne fait plus que ramper.",
+          "climbs": "La vague court à {{wave}} m/s contre l’eau, qui ne va qu’à {{water}} m/s. Elle gagne donc du terrain vers l’amont.",
+          "falls": "L’eau arrive à {{water}} m/s, la vague ne court contre elle qu’à {{wave}} m/s. Elle est emportée vers l’aval."
+        }
+      },
+      "model": {
+        "intro": "Ici, la vague est une marche dans l’eau : mince et rapide à gauche, profonde et lente à droite. Une telle marche ne reste pas simplement là. L’eau profonde pousse plus fort que l’eau mince, et la marche court donc vers l’amont. Sa vitesse découle de la conservation de l’eau et de la quantité de mouvement :",
+        "wave": "C’est la vitesse de la vague par rapport à l’eau qui vient à sa rencontre. Plus la marche est haute, plus elle court vite. Si elle était minuscule, elle irait à √(g·h₁), comme toute vague longue en eau peu profonde.",
+        "stands": "En même temps, l’eau l’emporte vers l’aval. Plus rapide que l’eau, elle avance. Plus lente, elle dérive. À vitesse égale, elle est immobile, vue de la rive. Dans la rivière du départ, cela arrive 3,0 m après le seuil : l’eau y vient à 5,1 m/s avec 39 cm de profondeur, et derrière la vague il y en a 1,25 m.",
+        "place": "Si elle y reste, c’est grâce à la rampe. Que la vague glisse plus bas, et l’eau derrière elle est plus profonde. Elle accélère, court au pied à 6,1 m/s contre 5,5 m/s, et remonte. Qu’elle arrive trop haut, et l’eau derrière elle est moins profonde. Elle est alors plus lente que la rivière et redescend avec elle.",
+        "level": "Au-delà de la rampe, le lit est plat, et rien ne retient la vague en un point. Dans ce modèle, elle ne tient donc que si la rivière a en bas entre 1,33 et 1,85 m de profondeur. En dessous, elle est emportée. Au-dessus, elle s’échappe par-dessus le seuil.",
+        "froude": "Le nombre de Froude compare la vitesse de l’eau à celle d’une vague minuscule à sa surface. Au-dessus de 1, aucune vague minuscule ne remonte plus le courant, seule une marche le peut. Dans la rivière du départ, il vaut 2,6. L’hydraulicien Peter Rutschmann, de l’Université technique de Munich, disait en 2014 dans la revue TEC21 que la meilleure vague pour le surf se forme sans doute entre 1,7 et 4,5. Au-delà commence, selon lui, le rouleau d’écume.",
+        "surfer": "Et la surfeuse ? La vague est en pente, et elle y glisse sans cesse vers le bas, donc vers l’amont. L’eau qui file sous la planche la tire vers l’aval. Quand les deux se compensent, elle reste sur place. Le modèle ne calcule que l’eau, pas elle.",
+        "link_jump": "La même marche, en anneau dans l’évier :"
+      },
+      "computed": {
+        "sill": "Au bout du seuil, l’eau va juste aussi vite qu’une vague minuscule à sa surface : le nombre de Froude vaut 1. À 2 m²/s, elle y a 74 cm de profondeur. Sur la rampe, elle devient plus rapide et plus mince :",
+        "ramp": "À gauche, la hauteur à laquelle son énergie pourrait soulever l’eau. À droite, cette même hauteur au seuil, plus la descente. L’équation a une seconde solution, profonde. Calculée depuis la rivière d’en bas en remontant la rampe, elle donne la profondeur derrière la vague.",
+        "belanger": "Quand la vague est immobile, la première formule devient l’équation de Bélanger. Elle dit de combien l’eau est plus profonde derrière la marche. Dans la rivière du départ, elle l’est 3,2 fois plus.",
+        "power": "Une vague immobile a sans cesse besoin d’énergie. Elle transforme la chute de la rivière en tourbillons et en chaleur : dans la rivière du départ, 6,3 kW par mètre de largeur.",
+        "held": "La vague avance par petits pas, de 0,02 s au plus : la différence entre sa vitesse et celle de l’eau, fois le temps.",
+        "assumed": "Environ 5 m/s et parfois 40 cm d’eau seulement : c’est ainsi que Wikipédia décrit l’eau à la vague de l’Eisbach, à Munich, et la rivière du départ est choisie ainsi. La rampe et la profondeur en bas sont supposées, car nous n’avons trouvé aucun relevé du lit. Tant que la vague se déplace, le modèle compte derrière elle autant d’eau que devant.",
+        "left_out": "Non calculés : la forme de la vague, et donc si elle est lisse ou écumante. Manquent aussi le frottement, l’air dans l’eau, les rives et les pièces qui dévient l’eau vers le haut au bout de la rampe. La pression dans l’eau est prise comme si elle était au repos.",
+        "link_swell": "Des vagues qui voyagent vraiment loin :"
+      },
+      "sweet": {
+        "trick": "La vague ne s’est pas arrêtée du tout. Elle court, et la rivière file sous elle, comme un tapis roulant sous une coureuse.",
+        "edge": "Dans le modèle, la vague est d’autant plus haute que la rivière est peu profonde en bas : 47 cm pour une profondeur de 1,80 m, 96 cm pour 1,35 m. Au-dessous de 1,33 m, elle disparaît. La plus haute vague est donc tout près de disparaître.",
+        "eisbach": "Munich a montré combien une vague de rivière est fragile. Après le nettoyage de l’Eisbach à l’automne 2025, plus aucune vague surfable ne s’est formée. La ville, les surfeurs et des scientifiques ont estimé qu’on avait retiré trop de sédiments. À Pâques 2026, des inconnus ont remis du gravier, et la vague est revenue. Si c’est la profondeur derrière la vague qui a compté, comme dans le modèle, nous ne le savons pas."
+      },
+      "symbols": {
+        "c": "vitesse de la vague par rapport à l’eau devant elle",
+        "g": "accélération de la pesanteur, 9,81",
+        "h1": "profondeur de l’eau devant la vague",
+        "h2": "profondeur de l’eau derrière la vague",
+        "Fr": "nombre de Froude de l’eau devant la vague",
+        "u": "vitesse de l’eau devant la vague",
+        "q": "débit par seconde et par mètre de largeur",
+        "hc": "profondeur au bout du seuil",
+        "z": "de combien le lit est plus bas que le seuil",
+        "P": "puissance par mètre de largeur qui part en tourbillons",
+        "rho": "masse volumique de l’eau, 1000"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverwave": {
+          "eisbach": {
+            "title": "Hauteur de la vague de l’Eisbach : d’un demi-mètre à un mètre",
+            "setting": "2 m²/s, rampe de 0,8 m, 1,52 m de profondeur en bas.",
+            "reads": "La hauteur de la vague immobile ; la page affiche 0,84 m.",
+            "why": "Vérifie si une eau de 5 m/s et de 40 cm de profondeur donne une vague comme celle de Munich. Wikipédia en anglais parle d’environ un mètre, en allemand d’environ un demi-mètre. On compare avec le milieu, 0,75 m ; un tiers d’écart est admis, ce qui atteint les deux. Seul l’ordre de grandeur est donc vérifié."
+          },
+          "ratio": {
+            "title": "Au nombre de Froude 2,5, l’eau est 3,1 fois plus profonde derrière",
+            "setting": "2 m²/s, rampe de 0,8 m, 1,53 m de profondeur en bas.",
+            "reads": "Les deux profondeurs du dessin : 1,24 m divisé par 0,40 m.",
+            "why": "Vérifie la marche avec le tableau des ressauts hydrauliques. Le tableau est arrondi ; la formule donne 3,07."
+          },
+          "surge": {
+            "title": "Vitesse de la vague au-delà de la rampe : 6,15 m/s",
+            "setting": "2 m²/s, rampe de 0,8 m, 1,50 m de profondeur en bas ; la vague à 5 m du seuil.",
+            "reads": "La vitesse de la vague sur le dessin.",
+            "why": "Vérifie à quelle vitesse la marche court contre l’eau. La formule vient d’un cours sur les ondes de crue."
+          },
+          "lowest": {
+            "title": "La rivière doit avoir au moins cette profondeur : 1,33 m",
+            "setting": "2 m²/s, rampe de 0,8 m, 1,33 m de profondeur en bas ; la vague au pied de la rampe.",
+            "reads": "La plus petite profondeur à laquelle la vague tient ; la page l’arrondit vers le haut.",
+            "why": "Vérifie où la vague perd son appui. C’est au pied de la rampe, là où l’eau est la plus rapide."
+          },
+          "foot": {
+            "title": "Vitesse de l’eau au pied de la rampe : 5,51 m/s",
+            "setting": "2 m²/s, rampe de 0,8 m, 1,50 m de profondeur en bas ; la vague au pied de la rampe.",
+            "reads": "La vitesse de l’eau sur le dessin.",
+            "why": "Vérifie combien de vitesse la rampe donne à l’eau.",
+            "step": "Au seuil, l’eau a 0,742 m de profondeur, et une fois et demie cela fait sa hauteur d’énergie : 1,112 m. La rampe ajoute 0,8 m, en tout 1,912 m. Une eau rapide de cette hauteur d’énergie a 0,363 m de profondeur, et 2 m²/s divisé par 0,363 m font 5,51 m/s."
+          },
+          "power": {
+            "title": "Ce que la vague engloutit : 6,31 kW par mètre",
+            "setting": "2 m²/s, rampe de 0,8 m, 1,50 m de profondeur en bas ; la vague est immobile.",
+            "reads": "La puissance qu’elle engloutit ; la page affiche 6,3 kW/m.",
+            "why": "Vérifie la puissance par un second chemin : l’énergie qui manque à la rivière derrière la vague.",
+            "step": "Devant la vague, la hauteur d’énergie est de 1,9124 m ; dans la rivière en bas, de 1,5906 m. Il manque 0,3218 m. Fois 2000 kg/s par mètre de largeur et fois 9,80665 m/s², cela fait 6,31 kW."
+          }
+        }
+      },
+      "symbols": {
+        "riverwave_c": "vitesse de la vague par rapport à l’eau devant elle",
+        "riverwave_g": "accélération de la pesanteur, 9,81",
+        "riverwave_h1": "profondeur de l’eau devant la vague",
+        "riverwave_h2": "profondeur de l’eau derrière la vague",
+        "riverwave_Fr": "nombre de Froude de l’eau devant la vague",
+        "riverwave_u": "vitesse de l’eau devant la vague",
+        "riverwave_q": "débit par seconde et par mètre de largeur",
+        "riverwave_hc": "profondeur au bout du seuil",
+        "riverwave_z": "de combien le lit est plus bas que le seuil",
+        "riverwave_P": "puissance par mètre de largeur qui part en tourbillons",
+        "riverwave_rho": "masse volumique de l’eau, 1000",
+        "riverwave_E1": "hauteur d’énergie devant la vague, au-dessus du lit en bas de la rampe",
+        "riverwave_E2": "hauteur d’énergie de la rivière en bas de la rampe",
+        "riverwave_H": "profondeur de la rivière en bas de la rampe"
+      }
+    }
+  }
+}

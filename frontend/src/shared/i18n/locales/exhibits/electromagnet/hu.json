@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "electromagnet": {
+      "at": {
+        "crane": "Egy daru kerek vastárcsát ereszt egy autó tetejére. Ha folyik az áram, az autó rajta lóg. Ha nem folyik, leesik. A tárcsában tekercs van: sok menet rézhuzal, vasba burkolva. Csak addig erős mágnes, amíg áram folyik benne.",
+        "see": "Bal oldalon a daru emeli az autót. Jobb oldalon a felvágott mágnest látja: középen a vasmag, körülötte a tekercs, kívül a vasfal, alatta egy darab tető. A huzalok színesek, amíg áram folyik. A vonalak a mágneses mezőt mutatják, amely a vason és a tetőn át körbefut."
+      },
+      "view_scene": "Darumágnes egy autó fölött vagy a rajta lógó autóval, mellette a felvágott mágnes a maggal, a tekerccsel és az erővonalakkal",
+      "view_pull": "A húzóerő tonnában az áram függvényében, a beállított légréssel és légrés nélkül, a vas határával",
+      "scene": {
+        "cut": "Felvágva",
+        "gap": "Légrés: {{gap}} mm",
+        "field": "Mező: {{field}} T"
+      },
+      "chart": {
+        "along": "Áram amperben",
+        "limit": "A vas határa, tonnában",
+        "flat": "légrés nélkül, tonnában",
+        "yours": "az Ön légrésével, tonnában"
+      },
+      "play": {
+        "title": "Áram be, áram ki",
+        "hint": "Emelje fel az autót, és ejtse le. Aztán változtassa a légrést, miközben lóg.",
+        "caption": "Minél több a vonal, annál erősebb a mező; oldalanként négy azt jelenti, hogy a vas majdnem tele van. A tető a jobb oldalon sokkal vastagabb, mint a valóságban. A daru 3 m magasra emel, a szabadesés onnan 0,78 s.",
+        "current": "Áram",
+        "turns": "Menetszám",
+        "turns_hint": "A tekercs helye nem változik. A több menet ezért vékonyabb huzalt jelent.",
+        "gap": "Légrés",
+        "gap_hint": "Festék, rozsda, kosz és a tető íve, mindkét pólusnál egyforma vastagnak számolva.",
+        "car": "Autó",
+        "turn_on": "Áram be",
+        "turn_off": "Áram ki",
+        "carries": "Ennyit bír el",
+        "field": "Mágneses mező",
+        "heat": "Hő a tekercsben",
+        "status": {
+          "off": "Nincs áram: ebben a modellben a mágnes egyáltalán nem húz.",
+          "holds": "Folyik az áram: a mágnes {{pull}} kg terhet bír el. A {{car}} kg tömegű autóhoz ez elég.",
+          "weak": "Folyik az áram, de gyenge: a mágnes csak {{pull}} kg terhet bír el, az autó pedig {{car}} kg. {{turns}} menettel és ezzel a légréssel {{least}} A kellene."
+        }
+      },
+      "model": {
+        "intro": "Az áram mágneses mezőt kelt a huzal körül. A tekercsben az összes menet mezője összeadódik. A belső vas nagyon felerősíti a mezőt: apró mágneses tartományai beállnak egy irányba, és segítenek.",
+        "loop": "Bal oldalon áll, amivel a tekercs hajt: menetszám szorozva árammal. Jobb oldalon az, amit a mező a körútján elhasznál, előbb a vasban, aztán a két légrésben.",
+        "gap": "A levegő drága. Az oldal elején álló értékekkel a hajtás 99 %-a a két, egyenként 20 mm vastag légrésre megy el. Légrés nélkül ugyanez a mágnes ebben a modellben 27,6 t terhet bírna el 2,2 t helyett, 40 mm légréssel pedig csak 0,56 t terhet.",
+        "steel": "Így válaszol az acél, itt az 1010-es szénacél. Eleinte a mező gyorsan nő. Ha már szinte minden tartomány beállt, alig jön hozzá valami. Azt mondjuk, a vas telített. Az illesztett görbe 1,69 T értéknél ér véget; az igazi acélban a mező lassan tovább nő.",
+        "pull": "A mező két pólusnál húz, a magnál és a peremnél. Kétszer akkora mező négyszer olyan erősen húz.",
+        "real": "Egy igazi autó teteje csak vékony lemez. Sokkal előbb telítődik, mint a mágnes, ezért nehezebb megtartani, mint azt a vastag lapot, amellyel itt számolunk. A teher másképp is számít, ahogy egy gyártó táblázata mutatja: egy 1,65 m átmérőjű, 12,2 kW teljesítményű darumágnes 12,5 t tömegű acélgolyót emel, de csak 1,3 t laza ócskavasat, amelynek darabjai között sok a levegő."
+      },
+      "computed": {
+        "intro": "Mágneses kört számolunk, amelyben a mező mindenütt egyforma. A teljes kör és az acél görbéje együtt másodfokú egyenletet ad a mezőre. Ezt közvetlenül oldjuk meg, időlépések nélkül.",
+        "body": "A méretek feltételezettek: a mag átmérője 40 cm, a tekercsé 80 cm, a magassága 20 cm, az út a vasban 1,2 m. A tekercs helyének 60 %-a réz. Az acél görbéjét két kutató illesztette közzétett mérésekhez.",
+        "left_out": "Kimaradt a vékony lemez, a légrések mellett kidudorodó vagy rövidebb úton záródó mező, a tekercs melegedése, valamint az, hogy az igazi acélban a mező 1,69 T fölött is lassan tovább nő. A valóságban az áramnak is idő kell, míg megjön és elmúlik. És a vas áram nélkül sem lesz egészen mágnesesség nélküli: egy kevés megmarad."
+      },
+      "sweet": {
+        "answer": "Amíg a vas nincs tele, az áram nagyon megéri: az oldal elején álló értékekkel a teherbírás 2,2 t értékről 8,8 t értékre nő, ha az áramot 30 A értékről 60 A értékre kétszerezzük. Ha viszont a tető szorosan felfekszik, a vas már 30 A mellett is majdnem telített. Ekkor a kétszeres áram csak 2,8 % többletet hoz.",
+        "pressure": "Ilyen erősen húz a pólus minden négyzetmétere. Mivel a vas korlátozza a mezőt, ezt a húzást is korlátozza: ebben a modellben négyzetcentiméterenként legfeljebb 11,6 kg. A jó magacél 1,6 és 2 T közötti értékig jut; 2 T mellett ez 16 kg lenne.",
+        "beyond": "Milyen erős lehet tehát egy elektromágnes? Vassal annyira, amekkorák a pólusai: kétszeres felület kétszer annyit bír el. Ebben a modellben ez a mágnes sosem jut 29,1 t fölé. Aki sokkal erősebb mezőt akar, annak el kell hagynia a vasat, és nagyon nagy áramot kell folyatnia, például szupravezető tekercsekben.",
+        "pull_caption": "A pont az Ön beállítása. A szaggatott görbe meredeken emelkedik, aztán ellaposodik: a vas megtelt. Légréssel ugyanez a határ csak sokkal nagyobb áramnál jön el.",
+        "heat": "Az áram munkavégzés nélkül tartja az autót, hiszen az nem mozog. Mégis ára van: minden, ami befolyik, hővé válik a huzalban.",
+        "heat_reads": "30 A mellett ez 304 W, 60 A mellett négyszer annyi, 1216 W. Több menet és ugyanolyan arányban kevesebb áram semmit sem takarít meg, ha a tekercs helye tele van: a huzal ekkor vékonyabb és hosszabb.",
+        "links": "Miért segít a vas, hogyan kap kapcsolót egy állandó mágnes, és mit tesz egy tekercs egy eső mágnessel:"
+      },
+      "symbols": {
+        "N": "a menetek száma",
+        "I": "az áram",
+        "H": "milyen erősen hajtja az áram a vasat méterenként",
+        "L": "a mező útja a vasban",
+        "g": "egy légrés vastagsága",
+        "B": "a mágneses mező",
+        "mu0": "a mágneses állandó, a levegőre érvényes",
+        "alpha": "mennyi hajtás kell a vasnak az elején",
+        "beta": "milyen korán telik meg a vas: 1/β a mező határa",
+        "F": "az autót tartó erő",
+        "A": "egy pólus felülete",
+        "P": "a másodpercenként keletkező hő",
+        "rho": "a réz fajlagos ellenállása",
+        "l": "egy menet átlagos hossza",
+        "ACu": "az összes menet rezének keresztmetszete együtt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electromagnet": {
+          "gap": {
+            "title": "Egy tesla egy milliméteren át: 796 A",
+            "setting": "Két 0,5 mm vastag légrés, összesen 1 mm.",
+            "reads": "A légrésekre jutó hajtás, osztva a mezővel.",
+            "why": "Azt ellenőrzi, mibe kerül a levegő. A forrás kerekít; az oldal 795,8 értéket számol."
+          },
+          "pressure": {
+            "title": "A húzás egy teslánál: körülbelül 4 atmoszféra",
+            "setting": "Az oldal elején álló értékek, 1 T mezőre átszámítva.",
+            "reads": "A húzóerő a pólus minden négyzetméterén.",
+            "why": "Azt ellenőrzi, hogyan következik az erő a mezőből. 4 atmoszféra 405 kPa, a forrás „körülbelül” szót ír; az oldal 398 értéket számol."
+          },
+          "steel": {
+            "title": "Szénacél 1500 A/m mellett: 1,37 T",
+            "setting": "18 A 100 menetben, légrés nélkül, 1,2 m vas.",
+            "reads": "A mező a vasban.",
+            "why": "Az acél görbéjét ellenőrzi a mágneses körben.",
+            "step": "18 · 100 / 1,2 = 1500 A/m. A görbébe helyettesítve: 1500 / (206,42 + 0,59148 · 1500) = 1,372 T."
+          },
+          "doubled": {
+            "title": "Kétszeres áram, ha a vas tele van: csak 2,8 % többlet",
+            "setting": "Nincs légrés, 60 A 30 A helyett.",
+            "reads": "Mennyivel nő a húzóerő.",
+            "why": "„A trükk” részben adott választ ellenőrzi. A forrás szerint a további áram ekkor már csak keveset ad.",
+            "step": "Légrés nélkül az egész hajtás a vasra jut: 12500 és 25000 A/m. A görbe 1,645 és 1,667 T értéket ad. Az erő a négyzettel megy: (1,6674 / 1,6448)² = 1,028."
+          },
+          "heat": {
+            "title": "Fele áram, kétszer annyi menet: ugyanannyi hő",
+            "setting": "15 A 1000 menetben 30 A és 500 menet helyett.",
+            "reads": "A hő a tekercsben.",
+            "why": "Azt ellenőrzi, hogy az előny elvész, ha a hely tele van.",
+            "step": "500 menetre: minden huzalban 0,6 · 0,04 m² / 500 = 48 mm² réz van. A hossza 500 · 1,885 m = 942 m, az ellenállása 0,338 Ω. 30² · 0,338 = 304 W."
+          },
+          "least": {
+            "title": "A legkisebb áram, amely megtartja az autót: 22,05 A",
+            "setting": "Az oldal elején álló értékek. A beállítás a következő lépés fölötte, 22,5 A.",
+            "reads": "A húzóerő pontosan ennél az áramnál.",
+            "why": "Azt az áramot ellenőrzi, amelyet az állapotsor mond, ha az erő kevés.",
+            "step": "Az autó súlya 1200 kg · 9,80665 m/s² = 11,77 kN. Ebből az erőből adódik a mező, 0,343 T, a teljes körből pedig az áram. Ezzel számolva újra 11,77 kN értéknek kell kijönnie."
+          }
+        }
+      },
+      "symbols": {
+        "electromagnet_N": "a menetek száma",
+        "electromagnet_I": "az áram",
+        "electromagnet_H": "milyen erősen hajtja az áram a vasat méterenként",
+        "electromagnet_L": "a mező útja a vasban",
+        "electromagnet_g": "egy légrés vastagsága",
+        "electromagnet_B": "a mágneses mező",
+        "electromagnet_mu0": "a mágneses állandó, a levegőre érvényes",
+        "electromagnet_alpha": "mennyi hajtás kell a vasnak az elején",
+        "electromagnet_beta": "milyen korán telik meg a vas: 1/β a mező határa",
+        "electromagnet_F": "az autót tartó erő",
+        "electromagnet_A": "egy pólus felülete",
+        "electromagnet_P": "a másodpercenként keletkező hő",
+        "electromagnet_rho": "a réz fajlagos ellenállása",
+        "electromagnet_l": "egy menet átlagos hossza",
+        "electromagnet_ACu": "az összes menet rezének keresztmetszete együtt",
+        "electromagnet_Theta": "a hajtásnak az a része, amely a két légrésre kell"
+      }
+    }
+  }
+}

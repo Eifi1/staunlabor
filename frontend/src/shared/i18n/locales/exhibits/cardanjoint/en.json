@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "cardanjoint": {
+      "at": {
+        "shafts": "Three shafts one behind the other, joined by two universal joints. Each joint is made of two forks with a cross between them. So a shaft may meet the next one at an angle and still turn it. In lorries, for example, such cardan shafts carry the turning from the gearbox to the driven axle.",
+        "watch": "The first shaft, the drive, turns quite evenly. Look at the middle one: twice in every turn it runs ahead, twice it falls behind. And the last one, the output?"
+      },
+      "shafts": {
+        "drive": "Drive",
+        "middle": "Middle",
+        "last": "Output"
+      },
+      "view_shafts": "Three shafts with two universal joints, and under them for each shaft a pointer with its speed at this moment",
+      "view_speed": "The speed of the three shafts over one turn of the drive",
+      "view_lead": "How far each of the two joints puts its shaft ahead or behind, over one turn",
+      "chart": {
+        "axes": "Angle the drive has turned",
+        "caption": "How fast each shaft turns compared with the drive, over one turn of the drive; 1.0× means equally fast. The upright line is this moment."
+      },
+      "trick": {
+        "first": "1st joint",
+        "second": "2nd joint",
+        "both": "both",
+        "caption": "How far each joint puts its shaft ahead (above) or behind (below) when both are bent by 40°. Together it comes to naught."
+      },
+      "play": {
+        "title": "Turning evenly",
+        "hint": "Compare each pointer with the dashed one, which turns evenly. Then straighten one joint, or twist the middle shaft’s forks.",
+        "caption": "Above, the three shafts seen at a slant, a pointer on each, the crosses in the joints. Below, the same pointers seen along the shaft; dashed, where they would stand if it turned evenly. One turn takes {{seconds}} s here, much longer than at the speed you have set.",
+        "starts": {
+          "pair": "Both alike",
+          "single": "Only one bent",
+          "crossed": "Forks twisted",
+          "unequal": "Unequal bends"
+        },
+        "first_deg": "Bend at the first joint",
+        "first_deg_hint": "At 0° the drive and the middle shaft lie in one straight line",
+        "second_deg": "Bend at the second joint",
+        "second_deg_hint": "It bends back: if both are alike, the output lies parallel to the drive",
+        "twist_deg": "Middle shaft’s forks twisted by",
+        "twist_deg_hint": "At 0° the middle shaft’s two forks are in line",
+        "rpm": "Speed of the drive",
+        "rpm_hint": "Turns per minute, 1/min for short. The drawing always runs equally slowly",
+        "middle_low": "Middle, slowest",
+        "middle_high": "Middle, fastest",
+        "last_low": "Output, slowest",
+        "last_high": "Output, fastest",
+        "middle_lead_deg": "Middle, ahead and behind by",
+        "last_lead_deg": "Output, ahead and behind by",
+        "like_deg": "Like a single joint of",
+        "middle_rad_s2": "Middle, greatest acceleration",
+        "status": {
+          "middle_even": "The middle shaft turns evenly at {{rpm}} 1/min.",
+          "middle_nearly": "The middle shaft turns almost evenly at {{rpm}} 1/min.",
+          "middle_varies": "The middle shaft varies twice a turn between {{low}} and {{high}} 1/min.",
+          "last_even": "The output turns evenly at {{rpm}} 1/min.",
+          "last_nearly": "The output turns almost evenly at {{rpm}} 1/min.",
+          "last_varies": "The output varies between {{low}} and {{high}} 1/min, as behind a single joint bent by {{like}}°."
+        }
+      },
+      "sweet": {
+        "answer": "Because the second joint takes the jerking of the first away again. Behind a bent universal joint the shaft does not turn evenly: at 40° it runs up to 7.6° ahead and then falls just as far behind. The second joint makes the same error, but a quarter turn later. Where the first puts the shaft ahead, the second takes exactly as much back.",
+        "set": "That works only if both are right: equal bends, and the middle shaft’s two forks in line. If they are twisted by 90°, the errors add up: with 40° twice, the output varies between 587 and 1704 1/min instead of a steady 1000. Unequal bends take their revenge too. 40° and 30° do not act like a remainder of 10°, but like a single joint of 27.8°.",
+        "parallel": "Equal bends come by themselves if the drive and the output lie parallel. That is why a vehicle’s axle may move up and down on its springs: both bends change alike, as long as the shafts stay parallel.",
+        "still": "The middle shaft goes on jerking, even if one notices nothing at the output. At 40° and 1000 1/min it is accelerated by up to 6319 rad/s², at three times the speed nine times as hard. That puts a load on the bearings. With front wheels that steer and drive, not even the second joint helps: once steered, the wheel is no longer parallel to the drive, and the bends become unequal. That is why joints are used there that turn evenly by themselves.",
+        "to_sundial": "Hooke recognised that the shaft behind a joint turns as unevenly as the shadow moves across a sundial. For a flat-lying sundial at 47.5° north the joint would have to be bent by 42.5°. Another sundial:",
+        "to_gears": "Gears jerk too, if their teeth have the wrong shape:",
+        "to_differential": "Where the cardan shaft ends, the turning is shared out between two wheels:"
+      },
+      "model": {
+        "cross": "The cross has two arms, always at right angles. One sits in the fork of the driving shaft, the other in the fork of the driven one. Each arm goes round in a plane at right angles to its shaft. If the shafts are bent against each other, so are these planes, and equal steps in one are unequal steps in the other.",
+        "angles": "As the arms stay at right angles, the two angles of turning are linked like this. They are counted from the position in which the driving fork lies in the plane of the bend.",
+        "speeds": "From this follows how fast the driven shaft turns compared with the driving one. It is fastest when the driving fork lies in the plane of the bend, slowest a quarter turn later. Each happens twice a turn.",
+        "numbers": "At 40° and 1000 1/min the middle shaft varies between 766 and 1305 1/min, about 33 times a second. The 40° are chosen that large here so that one can see it. At 10° it is only 985 to 1015 1/min.",
+        "together": "Two joints one behind the other drive the output as a single one with the bend βₑ would. Case (a): the middle shaft’s forks are in line; β₁ is the larger bend here. Case (b): they are twisted by 90°. In (a) with equal bends βₑ is naught, and the output turns evenly.",
+        "history": "The universal joint had long been known, and people assumed that the shaft behind it turned exactly like the one before. Robert Hooke measured it in the 17th century and found the variation, as Allan Mills described in 2007. In 1683 Hooke proposed two joints with a shaft between them."
+      },
+      "computed": {
+        "chain": "For every moment the page works out the angle behind the first joint and puts it into the second. If the middle shaft’s forks are in line, the second joint starts a quarter turn on. Nothing is approximated; every quantity has its formula.",
+        "spread": "This is how far the output varies: between e⁻ˣ times and eˣ times the speed of the drive. With equal bends and forks in line x is naught. This formula is derived here; no source for it was found.",
+        "jolt": "This is how hard the shaft behind the first joint is sped up (plus) and slowed down (minus). The speed of the drive enters as its square.",
+        "left_out": "Left out are friction, play, the shafts’ mass and that they twist under load. In the model the drive always turns evenly; in a machine the jerking acts back on it. The drawing shows the output bending back. If it bent on in the same plane, it would turn just the same."
+      },
+      "symbols": {
+        "theta": "angle of the driving fork, from the plane of the bend",
+        "phi": "angle the driven shaft has turned",
+        "beta": "bend between the two shafts",
+        "omega1": "angular velocity of the driving shaft",
+        "alpha": "angular acceleration of the driven shaft",
+        "omega2": "angular velocity of the driven shaft",
+        "beta1": "bend at the first joint",
+        "beta2": "bend at the second joint",
+        "betae": "bend of the single joint that acts alike",
+        "x": "measure of the output’s variation",
+        "c1": "cosine of the first bend",
+        "c2": "cosine of the second bend",
+        "delta": "twist of the middle shaft’s forks",
+        "A": "the twisted forks’ part",
+        "B": "the unequal bends’ part"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cardanjoint_theta": "angle of the driving fork, from the plane of the bend",
+        "cardanjoint_phi": "angle the driven shaft has turned",
+        "cardanjoint_beta": "bend between the two shafts",
+        "cardanjoint_omega1": "angular velocity of the driving shaft",
+        "cardanjoint_alpha": "angular acceleration of the driven shaft",
+        "cardanjoint_n1": "speed of the drive",
+        "cardanjoint_nmax": "greatest speed behind the joints",
+        "cardanjoint_n3": "speed of the output",
+        "cardanjoint_q": "whole variation, divided by the speed of the drive"
+      },
+      "cases": {
+        "cardanjoint": {
+          "faster": {
+            "title": "One joint at 25°: 110.34 instead of 100",
+            "setting": "Only the first joint bent, 25°; 100 1/min.",
+            "reads": "The greatest speed is that of the drive divided by the cosine of the bend.",
+            "why": "Checks the variation behind one joint against a worked example."
+          },
+          "permitted": {
+            "title": "± 6 % allowed: at most 19.64°",
+            "setting": "Only the first joint bent, 19.64° (shown as 20°); 500 1/min.",
+            "reads": "The lecture notes take ± 6 % as a whole variation of 12 % and find 19.64° for it.",
+            "why": "Checks the whole variation, from the smallest speed to the greatest. The bend is rounded in the notes, so 0.2 % is allowed."
+          },
+          "flywheel": {
+            "title": "The greatest acceleration: 3080 rad/s²",
+            "setting": "Both joints 20°, forks in line; 1500 1/min. The middle shaft is compared.",
+            "reads": "The lecture notes find the position of the greatest acceleration and there 3080.29 rad/s².",
+            "why": "Checks the jerking of the middle shaft. The notes reckon with a rounded 157 rad/s, so 0.2 % is allowed."
+          },
+          "double": {
+            "title": "Two equal joints: 1500 1/min again",
+            "setting": "Both joints 20°, forks in line; 1500 1/min.",
+            "reads": "With equal bends and the forks set right the last shaft turns as fast as the first.",
+            "why": "Checks the answer to this page’s question: even the output’s greatest speed is that of the drive."
+          },
+          "crossed": {
+            "title": "Forks twisted: twice as fast",
+            "setting": "Both joints 45°, forks twisted by 90°; 1000 1/min.",
+            "reads": "Behind a single joint of 60° the shaft gets up to twice as fast as the drive.",
+            "why": "Checks that two joints set wrongly strengthen each other, and the reckoning with a single joint in their place.",
+            "step": "Twisted by 90°, both joints are fastest at the same moment: 1/cos 45° times 1/cos 45° is 2. That is 1/cos 60°, the same as for one joint of 60°."
+          },
+          "lead": {
+            "title": "How far the middle shaft runs ahead: 7.6°",
+            "setting": "Both joints 40°, forks in line; 1000 1/min.",
+            "reads": "Stachel: the tangent of the angle behind the joint is that of the angle before it, divided by the cosine of the bend.",
+            "why": "Checks the angle one sees on the pointers, not only the speed.",
+            "step": "The shaft is furthest ahead when it turns just as fast as the drive. Then tan θ is the square root of cos β, and θ and φ add up to 90°. So the lead is 90° minus twice θ."
+          }
+        }
+      }
+    }
+  }
+}

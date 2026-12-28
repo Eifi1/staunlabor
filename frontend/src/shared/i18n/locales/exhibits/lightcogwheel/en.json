@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lightcogwheel": {
+      "at": {
+        "light": "A lamp shines through the gap of a cogwheel at a mirror 8.6 km away. From there the light comes back, through the same wheel, into the eye. If the wheel turns slowly, it still gets through the same gap; if it turns fast enough, a tooth stands there by then.",
+        "find": "That is how Hippolyte Fizeau timed light in 1849. You turn his wheel: at what speed does the star in the telescope go out?"
+      },
+      "view_light": "Cogwheel, mirror and the light between them, slowed down greatly; below, the star the eye sees",
+      "view_chart": "Brightness of the star over the turns per second",
+      "scene": {
+        "lamp": "Lamp",
+        "eye": "Eye",
+        "wheel": "Cogwheel",
+        "mirror": "Mirror",
+        "out": "out",
+        "back": "back",
+        "star": "Star in the telescope: {{brightness}} %",
+        "turns": "{{turns}} turns per second"
+      },
+      "chart": {
+        "up": "Brightness, % of the brightest light",
+        "along": "Turns per second",
+        "fizeau": "Fizeau’s wheel: up to {{most}}"
+      },
+      "play": {
+        "title": "Turn it until all is dark",
+        "hint": "Change the turns and watch the star below. The movement above is in slow motion and can be paused.",
+        "caption": "The rim of the cogwheel, unrolled: the filled blocks are teeth, moving down through the beam. Orange is the light on its way out, below it in another colour the light on its way back. All is slowed down greatly and the way shortened; with a fast wheel the slow motion runs slower still.",
+        "chart_caption": "The dot is your speed. In the grey strip at the very bottom the eye takes the star for gone; its height, 5 %, is an assumption.",
+        "turns": "Turns",
+        "turns_hint": "Turns of the wheel per second. Fizeau’s wheel managed just under 41.",
+        "distance": "Way to the mirror",
+        "distance_hint": "One way. For Fizeau it was 8.633 km, from Suresnes to Montmartre.",
+        "teeth": "Teeth",
+        "teeth_hint": "Teeth on the whole wheel, the gaps as wide as the teeth. Fizeau’s wheel had 720.",
+        "travel": "Light there and back",
+        "tooth": "From gap to tooth",
+        "widths": "Wheel moved on by tooth widths",
+        "flashes": "Flashes of light",
+        "blur": "Leeway at darkness no. {{order}}, ±",
+        "status": {
+          "exact": "Darkness no. {{order}}: from this speed follow {{speed}} km/s for light. That is right to less than a tenth of a per cent.",
+          "over": "Darkness no. {{order}}: the star seems gone. Whoever takes the reading now gets {{speed}} km/s for light, which is {{error}} % too much.",
+          "under": "Darkness no. {{order}}: the star seems gone. Whoever takes the reading now gets {{speed}} km/s for light, which is {{error}} % too little.",
+          "never": "The light is back too early. It would be wholly dark only at {{first}} turns per second, and here the limit is {{most}}. It takes a longer way or more teeth.",
+          "darker": "By the time the light is back, the wheel has moved on by {{widths}} tooth widths. Part of the light hits a tooth; if the wheel turns faster, it gets darker.",
+          "brighter": "By the time the light is back, the wheel has moved on by {{widths}} tooth widths. Part of the light comes through a later gap; if the wheel turns faster, it gets brighter."
+        }
+      },
+      "model": {
+        "intro": "Light is so fast that it needs only 58 millionths of a second for 8.6 km there and back. The wheel is the clock that measures so short a time: it has 720 teeth and as many gaps, and at 12 turns per second a tooth takes the place of the gap after just 58 millionths of a second.",
+        "travel": "The time there and back is twice the way, divided by the speed of light.",
+        "tooth": "So long it takes until a tooth stands where there was a gap a moment ago. The 2 is there because every tooth has a gap that goes with it.",
+        "dark": "If both times are equal, all the light hits a tooth, and the star goes out for the first time. Then the speed of light follows from three things that one can count and measure.",
+        "history": "Fizeau saw the first darkness at about 12.6 turns per second; at twice that the star shone again, at three times it vanished once more. With 12.6 the formula gives 313 274 km/s. He himself gave, as the mean of 28 observations, a value that amounts to about 315 300 km/s. Today’s value is 299 792 km/s in empty space, and just under 90 km/s less in air."
+      },
+      "computed": {
+        "intro": "Everything follows from one number: by how many tooth widths the wheel has moved on when the light comes back.",
+        "widths": "At an odd number a tooth stands before the light, at an even one a gap.",
+        "brightness": "In between, part of it gets through. “mod 2” means: the remainder after dividing by 2. The brightness falls and rises in straight lines, because gap and flash slide over each other evenly. 1 is the brightest light with the wheel turning.",
+        "left_out": "Not in the model: the spot of light at the wheel is not infinitely small, the teeth scatter light, and the air shimmers. In reality the tips of the curve are therefore round, and it hardly ever gets wholly dark. The reckoning uses light in air, 0.03 % slower than in empty space."
+      },
+      "sweet": {
+        "answer": "Light is timed with a cogwheel. One turns it faster until the returning light hits a tooth and vanishes. Then the light has taken exactly as long there and back as the wheel from a gap to the next tooth, and that time is known from the turns.",
+        "fizeau": "The hard part is the moment of darkness. With today’s value for light the first would come at 12.05 turns, not at 12.6. In this model 4.5 % of the brightest light is still left at 12.6. That the eye takes so little for dark is our assumption, chosen so that Fizeau’s number just still counts. It does not prove where his error came from: the way and the turns were not exactly known either.",
+        "later": "The way out: keep turning. The dark range is equally wide each time, but the turns are higher. At the first darkness one is off by up to 5 % in this model, at the second, at 36.2 turns, by up to 1.7 %.",
+        "order": "At darkness no. k the wheel has moved on not by one but by 2k − 1 tooth widths. One finds the number by counting from the wheel at rest.",
+        "blur": "The error made by the eye shrinks by the same factor.",
+        "cornu": "Alfred Cornu made use of that from 1872 to 1876: he watched up to the 21st darkness, in the end over a way nearly three times as long, and did not guess the darkest point but took readings on both sides of it. His result, 300 400 km/s, was still 0.2 % too high.",
+        "links": "How it had been measured in the sky before, and how rooms are surveyed today by the time light takes:"
+      },
+      "symbols": {
+        "c": "Speed of light in air",
+        "d": "Way from the wheel to the mirror",
+        "N": "Number of teeth",
+        "f": "Turns of the wheel per second",
+        "k": "Number of the darkness, counted from the wheel at rest",
+        "w": "Tooth widths by which the wheel has moved on when the light comes back",
+        "t": "Time light takes there and back",
+        "tau": "Time until a tooth stands in the gap’s place",
+        "B": "Brightness as a share of the brightest light",
+        "dc": "Error of the measured speed",
+        "s": "Share of the brightest light that the eye takes for dark, here 0.05 (assumed)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightcogwheel": {
+          "product": {
+            "title": "Fizeau’s numbers, multiplied out",
+            "setting": "12.6 turns per second, 8.633 km, 720 teeth. The speed in the status line is checked.",
+            "reads": "Wikipedia reckons with twice the turns, where it is bright again: 2 × 8633 m × 720 × 25.2/s = 313 274 304 m/s.",
+            "why": "Checks the formula by which the page turns the wheel’s turns into a speed."
+          },
+          "error": {
+            "title": "How far off he was",
+            "setting": "Again 12.6 turns. The deviation in the status line is checked.",
+            "reads": "Wikipedia: Fizeau’s value was 4.5 % too high.",
+            "why": "Checks the comparison with today’s value. The page compares with light in air, the source with empty space; so 1 % of the value is allowed."
+          },
+          "first": {
+            "title": "The first darkness",
+            "setting": "Fizeau’s wheel and way. Checked is the number of turns at which the model has its first darkness.",
+            "reads": "Fizeau 1849: the first eclipse occurs at about 12.6 turns per second.",
+            "why": "Holds the model with today’s light against his measurement. They differ by a good 4 %, as much as he was off; 5 % is allowed."
+          },
+          "marseille": {
+            "title": "A wheel for Marseille",
+            "setting": "360 holes instead of teeth, 2.423 km, 85.9 turns. The turns of the first darkness are checked.",
+            "reads": "Morizot and others 2010: the wheel only needs to turn about 85 times per second.",
+            "why": "Checks the model on another wheel and way. In the end they measured without a cogwheel, because it scattered too much light."
+          },
+          "travel": {
+            "title": "So long the light is under way",
+            "setting": "8.633 km to the mirror. The tile “Light there and back” is checked.",
+            "reads": "Morizot and others reckon with a refractive index of 1.000296 for air.",
+            "why": "Checks the time on which everything rests.",
+            "step": "Twice 8633 m, divided by 299 792 458 m/s and times 1.000296, gives 57.61 millionths of a second."
+          },
+          "counted": {
+            "title": "Flashes counted",
+            "setting": "6 turns, 8.633 km, 720 teeth. The brightness of the star is checked.",
+            "reads": "Morizot and others: the faster the wheel, the more of the returning light is cut off by the next tooth.",
+            "why": "Checks the formula for the brightness, which none of the sources states, by counting.",
+            "step": "20 000 moments are spread evenly over one gap. For each it is looked up whether there is a gap again after 57.61 millionths of a second. For 50.2 % there is."
+          }
+        }
+      },
+      "symbols": {
+        "lightcogwheel_c": "Speed of light in air",
+        "lightcogwheel_d": "Way from the wheel to the mirror",
+        "lightcogwheel_N": "Number of teeth",
+        "lightcogwheel_f": "Turns of the wheel per second",
+        "lightcogwheel_e": "Deviation from today’s value, as a share",
+        "lightcogwheel_t": "Time light takes there and back",
+        "lightcogwheel_B": "Brightness as a share of the brightest light",
+        "lightcogwheel_w": "Tooth widths by which the wheel has moved on when the light comes back"
+      }
+    }
+  }
+}

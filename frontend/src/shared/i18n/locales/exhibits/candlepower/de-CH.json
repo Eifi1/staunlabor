@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "candlepower": {
+      "at": {
+        "see": "Links ist ein Mensch, rechts stehen alte Glühbirnen zu 100 W. Es leuchten so viele, wie zusammen gleich viel Leistung brauchen wie er gerade. Leuchtet eine nur schwach, ist es ein Teil von 100 W.",
+        "set": "Lassen Sie den Tag laufen, oder schieben Sie die Uhrzeit. Darunter sehen Sie den ganzen Tag, und zuunterst einen Saal voller Menschen als Heizung."
+      },
+      "view_day": "Ein Mensch und so viele Glühbirnen, wie gleich viel Leistung brauchen; darunter seine Leistung über den Tag",
+      "view_hall": "Ein Saal voller Menschen und so viele Heizlüfter, wie gleich viel Wärme geben",
+      "activities": {
+        "sleep": "schlafen",
+        "still": "still sitzen",
+        "desk": "am Schreibtisch",
+        "house": "Hausarbeit",
+        "walk": "gehen",
+        "run": "joggen"
+      },
+      "scene": {
+        "hours": "Uhrzeit",
+        "people": "Menschen im Saal: {{people}}",
+        "heaters": "Heizlüfter zu 2 kW: {{heaters}}"
+      },
+      "play": {
+        "title": "Ein Tag in Watt",
+        "hint": "Lassen Sie den Tag laufen und achten Sie auf die Glühbirnen. Stellen Sie dann ein, wer es ist und was er tut.",
+        "caption": "Unten steht die Leistung über den Tag, kräftig bis zur eingestellten Uhrzeit, blass danach. Die gestrichelte Linie ist das Mittel des ganzen Tages.",
+        "hall_caption": "Jeder Punkt ist ein Mensch wie der oben eingestellte, der still sitzt.",
+        "sit": "Still sitzen",
+        "jog": "Joggen",
+        "sex": "Gleichung für",
+        "sexes": {
+          "female": "Frauen",
+          "male": "Männer"
+        },
+        "age": "Alter in Jahren",
+        "ages": {
+          "18": "18–30",
+          "30": "30–60",
+          "60": "ab 60"
+        },
+        "mass": "Masse",
+        "hour": "Uhrzeit",
+        "hour_hint": "Die Reihenfolge ist fest: Schlaf von 23 bis 7 Uhr, Ruhe ab 21 Uhr. Was von den Stunden dazwischen nicht verteilt ist, gehört dem Schreibtisch.",
+        "house_h": "Hausarbeit am Tag",
+        "walk_h": "Gehen am Tag",
+        "run_h": "Joggen am Tag",
+        "run_hint": "Mit dem Mittelwert des Berichts für langes Laufen. Wer schneller läuft, braucht mehr.",
+        "people": "Menschen im Saal",
+        "people_hint": "Alle sind wie der oben eingestellte Mensch und sitzen still.",
+        "status": "{{time}}, {{what}}: {{watts}} W. Glühbirnen zu 100 W: {{bulbs}}.",
+        "tiles": {
+          "rest": "In völliger Ruhe",
+          "mean": "Mittel des Tages",
+          "so_far": "Seit Mitternacht",
+          "day": "Ganzer Tag",
+          "kcal": "Ganzer Tag, Kilokalorien",
+          "bread": "Ganzer Tag, als Brot"
+        }
+      },
+      "model": {
+        "intro": "Watt ist ein Mass dafür, wie schnell Energie gebraucht wird: ein Joule in der Sekunde. Auch ein Mensch, der nichts tut, braucht dauernd Energie, für Herz, Hirn, Leber und eine Temperatur von rund 37 °C. Sie kommt aus dem Essen.",
+        "rest": "So viel braucht der Körper im Mittel in völliger Ruhe, wach, nüchtern und warm. Der Bedarf wächst mit der Masse; die beiden Zahlen hängen von Geschlecht und Alter ab. Für einen Mann von 70 kg zwischen 30 und 60 Jahren sind es 81 W, für eine Frau von 60 kg 65 W.",
+        "spread": "Die Gleichung stammt aus Messungen an vielen Menschen und gilt für Gruppen. Beim einzelnen Mann dieses Alters liegt sie typischerweise um 8 W daneben. Sie sagt nicht, wie viel jemand essen soll.",
+        "activity": "Wer etwas tut, braucht ein Vielfaches davon. Der Bericht der FAO, der WHO und der Universität der Vereinten Nationen nennt für stilles Sitzen das 1.2-Fache, für Büroarbeit 1.5, für Hausarbeit 2.8 und für Gehen 3.2. Für langes Laufen nennt er bei Männern 6.34, bei Frauen 6.55.",
+        "heat": "Fast alles wird am Ende Wärme, wie bei der Glühbirne, die weniger als 5 % in sichtbares Licht verwandelt. Eine Ausnahme ist Arbeit an etwas anderem: Auf dem Velo gehen bei längerer Fahrt im Mittel rund 25 % der Energie, welche die Muskeln brauchen, in die Pedale."
+      },
+      "computed": {
+        "intro": "Der Tag hat acht Stunden Schlaf und zwei ruhige Stunden am Abend. Hausarbeit, Gehen und Joggen stellen Sie ein, der Rest gehört dem Schreibtisch. Diese Aufteilung hat die Seite gewählt.",
+        "day": "Die Energie des Tages ist die Summe über seine Abschnitte, jeder mit seiner Leistung und seiner Dauer. Mit den Anfangswerten sind es 11.5 MJ oder 2753 Kilokalorien. In Brot sind das 1038 g, mit 1110 kJ in 100 g gerechnet.",
+        "hall": "In einem Saal zählen sich die Leistungen zusammen. 200 Menschen wie der am Anfang eingestellte geben im Sitzen 19.5 kW ab. Das sind fast zehn Heizlüfter zu 2 kW.",
+        "air": "Nicht alles davon wärmt sofort die Luft: Ein Teil geht mit dem Wasserdampf von Haut und Atem weg. Eine ältere Tabelle für Klimaanlagen rechnet für einen sitzenden Mann mit 100 W, bei 22 °C im Raum 72 W als fühlbare Wärme und 28 W im Dampf.",
+        "left_out": "Weggelassen ist, was Kälte, Hitze, Krankheit und Schwangerschaft ändern, was die Verdauung kostet, und dass der Körper nach dem Joggen noch eine Weile mehr braucht. Kinder haben eigene Gleichungen. Die Sprünge in der Zeichnung gibt es in Wirklichkeit nicht: Der Körper braucht Minuten, um sich umzustellen."
+      },
+      "sweet": {
+        "answer": "In diesem Modell braucht ein Mann von 70 kg zwischen 30 und 60 Jahren still sitzend 97 W, fast genau eine alte 100-Watt-Birne. Eine Frau von 60 kg kommt auf 77 W. Schlafend sind es bei ihm 81 W, beim Joggen 515 W, gut fünf Birnen. Über den ganzen Tag der Seite gemittelt sind es 133 W.",
+        "label": "So wird jede Angabe zum Essen eine Leistung: Energie eines Tages durch 86 400 Sekunden. 2000 Kilokalorien am Tag sind 97 W, wieder etwa eine Glühbirne.",
+        "skin": "Warum verbrennt man sich an der Birne die Finger und am Menschen nicht? Er gibt seine Wärme über viel mehr Fläche ab. 97 W auf 1.8 m² Haut sind 54 W auf den Quadratmeter. Bei einer Kugel von 6 cm Durchmesser, so gross wie eine Birne, sind 100 W auf jeden Quadratmeter gerechnet rund 160-mal so viel.",
+        "station": "Genutzt wird das auch: In Stockholm heizt die Körperwärme der Menschen im Hauptbahnhof ein Gebäude auf der anderen Strassenseite mit.",
+        "links": "Wie viel davon in die Pedale geht, was im Essen steckt, und warum kleine Tiere so viel brauchen:"
+      },
+      "symbols": {
+        "P0": "die Leistung in völliger Ruhe, der Grundumsatz",
+        "a": "was jedes Kilogramm am Tag dazu gibt; für Männer von 30 bis 60 Jahren 48 000",
+        "m": "die Masse des Menschen",
+        "b": "der Teil am Tag, der nicht von der Masse abhängt; für dieselben Männer 3.653 Millionen",
+        "td": "die Länge eines Tages, 86 400 Sekunden",
+        "P": "die Leistung bei dem, was der Mensch gerade tut",
+        "f": "das Vielfache des Grundumsatzes, das eine Tätigkeit braucht",
+        "E": "die Energie eines ganzen Tages",
+        "Pi": "die Leistung in einem Abschnitt des Tages",
+        "ti": "die Dauer dieses Abschnitts",
+        "PH": "die Wärmeleistung aller Menschen im Saal",
+        "N": "die Zahl der Menschen",
+        "mean": "die mittlere Leistung über den ganzen Tag",
+        "q": "die Leistung auf jedem Quadratmeter Oberfläche",
+        "A": "die Oberfläche; die Haut eines durchschnittlichen Menschen misst 1.8"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "candlepower_P0": "die Leistung in völliger Ruhe, der Grundumsatz",
+        "candlepower_a": "was jedes Kilogramm am Tag dazu gibt; für Männer von 30 bis 60 Jahren 48 000",
+        "candlepower_m": "die Masse des Menschen",
+        "candlepower_b": "der Teil am Tag, der nicht von der Masse abhängt; für dieselben Männer 3.653 Millionen",
+        "candlepower_td": "die Länge eines Tages, 86 400 Sekunden",
+        "candlepower_P": "die Leistung bei dem, was der Mensch gerade tut",
+        "candlepower_f": "das Vielfache des Grundumsatzes, das eine Tätigkeit braucht",
+        "candlepower_ti": "die Dauer dieses Abschnitts",
+        "candlepower_PH": "die Wärmeleistung aller Menschen im Saal",
+        "candlepower_N": "die Zahl der Menschen",
+        "candlepower_mean": "die mittlere Leistung über den ganzen Tag",
+        "candlepower_E0": "die Energie eines Tages in völliger Ruhe",
+        "candlepower_fi": "das Vielfache des Grundumsatzes in einem Abschnitt des Tages"
+      },
+      "cases": {
+        "candlepower": {
+          "women": {
+            "title": "Frauen von 55 kg in Ruhe: 5.40 MJ am Tag",
+            "setting": "Gleichung für Frauen von 30 bis 60 Jahren, 55 kg.",
+            "reads": "Die Energie, die der Körper in völliger Ruhe am Tag braucht.",
+            "why": "Prüft die Gleichung an einem Beispiel aus dem Bericht selbst. Er rundet; die Seite rechnet 5.408."
+          },
+          "men": {
+            "title": "Junge Männer von 70 kg in Ruhe: 7.30 MJ am Tag",
+            "setting": "Gleichung für Männer von 18 bis 30 Jahren, 70 kg.",
+            "reads": "Die Energie, die der Körper in völliger Ruhe am Tag braucht.",
+            "why": "Prüft eine andere Zeile der Tabelle, für ein anderes Geschlecht und Alter. Die Seite rechnet 7.306."
+          },
+          "eighty": {
+            "title": "Ein Mensch in Ruhe: rund 80 W",
+            "setting": "Ein Mann von 70 kg, 30 bis 60 Jahre alt.",
+            "reads": "Die Leistung in völliger Ruhe.",
+            "why": "Prüft die Umrechnung von Megajoule am Tag in Watt. Die Quelle nennt eine runde Zahl und nicht, für wen; die Seite rechnet 81.2 W."
+          },
+          "seated": {
+            "title": "Ein Mann im Kino: 100 W",
+            "setting": "Derselbe Mann um 22 Uhr, still sitzend.",
+            "reads": "Seine Leistung zu dieser Uhrzeit.",
+            "why": "Vergleicht mit einer Zahl aus einem anderen Fach: So rechnet die Klimatechnik nach älteren Normen. Für welche Masse, sagt die Tabelle nicht; die Seite rechnet 97.4 W."
+          },
+          "day": {
+            "title": "Der ganze Tag im Mittel: 133.3 W",
+            "setting": "Der Tag vom Anfang: 3 h Hausarbeit, 1 h Gehen, eine halbe Stunde Joggen.",
+            "reads": "Die mittlere Leistung des Tages.",
+            "why": "Prüft, dass kein Abschnitt des Tages fehlt oder doppelt zählt.",
+            "step": "Stunden mal Vielfaches: 8 · 1 + 2 · 1.2 + 9.5 · 1.5 + 3 · 2.8 + 1 · 3.2 + 0.5 · 6.34 = 39.42. Durch 24 geteilt ist das 1.6425. Mal 81.17 W in Ruhe gibt 133.3 W."
+          },
+          "hall": {
+            "title": "200 Menschen im Saal: 19.5 kW",
+            "setting": "200 Männer von 70 kg, 30 bis 60 Jahre alt, still sitzend.",
+            "reads": "Die Wärmeleistung aller zusammen.",
+            "why": "Prüft, dass im Saal alle still sitzen, auch wenn der Mensch oben etwas anderes tut.",
+            "step": "In Ruhe 0.048 · 70 + 3.653 = 7.013 MJ am Tag, durch 86 400 s sind 81.17 W. Mal 1.2 fürs Sitzen und mal 200 gibt 19 481 W."
+          }
+        }
+      }
+    }
+  }
+}

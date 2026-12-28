@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "riverwave": {
+      "at": {
+        "river": "A river shoots over a sill and down a ramp. At the bottom the thin, fast water meets deep, slow water, and at the border stands a wave. A surfer rides it and gets nowhere.",
+        "page": "Here you see the river from the side, at half its real speed. The pale flecks drift with the water from left to right. The wave runs towards them until it has found its place on the ramp."
+      },
+      "view_scene": "A river cut lengthways: thin water shoots down a ramp and meets deep water, and a surfer rides the wave between them",
+      "view_chart": "Chart: the speed of the water and that of the wave at every place on the ramp; where the lines cross, the wave stands",
+      "view_heights": "Chart: the deeper the river below the ramp, the lower the standing wave",
+      "scene": {
+        "water": "Water, down: {{speed}} m/s",
+        "wave": "Wave, up: {{speed}} m/s",
+        "depths": "Depth before {{thin}} m, behind {{deep}} m",
+        "gone": "No wave any more"
+      },
+      "chart": {
+        "axis": "Distance from the ramp’s upper end, m",
+        "water": "Speed of the water downstream, m/s",
+        "wave": "Speed of the wave against it, m/s"
+      },
+      "heights": {
+        "axis": "Depth of the river below the ramp, m",
+        "height": "Height of the standing wave, m",
+        "caption": "The river as it is at the start. Between the dashed lines the wave stands. Left of them it is washed away, right of them it runs off over the sill."
+      },
+      "play": {
+        "title": "Keep the wave in its place",
+        "hint": "Wait until the wave stands. Then change the depth below the ramp and watch where the wave goes.",
+        "caption": "The river’s bed and the depths of water are to scale. The curve of the wave, the foam and the surfer are drawn freely. The faster the water and the wave, the longer their arrows: when both are the same length, the wave stands.",
+        "chart_caption": "Where the lines cross, the wave stands. Left of there the water is faster and carries it down; right of there the wave is faster and climbs. The dots are the wave now, the grey line is the end of the ramp. The picture stops at 8 m/s.",
+        "level": "Depth below the ramp",
+        "level_hint": "How deep the river is beyond the ramp. In a real river that depends on the bed further down.",
+        "flow": "Flow per metre of width",
+        "flow_hint": "2 m²/s means: through every metre of width flow 2 m³ a second. The depth below stays here as you set it; in a real river it would rise as well.",
+        "ramp": "Height of the ramp",
+        "ramp_hint": "How much lower the river’s bed is at the lower end. The ramp is 4 m long.",
+        "bring_back": "Bring the wave back",
+        "tiles": {
+          "lowest": "The wave stands from a depth of",
+          "highest": "and up to a depth of",
+          "step": "Height of the standing wave",
+          "froude": "Froude number before it",
+          "power": "Power it swallows"
+        },
+        "status": {
+          "drowned": "The river is too deep below: the wave has run up the ramp and over the sill. It can stand up to {{highest}} m.",
+          "swept": "The river is too shallow below: the water has washed the wave away. It can stand from {{lowest}} m.",
+          "stands": "The wave stands. The water shoots towards it at {{water}} m/s, and it runs against the water just as fast.",
+          "creeps": "At {{water}} m/s, wave and water are almost equally fast. The wave only creeps now.",
+          "climbs": "The wave runs at {{wave}} m/s against the water, which does only {{water}} m/s. So it gains ground upstream.",
+          "falls": "The water comes at {{water}} m/s, the wave runs against it at only {{wave}} m/s. It is carried downstream."
+        }
+      },
+      "model": {
+        "intro": "Here the wave is a step in the water: thin and fast on the left, deep and slow on the right. Such a step does not simply stay where it is. The deep water pushes harder than the thin, and so the step runs upstream. How fast follows from the fact that water and momentum are conserved:",
+        "wave": "This is the speed of the wave over the water that comes towards it. The higher the step, the faster it runs. If it were tiny, it would run at √(g·h₁), like any long wave in shallow water.",
+        "stands": "At the same time the water carries it downstream. If it is faster than the water, it gains ground. If it is slower, it drifts away. If both are equally fast it stands, as seen from the bank. In the river as it is at the start this happens 3.0 m below the sill: there the water comes at 5.1 m/s and is 39 cm deep, and behind the wave it is 1.25 m deep.",
+        "place": "That it also stays there is the ramp’s doing. If the wave slips further down, the water behind it is deeper. It gets faster, at the foot it runs at 6.1 m/s against 5.5 m/s, and climbs back up. If it gets too far up, the water behind it is shallower. Then it is slower than the river and is carried down.",
+        "level": "Below the ramp the bed is level, and nothing holds the wave in one place. That is why, in this model, it stands only if the river below is between 1.33 and 1.85 m deep. If it is shallower, the wave is washed away. If it is deeper, the wave runs off over the sill.",
+        "froude": "The Froude number compares the speed of the water with that of a tiny wave on it. Above 1 no tiny wave gets upstream any more, only a step. In the river as it is at the start it is 2.6. The hydraulic engineer Peter Rutschmann of the Technical University of Munich said in the magazine TEC21 in 2014 that the best wave for surfing probably comes between 1.7 and 4.5. Above that, he said, the foaming roller begins.",
+        "surfer": "And the surfer? The wave is sloped, and she keeps gliding down it, which is upstream. The water shooting along under the board drags her downstream. When the two cancel out, she stays where she is. The model reckons only the water, not her.",
+        "link_jump": "The same step as a ring in the kitchen sink:"
+      },
+      "computed": {
+        "sill": "At the end of the sill the water is just as fast as a tiny wave on it: the Froude number is 1. At 2 m²/s it is 74 cm deep there. On the ramp it gets faster and thinner:",
+        "ramp": "On the left is how high its energy could lift the water. On the right is the same height at the sill, plus the way down. The equation has a second, deep solution. Reckoned from the river below back up the ramp, it gives the depth behind the wave.",
+        "belanger": "When the wave stands, the first formula becomes Bélanger’s equation. It says how much deeper the water is behind the step. In the river as it is at the start it is 3.2 times as deep.",
+        "power": "A standing wave needs energy all the time. It turns the river’s fall into eddies and heat, in the river as it is at the start 6.3 kW on every metre of width.",
+        "held": "The wave moves on in small steps, of 0.02 s at most: by the difference between its speed and the water’s, times the time.",
+        "assumed": "About 5 m/s fast and sometimes only 40 cm deep: that is how Wikipedia describes the water at the Eisbach wave in Munich, and the river at the start was chosen to match. The ramp and the depth below it are assumed, for we found no survey of the stream’s bed. While the wave is on the move, the model reckons with as much water behind it as before it.",
+        "left_out": "Not reckoned: the shape of the wave, and so not whether it is smooth or foaming either. Also missing are friction, air in the water, the banks, and fittings that turn the water upwards at the end of the ramp. The pressure in the water is taken as if it were at rest.",
+        "link_swell": "Waves that really do travel far:"
+      },
+      "sweet": {
+        "trick": "The wave has not stopped at all. It is running, and the river runs away beneath it, like a treadmill beneath a runner.",
+        "edge": "In the model the wave is the higher, the shallower the river is below: 47 cm at a depth of 1.80 m, 96 cm at 1.35 m. Below 1.33 m it is gone. So the highest wave stands just short of vanishing.",
+        "eisbach": "How delicate a river wave is was seen in Munich. After the Eisbach had been cleaned in the autumn of 2025, no wave fit for surfing formed any more. The city, surfers and scientists judged that too much sediment had been taken out. At Easter 2026 persons unknown heaped up gravel again, and the wave was back. Whether what mattered was the depth behind the wave, as in the model, we do not know."
+      },
+      "symbols": {
+        "c": "speed of the wave over the water before it",
+        "g": "acceleration of gravity, 9.81",
+        "h1": "depth of the water before the wave",
+        "h2": "depth of the water behind the wave",
+        "Fr": "Froude number of the water before the wave",
+        "u": "speed of the water before the wave",
+        "q": "flow per second and metre of width",
+        "hc": "depth at the end of the sill",
+        "z": "how much lower the bed is than the sill",
+        "P": "power per metre of width that goes into eddies",
+        "rho": "density of water, 1000"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverwave": {
+          "eisbach": {
+            "title": "Height of the wave at the Eisbach: half a metre to one metre",
+            "setting": "2 m²/s, ramp 0.8 m, 1.52 m deep below.",
+            "reads": "The height of the standing wave; the page shows 0.84 m.",
+            "why": "Checks whether water of 5 m/s and 40 cm depth makes a wave like the one known in Munich. The English Wikipedia says about one metre, the German about half a metre. The comparison is with the middle, 0.75 m; a deviation of a third is allowed, which reaches both. So only the order of magnitude is tested."
+          },
+          "ratio": {
+            "title": "At a Froude number of 2.5, 3.1 times as deep behind",
+            "setting": "2 m²/s, ramp 0.8 m, 1.53 m deep below.",
+            "reads": "The two depths in the drawing: 1.24 m divided by 0.40 m.",
+            "why": "Checks the step against the table of hydraulic jumps. The table is rounded; the formula gives 3.07."
+          },
+          "surge": {
+            "title": "Speed of the wave below the ramp: 6.15 m/s",
+            "setting": "2 m²/s, ramp 0.8 m, 1.50 m deep below; the wave 5 m below the sill.",
+            "reads": "The speed of the wave in the drawing.",
+            "why": "Checks how fast the step runs against the water. The formula comes from a lecture on surges."
+          },
+          "lowest": {
+            "title": "The river must be at least this deep: 1.33 m",
+            "setting": "2 m²/s, ramp 0.8 m, 1.33 m deep below; the wave at the foot of the ramp.",
+            "reads": "The smallest depth at which the wave stands; the page rounds it up.",
+            "why": "Checks where the wave loses its hold. That is at the foot of the ramp, where the water is fastest."
+          },
+          "foot": {
+            "title": "Speed of the water at the foot of the ramp: 5.51 m/s",
+            "setting": "2 m²/s, ramp 0.8 m, 1.50 m deep below; the wave at the foot of the ramp.",
+            "reads": "The speed of the water in the drawing.",
+            "why": "Checks how much speed the ramp gives the water.",
+            "step": "At the sill the water is 0.742 m deep, and one and a half times that is its energy height: 1.112 m. The ramp adds 0.8 m, 1.912 m in all. Shooting water of that energy height is 0.363 m deep, and 2 m²/s divided by 0.363 m is 5.51 m/s."
+          },
+          "power": {
+            "title": "What the wave swallows: 6.31 kW per metre",
+            "setting": "2 m²/s, ramp 0.8 m, 1.50 m deep below; the wave stands.",
+            "reads": "The power it swallows; the page shows 6.3 kW/m.",
+            "why": "Checks the power in a second way: by the energy the river lacks behind the wave.",
+            "step": "Before the wave the energy height is 1.9124 m, in the river below 1.5906 m. 0.3218 m are missing. Times 2000 kg/s per metre of width and times 9.80665 m/s² that is 6.31 kW."
+          }
+        }
+      },
+      "symbols": {
+        "riverwave_c": "speed of the wave over the water before it",
+        "riverwave_g": "acceleration of gravity, 9.81",
+        "riverwave_h1": "depth of the water before the wave",
+        "riverwave_h2": "depth of the water behind the wave",
+        "riverwave_Fr": "Froude number of the water before the wave",
+        "riverwave_u": "speed of the water before the wave",
+        "riverwave_q": "flow per second and metre of width",
+        "riverwave_hc": "depth at the end of the sill",
+        "riverwave_z": "how much lower the bed is than the sill",
+        "riverwave_P": "power per metre of width that goes into eddies",
+        "riverwave_rho": "density of water, 1000",
+        "riverwave_E1": "energy height before the wave, above the bed below the ramp",
+        "riverwave_E2": "energy height of the river below the ramp",
+        "riverwave_H": "depth of the river below the ramp"
+      }
+    }
+  }
+}

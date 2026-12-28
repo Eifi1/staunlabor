@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "liquefaction": {
+      "at": {
+        "niigata": "1964. június 16-án megremegett a föld a japán Niigata partjainál. A Kawagishi-cho negyedben egész lakótömbök dőltek meg erősen, mégis meglepően épek maradtak. Nem a házak mondtak csődöt, hanem alattuk a homok.",
+        "page": "A talaj felső 12 méterének metszetét látja: fent egy ház, a homokban egy üres akna, lejjebb talajvíz. Minél kékebb a homok, annál több terhet visel a víz. A vastag vonal alatt a szemcsék már semmit sem viselnek: ott a homok leves. Ha a leves nem ér le egészen az aljáig, egy második vonal jelzi az alsó határát."
+      },
+      "view_scene": "A talaj metszete: ház a vizes homokon és benne egy üres akna; amikor a homok levessé válik, a ház megdől, az akna felemelkedik",
+      "view_chart": "Diagram: a teher minden mélységben, víz és szemcsék között megosztva; a rengés alatt a víz része nő",
+      "view_grains": "Két doboz homok vízben: balra szemcse szemcsén nyugszik, jobbra a szemcsék külön lebegnek",
+      "scene": {
+        "water": "talajvíz",
+        "soup": "leves",
+        "shaft": "üres akna",
+        "cycle": "{{n}} / {{whole}} rezgés"
+      },
+      "chart": {
+        "grains": "szemcsék viselik",
+        "water": "víz viseli",
+        "before": "víz a rengés előtt",
+        "depth": "Mélység, m",
+        "pressure": "Nyomás, kPa"
+      },
+      "grains": {
+        "before": "Előtte: szemcse szemcsén",
+        "soup": "Leves: a víz visel",
+        "caption": "Vázlat. A fekete vonalak mutatják, hogyan halad lefelé a teher szemcséről szemcsére. A levesben a szemcsék már nem nyomják egymást."
+      },
+      "play": {
+        "title": "Rengesse meg a földet",
+        "hint": "Indítsa el a rengést az 1964-es helyszínen. Utána hasonlítsa össze az óvárossal, vagy süllyessze le a talajvizet.",
+        "places": {
+          "kawagishi": "Kawagishi-cho, 1964",
+          "old_town": "Óváros, 1964"
+        },
+        "blows": "A homok tömörsége, ütésben",
+        "blows_hint": "Ennyi ütés kell egy szabványos szondának 30 cm-hez: 6,8 Kawagishi-chóban, 22,7 az óvárosi ponton.",
+        "water_m": "A talajvíz mélysége",
+        "water_m_hint": "Ami fölötte van, nem válik levessé.",
+        "magnitude": "Magnitúdó",
+        "magnitude_hint": "Itt főleg azt szabja meg, meddig tart a rengés.",
+        "accel_g": "Legerősebb lökés",
+        "accel_g_hint": "Gyorsulás a felszínen; 1 g a nehézségi gyorsulás.",
+        "depth_m": "Vizsgált mélység",
+        "depth_m_hint": "A számok erre vonatkoznak; a rajzokon szaggatott vonal jelzi.",
+        "caption": "Az akna és a mélységek méretarányosak, a ház kisebbre rajzolt. A dőlése nincs kiszámítva: annál nagyobb, minél több leves van a felső 8 méterben. Az ingás túlzott.",
+        "chart_caption": "Kék a víz viselte teher, homokszínű a szemcséké. Ahol a kék a szélig ér, abban a mélységben a homok leves.",
+        "tiles": {
+          "grains": "Szemcsék viselik",
+          "water": "Víz viseli",
+          "cycles_to": "Rezgés a levesig",
+          "cycles": "A földrengés rezgései",
+          "safety": "Biztonság (1 alatt: leves)",
+          "rise": "Az akna kiáll",
+          "dry": "a talajvíz fölött"
+        },
+        "status": {
+          "rest": "A rengés előtt: {{depth}} m mélyen a szemcsék {{grains}} kPa terhet viselnek, a víz {{water}} kPa terhet.",
+          "shaking": "{{n}} / {{whole}} rezgés: {{depth}} m mélyen a víz a szemcsék terhének {{share}} %-át vette át.",
+          "soup": "{{n}} / {{whole}} rezgés: {{top}} m mélységtől lefelé a homok leves.",
+          "band": "{{n}} / {{whole}} rezgés: {{top}} és {{foot}} m mélység között a homok leves.",
+          "shaft": "Az üres akna {{rise}} m magasan áll ki a talajból.",
+          "dry": "A {{depth}} m mélység a talajvíz fölött van. Ott nincs víz, amely átvehetné a szemcsék terhét.",
+          "held": "A rengés véget ért, és a talaj kitartott. {{depth}} m mélyen a víz a szemcsék terhének {{share}} %-át vette át."
+        }
+      },
+      "model": {
+        "intro": "A homok azért tart meg, mert a szemcséi egymásra nyomódnak, és ezért súrlódnak. Ha víz van köztük, az a teher egy részét viseli. A szemcsékre csak a maradék jut, és csak ez a maradék ad tartást:",
+        "effective": "Fent a szemcsék terhe, lent a teljes teher a fölötte lévő talaj súlyából. Kawagishi-chóban ez 3,8 m mélyen 71 kPa. A rengés előtt ebből a szemcsék 54, a víz 18 kPa terhet visel; mindhárom szám kerekített.",
+        "shaken": "A laza homok rázás közben tömörödne. Ehhez a szemcsék közül el kellene távoznia a víznek, de ilyen gyorsan nem tud. A szemcsék így a vizet nyomják, nem egymást. Minden rezgéssel több teher kerül át a vízre:",
+        "share": "r az a rész, amelyet a víz átvett a szemcséktől. Az első feléhez a rezgések 62 %-a kell, a másodikhoz már csak 38 %-uk. A görbe homokkal végzett laborkísérletekből származik; más talajoknál másképp fut.",
+        "after": "r = 1-nél a szemcsék már nem nyomják egymást. A homok ekkor sűrű folyadékként viselkedik: így lesz a szilárd talaj folyékony, pedig semmi sem olvad meg. Később a nyomás vizet és homokot hajt felfelé, a felszínen kis homokvulkánok maradnak. Ezt a modell nem számolja.",
+        "floats": "A levesben ugyanaz érvényes, mint a vízben: a nehéz elsüllyed, a könnyű felúszik. A 2004-es japán Chūetsu-földrengéskor egy csatornaakna áttörte az útburkolatot. Az itteni akna 3 m mély, és átlagosan 12 kN a súlya köbméterenként. Ez feltevés: több a víz 9,8-ánál, kevesebb a vizes homok 19,6-jánál.",
+        "shaft": "Az akna alja alatt a leves akkora erővel nyom, mint a teljes teher abban a mélységben. Az akna addig emelkedik, amíg ez a nyomás éppen elbírja a súlyát. Ha a talajvíz 0,5 m mélyen van, ebben a modellben végül 1,1 m magasan áll ki. Az alja sosem jut a leves fölé; ezért Kawagishi-chóban ez 0,9 m.",
+        "link_archimedes": "Miért úszik a könnyű:",
+        "link_quicksand": "Ugyanez az állapot földrengés nélkül:"
+      },
+      "computed": {
+        "intro": "Hogy a homok hány rezgést bír ki, azt a szakemberek olyan képletekkel becslik, amelyek 230 helyen, valódi rengések után végzett megfigyelésekből és laboratóriumi kísérletekből származnak. Először az igénybevétel:",
+        "shear": "S egy rezgés nyírófeszültségét veti össze a szemcsék terhével. Kawagishi-chóban S 3,8 m mélyen 0,136. Ha magasan áll a talajvíz, a szemcsék keveset viselnek, és S nagy. Az r_d értékére külön képlet van: ott 3,8 m mélyen 0,98, 12 m mélyen 0,88.",
+        "strength": "R az az igénybevétel, amelyet a homok 15 rezgésen át kibír. A szonda ütéseiből következik: 6,8 ütésnél 0,097, 22,7 ütésnél két és félszer annyi. A görbét óvatosan húzták meg azok a helyek között, ahol a talaj elfolyósodott, és ahol nem.",
+        "length": "Az erősebb rengés tovább tart. Egyenletes rezgésekre átszámítva itt az 5,5-ös magnitúdó 3, a 7,5-ös 15, a 9-es 49 rezgésnek számít. A 7,5-ös magnitúdó körüli valódi rengéseknél ez a szám két-háromszoros eltéréseket mutat.",
+        "cycles": "Kisebb igénybevételnél a homok sokkal tovább kitart. K a fölötte lévő teher miatt javít, és legfeljebb 1,1. Ez Kawagishi-chóban 3,8 m mélyen 6,4 rezgés, az óvárosi ponton 7 m mélyen 42.",
+        "safety": "Ugyanez egyetlen számban, ahogy a szakemberek használják: 1 alatt a homok a rengés vége előtt elfolyósodik. Kawagishi-cho értéke 0,73, az óvárosi ponté 1,4.",
+        "assumed": "Feltesszük, hogy a homok minden mélységben egyformán tömör. Kawagishi-chóban körülbelül 7 m-től lefelé tömörebb volt; ott a modell levese valószínűleg túl mélyre ér. A talajt a ház terhe nélkül számoljuk.",
+        "left_out": "Nem számoljuk: a rétegek között áramló vizet, az utólagos süllyedést, az akna súrlódását, és azt, hogy a folyékony talaj rosszabbul adja tovább a rezgést. Ez az oldal nem minősít valódi építési talajt.",
+        "link_quake": "Mit tesz a rengés magukkal a házakkal:"
+      },
+      "sweet": {
+        "trick": "A talaj nem lesz vizesebb. Egyetlen csepp víz sem kerül hozzá. Ugyanaz a víz viseli hirtelen azt, amit addig a szemcsék, a víz pedig félretolható.",
+        "loose": "Ezért számít, milyen tömör a homok. Niigata óvárosának egy pontját ugyanannál a rengésnél folyósodás nélküli helyként tartják számon: a felszínen nem ismert nyoma. Ott tömörebb volt a homok: 22,7 ütés 6,8 helyett. A modellben 7 m mélyen 42 rezgést bírt volna ki, a rengés pedig csak 16-nak számít.",
+        "long": "Az időtartam is számít. Kawagishi-chóban állítsa a magnitúdót 5,5-re, és hagyja változatlanul a legerősebb lökést: 3 rezgés után vége. 3,8 m mélyen a víz a szemcsék terhének csak 38 %-át vette át, és a modellben a talaj kitart."
+      },
+      "symbols": {
+        "grains": "a szemcsék viselte teher",
+        "grains0": "a szemcsék terhe a rengés előtt",
+        "load": "a fölötte lévő talaj teljes terhe",
+        "u": "a szemcsék közti víz nyomása",
+        "g1": "a talajvíz fölötti homok súlya, 18,1",
+        "g2": "az alatta lévő vizes homok súlya, 19,6",
+        "d": "a talajvíz mélysége",
+        "z": "vizsgált mélység",
+        "r": "a szemcsék terhéből a víz által átvett rész",
+        "q": "segédmennyiség",
+        "N": "rezgések eddig",
+        "NL": "rezgések, míg a homok levessé válik",
+        "zs": "az a mélység, ahol az akna alja megáll",
+        "gs": "az akna átlagos súlya, 12",
+        "h": "az akna magassága, 3",
+        "e": "ennyire áll ki az akna",
+        "S": "egy rezgés igénybevétele",
+        "a": "legerősebb lökés, a nehézségi gyorsulás hányadaként",
+        "rd": "a lökés ebbe a mélységbe jutó része",
+        "R": "igénybevétel, amelyet a homok 15 rezgésen át kibír",
+        "B": "a szonda ütései 30 cm-hez",
+        "k": "a rengés hosszának tényezője",
+        "M": "magnitúdó",
+        "n": "a rengés egyenletes rezgései",
+        "K": "a fölötte lévő teher tényezője, legfeljebb 1,1",
+        "p0": "a levegő nyomása, 101,3",
+        "F": "biztonság; 1 alatt a homok elfolyósodik"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "liquefaction_grains0": "a szemcsék terhe a rengés előtt",
+        "liquefaction_load": "a fölötte lévő talaj teljes terhe",
+        "liquefaction_u": "a szemcsék közti víz nyomása",
+        "liquefaction_g1": "a talajvíz fölötti homok súlya, 18,1",
+        "liquefaction_g2": "az alatta lévő vizes homok súlya, 19,6",
+        "liquefaction_d": "a talajvíz mélysége",
+        "liquefaction_z": "vizsgált mélység",
+        "liquefaction_r": "a szemcsék terhéből a víz által átvett rész",
+        "liquefaction_q": "segédmennyiség",
+        "liquefaction_N": "rezgések eddig",
+        "liquefaction_NL": "rezgések, míg a homok levessé válik",
+        "liquefaction_zs": "az a mélység, ahol az akna alja megáll",
+        "liquefaction_gs": "az akna átlagos súlya, 12",
+        "liquefaction_h": "az akna magassága, 3",
+        "liquefaction_e": "ennyire áll ki az akna",
+        "liquefaction_S": "egy rezgés igénybevétele",
+        "liquefaction_a": "legerősebb lökés, a nehézségi gyorsulás hányadaként",
+        "liquefaction_rd": "a lökés ebbe a mélységbe jutó része",
+        "liquefaction_R": "igénybevétel, amelyet a homok 15 rezgésen át kibír",
+        "liquefaction_k": "a rengés hosszának tényezője",
+        "liquefaction_K": "a fölötte lévő teher tényezője, legfeljebb 1,1",
+        "liquefaction_F": "biztonság; 1 alatt a homok elfolyósodik"
+      },
+      "cases": {
+        "liquefaction": {
+          "grains": {
+            "title": "A szemcsék terhe: 53 kPa",
+            "setting": "Kawagishi-cho, 3,8 m mélyen, a rengés előtt.",
+            "reads": "Amit a szemcsék viselnek.",
+            "why": "A talaj súlyát és a víz nyomását ellenőrzi. A táblázat egész kPa-ra és 0,1 m-re kerekít; ezért 2 % eltérés megengedett."
+          },
+          "shear": {
+            "title": "Igénybevétel Kawagishi-chóban: 0,136",
+            "setting": "Kawagishi-cho, 3,8 m mélyen, a rengés előtt.",
+            "reads": "Az S szám; az oldalon a biztonságban szerepel.",
+            "why": "Azt ellenőrzi, mennyire veszi igénybe egy rezgés a homokot. A táblázat megadja az értéket erre a helyre."
+          },
+          "old_town": {
+            "title": "Igénybevétel az óvárosban: 0,179",
+            "setting": "Óváros, 7 m mélyen, a rengés előtt.",
+            "reads": "Az S szám; az oldalon a biztonságban szerepel.",
+            "why": "Ugyanazt a képletet ellenőrzi mélyebben és magasabb talajvíznél. A táblázat talaja ott kissé könnyebb, mint a modellé; ezért 2 % eltérés megengedett. Utána indítsa el a rengést: a homok kitart."
+          },
+          "safety": {
+            "title": "Biztonság Kawagishi-chóban: 0,73",
+            "setting": "Kawagishi-cho, 3,8 m mélyen, a rengés előtt.",
+            "reads": "A biztonság; 1 alatt a homok elfolyósodik.",
+            "why": "Az egész láncot ellenőrzi a rezgések számáig. A táblázat három tényezője kerekített; ezért 1 % eltérés megengedett.",
+            "step": "6,8 ütésnél a görbe R = 0,097 értéket ad. Szorozva 0,97-dal a hossz és 1,05-dal a teher miatt, mindkettő a táblázatból, osztva 0,136-tal: ez 0,73."
+          },
+          "half": {
+            "title": "A teher fele a rezgések 62 %-a után",
+            "setting": "Kawagishi-cho, 3,8 m mélyen, 6,4 rezgésből 3,9 után.",
+            "reads": "Az r rész: a szemcsék 54 helyett 27 kPa terhet viselnek.",
+            "why": "A görbét a közepén ellenőrzi. Ott q pontosan egy ketted, az arkusz szinusz nulla, és r is pontosan egy ketted."
+          },
+          "shaft": {
+            "title": "Ennyit emelkedik az üres akna: 1,125 m",
+            "setting": "Kawagishi-cho, de 0,5 m mélyen lévő talajvízzel, a rengés végén.",
+            "reads": "Milyen magasan áll ki az akna a talajból.",
+            "why": "A levesben ható felhajtóerőt ellenőrzi. Ezt az aknát nem mérték meg; a súlya feltevés.",
+            "step": "Az akna 12 · 3 = 36 kPa nyomást fejt ki. A talajvíz fölötti fél méter 9,05 kPa, a maradék 26,95 kPa-t a vizes homok további 1,375 m után adja. Az akna alja tehát 1,875 m mélyen van, és 1,125 m áll ki."
+          }
+        }
+      }
+    }
+  }
+}

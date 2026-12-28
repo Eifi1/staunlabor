@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dambreak": {
+      "at": {
+        "lake": "Egy fal mögött tó áll, előtte sík, száraz talaj. A fal egyszer csak eltűnik. Mit csinál a víz?",
+        "page": "Itt oldalról látja a tavat és a talajt. Két kis nyílhegy mutatja, mi mozog: az egyik a vízzel előrefelé fut, a másik egy süllyedéssel hátrafelé, a tóba. Egy piros-fehér léc méri, mikor ér oda a víz, és milyen mély lesz ott."
+      },
+      "view_scene": "Egy tó oldalról, miután eltűnt a fala: elöl a víz a talajon egy léc felé fut, hátul a tó süllyed",
+      "view_chart": "Diagram: a víz mélysége a szakadás óta, a fal helyén és a lécnél",
+      "view_trick": "A víz súrlódás nélkül három időpontban, egymásra rajzolva: mindhárom görbe ugyanazon a ponton megy át, ahol a fal állt",
+      "scene": {
+        "dip": "Süllyedés: {{value}} m/s",
+        "front": "Vízfront: {{value}} m/s",
+        "wall": "A fal helyén: {{value}} m",
+        "pole": "Lécnél: {{value}} m mély",
+        "axis": "Távolság a faltól, m"
+      },
+      "chart": {
+        "axis": "A szakadás óta eltelt másodpercek",
+        "wall": "Mélység a fal helyén, m",
+        "pole": "Mélység a lécnél, m"
+      },
+      "trick": {
+        "after": "{{value}} s",
+        "depth": "{{value}} m mély",
+        "wall": "Itt állt a fal",
+        "caption": "A kezdeti tó 3, 6 és 9 s-mal a szakadás után, súrlódás nélkül. A magasságok erősen nagyítva vannak. A süllyedés balra halad, a front jobbra, a pont a helyén marad."
+      },
+      "play": {
+        "title": "Vegye el a falat",
+        "hint": "Indítsa el. Azután csak azt a pontot figyelje, ahol a fal állt.",
+        "caption": "A magasságok négyszer akkorára vannak rajzolva, mint a szélességek. A lécen minden mező 5 m magas. Vékony szaggatott vonal: a tó és a fal a szakadás előtt, elöl pedig a víz, ahogy súrlódás nélkül futna.",
+        "chart_caption": "Ezt jegyzi fel két vízmérce. Az egyik az első pillanatban felugrik az értékére, és ott marad. A másik csak akkor emelkedik, amikor a front a léchez ér.",
+        "time": "A szakadás óta eltelt idő",
+        "time_hint": "Egy futás akkor ér véget, amikor a front súrlódás nélkül 400 m-re járna. Mélyebb tónál ez hamarabb van.",
+        "depth": "A tó mélysége",
+        "depth_hint": "Ilyen mély a víz a fal mögött. Négyszer olyan mély kétszer olyan gyorsat jelent.",
+        "drag": "A talaj súrlódási tényezője",
+        "drag_hint": "Mennyire fékezi a talaj a vizet. A szokásos értékek 0,002 és 0,01 közé esnek. 0-nál semmi sem fékezi.",
+        "place": "A léc távolsága",
+        "place_hint": "Ilyen messze áll a léc a fal előtt.",
+        "without_drag": "Súrlódás nélkül",
+        "with_drag": "Súrlódással",
+        "tiles": {
+          "arrival": "A víz ennyi idő alatt ér a léchez",
+          "ideal_arrival": "Súrlódás nélkül ennyi lenne",
+          "ideal_front": "A front sebessége súrlódás nélkül",
+          "place_speed": "A víz sebessége a lécnél",
+          "wall_speed": "Sebesség a fal helyén",
+          "flow": "Kifolyás a szélesség egy méterén",
+          "front": "A front most itt jár"
+        },
+        "status": {
+          "ready": "A fal még áll. Mögötte a víz {{depth}} m mély.",
+          "coming": "{{time}} s a szakadás óta: a front {{front}} m-re jutott, a süllyedés {{dip}} m-re futott be a tóba. A víz {{arrival}} s alatt ér a léchez.",
+          "there": "{{time}} s a szakadás óta: a lécnél a víz {{depth}} m mély, {{arrival}} s alatt ért oda. Ahol a fal állt, még mindig {{wall}} m mély."
+        }
+      },
+      "model": {
+        "intro": "A falnál lévő víz elveszti a támaszát, és megindul. Most a mögötte lévő víznek hiányzik a támasz, az is megindul, és így tovább. Ez a hír süllyedésként halad vissza a tóba, olyan gyorsan, mint ott bármely hosszú hullám. 20 m mélységnél ez 14 m/s. Hátrébb a tó még semmit sem vett észre.",
+        "sum": "Súrlódás nélkül a víznek a süllyedés és a front között mindenütt ugyanaz az összege: a saját sebessége meg a rajta futó kis hullámok sebességének kétszerese. Ahol sekélyebb, ott tehát gyorsabbnak kell lennie. Jobbra a nyugvó tóban érvényes érték áll.",
+        "front": "A víz csúcsánál a mélység nulla, ott tehát a víz kétszer olyan gyors, mint a süllyedés: 28 m/s, körülbelül 100 km/h. Egy kő, amely a tó felszínének magasságából esik le, csak 20 m/s-mal ér földet. A front gyorsabb, mert a mögötte lévő víz tolja.",
+        "ritter": "A süllyedés és a front között a felszín egy parabola darabja, amely egyre szélesebb lesz. A. Ritter 1892-ben tette közzé ezt a megoldást. Ahol a fal állt, ott x nulla, és marad a régi mélység négy kilencede, valamint c kétharmada.",
+        "flow": "Ez a kettő szorzata: a kezdeti tónál a szélesség minden méterén másodpercenként 83 m³ folyik át. A modellben ez így is marad, mert a tavának hátrafelé nincs vége.",
+        "friction": "A csúcs vékony, és a vékony vizet a talaj könnyen visszatartja. Tompa orrá torlódik. Azzal a súrlódással, amelyet a kezdéshez választottunk, a víz a 150 m-re álló lécet 5,4 s helyett 8,2 s alatt éri el. A front ekkor átlagosan 18 m/s-mal halad.",
+        "measured": "Kísérletek mutatják, hogy Ritter frontja túl gyors. Medencékben átlagosan c-nek nem a kétszeresével, hanem az 1,14–1,74-szeresével haladt. Régebbi kísérletekben akár Ritter értékének 40%-áig is lelassult. A kezdeti tónál az átlag c-nek az 1,3-szerese. Más súrlódási tényezővel más érték lenne.",
+        "link_dam": "Hogyan nyomta korábban a tó a falat:"
+      },
+      "computed": {
+        "shallow": "A számítás a sekély víz egyenleteivel történik. Ezek feltételezik, hogy a víz sokkal messzebbre nyúlik, mint amilyen mély, és minden helyen a talajtól a felszínig egyforma gyorsan folyik.",
+        "equations": "Az első sor azt mondja, hogy nem vész el víz. A második azt, hogy a lejtő felszín hajtja a vizet, a talaj pedig fékezi, annál jobban, minél vékonyabb.",
+        "chanson": "Súrlódás nélkül Ritter képlete pontosan megoldja ezeket az egyenleteket. Súrlódással az oldal Hubert Chanson 2009-es közelítését követi. A csúcs mögött minden olyan marad, mint Ritternél. A csúcsban a víz mindenütt egyforma gyorsan folyik, és a felszín lejtése egyensúlyban van a súrlódással.",
+        "tip": "Ennyire kerek a csúcs: egy oldalára fektetett parabola.",
+        "speed": "A kerek csúcsnak annyi vizet kell befogadnia, mint Ritter éles csúcsának. Ebből adódik v, amelyet a számítógép a tartomány ismételt felezésével talál meg. Kezdetben v értéke 2, azután csökken. A második sor azt mondja meg, hol van a front.",
+        "assumed": "Feltételezés a 20 m mély tó, a szokásos tartományból vett 0,005-ös súrlódási tényező, és az, hogy a fal egy pillanat alatt tűnik el.",
+        "left_out": "Nincs kiszámítva: a legelső pillanat, amikor a víz inkább esik, mint folyik; a lassan vagy csak részben átszakadó fal; a völgy a lejtésével, kanyarjaival és partjaival; a föld, a fák és a házak, amelyeket a víz magával ragad; a tó túlsó vége. Valódi gátra az oldal semmit sem jósol.",
+        "link_jump": "Ha a fal előtt már víz van, elöl csúcs helyett lépcső fut. Ilyen lépcső a mosogatóban is látható:",
+        "link_tsunami": "Egy nagyon hosszú hullám a tengeren ugyanilyen √(g·h) sebességű:"
+      },
+      "sweet": {
+        "trick": "A front elfut, a süllyedés elfut, a tó kiürül. Csak ott nem változik semmi, ahol a fal állt. Az első pillanattól kezdve ott a víz mélysége a korábbinak négy kilencede, itt a 20 m-ből 8,9 m.",
+        "why": "Súrlódás nélkül a víz képe megtartja az alakját, és csak egyre szélesebb lesz: kétszer annyi idő múlva minden kétszer olyan messze van. Egyedül a nulla távolságú hely marad, ahol van. A súrlódás ezen itt nem változtat, mert a modellben csak a csúcsot fékezi.",
+        "critical": "Van ott még valami különös. A víz 9,3 m/s-mal folyik, pontosan olyan gyorsan, mint a rajta futó kis hullámok. Így lentről egyetlen hullám sem jut vissza a vízzel szemben a tóba. Ami a fal előtt történik, ebben a modellben nem változtat a kifolyáson.",
+        "johnstown": "Hogy egy valódi völgy mennyire más, azt a pennsylvaniai South Fork-gát 1889-es átszakadása mutatja, három évvel Ritter munkája előtt. Több mint 2000 ember halt meg. A gátnál a víz körülbelül 18 m mély volt. Sík talajon, súrlódás nélkül ez 96 km/h lenne. A 22,5 km-rel lejjebb fekvő Johnstownig az árnak 57 percre volt szüksége, ez átlagosan 24 km/h. Útközben fákat és házakat ragadott magával, és egy ideig feltorlódott egy viaduktnál."
+      },
+      "symbols": {
+        "u": "a víz sebessége",
+        "h": "a víz mélysége",
+        "g": "nehézségi gyorsulás, 9,81",
+        "c": "a süllyedés sebessége, √(g·h₀)",
+        "h0": "a tó mélysége a szakadás előtt",
+        "x": "távolság a faltól, előrefelé pozitív",
+        "t": "a szakadás óta eltelt idő",
+        "q": "kifolyás másodpercenként, a szélesség egy méterén",
+        "cD": "a talaj súrlódási tényezője",
+        "xs": "a front helye",
+        "v": "a víz sebessége a csúcsban, osztva c-vel",
+        "us": "a víz sebessége a csúcsban"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dambreak": {
+          "front": {
+            "title": "A front sebessége súrlódás nélkül: 28,0 m/s",
+            "setting": "A tó 20 m mély, a súrlódási tényező 0, 10 s a szakadás óta.",
+            "reads": "A front sebessége a rajzon.",
+            "why": "A √(g·h₀) kétszeresét ellenőrzi. Ezt adja meg Robert Dressler és a Coastal Wiki Ritter megoldására."
+          },
+          "dip": {
+            "title": "A süllyedés 5 s múlva: 70 m-re a tóban",
+            "setting": "A tó 20 m mély, a súrlódási tényező 0, 5 s a szakadás óta.",
+            "reads": "A süllyedés helye; az állapotsor 70 m-t mutat. A mínusz azt jelenti: a fal mögött.",
+            "why": "Azt ellenőrzi, meddig tud már a tó a szakadásról. A süllyedés √(g·h₀) sebességgel fut."
+          },
+          "wall": {
+            "title": "Mélység a fal helyén: 8,89 m",
+            "setting": "A tó 20 m mély, a súrlódási tényező 0, 10 s a szakadás óta.",
+            "reads": "A mélység az egykori falnál; az oldal 8,9 m-t mutat.",
+            "why": "A négy kilencedet ellenőrzi, amelyen a trükk alapul. A szakadás után bármikor érvényes."
+          },
+          "flow": {
+            "title": "Kifolyás a szélesség egy méterén: 83,0 m²/s",
+            "setting": "A tó 20 m mély, a súrlódási tényező 0, 10 s a szakadás óta.",
+            "reads": "A kifolyás a szélesség egy méterén; az oldal 83 m²/s-ot mutat.",
+            "why": "Azt ellenőrzi, mennyi víz folyik ki: másodpercenként 83 m³ a szélesség minden méterén."
+          },
+          "pole": {
+            "title": "Mélység 100 m-rel a fal előtt 5 s múlva: 0,73 m",
+            "setting": "A tó 20 m mély, a súrlódási tényező 0, a léc 100 m-nél, 5 s a szakadás óta.",
+            "reads": "A mélység a lécnél; az oldal 0,7 m-t mutat.",
+            "why": "A felszín alakját ellenőrzi egy helyen a fal és a front között."
+          },
+          "friction": {
+            "title": "A front súrlódással 11,9 s múlva: 208 m-re",
+            "setting": "A tó 20 m mély, a súrlódási tényező 0,005, 11,9 s a szakadás óta.",
+            "reads": "A front helye; az oldal 208 m-t mutat.",
+            "why": "A lefékezett csúcsot ellenőrzi egy kézzel is kiszámítható időpontban: ekkor a csúcsban a víz pontosan olyan gyors, mint a süllyedés, tehát v = 1."
+          }
+        }
+      },
+      "symbols": {
+        "dambreak_uF": "a front sebessége",
+        "dambreak_xD": "a süllyedés helye, a fal mögött negatív",
+        "dambreak_hW": "mélység a fal helyén",
+        "dambreak_g": "nehézségi gyorsulás, 9,81",
+        "dambreak_h0": "a tó mélysége a szakadás előtt",
+        "dambreak_t": "a szakadás óta eltelt idő",
+        "dambreak_q": "kifolyás másodpercenként, a szélesség egy méterén",
+        "dambreak_h": "a víz mélysége a lécnél",
+        "dambreak_x": "a léc távolsága a faltól",
+        "dambreak_c": "a süllyedés sebessége",
+        "dambreak_v": "a víz sebessége a csúcsban, osztva c-vel",
+        "dambreak_cD": "a talaj súrlódási tényezője",
+        "dambreak_xs": "a front helye",
+        "dambreak_T": "idő √(h₀/g) egységekben"
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "musicbox": {
+      "at": {
+        "drum": "Dans une boîte à musique tourne un cylindre garni de petits picots. Chaque picot soulève la pointe d’une lame d’acier et la lâche : elle vibre et sonne. Après un tour, l’air recommence.",
+        "you": "Ici, vous placez vous-même les picots. Le cylindre a huit pistes, une par note, et 16 places sur son tour. Activez le son, tournez plus vite ou plus lentement, et retirez au peigne ses lames de réserve."
+      },
+      "view_drum": "Un cylindre couché, garni de picots, et au-dessous un peigne de lames d’acier, à gauche les longues pour les notes graves, à droite les courtes pour les aiguës ; une lame pincée s’éclaire",
+      "notes": {
+        "n0": "do",
+        "n1": "ré",
+        "n2": "mi",
+        "n3": "fa",
+        "n4": "sol",
+        "n5": "la",
+        "n6": "si",
+        "n7": "do′"
+      },
+      "play": {
+        "title": "Piquer un air",
+        "hint": "Laissez l’air passer une fois en entier. Ajoutez ou retirez ensuite des picots dans la grille, ou videz le cylindre et recommencez.",
+        "caption": "Le cylindre vu de face : les picots descendent, et en bas chacun touche la pointe de sa lame. La lame est éclairée tant qu’elle vibre ; la vibration elle-même n’est pas dessinée. En tirets, le raccord où l’air recommence.",
+        "tune": "Air",
+        "sound_hint": "Chaque picot sonne quand il lâche sa lame, tant que le cylindre tourne.",
+        "grid": "Le cylindre déroulé : huit notes côte à côte, 16 places l’une sous l’autre",
+        "place": "{{note}}, place {{place}}",
+        "grid_caption": "Le cylindre déroulé, le début de l’air en haut. Point : un picot. Anneau : un picot qui touche sa lame alors qu’elle vibre encore.",
+        "clear": "Vider le cylindre",
+        "turn": "Un tour",
+        "turn_hint": "La durée de l’air entier. Les notes viennent plus vite ou plus lentement, leur hauteur reste.",
+        "rest": "Repos d’une lame",
+        "rest_hint": "Si le picot suivant arrive plus tôt, la lame vibre encore et il étouffe la note.",
+        "spare": "Lames de réserve",
+        "spare_hint": "Si une note revient trop tôt, le peigne reçoit pour elle d’autres lames de même hauteur.",
+        "pins": "Picots",
+        "pins_note": "sur 128 places",
+        "teeth": "Lames du peigne",
+        "teeth_note": "au moins une pour chacune des huit notes",
+        "step": "D’une place à l’autre",
+        "step_note": "un seizième de tour",
+        "soonest": "Retour le plus court",
+        "soonest_note": "entre deux picots de la même note",
+        "fly": "Frein à air",
+        "fly_note": "retient le cylindre grâce à l’air",
+        "tunes": {
+          "twinkle": "Ah ! vous dirai-je, maman",
+          "jacques": "Frère Jacques",
+          "scale": "Gamme",
+          "roll": "Toujours la même note"
+        },
+        "status": {
+          "empty": "Il n’y a aucun picot sur le cylindre : il tourne en silence.",
+          "caught": "Picots qui touchent leur lame alors qu’elle vibre encore : {{caught}} sur {{pins}}. L’ancienne note s’y interrompt.",
+          "spare": "Lames de réserve dans le peigne : {{spare}}. Ainsi, aucun picot ne touche une lame qui vibre encore.",
+          "clean": "Une lame par note suffit : aucun picot n’en touche une qui vibre encore."
+        }
+      },
+      "model": {
+        "when_intro": "Le cylindre tourne régulièrement. Une place sur son pourtour devient ainsi un moment.",
+        "when": "Le tour du picot à la place m, comptée depuis le début de l’air, vient après m seizièmes de tour. À 15 s, il y a 0,94 s entre deux places.",
+        "which_intro": "La place le long du cylindre décide quelle lame le picot touche. Une lame est une bande d’acier tenue à un bout, et sa longueur fait la note.",
+        "which": "La fréquence de la vibration la plus lente d’une lame. La longueur est au carré sous la barre : pour monter d’une octave, il suffit de raccourcir la lame de 29 %.",
+        "which_numbers": "Dans un acier de 0,5 mm d’épaisseur, la lame du do grave (523,3 Hz) mesure 27,9 mm, celle du do aigu (1046,5 Hz) 19,7 mm.",
+        "weights": "Dans les vraies boîtes à musique, les lames graves portent dessous un poids qui abaisse leur note. Sans ces poids, le peigne d’un mécanisme actuel à 18 lames devrait être environ 40 % plus long, dit l’ingénieur Bill Hammack, qui en a démonté un.",
+        "brake": "Pour que le ressort ne se détende pas d’un coup, le cylindre entraîne par des engrenages un petit frein à air. Dans le mécanisme de Hammack, il fait 869 tours pendant que le cylindre en fait un. Plus il va vite, plus l’air le retient. À 15 s par tour, cela fait 3478 tours par minute."
+      },
+      "computed": {
+        "pitch_intro": "Le peigne de la page joue une gamme majeure de do à do, accordée comme un piano.",
+        "pitch": "Douze pas égaux font une octave, donc le double. Le do grave est trois demi-tons au-dessus du la du diapason, l’aigu quinze.",
+        "share_intro": "Deux picots ne peuvent pincer la même lame que si le temps de repos passe entre eux. Cela vaut aussi par-dessus le raccord.",
+        "share": "a est l’écart des deux picots en places, mesuré par le chemin le plus court autour du cylindre.",
+        "search": "Pour chaque note, le calcul essaie de répartir tous les picots sur une lame, puis sur deux, et ainsi de suite jusqu’à ce que cela marche. Le résultat est le plus petit nombre de lames possible.",
+        "chosen": "Nous avons choisi les 16 places, les huit notes et l’épaisseur des lames, et que toutes les lames demandent le même repos. Le repos de 1 s du départ est la règle pratique d’un vendeur pour des mécanismes à 18 lames.",
+        "left_out": "Laissés de côté : les poids sous les lames, les étouffoirs qui arrêtent une lame avant le picot suivant, le temps qu’un picot met à soulever une lame, le ressort qui faiblit peu à peu, et la boîte, qui seule rend le peigne sonore. En réalité, les lames graves résonnent plus longtemps que les aiguës.",
+        "sound": "On entend pour chaque lame un son pur avec un harmonique faible et bref ; la vitesse à laquelle il s’éteint suit le temps de repos, c’est notre choix. Un vrai picot racle en plus sur une lame qui vibre. Le son reste coupé jusqu’à ce que vous l’activiez ; rien n’est enregistré ni envoyé."
+      },
+      "sweet": {
+        "answer": "Par des places. Le long du cylindre se lit quelle note vient ; sur son tour, quand elle vient. Le cylindre est une partition enroulée, et le peigne la lit ligne après ligne.",
+        "places": "Chacune des 128 places a un picot ou n’en a pas. Cela fait 2 puissance 128 cylindres différents, un nombre de 39 chiffres.",
+        "spare": "L’air décide aussi du peigne. Dans « Ah ! vous dirai-je, maman », six notes viennent deux fois de suite. À 15 s par tour, il n’y a que 0,94 s entre elles, et une lame seule vibrerait encore. Chacune de ces notes reçoit donc une deuxième lame. Si le cylindre met 16 s ou plus pour un tour, huit lames suffisent. L’Encyclopædia Britannica de 1911 parle de trois ou quatre lames pour chaque ton.",
+        "speed": "Si le cylindre tourne deux fois plus vite, l’air est fini en deux fois moins de temps, mais aucune note ne monte. La hauteur est dans le peigne, pas dans le cylindre.",
+        "shift": "Plusieurs airs tiennent sur un cylindre si on le pousse un tout petit peu de côté après chaque tour : d’autres picots touchent alors les lames. La Britannica parle de 36 airs au plus.",
+        "vinyl": "Un disque garde le son lui-même au lieu des notes. S’il tourne plus vite, les notes montent aussi :",
+        "ruler": "Pourquoi plus court sonne plus haut, une règle le montre :",
+        "fork": "Et deux lames de ce genre qui vibrent l’une contre l’autre sont un diapason :"
+      },
+      "symbols": {
+        "t": "temps du début de l’air jusqu’au picot",
+        "m": "place du picot, comptée à partir de 0",
+        "T": "durée d’un tour",
+        "f": "fréquence, vibrations par seconde",
+        "d": "épaisseur de la lame",
+        "L": "longueur de la lame",
+        "E": "module de Young, la raideur de l’acier",
+        "rho": "masse volumique de l’acier",
+        "k": "demi-tons au-dessus du la du diapason",
+        "a": "écart de deux picots de la même note, en places",
+        "r": "temps de repos d’une lame"
+      }
+    },
+    "checks": {
+      "cases": {
+        "musicbox": {
+          "fly": {
+            "title": "Le frein à air : 3600 tours par minute",
+            "setting": "Le cylindre fait un tour en 14,5 s.",
+            "reads": "Bill Hammack compte les dents d’un mécanisme : la roue du ressort fait environ un tour et demi par minute, le cylindre va 2,75 fois plus vite, le frein encore 5,75 · 6,3 · 24 fois plus vite.",
+            "why": "Vérifie les engrenages du cylindre au frein à air. Hammack arrondit à 3600 ; un écart de 0,5 % est donc admis."
+          },
+          "high_c": {
+            "title": "Le do aigu : 1046,502 Hz",
+            "setting": "La gamme ; on mesure sa note la plus haute.",
+            "reads": "Wikipédia donne cette fréquence pour la touche 64 du piano, C6.",
+            "why": "Vérifie l’accord du peigne."
+          },
+          "octave": {
+            "title": "Une octave plus haut : 29 % plus court",
+            "setting": "La gamme ; on compare les lames des deux do.",
+            "reads": "Selon Wikipédia, la longueur de la poutre encastrée est au carré sous la barre.",
+            "why": "Vérifie les longueurs des lames.",
+            "step": "Une fréquence double demande la moitié du carré de la longueur, donc la longueur divisée par √2 : 0,7071 fois."
+          },
+          "slow": {
+            "title": "17 s par tour : une lame suffit",
+            "setting": "« Ah ! vous dirai-je, maman », le cylindre fait un tour en 17 s.",
+            "reads": "Un vendeur conseille d’arranger un air pour 17 s, et demande une deuxième lame quand une note revient en moins d’une seconde environ.",
+            "why": "Vérifie quand un air se passe de lames de réserve.",
+            "step": "Six notes viennent deux fois de suite, à une place d’écart. Une place dure 17 s / 16 = 1,0625 s, un peu plus que le repos de 1 s."
+          },
+          "spare": {
+            "title": "15 s par tour : six lames de réserve",
+            "setting": "« Ah ! vous dirai-je, maman », le cylindre fait un tour en 15 s.",
+            "reads": "Le même vendeur donne 14 à 18 s pour un tour, et 4 à 10 lames en double dans la plupart des peignes.",
+            "why": "Vérifie combien de lames l’air demande.",
+            "step": "Une place dure 0,9375 s, deux durent 1,875 s. Seuls les voisins immédiats sont trop proches. Do, ré, mi, fa, sol et la ont chacun une telle paire, et pour une paire, une deuxième lame suffit."
+          },
+          "four": {
+            "title": "Une note à chaque place : quatre lames",
+            "setting": "Toujours la même note, le cylindre fait un tour en 8 s, le repos est de 1,5 s.",
+            "reads": "L’Encyclopædia Britannica de 1911 donne trois ou quatre lames pour chaque ton.",
+            "why": "Vérifie le plus petit nombre de lames dans le cas le plus serré de la page.",
+            "step": "Une place dure 0,5 s ; le tour de la même lame ne peut donc revenir qu’après trois places. En 16 places, elle sert cinq picots au plus. Il faut donc quatre lames pour 16 picots."
+          }
+        }
+      },
+      "symbols": {
+        "musicbox_T": "durée d’un tour du cylindre",
+        "musicbox_r": "temps de repos d’une lame",
+        "musicbox_s": "temps d’une place à l’autre",
+        "musicbox_n": "tours du frein à air par minute",
+        "musicbox_f": "fréquence, vibrations par seconde",
+        "musicbox_k": "numéro de la touche du piano, 64 pour le do aigu",
+        "musicbox_L": "longueur de la lame"
+      }
+    }
+  }
+}

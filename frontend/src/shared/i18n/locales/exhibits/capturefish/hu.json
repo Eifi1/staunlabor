@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "capturefish": {
+      "view": "Balra a tó a fogás után benne maradt halakkal, jobbra a háló a kifogottakkal; a jelölt halak színesek",
+      "axes": {
+        "lake": "még a tóban: {{fish}}",
+        "net": "a hálóban: {{fish}}",
+        "with_mark": "jelölt: {{fish}}"
+      },
+      "at": {
+        "lake": "Egy kitalált tóban 1000 hal él, de ezt senki sem tudja. Az első napon kifognak 100-at, mindegyiket megjelölik, majd elengedik. Miután elkeveredtek a többivel, egy második háló megint 100 halat hoz fel. Csak azt számolják meg, hány visel közülük jelet.",
+        "do": "Húzzon fel hálót háló után: mennyire szóródnak a becslések? Aztán hagyja, hogy jelek lehulljanak, vagy hogy a jelölt halak kerüljék a hálót. Segít ezen egy nagyobb háló?"
+      },
+      "play": {
+        "title": "A második háló",
+        "hint": "Indítás után sorra jönnek a hálók, előbb egyesével, aztán nagyobb lépésekben. Minden háló előtt az összes hal újra a tóban van.",
+        "caption": "Balra a tó, jobbra a háló. Színnel kitöltve: jelölt. Csak körvonal: elvesztette a jelét, és jelöletlennek számít. Szürke: még sosem fogták ki.",
+        "next": "Még egy háló",
+        "fish": "Halak a tóban",
+        "fish_hint": "Az a szám, amelyet a valóságban senki sem ismer. A becslés nem használja.",
+        "marked": "Jelölt halak",
+        "caught": "Halak a második hálóban",
+        "ready": "A jelöltek hálóba mennek",
+        "ready_hint": "Hányszor olyan könnyen fogható ki egy jelölt hal, mint egy másik. 1-nél mind egyforma; alatta a jelöltek kerülik a hálót, fölötte vonzza őket.",
+        "lost": "Elveszett jelek",
+        "lost_hint": "A második háló előtt lehulló jelek aránya."
+      },
+      "status": {
+        "latest": "{{number}}. háló: {{caught}} halból {{found}} jelölt, ebből {{fish}} hal adódik a tóban.",
+        "none": "{{number}}. háló: a {{caught}} hal egyikén sincs jel. Így nincs becslés, mert nullával kellene osztani.",
+        "truth": "Valójában {{fish}} van."
+      },
+      "nets": {
+        "view": "Oszlopok az eddigi hálók becsléseivel, egy vonal a hosszú távon várhatóval, és egy függőleges vonal a valódi számnál",
+        "truth": "valójában: {{fish}}",
+        "axis": "becsült halak",
+        "caption": "Oszlopok: az eddigi hálók melyik számot hányszor adták. Vonal: amit nagyon sok háló ad. Háromszög: az utolsó háló. A jobb szélen áll minden a háromszorostól fölfelé, a jel nélküli hálók is."
+      },
+      "figures": {
+        "many_title": "Nagyon sok háló",
+        "mean": "Jelek a hálóban, átlagosan",
+        "centre": "Az ebből adódó becslés",
+        "low": "Középső 95%: ettől",
+        "high": "Középső 95%: eddig",
+        "no_end": "felülről nyitott: jel nélküli hálók is vannak köztük",
+        "corrected_mean": "Javított becslés, átlagosan",
+        "held": "A tartományban benne a valódi szám"
+      },
+      "own": {
+        "title": "Saját számokkal",
+        "hint": "Nem kell hal hozzá: bab egy üvegben is megteszi. Jelöljön meg egy maréknyit, keverje el jól, és vegyen ki újra egy marékkal.",
+        "marked": "Megjelölve",
+        "caught": "Utána kifogva",
+        "found": "Ebből jelölt",
+        "result": "Az eredmény",
+        "estimate": "Becslés",
+        "no_mark": "nincs: nullával kellene osztani",
+        "corrected": "Javított becslés",
+        "low": "95%-os tartomány: ettől",
+        "high": "95%-os tartomány: eddig"
+      },
+      "effort": {
+        "view": "Sávok a becslések középső 95 százalékához 100–500 halas hálóknál: 300 jelölt hallal sokkal rövidebbek, mint 100-zal",
+        "up": "becsült halak",
+        "axis": "halak a második hálóban",
+        "marked": "{{fish}} jelölt",
+        "caption": "Az 1000 halas tóban, ahol mind egyformán könnyen kifogható: hol van a becslések középső 95%-a."
+      },
+      "model": {
+        "intro": "A jel felismerhetővé teszi a halak egy részét, amelynek a nagyságát ismerjük. Ha a jelek jól elkeveredtek, a hálóban ugyanakkora az arányuk, mint a tóban. Ebből adódik az összes hal száma.",
+        "share": "A jelek aránya a hálóban nagyjából annyi, mint a tóban. Az összes hal számára rendezve ez adja a becslést: jelöltek szorozva a kifogottakkal, osztva az újra kifogottakkal.",
+        "lean": "Ez az egyszerű becslés átlagosan kissé nagyra sikerül, és ha egyetlen jel sincs a hálóban, nem is létezik. Egy kis javítás mindkettőn segít.",
+        "corrected": "Chapman javítása. Ha minden hal egyformán könnyen kifogható, átlagosan pontos, amikor a jelöltek és a kifogottak együtt többen vannak a tó halainál, egyébként pedig majdnem az, ha elég jel kerül vissza.",
+        "swing": "Ennyire ingadozik a jelek száma a hálóban az átlagukhoz képest. Főleg az számít, hány jel kerül vissza: fele akkora ingadozáshoz nagyjából négyszer annyi kell.",
+        "swing_numbers": "1000 hal közt 100 jelölttel és 100 kifogottal átlagosan 10 jel kerül vissza, és a számuk 28%-kal ingadozik. 300-300 esetén 90, és 7%-kal ingadozik.",
+        "range": "Így minden háló saját tartományt ad, anélkül hogy az igazságot ismernénk. Ha minden hal egyformán könnyen kifogható, és minden jel megmarad, 100 hálóból körülbelül 95-nél kell tartalmaznia a valódi számot; az oldal kezdetén ez 96.",
+        "stray": "Ha jelek hullanak le, vagy a jelölt halak kerülik a hálót, a becslések egy hibás szám köré gyűlnek. A képlet a tóhoz képest kis hálóra érvényes."
+      },
+      "symbols": {
+        "N": "a tó összes halának száma",
+        "M": "a jelölt halak száma",
+        "C": "a második hálóban lévő halak száma",
+        "R": "a jelölt halak száma a második hálóban",
+        "guess": "az összes hal becsült száma",
+        "NC": "az összes hal számának javított becslése",
+        "s": "a hálóban lévő jelek számának szórása",
+        "mean": "a jelek száma a hálóban, sok háló átlagában",
+        "ends": "a tartomány felső és alsó vége, halban",
+        "S": "az összes hal, amely valaha kézben volt, fél híján: M + C − R − ½",
+        "a": "jel nélküli halak a hálóban, plusz egy fél: C − R + ½",
+        "b": "jelöltek, amelyek nincsenek a hálóban, plusz egy fél: M − R + ½",
+        "c": "jelöltek a hálóban, plusz egy fél: R + ½",
+        "sigma": "a becslés bizonytalansága logaritmikus skálán, mértékegység nélkül",
+        "v": "az elveszett jelek aránya",
+        "w": "hányszor olyan könnyen fogható ki egy jelölt hal"
+      },
+      "computed": {
+        "draw": "A böngésző véletlengenerátora halanként tölti meg a hálókat a tóban maradtakból. Egyiket sem fogja ki kétszer. Hogy egy hal hol úszik a rajzon, az díszítés; hogy melyik fajtából mennyi van, azt számítás adja.",
+        "chances": "A vonalhoz és a nagyon sok hálóra vonatkozó számokhoz nincs sorsolás: minden lehetséges jelszám esélyét halanként, pontosan kiszámítjuk, majd levonjuk az elveszett jeleket. Ha mind egyformán könnyen kifogható, ez a hipergeometrikus eloszlás.",
+        "left_out": "Sok minden kimaradt, ami egy tavat nehézzé tesz: a hálók között elpusztuló, kikelő vagy elúszó halak, az észre nem vett jelek és a még együtt álló jelölt halak. A gyakorlatban gyakran kettőnél többször halásznak; erre további eljárások vannak."
+      },
+      "sweet": {
+        "answer": "Nem a halakat számoljuk, hanem a jeleket. Ha a hálóban 100 halból 10 jelölt, akkor feltehetően a tóban is körülbelül minden tizedik az. Mivel 100 jel van odakint, nagyjából 1000 halnak kell ott úsznia. Ez csak akkor igaz, ha a jelölt hal ugyanolyan könnyen kerül hálóba, mint bármelyik másik, és megtartja a jelét.",
+        "scatter": "Egyetlen háló nagyot tévedhet. 100 jelölt és 100 kifogott halnál a becslések középső 95%-a 625 és 2000 közé esik, 300-300 esetén 874 és 1169 közé. A több jel ugyanannyit segít, mint a nagyobb háló.",
+        "lean": "A méret nem segít az olyan hibán, amely minden hálót egyformán érint. Ha ebben a modellben minden ötödik jel lehullik, a becslések 1000 helyett 1250 köré gyűlnek; 300-300 halnál a középső 95% ekkor 1071 és 1500 közé esik, és a valódi szám már nincs köztük. Ha a jelölt halak csak fele olyan könnyen mennek hálóba, 100-100 halnál az 1000 halból körülbelül 1850 lesz.",
+        "never": "Ezért a kutatók néha két jelet tesznek egy állatra: az, hogy hány tér vissza csak eggyel, elárulja, hány vesztette el mindkettőt. Ami pedig sosem megy hálóba, az a számításban sem szerepel: a háló csak bizonyos méret fölötti halakat tart meg, a kisebbeket senki sem számolja.",
+        "history": "C. G. J. Petersen dán halászati biológus 1896-ban elsőként alkalmazta az eljárást állatokra. Ugyanezzel a gondolattal John Graunt már 1662-ben megbecsülte London lakosságát.",
+        "poll_link": "Aki embereket kérdez, szintén kevesekből következtet mindenkire:",
+        "guess_link": "Jelek nélkül, csak szemre:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capturefish": {
+          "hares": {
+            "title": "Nyulak Minnesotában: 2383",
+            "setting": "948 állat megjelölve, utána 421 kifogva, ebből 167 jelölt.",
+            "reads": "A javított becslés.",
+            "why": "Chapman javítását ellenőrzi egy 1932/33 telén végzett számláláson. A forrás egész nyulakat ad meg, ezért fél megengedett."
+          },
+          "turtles": {
+            "title": "Teknősök: a tartomány 65-ig ér",
+            "setting": "10 teknős megjelölve, utána 15 kifogva, ebből 5 jelölt.",
+            "reads": "A 95%-os tartomány felső vége.",
+            "why": "A tartományt ott ellenőrzi, ahol nagyon széles: a becslés 30, a 95%-os tartomány 22-től 65-ig terjed. A forrás egész állatokra kerekít, ezért 0,8% megengedett."
+          },
+          "salamanders": {
+            "title": "Egy tavacska, amelynek ismerték a szalamandráit",
+            "setting": "552 tigrisszalamandra-lárva megjelölve, utána 312 kifogva, ebből 200 jelölt.",
+            "reads": "A becslés, összevetve a tavacska 875 állatával.",
+            "why": "Magát az eljárást ellenőrzi élő állatokon, amelyek száma ismert volt. A véletlen itt egymagában 3,5%-os szórást ad; a kétszerese megengedett. Egy tavacska nem bizonyítja, hogy mindig ilyen jól sikerül."
+          },
+          "thousand": {
+            "title": "500 minta ezer állatból",
+            "setting": "1000 állat, 400 jelölt, 400 a második fogásban, mind egyformán könnyen kifogható.",
+            "reads": "A 910 alatti vagy 1105 fölötti becslések aránya.",
+            "why": "Azt ellenőrzi, mennyire szóródnak a becslések. A forrásban 500 húzottból 22 esett kívülre. Ilyen kevés maga is egyötödnyit ingadozik; a kétszerese megengedett."
+          },
+          "lost": {
+            "title": "Minden ötödik jel elveszett: 1250",
+            "setting": "1000 hal, 100 jelölt, a jelek 20%-a elveszett, 100 a második hálóban.",
+            "reads": "„Az ebből adódó becslés” nagyon sok hálónál.",
+            "why": "Azt ellenőrzi, amit a forrás feltételez: hogy egy jel sem hullik le. Ha mégis, a becslés túl nagy lesz.",
+            "step": "100 jelből 80 marad. 1000 halból 100 között átlagosan 100 · 80/1000 = 8 van belőlük. De a számítás a 100 kiosztott jellel dolgozik: 100 · 100/8 = 1250."
+          },
+          "shy": {
+            "title": "A jelöltek kerülik a hálót: 1900",
+            "setting": "1000 hal, 100 jelölt, ezek fele olyan könnyen kifoghatók, mint a többi, 20 a második hálóban.",
+            "reads": "„Az ebből adódó becslés” nagyon sok hálónál.",
+            "why": "A legfontosabb feltételt ellenőrzi: hogy a jelölt és a jelöletlen állatok egyformán könnyen kifoghatók. A képlet nagyon kis hálóra érvényes; 20 halnál 1% megengedett.",
+            "step": "A fele olyan könnyű azt jelenti, hogy 100 jelölt a fogásnál 50-nek számít. Arányuk a hálóban 50/(50 + 900). A becslés 100 osztva ezzel az aránnyal: 100 · 950/50 = 1900."
+          }
+        }
+      },
+      "symbols": {
+        "capturefish_N": "az összes állat becsült száma",
+        "capturefish_NC": "az összes állat számának javított becslése",
+        "capturefish_Nplus": "a 95%-os tartomány felső vége, állatban",
+        "capturefish_sigma": "a becslés bizonytalansága logaritmikus skálán, mértékegység nélkül",
+        "capturefish_P": "a határokon kívüli becslések aránya"
+      }
+    }
+  }
+}

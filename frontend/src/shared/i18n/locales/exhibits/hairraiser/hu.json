@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "hairraiser": {
+      "at": {
+        "ball": "Egy motor széles gumiszalagot hajt. A szalag egy oszlopban felfut egy üreges fémgömbbe, majd vissza le. A gömbön hajkorona ül. Rövid idő múlva a hajszálak felemelkednek, mintha mind el akarnának távolodni egymástól.",
+        "belt": "A gumi nem dörzsöli a hajat. Szállítószalag: lent feltöltik, fent, a gömb belsejében egy fémfésű leveszi róla a töltést. Így kerül a töltés darabonként a gömbre. Itt Ön állítja be a szalagot, a gömböt, a levegőt és a hajat.",
+        "first": "Robert Van de Graaff 1929-ben egy konzervdobozból, egy selyemszalagból és egy kis motorból építette első modelljét. 80 000 voltot ért el."
+      },
+      "view_machine": "Hajas fémgömb egy oszlopon, benne szalag, amely töltést visz fel",
+      "view_chart": "A gömb feszültsége az idő függvényében",
+      "view_inside": "A töltést kívülről eltaszítja a gömb, belül a falra megy",
+      "scene": {
+        "belt": "Szalag",
+        "leak": "Szivárgás",
+        "outside": "Kívülről:",
+        "outside_then": "a gömb eltaszítja.",
+        "inside": "Belül:",
+        "inside_then": "semmi sem taszítja."
+      },
+      "chart": {
+        "voltage": "A gömb feszültsége (kV)",
+        "time": "Az üres gömb óta eltelt idő",
+        "leak": "Szivárgási határ: {{kv}} kV",
+        "spark": "Szikra: {{kv}} kV",
+        "caption": "Így töltődik fel az üres gömb, a gép saját idejében. A pont a gömb mostani állapota. Ami a képen kívül esik, az fent áll, nyíllal."
+      },
+      "play": {
+        "title": "Szalag, gömb és haj",
+        "hint": "A gombok a levegőt választják ki, a csúszkák minden mást. Az óra ötször lassabban jár a valóságnál.",
+        "caption": "A színes pontok a töltést jelzik: a szalag jobb oldalán felfelé utazik, a gömbön összegyűlik, a bal oldali szaggatott vonal pedig azt mutatja, ami elszivárog. Ha a gömb pereme tele van pontokkal, a levegő enged, és szikra ugrik a kis földelt gömbre. Minden rajzolt hajszál sokat jelent. A szalag az óránál is lassabbra van rajzolva.",
+        "full": "Teljes töltés",
+        "charge_uc": "Töltés a szalagon",
+        "charge_uc_hint": "minden négyzetméteren; egy oldalon a levegő legfeljebb körülbelül 26,6-ot enged meg",
+        "speed_m_s": "A szalag sebessége",
+        "speed_m_s_hint": "a szalag itt 5 cm széles",
+        "leak_gohm": "A szivárgás ellenállása",
+        "leak_gohm_hint": "minél nagyobb, annál kevesebb szivárog el. A nyirkos és a száraz levegő értéke feltevés",
+        "radius_cm": "A gömb sugara",
+        "radius_cm_hint": "a nagyobb gömb több feszültséget bír",
+        "hairs_cm2": "Hajszál négyzetcentiméterenként",
+        "hairs_cm2_hint": "egy fejen átlagosan több mint 200 van",
+        "hair_cm": "A haj hossza",
+        "hair_cm_hint": "egy hajszál itt 0,07 mm vastag",
+        "current": "A szalag hoz",
+        "leak": "Szivárgási határ",
+        "spark": "Szikra",
+        "hair_from": "A hajszál felállásához kell",
+        "lift": "Húzás egy hajszálon, hajszálsúlyban",
+        "ball_charge": "A gömb töltése",
+        "energy": "A gömb energiája",
+        "drag": "A gömb fékezi a szalagot",
+        "drag_note": "a motor ehhez {{w}} W-ot ad",
+        "airs": {
+          "start": "Induló levegő",
+          "damp": "Nyirkos levegő",
+          "dry": "Száraz levegő"
+        },
+        "status": {
+          "empty": "A gömb üres.",
+          "climb": "A gömb feszültsége {{kv}} kV, és emelkedik: a szalag többet hoz, mint amennyi elszivárog. A vége: {{end}} kV.",
+          "steady": "A gömb feszültsége {{kv}} kV, és itt marad: annyi szivárog el, amennyit a szalag hoz.",
+          "falls": "A gömb feszültsége {{kv}} kV, és csökken, a vége: {{end}} kV. Több szivárog el, mint amennyit a szalag hoz.",
+          "to_spark": "A gömb feszültsége {{kv}} kV. A határ {{end}} kV: ott a levegő enged, és egy szikra kiüríti a gömböt.",
+          "spark": "A gömb feszültsége {{kv}} kV: a levegő többet nem bír. Ha a szalag tovább fut, átüt a szikra."
+        },
+        "hair": {
+          "up": "A gömb tetején a hajszál áll.",
+          "down": "A gömb tetején a hajszál fekszik."
+        }
+      },
+      "model": {
+        "intro": "Három dolog dönti el a feszültséget: mennyit hoz a szalag, mennyi helye van a gömbnek a töltésre, és mennyi szivárog el újra.",
+        "belt": "A szalag minden másodpercben annyi töltést hoz, amennyi az elhaladt darabján ül. Hogy a gömbön már mennyi van, az a képletben nem szerepel.",
+        "ball": "A feszültség a töltés osztva a kapacitással, egy szabadon álló gömb kapacitása pedig a sugarával nő.",
+        "numbers": "Az oldal kezdőértékeivel ez 5 µA, parányi áram. De a 15 cm sugarú gömbnek is csak 16,7 pF a kapacitása. A szalag minden centimétere 0,01 µC töltést hoz, és 0,6 kV-tal emeli a feszültséget. Ha semmi sem veszne el, 167 ilyen adag már százezer voltot adna.",
+        "leak": "Egy rész a szalagon, az oszlopon és a levegőn át elszivárog, a modellben annál több, minél nagyobb a feszültség. Az addig nő, amíg a szivárgás annyit visz el, amennyit a szalag hoz: ez az U = R·I, a kezdőértékekkel 100 kV.",
+        "spark": "Ha a szivárgás kicsi, a levegő szab határt. Centiméterenként körülbelül 30 kV-nál vezetni kezd. Egy sima, 15 cm sugarú gömb így legfeljebb 450 kV-ig jutna; a valóságban a lyuk, az oszlop és a haj miatt hamarabb jön a szikra.",
+        "motor": "A szalag a gömb taszítása ellenében viszi fel a töltését. Ezért dolgozik a motor: a kezdőértékekkel és 100 kV-nál 0,5 W-tal, és a szalag ekkor 0,1 N-nal nehezebben jár, mint üresen.",
+        "hair_intro": "A töltés egészen a hajszálak hegyéig vándorol. Az egynemű töltések taszítják egymást, ezért a felület minden négyzetméterét kifelé húzza valami. Ezen a húzáson osztoznak a hajszálak.",
+        "hair": "A gömb tetején egy hajszál akkor áll fel, ha a rá jutó húzás nagyobb a súlyánál. A kezdőértékekkel ez 50 kV-tól igaz, 100 kV-nál pedig a húzás négyszer akkora, mint a súly.",
+        "head": "A kezdőértékekkel négyzetcentiméterenként 5 hajszál van a gömbön. Olyan sűrűn, mint egy fejen, 200-zal, a 20 cm-es haj ebben a modellben csak 318 kV-tól állna fel. Ahol kevés hajszál áll magában, ott mindegyikre több húzás jut. A modell a gömbre ültetett hajjal számol, nem egy emberrel, aki megérinti.",
+        "to_kelvin": "Hulló cseppek is hordhatnak töltést egy edénybe, amíg szikra nem lesz belőle:",
+        "to_doorhandle": "Mit ad át egy szikra az embernek:"
+      },
+      "computed": {
+        "climb": "Így tart a feszültség egy U₀ értéktől R·I felé. A kezdőértékekkel τ = 0,33 s; az üres gömb után egy másodperccel 95 kV van meg. Ha előbb eléri a levegő határát, az oldal nullára állítja, és minden elölről kezdődik.",
+        "assumed": "Feltevés a szalag szélessége, sebessége és töltése, valamint a szivárgás. A szivárgás kezdőértéke, 20 GΩ, úgy van megválasztva, hogy 100 kV jöjjön ki. A Case Western Reserve University egyik oktatógépe száraz napon körülbelül 5 µA-t és 150 kV-ot ad; ehhez 30 GΩ tartozik.",
+        "left_out": "Kimaradt: hogyan kapja a szalag lent a töltését, a másik oldalon lefelé futó töltés, az, hogy a por, a csúcsok és maga a haj nagy feszültségen sokkal többet enged elszivárogni, a haj merevsége és tehetetlensége, valamint a hajkorona szélén az erősebb húzás."
+      },
+      "sweet": {
+        "answer": "Mert a szalag a gömb belsejében adja le a töltését. Kívülről a feltöltött gömb minden további töltést eltaszítana. Egy üreges fémgömb belsejében azonban semmit sem érezni a töltéséből. Ott minden adag a szalagról a falra megy, és azonnal kivándorol a külső felületre, bármilyen tele van is már a gömb. Így nő a feszültség adagról adagra.",
+        "caption": "Balra a töltés kívülről jön, és a gömb eltaszítja. Jobbra az üreges gömbben van, ahol nincs mező, és a falra megy.",
+        "motor": "A gumi tehát nem kelti a feszültséget, csak szállít. Az energia a motorból jön: fölfelé menet a gömb visszataszítja a szalagot, annál erősebben, minél telibb."
+      },
+      "symbols": {
+        "I": "áram, amelyet a szalag hoz",
+        "sigma": "töltés a szalag minden négyzetméterén",
+        "w": "a szalag szélessége",
+        "v": "a szalag sebessége",
+        "U": "a gömb feszültsége",
+        "Q": "a gömb töltése",
+        "C": "a gömb kapacitása",
+        "eps": "elektromos állandó",
+        "r": "a gömb sugara",
+        "t": "idő",
+        "R": "a szivárgás ellenállása",
+        "Umax": "a legnagyobb feszültség levegőben",
+        "Emax": "térerősség, amelynél a levegő vezet",
+        "P": "a motor teljesítménye a töltésre",
+        "F": "erő, amellyel a gömb fékezi a szalagot",
+        "n": "hajszálak minden négyzetméteren",
+        "m": "egy hajszál tömege",
+        "g": "nehézségi gyorsulás",
+        "U0": "kezdeti feszültség",
+        "tau": "időállandó"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hairraiser": {
+          "ball": {
+            "title": "30 cm-es gömb: 450 kV",
+            "setting": "Sugár 15 cm; a levegő 30 kV/cm-nél vezet.",
+            "reads": "Wikipédia: egy 30 cm átmérőjű csiszolt gömb körülbelül 450 kV-ig juthatna.",
+            "why": "A levegő szabta határt ellenőrzi."
+          },
+          "capacity": {
+            "title": "Kapacitás 20 cm-es sugárnál: 22,24 pF",
+            "setting": "Az induló gömb, de 20 cm-es sugárral.",
+            "reads": "A Wikipédia egy szalaggenerátor 20 cm sugarú gömbjére 22,24 pF-ot ad meg.",
+            "why": "Azt ellenőrzi, mennyi töltés kell egy volthoz. Az oldal 22,25 pF-ot számol; a forrás utolsó jegye kissé alacsony."
+          },
+          "belt": {
+            "title": "A szalag ennél többet nem visz: 6,64 µA",
+            "setting": "A szalag 5 cm széles, 5 m/s, annyi töltéssel, amennyit a levegő egy oldalon megenged.",
+            "reads": "De Queiroz: az áram a legnagyobb felületi töltés szorozva a szalag által másodpercenként mozgatott felülettel.",
+            "why": "A szalag áramát ellenőrzi. A forrás 26,55 µC/m²-re kerekít; ezért egy ezreléknyi eltérés megengedett."
+          },
+          "dryday": {
+            "title": "Egy száraz nap: 150 kV",
+            "setting": "Az induló szalag 5 µA-rel, a szivárgás 30 GΩ.",
+            "reads": "A Case Western Reserve University oktatógépe körülbelül 5 µA-t ad, és gömbjét körülbelül 150 kV-ra tölti.",
+            "why": "Azt ellenőrzi, hol állítja meg a szivárgás az emelkedést.",
+            "step": "A végén annyi szivárog el, amennyit a szalag hoz. 150 kV osztva 5 µA-rel 30 GΩ; ezzel a szivárgással az oldalnak újra 150 kV-ot kell adnia."
+          },
+          "climb": {
+            "title": "Egy időállandó után: 63,2 kV",
+            "setting": "A gép a kezdőértékekkel, 0,33 s-mal az üres gömb után.",
+            "reads": "Wikipédia: R·C idő múlva egy kondenzátoron a végső feszültség körülbelül 63,2 %-a van.",
+            "why": "Az időbeli emelkedést ellenőrzi.",
+            "step": "Egy ellenállás mellett az állandó áram úgy tölt, mint az állandó R·I feszültség ugyanazon az ellenálláson át. 100 kV 63,2 %-a 63,2 kV."
+          },
+          "stands": {
+            "title": "Innen áll fel a haj: 50,3 kV",
+            "setting": "Négyzetcentiméterenként 5 hajszál, 20 cm hosszú, 0,07 mm vastag, az induló gömbön.",
+            "reads": "Wikipédia: egy vezető felületére ε₀E²/2 húzás hat. A haj vastagsága és sűrűsége mért érték.",
+            "why": "Azt ellenőrzi, milyen feszültségtől áll fel egy hajszál.",
+            "step": "Az egy négyzetméterre ható húzás n hajszál között oszlik meg, és egy hajszál súlyával egyenlő. E = U/r beírásával és U-ra rendezve ez adja a képletet."
+          }
+        }
+      },
+      "symbols": {
+        "hairraiser_U": "a gömb feszültsége",
+        "hairraiser_r": "a gömb sugara",
+        "hairraiser_E": "térerősség, amelynél a levegő vezet",
+        "hairraiser_eps": "elektromos állandó",
+        "hairraiser_C": "a gömb kapacitása",
+        "hairraiser_I": "áram, amelyet a szalag hoz",
+        "hairraiser_w": "a szalag szélessége",
+        "hairraiser_v": "a szalag sebessége",
+        "hairraiser_R": "a szivárgás ellenállása",
+        "hairraiser_t": "idő",
+        "hairraiser_n": "hajszálak minden négyzetméteren",
+        "hairraiser_m": "egy hajszál tömege",
+        "hairraiser_g": "nehézségi gyorsulás"
+      }
+    }
+  }
+}

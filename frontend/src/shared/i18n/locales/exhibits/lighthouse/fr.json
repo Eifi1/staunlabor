@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "lighthouse": {
+      "at": {
+        "tower": "Dans bien des phares anciens, une paroi de verre nervurée entoure la lampe. Chaque panneau est une lentille : il recueille la lumière qui partirait sinon de tous côtés et l’envoie en faisceau vers la mer.",
+        "you": "Voici une telle lentille devant une flamme, coupée et vue de côté. Vous la divisez en échelons et voyez combien de verre il reste et combien le faisceau est lumineux. Le trait interrompu est la lentille entière dont viennent les anneaux."
+      },
+      "view_lens": "Une lentille coupée, vue de côté : à gauche la flamme, dont les rayons traversent le verre et en sortent à l’horizontale",
+      "view_face": "La vue depuis un navire lointain : à gauche la lentille lumineuse aux anneaux sombres, à droite la flamme nue à la même échelle",
+      "view_steps": "Le poids de la lentille selon le nombre d’échelons : il chute d’abord vite, puis de plus en plus lentement",
+      "scene": {
+        "glass": "verre",
+        "left_out": "verre supprimé de la lentille entière",
+        "lens": "lentille, {{cm}} cm de large",
+        "flame": "flamme nue, {{cm}} cm"
+      },
+      "chart": {
+        "weight": "verre, kg",
+        "steps": "échelons"
+      },
+      "play": {
+        "title": "Divisez la lentille",
+        "hint": "Commencez par la lentille entière, puis augmentez le nombre d’échelons. Qu’est-ce qui change pour le verre, et pour les rayons de lumière ?",
+        "caption": "De côté, verre et distances à l’échelle, très petites flammes dessinées plus grandes. Tout rayon venu du milieu de la flamme quitte le verre à l’horizontale, quel que soit le nombre d’échelons.",
+        "face_caption": "Ce que voit un navire très loin au milieu du faisceau : à gauche la lentille lumineuse, à droite la flamme seule, toutes deux à la même échelle. Les anneaux sombres sont les échelons. Plus la lentille est pâle, plus elle perd de lumière.",
+        "pictures": {
+          "whole": "Lentille entière",
+          "eleven": "Onze échelons",
+          "clear": "Entière, en verre clair"
+        },
+        "status": {
+          "whole": "Lentille entière : {{kg}} kg de verre, {{cm}} cm d’épaisseur au milieu. Son faisceau est {{gain}} fois aussi lumineux que la flamme nue.",
+          "cut": "En {{steps}} échelons, la lentille pèse {{kg}} kg au lieu de {{whole}} kg. Son faisceau est {{gain}} fois aussi lumineux que la flamme nue, celui de la lentille entière {{was}} fois."
+        },
+        "sliders": {
+          "steps": "Échelons",
+          "steps_hint": "1 est la lentille entière. Sinon, le premier échelon est le disque du milieu et chacun des suivants est un anneau.",
+          "angle_deg": "Ouverture, vue de la flamme",
+          "angle_deg_hint": "L’étendue de la lentille devant la flamme. Les anneaux de la grande lentille de 1848 allaient jusqu’à 62° environ.",
+          "focal_mm": "Distance à la flamme",
+          "focal_mm_hint": "Une lentille de phare du premier ordre a 920 mm, une du sixième ordre 150 mm. Toute la lentille grandit avec la distance.",
+          "edge_mm": "Épaisseur au bord",
+          "edge_mm_hint": "La minceur de chaque anneau à son bord extérieur.",
+          "murk_percent": "Lumière absorbée par 4 cm de verre",
+          "murk_percent_hint": "Nous avons déduit les 22 % d’une mesure sur du verre crown anglais ordinaire, publiée en 1848. Il en existait déjà de plus pur. 0 serait un verre parfaitement clair.",
+          "flame_mm": "Largeur de la flamme",
+          "flame_mm_hint": "Nous avons calculé 83 mm à partir du faisceau large de 5° 9′ qu’indique Alan Stevenson en 1848."
+        },
+        "tiles": {
+          "weight": "Verre",
+          "weight_note": "{{saved}} % de moins que la lentille entière",
+          "thickest": "Endroit le plus épais",
+          "thickest_note": "au milieu ; lentille entière : {{whole}} cm",
+          "gain": "Fois plus lumineux",
+          "gain_note": "que la flamme nue ; lentille entière : {{whole}} fois",
+          "lost": "Perdu dans le verre",
+          "lost_note": "absorbé ou renvoyé par les surfaces",
+          "slope": "Inclinaison au bord",
+          "slope_note": "la pente de la surface tout à l’extérieur",
+          "beam": "Largeur du faisceau",
+          "beam_note": "plus la flamme est large, plus il l’est",
+          "caught": "Lumière recueillie",
+          "caught_note": "de la lumière d’une lampe qui rayonne également de tous côtés"
+        }
+      },
+      "sweet": {
+        "answer": "On laisse de côté le verre qui ne fait rien. La lumière ne change de direction que là où elle entre dans le verre et là où elle en sort, et seule y compte l’inclinaison de la surface. Le verre entre les deux ne dévie rien. Il ne fait qu’alourdir la lentille et absorber de la lumière.",
+        "rings": "Divisée en deux échelons, notre lentille de 1,1 m pèse encore 199 kg au lieu de 405, en cinq 89, en onze 51 et en quarante 28.",
+        "caption": "Le verre de la lentille telle que la page la montre d’abord, pour 1 à 40 échelons. Le plus gros point est celui des onze échelons.",
+        "tonnes": "Et les tonnes dont on parle souvent ? Notre lentille entière resterait sous la demi-tonne. Si elle s’étendait sur 80° au lieu de 62°, elle aurait 1,55 m de large et pèserait 1450 kg, en onze échelons 143 kg.",
+        "price": "Ce n’est pas gratuit : de loin, chaque échelon est un anneau sombre, et une telle lentille donne de moins bonnes images qu’une lentille lisse. Mais un phare n’a pas besoin d’image, seulement d’un faisceau."
+      },
+      "model": {
+        "bend": "Entre l’entrée et la sortie, la lumière va tout droit. Sa direction ensuite ne dépend donc que des deux surfaces. La première est plane. La seconde doit être en chaque point inclinée juste assez pour que le rayon sorte à l’horizontale.",
+        "slope": "La loi de la réfraction donne la direction dans le verre (v), et de là l’inclinaison δ qu’il faut à la surface extérieure. L’épaisseur du verre n’y figure pas.",
+        "numbers": "Au milieu, la surface n’a pas besoin d’être inclinée ; au bord de notre lentille, à 31° de l’axe, il lui faut 50,8°. D’une seule pièce, le verre s’élève donc vers le milieu jusqu’à 31,0 cm.",
+        "steps": "On divise maintenant la lentille en anneaux et l’on rend chacun si mince qu’il reste 8 mm à son bord extérieur. À l’endroit le plus épais, notre lentille en onze échelons mesure alors encore 3,5 cm. Pour chaque rayon, l’inclinaison reste la même ; il sort seulement un peu plus près de l’axe, et il faut donc recalculer chaque surface.",
+        "larger": "Une lentille ne peut pas rendre la flamme plus lumineuse, elle la fait paraître plus grande. De loin, toute la face de la lentille brille autant que la flamme elle-même, moins ce qui se perd dans le verre.",
+        "gain": "Combien de fois le faisceau, en son milieu, est aussi lumineux que la flamme nue : la face lumineuse de la lentille, divisée par la surface de la flamme.",
+        "gain_numbers": "Avec un verre aussi trouble, c’est 120 fois pour onze échelons, et seulement 66 pour la lentille entière : elle est si épaisse qu’elle retient 63 % de la lumière, celle à échelons 20 %. Avec un verre parfaitement clair, la lentille entière l’emporterait, 164 contre 137, car les échelons eux-mêmes ne brillent pas.",
+        "beam": "Comme la flamme est large, le faisceau s’ouvre. Pour 83 mm et une distance de 920 mm, il a 5,2° de large. Une flamme ponctuelle donnerait un faisceau si étroit qu’un navire le verrait à peine.",
+        "history": "Buffon proposa en 1748 de tailler une lentille en échelons dans une seule pièce, comme verre ardent. Vers 1819, Augustin Fresnel eut de lui-même l’idée de lentilles à échelons, assembla les anneaux un à un et recalcula chaque surface. Sa première lentille de phare fut allumée en 1823 sur la tour de Cordouan, devant la Gironde.",
+        "weight": "Alan Stevenson publia en 1848 les mesures de la grande lentille. Aux bords extérieurs de ses huit premiers anneaux, l’inclinaison s’écarte de moins de 0,3° de notre formule. Il indique un poids de 109 livres, soit 49 kg, pour une face d’environ 0,84 m². Une lentille ronde de cette face pèse 41 kg dans le modèle. Il n’écrit pas si la monture fut pesée avec.",
+        "real": "Pour la luminosité, il indique environ 180 fois la flamme ; le modèle arrive à 108 pour la même face. Nous ne savons pas pourquoi. Un verre parfaitement clair ne porterait le modèle qu’à 122, et les flammes de ces lampes, de 10 à 11 cm, étaient plus hautes que la nôtre, ce qui abaisse plutôt la valeur. Dans les vrais phares, en outre, des prismes au-dessus et au-dessous de la lentille recueillent encore de la lumière. Ils manquent ici.",
+        "to_telescope": "Ce que peuvent deux lentilles à la suite, c’est ce que montre",
+        "to_glassfibre": "À quel point le verre peut être clair aujourd’hui, c’est ce que montre"
+      },
+      "computed": {
+        "rays": "Tout découle des rayons qui viennent du milieu de la flamme. À chaque angle u correspond un point de la surface extérieure.",
+        "surface": "L’épaisseur du verre là où sort le rayon u (z), et la distance de ce point à l’axe (r). La formule dit que tous les chemins de la flamme à un plan devant la lentille ont la même longueur optique.",
+        "steps": "Pour la lentille entière, T est tel qu’il reste juste 8 mm de verre au bord. Pour N échelons, nous divisons ce dont T dépasse ces 8 mm en N parts égales. Chaque anneau reçoit le plus petit T qui laisse encore 8 mm à son bord extérieur. Les échelons suivent les rayons, si bien qu’aucun rayon du milieu de la flamme n’en touche un.",
+        "weight": "Le verre est additionné rayon par rayon, de l’axe au bord, puis multiplié par la densité.",
+        "light": "La part de la lumière qui passe : ce que laissent passer 40 mm de verre, à la puissance de la longueur du chemin ; et la perte aux deux surfaces selon les formules qui sont aussi de Fresnel.",
+        "source": "Indice de réfraction 1,51 : Fresnel calculait avec lui. Densité 2,53 g/cm³ : verre à vitre ordinaire. Stevenson perdit un peu moins de 2/7 de la lumière dans une plaque de verre crown de 40 mm ; environ 8 % de la lumière sont renvoyés par les deux surfaces, il reste au plus 22 % pour le verre. La plaque était de qualité anglaise moyenne. À Paris, il vit du verre plus pur, et les lentilles des phares étaient en verre français.",
+        "chosen": "Nos propres hypothèses sont : une lentille ronde (les vraies étaient carrées), des échelons de même profondeur (les anneaux de Fresnel ne l’étaient pas tout à fait, et leurs surfaces étaient des arcs de cercle), une flamme ronde partout aussi lumineuse et une lampe qui rayonne également de tous côtés.",
+        "left_out": "Ne sont pas dans le modèle : les couleurs, déviées différemment, la monture, le mastic des joints, les vitres de la lanterne et l’air jusqu’au navire."
+      },
+      "symbols": {
+        "u": "angle du rayon avec l’axe avant le verre",
+        "v": "angle du rayon avec l’axe dans le verre",
+        "n": "indice de réfraction du verre, 1,51",
+        "delta": "inclinaison de la surface extérieure",
+        "g": "fois aussi lumineux que la flamme nue",
+        "D": "part de la lumière qui passe",
+        "A": "face lumineuse de la lentille",
+        "s": "largeur de la flamme",
+        "beta": "largeur du faisceau",
+        "f": "distance de la flamme à la face plane",
+        "z": "épaisseur du verre là où sort le rayon",
+        "T": "épaisseur que cette surface aurait sur l’axe",
+        "r": "distance du point de sortie à l’axe",
+        "m": "masse du verre",
+        "rho": "densité du verre",
+        "a": "distance à l’axe à la profondeur t",
+        "t": "profondeur dans le verre, depuis la face plane",
+        "U": "moitié de l’ouverture de la lentille",
+        "q": "part absorbée par 40 mm de verre",
+        "l": "chemin du rayon dans le verre",
+        "R": "part renvoyée par la première et par la seconde surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lighthouse": {
+          "formula": {
+            "title": "La formule de Fresnel pour l’inclinaison",
+            "setting": "La page telle qu’elle commence ; le bord de la lentille, à 31° de l’axe.",
+            "reads": "La pente que doit avoir la surface pour que le rayon sorte à l’horizontale, sous la forme où Stevenson rend le calcul de Fresnel.",
+            "why": "Vérifie le cœur du modèle : l’inclinaison de la surface. Les deux formules disent la même chose, aucun écart n’est donc admis."
+          },
+          "ring_five": {
+            "title": "Le cinquième anneau de la grande lentille",
+            "setting": "Ouverture 41,5° : là finissait le cinquième anneau, à 350,5 mm de l’axe.",
+            "reads": "L’inclinaison d’une surface circulaire à son bord découle du rayon et de la position du centre, que donne la planche de Stevenson.",
+            "why": "Vérifie le modèle sur une lentille qui fut construite. Ses anneaux étaient des arcs de cercle, d’où les 0,5 % admis."
+          },
+          "beam": {
+            "title": "Une flamme large du quart de sa distance",
+            "setting": "Flamme large de 50 mm, distance 200 mm.",
+            "reads": "La moitié de l’angle du faisceau : la demi-flamme sur la distance.",
+            "why": "Stevenson calcule l’exemple pour un miroir concave, 1 pouce à 4 pouces, et donne 14° 22′. Selon lui, la même règle vaut pour les lentilles."
+          },
+          "quotient": {
+            "title": "Lentille sur flamme",
+            "setting": "Lentille entière en verre clair, ouverture 58,6°, flamme 83 mm : une face d’environ 1300 pouces carrés.",
+            "reads": "Combien de fois le faisceau est aussi lumineux : la face de la lentille sur la surface de la flamme.",
+            "why": "Vérifie le faisceau par la règle pratique de Stevenson. Elle omet ce que renvoient les deux surfaces, d’où les 10 % admis."
+          },
+          "eight_rings": {
+            "title": "Huit anneaux, pesés d’après la planche",
+            "setting": "Ouverture 52,5°, huit échelons : jusque-là allait le huitième anneau.",
+            "reads": "Le verre des vrais anneaux, additionné couche par couche à partir des cercles de la planche.",
+            "why": "Vérifie le poids sur la lentille construite. Ses échelons n’avaient pas la profondeur des nôtres, d’où les 10 % admis.",
+            "step": "La source donne pour chaque anneau le rayon et le centre du cercle. L’épaisseur en chaque point en découle ; la neuvième ligne ne s’accorde pas avec les autres, nous ne comptons donc que huit anneaux. S’y ajoute la densité du verre à vitre."
+          },
+          "followed": {
+            "title": "La lentille entière, pas à pas",
+            "setting": "Un échelon, pour le reste la page telle qu’elle commence.",
+            "reads": "La surface est suivie du bord vers l’intérieur, en chaque point aussi inclinée que l’exige la formule de Fresnel.",
+            "why": "Vérifie par une seconde voie la formule fermée de l’épaisseur et l’addition du verre.",
+            "step": "La source ne donne que l’inclinaison. La forme en découle en de nombreux petits pas, et de la forme, le poids."
+          }
+        }
+      },
+      "symbols": {
+        "lighthouse_delta": "inclinaison de la surface extérieure",
+        "lighthouse_n": "indice de réfraction du verre",
+        "lighthouse_v": "angle du rayon dans le verre",
+        "lighthouse_u": "angle du rayon avant le verre",
+        "lighthouse_r5": "rayon extérieur du cinquième anneau",
+        "lighthouse_y5": "position du centre du cercle, perpendiculairement à l’axe",
+        "lighthouse_R5": "rayon du cercle dont la surface fait partie",
+        "lighthouse_beta": "largeur du faisceau",
+        "lighthouse_s": "largeur de la flamme",
+        "lighthouse_f": "distance à la flamme",
+        "lighthouse_g": "fois aussi lumineux que la flamme nue",
+        "lighthouse_A": "face de la lentille",
+        "lighthouse_m": "masse du verre",
+        "lighthouse_rho": "densité du verre",
+        "lighthouse_r": "distance à l’axe",
+        "lighthouse_z": "épaisseur du verre",
+        "lighthouse_zk": "épaisseur de l’anneau k",
+        "lighthouse_Rk": "rayon du cercle de l’anneau k",
+        "lighthouse_xy": "position du centre du cercle, le long de l’axe et perpendiculairement à lui"
+      }
+    }
+  }
+}

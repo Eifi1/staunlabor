@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "diabolo": {
+      "at": {
+        "spool": "A diabolo két kehelyből álló orsó, a kelyheket hegyüknél egy tengely köti össze. Csak ez a tengely fekszik a zsinóron, a zsinór pedig két bot között lóg, mindkét kézben egy. Ha nem forog, azonnal felbillen.",
+        "sticks": "Húzza a jobb botot újra meg újra felfelé: a zsinór hajtja a tengelyt, és a diabolo pörögni kezd. Most fenn marad. Ha a tengely mégis megdől, a botot nem fel vagy le kell mozdítani, hanem maga felé vagy magától el."
+      },
+      "view_scene": "A diabolo a zsinóron, hátulról, a játékos válla fölött nézve",
+      "view_top": "Ugyanez felülről: a diabolo, rajta keresztben a zsinór és az ember a botokkal",
+      "view_rate": "Milyen gyorsan fordul oldalra a diabolo a fordulatszám szerint, három méretnél",
+      "scene": {
+        "near": "az Ön felőli kehely"
+      },
+      "top": {
+        "you": "Ön",
+        "caption": "Felülről. Szaggatottan: merre mutatott a tengely az elején. A zsinórt ötször olyan messze rajzoltuk a közepétől, mint ahol van; a ferdesége valódi. A modell felteszi, hogy Ön körbejárja a diabolót, és mindig egyenesen mögötte áll."
+      },
+      "play": {
+        "title": "Egyensúlyban tartani",
+        "hint": "Válasszon egy példát, vagy állítsa be maga. A bot, a zsinór és a fordulatszám menet közben is változtatható: próbálja vízszintesen tartani a tengelyt.",
+        "caption": "A vastag vonal a meghosszabbított tengely, a szaggatott a vízszintes. A kettő között látszik a dőlés. A zsinórt és a botokat rövidebbre rajzoltuk, a világos csíkok pedig 30-szor lassabban járnak körbe, mint a diabolo.",
+        "rpm": "ford./perc",
+        "examples": {
+          "still": "Nem forog",
+          "beside": "Zsinór a közép mellett",
+          "stick": "Bot hátrahúzva",
+          "level": "Ferde: állítsa egyenesbe"
+        },
+        "back_cm": "Jobb bot Ön felé",
+        "back_cm_hint": "ennyivel van közelebb Önhöz, mint a bal; mínusszal távolabb",
+        "off_mm": "Zsinór a közép mellett",
+        "off_mm_hint": "ennyivel van közelebb Önhöz, mint a tengely közepe; mínusszal távolabb",
+        "spin_rpm": "Fordulatszám",
+        "spin_rpm_hint": "Ön felől nézve az óramutatóval ellentétesen, mint amikor a jobb bot hajt; mínusszal az óramutató járása szerint",
+        "tilt_deg": "Dőlés az elején",
+        "tilt_deg_hint": "ennyivel áll magasabban az Ön felőli vége; mínusszal lejjebb",
+        "size": "Átmérő",
+        "sizes": {
+          "big": "12,7 cm",
+          "middle": "9,7 cm",
+          "small": "8,2 cm"
+        },
+        "turn": "A zsinór balra fordítja, ennyivel:",
+        "lift": "A bot emeli az Ön felőli véget, ennyivel:",
+        "least": "A legkisebb pörgés, amely még megtartja",
+        "touch": "A zsinór ekkora dőlésnél ér a kehelyhez",
+        "status": {
+          "ready_still": "A diabolo mozdulatlanul fekszik a zsinóron. Ön még fogja.",
+          "ready_right": "A diabolo {{rpm}} ford./perccel forog, Ön felől nézve az óramutatóval ellentétesen. Még semmi sem zavarta meg.",
+          "ready_left": "A diabolo {{rpm}} ford./perccel forog, Ön felől nézve az óramutató járása szerint. Még semmi sem zavarta meg.",
+          "level": "A tengely vízszintes, 1° pontossággal.",
+          "up": "Az Ön felőli vég {{tilt}}°-kal a vízszintes fölött áll.",
+          "down": "Az Ön felőli vég {{tilt}}°-kal a vízszintes alatt áll.",
+          "straight": "Oldalra nem fordult el.",
+          "left": "Az Ön felőli vég {{turn}}°-ot fordult balra.",
+          "right": "Az Ön felőli vég {{turn}}°-ot fordult jobbra.",
+          "touches": "{{s}} s után a tengely annyira ferde, hogy az egyik kehely a zsinórhoz ér. A modell itt véget ér.",
+          "fell": "{{s}} s után a diabolo addig billent, hogy az egyik kehely a zsinórhoz ér: túl lassan forog ahhoz, hogy megtartsa magát.",
+          "lost": "{{s}} s után a diabolo gyorsabban fordul oldalra, mint ahogy Ön követni tudja: másodpercenként több mint fél fordulatot tesz. A modell itt véget ér."
+        }
+      },
+      "model": {
+        "intro": "A modell diabolója két vékony kúp, tömegük egyenletesen oszlik el a falukban. Hogy milyen nehéz megforgatni, azt a tehetetlenségi nyomaték mondja meg. Kettő van belőle: a tengely körül és arra keresztben.",
+        "inertia": "Két vékony, hegyüknél összeérő kúp tehetetlenségi nyomatékai. A tengely körüli itt valamivel több, mint a fele a keresztirányúnak.",
+        "quarter": "Ha a zsinór nem pontosan a közép alatt van, a súly lehúzza a hosszabbik oldalt. Az álló diabolo felbillen. A forgónak már van lendülete egy irányban, a tengelyében, és a billenés ehhez csak egy kis keresztirányú darabot tesz hozzá. A tengely ezért nem lefelé, hanem oldalra fordul: negyed fordulattal arrébb tér ki. Ezt nevezik precessziónak.",
+        "turn": "Ilyen gyorsan fordul oldalra a tengely, ha a zsinór a közép mellett van. Minél gyorsabban forog a diabolo, annál lassabban.",
+        "slant": "Ha maga felé húzza a jobb botot, a zsinór ferdén keresztezi a tengelyt: jobbról Ön felé, balról Öntől el húzza. Az álló diabolót ezzel oldalra fordítaná. A forgó megint negyed fordulattal arrébb tér ki, és az Ön felőli vége süllyed. Így lehet egyenesbe hozni azt a diabolót, amelynek a közeli vége túl magasan áll.",
+        "stick": "Ilyen gyorsan süllyed az Ön felőli vég, ha a bot hátra van húzva, és a diabolo az óramutatóval ellentétesen forog.",
+        "weight": "A tömeg kiesik. A modellben egy ugyanolyan alakú, nehezebb diabolo nem dől lassabban. Az átmérő és a fordulatszám számít.",
+        "least": "Legalább ilyen gyorsan kell forognia, hogy vízszintes maradjon. A diabolo közepe fél tengelyvastagsággal a zsinór fölött van, ezért akkor is billenni akar, ha a zsinór pontosan középen fekszik.",
+        "nod": "A legnagyobb diabolónál ez a modellben csak 61 ford./perc. De éppen e fölött a tengely erősen bólogat fel és le, amint valami megzavarja. Néhány száz ford./perctől ebből már alig látni valamit."
+      },
+      "computed": {
+        "motion": "Az oldal nemcsak az egyenletes elfordulást számolja, hanem egy megdőlni és oldalra fordulni képes tengely teljes mozgását.",
+        "height": "A dőlés: a súly billent, a tengely körüli perdület pedig ellene tart, amint a tengely oldalra fordul. A betű fölötti pontok azt jelentik: milyen gyorsan változik.",
+        "swing": "A függőleges körüli perdületet csak a ferde zsinór változtatja meg.",
+        "steps": "A számítás legfeljebb 1 ms-os lépésekben halad. A kéz és a zsinór nincs azonnal az új helyén, ehhez nagyjából 0,3 s kell; ez feltevés, ahogy az egyes botokig tartó 50 cm zsinór is. A három diabolo méretei egy robotokkal végzett mérésből valók, a 9,5 mm vastag tengely egy másik típus rajzából.",
+        "left_out": "Kimaradt: a diabolo nem veszít a pörgéséből, és nem is hajtják; erős húzásnál a zsinór jobban feszül, és a bot gyorsabban hat, mint itt. Hiányzik a súrlódás is, amely a bólogatásnak hamar véget vet, a zsinór vándorlása a tengelyen, a golyóscsapágy és a vastag perem. Aki nem megy együtt a diabolóval, és ferdén áll mögötte, akaratlanul is ferdén tartja a zsinórt."
+      },
+      "sweet": {
+        "answer": "Mert forog. Ami az álló diabolót felbillenti, az a forgót csak lassan oldalra fordítja. 400 ford./percnél, 2 mm-rel a közép mellett futó zsinórral ez másodpercenként 13°, és a tengely vízszintes marad. Forgás nélkül a modellben 0,7 s után a zsinórhoz ér. Segítség nélkül azonban nem megy: a ferde zsinór a forgó diabolót is megdönti, ezért újra meg újra igazítani kell.",
+        "advice": "Az útmutatók látszólag ellentmondanak egymásnak. Ha az Ön felőli vég süllyed, az egyik szerint a jobb botot kell előretolni, a másik szerint a balt hátrahúzni. Mindkettő ugyanolyan ferdén fekteti a zsinórt a tengelyre, és megemeli az Ön felőli véget. Ha a diabolo fordítva forog, minden megfordul: ezért érvényes a balkezesekre a tükrözött szabály.",
+        "faster": "A gyorsabb pörgés nyugodtabbá teszi a diabolót, de lomhábbá is: lassabban dől, és lassabban igazítható. Ha a botot 20 cm-rel hátrahúzzuk, az Ön felőli vég 400 ford./percnél másodpercenként 6,3°-ot süllyed, 2000 ford./percnél csak 1,3°-ot. Az MIT hallgatóinak egyik mérésében az egyszerű ütögetés fél másodperc alatt 300-ról nagyjából 380 ford./percre gyorsított egy diabolót; a leggyorsabb technika 5700 ford./percet ért el.",
+        "gyroscope": "Ugyanez a kitérés egy keréknél, amely fonálon lóg, és lassan körbevándorol:",
+        "frisbee": "Egy korong, amelyet a pörgése tart egyenesen a levegőben:"
+      },
+      "chart": {
+        "rate": "oldalra fordul (°/s)",
+        "spin": "fordulatszám (ford./perc)",
+        "caption": "Ilyen gyorsan fordul oldalra a diabolo, ha a zsinór 2 mm-rel a közép mellett van, három átmérőnél. A kis diabolóknak több pörgés kell ugyanahhoz a nyugalomhoz."
+      },
+      "symbols": {
+        "C": "tehetetlenségi nyomaték a tengely körül",
+        "A": "tehetetlenségi nyomaték a tengelyre keresztben",
+        "m": "a diabolo tömege",
+        "r": "sugár a peremnél",
+        "h": "a diabolo hosszának fele",
+        "g": "nehézségi gyorsulás",
+        "e": "a zsinór távolsága a középtől, Ön felé",
+        "a": "a tengely vastagságának fele",
+        "b": "ennyire van hátrahúzva a jobb bot",
+        "l": "a zsinór hossza a diabolótól az egyes botokig",
+        "omega": "a pörgés szögsebessége",
+        "omega0": "a legkisebb szögsebesség, amely megtartja a diabolót",
+        "Omega": "a tengely oldalra fordulásának szögsebessége",
+        "Lambda": "az Ön felőli vég süllyedésének szögsebessége",
+        "theta": "a tengely dőlése, pozitív, ha az Ön felőli vég áll magasabban",
+        "phi": "a szög, amennyivel a tengely oldalra fordult"
+      }
+    },
+    "checks": {
+      "cases": {
+        "diabolo": {
+          "turn": {
+            "title": "Zsinór 2 mm-rel arrébb: másodpercenként 2,66°",
+            "setting": "12,7 cm-es diabolo, 2000 ford./perc, a zsinór 2 mm-rel közelebb Önhöz, mint a közép.",
+            "reads": "Wikipedia: a precesszió szögsebessége a súly forgatónyomatéka osztva a tehetetlenségi nyomaték és a pörgés szögsebességének szorzatával. A diabolo mérete: von Drigalski és mások, I. táblázat.",
+            "why": "A kis lépésekben számolt, tíz másodpercre átlagolt mozgást veti össze az ismert képlettel. A képlet lassú elfordulásra érvényes; innen a kis eltérés."
+          },
+          "pull": {
+            "title": "Jobb bot hátra: az Ön felőli vég süllyed",
+            "setting": "400 ford./perc az óramutatóval ellentétesen, az Ön felőli vég 12°-kal túl magasan áll, a jobb bot 20 cm-rel hátra van húzva. A −1 jelentése: süllyed.",
+            "reads": "Crabtree, 1909: ha a jobb kézzel hajtott diabolo közeli vége emelkedik, a jobb kezet hátra kell húzni, hogy újra vízszintes legyen.",
+            "why": "Azt ellenőrzi, hogy a bot a modellben a helyes irányba hat."
+          },
+          "push": {
+            "title": "Jobb bot előre: az Ön felőli vég emelkedik",
+            "setting": "400 ford./perc az óramutatóval ellentétesen, az Ön felőli vég 12°-kal túl alacsonyan áll, a jobb bot 20 cm-rel előre van tolva. A +1 jelentése: emelkedik.",
+            "reads": "University of Oregon: ha a közeli kehely Ön felé lefelé dől, vigye előre a jobb botot.",
+            "why": "Az ellenkező irányt ellenőrzi egy iskolai testnevelési leckén."
+          },
+          "nearer": {
+            "title": "Zsinór közelebb Önhöz: fordulás balra",
+            "setting": "400 ford./perc az óramutatóval ellentétesen, a zsinór 2 mm-rel közelebb Önhöz, mint a közép. A +1 jelentése: az Ön felőli vég balra fordul, felülről nézve az óramutató járása szerint.",
+            "reads": "Crabtree, 1909: hogy a diabolo jobbra forduljon, az alátámasztási pontot kissé közelebb kell hozni magunkhoz.",
+            "why": "Az elfordulás irányát ellenőrzi. Ha az egész diabolo jobbra fordul, az Ön felőli vége balra megy."
+          },
+          "sphere": {
+            "title": "Alak saját tengely nélkül: C = A",
+            "setting": "Két vékony kúp 54,7°-os fél nyílásszöggel, szélesebb, mint az itteni diabolók.",
+            "reads": "Crabtree, 1909: két egyforma kúppalást, amelynek fél nyílásszögének tangense √2, forgás közben úgy viselkedik, mint egy gömb. Az ilyen diabolót szinte lehetetlen megpörgetni.",
+            "why": "A két tehetetlenségi nyomatékot azon az egy alakon ellenőrzi, amelynél egyenlőnek kell lenniük."
+          },
+          "least": {
+            "title": "Éppen elég pörgés: 61,0 ford./perc",
+            "setting": "12,7 cm-es diabolo, a zsinór pontosan középen. Kipróbáláshoz 70 ford./perc van beállítva.",
+            "reads": "Wikipedia: a forgatónyomaték a tehetetlenségi nyomaték, a szögsebesség és a precesszió szorzata. A méretek: von Drigalski és mások, a tengely vastagságához Jia.",
+            "why": "Azt a határt ellenőrzi, amely alatt a diabolo akkor is felbillen, ha senki sem zavarja.",
+            "step": "Ha a tengely a kis θ szöggel megdől, C·ω·θ/A szögsebességgel fordul oldalra. Ebből (C·ω)²·θ/A forgatónyomaték adódik, amely visszahozza. A súly m·g·a·θ nyomatékkal billenti. A kettő ω = √(A·m·g·a)/C esetén egyenlő; A/m = 0,003564 m², C/m = 0,002016 m² és a = 4,75 mm mellett ez 6,39 rad/s, azaz 61,0 ford./perc."
+          }
+        }
+      },
+      "symbols": {
+        "diabolo_Omega": "a tengely balra fordulásának szögsebessége",
+        "diabolo_K": "a súly forgatónyomatéka",
+        "diabolo_C": "tehetetlenségi nyomaték a tengely körül",
+        "diabolo_A": "tehetetlenségi nyomaték a tengelyre keresztben",
+        "diabolo_omega": "a pörgés szögsebessége, pozitív az óramutatóval ellentétesen",
+        "diabolo_theta": "ilyen gyorsan emelkedik az Ön felőli vég",
+        "diabolo_b": "ennyire van hátrahúzva a jobb bot",
+        "diabolo_m": "a diabolo tömege",
+        "diabolo_g": "nehézségi gyorsulás",
+        "diabolo_e": "a zsinór távolsága a középtől, Ön felé",
+        "diabolo_alpha": "a kúpok fél nyílásszöge",
+        "diabolo_omega0": "a legkisebb szögsebesség, amely megtartja a diabolót",
+        "diabolo_a": "a tengely vastagságának fele"
+      }
+    }
+  }
+}

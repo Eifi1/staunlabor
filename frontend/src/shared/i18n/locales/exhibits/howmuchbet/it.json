@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "howmuchbet": {
+      "at": {
+        "game": "Cento giocatori hanno 100 franchi ciascuno e una moneta che li aiuta: in media vincono 60 lanci su 100. Prima di ogni lancio ognuno punta la stessa parte di tutto ciò che ha in quel momento. Se vince, riprende la puntata e ne riceve altrettanto. Se perde, la puntata è persa.",
+        "question": "Quale parte puntereste? Qui è tutto calcolato, nessuno gioca per denaro. La pagina non dà consigli su gioco o investimenti, non salva nulla e non invia nulla."
+      },
+      "view": {
+        "players": "Il denaro di cento giocatori, lancio dopo lancio, con quello di mezzo in evidenza",
+        "francs": "Franchi a giocatore",
+        "tosses": "lanci",
+        "broke": "meno di 1 franco",
+        "growth": "Crescita a lancio secondo la parte puntata, per il giocatore di mezzo e per la media",
+        "per_toss": "Crescita a lancio, %",
+        "share": "parte puntata, %"
+      },
+      "legend": {
+        "players": "un giocatore",
+        "middle": "il giocatore di mezzo",
+        "average": "media di tutti i giocatori possibili"
+      },
+      "play": {
+        "title": "Puntare una parte e lanciare",
+        "hint": "Scegliete quale parte del suo denaro punta ognuno e fate lanciare. Poi spostate la parte: i lanci restano gli stessi, cambia solo la puntata.",
+        "other": "Altra fortuna",
+        "caption": "La scala conta in potenze di dieci: 10⁶ è un milione. La linea spessa è il mezzo: metà dei giocatori ha di più, metà di meno. Meno di un centesimo di franco è disegnato sul bordo inferiore; le somme molto grandi escono in alto.",
+        "share": "Parte puntata",
+        "chance": "Probabilità di vincere un lancio",
+        "tosses": "Lanci finora",
+        "status": {
+          "start": "Ancora nessun lancio: {{players}} giocatori con 100 franchi ciascuno.",
+          "running": "Le monete cadono.",
+          "after": "Dopo il lancio {{tosses}}: {{players}} giocatori, di cui {{ahead}} in guadagno e {{broke}} con meno di 1 franco."
+        },
+        "verdict": {
+          "nothing": "Chi non punta nulla non vince e non perde nulla.",
+          "less": "Puntando il {{share}} %, il denaro di mezzo cresce a lungo andare del {{growth}} % a lancio. Puntando un po’ di più andrebbe più in fretta.",
+          "best": "Puntando il {{share}} %, il denaro di mezzo cresce a lungo andare del {{growth}} % a lancio. Con questa moneta non si può andare più in fretta.",
+          "more": "Puntando il {{share}} %, il denaro di mezzo cresce a lungo andare del {{growth}} % a lancio. Puntando un po’ di meno andrebbe più in fretta.",
+          "still": "Puntando il {{share}} %, il denaro di mezzo a lungo andare resta quasi fermo, benché la moneta vinca {{chance}} lanci su 100.",
+          "shrinks": "Puntando il {{share}} %, il denaro di mezzo a lungo andare cala del {{growth}} % a lancio, benché la moneta vinca {{chance}} lanci su 100.",
+          "all": "Chi punta tutto resta senza nulla dopo il primo lancio perso."
+        }
+      },
+      "figures": {
+        "middle": "Giocatore di mezzo, franchi",
+        "ahead": "Giocatori in guadagno",
+        "broke": "Giocatori sotto 1 franco",
+        "richest": "Quota del più ricco sul denaro di tutti"
+      },
+      "sweet": {
+        "answer": "In questo gioco il denaro del giocatore di mezzo cresce più in fretta se punta tanti punti percentuali quante volte in più la moneta vince rispetto a quante perde. Con 60 lanci vinti e 40 persi su 100 è il 20 %. Da poco meno del doppio, il 38,9 %, la crescita diventa un calo.",
+        "why": "Il motivo: una vincita e una perdita non si annullano. Chi punta la metà e prima vince, poi perde, passa da 100 a 150 e poi a 75 franchi. Non bastano nemmeno tre vincite ogni due perdite, quante ne dà in media la moneta: restano 84 franchi. Chi punta solo il 20 % ne ha 111 dopo gli stessi cinque lanci.",
+        "middle": "giocatore di mezzo",
+        "average": "media",
+        "caption": "Con una probabilità di vincita del {{chance}} %: il punto pieno sta dove la crescita è più rapida, al {{best}} % di puntata. Dal {{even}} % in poi cala. L’anello è la vostra puntata; se cala di oltre il 4 % a lancio, sta sul bordo inferiore.",
+        "few": "La media racconta il contrario: più si punta, più cresce in fretta. Puntando la metà con il 60 % di probabilità di vincere, dopo 300 lanci arriva a circa 260 000 miliardi di franchi. La reggono pochi con una fortuna inaudita. Nello stesso tempo in media 74 giocatori su 100 hanno meno di 1 franco, e solo 13 sono in guadagno.",
+        "twice": "Con il 60 % di probabilità di vincere, metà di quella puntata, il 10 %, dà ancora tre quarti della crescita più rapida: 1,52 invece di 2,03 % a lancio. Con il doppio, il 40 %, il denaro di mezzo cala già dello 0,24 % a lancio. Puntare troppo poco costa velocità, puntare troppo costa il denaro."
+      },
+      "shares": {
+        "table": "Quattro puntate dopo 300 lanci",
+        "share": "Puntata",
+        "middle": "Mezzo, franchi",
+        "ahead": "in guadagno, %",
+        "broke": "sotto 1 fr., %",
+        "half": "{{share}} %, la metà",
+        "best": "{{share}} %, la più rapida",
+        "double": "{{share}} %, il doppio",
+        "all": "{{share}} %, tutto"
+      },
+      "model": {
+        "intro": "Nel modello la probabilità di vincere è nota con esattezza e resta sempre uguale, e nessun lancio sa nulla del precedente. Il denaro si può dividere finemente a piacere, e verso l’alto non c’è limite.",
+        "money": "Ogni vincita moltiplica il denaro per 1 + f, ogni perdita per 1 − f. Conta solo il numero di vincite e perdite, non il loro ordine.",
+        "average": "La media di tutti i giocatori possibili. Con una moneta favorevole sale con ogni punto percentuale puntato in più. Chi guardasse solo quella dovrebbe puntare tutto.",
+        "growth": "Così cresce a lungo andare il denaro di mezzo a ogni lancio: una parte p dei lanci vince, una parte q perde. Con il 60 % di probabilità di vincere e il 20 % puntato è il 2,03 % a lancio, mentre la media cresce del 4 %.",
+        "best": "La parte per cui questa crescita è massima. È di quanto la moneta vince più spesso di quanto perda.",
+        "bits": "Nel 1956 John L. Kelly vi ritrovò la teoria della comunicazione. Immaginate una linea disturbata che annuncia ogni esito in anticipo e ha ragione con la probabilità p. La crescita più rapida, contata in raddoppi a lancio, è esattamente l’informazione che trasmette. Al {{chance}} % sono {{bits}} bit a lancio. Un bit intero vorrebbe dire che il denaro raddoppia a ogni lancio.",
+        "ruin": "Chi punta tutto è finito dopo cinque lanci in 92 casi su 100, con il 60 % di probabilità di vincere. Chi punta meno nel modello non ha mai esattamente zero; «meno di 1 franco» è il limite scelto da questa pagina. Ma se la puntata supera il punto in cui comincia il calo, il denaro scende quasi sicuramente, prima o poi e per sempre, sotto qualsiasi somma, per quanto piccola.",
+        "people": "Le persone puntano diversamente. Victor Haghani e Richard Dewey diedero a {{subjects}} persone, soprattutto studenti e giovani professionisti della finanza, 25 dollari ciascuna e una moneta al computer che dà testa in 60 lanci su 100. Lo sapevano tutte. Potevano puntare ogni volta quanto volevano, per mezz’ora, e vincere al massimo 250 dollari; quanto fosse alto questo tetto lo seppero solo avvicinandovisi. Il {{bust}} % alla fine aveva meno di 2 dollari, il {{reached}} % raggiunse il tetto o ci andò vicino. {{all}} persone a un certo punto puntarono tutto su un lancio.",
+        "limits": "Il modello non è un consiglio. Nella vita di rado si conosce con esattezza la probabilità, e chi la sopravvaluta punta troppo con la stessa regola. La crescita più rapida è inoltre solo uno scopo fra tanti, e oscilla molto: con il 60 % di probabilità di vincere e il 20 % puntato, dopo 300 lanci 4 giocatori su 100 hanno ancora meno che all’inizio.",
+        "ruin_link": "Puntate fisse finché una borsa è vuota:",
+        "stpetersburg_link": "Un’altra media che quasi nessuno vede mai:",
+        "parrondo_link": "Quando le probabilità sono cattive e si vince lo stesso:"
+      },
+      "computed": {
+        "draw": "Qui non c’è alcuna equazione differenziale, solo caso. Un generatore casuale con valore iniziale fisso stabilisce 300 lanci per ognuno dei 100 giocatori. Con un’altra puntata escono gli stessi lanci. Anche un’altra moneta riceve gli stessi numeri; ne trasforma solo di più o di meno in vincite.",
+        "binomial": "La tabella del trucco fa a meno di lanci sorteggiati: ecco quanto sono probabili W lanci vinti su n. Sommando su tutti i W si ottengono il mezzo, i giocatori in guadagno e quelli sotto 1 franco.",
+        "even": "Per la puntata da cui comincia il calo non c’è una formula semplice. Si trova stringendo: l’intervallo in cui deve stare viene dimezzato sessanta volte.",
+        "left_out": "Sono stati tralasciati: una puntata minima, un tetto alla vincita, una probabilità solo stimata, puntate che cambiano durante il gioco, altre quote e che cosa significa il denaro per chi lo possiede."
+      },
+      "symbols": {
+        "f": "parte del denaro puntata, da 0 a 1",
+        "p": "probabilità di vincere un lancio, da 0 a 1",
+        "q": "probabilità di perderlo, 1 − p",
+        "M0": "denaro all’inizio, in franchi",
+        "M": "denaro dopo i lanci, in franchi",
+        "W": "numero di lanci vinti",
+        "L": "numero di lanci persi",
+        "E": "media di tutti i giocatori possibili, in franchi",
+        "n": "numero di lanci",
+        "w": "crescita del mezzo a lancio, 0,02 significa 2 %",
+        "best": "parte con la crescita più rapida, da 0 a 1",
+        "G": "crescita più rapida, in bit a lancio",
+        "PW": "probabilità che vincano esattamente W lanci"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "howmuchbet_f": "parte del denaro puntata, da 0 a 1",
+        "howmuchbet_p": "probabilità di vincere un lancio, da 0 a 1",
+        "howmuchbet_q": "probabilità di perderlo, 1 − p",
+        "howmuchbet_M0": "denaro all’inizio, in franchi",
+        "howmuchbet_M": "denaro dopo i lanci, in franchi",
+        "howmuchbet_E": "media di tutti i giocatori possibili, in franchi",
+        "howmuchbet_n": "numero di lanci",
+        "howmuchbet_w": "crescita del mezzo a lancio, 0,02 significa 2 %",
+        "howmuchbet_best": "parte con la crescita più rapida, da 0 a 1",
+        "howmuchbet_even": "parte da cui comincia il calo, da 0 a 1",
+        "howmuchbet_P": "probabilità di aver perso tutto"
+      },
+      "cases": {
+        "howmuchbet": {
+          "best": {
+            "title": "Con il 53 % di probabilità, il 6 % è il più rapido",
+            "setting": "Probabilità di vincere 53 %, puntata 6 %.",
+            "reads": "Probabilità di vincere meno probabilità di perdere.",
+            "why": "Verifica la parte con la crescita più rapida sull’esempio di Thorp. A mano: 0,53 − 0,47 = 0,06."
+          },
+          "rate": {
+            "title": "Con il 6 % cresce dello 0,18 % a lancio",
+            "setting": "Probabilità di vincere 53 %, puntata 6 %.",
+            "reads": "La crescita del denaro di mezzo, a lancio.",
+            "why": "Verifica la curva della crescita nel suo punto più alto. È ammesso lo 0,03 %, perché la fonte dà quattro cifre.",
+            "step": "Thorp dà il logaritmo naturale del fattore a lancio: 0,001801. Il fattore stesso è e elevato a 0,001801, cioè 1,0018026. È una crescita dello 0,18026 %."
+          },
+          "even": {
+            "title": "Da poco meno del 12 % cala",
+            "setting": "Probabilità di vincere 53 %, puntata 12 %.",
+            "reads": "La puntata con cui il denaro di mezzo non cresce né cala.",
+            "why": "Verifica la ricerca per dimezzamento. Thorp stampa 0,11973 seguito da un meno, cioè poco al di sotto. La pagina arriva a 0,11971. È ammesso lo 0,03 %."
+          },
+          "allin": {
+            "title": "Chi punta tutto è di solito finito dopo cinque lanci",
+            "setting": "Probabilità di vincere 60 %, puntata 100 %, 5 lanci.",
+            "reads": "Tutti i casi tranne cinque vincite di fila.",
+            "why": "Verifica la somma su tutti gli esiti in un caso che si segue a mente. A mano: 0,6 alla quinta è 0,07776, resta il 92,224 %. I cento giocatori sorteggiati sono lì vicino."
+          },
+          "middle": {
+            "title": "Nel mezzo 100 franchi diventano 42 000",
+            "setting": "Probabilità di vincere 60 %, puntata 20 %, 300 lanci.",
+            "reads": "180 lanci vinti e 120 persi.",
+            "why": "Verifica il mezzo come Haghani e Dewey lo indicano per il loro esperimento. È ammesso un centesimo di punto percentuale, perché arrotondano al dollaro.",
+            "step": "Lì si comincia con 25 dollari e si finisce con 10 504. Qui sono 100 franchi, quattro volte tanto: 42 016."
+          },
+          "average": {
+            "title": "La media degli stessi lanci: 12,9 milioni",
+            "setting": "Probabilità di vincere 60 %, puntata 20 %, 300 lanci.",
+            "reads": "Il denaro in media su tutti i giocatori possibili.",
+            "why": "Verifica la linea tratteggiata. La media cresce del 4 % a lancio e dopo 300 lanci è circa trecento volte il mezzo.",
+            "step": "Lì sono 3 220 637 dollari da 25. Da 100 franchi si arriva a quattro volte tanto: 12 882 548."
+          }
+        }
+      }
+    }
+  }
+}

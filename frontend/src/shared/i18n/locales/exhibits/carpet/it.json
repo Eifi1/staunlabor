@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "carpet": {
+      "at": {
+        "nudge": "Sul pavimento c’è un tappeto arrotolato, lungo 5 m e spesso 1 cm. Lei dà una leggera spinta al rotolo. Il rotolo parte, e dietro di lui il tappeto resta disteso.",
+        "look": "Osservi la velocità: il rotolo diventa sempre più piccolo, e più è piccolo, più corre veloce. È un calcolo, senza perdite; può aggiungere una resistenza."
+      },
+      "view_scene": "Il rotolo di tappeto da vicino, accanto la sua velocità e quanto è ancora arrotolato, sotto tutto il pavimento e una barra: dove si trova l’energia",
+      "view_speed": "La velocità del rotolo secondo la lunghezza già distesa",
+      "view_shares": "La parte del tappeto ancora arrotolata e la parte dell’energia che è movimento, secondo la lunghezza già distesa",
+      "scene": {
+        "speed": "Velocità",
+        "rolled": "Ancora arrotolato:",
+        "height": "Altezza",
+        "motion": "Movimento",
+        "lost": "Perdita"
+      },
+      "chart": {
+        "speed": "velocità del rotolo (m/s)",
+        "laid": "lunghezza già distesa (m)",
+        "rolled": "ancora arrotolato",
+        "motion": "energia in movimento",
+        "caption": "La velocità del rotolo mentre corre sul pavimento. Il punto è l’istante dell’immagine."
+      },
+      "play": {
+        "title": "Srotolare",
+        "hint": "«Spingi» fa partire il rotolo. Imposti la forza della spinta, quanto frena il pavimento e la lunghezza e lo spessore del tappeto; dopo, il tappeto è di nuovo arrotolato.",
+        "nudge": "Spingi",
+        "caption": "In alto a sinistra il rotolo da vicino: l’immagine si muove con lui, e le strisce chiare e scure lo mostrano girare. A destra la sua velocità, come freccia confrontata con la massima di questa corsa, e quanto tappeto gli resta. Sotto, tutto il pavimento; lì il tappeto disteso è disegnato più spesso di quanto sia. La barra mostra dove si trova l’energia iniziale: nell’altezza del rotolo, nel suo movimento o persa nella resistenza.",
+        "tries": {
+          "free": "Senza resistenza",
+          "braked": "Con resistenza",
+          "harder": "Più forte"
+        },
+        "nudge_m_s": "Velocità dopo la spinta",
+        "nudge_m_s_hint": "a questa velocità parte il rotolo intero",
+        "resist": "Resistenza al rotolamento",
+        "resist_hint": "forza contro il movimento, come parte del peso del rotolo; 0 significa che niente frena",
+        "length_m": "Lunghezza del tappeto",
+        "length_m_hint": "del tutto srotolato",
+        "thick_mm": "Spessore del tappeto",
+        "thick_mm_hint": "un tappeto più spesso dà un rotolo più grande",
+        "radius": "Raggio del rotolo all’inizio",
+        "layers": "Strati dal centro all’esterno",
+        "half": "Velocità a metà raggio",
+        "end": "Velocità dove finisce il modello",
+        "time": "Il rotolo corre per",
+        "least": "Spinta minima necessaria",
+        "status": {
+          "ready": "Il tappeto è arrotolato: {{length}} m, e il rotolo ha un raggio di {{r}} cm. Aspetta la spinta.",
+          "stays": "Il rotolo resta fermo: la resistenza è più forte di ciò che lo spinge. Con una spinta di {{least}} m/s arriva in fondo.",
+          "running": "{{laid}} m sono già distesi. Il rotolo ha ancora un raggio di {{r}} cm e corre a {{v}} m/s.",
+          "stopped": "Dopo {{time}} s il rotolo si ferma, con {{laid}} m distesi. Con una spinta di {{least}} m/s arriverebbe in fondo.",
+          "done": "Dopo {{time}} s quasi tutto è disteso. Il raggio del rotolo è ormai solo lo spessore del tappeto; a {{v}} m/s il modello finisce qui."
+        }
+      },
+      "model": {
+        "intro": "Nel modello il rotolo è un cilindro pieno che rotola sul pavimento senza strisciare. Ciò che è disteso sta fermo. La larghezza e il peso del tappeto si semplificano.",
+        "radius": "Il raggio del rotolo: visto di lato, ha la stessa area del tappeto srotolato.",
+        "rolling": "L’energia di movimento del rotolo: due terzi stanno nell’avanzare, un terzo nel girare.",
+        "balance": "L’energia senza resistenza, per ogni chilogrammo del tappeto intero. A sinistra il movimento di adesso, a destra il movimento dopo la spinta e ciò che ha dato l’altezza. s è il raggio rispetto all’inizio; s² è la parte che rotola ancora.",
+        "speed": "Risolta per la velocità: la radice cresce solo fino a un valore fisso, ma si divide per s, e s diventa sempre più piccolo.",
+        "numbers": "Il tappeto della pagina dà un rotolo di 12,6 cm di raggio. Spinto a 0,3 m/s, a metà raggio corre a 2,48 m/s. Ci mette 3,8 s; l’ultimo quarto del tappeto richiede solo altri 0,3 s.",
+        "end": "Se s arrivasse a zero, la velocità in questa formula diventerebbe infinita. Non può essere: alla fine il rotolo non è più un cilindro. Perciò la pagina si ferma quando il raggio è piccolo quanto lo spessore del tappeto, qui a 16,6 m/s. Anche questa cifra è del modello, non di un tappeto vero.",
+        "resistance": "Un tappeto vero perde energia per strada, per esempio perché si deforma. La pagina riassume tutto in una resistenza al rotolamento, come quella usata per le ruote.",
+        "force": "La resistenza: una parte fissa del peso del rotolo.",
+        "gains": "Sotto questo raggio l’altezza dà più di quanto la resistenza toglie. Un rotolo grande può quindi rallentare, uno piccolo va sempre più veloce.",
+        "braked": "Con una resistenza di 0,05 questo vale qui sotto i 9,5 cm di raggio. La spinta di 0,3 m/s non basta per arrivarci: dopo 4,7 s il rotolo si ferma, con 0,7 m distesi. Da 0,41 m/s arriva in fondo. Con 0,5 m/s ci arriva dopo 9,3 s, ancora a 6,5 m/s.",
+        "momentum": "La quantità di moto qui non si conserva. Il pavimento trattiene il tappeto disteso e, attraverso di esso, spinge o frena il rotolo."
+      },
+      "computed": {
+        "closed": "La velocità ha una formula chiusa per ogni raggio. Il tempo è una somma lungo il percorso, calcolata in 240 pezzi.",
+        "way": "Il tappeto disteso si allunga tanto in fretta quanto corre il rotolo.",
+        "time": "Senza resistenza anche il tempo ha una formula chiusa: s per v cresce in modo uniforme. Con essa si controlla la somma.",
+        "left_out": "Tralasciati: la rigidità del tappeto e il fatto che tenda ad arrotolarsi di nuovo; lo strisciamento; l’aria; un nucleo cavo; il fatto che il tappeto disteso sollevi il rotolo di mezzo spessore e che il centro di una spirale non sia proprio nel mezzo.",
+        "unmeasured": "Non abbiamo trovato misure su un tappeto vero. La resistenza di 0,05 è quindi supposta, e resta aperto se una parte fissa del peso vada bene per i tappeti."
+      },
+      "sweet": {
+        "answer": "Perché sempre meno tappeto porta tutto il movimento. All’inizio il centro del rotolo è in alto. Srotolandosi scende, e l’altezza diventa movimento. Ciò che si è disteso sta fermo e non ne trattiene nulla. Senza perdite tutta l’energia resta nel rotolo, che diventa sempre più leggero. Con una resistenza una parte va persa per strada.",
+        "caption": "Il tappeto della pagina, senza resistenza: la parte che rotola ancora cala in modo uniforme. La parte dell’energia che è movimento cresce.",
+        "half": "A metà raggio rotola ancora solo un quarto del tappeto, e l’88 % dell’energia è già movimento. Il resto lo fa la divisione: la stessa energia in una massa quattro volte più piccola significa velocità doppia.",
+        "whip": "Anche in una frusta il movimento passa in sempre meno massa:",
+        "chain": "E un’altra cosa che dopo un piccolo avvio continua da sola:"
+      },
+      "symbols": {
+        "L": "lunghezza del tappeto",
+        "R": "raggio del rotolo all’inizio",
+        "s": "raggio di adesso, diviso per il raggio iniziale",
+        "v": "velocità del rotolo",
+        "v0": "velocità subito dopo la spinta",
+        "g": "accelerazione di gravità",
+        "m": "massa ancora arrotolata",
+        "C": "resistenza al rotolamento, come parte del peso",
+        "d": "spessore del tappeto",
+        "E": "energia di movimento del rotolo",
+        "F": "forza contro il movimento",
+        "x": "lunghezza già distesa",
+        "t": "tempo dalla spinta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "carpet": {
+          "half": {
+            "title": "A metà raggio: 2,40 m/s",
+            "setting": "5 m di tappeto spesso 1 cm, appena spinto, senza resistenza, fino a metà raggio.",
+            "reads": "Un noto esercizio d’esame: dopo una spinta minima un tappeto si srotola senza strisciare. A metà raggio il suo asse va a √(14gR/3).",
+            "why": "Controlla la velocità con la soluzione dell’esercizio."
+          },
+          "quarter": {
+            "title": "Metà raggio: un quarto del tappeto",
+            "setting": "Lo stesso tappeto a metà raggio.",
+            "reads": "Nella stessa discussione: se il raggio si dimezza, la massa non scende alla metà, ma a un quarto.",
+            "why": "Controlla quanto rotola ancora."
+          },
+          "radius": {
+            "title": "Raggio del rotolo: 12,6 cm",
+            "setting": "5 m di tappeto spesso 1 cm, del tutto arrotolato.",
+            "reads": "The Math Doctors: srotolato, il tappeto visto di lato è un rettangolo di lunghezza per spessore; arrotolato, ha la stessa area.",
+            "why": "Controlla la grandezza del rotolo."
+          },
+          "time": {
+            "title": "Tempo fino a metà raggio: 4,86 s",
+            "setting": "5 m di tappeto spesso 1 cm, appena spinto, senza resistenza.",
+            "reads": "Lo stesso esercizio dà la velocità; Wikipedia: l’energia di un corpo che rotola è quella dell’avanzare più quella del girare.",
+            "why": "Controlla il tempo, che la pagina somma in 240 pezzi.",
+            "step": "Dall’energia segue (s·v)² = 4/3·g·R·(1 − s³). Così s·v cresce in modo uniforme, di g·R/L al secondo. A metà raggio s·v vale √(7/6·g·R), e il tempo è L/(g·R) per questa radice."
+          },
+          "nudge": {
+            "title": "Spinta necessaria con resistenza 0,05: 0,405 m/s",
+            "setting": "5 m di tappeto spesso 1 cm, resistenza al rotolamento 0,05.",
+            "reads": "Wikipedia: la resistenza al rotolamento è il suo coefficiente per la forza normale.",
+            "why": "Controlla la spinta più piccola con cui il rotolo arriva in fondo.",
+            "step": "Sul percorso x la resistenza costa C·g·(x − x²/2L) per chilogrammo di tappeto, e l’altezza dà g·R·(1 − (1 − x/L)^(3/2)). La resistenza è più in vantaggio dove √(1 − x/L) = 3R/(2CL). Tanto deve portare la spinta, come ¾·v₀²."
+          }
+        }
+      },
+      "symbols": {
+        "carpet_v": "velocità del rotolo",
+        "carpet_g": "accelerazione di gravità",
+        "carpet_R": "raggio del rotolo all’inizio",
+        "carpet_L": "lunghezza del tappeto",
+        "carpet_m": "massa ancora arrotolata",
+        "carpet_d": "spessore del tappeto",
+        "carpet_t": "tempo dalla spinta",
+        "carpet_v0": "velocità subito dopo la spinta",
+        "carpet_C": "resistenza al rotolamento, come parte del peso",
+        "carpet_x": "lunghezza già distesa",
+        "carpet_M": "massa del tappeto intero"
+      }
+    }
+  }
+}

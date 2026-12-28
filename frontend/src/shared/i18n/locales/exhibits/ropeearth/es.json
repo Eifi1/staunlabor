@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "ropeearth": {
+      "at": {
+        "rope": "Imagine una cuerda tensa alrededor del ecuador, de unos 40 000 km. Ahora se alarga un solo metro y se sostiene a la misma altura en toda la vuelta. ¿Cuánto espacio queda debajo? ¿El grosor de un pelo?",
+        "page": "Ponga la cuerda alrededor de la Tierra, del Sol o de un balón de fútbol, y alárguela. Después deje de sostenerla en toda la vuelta y tire de ella hacia arriba en un solo punto."
+      },
+      "view_rope": "A la izquierda, una bola entera con la cuerda alrededor; a la derecha, el lugar donde la cuerda está más alta, con algo al lado para comparar",
+      "view_chart": "Gráfico: altura de la cuerda según el radio de la bola; sostenida en toda la vuelta no cambia, levantada en un punto crece con el tamaño de la bola",
+      "view_corner": "Un cuadrado con una cuerda a distancia fija; los cuatro cuartos de círculo de las esquinas forman juntos un círculo entero",
+      "chart": {
+        "axis_height": "Altura de la cuerda",
+        "axis_radius": "Radio de la bola",
+        "even": "igual en toda la vuelta",
+        "point": "levantada en un punto"
+      },
+      "rope": {
+        "whole": "El conjunto",
+        "scale": "En el punto más alto, a escala",
+        "beside": {
+          "die": "Dado",
+          "cat": "Gato",
+          "person": "Persona",
+          "house": "Casa",
+          "minster": "Catedral de Berna",
+          "eiffel": "Torre Eiffel"
+        }
+      },
+      "play": {
+        "title": "Alargue la cuerda",
+        "hint": "Elija una bola y alargue la cuerda. Cambie luego entre las dos maneras de levantarla.",
+        "caption": "A la izquierda, la bola entera. Si a escala la distancia de la cuerda es pequeña, ahí se dibuja ampliada, y muchísimo en las bolas grandes. A la derecha la escala es exacta: la línea vertical fina es la altura de la cuerda y la discontinua la lleva al lado para comparar.",
+        "chart_caption": "Cada marca vale mil veces la anterior. Los puntos son, de izquierda a derecha, el balón, la esfera del Atomium, la Luna, la Tierra y el Sol; el grande es su elección.",
+        "ball": "La cuerda rodea",
+        "lift": "Cómo se levanta",
+        "extra": "Cuerda añadida",
+        "extra_hint": "La marca está en 1 m. El control va de 1 mm a 10 m.",
+        "balls": {
+          "football": "Balón de fútbol",
+          "atomium": "Esfera del Atomium",
+          "moon": "Luna",
+          "earth": "Tierra",
+          "sun": "Sol"
+        },
+        "lifts": {
+          "even": "Igual en toda la vuelta",
+          "point": "Levantada en un punto"
+        },
+        "tiles": {
+          "girth": "Perímetro de la bola",
+          "even": "Altura, en toda la vuelta",
+          "point": "Altura, en un solo punto",
+          "touch": "Desde allí hasta apoyarse"
+        },
+        "status": {
+          "even": "{{ball}}: con {{extra}} más de cuerda, esta flota a {{height}} de la bola en toda la vuelta. Con cualquier otra bola sería lo mismo.",
+          "point": "{{ball}}: con {{extra}} más de cuerda, el punto más alto está a {{height}} de la bola. A cada lado la cuerda vuelve a apoyarse a {{touch}}."
+        }
+      },
+      "corner": {
+        "slider": "Tamaño del cuadrado",
+        "caption": "Los tramos rectos miden lo mismo que los lados. Los cuartos de círculo de color son la cuerda añadida. A la derecha están juntos."
+      },
+      "model": {
+        "intro": "Un círculo de radio R tiene el perímetro 2πR. Si se levanta la cuerda una altura h en toda la vuelta, queda sobre un círculo de radio R + h. Para eso hace falta el trozo añadido d:",
+        "girth": "A la izquierda está la cuerda ya levantada; a la derecha, el perímetro de la bola y el trozo añadido.",
+        "drops": "En ambos lados aparece 2πR. Al restarlo, la bola desaparece de la cuenta:",
+        "gap": "Un metro más da 15,9 cm, con un balón igual que con el Sol. Al revés, para un metro de altura bastan 6,28 m más de cuerda. Un gato de pie mide unos 25 cm. Bajo 15,9 cm tiene, pues, que agacharse.",
+        "flight": "La misma cuenta vale para los aviones. Quien da una vuelta a la Tierra a 10 km de altura recorre solo 63 km más que por el suelo.",
+        "point": "Muy distinto es levantar la cuerda en un punto hasta que quede tensa. Desde ese punto baja recta por ambos lados hasta tocar la bola, y a partir de allí se apoya en ella. Cada tramo recto es algo más largo que el arco que tiene debajo. Entre los dos suman el metro añadido:",
+        "tangent": "El ángulo dice a qué distancia del punto más alto se apoya la cuerda. R por la tangente es el tramo recto; R por el ángulo, el arco de debajo.",
+        "height": "Del ángulo sale la altura. Con la Tierra y un metro más son 121,5 m, más que la catedral de Berna. La cuerda no vuelve a apoyarse hasta los 39,4 km.",
+        "rough_intro": "Si el ángulo es pequeño, hay un camino directo:",
+        "rough": "Ocho veces más cuerda añadida sube el punto cuatro veces más. Una bola ocho veces mayor duplica la altura. Para bolas pequeñas como el balón, esta aproximación no vale.",
+        "sun": "El Sol tiene 109 veces el radio de la Tierra. Aun así, con un metro más la cuerda solo llega allí a 580,5 m, 4,8 veces más. Y en la Tierra basta un milímetro para levantarla 1,2 m en un punto.",
+        "link_eratosthenes": "Cómo se averiguó el tamaño de la Tierra lo muestra"
+      },
+      "computed": {
+        "solve": "Para toda la vuelta basta una división. Para un solo punto, la ecuación no se puede despejar para el ángulo. La página trabaja con su tangente t y la mejora paso a paso con el método de Newton:",
+        "newton": "f es el error: cuánta cuerda más haría falta con ese t de la que hay, dividido por 2R. La página empieza con un t demasiado grande y sigue hasta que ya no disminuye.",
+        "digits": "En la Tierra, la tangente y el ángulo son casi iguales. Si el ordenador los restara, se perderían casi todas las cifras. Por eso, por debajo de t = 0,1 la página usa una serie en la que las partes iguales ya se han quitado.",
+        "left_out": "Aquí las bolas son lisas y redondas. Faltan las montañas, los mares y el achatamiento de la Tierra, y también el grosor y el peso de la cuerda. Sobre todo, esta cuerda no se estira. Un metro es solo una cuarentamillonésima parte de su longitud; una cuerda real cedería eso con un leve tirón."
+      },
+      "sweet": {
+        "turn": "Un cuadrado muestra adónde va el metro añadido. A lo largo de los lados, la cuerda mide exactamente lo mismo que el cuadrado. Solo hace falta más cuerda en las esquinas:",
+        "same": "Dar una vuelta significa girar una vez por completo, y eso cuesta siempre un círculo entero con la distancia como radio. Da igual que el giro se haga en cuatro esquinas o muy poco a poco alrededor de la Tierra. El perímetro no importa.",
+        "point": "Si se levanta la cuerda en un punto, el tamaño sí cuenta. Cuanto mayor es la bola, más suavemente sube la cuerda: en la Tierra, con solo 0,35°. En un camino tan llano, el tramo recto apenas es más largo que el arco. Por eso un metro alcanza allí para casi 79 km."
+      },
+      "symbols": {
+        "R": "radio de la bola",
+        "h": "altura de la cuerda sobre la bola",
+        "d": "cuerda añadida",
+        "theta": "ángulo en el centro de la bola entre el punto más alto y el punto donde la cuerda se apoya",
+        "t": "tangente del ángulo buscado",
+        "f": "error de t",
+        "next": "el siguiente valor de t, mejor"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ropeearth": {
+          "cat": {
+            "title": "Un metro más: 15,9 cm",
+            "setting": "Tierra, 1 m más de cuerda, igual en toda la vuelta.",
+            "reads": "La altura de la cuerda.",
+            "why": "Comprueba la respuesta conocida del acertijo: un metro dividido por 2π."
+          },
+          "metre": {
+            "title": "Un metro de altura: 6,28 m más",
+            "setting": "Tierra, 6,283 m más de cuerda, igual en toda la vuelta.",
+            "reads": "La altura de la cuerda.",
+            "why": "Comprueba la pregunta inversa: con 2π metros más, la cuerda debe quedar a un metro de altura."
+          },
+          "belt": {
+            "title": "Seis metros más, en un punto: 402 m",
+            "setting": "Tierra, 6 m más de cuerda, levantada en un punto.",
+            "reads": "La altura del punto más alto.",
+            "why": "Compara con la solución de un acertijo de IBM Research. Allí la Tierra tiene 6400 km de radio y aquí 6378 km, y el resultado de allí está redondeado a metros enteros; por eso la página se aparta algo menos de un metro."
+          },
+          "football": {
+            "title": "El balón: también 15,9 cm",
+            "setting": "Balón de fútbol, 1 m más de cuerda, igual en toda la vuelta.",
+            "reads": "La altura de la cuerda.",
+            "why": "Comprueba si la bola más pequeña da lo mismo que la Tierra.",
+            "step": "Según las reglas, un balón de fútbol tiene de 68 a 70 cm de perímetro; el valor medio es 69 cm. Con un metro más son 169 cm. Ambos perímetros divididos por 2π son 26,9 y 11,0 cm, y la diferencia es 15,9 cm."
+          },
+          "millimetre": {
+            "title": "Un milímetro más: 1,2 m",
+            "setting": "Tierra, 1 mm más de cuerda, levantada en un punto.",
+            "reads": "La altura del punto más alto.",
+            "why": "Compara el trozo añadido más pequeño con la afirmación de que 0,75 mm bastan para un metro de altura.",
+            "step": "La altura crece con la cuerda añadida elevada a 2/3. De 0,75 mm a 1 mm hay 4/3 veces más cuerda, así que (4/3) elevado a 2/3 = 1,21 veces más altura."
+          },
+          "tent": {
+            "title": "Un metro más, en un punto: 121,5 m",
+            "setting": "Tierra, 1 m más de cuerda, levantada en un punto.",
+            "reads": "La altura del punto más alto.",
+            "why": "Comprueba el método de Newton con otro: el ángulo se busca dividiendo cien veces por la mitad.",
+            "step": "La fuente plantea la ecuación para 6 m más: cada tramo recto es 3 m más largo que su arco. Con 1 m son 0,5 m. Dividiendo por la mitad sale el ángulo 0,00617, y de él la altura R(1/cos θ − 1) = 121,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "ropeearth_h": "altura de la cuerda sobre la bola",
+        "ropeearth_d": "cuerda añadida",
+        "ropeearth_R": "radio de la bola",
+        "ropeearth_theta": "ángulo entre el punto más alto y el de apoyo",
+        "ropeearth_U": "perímetro del balón, 0,69",
+        "ropeearth_h1": "altura en la fuente, 1",
+        "ropeearth_d1": "cuerda añadida en la fuente, 0,00075"
+      }
+    }
+  }
+}

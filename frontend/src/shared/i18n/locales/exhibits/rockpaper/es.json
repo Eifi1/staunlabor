@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "rockpaper": {
+      "view_game": "La última jugada de ambos y, debajo, el cuaderno del ordenador",
+      "view_lead": "La ventaja del ordenador ronda a ronda, con la zona del azar",
+      "view_habit": "Ventaja media tras 30 rondas, según la fuerza de la costumbre",
+      "at": {
+        "game": "La piedra gana a la tijera, la tijera al papel y el papel a la piedra. Aquí juega contra un ordenador. Siempre elige antes que usted y solo después ve su jugada.",
+        "try": "Juegue treinta rondas, tan rápido como quiera. El ordenador lleva un cuaderno: ¿qué saca usted tras ganar, tras empatar, tras perder? Sus jugadas se quedan en esta página. No se guarda ni se envía nada."
+      },
+      "items": {
+        "rock": "Piedra",
+        "paper": "Papel",
+        "scissors": "Tijera"
+      },
+      "view": {
+        "you": "Usted",
+        "computer": "Ordenador",
+        "next": "próxima",
+        "round": "Ronda {{round}}",
+        "draw": "empate",
+        "win": "gana usted",
+        "loss": "pierde usted",
+        "notebook": "Cuaderno: su jugada tras la anterior",
+        "steps": {
+          "same": "igual",
+          "up": "más fuerte",
+          "down": "más débil"
+        },
+        "after": {
+          "draw": "tras empatar",
+          "win": "tras ganar usted",
+          "loss": "tras perder usted"
+        },
+        "caption": "«Más fuerte» es la jugada que habría ganado a su anterior, «más débil» la que esta habría ganado. Los números cuentan cuántas veces lo hizo; cuanto mayor el círculo, mayor su parte en la fila. La fila enmarcada vale para su próxima jugada."
+      },
+      "lead": {
+        "computer": "gana el ordenador",
+        "you": "gana usted",
+        "axis": "rondas",
+        "caption": "La ventaja tras cada ronda. También el puro azar suele quedarse en la banda gris: tras 30 rondas acaba fuera en unas 6 de cada 100 partidas. Quien mira tras cada ronda lo ve fuera más a menudo, al menos una vez en unas 24 de cada 100."
+      },
+      "habit": {
+        "known": "costumbre conocida",
+        "learnt": "aprendida jugando",
+        "luck": "en la zona del azar",
+        "axis": "rondas por costumbre, %",
+        "caption": "Ventaja media del ordenador tras 30 rondas. Puntos: aprende la costumbre solo jugando, 2000 partidas sorteadas cada uno. Línea discontinua: la conoce desde el principio. En la zona gris acaba casi siempre también una partida suelta sin costumbre alguna."
+      },
+      "play": {
+        "title": "Treinta rondas",
+        "hint": "¿Quién gana tras treinta rondas? ¿Y hasta dónde llega el ordenador si usted sortea sus jugadas?",
+        "open": "Ver sus cartas",
+        "open_hint": "Muestra la próxima jugada del ordenador. Ya está decidida.",
+        "habit": "Costumbre del suplente",
+        "habit_hint": "Con esa frecuencia repite tras ganar, sube tras empatar y baja tras perder. Si no, sortea. Con 0 % sortea siempre.",
+        "ten": "Suplente: 10 rondas",
+        "often": "El suplente en 2000 partidas de 30 rondas",
+        "lead_tile": "ventaja media del ordenador",
+        "computer_tile": "acaba ganando el ordenador",
+        "you_tile": "acaba ganando el suplente",
+        "status": {
+          "start": "El ordenador ya ha elegido su primera jugada, por sorteo. Le toca a usted.",
+          "round": "Ronda {{round}}: usted {{you}}, ordenador {{computer}}, {{result}}.",
+          "draw": "empate",
+          "win": "gana usted",
+          "loss": "pierde usted",
+          "level": "Van empatados.",
+          "computer_within": "Ventaja del ordenador: {{lead}}. Aún está en la zona del azar.",
+          "computer_beyond": "Ventaja del ordenador: {{lead}}. Es más de lo que suele lograr el puro azar.",
+          "you_within": "Su ventaja: {{lead}}. Aún está en la zona del azar.",
+          "you_beyond": "Su ventaja: {{lead}}. Es más de lo que suele lograr el puro azar.",
+          "full": "Aquí una partida no pasa de 300 rondas."
+        }
+      },
+      "sweet": {
+        "answer": "Sí, en cuanto tenga costumbres. El ordenador solo sabe de usted qué sacó tras ganar, empatar y perder. Si algo se repite ahí, saca lo que más gana contra ello.",
+        "people": "Esas tendencias existen. En un experimento de 2016, 31 estudiantes jugaron 225 rondas cada uno contra un ordenador que sacaba en orden aleatorio. Quien echa a suertes repite jugada en un tercio de las rondas. Tras derrotas y empates ellos repetían menos, y tras los empates elegían sobre todo la más fuerte. Que repitieran más tras ganar no quedó asegurado, y algunas de las tendencias eran pequeñas. Aun así, en 2020 un programa que recordaba varias jugadas atrás ganó a más del 95 % de 52 personas, en 300 rondas cada una.",
+        "known": "Quien sigue su costumbre en una parte h de las rondas y sortea en las demás pierde de media h puntos por ronda contra quien la conoce. Con 50 % son 15 puntos en 30 rondas.",
+        "learnt": "El ordenador de esta página primero tiene que aprender la costumbre. Por eso, contra el suplente con 50 % solo llega de media a 9,6 puntos, aunque acaba ganando en el 95 % de las partidas. Con 20 % son 1,8 puntos, y gana en el 60 %. Treinta rondas delatan, pues, una costumbre fuerte; una débil, rara vez.",
+        "safe": "Solo es ilegible quien sortea, por ejemplo con un dado. Pero entonces, de media, no gana nadie. Y quien lee también puede ser leído: mire las cartas del ordenador y podrá ganar todas las rondas."
+      },
+      "model": {
+        "intro": "Las tres jugadas forman un círculo: el papel gana a la piedra, la tijera al papel, la piedra a la tijera. Por eso basta anotar el paso de una jugada a la siguiente.",
+        "step": "La piedra vale 0, el papel 1, la tijera 2, y tras la tijera vuelve la piedra. El paso 0 significa igual, 1 más fuerte, 2 más débil.",
+        "chain": "El cuaderno es una cadena de Márkov: en ella, lo que viene depende solo del estado actual. Aquí el estado es cómo acabó la última ronda. Este ordenador no mira más atrás.",
+        "reply": "El ordenador prueba cada una de sus tres jugadas en la fila que vale: ¿cuántas veces habría ganado, cuántas perdido? Toma la de mayor diferencia; si hay empate, sortea. No siempre es la jugada contra su paso más frecuente.",
+        "luck": "Sin costumbre, cada ronda da +1, 0 o −1 con un tercio cada uno. La varianza es 2/3 por ronda, y las varianzas se suman. Tras 30 rondas, dos desviaciones típicas son 8,9 puntos: el borde de la banda gris.",
+        "nature": "El mismo círculo existe en la naturaleza. Los machos del lagarto de manchas laterales tienen tres colores de garganta, y en la competencia por las hembras el naranja gana al azul, el azul al amarillo y el amarillo al naranja. También cepas de bacterias intestinales se desplazan así en círculo: las que producen veneno a las sensibles, las resistentes a las productoras, las sensibles a las resistentes.",
+        "dice_link": "Cuatro dados, cada uno vencido por otro, muestra:",
+        "dilemma_link": "Un juego en el que ambos pueden ganar o perder:",
+        "pagerank_link": "Una cadena de Márkov también ordena páginas web:"
+      },
+      "computed": {
+        "lots": "Se cuenta, no se estima: nueve números, tres filas de tres pasos. Su navegador calcula la jugada del ordenador a partir de las rondas anteriores, antes de que usted juegue. Donde decide el sorteo, viene de un generador aleatorio que empieza distinto en cada reinicio.",
+        "stand_in": "El suplente es un jugador inventado con una sola costumbre, cuya fuerza ajusta usted. Sigue las tendencias del experimento de 2016, pero no es una medición. Sus cifras salen de 2000 partidas sorteadas y oscilan: la ventaja media sin costumbre, unos 0,1 puntos.",
+        "left_out": "Falta mucho de lo que delata a las personas: patrones de varias rondas, preferencia por la piedra, cambio de costumbre a media partida. Una ronda antigua cuenta tanto como la última. Si el ordenador no le gana, usted no es ilegible, solo lo es para este cuaderno."
+      },
+      "symbols": {
+        "s": "paso de una jugada a la siguiente: 0, 1 o 2",
+        "a": "su jugada en la ronda i: 0, 1 o 2",
+        "i": "número de la ronda",
+        "G": "puntos que habría dado la jugada k",
+        "won": "veces que la fila tiene el paso al que k gana",
+        "lost": "veces que la fila tiene el paso que gana a k",
+        "k": "jugada del ordenador, como paso desde la última de usted; 3 vuelve a valer 0",
+        "sigma": "desviación típica de la ventaja, puntos",
+        "n": "rondas jugadas",
+        "D": "ventaja media de quien la conoce, puntos",
+        "h": "parte de rondas por costumbre, de 0 a 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rockpaper": {
+          "score": {
+            "title": "El marcador: 151",
+            "setting": "Nada que ajustar: es la partida de otro programa.",
+            "reads": "Rondas ganadas menos perdidas; los empates no cuentan.",
+            "why": "Comprueba el recuento con una partida de 300 rondas del experimento de 2020."
+          },
+          "nogain": {
+            "title": "Contra el sorteo nadie gana",
+            "setting": "Suplente con 0 % de costumbre, 30 rondas.",
+            "reads": "Victorias y derrotas son igual de frecuentes; la ventaja media es cero.",
+            "why": "Comprueba que el ordenador no lee nada en el puro azar. La media de 2000 partidas sorteadas oscila en torno a 0,1."
+          },
+          "ahead": {
+            "title": "Ganar por azar: 45,6 %",
+            "setting": "Suplente con 0 % de costumbre, 30 rondas.",
+            "reads": "Todos los desarrollos de 30 rondas menos los que acaban empatados; la mitad de ellos.",
+            "why": "Comprueba cuántas veces gana el ordenador sin leer nada: en casi la mitad de las partidas.",
+            "step": "La fuente da a cada jugada un tercio. Así, una ronda da +1, 0 o −1 con un tercio cada uno. En el 8,9 % de los casos acaba en empate, y el resto se reparte."
+          },
+          "luck": {
+            "title": "Hasta dónde llega el azar: 8,9 puntos",
+            "setting": "Suplente con 0 % de costumbre, 30 rondas.",
+            "reads": "Dos desviaciones típicas de 30 rondas.",
+            "why": "Comprueba el borde de la banda gris, con el que la página separa leer de tener suerte.",
+            "step": "Una ronda da +1, 0 o −1 con un tercio cada uno: la varianza es (1 + 0 + 1)/3 = 2/3. Según la fuente, las varianzas se suman: 30 · 2/3 = 20, y 2 · √20 = 8,94."
+          },
+          "known": {
+            "title": "Media costumbre cuesta medio punto",
+            "setting": "Suplente con 50 % de costumbre, 30 rondas.",
+            "reads": "Parte de rondas ganadas menos parte de perdidas, si el ordenador conoce la costumbre.",
+            "why": "Comprueba la mejor respuesta a una fila del cuaderno. En la partida el ordenador logra menos, porque antes debe aprender.",
+            "step": "Mitad costumbre, mitad sorteo: de seis jugadas, 3 + 1 = 4 siguen el paso habitual y una cada uno de los otros dos. La mejor respuesta gana a 4 y pierde con 1: (4 − 1)/6 = 0,5."
+          },
+          "allhabit": {
+            "title": "Solo costumbre: 26,7 de 30 puntos",
+            "setting": "Suplente con 100 % de costumbre, 30 rondas.",
+            "reads": "Las 30 rondas menos aquellas en que el ordenador aún sortea: la primera y, de media, 7/3 más.",
+            "why": "Comprueba el aprendizaje mismo: tras cada uno de los tres resultados, al ordenador le basta una vez.",
+            "step": "Una ronda sorteada da cero de media; todas las demás las gana el ordenador. Sortea donde nunca vio la situación. Cuando gana, sigue en la situación «tras perder». Contando los caminos hasta ahí con un tercio cada uno, son 1 + 7/3 rondas sorteadas: 30 − 10/3 = 26,7."
+          }
+        }
+      },
+      "symbols": {
+        "rockpaper_D": "ventaja, puntos",
+        "rockpaper_W": "rondas ganadas",
+        "rockpaper_L": "rondas perdidas",
+        "rockpaper_mean": "ventaja media del ordenador, puntos",
+        "rockpaper_n": "rondas jugadas, 30",
+        "rockpaper_A": "parte de partidas que acaba ganando el ordenador",
+        "rockpaper_T": "desarrollos que acaban en empate",
+        "rockpaper_sigma": "desviación típica de la ventaja, puntos",
+        "rockpaper_g": "ganancia por ronda, puntos",
+        "rockpaper_won": "parte de rondas que gana el ordenador",
+        "rockpaper_lost": "parte de rondas que pierde"
+      }
+    }
+  }
+}

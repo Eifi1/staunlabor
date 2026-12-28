@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "hashing": {
+      "at": {
+        "task": "Sie haben eine Datei erhalten: einen Vertrag, ein Programm, ein Foto. Ist sie noch genau so, wie sie abgeschickt wurde? Alles Zeichen für Zeichen zu vergleichen ist mühsam, und oft fehlt das Original.",
+        "page": "Darum gibt es zu Dateien einen Fingerabdruck: Ein Rechenverfahren macht aus einem beliebig langen Text eine Zahl von immer 256 Bits, also 256 Nullen und Einsen. Ändern Sie unten einen einzigen Buchstaben und sehen Sie, was vom Fingerabdruck übrig bleibt."
+      },
+      "view_prints": "Zwei Quadrate aus je 256 Feldern, die Fingerabdrücke der beiden Texte, und ein drittes, das die Felder zeigt, in denen sie sich unterscheiden",
+      "view_course": "Diagramm: in wie vielen Bits sich die beiden Fingerabdrücke nach jeder Runde unterscheiden, mit einer gestrichelten Linie bei der Hälfte",
+      "view_trail": "Zwei Tafeln mit einer Zeile je Runde: in welchen Bits sich die neuen Wörter A und E der beiden Texte unterscheiden",
+      "view_search": "Diagramm: wie viele Versuche es im Mittel braucht, bis ein kurzer Fingerabdruck ein zweites Mal vorkommt, je nach seiner Länge",
+      "play": {
+        "title": "Einen Buchstaben ändern",
+        "hint": "Schreiben Sie eigene Texte oder wählen Sie eine Änderung. Der Fingerabdruck entsteht in 64 Runden; Sie können sie einzeln ablaufen lassen.",
+        "text": "Text 1",
+        "text_hint": "Höchstens {{most}} Byte. Ein Buchstabe ohne Akzent braucht eines, ein ü zwei, ein chinesisches Zeichen drei.",
+        "changed": "Text 2",
+        "change": "Text 2 ist Text 1 mit …",
+        "changes": {
+          "letter": "anderem Endbuchstaben",
+          "swap": "zwei vertauschten Buchstaben",
+          "stop": "einem Punkt am Ende",
+          "none": "keiner Änderung"
+        },
+        "rounds": "Gerechnete Runden",
+        "rounds_hint": "Nach 64 Runden ist der Fingerabdruck fertig. Vorher sieht man in die laufende Rechnung hinein.",
+        "caption_prints": "Jedes Feld ist ein Bit, gefüllt für eine Eins. Rechts sind die Felder gefüllt, in denen sich die beiden Fingerabdrücke unterscheiden.",
+        "hex_first": "Fingerabdruck von Text 1, wie man ihn aufschreibt",
+        "hex_second": "Fingerabdruck von Text 2; fett: anders als beim anderen",
+        "caption_course": "Wie viele Bits sich nach jeder Runde unterscheiden. Gestrichelt: die Hälfte, 128 von 256.",
+        "status": {
+          "same": "Zweimal derselbe Text, zweimal derselbe Fingerabdruck.",
+          "none": "Nach Runde {{round}} von 64 ist die geänderte Stelle noch nicht an der Reihe gewesen: kein Unterschied.",
+          "some": "Nach Runde {{round}} von 64 unterscheiden sich {{bits}} von 256 Bits.",
+          "full": "Fertig: {{bits}} von 256 Bits sind anders, das sind {{share}} %. Die Texte sind nicht gleich."
+        },
+        "tiles": {
+          "bits": "Verschiedene Bits",
+          "share": "Anteil",
+          "first_sum": "Buchstabensumme von Text 1",
+          "second_sum": "Buchstabensumme von Text 2"
+        }
+      },
+      "search": {
+        "title": "Einen Doppelgänger suchen",
+        "hint": "Kürzen Sie den Fingerabdruck auf seine ersten Bits. Dann findet sich bald ein anderer Text mit demselben. Die Seite probiert der Reihe nach die Texte «1», «2», «3» und so weiter.",
+        "caption": "Linien: so viele Versuche braucht es im Mittel. Punkte: so viele waren es hier. Die Skala links geht in Zehnerschritten.",
+        "short": "Länge in Bits",
+        "short_hint": "Ein Bit mehr verdoppelt die Zahl der möglichen Fingerabdrücke. Der ganze hat 256 Bits.",
+        "own": "Kurzer Fingerabdruck von Text 1:",
+        "match": "Den gleichen hat die Zahl {{number}}. So viele Versuche waren nötig; im Mittel wären es {{mean}}.",
+        "twins": "Irgendein gleiches Paar kommt viel früher: Die Zahlen {{one}} und {{other}} stimmen überein, nach {{other}} Versuchen. Im Mittel wären es {{mean}}."
+      },
+      "chart": {
+        "first": "Text 1",
+        "second": "Text 2",
+        "apart": "Unterschied",
+        "bits": "Verschiedene Bits",
+        "rounds": "Gerechnete Runden",
+        "word_a": "neues Wort A",
+        "word_e": "neues Wort E",
+        "tries": "Versuche",
+        "match": "wie Text 1",
+        "twins": "irgendein Paar",
+        "short": "Länge des Fingerabdrucks in Bits"
+      },
+      "model": {
+        "intro": "Gerechnet wird mit SHA-256, einem veröffentlichten Verfahren der amerikanischen Normenbehörde NIST. Es ist kein Geheimnis dabei: Jeder kann den Fingerabdruck eines Textes nachrechnen und kommt auf denselben.",
+        "words": "Der Text wird als Folge von Bits geschrieben und auf 64 Wörter zu 32 Bits ausgedehnt, eines für jede Runde. Daneben stehen acht weitere Wörter, a bis h, die mit festen Zahlen beginnen. In jeder Runde rückt jedes um einen Platz weiter, und zwei werden neu berechnet:",
+        "round": "Die Summen laufen über: Was über 32 Bits hinausgeht, fällt weg. So kommt in jeder Runde ein Wort des Textes dazu und wird mit allem vermischt, was vorher war.",
+        "turns": "Das Drehen und Verknüpfen verteilt ein geändertes Bit auf drei Stellen.",
+        "spread": "Ein Beispiel: «Staunlabor» und «Staunlabos» unterscheiden sich in einem einzigen Bit. Es kommt in Runde 3 an die Reihe, danach sind 3 Bits anders. Nach Runde 4 sind es 21, nach Runde 5 sind es 61, nach Runde 7 schon 127. Weiter wächst die Zahl nicht mehr, sie schwankt um die Hälfte.",
+        "half": "Mehr Unterschied als die Hälfte wäre wieder ein Muster: Wären alle Bits umgekehrt, wüsste man alles. Ist jedes Bit wie mit einer Münze geworfen, so sind im Mittel 128 anders, und meist liegt die Zahl höchstens um etwa 8 daneben.",
+        "exist": "Doppelgänger muss es geben, denn es gibt mehr Texte als Fingerabdrücke. Die Frage ist nur, wie lange man sucht. Gesucht ist entweder ein Text zu einem gegebenen Fingerabdruck:",
+        "match": "Bei 12 Bits sind das 4096 Versuche.",
+        "twins": "Oder es genügt irgendein Paar. Dann zählt jeder neue Text gegen alle bisherigen, und es geht viel schneller: bei 12 Bits im Mittel nach 81 Versuchen.",
+        "whole": "Beim ganzen Fingerabdruck gibt es 2²⁵⁶ Möglichkeiten, eine Zahl mit 78 Stellen. Nehmen wir an, jemand probiert eine Billion Texte in der Sekunde: Bis zum ersten Paar bräuchte er im Mittel über 10¹⁹ Jahre, eine Zahl mit 20 Stellen.",
+        "older": "Das gilt, solange es nichts Besseres gibt als Probieren. Beim älteren Verfahren SHA-1 fand sich eine Abkürzung: 2017 legten Forscher zwei verschiedene Dateien mit demselben Fingerabdruck vor. Gegen das volle SHA-256 ist nach Wikipedia kein solcher Angriff bekannt.",
+        "link_birthday": "Warum irgendein Paar so viel früher kommt, zeigt"
+      },
+      "computed": {
+        "block": "Ein Text von höchstens 55 Byte passt in einen Block von 64 Byte, zusammen mit einer Endmarke und seiner Länge. Längere Dateien werden Block für Block eingerechnet; diese Seite beschränkt sich auf einen, damit man die ganze Rechnung sieht.",
+        "look": "Am Ende werden zu den acht Wörtern die festen Anfangszahlen addiert. Die Seite tut das auch schon nach jeder früheren Runde. Diese Zwischenstände sind unser Einblick in die Rechnung; ein SHA-256-Fingerabdruck ist nur der letzte.",
+        "count": "So zählt die Seite, wie viele Bits nach r Runden verschieden sind.",
+        "search": "Für die Suche rechnet die Seite wirklich einen Fingerabdruck nach dem anderen. Die Mittelwerte nehmen an, dass jeder Fingerabdruck wie ausgelost ist.",
+        "left_out": "Nicht gezeigt: Dateien aus mehreren Blöcken, digitale Unterschriften und die absichtlich langsamen Verfahren für Passwörter."
+      },
+      "sweet": {
+        "answer": "Man merkt es am Fingerabdruck: Man berechnet ihn neu und vergleicht ihn mit dem, der früher notiert wurde. Ist er anders, wurde die Datei verändert. Ist er gleich, so ist sie es praktisch sicher auch, und man musste das Original dafür nicht haben.",
+        "trick": "Der Trick ist die Lawine. Ein geändertes Bit steckt zuerst nur in zwei neuen Wörtern. Jede Runde baut daraus die nächsten, und nach wenigen Runden ist der Unterschied überall. Eine kleine Änderung sieht deshalb nicht nach einer kleinen aus, und niemand kann sich an einen gewünschten Fingerabdruck herantasten.",
+        "caption": "Die Lawine für Ihre beiden Texte, eine Zeile je Runde, bis zur gewählten Runde: gefüllt, wo sich die Bits der neuen Wörter unterscheiden.",
+        "sweep": "Ist das nur Zufall bei dieser einen Änderung? Die Seite hat in Text 1 jedes seiner {{flips}} Bits einzeln umgedreht. Immer waren zwischen {{low}} und {{high}} Bits des Fingerabdrucks anders, im Mittel {{mean}}.",
+        "trust": "Eine Bedingung bleibt: Der notierte Fingerabdruck muss von einem Ort kommen, dem Sie trauen. Wer die Datei austauscht und auch den Fingerabdruck daneben, fällt nicht auf.",
+        "passwords": "Auch Passwörter speichert man als Fingerabdruck, damit ein gestohlenes Verzeichnis sie nicht gleich verrät. Dafür ist SHA-256 allein aber zu schnell: Man könnte zu viele Passwörter durchprobieren. Man nimmt Verfahren, die absichtlich langsam sind, und mischt zu jedem Passwort eine eigene Zufallszahl.",
+        "link_barcode": "Die Buchstabensumme ist die einfachste Prüfung, aber sie merkt nicht, wenn zwei Buchstaben den Platz tauschen: «Staunlabor» und «Staunlabro» haben beide 1051. Eine Prüfziffer, die vieles davon merkt, zeigt",
+        "link_blockchain": "Fingerabdrücke, die sich gegenseitig festhalten, finden Sie hier:"
+      },
+      "symbols": {
+        "words": "die acht Wörter vor der Runde, je 32 Bits",
+        "fresh": "die beiden neuen Wörter",
+        "wt": "Wort des Textes, das in Runde t an der Reihe ist",
+        "kt": "feste Zahl der Runde t, aus der Kubikwurzel einer Primzahl",
+        "ch": "Auswahl: Wo e eine Eins hat, gilt das Bit von f, sonst das von g",
+        "maj": "Mehrheit: das Bit, das in a, b und c mindestens zweimal steht",
+        "sums": "Zwischensummen",
+        "turned": "das Wort a, um n Stellen nach rechts gedreht; was rechts hinausfällt, kommt links wieder herein",
+        "xor": "entweder-oder: Eins, wo die Bits verschieden sind",
+        "nbar": "mittlere Zahl der verschiedenen Bits",
+        "s": "übliche Abweichung davon",
+        "n1": "Versuche im Mittel, bis ein Text den gegebenen Fingerabdruck hat",
+        "n2": "Versuche im Mittel, bis zwei Texte übereinstimmen",
+        "b": "Länge des Fingerabdrucks in Bits",
+        "nr": "Zahl der verschiedenen Bits nach r Runden",
+        "xy": "Wort Nummer i von Text 1 und von Text 2 nach r Runden",
+        "hi": "feste Anfangszahl, aus der Wurzel einer Primzahl",
+        "ones": "zählt die Einsen eines Wortes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hashing": {
+          "abc": {
+            "title": "Das Beispiel der Normenbehörde: «abc»",
+            "setting": "Text 1 ist «abc», alle 64 Runden.",
+            "reads": "Die ersten acht Zeichen des Fingerabdrucks von Text 1, ba7816bf, als Zahl gelesen.",
+            "why": "Prüft die ganze Rechnung: NIST hat den Fingerabdruck von «abc» veröffentlicht. Ein einziger Fehler in 64 Runden, und nichts stimmte mehr."
+          },
+          "empty": {
+            "title": "Auch nichts hat einen Fingerabdruck",
+            "setting": "Text 1 ist leer, alle 64 Runden.",
+            "reads": "Die ersten acht Zeichen des Fingerabdrucks von Text 1, e3b0c442, als Zahl gelesen.",
+            "why": "Prüft Endmarke und Länge: Beim leeren Text besteht der Block nur daraus."
+          },
+          "halfway": {
+            "title": "Mitten in der Rechnung: nach Runde 32",
+            "setting": "Text 1 ist «abc», 32 Runden.",
+            "reads": "Die ersten acht Zeichen des Fingerabdrucks von Text 1 bei Runde 32, ddbd225c, als Zahl gelesen.",
+            "why": "Prüft den Regler der Runden: NIST hat auch jeden Zwischenstand veröffentlicht.",
+            "step": "NIST gibt nach Runde 32 das Wort A als 73b33bf5 an. Dazu kommt wie am Ende die Anfangszahl 6a09e667; das ergibt ddbd225c."
+          },
+          "half": {
+            "title": "Die Hälfte aller Bits: 128",
+            "setting": "Text 1 ist «Staunlabor», jedes seiner 80 Bits einmal umgedreht.",
+            "reads": "Der Mittelwert im Abschnitt über den Trick.",
+            "why": "Prüft die Lawine: Bei einem guten Verfahren ändert sich jedes Bit mit der Wahrscheinlichkeit ein Halb. Das Mittel von 80 Zählungen darf um 1.4 % abweichen.",
+            "step": "256 Bits, jedes mit der Wahrscheinlichkeit ½ anders: im Mittel 256 · ½ = 128."
+          },
+          "match": {
+            "title": "Ein Doppelgänger zu Text 1: 4096 Versuche",
+            "setting": "Der Fingerabdruck auf 12 Bits gekürzt.",
+            "reads": "Das Mittel im ersten Satz unter dem Regler der Länge.",
+            "why": "Prüft die obere Linie im Diagramm.",
+            "step": "Jeder Versuch trifft mit der Wahrscheinlichkeit 2⁻¹². Bis zum ersten Treffer braucht es im Mittel den Kehrwert davon: 4096."
+          },
+          "twins": {
+            "title": "Irgendein Paar: 81 Versuche",
+            "setting": "Der Fingerabdruck auf 12 Bits gekürzt.",
+            "reads": "Das Mittel im zweiten Satz unter dem Regler der Länge.",
+            "why": "Prüft die untere Linie im Diagramm, das Geburtstagsproblem mit 4096 Tagen im Jahr.",
+            "step": "Die Seite zählt die Summe Glied für Glied aus; hier steht die Reihe des Mathematikers Ramanujan dafür, mit M = 4096. Sie ergibt 80.88."
+          }
+        }
+      },
+      "symbols": {
+        "hashing_f0": "die ersten 32 Bits des Fingerabdrucks",
+        "hashing_f32": "dasselbe nach 32 Runden",
+        "hashing_h0": "feste Anfangszahl, 6a09e667",
+        "hashing_a32": "Wort A nach Runde 32",
+        "hashing_nbar": "mittlere Zahl der verschiedenen Bits",
+        "hashing_n1": "Versuche im Mittel bis zu einem Text mit gegebenem Fingerabdruck",
+        "hashing_n2": "Versuche im Mittel bis zu irgendeinem gleichen Paar",
+        "hashing_b": "Länge des Fingerabdrucks in Bits, hier 12",
+        "hashing_m": "Zahl der möglichen Fingerabdrücke"
+      }
+    }
+  }
+}

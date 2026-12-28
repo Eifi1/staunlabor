@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "airhockeyspin": {
+      "at": {
+        "table": "Dos discos iguales están sobre una mesa de la que sale aire. Flotan y se deslizan casi sin rozamiento. Cada uno pesa 50 g, mide 90 mm de ancho y lleva un listón recto que cruza su centro. Un martillo golpea ese listón: en un disco justo en el centro, en el otro al lado.",
+        "guess": "El segundo disco vuela y gira a la vez. ¿Va por eso más despacio? Haga su apuesta antes de soltar los martillos."
+      },
+      "view_scene": "Dos cuerpos iguales vistos desde arriba en dos carriles; el de arriba recibe el golpe en el centro, el de abajo al lado",
+      "view_energy": "La energía de los dos martillos en barras, repartida en vuelo, giro, lo que guarda el martillo y calor",
+      "view_chart": "Velocidad de vuelo según el lugar del golpe, con el mismo impulso y con el mismo golpe de tres martillos",
+      "scene": {
+        "middle": "golpe en el centro",
+        "beside": "a {{offset}} del centro"
+      },
+      "play": {
+        "title": "Una vez en el centro, otra al lado",
+        "hint": "Ponga en marcha los martillos. Cambie después de «mismo impulso» a «mismo golpe»: ahora el cuerpo de abajo se queda atrás.",
+        "caption": "Cámara lenta: en la imagen, el cuerpo de arriba tarda siempre {{seconds}} segundos; abajo a la izquierda está el tiempo real. La velocidad de los martillos antes del golpe solo se insinúa. El punto grande es el lugar golpeado; el pequeño, el centro.",
+        "way": "Igual para los dos",
+        "ways": {
+          "push": "mismo impulso",
+          "swing": "mismo golpe"
+        },
+        "shape": "Cuerpo",
+        "shapes": {
+          "disc": "disco",
+          "bar": "barra"
+        },
+        "offset_mm": "Distancia al centro",
+        "offset_mm_hint": "A qué distancia del centro golpea el martillo el cuerpo de abajo. En el borde son 45 mm.",
+        "hammer_g": "Masa del martillo",
+        "hammer_g_hint": "Los cuerpos pesan 50 g. Un martillo muy ligero da casi el mismo impulso en todas partes.",
+        "speed_cm_s": "Velocidad del martillo",
+        "speed_cm_s_hint": "A qué velocidad llega el martillo de arriba. Con «mismo impulso» el de abajo llega más rápido; con «mismo golpe», igual de rápido.",
+        "bounce": "Coeficiente de restitución",
+        "bounce_hint": "Lo bien que rebota el martillo: 1 significa sin pérdida, 0 significa que no rebota nada.",
+        "tiles": {
+          "push_middle": "Impulso en el centro",
+          "push_beside": "Impulso al lado",
+          "hammer": "Martillo de abajo",
+          "spot": "Lugar golpeado, abajo",
+          "turns": "Vueltas en 60 cm",
+          "answers": "El de abajo se nota como"
+        },
+        "status": {
+          "ready_push": "Los dos cuerpos reciben el mismo impulso, el de abajo a {{offset}} del centro. ¿Cuál recorre antes {{way}}?",
+          "ready_swing": "Los dos martillos van igual de rápido; el de abajo golpea a {{offset}} del centro. ¿Qué cuerpo recorre antes {{way}}?",
+          "centre": "También el cuerpo de abajo recibió el golpe en el centro. Los dos vuelan a {{speed}} y ninguno gira.",
+          "push": "Los dos vuelan igual de rápido, a {{speed}}. El de abajo da además {{turns}} vueltas en {{way}}. Para ello su martillo tuvo que llegar a {{faster}} en vez de a {{swing}}.",
+          "push_alike": "Los dos vuelan igual de rápido, a {{speed}}. El de abajo da además {{turns}} vueltas en {{way}}. Para ello su martillo apenas tuvo que ir más rápido.",
+          "swing": "El mismo golpe, pero menos impulso: el cuerpo de abajo vuela a {{slower}}, el de arriba a {{speed}}. A cambio, el de abajo da {{turns}} vueltas en {{way}}.",
+          "swing_alike": "El cuerpo de abajo vuela casi exactamente tan rápido como el de arriba, a {{slower}}, y da {{turns}} vueltas en {{way}}."
+        }
+      },
+      "energy": {
+        "middle": "Martillo de arriba: {{energy}}",
+        "beside": "Martillo de abajo: {{energy}}",
+        "flight": "vuelo del cuerpo",
+        "spin": "giro del cuerpo",
+        "kept": "queda en el martillo",
+        "heat": "calor y sonido",
+        "caption": "Adónde va la energía de cada martillo. Una barra más larga significa que el martillo traía más."
+      },
+      "chart": {
+        "push": "mismo impulso",
+        "swing": "martillo de {{mass}}",
+        "axis": "distancia al centro, mm",
+        "caption": "Velocidad de vuelo, comparada con un golpe en el centro, para el disco. Con el mismo impulso, el lugar da igual. Las otras tres líneas son el mismo golpe. Con el mismo golpe, un martillo pesado es el que más pierde en el borde."
+      },
+      "sweet": {
+        "answer": "No, si el impulso es el mismo. Lo rápido que sale volando el centro de un cuerpo depende solo de cuánto impulso recibe, no de dónde. Si llega al lado del centro, el giro simplemente se añade.",
+        "source": "No es gratis. Al principio, el giro contiene 14,2 mJ de energía, además de los 16 mJ del vuelo. Vienen del martillo. Al lado del centro, el lugar golpeado cede más deprisa, a 151 en vez de 80 cm/s. Para dar aun así el mismo impulso, el martillo tiene que llegar más rápido: a 119 en vez de 75 cm/s.",
+        "swing": "En cambio, quien golpea igual las dos veces sí ve que el segundo disco se queda atrás. Como allí fuera cede más fácilmente, le quita menos impulso al martillo. Con el martillo de 100 g y a 30 mm del centro alcanza todavía el 63 % de la velocidad; con 500 g, el 55 %.",
+        "bullet": "De ahí viene un acertijo conocido: una bala de fusil se queda clavada en un bloque de madera al que alcanza desde abajo. En el experimento, el bloque sube igual de alto si la bala le da en el centro o al lado, aunque en el segundo caso gira. En este modelo, la bala es un martillo muy ligero que no rebota. Con 2 g entrega casi todo su impulso incluso a 30 mm del centro: el disco alcanza el 97 % de la velocidad, y el centro de masas común de disco y bala vuela exactamente igual de rápido. La energía del giro falta en el calor: el 93 en vez del 96 % de la energía de la bala.",
+        "to_sweetspot": "Dónde hay que golpear con una raqueta para que el mango quede quieto:",
+        "to_baton": "Un bastón que gira mientras su centro sigue tranquilo su trayectoria:",
+        "to_deadball": "Por qué empuja más una pelota que rebota:"
+      },
+      "model": {
+        "push_intro": "Un empujón se mide por su impulso: fuerza por duración. Hace dos cosas que no se estorban.",
+        "push": "A la izquierda, el vuelo del centro: la distancia b no aparece. A la derecha, el giro: crece con la distancia y es cero si se golpea en el centro.",
+        "energy_intro": "El impulso es el mismo en los dos casos, la energía no. El martillo empuja por delante el lugar golpeado, y al lado del centro ese lugar va más rápido.",
+        "energy": "La energía del cuerpo es la mitad del impulso por la velocidad del lugar golpeado. Se reparte entre vuelo y giro. Si se golpea el borde del disco, el giro contiene 2 veces lo que el vuelo; en el extremo de la barra, 3 veces.",
+        "hammer_intro": "¿Cuánto impulso da un martillo? En el lugar golpeado no nota todo el cuerpo, sino una masa menor.",
+        "hammer": "Arriba, esa masa menor: al principio, 26,5 en vez de 50 g. Debajo, el impulso. Cuanto más lejos del centro, menor es con la misma velocidad del martillo.",
+        "light": "Si el martillo es mucho más ligero que el cuerpo, cuenta casi solo 1/M, y el lugar del golpe apenas importa.",
+        "left_out": "En el modelo faltan el rozamiento y la resistencia del aire, el golpe no dura nada y nada se dobla. Tras el primer golpe se retira el martillo; si no, uno pesado seguiría al cuerpo. El listón se calcula como si no pesara. Hace falta porque un empujón liso en el borde de un disco redondo apunta siempre a su centro: sin listón, solo el rozamiento podría hacerlo girar."
+      },
+      "computed": {
+        "closed": "Aquí no hacen falta pequeños pasos de tiempo: después del golpe, la velocidad y el giro no cambian, y todo sale de fórmulas.",
+        "inertia": "Lo que cuesta hacer girar un cuerpo: (a) el disco, (b) la barra. En la barra, la masa está de media más cerca del centro.",
+        "heat": "Lo que se pierde en calor y sonido. Con un coeficiente de restitución de 1 es cero.",
+        "turns": "Cuántas vueltas da el cuerpo en 60 cm depende solo de su forma y del lugar golpeado. Un golpe más fuerte acelera el vuelo y el giro en la misma medida."
+      },
+      "symbols": {
+        "v": "velocidad del centro después del golpe",
+        "J": "impulso que recibe el cuerpo",
+        "m": "masa del cuerpo",
+        "omega": "velocidad de giro después del golpe",
+        "b": "distancia del lugar golpeado al centro",
+        "I": "momento de inercia del cuerpo respecto a su centro",
+        "E": "energía del cuerpo después del golpe",
+        "mb": "masa que nota el martillo en ese lugar",
+        "e": "coeficiente de restitución: velocidad de separación entre la velocidad anterior del martillo",
+        "u": "velocidad del martillo antes del golpe",
+        "M": "masa del martillo",
+        "B": "anchura del disco o longitud de la barra",
+        "W": "energía que se pierde en calor y sonido"
+      }
+    },
+    "checks": {
+      "cases": {
+        "airhockeyspin": {
+          "same": {
+            "title": "Golpeada en el extremo, igual de rápida",
+            "setting": "Barra, mismo impulso, a 45 mm del centro.",
+            "reads": "El martillo en el centro da 40 mN·s. Entre 50 g son 80 cm/s, y la distancia b no aparece.",
+            "why": "Comprueba lo esencial de la página: el centro vuela igual de rápido aunque el golpe caiga en el extremo."
+          },
+          "three": {
+            "title": "Tres veces más energía en el giro",
+            "setting": "Barra, mismo impulso, a 45 mm del centro.",
+            "reads": "La energía del giro dividida entre la del vuelo, para un golpe en el extremo de una barra.",
+            "why": "Comprueba que la energía del giro se añade y no se resta del vuelo."
+          },
+          "disc": {
+            "title": "Cuánto gira el disco",
+            "setting": "Disco, mismo impulso, a 45 mm del centro; recorrido de 60 cm.",
+            "reads": "El ángulo en radianes es 2 veces el recorrido entre el radio de 45 mm, aquí pasado a grados.",
+            "why": "Comprueba el giro en el recorrido con un experimento en una mesa de aire. Allí un hilo tira del borde en vez de golpear un martillo; la proporción es la misma."
+          },
+          "lump": {
+            "title": "En su extremo, la barra parece cuatro veces más ligera",
+            "setting": "Barra, a 45 mm del centro.",
+            "reads": "Para la barra, m·b² en el extremo es 3 veces mayor que I. De 50 g quedan 12,5 g.",
+            "why": "Comprueba la masa que nota el martillo con una página sobre espadas."
+          },
+          "still": {
+            "title": "El otro extremo se queda quieto",
+            "setting": "Barra, mismo impulso, a 15 mm del centro, un sexto de su longitud.",
+            "reads": "En el extremo lejano, vuelo y giro se anulan justo en el primer instante.",
+            "why": "Comprueba vuelo y giro juntos en el centro de percusión de la barra."
+          },
+          "ball": {
+            "title": "Una bola golpea una barra",
+            "setting": "Barra, mismo golpe, a 15 mm del centro; martillo de 10 g, 120 cm/s, restitución 0,6.",
+            "reads": "La velocidad de la barra a partir de la cantidad de movimiento, el momento angular y la restitución.",
+            "why": "Comprueba el mismo golpe con un ejercicio. Allí la barra y la bola pesan cien veces más y la bola va diez veces más rápido; las proporciones son las mismas.",
+            "step": "Las tres ecuaciones de la fuente se resuelven para la velocidad de la barra: 3,03 m/s en el ejercicio, una décima parte aquí. La hoja de soluciones de la fuente da 3,09 m/s; se equivoca tres veces (0,6 en vez de 6, un signo cambiado y una fracción invertida), por eso vale aquí el resultado de las ecuaciones."
+          }
+        }
+      },
+      "symbols": {
+        "airhockeyspin_v": "velocidad del centro después del golpe",
+        "airhockeyspin_m": "masa del cuerpo",
+        "airhockeyspin_B": "longitud de la barra",
+        "airhockeyspin_b": "distancia del lugar golpeado al centro",
+        "airhockeyspin_M": "masa del martillo",
+        "airhockeyspin_u": "velocidad del martillo antes del golpe en el centro",
+        "airhockeyspin_e": "coeficiente de restitución",
+        "airhockeyspin_J": "impulso que recibe el cuerpo",
+        "airhockeyspin_Er": "energía del giro",
+        "airhockeyspin_Ev": "energía del vuelo",
+        "airhockeyspin_phi": "ángulo que gira el disco",
+        "airhockeyspin_s": "recorrido del centro",
+        "airhockeyspin_R": "radio del disco",
+        "airhockeyspin_mb": "masa que nota el martillo en ese lugar",
+        "airhockeyspin_I": "momento de inercia del cuerpo respecto a su centro",
+        "airhockeyspin_omega": "velocidad de giro después del golpe"
+      }
+    }
+  }
+}

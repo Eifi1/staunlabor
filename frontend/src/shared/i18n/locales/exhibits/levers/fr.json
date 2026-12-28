@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "levers": {
+      "view_scene": "L’outil vu de côté : deux bras sur une articulation, la charge entre eux et, en flèches, les forces de la main sur les bras et des bras sur la charge",
+      "view_chart": "Force et chemin de la charge en multiples de ceux de la main, selon la place de la charge sur le bras",
+      "at": {
+        "tools": "Trois outils de la cuisine et de la salle de bains : des ciseaux, un casse-noix, une pince à épiler. Chacun, ce sont deux bras sur une articulation. Vous serrez les bras à un endroit, et à un autre ils pincent quelque chose.",
+        "points": "Trois points comptent sur chaque bras : le pivot dans l’articulation, la place de la main et celle de la charge. La charge est ici ce qui est pincé. Déplacez la main et la charge et voyez ce que deviennent la force et le chemin."
+      },
+      "play": {
+        "title": "Choisir un outil, déplacer la charge, serrer",
+        "hint": "Sur le casse-noix, éloignez la charge de l’articulation jusqu’à dépasser la main. Ou échangez les deux d’une pression.",
+        "caption": "À l’échelle ; les ciseaux sont dessinés plus petits que les deux autres. En pâle : l’outil ouvert. Les flèches montrent avec quelle force la main appuie sur chaque bras et chaque bras sur la charge ; leurs longueurs sont dans le rapport des forces. La charge n’est qu’esquissée.",
+        "swap": "Échanger main et charge",
+        "tool": "Outil",
+        "tools": {
+          "scissors": "Ciseaux",
+          "nutcracker": "Casse-noix",
+          "tweezers": "Pince à épiler"
+        },
+        "squeezed": "Serré",
+        "squeezed_hint": "La part du chemin de la main déjà faite. À 100 %, l’outil est fermé.",
+        "load_cm": "De l’articulation à la charge",
+        "load_cm_hint": "À quelle distance du pivot se trouve ce qui est pincé.",
+        "hand_cm": "De l’articulation à la main",
+        "hand_cm_hint": "À quelle distance du pivot la main appuie.",
+        "hand_n": "Force de la main",
+        "hand_n_hint": "Sur chacun des deux bras. Le modèle la garde égale sur tout le chemin.",
+        "way_mm": "Chemin de la main",
+        "way_mm_hint": "De combien la main déplace chacun des deux bras, de l’outil ouvert à l’outil fermé.",
+        "gain": "Force de la charge sur force de la main",
+        "load_n": "Force sur la charge",
+        "load_mm": "Chemin de la charge",
+        "work": "Travail par bras",
+        "joint": "Force dans l’articulation",
+        "status": {
+          "none": "La main et la charge sont au même endroit : aucune des deux n’est au milieu.",
+          "first": "Premier genre : le pivot est au milieu.",
+          "second": "Deuxième genre : la charge est au milieu.",
+          "third": "Troisième genre : la main est au milieu.",
+          "more": "Plus de force, moins de chemin : {{load}} N au lieu de {{hand}} N, mais seulement {{way}} mm au lieu de {{hand_way}} mm.",
+          "less": "Moins de force, plus de chemin : seulement {{load}} N au lieu de {{hand}} N, mais {{way}} mm au lieu de {{hand_way}} mm.",
+          "same": "La force et le chemin sont pratiquement les mêmes aux deux endroits.",
+          "cracks": "Une noix dure casserait : {{nut}} N lui suffisent.",
+          "holds": "Une noix dure tiendrait bon : pour la casser, la main devrait appuyer avec {{need}} N."
+        }
+      },
+      "scene": {
+        "hand": "Main :",
+        "load": "Charge :",
+        "pivot": "Pivot"
+      },
+      "chart": {
+        "times": "fois ce qu’il y a à la main",
+        "place": "de l’articulation à la charge, en cm",
+        "second": "deuxième genre",
+        "third": "troisième genre",
+        "force": "force sur la charge",
+        "way": "chemin de la charge",
+        "caption": "Un outil dont l’articulation est au bout, la main à 8 cm d’elle (ligne verticale en tirets). À gauche, c’est un casse-noix, à droite une pince à épiler."
+      },
+      "sweet": {
+        "answer": "Dans un casse-noix, la noix est près de l’articulation et la main loin au bout. Dans celui de cette page, la main est quatre fois plus loin de l’articulation que la noix ; dans ce modèle, il fait donc de 70 N 280 N. Pour la pince à épiler, c’est l’inverse : les doigts appuient près de l’articulation, les pointes sont loin, et 70 N deviennent 28 N. Pour casser la même noix dure, il faudrait à la main 68,5 N avec le casse-noix et 685 N avec la pince, dix fois plus.",
+        "order": "C’est pourtant presque le même outil : deux bras, l’articulation au bout. Seul l’ordre compte. Éloignez la charge de l’articulation jusqu’à dépasser la main, et le casse-noix devient une pince à épiler. Les deux courbes se croisent juste là où la main appuie.",
+        "why": "La pince n’en est pas moins bonne. Ce qu’elle perd en force, elle le reçoit en chemin : chaque pointe fait 20 mm quand les doigts poussent chaque bras de 8 mm. Elle s’ouvre donc largement et serre doucement, et un poil ou une écharde n’en demandent pas plus. Dans le casse-noix, au contraire, chaque bras n’avance à la noix que de 2 mm."
+      },
+      "model": {
+        "intro": "Un levier est un bras rigide qui tourne autour d’un point fixe. Ciseaux, casse-noix et pince à épiler sont chacun deux bras de ce genre, symétriques sur une articulation. Il suffit d’en calculer un : la charge est pressée des deux côtés avec la même force.",
+        "force": "La force fois la distance au pivot, le moment, est la même aux deux endroits. Qui appuie plus loin a besoin de moins de force.",
+        "force_numbers": "Sur le casse-noix de la page, la main est à 14 cm de l’articulation, la noix à 3,5 cm : quatre fois la force. Sur la pince, 4 cm et 10 cm : 0,4 fois. Sur les ciseaux, 8 cm et 4 cm : le double. Plus loin sur la lame, c’est moins, et à 8 cm il n’y a plus de gain.",
+        "way": "Les deux endroits tournent du même angle ; plus ils sont loin, plus leur chemin est long. La force fois le chemin, le travail, est donc la même aux deux : un levier ne fait pas de cadeau.",
+        "way_numbers": "Si la main appuie avec 70 N sur 8 mm, cela fait 0,56 J par bras. Le casse-noix en fait 280 N sur 2 mm, la pince 28 N sur 20 mm, les ciseaux 140 N sur 4 mm.",
+        "first": "Premier genre : le pivot est entre la main et la charge, comme dans les ciseaux, la pince universelle et la balançoire à bascule. Ici, les deux sont possibles, plus de force ou plus de chemin, selon le côté le plus long.",
+        "second": "Deuxième genre : la charge est entre le pivot et la main, comme dans le casse-noix et le décapsuleur. La main est toujours plus loin, on gagne donc toujours de la force.",
+        "to_wheelbarrow": "Du deuxième genre aussi, avec la roue pour pivot :",
+        "third": "Troisième genre : la main est entre le pivot et la charge, comme dans la pince à épiler et la pince à grillades. On gagne toujours du chemin et on perd de la force. La mâchoire inférieure en fait partie, et l’avant-bras aussi.",
+        "to_forearm": "Un levier du troisième genre fait d’os et de muscle :",
+        "joint": "L’articulation doit tenir elle aussi. Au milieu, elle porte les deux forces ensemble, 210 N dans les ciseaux. Au bout, elle porte leur différence : encore 210 N dans le casse-noix, 42 N dans la pince.",
+        "left_out": "Laissés de côté : le frottement dans l’articulation, les bras qui plient, le ressort qui ouvre une pince à épiler et les forces qui appuient de biais sur le bras. Dans le modèle, la main appuie aussi fort sur tout le chemin ; une vraie noix résiste d’abord, puis casse d’un coup. Les 274 N viennent d’une mesure sur une variété à coque dure, comprimée librement. D’autres noix demandent plus ou moins, et le côté par lequel on appuie compte."
+      },
+      "computed": {
+        "system": "Pas besoin de pas de temps. Tout découle d’un seul rapport : la distance de la main sur celle de la charge.",
+        "solved": "En haut, la force sur la charge ; au milieu, son chemin. En bas, la force qu’il faudrait à la main pour la noix dure. Le genre du levier découle de l’ordre des trois points.",
+        "browser": "Le navigateur refait le calcul à chaque mouvement d’un curseur."
+      },
+      "symbols": {
+        "F": "force de la main sur un bras",
+        "a": "distance de la main à l’articulation",
+        "N": "force sur la charge, de chaque côté",
+        "b": "distance de la charge à l’articulation",
+        "sa": "chemin de la main",
+        "sb": "chemin de la charge",
+        "J1": "force dans l’articulation quand elle est au milieu",
+        "J23": "force dans l’articulation quand elle est au bout",
+        "FW": "force de la main qui casse une noix dure",
+        "W": "force à laquelle une noix dure a cassé, 273,96"
+      }
+    },
+    "checks": {
+      "cases": {
+        "levers": {
+          "nut": {
+            "title": "Le casse-noix d’un exercice de manuel : 138 livres",
+            "setting": "Main à 5,75 pouces (14,6 cm) de l’articulation, noix à 0,75 pouce (1,9 cm), force de la main 18 livres (80,1 N).",
+            "reads": "Solution du problème 18 de « Mechanics » de Den Hartog : 18 livres deviennent 138 livres, 7,67 fois plus.",
+            "why": "Vérifie la force sur la charge avec une solution publiée sur le web. 138 livres font 613,9 N. Toléré : 10⁻⁹."
+          },
+          "joint": {
+            "title": "Ce que tient l’articulation : 120 livres",
+            "setting": "Le même casse-noix : 5,75 et 0,75 pouces, 18 livres.",
+            "reads": "La même solution, partie b : la pièce qui relie les bras au bout est tirée avec 120 livres.",
+            "why": "Vérifie la force dans l’articulation avec une solution publiée sur le web. 120 livres font 533,8 N. Toléré : 10⁻⁹."
+          },
+          "scissors": {
+            "title": "Les ciseaux de la page : 140 N",
+            "setting": "Main à 8 cm d’un côté de l’articulation, charge à 4 cm de l’autre, 70 N.",
+            "reads": "OpenStax, College Physics 2e, 9.5 : la force de sortie sur la force d’entrée vaut bras de levier sur bras de levier, et c’est vrai des leviers en général.",
+            "why": "Vérifie un levier du premier genre avec la loi du manuel. Toléré : 10⁻⁹."
+          },
+          "half": {
+            "title": "Moitié du gain, double force : 10 N",
+            "setting": "Main à 5 cm de l’articulation, charge à 10 cm, force de la main 20 N.",
+            "reads": "Fiche de travail de l’université Hofstra : un avantage mécanique de 0,5 signifie qu’il faut deux fois plus de force.",
+            "why": "Vérifie un levier du troisième genre : pour 10 N à la charge, la main doit donner 20 N. Toléré : 10⁻⁹."
+          },
+          "way": {
+            "title": "Double chemin : 16 mm",
+            "setting": "Le même levier, 5 et 10 cm ; la main fait 8 mm.",
+            "reads": "La même fiche : l’avantage mécanique est aussi le chemin de la main sur celui de la charge.",
+            "why": "Vérifie le chemin : avec un avantage mécanique de 0,5, la charge va deux fois plus loin que la main. Toléré : 10⁻⁹."
+          },
+          "walnut": {
+            "title": "La noix dans la pince : 684,9 N",
+            "setting": "La pince de la page : doigts à 4 cm de l’articulation, pointes à 10 cm.",
+            "reads": "Kermani et d’autres (2023) : la coque d’une noix dure, chargée librement, a cassé à 273,96 N. OpenStax : la loi du levier.",
+            "why": "Vérifie la réponse à la question de la page : avec quelle force la main devrait serrer une pince pour une noix. Toléré : 10⁻⁹.",
+            "step": "La loi du levier résolue pour la force de la main : la force de la noix fois 10 cm sur 4 cm, 273,96 N fois 2,5."
+          }
+        }
+      },
+      "symbols": {
+        "levers_F": "force de la main sur un bras",
+        "levers_N": "force sur la charge",
+        "levers_a": "distance de la main à l’articulation",
+        "levers_b": "distance de la charge à l’articulation",
+        "levers_J": "force dans l’articulation",
+        "levers_sa": "chemin de la main",
+        "levers_sb": "chemin de la charge",
+        "levers_FW": "force de la main qui casse une noix dure",
+        "levers_W": "force à laquelle une noix dure a cassé"
+      }
+    }
+  }
+}

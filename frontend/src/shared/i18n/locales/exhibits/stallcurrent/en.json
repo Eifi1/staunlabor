@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stallcurrent": {
+      "at": {
+        "motor": "A small electric motor turns a drum. It runs on 12 V, and the drum pulls at its shaft with a torque of 10 mN·m. Two jaws can hold the drum still without anyone switching off the current.",
+        "page": "Hold the shaft and watch three things: the current written above the wire, the bar that shows what becomes of the 12 V, and the winding in the motor, which changes colour. The clock runs as fast as in reality."
+      },
+      "view_motor": "A motor on a supply, with a drum and two jaws; below, how the voltage divides and how warm the winding is",
+      "view_chart": "Chart: the current falls in a straight line the faster the motor turns; it is greatest at standstill",
+      "view_warm": "Chart: the winding's temperature over the first ten seconds; held on 12 V it climbs to 100 °C, turning it hardly rises",
+      "rpm": "rpm",
+      "scene": {
+        "winding": "winding {{n}} °C",
+        "back": "the motor's back-voltage: {{n}} V",
+        "rest": "the rest, driving the current: {{n}} V"
+      },
+      "chart": {
+        "current": "current in amperes, by speed",
+        "lasting": "bearable for good: {{n}} A",
+        "axis_speed": "turns a minute"
+      },
+      "warm": {
+        "held": "held, on 12 V",
+        "half": "held, on 6 V",
+        "turning": "turning, on 12 V, load 10 mN·m",
+        "axis": "time in seconds",
+        "caption": "The winding's temperature in °C, starting with a cold motor. The solid line ends at 100 °C, where the calculation stops."
+      },
+      "play": {
+        "title": "Hold and let go",
+        "hint": "Hold the turning motor and count the seconds. Next time let it go early enough, or hold it on a lower voltage.",
+        "shaft": "The shaft",
+        "shafts": {
+          "free": "free",
+          "held": "held"
+        },
+        "volts": "Supply voltage",
+        "load_mnm": "Load on the shaft",
+        "load_hint": "At about {{n}} mN·m the motor would now stop by itself.",
+        "caption": "On the left the supply, in the middle the motor cut open with its winding, on the right the drum, which turns a hundred times slower here than in reality. The more current flows, the faster the dashes run along the wires. The lowest bar shows how warm the winding is, up to the highest temperature allowed, 100 °C.",
+        "chart_caption": "The slower the motor turns, the more current flows; at the far left it stands still. The dot is the motor now. If it stays above the dashed line, the winding in time gets hotter than 100 °C.",
+        "not_soon": "not in the first minute",
+        "too_hot": "above 100 °C",
+        "tiles": {
+          "in": "Power taken in",
+          "heat": "Of it heat in the winding",
+          "out": "Of it for the load",
+          "efficiency": "Efficiency",
+          "limit": "From cold to 100 °C",
+          "settled": "Winding after a long time"
+        },
+        "status": {
+          "turning": "The motor turns. Its back-voltage cancels {{back}} of the {{volts}} V, and {{current}} A flow. The winding is at {{temp}} °C.",
+          "over": "The motor turns, and {{current}} A flow. That is more than the winding can bear for good ({{lasting}} A). It is at {{temp}} °C and would in time get hotter than {{limit}} °C.",
+          "held": "The shaft stands still, and there is no back-voltage. All {{volts}} V drive the current: {{current}} A. That makes {{heat}} W of heat, and the winding is at {{temp}} °C.",
+          "cool": "The shaft stands still, and all {{volts}} V drive the current: {{current}} A. That makes {{heat}} W of heat. The winding is at {{temp}} °C; on so low a voltage it would stay below {{limit}} °C.",
+          "heavy": "The load is too great: the motor stands still though no one holds it. All {{volts}} V drive the current, {{current}} A, and that makes {{heat}} W of heat. The winding is at {{temp}} °C.",
+          "limit": "{{time}} s after the cold start the winding is at {{limit}} °C, the most the data sheet allows. The page stops here; from the start the motor is cold again."
+        }
+      },
+      "model": {
+        "intro": "In a motor, wires move through the field of a magnet. That makes a voltage in them, just as in a dynamo. It works against the supply and grows with the speed, so it is called the back-voltage, or back EMF. Only what is left of the supply's voltage drives the current:",
+        "current": "The current is the voltage left over, divided by the resistance. At 4494 turns a minute this motor makes 11.0 V of back-voltage. Of 12 V, 1.0 V is left, and 0.45 A flow.",
+        "held": "If the shaft stands still, there is no back-voltage. Now all 12 V drive the current through the small resistance of 2.18 Ω, and 5.5 A flow, twelve times as much as with the load of 10 mN·m.",
+        "heat": "A current warms the wire it flows through. The heat grows with the square of the current: here twelve times the current makes about 147 times the heat.",
+        "square": "While the motor turns, 0.45 W become heat in the winding and 4.7 W go to the load. When it stands still it moves nothing, and all 66 W become heat.",
+        "away": "This heat has to get from the winding into the housing, and that is slow: even at 100 °C the winding passes on only 24 W while 51 W come in. At first it warms by 17 °C every second, and after 6.7 s it is at 100 °C in the model. Turning, it would only reach 33 °C even after a long time.",
+        "insulation": "That is why a stuck motor burns out: the wires of the winding are insulated from one another, and insulation that gets too hot ages very fast. For this motor the data sheet gives 100 °C as the highest temperature; the page stops there. What happens beyond is not worked out.",
+        "link_dynamo": "The same voltage, this time wanted:"
+      },
+      "computed": {
+        "motor": "The motor is one from a catalogue: maxon's RE 25 for 12 V, weighing 130 g, by its data sheet of 2005. How much current it needs is up to its load:",
+        "load": "The torque grows with the current. To the load comes the friction in the motor itself, which alone needs 0.026 A. It turns just fast enough for this current to flow. If even the whole voltage is not enough for it, the motor stops.",
+        "copper": "Warm copper conducts less well. At 100 °C the winding has 29 % more resistance than at 25 °C. So the current of the standing motor falls from 5.5 to 4.3 A, and instead of 128 mN·m a load of 99 mN·m is enough to stop it.",
+        "warms": "Two stores of heat, the winding and the housing: the current's heat flows first into the housing and then into the air at 25 °C. It is worked out in steps of at most 0.05 s.",
+        "sheet": "From the data sheet come the resistance, the torque per ampere, the current without a load and the figures for heat. From them the model works out the current the winding bears for good, 1.25 A, and the best efficiency, 87 %. Both are also in the data sheet; the worked examples compare them.",
+        "assumed": "The data sheet does not say how much heat the housing stores. It is assumed to be 130 g of iron. That matters little in the first seconds: by the time the held winding is at 100 °C on 12 V, the housing has warmed by less than 2 °C.",
+        "left_out": "Not worked out: the motor's short run-up, the magnets, which weaken a little when warm, and spots of the winding that are hotter than others. The whole resistance is treated as copper, though part of it sits in the brushes that carry the current to the winding.",
+        "mains": "Motors on the alternating current of the mains are often built differently and are not worked out here. They too draw a lot of current while they stand still. That is why the light may dim for a moment when a large motor starts.",
+        "link_homopolar": "Where the force in a motor comes from:"
+      },
+      "sweet": {
+        "trick": "A motor sets its own current. Load it more and it turns a little slower. Its back-voltage falls, and the current grows just as far as the load demands. This brake works only while the motor turns. Hold it still, and the brake is gone.",
+        "voltage": "On half the voltage half the current flows through the standing motor, and it makes a quarter of the heat: after ten seconds it is only at 52 °C. On 3.5 V this motor could, in the model, even stay stuck without ever reaching 100 °C.",
+        "start": "When it is switched on, too, a motor stands still for a moment and takes the full current. Because this small motor speeds up very quickly, it hardly warms.",
+        "best": "It uses the current best under a small load. At 8 mN·m, 87 % of the power becomes motion in the model; that is about a sixteenth of the load that stops the cold motor.",
+        "link_fuse": "What protects cables from too much current:"
+      },
+      "symbols": {
+        "I": "Current through the winding",
+        "U": "Supply voltage",
+        "k": "Back-voltage per angular speed, 0.0234",
+        "omega": "Angular speed, 2π times the turns a second",
+        "R": "Resistance of the winding",
+        "P": "Heat every second",
+        "M": "Torque of the load",
+        "Mf": "Torque of the friction in the motor",
+        "kt": "Torque per ampere, the same number as above, 0.0234",
+        "R25": "Resistance at 25 °C, 2.18 Ω",
+        "alpha": "Increase of the resistance per degree, 0.00385",
+        "T": "Temperature of the winding",
+        "TG": "Temperature of the housing",
+        "t": "Time",
+        "C": "Heat that warms the winding by one degree, 3.87",
+        "CG": "The same for the housing, 58.4 (assumed)",
+        "r": "Thermal resistance from winding to housing, 3.1",
+        "rG": "Thermal resistance from housing to air, 14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stallcurrent": {
+          "stall": {
+            "title": "Current of the standing motor: 5.5 A",
+            "setting": "12 V, the shaft held, the motor cold.",
+            "reads": "The current above the wire.",
+            "why": "Tests that without back-voltage only the resistance limits the current. The data sheet gives 5500 mA."
+          },
+          "idle": {
+            "title": "Speed without a load: 4860 a minute",
+            "setting": "12 V, the shaft free, no load.",
+            "reads": "The speed beside the drum.",
+            "why": "Tests that the motor speeds up until its back-voltage almost cancels the supply. The figure for k is rounded, so half a per cent of difference is allowed."
+          },
+          "best": {
+            "title": "Best efficiency: 87 %",
+            "setting": "12 V, load 8.25 mN·m, the motor cold.",
+            "reads": "The efficiency.",
+            "why": "Tests how the power divides into motion, friction and heat. The data sheet rounds to a whole per cent."
+          },
+          "lasting": {
+            "title": "Current the winding bears for good: 1.25 A",
+            "setting": "12 V, load 28.6 mN·m: with it almost exactly this current flows.",
+            "reads": "The dashed line in the chart.",
+            "why": "Tests at which current the winding is just at 100 °C after a long time. The data sheet gives 1250 mA."
+          },
+          "joule": {
+            "title": "Heat in the standing motor: 66 W",
+            "setting": "12 V, the shaft held, the motor cold.",
+            "reads": "The heat in the winding.",
+            "why": "Tests Joule's law at the whole voltage."
+          },
+          "time": {
+            "title": "From cold to 100 °C: 6.7 s",
+            "setting": "12 V, the shaft held until the page stops.",
+            "reads": "The time after which the winding is at 100 °C.",
+            "why": "Tests the stepwise calculation with a second, simpler method. This time has not been measured.",
+            "step": "In every ten-thousandth of a second: heat in, 144 / R(T); heat out, the difference to the housing over 3.1 K/W. What is left, divided by 3.87 J/K, warms the winding. After 67,025 such steps it is at 100 °C."
+          }
+        }
+      },
+      "symbols": {
+        "stallcurrent_U": "Supply voltage",
+        "stallcurrent_k": "Back-voltage per angular speed, 0.0234",
+        "stallcurrent_I": "Current through the winding",
+        "stallcurrent_P": "Heat every second",
+        "stallcurrent_T": "Temperature of the winding",
+        "stallcurrent_TG": "Temperature of the housing",
+        "stallcurrent_t": "Time",
+        "stallcurrent_C": "Heat that warms the winding by one degree, 3.87",
+        "stallcurrent_CG": "The same for the housing, 58.4 (assumed)",
+        "stallcurrent_r": "Thermal resistance from winding to housing, 3.1",
+        "stallcurrent_rG": "Thermal resistance from housing to air, 14",
+        "stallcurrent_R": "Resistance at 25 °C, 2.18 Ω",
+        "stallcurrent_RT": "Resistance of the winding at the temperature T",
+        "stallcurrent_I0": "Current without a load, 0.026 A",
+        "stallcurrent_IA": "Current of the standing motor",
+        "stallcurrent_n0": "Speed without a load",
+        "stallcurrent_eta": "Best efficiency",
+        "stallcurrent_Tm": "Highest temperature of the winding, 100 °C",
+        "stallcurrent_TU": "Temperature of the air, 25 °C",
+        "stallcurrent_Rm": "Resistance of the winding at 100 °C, 2.81 Ω"
+      }
+    }
+  }
+}

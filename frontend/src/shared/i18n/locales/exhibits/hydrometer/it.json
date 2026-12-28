@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "hydrometer": {
+      "at": {
+        "float": "In un bicchiere c’è acqua, nell’altro succo d’uva. In entrambi sta lo stesso galleggiante: sotto un corpo largo con un peso nel piede, sopra uno stelo sottile con una scala. Nel succo sporge di più. Dove la superficie taglia lo stelo si legge quanto zucchero c’è nel succo.",
+        "set": "Renda il succo più dolce, raffreddi o scaldi i due bicchieri e scelga uno stelo più sottile o più spesso. La lente mostra la scala alla superficie."
+      },
+      "view_scene": "Lo stesso galleggiante nell’acqua e nel succo d’uva, più alto nel succo; accanto, la scala alla superficie, ingrandita",
+      "view_stems": "Le scale di tre steli spessi 4, 6 e 8 mm: più lo stelo è sottile, più le tacche sono distanti",
+      "scene": {
+        "water": "Acqua",
+        "juice": "Succo d’uva",
+        "lens": "Scala ingrandita",
+        "off": "Fine della scala"
+      },
+      "stems": {
+        "name": "Stelo di {{mm}} mm",
+        "ten": "10 °Oe: {{mm}} mm",
+        "last": "fino a {{last}} °Oe"
+      },
+      "play": {
+        "title": "Il succo più dolce solleva di più",
+        "hint": "Cambi lo zucchero e guardi di quanto lo stelo esce dal succo.",
+        "caption": "La tacca colorata sullo stelo è lo zero: nell’acqua a 20 °C sta esattamente alla superficie. Nei bicchieri le larghezze sono disegnate il doppio delle altezze. Nella lente ogni tacca piccola è un grado Oechsle, o cinque se lo stelo è spesso.",
+        "sugar": "Zucchero nel succo",
+        "stem": "Spessore dello stelo",
+        "celsius": "Temperatura dei due bicchieri",
+        "stem_hint": "Il galleggiante pesa sempre 40 g e sullo stelo stanno 170 mm di scala. Entrambi i valori li abbiamo scelti noi.",
+        "celsius_hint": "La scala vale a 20 °C.",
+        "reads": "Lettura nel succo",
+        "sugar_read": "Zucchero secondo la lettura",
+        "water_reads": "Lettura nell’acqua",
+        "density": "Densità del succo a 20 °C",
+        "displaced": "Succo spostato",
+        "degree": "Larghezza di un grado alla superficie",
+        "alcohol": "Alcol possibile nel vino",
+        "status": {
+          "read": "Lo zero sta {{mm}} mm sopra il succo. Si leggono {{reads}} °Oechsle, cioè {{sugar}} g di zucchero per litro.",
+          "temperature": "A {{celsius}} °C si leggono {{reads}} °Oechsle invece di {{right}}. Se ne dedurrebbero {{sugar}} g di zucchero per litro. Sono {{real}} g.",
+          "off": "Il succo solleva fuori tutta la scala. Con questo stelo finisce già a {{last}} °Oechsle."
+        }
+      },
+      "model": {
+        "intro": "Un galleggiante affonda finché il liquido che sposta pesa quanto lui. È il principio di Archimede. Lo zucchero rende il succo più denso: un litro pesa più di un litro d’acqua. Il galleggiante deve quindi spostarne meno e sta più in alto.",
+        "float": "La massa del galleggiante è la densità del liquido per il volume spostato. Il nostro galleggiante da 40 g sposta 40,1 cm³ d’acqua, ma solo 37,1 cm³ di succo con 180 g di zucchero per litro.",
+        "rise": "Quello che non viene più spostato esce lungo lo stelo. Qui sono 2,9 cm³. Su uno stelo spesso 6 mm fanno 104 mm.",
+        "degrees": "I gradi Oechsle dicono di quanti millesimi il succo è più denso dell’acqua a 20 °C. Con 180 g di zucchero per litro sono 79.",
+        "sugar": "Il galleggiante conosce solo la densità, non lo zucchero. Funziona lo stesso, perché nel succo d’uva è sciolto soprattutto zucchero. Acidi e minerali pesano un po’ anche loro. Quanto zucchero corrisponde a quale densità sta in una tabella.",
+        "harvest": "Per chi coltiva la vite è un indizio importante di quando vendemmiare, accanto all’acidità e alla maturazione degli acini. Nella Svizzera tedesca l’ordinanza sul vino richiede, per i vini a denominazione di origine controllata, almeno 15,8 °Brix per le uve bianche e 17,0 °Brix per quelle rosse; secondo la sua tabella sono 64,5 e 69,7 °Oechsle. I °Brix indicano quanti grammi di zucchero ci sono in 100 g di una soluzione di zucchero puro che devia la luce con la stessa forza. Alla consegna dell’uva però non si misura con il galleggiante, ma con un rifrattometro, che ricava lo zucchero da come il succo devia la luce.",
+        "wine": "Nel vino finito la scala non vale più. Lo zucchero è diventato alcol, che è più leggero dell’acqua."
+      },
+      "computed": {
+        "table": "Densità, zucchero e alcol possibile vengono da una tabella per il mosto d’uva dell’Organizzazione internazionale della vigna e del vino (OIV). La pagina prende una riga ogni dieci e traccia rette fra l’una e l’altra. Le tabelle non concordano del tutto: per lo stesso succo l’ordinanza svizzera dà 79,4 °Oechsle, la pagina 80,2. Alcuni testi contano semplicemente i grammi oltre 1000 in un litro. Così si ottengono quasi 2 gradi in meno, perché un litro d’acqua a 20 °C pesa solo 998 g.",
+        "warm": "Il succo caldo si dilata e diventa meno denso, e il galleggiante affonda di più. Anche il suo vetro si dilata, ma molto meno. L’OIV indica per l’acqua e per il mosto di quanto si scosta la lettura. A 30 °C il galleggiante nel succo con 180 g di zucchero segna 75,6 invece di 79,0 °Oechsle, e se ne dedurrebbero 171 g.",
+        "correction": "Così dalla densità a 20 °C si ricava quello che il galleggiante segna a un’altra temperatura. Sotto i 20 °C la correzione è negativa. Dipende un po’ dalla lettura stessa. Perciò la pagina la calcola otto volte di seguito; dopo non cambia più nulla.",
+        "left_out": "È tralasciato il succo che risale un poco lungo lo stelo. Con la tensione superficiale dell’acqua, 0,072 N/m, fa affondare uno stelo di 6 mm di circa 5 mm in più. In quale punto di questo bordo si deve leggere è scritto sullo strumento. Mancano anche le bolle di gas del succo che fermenta. E la pagina non calcola come l’uva diventa più dolce sulla vite."
+      },
+      "sweet": {
+        "answer": "Il galleggiante pesa il succo, e lo zucchero pesa con lui. Il trucco è lo stelo sottile. Il succo con 180 g di zucchero per litro è più denso dell’acqua di quasi l’8 %. Ma il poco volume che al galleggiante non serve più deve uscire tutto lungo lo stelo. Più lo stelo è sottile, più quel tratto è lungo. Ingrandisce la differenza come una lente.",
+        "caption": "Lo stesso galleggiante con tre steli, la scala sempre lunga 170 mm. Le larghezze sono disegnate il doppio delle altezze. Verso il basso le tacche si avvicinano.",
+        "degree": "È la larghezza di un grado Oechsle sullo stelo. Uno stelo spesso la metà ha un quarto della sezione, e ogni grado diventa quattro volte più largo. In un succo più denso si restringe: con 6 mm misura 1,42 mm allo zero e 1,11 mm a 130 °Oechsle.",
+        "set": "Il prezzo è la portata. Con 4 mm la scala arriva a 56 °Oechsle, con 6 mm a 136. Per essere precisi e arrivare lontano servono più galleggianti: per i vini dolci e il mosto l’OIV richiede una serie di cinque, ognuno per il proprio tratto di densità.",
+        "links": "Come Archimede verificò l’oro con la spinta, perché un diavoletto affonda e come la luce tradisce lo zucchero:"
+      },
+      "symbols": {
+        "m": "la massa del galleggiante, 40 g",
+        "rho": "la densità del succo",
+        "rhoW": "la densità dell’acqua a 20 °C, 0,998203",
+        "V": "il volume spostato",
+        "h": "quanto lo zero sta sopra la superficie",
+        "A": "la sezione dello stelo",
+        "n": "i gradi Oechsle",
+        "rhot": "la densità segnata dal galleggiante",
+        "rho20": "la densità del succo a 20 °C",
+        "c": "la correzione della tabella",
+        "t": "la temperatura",
+        "b": "la larghezza di un grado sullo stelo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hydrometer": {
+          "table": {
+            "title": "Succo con 175 g di zucchero per litro: densità 1,0751",
+            "setting": "175 g di zucchero per litro, 20 °C.",
+            "reads": "La densità del succo a 20 °C.",
+            "why": "Confronta le rette della pagina con una riga della tabella dell’OIV che la pagina non contiene."
+          },
+          "swiss": {
+            "title": "Secondo l’ordinanza svizzera sul vino: 79,4 °Oechsle",
+            "setting": "182,9 g di zucchero per litro. In entrambe le tabelle è la riga di 19,2 °Brix.",
+            "reads": "I gradi Oechsle a 20 °C.",
+            "why": "Confronta due tabelle ufficiali. La pagina usa la densità dell’OIV e ottiene 80,2, quasi l’1 % in più."
+          },
+          "alcohol": {
+            "title": "Da 80 °Oechsle si ottiene il 10,6 % di alcol",
+            "setting": "182,5 g di zucchero per litro, cioè 80,0 °Oechsle.",
+            "reads": "L’alcol possibile.",
+            "why": "Confronta la tabella dell’OIV con il dato della Wikipedia in tedesco. La pagina ottiene il 10,8 %. Quanto alcol il lievito ricava dallo zucchero è un’ipotesi, e le due fonti ne fanno di diverse."
+          },
+          "warm": {
+            "title": "Succo a 27 °C: 2,36 g per litro in meno",
+            "setting": "193,4 g di zucchero per litro a 27 °C. Il galleggiante segna una densità di 1,080.",
+            "reads": "La differenza fra la densità a 20 °C e quella segnata.",
+            "why": "Confronta con una riga della tabella dell’OIV che sta fra quelle della pagina. La retta della pagina dà 2,40."
+          },
+          "rise": {
+            "title": "Di quanto esce lo stelo: 109,5 mm",
+            "setting": "191,9 g di zucchero per litro, 20 °C, stelo di 6 mm.",
+            "reads": "L’altezza dello zero sopra il succo.",
+            "why": "Verifica la strada dal principio di Archimede alla tacca sullo stelo.",
+            "step": "40 g spostano 40 / 0,998203 = 40,072 cm³ d’acqua e 40 / 1,0818 = 36,975 cm³ di succo. La differenza è 3,097 cm³. La sezione dello stelo è π · 0,6² / 4 = 0,2827 cm²: 3,097 / 0,2827 = 10,95 cm."
+          },
+          "thin": {
+            "title": "Su uno stelo spesso un grado è largo solo 0,68 mm",
+            "setting": "191,9 g di zucchero per litro, 20 °C, stelo di 8 mm.",
+            "reads": "La larghezza di un grado alla superficie.",
+            "why": "Verifica che uno stelo spesso il doppio riduce i gradi a un quarto.",
+            "step": "Con uno stelo di 4 mm e 0,12566 cm² un grado è largo 40 · 0,998203 / (1000 · 0,12566 · 1,0818²) = 0,2715 cm. A 8 mm la sezione è quattro volte più grande: 2,715 mm / 4 = 0,679 mm."
+          }
+        }
+      },
+      "symbols": {
+        "hydrometer_rho": "la densità del succo",
+        "hydrometer_rhoW": "la densità dell’acqua a 20 °C, 0,998203",
+        "hydrometer_s": "lo zucchero nel succo",
+        "hydrometer_m": "la massa del galleggiante, 40 g",
+        "hydrometer_d": "lo spessore dello stelo",
+        "hydrometer_rho12": "le densità delle due righe vicine",
+        "hydrometer_s12": "lo zucchero delle due righe vicine",
+        "hydrometer_n": "i gradi Oechsle",
+        "hydrometer_a": "l’alcol possibile",
+        "hydrometer_a12": "l’alcol delle due righe vicine",
+        "hydrometer_c": "la correzione",
+        "hydrometer_rho20": "la densità a 20 °C",
+        "hydrometer_rhot": "la densità segnata",
+        "hydrometer_h": "quanto lo zero sta sopra il succo",
+        "hydrometer_b": "la larghezza di un grado sullo stelo"
+      }
+    }
+  }
+}

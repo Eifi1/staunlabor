@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "camouflage": {
+      "at": {
+        "skin": "A la izquierda hay un milímetro cuadrado de la piel de una sepia, muy ampliado. Los puntos son saquitos llenos de pigmento, amarillo, rojo o marrón, llamados cromatóforos. A la derecha está el animal entero sobre su fondo: desde tan lejos ya no se ven los puntos, solo su mezcla.",
+        "play": "Abra usted mismo los puntos hasta que el animal desaparezca, o deje que la página acierte con el fondo. Entonces todos los puntos se mueven a la vez: unos se abren, otros vuelven de golpe. Pruebe también con el alga verde.",
+        "real": "Una sepia viva cambia de color y de dibujo en menos de un segundo. No necesita para ello pigmento nuevo: alrededor de cada saquito hay músculos, y el cerebro los gobierna por medio de nervios."
+      },
+      "play": {
+        "title": "Piel y fondo",
+        "hint": "Elija un fondo y mueva los tres controles, o deje que la piel se ajuste al fondo.",
+        "match": "Ajustar",
+        "slack": "Soltar",
+        "ground": "Fondo",
+        "grounds": {
+          "sand": "Arena",
+          "gravel": "Grava",
+          "rock": "Roca",
+          "weed": "Alga"
+        },
+        "caption": "A la izquierda los puntos crecen y se encogen; donde se superponen, se oscurece. A la derecha el animal tiene en todas partes la mezcla calculada. Esta página no dibuja los motivos que muestran los animales de verdad.",
+        "yellow": "Puntos amarillos abiertos",
+        "yellow_hint": "0 % significa que los músculos están flojos y el punto es pequeño. 100 % significa que está abierto del todo. Entre ambos cuenta el área.",
+        "red": "Puntos rojos abiertos",
+        "red_hint": "Como los amarillos. El rojo deja poco verde y casi nada de azul.",
+        "brown": "Puntos marrones abiertos",
+        "brown_hint": "Como los amarillos. El marrón absorbe casi toda la luz y oscurece la piel.",
+        "status": {
+          "same": "Diferencia {{d}}: la piel apenas se distingue del fondo.",
+          "lighter": "Diferencia {{d}}: la piel es, sobre todo, más clara que el fondo.",
+          "darker": "Diferencia {{d}}: la piel es, sobre todo, más oscura que el fondo.",
+          "tint": "Diferencia {{d}}: la piel tiene, sobre todo, otro color que el fondo.",
+          "nearest": "En este modelo no se le acerca más."
+        },
+        "tiles": {
+          "covered": "Piel cubierta de puntos",
+          "light": "Luz que vuelve",
+          "best": "Menor diferencia en este fondo",
+          "time": "Tiempo hasta el mejor ajuste"
+        }
+      },
+      "scene": {
+        "near": "1 mm de piel, muy de cerca",
+        "far": "El animal de lejos",
+        "slack": "Músculos flojos",
+        "pulled": "Músculos tirando"
+      },
+      "view_skin": "A la izquierda, un milímetro cuadrado de piel con puntos de color; a la derecha, el animal entero sobre su fondo",
+      "view_sac": "El mismo punto dos veces: pequeño con los músculos flojos y abierto del todo",
+      "model": {
+        "intro": "Un punto de color es un saquito elástico lleno de granos de pigmento. Cuando tiran los músculos de alrededor, se convierte en un disco ancho y fino. Cuando sueltan, vuelve de golpe. La sepia tiene de 35 a 50 puntos por milímetro cuadrado; esta página cuenta con 42, de ellos 11 amarillos, 11 rojos y 20 marrones. Ese reparto es elección nuestra.",
+        "area": "El área de un punto, de la más pequeña a la más grande. Abierto del todo mide 300 µm de ancho. Su área crece un 500 %, es decir, hasta seis veces; leído así, en reposo mide 122 µm de ancho.",
+        "cover": "Qué parte de la piel cubren los puntos de un color si están esparcidos al azar y pueden superponerse.",
+        "cover_numbers": "En este modelo, los tres colores juntos cubren el 39 % de la piel con los músculos flojos y el 95 % con los puntos abiertos del todo. En el animal de verdad los puntos no están al azar: los claros y los oscuros tienden a alternarse.",
+        "mix": "Lo que la piel devuelve de la luz, calculado por separado para rojo, verde y azul. Bajo los puntos hay una capa clara que devuelve por igual todos los colores. Cada pigmento quita algo a la luz solo donde están sus puntos.",
+        "grounds": "Así, en este modelo la piel va del 56 % de la luz, clara y casi gris, al 11 %, marrón oscuro. Acierta con la arena, la grava y la roca con una diferencia de 1,0 como mucho. Con el alga verde fracasa, con 24,2: los tres pigmentos dejan pasar más rojo que verde. Los animales de verdad tienen además, bajo los puntos, células con brillos azules o verdeazulados, los iridóforos. Aquí faltan.",
+        "blind": "Según los experimentos de Lydia Mäthger y otros, las sepias no distinguen los colores. Aun así, los colores de la mayoría de los animales camuflados que midieron Chuan-Chin Chiao y otros se parecían a los de su fondo. Cómo lo logran sin ver colores no está aclarado. Esta página busca viendo los colores: muestra lo que puede la piel, no cómo decide el animal.",
+        "to_morpho": "Color sin pigmento alguno, solo con capas finas:",
+        "to_moth": "Un camuflaje que no cambia un animal, sino una especie, a lo largo de generaciones:"
+      },
+      "symbols": {
+        "a": "área de un punto",
+        "a0": "área en reposo",
+        "a1": "área abierto del todo",
+        "x": "cuánto está abierto el punto, de 0 a 1",
+        "c": "parte cubierta de la piel",
+        "n": "puntos por milímetro cuadrado",
+        "R": "parte de la luz que la piel devuelve",
+        "R0": "parte que devuelve la capa clara, 0,8",
+        "ci": "parte de la piel cubierta por los puntos del color i",
+        "Ti": "parte de la luz que deja pasar un punto del color i",
+        "dE": "diferencia entre dos colores",
+        "dL": "diferencia de luminosidad, que va de 0 para el negro a 100 para el blanco",
+        "dab": "diferencias entre verde y rojo y entre azul y amarillo",
+        "xt": "cuánto está abierto el punto tras el tiempo t",
+        "xab": "cuánto está abierto antes y después",
+        "t": "tiempo desde que los músculos recibieron la orden",
+        "tau": "duración: 0,22 al abrir, 0,30 al cerrar"
+      },
+      "computed": {
+        "difference": "La distancia entre dos colores en el espacio de color CIELAB, que imita la visión humana. A partir de unos 2,3 la diferencia empieza a notarse. Eso vale para nuestros ojos; los peces ven de otro modo.",
+        "match": "Para ajustar la piel, la página prueba las tres aberturas, primero de diez en diez y luego, alrededor de la mejor, de tres en tres y de una en una, y se queda con las de menor diferencia.",
+        "change": "El área cambia de manera uniforme hasta llegar a su meta. En películas de una sepia sedada, una abertura duró de media 4,41 imágenes de 0,05 s y un cierre 5,90; los tiempos sueltos variaban mucho. Aquí cada punto tarda exactamente eso, vaya lo lejos que vaya. Se midió en partes de diez puntos mucho más pequeños y en movimientos de distinta amplitud; que un punto grande entero tarde lo mismo es una suposición nuestra. Los músculos abren; lo que encoge el saquito es su propia tensión.",
+        "chosen": "El tamaño, el número y los tiempos de los puntos vienen de fuentes. Los colores de los tres pigmentos, de la capa clara y de los cuatro fondos los hemos elegido nosotros, no están medidos. Por eso también las diferencias y los porcentajes de esta página son los del modelo.",
+        "left_out": "Faltan las células con brillos, el relieve de la piel, los motivos y que un punto también puede aclararse al abrirse. En el animal de verdad un punto cambia de color con la edad, del amarillo, pasando por el naranja y el rojo, al oscuro."
+      },
+      "sweet": {
+        "trick": "Siempre hay la misma cantidad de pigmento. Solo cambia el área sobre la que está. Encogido, el saquito es un punto pequeño que deja libre casi toda la piel clara. Abierto, se pone como un filtro de color delante de seis veces más.",
+        "caption": "El mismo punto en reposo y abierto del todo, a la misma escala, con los mismos 70 granos de pigmento. En realidad son muchos más. Alrededor de cada saquito hay de 10 a 25 músculos, según la fuente; aquí hay dibujados 15.",
+        "print": "Una imagen impresa hace algo parecido: con pocos colores y puntos de distinto tamaño, el ojo mezcla todos los demás. Solo que en el papel los puntos están quietos. En la piel, en este modelo, cada uno se vuelve a fijar en menos de un tercio de segundo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "camouflage": {
+          "small": {
+            "title": "Un punto en reposo mide 122 µm de ancho",
+            "setting": "Todos los músculos flojos.",
+            "reads": "Ancho de un punto sin que nada tire de él.",
+            "why": "Comprueba que los dos datos de las fuentes, el ancho mayor y el crecimiento, están bien combinados.",
+            "step": "El área crece un 500 %, es decir, hasta seis veces. El ancho crece con la raíz cuadrada de eso: 300 µm entre 2,449."
+          },
+          "crowded": {
+            "title": "Abiertos del todo, los puntos cubren el 95 % de la piel",
+            "setting": "Los tres colores abiertos del todo.",
+            "reads": "Parte de la piel sobre la que hay al menos un punto.",
+            "why": "Comprueba la superposición: uno al lado de otro, los 42 discos darían 2,97 veces la piel.",
+            "step": "En un milímetro cuadrado, 42 discos de 0,3 mm de ancho suman 2,97 mm² de área. Esparcidos al azar dejan libre la parte e elevado a −2,97, cerca del 5 %."
+          },
+          "eight": {
+            "title": "Ocho casos dan el mismo color",
+            "setting": "Amarillo abierto del todo, rojo al 21 %, marrón al 71 %: el mejor ajuste a la grava.",
+            "reads": "Luz roja que la piel devuelve.",
+            "why": "Comprueba la fórmula de la mezcla por un segundo camino, el de los impresores.",
+            "step": "Cada lugar de la piel tiene o no tiene un punto amarillo, uno rojo, uno marrón: ocho casos. Sus áreas son productos de las de cada color, y cada caso devuelve su parte de luz. Sumado todo, da lo mismo que el producto."
+          },
+          "opening": {
+            "title": "Un punto se abre en 0,22 s",
+            "setting": "Desde flojo del todo hasta abierto del todo.",
+            "reads": "Tiempo hasta que el último punto está abierto.",
+            "why": "Comprueba que una abertura dura aquí lo que se midió de media en partes de puntos pequeños en la película de una sepia.",
+            "step": "De media 4,41 imágenes de la película, cada una 0,050 s después de la anterior: 0,2205 s."
+          },
+          "grey": {
+            "title": "El gris medio tiene luminosidad 50",
+            "setting": "La piel sobre grava; se calcula con un gris que devuelve el 18,4 % de la luz.",
+            "reads": "Luminosidad en el espacio de color CIELAB.",
+            "why": "Comprueba el paso de la luz a la luminosidad tal como la siente el ojo. La fuente redondea, por eso se admite una milésima."
+          },
+          "black_white": {
+            "title": "Del negro al blanco hay 100",
+            "setting": "Todos los puntos abiertos; se comparan el blanco puro y el negro puro.",
+            "reads": "Diferencia entre los dos colores.",
+            "why": "Comprueba en sus dos extremos la medida con que esta página compara piel y fondo."
+          }
+        }
+      },
+      "symbols": {
+        "camouflage_d0": "ancho de un punto en reposo",
+        "camouflage_d1": "ancho abierto del todo",
+        "camouflage_c": "parte cubierta de la piel",
+        "camouflage_n": "puntos por milímetro cuadrado",
+        "camouflage_R": "parte de la luz roja que la piel devuelve",
+        "camouflage_R0": "parte que devuelve la capa clara, 0,8",
+        "camouflage_j": "número del caso",
+        "camouflage_w": "arriba: hay punto; abajo: no hay punto",
+        "camouflage_ci": "parte cubierta por los puntos del color i",
+        "camouflage_T": "parte de la luz roja que deja pasar un punto",
+        "camouflage_tau": "duración de la abertura",
+        "camouflage_L": "luminosidad, de 0 a 100",
+        "camouflage_Y": "parte de la luz que vuelve",
+        "camouflage_dE": "diferencia entre dos colores",
+        "camouflage_dL": "diferencia de luminosidad",
+        "camouflage_dab": "diferencias de color"
+      }
+    }
+  }
+}

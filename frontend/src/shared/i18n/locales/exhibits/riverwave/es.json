@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "riverwave": {
+      "at": {
+        "river": "Un río se lanza por un umbral y una rampa. Abajo, el agua fina y rápida choca con agua profunda y lenta, y en la frontera hay una ola. Una surfista va sobre ella y no avanza.",
+        "page": "Aquí ve el río de lado, a la mitad de su velocidad real. Los copos claros van con el agua, de izquierda a derecha. La ola corre hacia ellos hasta que encuentra su sitio en la rampa."
+      },
+      "view_scene": "Un río en corte longitudinal: agua fina baja disparada por una rampa y choca con agua profunda; en la ola que hay entre ambas va una surfista",
+      "view_chart": "Gráfico: la velocidad del agua y la de la ola en cada punto de la rampa; donde se cruzan las líneas, la ola está quieta",
+      "view_heights": "Gráfico: cuanto más hondo es el río al pie de la rampa, más baja es la ola quieta",
+      "scene": {
+        "water": "Agua, río abajo: {{speed}} m/s",
+        "wave": "Ola, río arriba: {{speed}} m/s",
+        "depths": "Hondura antes {{thin}} m, detrás {{deep}} m",
+        "gone": "Ya no hay ola"
+      },
+      "chart": {
+        "axis": "Distancia al extremo alto de la rampa, m",
+        "water": "Velocidad del agua río abajo, m/s",
+        "wave": "Velocidad de la ola en contra, m/s"
+      },
+      "heights": {
+        "axis": "Profundidad del río al pie de la rampa, m",
+        "height": "Altura de la ola quieta, m",
+        "caption": "El río del principio. Entre las líneas discontinuas, la ola se mantiene. A la izquierda el agua se la lleva; a la derecha se escapa por encima del umbral."
+      },
+      "play": {
+        "title": "Mantenga la ola en su sitio",
+        "hint": "Espere a que la ola se quede quieta. Cambie entonces la profundidad al pie de la rampa y mire adónde va la ola.",
+        "caption": "El lecho y las profundidades están a escala. La curva de la ola, la espuma y la surfista están dibujadas libremente. Cuanto más rápidas el agua y la ola, más largas sus flechas: si miden lo mismo, la ola está quieta.",
+        "chart_caption": "Donde se cruzan las líneas, la ola está quieta. A la izquierda el agua es más rápida y la arrastra hacia abajo; a la derecha es más rápida la ola y sube. Los puntos son la ola ahora, la raya gris es el final de la rampa. La imagen termina en 8 m/s.",
+        "level": "Profundidad al pie de la rampa",
+        "level_hint": "Así de hondo es el río más allá de la rampa. En un río de verdad depende del lecho más abajo.",
+        "flow": "Caudal por metro de anchura",
+        "flow_hint": "2 m²/s significa que por cada metro de anchura pasan 2 m³ por segundo. Aquí la profundidad de abajo se queda como usted la pone; en un río de verdad subiría también.",
+        "ramp": "Altura de la rampa",
+        "ramp_hint": "Cuánto más bajo está el lecho en el extremo inferior. La rampa mide 4 m de largo.",
+        "bring_back": "Recuperar la ola",
+        "tiles": {
+          "lowest": "La ola se mantiene desde una profundidad de",
+          "highest": "y hasta una profundidad de",
+          "step": "Altura de la ola quieta",
+          "froude": "Número de Froude antes de ella",
+          "power": "Potencia que se traga"
+        },
+        "status": {
+          "drowned": "El río es demasiado hondo abajo: la ola ha subido la rampa y ha pasado por encima del umbral. Puede mantenerse hasta {{highest}} m.",
+          "swept": "El río es demasiado poco hondo abajo: el agua se ha llevado la ola. Puede mantenerse desde {{lowest}} m.",
+          "stands": "La ola está quieta. El agua se lanza hacia ella a {{water}} m/s, e igual de rápido corre ella en contra.",
+          "creeps": "A {{water}} m/s, la ola y el agua van casi igual de rápido. La ola ya apenas se arrastra.",
+          "climbs": "La ola corre a {{wave}} m/s contra el agua, que solo va a {{water}} m/s. Así gana terreno río arriba.",
+          "falls": "El agua viene a {{water}} m/s y la ola corre en contra a solo {{wave}} m/s. El río se la lleva hacia abajo."
+        }
+      },
+      "model": {
+        "intro": "Aquí la ola es un escalón en el agua: a la izquierda fina y rápida, a la derecha profunda y lenta. Un escalón así no se queda quieto sin más. El agua profunda empuja más que la fina, y por eso el escalón corre río arriba. Lo rápido que va se deduce de que se conservan el agua y el momento lineal:",
+        "wave": "Es la velocidad de la ola sobre el agua que le viene de frente. Cuanto más alto el escalón, más rápido corre. Si fuera diminuto, iría a √(g·h₁), como cualquier ola larga en agua poco profunda.",
+        "stands": "Al mismo tiempo, el agua la arrastra río abajo. Si es más rápida que el agua, avanza. Si es más lenta, se la lleva la corriente. Si van igual de rápido, está quieta, vista desde la orilla. En el río del principio eso ocurre 3,0 m más abajo del umbral: allí el agua llega a 5,1 m/s con 39 cm de profundidad, y detrás de la ola tiene 1,25 m.",
+        "place": "Que además se quede allí se debe a la rampa. Si la ola resbala más abajo, el agua que tiene detrás es más honda. Se vuelve más rápida, al pie corre a 6,1 m/s contra 5,5 m/s, y sube de nuevo. Si llega demasiado arriba, el agua de detrás es menos honda. Entonces es más lenta que el río y este la baja.",
+        "level": "Más allá de la rampa el lecho es llano, y nada sujeta la ola en un sitio. Por eso, en este modelo, solo se mantiene si el río tiene abajo entre 1,33 y 1,85 m de profundidad. Con menos, el agua se la lleva. Con más, se escapa por encima del umbral.",
+        "froude": "El número de Froude compara la velocidad del agua con la de una ola diminuta sobre ella. Por encima de 1 ninguna ola diminuta consigue ir río arriba, solo un escalón. En el río del principio vale 2,6. El ingeniero hidráulico Peter Rutschmann, de la Universidad Técnica de Múnich, dijo en 2014 en la revista TEC21 que la mejor ola para surfear se da probablemente entre 1,7 y 4,5. Por encima, dijo, empieza el rodillo de espuma.",
+        "surfer": "¿Y la surfista? La ola está inclinada, y ella se desliza sin parar hacia abajo, es decir, río arriba. El agua que pasa disparada bajo la tabla tira de ella río abajo. Si ambas cosas se compensan, se queda en el sitio. El modelo calcula solo el agua, no a ella.",
+        "link_jump": "El mismo escalón, como anillo en el fregadero:"
+      },
+      "computed": {
+        "sill": "Al final del umbral el agua va justo tan rápido como una ola diminuta sobre ella: el número de Froude es 1. Con 2 m²/s tiene allí 74 cm de profundidad. En la rampa se vuelve más rápida y más fina:",
+        "ramp": "A la izquierda está la altura a la que su energía podría levantar el agua. A la derecha, esa misma altura en el umbral más lo que se ha bajado. La ecuación tiene una segunda solución, profunda. Calculada desde el río de abajo rampa arriba, da la profundidad detrás de la ola.",
+        "belanger": "Cuando la ola está quieta, la primera fórmula se convierte en la ecuación de Bélanger. Dice cuánto más honda es el agua detrás del escalón. En el río del principio es 3,2 veces más honda.",
+        "power": "Una ola quieta necesita energía todo el tiempo. Convierte el desnivel del río en remolinos y calor: en el río del principio, 6,3 kW por cada metro de anchura.",
+        "held": "La ola avanza a pasos pequeños, de 0,02 s como mucho: la diferencia entre su velocidad y la del agua, por el tiempo.",
+        "assumed": "Unos 5 m/s y a veces solo 40 cm de profundidad: así describe Wikipedia el agua en la ola del Eisbach, en Múnich, y así se ha elegido el río del principio. La rampa y la profundidad al pie son supuestas, pues no hemos encontrado ninguna medición del lecho. Mientras la ola se desplaza, el modelo cuenta detrás de ella con tanta agua como delante.",
+        "left_out": "Sin calcular: la forma de la ola, y por tanto tampoco si es lisa o espumosa. Faltan además el rozamiento, el aire en el agua, las orillas y las piezas que desvían el agua hacia arriba al final de la rampa. La presión en el agua se toma como si estuviera en reposo.",
+        "link_swell": "Olas que sí viajan muy lejos:"
+      },
+      "sweet": {
+        "trick": "La ola no se ha parado en absoluto. Corre, y el río corre por debajo de ella, como una cinta de correr bajo una corredora.",
+        "edge": "En el modelo la ola es más alta cuanto menos hondo es el río abajo: 47 cm con 1,80 m de profundidad, 96 cm con 1,35 m. Por debajo de 1,33 m desaparece. La ola más alta está, pues, a punto de desaparecer.",
+        "eisbach": "Lo delicada que es una ola de río se vio en Múnich. Tras la limpieza del Eisbach en el otoño de 2025 ya no se formó ninguna ola para surfear. La ciudad, los surfistas y los científicos estimaron que se había retirado demasiado sedimento. En la Pascua de 2026 unos desconocidos volvieron a amontonar grava, y la ola regresó. Si lo decisivo fue la profundidad detrás de la ola, como en el modelo, no lo sabemos."
+      },
+      "symbols": {
+        "c": "velocidad de la ola sobre el agua que tiene delante",
+        "g": "aceleración de la gravedad, 9,81",
+        "h1": "profundidad del agua antes de la ola",
+        "h2": "profundidad del agua detrás de la ola",
+        "Fr": "número de Froude del agua antes de la ola",
+        "u": "velocidad del agua antes de la ola",
+        "q": "caudal por segundo y metro de anchura",
+        "hc": "profundidad al final del umbral",
+        "z": "cuánto más bajo está el lecho que el umbral",
+        "P": "potencia por metro de anchura que se va en remolinos",
+        "rho": "densidad del agua, 1000"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverwave": {
+          "eisbach": {
+            "title": "Altura de la ola del Eisbach: de medio metro a un metro",
+            "setting": "2 m²/s, rampa de 0,8 m, abajo 1,52 m de profundidad.",
+            "reads": "La altura de la ola quieta; la página muestra 0,84 m.",
+            "why": "Comprueba si un agua de 5 m/s y 40 cm de profundidad da una ola como la que se conoce en Múnich. La Wikipedia inglesa habla de alrededor de un metro, la alemana de medio metro. Se compara con el punto medio, 0,75 m, y se admite un tercio de desviación, que alcanza a ambas. Así solo se comprueba el orden de magnitud."
+          },
+          "ratio": {
+            "title": "Con número de Froude 2,5, detrás 3,1 veces más hondo",
+            "setting": "2 m²/s, rampa de 0,8 m, abajo 1,53 m de profundidad.",
+            "reads": "Las dos profundidades del dibujo: 1,24 m entre 0,40 m.",
+            "why": "Comprueba el escalón con la tabla de los resaltos hidráulicos. La tabla está redondeada; la fórmula da 3,07."
+          },
+          "surge": {
+            "title": "Velocidad de la ola más allá de la rampa: 6,15 m/s",
+            "setting": "2 m²/s, rampa de 0,8 m, abajo 1,50 m de profundidad; la ola a 5 m del umbral.",
+            "reads": "La velocidad de la ola en el dibujo.",
+            "why": "Comprueba lo rápido que corre el escalón contra el agua. La fórmula procede de una lección sobre ondas de crecida."
+          },
+          "lowest": {
+            "title": "El río debe tener al menos esta profundidad: 1,33 m",
+            "setting": "2 m²/s, rampa de 0,8 m, abajo 1,33 m de profundidad; la ola al pie de la rampa.",
+            "reads": "La profundidad mínima con la que la ola se mantiene; la página la redondea hacia arriba.",
+            "why": "Comprueba dónde pierde la ola su sujeción. Es al pie de la rampa, donde el agua es más rápida."
+          },
+          "foot": {
+            "title": "Velocidad del agua al pie de la rampa: 5,51 m/s",
+            "setting": "2 m²/s, rampa de 0,8 m, abajo 1,50 m de profundidad; la ola al pie de la rampa.",
+            "reads": "La velocidad del agua en el dibujo.",
+            "why": "Comprueba cuánta velocidad da la rampa al agua.",
+            "step": "En el umbral el agua tiene 0,742 m de profundidad, y una vez y media eso es su altura de energía: 1,112 m. La rampa añade 0,8 m, en total 1,912 m. El agua rápida con esa altura de energía tiene 0,363 m de profundidad, y 2 m²/s entre 0,363 m son 5,51 m/s."
+          },
+          "power": {
+            "title": "Lo que se traga la ola: 6,31 kW por metro",
+            "setting": "2 m²/s, rampa de 0,8 m, abajo 1,50 m de profundidad; la ola está quieta.",
+            "reads": "La potencia que se traga; la página muestra 6,3 kW/m.",
+            "why": "Comprueba la potencia por un segundo camino: la energía que le falta al río detrás de la ola.",
+            "step": "Antes de la ola la altura de energía es de 1,9124 m; en el río de abajo, de 1,5906 m. Faltan 0,3218 m. Por 2000 kg/s por metro de anchura y por 9,80665 m/s² son 6,31 kW."
+          }
+        }
+      },
+      "symbols": {
+        "riverwave_c": "velocidad de la ola sobre el agua que tiene delante",
+        "riverwave_g": "aceleración de la gravedad, 9,81",
+        "riverwave_h1": "profundidad del agua antes de la ola",
+        "riverwave_h2": "profundidad del agua detrás de la ola",
+        "riverwave_Fr": "número de Froude del agua antes de la ola",
+        "riverwave_u": "velocidad del agua antes de la ola",
+        "riverwave_q": "caudal por segundo y metro de anchura",
+        "riverwave_hc": "profundidad al final del umbral",
+        "riverwave_z": "cuánto más bajo está el lecho que el umbral",
+        "riverwave_P": "potencia por metro de anchura que se va en remolinos",
+        "riverwave_rho": "densidad del agua, 1000",
+        "riverwave_E1": "altura de energía antes de la ola, sobre el lecho al pie de la rampa",
+        "riverwave_E2": "altura de energía del río al pie de la rampa",
+        "riverwave_H": "profundidad del río al pie de la rampa"
+      }
+    }
+  }
+}

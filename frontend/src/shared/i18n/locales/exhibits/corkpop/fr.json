@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "corkpop": {
+      "at": {
+        "bottle": "Une bouteille de champagne à l’instant où le bouchon quitte le goulot. Dessous se trouve du dioxyde de carbone. À 20 °C, sa pression est environ sept fois et demie celle de l’air extérieur.",
+        "page": "Ici, l’horloge tourne 5000 fois plus lentement qu’en réalité. Observez la pression dans le goulot, le gaz qui jaillit sous le bouchon, et la distance que le bouchon parcourt pendant ce temps."
+      },
+      "view_scene": "Un goulot de bouteille en coupe ; au-dessus, le bouchon s’envole, et entre les deux le gaz jaillit sur les côtés",
+      "view_chart": "Graphique : plus la bouteille est chaude, plus le gaz devient froid ; en chemin, la courbe franchit la limite sous laquelle le dioxyde de carbone peut geler",
+      "view_energy": "Une barre : un vingtième du travail du gaz va au vol du bouchon, tout le reste non",
+      "scene": {
+        "outside": "Gaz dehors : {{temp}} °C",
+        "freezes": "glace sèche possible",
+        "too_warm": "pas de glace sèche",
+        "neck": "Goulot : {{bar}} bar, {{temp}} °C",
+        "cork": "Bouchon : à {{cm}} cm",
+        "gone": "Déjà dehors : {{share}} %"
+      },
+      "chart": {
+        "gas": "Température atteinte par le gaz, en °C",
+        "frost": "Le CO₂ peut geler sous {{temp}} °C",
+        "axis": "Température de la bouteille en °C"
+      },
+      "energy": {
+        "cork": "Vol du bouchon : {{n}} J",
+        "rest": "Tout le reste : {{n}} J",
+        "caption": "Le travail que peut fournir en se détendant le gaz d’une bouteille à 20 °C, et où il va."
+      },
+      "play": {
+        "title": "Faites sauter le bouchon",
+        "hint": "Lancez l’horloge. Refroidissez ensuite la bouteille et comparez : quel froid atteint le gaz, à quelle vitesse vole le bouchon ?",
+        "temperature": "Température de la bouteille",
+        "temperature_hint": "Repères à 6, 12 et 20 °C : c’était la température des bouteilles filmées à Reims.",
+        "headspace": "Gaz sous le bouchon",
+        "headspace_hint": "Dans une bouteille ordinaire, il y en a environ 25 mL.",
+        "caption": "Le goulot, le bouchon et son trajet sont à l’échelle ; le nuage de gaz est dessiné librement. Plus le goulot est foncé, plus la pression y est forte. Points colorés : le gaz est assez froid pour que le dioxyde de carbone puisse geler.",
+        "chart_caption": "Le point est votre bouteille. S’il est sous la ligne tiretée, le dioxyde de carbone peut devenir de la glace sèche.",
+        "tiles": {
+          "pressure": "Pression dans la bouteille",
+          "gas": "Gaz après la détente",
+          "jet": "Vitesse du gaz, au plus",
+          "cork": "Vitesse du bouchon",
+          "tone": "Son du goulot froid",
+          "warm": "Son si le gaz n’était pas froid"
+        },
+        "status": {
+          "ready": "Le bouchon vient de sortir. Il reste {{bar}} bar dans le goulot ; dehors, il y a 1 bar.",
+          "jet": "Après {{ms}} ms, il reste {{bar}} bar dans le goulot, et le gaz jaillit plus vite que le son. Le bouchon est à {{cm}} cm.",
+          "freezes": "Après {{ms}} ms, le gaz ne dépasse plus le son. Le bouchon n’est qu’à {{cm}} cm et vole à {{kmh}} km/h. Le gaz est descendu à {{temp}} °C : le dioxyde de carbone peut y geler.",
+          "too_warm": "Après {{ms}} ms, le gaz ne dépasse plus le son. Le bouchon n’est qu’à {{cm}} cm et vole à {{kmh}} km/h. Le gaz est descendu à {{temp}} °C : c’est juste trop chaud pour la glace sèche."
+        }
+      },
+      "model": {
+        "intro": "Le gaz sous le bouchon a bien plus de pression que l’air. Dès que le goulot est ouvert, il se détend et repousse l’air. Cela coûte de l’énergie. En si peu de temps, aucune chaleur n’arrive de l’extérieur. Le gaz prend donc cette énergie en lui-même et devient froid :",
+        "cold": "Plus la pression tombe, plus le gaz devient froid. Dans le modèle, 20 °C et 7,6 bar deviennent −89 °C à 1 bar.",
+        "frost": "Sous −78,6 °C, le dioxyde de carbone à 1 bar peut devenir de la glace sèche. Mais il lui faut des grains où se déposer. Des chercheurs de Reims supposent que la trace de vapeur d’eau de la bouteille gèle d’abord, puis le dioxyde de carbone sur ces minuscules grains de glace. Au-dessus de bouteilles à 20 °C, ils ont filmé un voile bleu, au-dessus de bouteilles à 30 °C un voile blanc-gris. Le brouillard au-dessus des bouteilles fraîches est autre chose : à 6 et 12 °C, c’est l’eau de l’air ambiant.",
+        "jet": "Tant qu’il y a plus de 1,83 bar dans le goulot, le gaz en sort exactement à la vitesse du son. Dehors, il continue de se détendre et va encore plus vite. Dans le modèle, il atteint 423 m/s, soit environ 1520 km/h, le double du son dans ce gaz froid. Après 0,75 ms, c’est fini.",
+        "slow": "Le bouchon, lui, est lent. Du travail que le gaz peut fournir, il ne reçoit que peu :",
+        "cork": "En haut le travail du gaz, en bas la vitesse du bouchon. À 4, 12 et 18 °C, on a mesuré chaque fois une part d’environ 5 %. À 20 °C, cela fait 1,2 J, assez pour 55 km/h, la vitesse d’une voiture en ville. Quand le gaz ne dépasse plus le son, le bouchon n’a parcouru que 1,2 cm.",
+        "bang": "Alors, qu’est-ce qui claque ? Un calcul de l’Université technique de Vienne cite deux causes : le bouchon comprimé s’élargit d’un coup dès qu’il est dehors et repousse l’air. Et le jet de gaz crée une onde de choc, comme un avion supersonique. Des chercheurs de Göttingen ont enregistré des bouteilles de bière de gingembre à bouchon mécanique. Là, c’était plutôt un son bref qu’une onde de choc : le gaz resté dans le goulot vibre. Dans quelle mesure cela vaut pour le champagne, nous ne l’avons trouvé mesuré nulle part.",
+        "link_dryice": "Pourquoi le dioxyde de carbone gèle sans jamais devenir liquide :"
+      },
+      "computed": {
+        "held": "Après la seconde fermentation, une bouteille contient environ 0,2 mol de dioxyde de carbone, soit 8,8 g. L’essentiel est dissous dans le vin. La pression du reste découle de la loi de Henry :",
+        "pressure": "Le vin chaud retient moins de gaz. C’est pourquoi la pression monte de 4,3 bar à 4 °C à 10,3 bar à 30 °C. Le peu de gaz qui s’échappe quand on retire la levure est pris en compte.",
+        "mach": "Voilà combien de fois le gaz est plus rapide que le son quand il s’est détendu jusqu’à 1 bar. On compare avec le son dans le même gaz froid ; à 20 °C, on trouve 2,0.",
+        "empties": "Le goulot se vide comme un réservoir par une tuyère. La formule vaut jusqu’à ce que la pression soit tombée à 1,83 bar, et là l’horloge s’arrête. D’une bouteille à 20 °C, deux tiers du gaz sont alors dehors.",
+        "tone": "Le gaz du goulot vibre comme l’air d’un tuyau d’orgue bouché : fermé en bas, ouvert en haut. Dans le modèle, cela donne 679 Hz. Si le gaz était encore à 20 °C, ce serait 858 Hz. Dans un gaz froid, le son est plus lent, et le ton est donc plus grave.",
+        "link_bottles": "Comment sonnent les bouteilles quand on souffle sur le goulot :",
+        "assumed": "On suppose que le bouchon pèse 10 g et reçoit 5 % du travail à chaque réglage, même avec plus ou moins de gaz dans le goulot. Cela n’a été mesuré que sur des bouteilles ordinaires jusqu’à 18 °C.",
+        "left_out": "Ne sont pas calculés : le bouchon qui gêne le jet, son trajet dans le goulot, le gaz qui sort du vin pendant ce temps, la chaleur libérée par le gel et l’air qui se mélange. Le modèle ne dit pas à quel point cela claque fort. Le calcul de Vienne, qui suit le jet point par point, trouve même −130 °C par endroits."
+      },
+      "sweet": {
+        "trick": "Plus la bouteille est chaude, plus le gaz est froid. Cela semble absurde, mais la raison est simple : dans la bouteille chaude, la pression est plus forte, et elle tombe de plus haut. À 30 °C, le gaz descend dans le modèle à −96 °C, à 6 °C seulement à −78 °C, ce qui est juste trop chaud pour la glace sèche. La limite est une bouteille à 7 °C.",
+        "share": "Sur 23,5 J, le bouchon n’en reçoit que 1,2. Le reste passe à côté de lui, dans le jet et dans l’air que le gaz repousse.",
+        "eyes": "Refroidir ralentit aussi le bouchon : dans le modèle, il vole à 68 km/h avec une bouteille à 30 °C et à 39 km/h à 6 °C. L’Académie américaine d’ophtalmologie conseille de refroidir la bouteille avant de l’ouvrir et de la tenir inclinée, loin de soi et des autres.",
+        "link_soda": "Où se cache le gaz tant que la bouteille est fermée :"
+      },
+      "symbols": {
+        "Tf": "température du gaz après la détente",
+        "T": "température de la bouteille, comptée depuis le zéro absolu",
+        "P0": "pression de l’air, 100 000",
+        "P": "pression dans la bouteille",
+        "gamma": "rapport des capacités thermiques du dioxyde de carbone, 1,3",
+        "W": "travail que le gaz peut fournir en se détendant",
+        "VG": "volume du gaz sous le bouchon",
+        "u": "vitesse du bouchon",
+        "eta": "part du travail que reçoit le bouchon, 0,05",
+        "m": "masse du bouchon, 0,010",
+        "n": "dioxyde de carbone dans la bouteille, 0,2",
+        "k": "quantité de dioxyde de carbone que le vin dissout, selon la température",
+        "R": "constante des gaz, 8,314",
+        "VW": "volume du vin, 0,00075",
+        "M": "nombre de Mach : vitesse du gaz par rapport à celle du son dans ce gaz",
+        "Pt": "pression dans le goulot à l’instant t",
+        "t": "temps depuis la sortie du bouchon",
+        "beta": "rapidité avec laquelle le goulot se vide",
+        "alpha": "exposant, ici 3,83",
+        "c": "vitesse du son dans le gaz de la bouteille",
+        "A": "ouverture du goulot, 0,00025",
+        "f": "son du goulot",
+        "cf": "vitesse du son dans le gaz froid",
+        "L": "longueur du goulot jusqu’au vin",
+        "d": "diamètre de l’ouverture, 0,018"
+      }
+    },
+    "checks": {
+      "cases": {
+        "corkpop": {
+          "pressure": {
+            "title": "Pression à 20 °C : 7,5 bar",
+            "setting": "20 °C, 25 mL de gaz.",
+            "reads": "La pression dans la bouteille.",
+            "why": "Vérifie comment le dioxyde de carbone se partage entre le vin et le gaz. L’article donne environ 7,5 bar."
+          },
+          "cold": {
+            "title": "Gaz d’une bouteille à 30 °C : 177,1 K",
+            "setting": "30 °C, 25 mL de gaz.",
+            "reads": "La température du gaz après la détente ; 177,1 K font −96 °C.",
+            "why": "Vérifie le refroidissement avec la pression. Le tableau de l’article donne 177,1 K."
+          },
+          "frost": {
+            "title": "À 6 °C, pas assez froid pour la glace sèche : 0,92",
+            "setting": "6 °C, 25 mL de gaz, jusqu’à l’arrêt de l’horloge.",
+            "reads": "Les mots à côté du gaz : pas de glace sèche.",
+            "why": "Vérifie à quel point le gaz est près de geler. En dessous de 1, aucune glace sèche ne peut se former."
+          },
+          "jet": {
+            "title": "Temps où le gaz dépasse le son : 0,75 ms",
+            "setting": "20 °C, 25 mL de gaz, jusqu’à l’arrêt de l’horloge.",
+            "reads": "L’horloge à la fin.",
+            "why": "Vérifie avec quelle rapidité le goulot se vide. L’article calcule 750 μs."
+          },
+          "cork": {
+            "title": "Vitesse du bouchon : 15 m/s",
+            "setting": "20 °C, 25 mL de gaz.",
+            "reads": "La vitesse du bouchon ; 15 m/s font 54 km/h.",
+            "why": "Vérifie si 5 % du travail s’accordent avec la vitesse que donne un autre article. Les deux chiffres sont arrondis, un écart de 5 % est donc admis."
+          },
+          "tone": {
+            "title": "Son du goulot froid : 679 Hz",
+            "setting": "20 °C, 25 mL de gaz.",
+            "reads": "Le son du goulot froid.",
+            "why": "Vérifie la chaîne de la pression au froid et du froid au son. Il n’a pas été mesuré sur du champagne.",
+            "step": "Depuis 7,57 bar, le gaz descend à 183,8 K, et le son y va à 212 m/s. 25 mL remplissent 7,28 cm du goulot ; on ajoute 0,54 cm pour l’ouverture. Un quart d’onde de 7,82 cm donne 679 Hz."
+          }
+        }
+      },
+      "symbols": {
+        "corkpop_P": "pression dans la bouteille",
+        "corkpop_T": "température de la bouteille, comptée depuis le zéro absolu",
+        "corkpop_Tf": "température du gaz après la détente",
+        "corkpop_P0": "pression de l’air, 100 000",
+        "corkpop_gamma": "rapport des capacités thermiques du dioxyde de carbone, 1,3",
+        "corkpop_n": "dioxyde de carbone dans la bouteille, 0,2",
+        "corkpop_k": "quantité de dioxyde de carbone que le vin dissout, selon la température",
+        "corkpop_R": "constante des gaz, 8,314",
+        "corkpop_VW": "volume du vin, 0,00075",
+        "corkpop_VG": "volume du gaz sous le bouchon",
+        "corkpop_t": "temps depuis la sortie du bouchon",
+        "corkpop_beta": "rapidité avec laquelle le goulot se vide",
+        "corkpop_u": "vitesse du bouchon",
+        "corkpop_eta": "part du travail que reçoit le bouchon, 0,05",
+        "corkpop_m": "masse du bouchon, 0,010",
+        "corkpop_f": "son du goulot",
+        "corkpop_cf": "vitesse du son dans le gaz froid",
+        "corkpop_L": "longueur du goulot jusqu’au vin",
+        "corkpop_d": "diamètre de l’ouverture, 0,018",
+        "corkpop_S": "pression du gaz par rapport à la pression de vapeur sur la glace sèche ; au-dessus de 1, il peut geler",
+        "corkpop_ps": "pression de vapeur sur la glace sèche"
+      }
+    }
+  }
+}

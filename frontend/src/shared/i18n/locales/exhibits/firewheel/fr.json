@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "firewheel": {
+      "at": {
+        "wheel": "Une tige de bois tourne autour d’un pivot en son milieu. À chaque bout se trouve une petite fusée qui souffle en travers de la tige, toutes deux dans le même sens de rotation. Voilà un soleil d’artifice tout simple, ici comme modèle de calcul et non comme notice de fabrication.",
+        "watch": "Les fusées poussent tout le temps avec la même force. Pourtant, la roue n’accélère nettement que pendant les premières secondes. Qu’est-ce qui la retient ?"
+      },
+      "view_wheel": "Le soleil d’artifice vu de face : une tige avec deux fusées, leurs étincelles et leurs traînées de lumière",
+      "view_run": "Les tours par seconde depuis l’allumage",
+      "view_balance": "Le couple d’une et de deux fusées face à celui de l’air et du frottement, pour chaque vitesse de rotation",
+      "scene": {
+        "turns": "{{turns}} tours/s",
+        "rim": "bord {{speed}} km/h"
+      },
+      "chart": {
+        "time": "temps après l’allumage, s",
+        "turns": "tours par seconde",
+        "caption": "Toute la course ; le point est l’instant présent. En grisé, le temps pendant lequel les fusées brûlent. En tirets, si la roue s’en approche : la vitesse à laquelle l’air et le frottement la retiennent."
+      },
+      "balance": {
+        "torque": "couple, mN·m",
+        "one": "une fusée",
+        "two": "deux fusées",
+        "against": "air et frottement",
+        "caption": "À l’horizontale, le couple des fusées, le même à toute vitesse. En montée, celui de l’air et du frottement. Là où les lignes se croisent, la roue n’accélère plus."
+      },
+      "play": {
+        "title": "Allumer et regarder",
+        "hint": "Faites rater une fusée, ou enlevez l’air. Chaque réglage vaut pour toute la course depuis l’allumage.",
+        "caption": "En jaune, la traînée de lumière qu’une fusée dessine en un vingtième de seconde : à 10 tours par seconde, deux traînées se referment en anneau. Le dessin tourne {{slower}} fois plus lentement que la roue, et au plus une fois par seconde. La taille et les étincelles ne sont pas à l’échelle.",
+        "second": "La deuxième fusée brûle",
+        "second_hint": "Éteinte, elle tourne avec la roue sans brûler",
+        "air": "Air",
+        "air_hint": "Désactivé, la roue tourne dans le vide",
+        "thrust_n": "Poussée d’une fusée",
+        "thrust_n_hint": "Plus de poussée demande ici aussi plus de poudre",
+        "burn_s": "Durée de combustion",
+        "burn_s_hint": "Les fusées poussent pendant ce temps, toujours autant",
+        "radius_m": "Distance du pivot à une fusée",
+        "radius_m_hint": "La moitié de la longueur de la tige",
+        "bar_mm": "Épaisseur de la tige",
+        "bar_mm_hint": "À 0, la tige n’a ni poids ni résistance à l’air",
+        "friction_mnm": "Frottement au pivot",
+        "friction_mnm_hint": "Le même à toute vitesse",
+        "push": "Les fusées entraînent",
+        "drag": "L’air freine",
+        "pin": "Le frottement freine",
+        "top": "Vitesse maximale",
+        "out": "À l’extinction des fusées",
+        "work": "Puissance des fusées alors",
+        "powder": "Poudre dans une fusée",
+        "status": {
+          "ready": "Les fusées viennent de s’allumer, la roue est encore immobile.",
+          "stuck": "Après {{time}} s : la roue est immobile. La poussée ne vient pas à bout du frottement au pivot.",
+          "stuck_out": "Les fusées sont éteintes, et la roue n’a jamais tourné : le frottement au pivot était trop grand.",
+          "faster": "Après {{time}} s : {{turns}} tours par seconde, {{speed}} km/h au bord. La roue accélère.",
+          "held": "Après {{time}} s : {{turns}} tours par seconde, {{speed}} km/h au bord. L’air et le frottement freinent maintenant presque autant que les fusées poussent.",
+          "held_air": "Après {{time}} s : {{turns}} tours par seconde, {{speed}} km/h au bord. L’air freine maintenant presque autant que les fusées poussent.",
+          "airless": "Après {{time}} s : {{turns}} tours par seconde, {{speed}} km/h au bord. Aucun air ne la freine ; la roue accélère tant que les fusées brûlent.",
+          "slower": "Après {{time}} s : {{turns}} tours par seconde, {{speed}} km/h au bord. Les fusées sont éteintes, la roue ralentit.",
+          "free": "Après {{time}} s : {{turns}} tours par seconde, {{speed}} km/h au bord. Les fusées sont éteintes, et rien ne freine la roue.",
+          "stands": "Après {{time}} s, la roue est de nouveau immobile."
+        }
+      },
+      "model": {
+        "push": "Une fusée rejette du gaz vers l’arrière et se trouve ainsi poussée vers l’avant. Au bout de la tige, cette poussée agit comme un couple : poussée fois distance au pivot. Deux fusées de 0,3 N chacune à 30 cm donnent ensemble 0,18 N·m, soit 180 mN·m.",
+        "balance": "Ce que le frottement et l’air laissent du couple des fusées fait accélérer la roue. Le moment d’inertie I diminue pendant que la poudre brûle.",
+        "air": "La résistance de l’air croît avec le carré de la vitesse. Les deux fusées sont tout au bord ; le long de la tige, chaque morceau a sa propre vitesse. Tous les morceaux additionnés donnent la seconde partie, avec le quart.",
+        "bar": "Ici, environ trois quarts du couple de l’air reviennent à la tige épaisse de 10 mm. Si elle n’avait ni résistance à l’air ni poids, la roue atteindrait 21,6 tours par seconde.",
+        "gas": "Le gaz quitte une fusée qui vole déjà avec le bord, et il emporte l’élan de celui-ci. C’est pourquoi seule la poussée figure dans l’équation, la même à toute vitesse.",
+        "vacuum": "Sans air ni frottement, et avec une tige sans poids, le bord devient aussi rapide qu’une fusée qui vole tout droit. C’est l’équation de la fusée."
+      },
+      "computed": {
+        "solved": "Comme la poussée et le frottement restent constants, l’équation se résout exactement, sans pas de temps. Au lieu du temps, on compte s : chaque petit bout de temps, divisé par le moment d’inertie à cet instant.",
+        "course": "C’est ainsi que la roue accélère tant que les fusées brûlent et qu’il y a de l’air. Ensuite, l’air et le frottement freinent seuls ; pour cela aussi il existe une formule, avec l’arc tangente.",
+        "figures": "Aucune mesure n’a été trouvée pour les fusées d’un soleil d’artifice. Les valeurs employées sont donc celles d’un moteur de fusée miniature testé, à poudre noire : une impulsion de 8,82 N·s avec 10,8 g de poudre, soit un gaz à 817 m/s ; une douille de 9,4 g, 18 mm de diamètre. Sont choisis par nous la poussée de 0,3 N, les 8 s de combustion, la tige de bois, le frottement et le coefficient de traînée de 1,15 pour la tige et les fusées. Avec deux moteurs de ce type (4,74 N, 1,86 s), cette roue atteindrait dans le modèle 44 tours par seconde.",
+        "left_out": "Ne sont pas pris en compte : une vraie poussée est irrégulière, les fusées volent dans un air qu’elles ont déjà entraîné, la résistance de l’air augmente fortement près de la vitesse du son, et une seule fusée tire sur le pivot. Le modèle ne dit pas non plus si la tige et les fusées tiennent bon."
+      },
+      "sweet": {
+        "answer": "Jusqu’à ce que l’air freine autant que les fusées poussent. Leur poussée est la même à toute vitesse, mais la résistance de l’air croît avec le carré de la vitesse. Cette roue atteint ainsi 10,9 tours par seconde, 74 km/h au bord. Après 2 s seulement, elle en a déjà plus des neuf dixièmes. Dans ce modèle, une roue plus lourde mettrait simplement plus longtemps à y arriver, pourvu que les fusées brûlent assez longtemps.",
+        "top": "À la vitesse maximale, les deux côtés sont égaux. La masse de la roue n’y figure pas. Mais le frottement au pivot est ici une valeur fixe ; avec une roue plus lourde, il serait en réalité plus grand, et la vitesse un peu plus faible.",
+        "half": "Si une seule fusée brûle, le couple est réduit de moitié, mais pas la vitesse : il reste 7,6 tours par seconde, un peu plus des deux tiers. Inversement, il faut environ quatre fois plus de poussée pour doubler la vitesse.",
+        "size": "Une roue deux fois plus grande, avec les mêmes fusées et une tige de même épaisseur, n’atteint que 4,1 tours par seconde et 56 km/h au bord, car il y a plus de tige au vent. Le plus grand soleil d’artifice mesurait 32 m selon Guinness ; en 2011, à Malte, il a fait quatre tours.",
+        "work": "Une fois la vitesse maximale atteinte, toute la puissance que les fusées donnent à la roue, ici 12 W, passe dans l’air et dans le frottement. Sans air, la roue serait à 84 tours par seconde à l’extinction des fusées, 570 km/h au bord.",
+        "to_sprinkler": "Dans un arroseur, l’eau vient du centre, et son entraînement faiblit à mesure qu’il tourne plus vite. Le soleil d’artifice porte sa poudre au bord :",
+        "to_rocketequation": "Le même calcul pour une fusée qui vole tout droit :",
+        "to_fireworks": "Un autre feu d’artifice façonné par l’air :"
+      },
+      "symbols": {
+        "I": "moment d’inertie de la roue à cet instant",
+        "omega": "vitesse angulaire de la roue",
+        "t": "temps après l’allumage",
+        "n": "nombre de fusées qui brûlent",
+        "F": "poussée d’une fusée",
+        "R": "distance des fusées au pivot",
+        "MZ": "couple du frottement au pivot",
+        "k": "freinage de l’air : son couple divisé par ω²",
+        "rho": "masse volumique de l’air",
+        "C": "coefficient de traînée de la tige et des fusées",
+        "A": "surface frontale d’une fusée",
+        "d": "épaisseur de la tige",
+        "v": "vitesse du bord",
+        "u": "vitesse du gaz, vue de la fusée",
+        "m0": "masse d’une fusée avec sa poudre",
+        "m1": "masse d’une fusée vide",
+        "omegamax": "vitesse angulaire maximale",
+        "s": "temps divisé par le moment d’inertie",
+        "q": "gaz rejeté par une fusée par seconde",
+        "I0": "moment d’inertie à l’allumage"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "firewheel_n": "nombre de fusées qui brûlent",
+        "firewheel_F": "poussée d’une fusée",
+        "firewheel_R": "distance des fusées au pivot",
+        "firewheel_C": "coefficient de traînée de la tige et des fusées",
+        "firewheel_A": "surface frontale d’une fusée",
+        "firewheel_rho": "masse volumique de l’air",
+        "firewheel_u": "vitesse du gaz, vue de la fusée",
+        "firewheel_m0": "masse d’une fusée avec sa poudre",
+        "firewheel_m1": "masse d’une fusée vide",
+        "firewheel_d": "épaisseur de la tige",
+        "firewheel_v": "vitesse du bord",
+        "firewheel_MZ": "couple du frottement au pivot",
+        "firewheel_M": "couple des fusées",
+        "firewheel_q": "rapport des vitesses de rotation maximales",
+        "firewheel_omega1": "vitesse angulaire maximale avec une fusée",
+        "firewheel_omega2": "vitesse angulaire maximale avec deux fusées",
+        "firewheel_omega": "vitesse angulaire à l’extinction des fusées",
+        "firewheel_t": "temps de l’allumage à l’arrêt",
+        "firewheel_tB": "durée de combustion"
+      },
+      "cases": {
+        "firewheel": {
+          "torque": {
+            "title": "Le couple de deux moteurs de fusée",
+            "setting": "Deux moteurs de 4,74 N chacun, à 30 cm du pivot ; tige sans poids ni résistance à l’air, pas de frottement.",
+            "reads": "Le couple est la poussée fois la distance, une fois par fusée.",
+            "why": "Vérifie l’entraînement de la roue. La poussée est celle d’un moteur de fusée miniature testé."
+          },
+          "air": {
+            "title": "Retenu par l’air : 164 m/s",
+            "setting": "Les deux mêmes moteurs sur la même tige, dans un air de 1,2 kg/m³.",
+            "reads": "À la vitesse maximale, la traînée de chaque fusée égale sa poussée.",
+            "why": "Vérifie la réponse de cette page avec la formule connue de la traînée. La distance au pivot disparaît."
+          },
+          "vacuum": {
+            "title": "Sans air : l’équation de la fusée",
+            "setting": "Les deux mêmes moteurs, sans air ni frottement ; on compare la vitesse du bord à leur extinction.",
+            "reads": "Le bord devient aussi rapide que la fusée en vol libre : vitesse du gaz fois logarithme du rapport des masses.",
+            "why": "Vérifie que la roue s’allège pendant que la poudre brûle. La poussée fois la durée est un peu arrondie dans la fiche d’essai ; 0,1 % est donc admis."
+          },
+          "one": {
+            "title": "Une fusée au lieu de deux : 71 % de la vitesse",
+            "setting": "La roue de la page, sans frottement ; une seule fusée brûle.",
+            "reads": "Le rapport des vitesses maximales est la racine du rapport des couples.",
+            "why": "Vérifie que la moitié de l’entraînement ne donne pas la moitié de la vitesse.",
+            "step": "Le couple de l’air vaut k·ω². La roue est retenue là où il égale celui des fusées ; si celui-ci est divisé par deux, ω² l’est aussi, et ω tombe à 1/√2."
+          },
+          "bar": {
+            "title": "La tige freine aussi : moitié de la vitesse",
+            "setting": "Une roue sans frottement, tige épaisse de 10 mm, distance 30,5 cm ; comparée à la même roue sans la traînée de la tige.",
+            "reads": "Un quart de la surface de la demi-tige compte comme s’il était tout au bord.",
+            "why": "Vérifie comment la traînée est additionnée le long de la tige.",
+            "step": "Un morceau à la distance r freine avec r², son bras de levier est r : ensemble r³. Additionné de 0 à R, cela donne R⁴/4. La distance est choisie pour que cette part soit trois fois celle d’une fusée : freinage quadruple, moitié de la vitesse."
+          },
+          "coast": {
+            "title": "Jusqu’à l’arrêt : 71 s",
+            "setting": "Deux moteurs de 4,74 N et 1,86 s, sans air, 50 mN·m de frottement ; tige sans poids.",
+            "reads": "À la durée de combustion s’ajoute le temps pendant lequel le frottement enlève tout le moment cinétique.",
+            "why": "Vérifie le ralentissement : le couple dit à quelle vitesse change le moment cinétique.",
+            "step": "Pendant la combustion, le frottement prend une part fixe de l’entraînement, 0,05 sur 2,844 N·m ; la vitesse de l’équation de la fusée est réduite d’autant. Ensuite, le moment cinétique baisse de 0,05 N·m·s chaque seconde."
+          }
+        }
+      }
+    }
+  }
+}

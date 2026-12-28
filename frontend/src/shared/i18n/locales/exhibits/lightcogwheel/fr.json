@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lightcogwheel": {
+      "at": {
+        "light": "Une lampe éclaire, par le creux d’une roue dentée, un miroir placé à 8,6 km. De là, la lumière revient, par la même roue, jusqu’à l’œil. Si la roue tourne lentement, elle passe encore par le même creux ; si elle tourne assez vite, une dent se trouve alors devant.",
+        "find": "C’est ainsi qu’Hippolyte Fizeau a chronométré la lumière en 1849. Vous faites tourner sa roue : à quelle vitesse l’étoile s’éteint-elle dans la lunette ?"
+      },
+      "view_light": "Roue dentée, miroir et la lumière entre les deux, très ralentie ; en bas, l’étoile que voit l’œil",
+      "view_chart": "Éclat de l’étoile selon les tours par seconde",
+      "scene": {
+        "lamp": "Lampe",
+        "eye": "Œil",
+        "wheel": "Roue dentée",
+        "mirror": "Miroir",
+        "out": "aller",
+        "back": "retour",
+        "star": "Étoile dans la lunette : {{brightness}} %",
+        "turns": "{{turns}} tours par seconde"
+      },
+      "chart": {
+        "up": "Éclat, % de la lumière la plus vive",
+        "along": "Tours par seconde",
+        "fizeau": "Fizeau : jusqu’à {{most}}"
+      },
+      "play": {
+        "title": "Tournez jusqu’à ce qu’il fasse noir",
+        "hint": "Changez le nombre de tours et observez l’étoile en bas. Le mouvement du haut est un ralenti et peut être arrêté.",
+        "caption": "Le bord de la roue dentée, déroulé : les blocs pleins sont des dents, qui descendent à travers le faisceau. En orange, la lumière à l’aller ; dessous, d’une autre couleur, celle du retour. Tout est très ralenti et le trajet raccourci ; quand la roue est rapide, le ralenti est plus lent encore.",
+        "chart_caption": "Le point est votre vitesse de rotation. Dans la bande grise tout en bas, l’œil croit l’étoile éteinte ; sa hauteur, 5 %, est une hypothèse.",
+        "turns": "Tours",
+        "turns_hint": "Tours de la roue par seconde. Celle de Fizeau atteignait un peu moins de 41.",
+        "distance": "Distance du miroir",
+        "distance_hint": "Aller simple. Chez Fizeau, c’étaient 8,633 km, de Suresnes à Montmartre.",
+        "teeth": "Dents",
+        "teeth_hint": "Dents de toute la roue, les creux étant aussi larges. Celle de Fizeau en avait 720.",
+        "travel": "Lumière, aller et retour",
+        "tooth": "Du creux à la dent",
+        "widths": "Avance de la roue, en largeurs de dent",
+        "flashes": "Éclairs de lumière",
+        "blur": "Marge à l’obscurité n° {{order}}, ±",
+        "status": {
+          "exact": "Obscurité n° {{order}} : cette vitesse de rotation donne {{speed}} km/s pour la lumière. C’est juste à moins d’un dixième de pour cent près.",
+          "over": "Obscurité n° {{order}} : l’étoile semble éteinte. Qui relève maintenant obtient {{speed}} km/s pour la lumière, soit {{error}} % de trop.",
+          "under": "Obscurité n° {{order}} : l’étoile semble éteinte. Qui relève maintenant obtient {{speed}} km/s pour la lumière, soit {{error}} % de moins qu’il ne faut.",
+          "never": "La lumière revient trop tôt. Il ne ferait tout à fait noir qu’à {{first}} tours par seconde, et ici la limite est {{most}}. Il faut un trajet plus long ou plus de dents.",
+          "darker": "Quand la lumière revient, la roue a avancé de {{widths}} largeurs de dent. Une partie de la lumière heurte une dent ; si la roue tourne plus vite, il fait plus sombre.",
+          "brighter": "Quand la lumière revient, la roue a avancé de {{widths}} largeurs de dent. Une partie de la lumière passe par un creux suivant ; si la roue tourne plus vite, il fait plus clair."
+        }
+      },
+      "model": {
+        "intro": "La lumière est si rapide qu’il ne lui faut que 58 millionièmes de seconde pour 8,6 km aller et retour. La roue est l’horloge qui mesure des temps aussi courts : elle a 720 dents et autant de creux, et à 12 tours par seconde une dent prend la place du creux au bout de 58 millionièmes de seconde seulement.",
+        "travel": "Le temps de l’aller et retour est le double du trajet, divisé par la vitesse de la lumière.",
+        "tooth": "C’est le temps qu’il faut pour qu’une dent se trouve là où il y avait un creux à l’instant. Le 2 est là parce qu’à chaque dent correspond un creux.",
+        "dark": "Si les deux temps sont égaux, toute la lumière heurte une dent et l’étoile s’éteint pour la première fois. La vitesse de la lumière découle alors de trois choses que l’on peut compter et mesurer.",
+        "history": "Fizeau a vu la première obscurité vers 12,6 tours par seconde ; au double, l’étoile brillait de nouveau, au triple elle disparaissait encore. Avec 12,6, la formule donne 313 274 km/s. Lui-même a indiqué, comme moyenne de 28 observations, une valeur qui correspond à environ 315 300 km/s. On admet aujourd’hui 299 792 km/s dans le vide, et un peu moins de 90 km/s de moins dans l’air."
+      },
+      "computed": {
+        "intro": "Tout découle d’un nombre : de combien de largeurs de dent la roue a avancé quand la lumière revient.",
+        "widths": "Pour un nombre impair, une dent se trouve devant la lumière ; pour un nombre pair, un creux.",
+        "brightness": "Entre les deux, une partie passe. « mod 2 » signifie : le reste de la division par 2. L’éclat baisse et monte en ligne droite, car le creux et l’éclair glissent régulièrement l’un sur l’autre. 1 est la lumière la plus vive quand la roue tourne.",
+        "left_out": "Hors du modèle : la tache de lumière sur la roue n’est pas infiniment petite, les dents diffusent de la lumière et l’air tremble. En réalité, les pointes de la courbe sont donc arrondies, et il ne fait presque jamais tout à fait noir. Le calcul prend la lumière dans l’air, 0,03 % plus lente que dans le vide."
+      },
+      "sweet": {
+        "answer": "On chronomètre la lumière avec une roue dentée. On la fait tourner plus vite jusqu’à ce que la lumière qui revient heurte une dent et disparaisse. La lumière a alors mis, à l’aller et au retour, exactement le temps que met la roue pour passer d’un creux à la dent suivante, et ce temps se déduit du nombre de tours.",
+        "fizeau": "Le difficile est l’instant de l’obscurité. Avec la valeur actuelle de la lumière, la première serait à 12,05 tours, non à 12,6. Dans ce modèle, il reste à 12,6 encore 4,5 % de la lumière la plus vive. Que l’œil prenne si peu pour du noir est notre hypothèse, choisie pour que le nombre de Fizeau en fasse tout juste partie. Cela ne prouve pas d’où venait son erreur : la distance et le nombre de tours n’étaient pas non plus connus exactement.",
+        "later": "L’issue : accélérer encore. La plage sombre est chaque fois aussi large, mais le nombre de tours est plus élevé. À la première obscurité, on se trompe dans ce modèle de 5 % au plus, à la deuxième, à 36,2 tours, de 1,7 % au plus.",
+        "order": "À l’obscurité n° k, la roue n’a pas avancé d’une largeur de dent, mais de 2k − 1. On trouve le numéro en comptant depuis la roue à l’arrêt.",
+        "blur": "L’erreur que commet l’œil diminue du même facteur.",
+        "cornu": "Alfred Cornu en a tiré parti de 1872 à 1876 : il a observé jusqu’à la 21e obscurité, à la fin sur un trajet presque trois fois plus long, et n’a pas estimé le point le plus sombre, mais relevé de part et d’autre. Son résultat, 300 400 km/s, était encore trop élevé de 0,2 %.",
+        "links": "Comment on l’avait mesurée auparavant dans le ciel, et comment on mesure aujourd’hui des pièces par le temps de parcours de la lumière :"
+      },
+      "symbols": {
+        "c": "Vitesse de la lumière dans l’air",
+        "d": "Distance de la roue au miroir",
+        "N": "Nombre de dents",
+        "f": "Tours de la roue par seconde",
+        "k": "Numéro de l’obscurité, compté depuis la roue à l’arrêt",
+        "w": "Largeurs de dent dont la roue a avancé quand la lumière revient",
+        "t": "Temps de la lumière pour l’aller et le retour",
+        "tau": "Temps jusqu’à ce qu’une dent soit à la place du creux",
+        "B": "Éclat, en part de la lumière la plus vive",
+        "dc": "Erreur de la vitesse mesurée",
+        "s": "Part de la lumière la plus vive que l’œil prend pour du noir, ici 0,05 (hypothèse)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightcogwheel": {
+          "product": {
+            "title": "Les nombres de Fizeau, multipliés",
+            "setting": "12,6 tours par seconde, 8,633 km, 720 dents. On vérifie la vitesse de la ligne d’état.",
+            "reads": "Wikipédia calcule avec le double des tours, où il fait de nouveau clair : 2 × 8633 m × 720 × 25,2/s = 313 274 304 m/s.",
+            "why": "Vérifie la formule par laquelle la page tire la vitesse du nombre de tours."
+          },
+          "error": {
+            "title": "De combien il se trompait",
+            "setting": "De nouveau 12,6 tours. On vérifie l’écart de la ligne d’état.",
+            "reads": "Wikipédia : la valeur de Fizeau était trop élevée de 4,5 %.",
+            "why": "Vérifie la comparaison avec la valeur actuelle. La page compare avec la lumière dans l’air, la source avec le vide ; 1 % de la valeur est donc admis."
+          },
+          "first": {
+            "title": "La première obscurité",
+            "setting": "La roue et la distance de Fizeau. On vérifie à combien de tours le modèle a sa première obscurité.",
+            "reads": "Fizeau 1849 : la première éclipse se produit vers 12,6 tours par seconde.",
+            "why": "Confronte le modèle, avec la lumière d’aujourd’hui, à sa mesure. L’écart est d’un peu plus de 4 %, autant que son erreur ; 5 % sont admis."
+          },
+          "marseille": {
+            "title": "Une roue pour Marseille",
+            "setting": "360 trous au lieu de dents, 2,423 km, 85,9 tours. On vérifie le nombre de tours de la première obscurité.",
+            "reads": "Morizot et d’autres 2010 : la roue ne doit tourner qu’à environ 85 tours par seconde.",
+            "why": "Vérifie le modèle sur une autre roue et une autre distance. Ils ont finalement mesuré sans roue dentée, car elle diffusait trop de lumière."
+          },
+          "travel": {
+            "title": "Le temps que la lumière est en route",
+            "setting": "8,633 km jusqu’au miroir. On vérifie la case « Lumière, aller et retour ».",
+            "reads": "Morizot et d’autres calculent avec un indice de réfraction de l’air de 1,000296.",
+            "why": "Vérifie le temps sur lequel tout repose.",
+            "step": "Deux fois 8633 m, divisés par 299 792 458 m/s et multipliés par 1,000296, donnent 57,61 millionièmes de seconde."
+          },
+          "counted": {
+            "title": "Éclairs comptés",
+            "setting": "6 tours, 8,633 km, 720 dents. On vérifie l’éclat de l’étoile.",
+            "reads": "Morizot et d’autres : plus la roue est rapide, plus la dent suivante coupe de lumière au retour.",
+            "why": "Vérifie en comptant la formule de l’éclat, qui ne figure dans aucune des sources.",
+            "step": "20 000 instants sont répartis régulièrement sur un creux. Pour chacun, on regarde si un creux est de nouveau là après 57,61 millionièmes de seconde. C’est le cas pour 50,2 %."
+          }
+        }
+      },
+      "symbols": {
+        "lightcogwheel_c": "Vitesse de la lumière dans l’air",
+        "lightcogwheel_d": "Distance de la roue au miroir",
+        "lightcogwheel_N": "Nombre de dents",
+        "lightcogwheel_f": "Tours de la roue par seconde",
+        "lightcogwheel_e": "Écart à la valeur actuelle, en fraction",
+        "lightcogwheel_t": "Temps de la lumière pour l’aller et le retour",
+        "lightcogwheel_B": "Éclat, en part de la lumière la plus vive",
+        "lightcogwheel_w": "Largeurs de dent dont la roue a avancé quand la lumière revient"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "zipper": {
+      "at": {
+        "zip": "Due nastri di stoffa portano ciascuno una fila di denti. Ogni dente ha una sporgenza da un lato e un incavo dall’altro. A cerniera chiusa ogni sporgenza sta nell’incavo del dente successivo. Tirare di traverso non serve, ma con un dito sul cursore la cerniera si apre.",
+        "page": "Qui la vede dall’alto, con un cursore trasparente. Lo faccia scorrere. Poi incurvi le file sempre meno, finché si blocca."
+      },
+      "view_scene": "Due file di denti viste dall’alto: a sinistra si incastrano, nel cursore trasparente si allontanano curvandosi, a destra sono aperte",
+      "view_bars": "Tre barre nella stessa scala: lo spazio nella fila diritta, quanto serve a un dente con la sua sporgenza, lo spazio sulla curva",
+      "view_chart": "Grafico: lo spazio tra due denti in funzione del raggio della curva; più la curva è dolce, più lo spazio è stretto",
+      "scene": {
+        "hooks": "Sporgenze nell’incavo: {{hooks}} su {{all}}"
+      },
+      "bars": {
+        "straight": "Spazio nella fila diritta: {{mm}}",
+        "needed": "A un dente con sporgenza servono: {{mm}}",
+        "opening": "Spazio sulla curva: {{mm}}"
+      },
+      "chart": {
+        "up": "Spazio tra due denti in mm",
+        "needed": "tratteggiato: quanto serve a un dente",
+        "axis": "Raggio della curva in mm",
+        "caption": "Il punto è il cursore all’apertura della pagina. Nella zona colorata un dente passa; più a destra il cursore si blocca."
+      },
+      "play": {
+        "title": "Far scorrere il cursore",
+        "hint": "Il cursore va fino in fondo e la volta dopo torna indietro. Renda la curva più dolce o la sporgenza più alta e veda quando si blocca.",
+        "missing": "Dente mancante",
+        "missings": {
+          "none": "nessuno",
+          "one": "uno"
+        },
+        "kind": "Denti di",
+        "kinds": {
+          "brass": "ottone",
+          "coil": "spirale"
+        },
+        "size": "Misura",
+        "closed": "Tratto chiuso",
+        "closed_hint": "Quanto è chiuso, dall’estremità sinistra. Se il cursore si blocca, non si muove nemmeno da qui.",
+        "bend": "Raggio della curva",
+        "bend_hint": "Quanto il cursore incurva i nastri. Un raggio piccolo è una curva stretta. Segno a 8 mm: l’inizio della pagina, ipotizzato.",
+        "knob": "Altezza della sporgenza",
+        "knob_hint": "Quanto un dente entra nel successivo. L’incavo è altrettanto profondo. Segno a 0,5 mm: ipotizzato.",
+        "reach": "Sporgenza davanti al nastro",
+        "reach_hint": "Quanto dista la sporgenza dal bordo del nastro. Più si è all’esterno della curva, più i denti si allargano.",
+        "angle": "Angolo del cursore",
+        "angle_hint": "Con quale inclinazione le pareti del cursore si allontanano dalla fila chiusa. Segno a 25°: ipotizzato.",
+        "side": "Trazione di traverso su ogni nastro",
+        "side_hint": "Con quale forza, per esempio, una borsa piena separa i nastri al cursore: le due frecce. Segno a 20 N: il peso di due chili.",
+        "caption": "A colori i denti incastrati; il prossimo presso il cursore ha un colore suo. Le distanze, le sporgenze e la curva sono in scala, la forma dei denti è semplificata. Il cuneo scuro al centro è la linguetta del cursore.",
+        "bars_caption": "La linea tratteggiata segna quanto serve a un dente. Se la barra più bassa la raggiunge, il dente passa.",
+        "tiles": {
+          "widest": "Curva più dolce che basta: raggio",
+          "tilt": "Angolo tra due vicini",
+          "needed_tilt": "Angolo necessario",
+          "whole": "Diritti, 20 cm dovrebbero allungarsi di",
+          "holds": "Deve reggere di traverso almeno",
+          "runs": "Il cursore può richiedere al massimo",
+          "times": "Tenuta rispetto a scorrimento, volte",
+          "close": "Chiudere contro la trazione di traverso",
+          "drift": "La trazione di traverso spinge ad aprire con"
+        },
+        "status": {
+          "stuck": "Il cursore si blocca. Su questa curva lo spazio è di {{opening}} mm; a un dente con la sporgenza servono {{needed}} mm.",
+          "open": "Aperta: nessuna sporgenza sta in un incavo. Al cursore lo spazio è di {{opening}} mm; a un dente servono {{needed}} mm.",
+          "closed": "Chiusa: tutte le {{all}} sporgenze stanno nei loro incavi. Nella fila diritta, nel modello, nessuna può uscire.",
+          "way": "{{hooks}} sporgenze su {{all}} sono trattenute. Al cursore lo spazio è di {{opening}} mm e a un dente servono {{needed}} mm: passano uno dopo l’altro."
+        }
+      },
+      "model": {
+        "teeth": "Tra due vicini di una fila sta sempre un dente dell’altra. Nella fila diritta non ha quasi gioco. Per uscire gli servirebbe spazio per una sporgenza su entrambi i lati, da una parte per la sua, dall’altra per quella del vicino:",
+        "locked": "Qui il gioco è di 0,14 mm; servirebbero due volte 0,5 mm. Il dente è bloccato, e così tutti gli altri.",
+        "bend": "Il cursore incurva i due nastri verso l’esterno. I denti stanno sul lato esterno della curva e si allargano come dita. Presso il nastro la loro distanza non cambia; davanti, alla sporgenza, cresce:",
+        "opening": "All’inizio della pagina lo spazio cresce da 1,34 a 2,29 mm. Al cursore un dente deve superare sempre una sola sporgenza, e per questo gli servono 1,70 mm. Passa.",
+        "missing": "Se manca un dente, sono trattenute 29 sporgenze invece di 31. I due denti di fronte sono tenuti da un solo lato. Nel modello il cursore scorre lo stesso, perché gli serve sempre un solo dente. Quanto quel punto sia più debole, il modello non lo calcola.",
+        "history": "Gideon Sundbäck ottenne nel 1917 il brevetto per denti uguali con incavo e sporgenza. Ne mise dieci o undici per pollice invece di quattro. Quando una cerniera non chiude più, la causa è spesso un cursore consumato."
+      },
+      "computed": {
+        "closed_form": "Tutto sta in formule chiuse; il tempo non interviene. Uguagliando lo spazio a quanto serve a un dente si ottiene la curva più dolce che ancora basta:",
+        "widest": "Qui sono 21,2 mm. Due vicini formano allora un angolo di 6,9°. Questo angolo dipende solo dalla sporgenza, dal gioco e dalla distanza della sporgenza dal nastro.",
+        "slider": "Il cursore è anche un cuneo. Se qualcosa separa i nastri, questi premono sulle sue pareti inclinate. Con l’attrito, chiudere richiede la forza F; lasciato andare, la trazione di traverso lo apre con F′:",
+        "wedge": "Con 20 N su ogni nastro e 25° servono 29,4 N per chiudere, e 9,7 N spingono ad aprire. Se l’angolo è minore dell’angolo di attrito di 11,3°, il cursore resta fermo e F′ non vale più. Per questo molti cursori hanno un piccolo blocco che entra tra i denti.",
+        "link_wedge": "Perché un cuneo resta o scivola fuori lo mostra:",
+        "assumed": "La distanza tra i denti, dieci per pollice, viene da una fonte. Sono ipotizzati lo spessore di 1,2 mm, la sporgenza, la curva, l’angolo e il coefficiente di attrito 0,2. Si conta una sporgenza alla volta, perché al cursore un dente supera prima un vicino e poi l’altro. Se le due sporgenze dovessero essere libere insieme, il raggio potrebbe essere di soli 8,9 mm.",
+        "left_out": "Si trascura che i denti e il nastro cedono. I denti veri possono flettersi un po’ e scattare l’uno sull’altro. Nella cerniera a spirale sono le spire di un filo di plastica; anche lì sono disegnati denti singoli. Le forze di tenuta e di scorrimento non sono calcolate: vengono da una tabella per le forniture di enti statunitensi."
+      },
+      "sweet": {
+        "answer": "Tiene perché nella fila diritta ogni dente è trattenuto dai vicini. Per liberarli tutti insieme, 20 cm di cerniera dovrebbero allungarsi nel modello di 68 mm, cioè del 34 %.",
+        "trick": "Il trucco è la curva. Al cursore un dente deve superare sempre una sola sporgenza, e per questo basta il 14 %. La curva lo procura alle sporgenze senza tendere il nastro. A due vicini basta ruotare di 6,9° l’uno rispetto all’altro.",
+        "forces": "Quanto grande possa essere la differenza lo mostra una tabella del 1998 per gli acquisti di enti statunitensi. Una cerniera di ottone di misura 5 deve reggere di traverso almeno 578 N, il peso di 59 kg. Il suo cursore può richiedere al massimo 11 N, 52 volte meno.",
+        "link_sewing": "La si cuce con una cucitura che si chiude anch’essa cappio dopo cappio:"
+      },
+      "symbols": {
+        "s": "gioco di un dente nella fila diritta",
+        "P": "distanza da un dente al successivo della stessa fila",
+        "t": "spessore di un dente senza sporgenza",
+        "h": "altezza della sporgenza",
+        "g": "spazio tra due vicini sulla curva, alle sporgenze",
+        "w": "distanza della sporgenza dal bordo del nastro",
+        "R": "raggio della curva",
+        "theta": "angolo tra due vicini",
+        "F": "forza per chiudere",
+        "Fopen": "forza che spinge il cursore ad aprirsi",
+        "S": "trazione di traverso su ogni nastro",
+        "alpha": "angolo delle pareti del cursore",
+        "mu": "coefficiente di attrito, 0,2",
+        "phi": "angolo di attrito"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "zipper_P": "distanza da un dente al successivo della stessa fila",
+        "zipper_t": "spessore di un dente senza sporgenza",
+        "zipper_h": "altezza della sporgenza",
+        "zipper_w": "distanza della sporgenza dal bordo del nastro",
+        "zipper_R": "raggio della curva",
+        "zipper_theta": "angolo tra due vicini",
+        "zipper_F": "forza per chiudere",
+        "zipper_Fopen": "forza che spinge il cursore ad aprirsi",
+        "zipper_S": "trazione di traverso su ogni nastro",
+        "zipper_alpha": "angolo delle pareti del cursore",
+        "zipper_mu": "coefficiente di attrito, 0,2",
+        "zipper_n": "denti per pollice",
+        "zipper_N": "forza perpendicolare a ogni parete",
+        "zipper_Fq": "forza di traverso che la cerniera deve reggere almeno",
+        "zipper_Fz": "forza che il cursore può richiedere al massimo"
+      },
+      "cases": {
+        "zipper": {
+          "pitch": {
+            "title": "Distanza tra i denti: 2,54 mm",
+            "setting": "L’inizio della pagina.",
+            "reads": "L’angolo tra due vicini per il raggio della curva.",
+            "why": "Verifica che presso il nastro la distanza tra i denti resti la stessa: dieci per pollice."
+          },
+          "holds": {
+            "title": "Ottone, misura 5: regge 578 N di traverso",
+            "setting": "L’inizio della pagina.",
+            "reads": "Quanto la cerniera deve reggere di traverso almeno.",
+            "why": "Verifica che la tabella sia letta e convertita in newton correttamente: 130 libbre."
+          },
+          "runs": {
+            "title": "Spirale, misura 5: cursore, 8,9 N al massimo",
+            "setting": "Come all’inizio, con denti a spirale.",
+            "reads": "Quanto il cursore può richiedere al massimo.",
+            "why": "Verifica l’altra riga della tabella con l’altro tipo di denti: 2 libbre."
+          },
+          "bend": {
+            "title": "La curva più dolce: 21,2 mm di raggio",
+            "setting": "L’inizio della pagina.",
+            "reads": "Il raggio più grande con cui un dente passa ancora.",
+            "why": "Verifica la condizione su cui si regge tutta la pagina. Nessuna fonte letta la dà come formula.",
+            "step": "Alle sporgenze devono starci due spessori e una sporgenza: 2·1,2 + 0,5 = 2,9 mm. Presso il nastro ci sono 2,54 mm. La differenza di 0,36 mm su una distanza di 3 mm dà l’angolo 0,12. Il raggio è 2,54 mm / 0,12 = 21,2 mm."
+          },
+          "close": {
+            "title": "Chiudere contro 20 N: 29,4 N",
+            "setting": "L’inizio della pagina.",
+            "reads": "La forza per chiudere contro la trazione di traverso.",
+            "why": "Verifica il cursore come cuneo con attrito su entrambe le pareti.",
+            "step": "Di traverso servono 20 N: N·(cos 25° − 0,2·sen 25°) = 20 N, quindi N = 24,3 N. Per il lungo le due pareti danno insieme 2·24,3 N·(sen 25° + 0,2·cos 25°) = 29,4 N."
+          },
+          "drift": {
+            "title": "La trazione di traverso apre il cursore: 9,7 N",
+            "setting": "L’inizio della pagina.",
+            "reads": "La forza con cui la trazione di traverso apre il cursore.",
+            "why": "Verifica che ora l’attrito freni l’apertura. Già nel 1913 Sundbäck descrisse come, separando le estremità, il cursore scenda.",
+            "step": "L’attrito cambia verso: N·(cos 25° + 0,2·sen 25°) = 20 N, quindi N = 20,2 N. Per il lungo restano 2·20,2 N·(sen 25° − 0,2·cos 25°) = 9,7 N."
+          }
+        }
+      }
+    }
+  }
+}

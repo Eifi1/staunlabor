@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "paperclip": {
+      "at": {
+        "clip": "Eine aufgebogene Büroklammer lässt sich hin- und herbiegen. Lange passiert nichts. Dann ist sie ab, obwohl man nicht stärker gebogen hat als vorher.",
+        "page": "Hier steckt ein Stück Draht in einer Halterung und wird gebogen. Farbig sind seine äussersten Schichten an der Biegestelle: Eine wird gedehnt, die andere gestaucht, und wer nach beiden Seiten biegt, tauscht sie mit jeder Biegung. Der Balken darunter zeigt, wie viel von der Lebensdauer des Drahts verbraucht ist. Jede Biegung schneidet sich ihr Stück ab."
+      },
+      "view_scene": "Ein Draht in einer Halterung wird hin- und hergebogen; darunter ein Balken mit der verbrauchten Lebensdauer",
+      "view_chart": "Diagramm: wie viele Biegungen Stahl bei welcher Dehnung aushält, mit 31 gemessenen Stäben und Ihrem Draht",
+      "view_trick": "Balken: die Biegungen bis zum Bruch bei 90, 60, 45, 30 und 20 Grad",
+      "scene": {
+        "bends": "Biegung {{value}}",
+        "strain": "Dehnung schwankt um ±{{value}} %",
+        "used": "Lebensdauer verbraucht: {{value}} %"
+      },
+      "chart": {
+        "bends": "Biegungen bis zum Bruch",
+        "strain": "Dehnung, ±",
+        "bars": "31 gemessene Stahlstäbe",
+        "formula": "Formel",
+        "wire": "Ihr Draht"
+      },
+      "play": {
+        "title": "Biegen Sie, bis der Draht bricht",
+        "hint": "Starten Sie, oder biegen Sie einzeln. Biegen Sie danach nur halb so weit und vergleichen Sie.",
+        "caption": "Gestrichelt: wie weit gebogen wird. Die kleinen Risse sind nicht gezeichnet, erst der Bruch.",
+        "batch": "Weil dieser Draht lange hält, steht jede gezeichnete Bewegung für {{times}} Biegungen.",
+        "chart_caption": "Je kleiner die Dehnung, desto länger hält der Stahl. Jeder Schritt nach rechts ist hundertmal so viel, jeder nach oben zehnmal.",
+        "bend_once": "Einmal biegen",
+        "bend_many": "{{times}}-mal biegen",
+        "sides": "Gebogen wird",
+        "both": "nach beiden Seiten",
+        "one": "nach einer Seite und zurück",
+        "angle": "Winkel",
+        "angle_hint": "So weit wird der Draht aus der Geraden gebogen. Sie dürfen den Winkel auch zwischen zwei Biegungen ändern.",
+        "wire": "Dicke des Drahts",
+        "wire_hint": "Ein dünner Draht wird beim gleichen Bogen aussen weniger gedehnt.",
+        "length": "Länge der Biegestelle",
+        "length_hint": "Auf diese Länge verteilt sich die Biegung. Kurz heisst: ein scharfer Knick.",
+        "tiles": {
+          "strain": "Dehnung der äussersten Schicht schwankt um ±",
+          "plastic": "Davon bleibt und federt nicht zurück",
+          "share": "Eine Biegung verbraucht",
+          "bends": "Bricht bei Biegung"
+        },
+        "status": {
+          "ready": "Der Draht ist neu. So gebogen, bricht er in diesem Modell bei Biegung {{total}}.",
+          "going": "Nach Biegung {{bends}} sind {{used}} % der Lebensdauer verbraucht. Geht es so weiter, fehlen bis zum Bruch noch: {{left}}.",
+          "broken": "Gebrochen bei Biegung {{bends}}. Für sich allein war keine davon zu viel."
+        }
+      },
+      "model": {
+        "tired": "Metall besteht aus Kristallen, in denen Schichten von Atomen übereinander gleiten können. Das geschieht beim Biegen, darum bleibt der Draht krumm. Beim Zurückbiegen gleiten sie zurück, aber nicht alles kommt wieder an seinen Platz. Mit jedem Mal sammeln sich die Spuren in schmalen Bändern. Dort beginnen winzige Risse, und jede weitere Biegung lässt sie ein wenig wachsen. Das ist die Müdigkeit des Metalls. Ausruhen hilft ihm nicht.",
+        "link_raft": "Wie Schichten von Atomen übereinander gleiten, zeigt ein Floss aus Seifenblasen:",
+        "outside": "Wie sehr eine Biegung dem Draht zusetzt, liest man an seiner äussersten Schicht ab. Aussen am Bogen wird sie gedehnt, innen gestaucht. Biegt man auf die andere Seite, ist es umgekehrt.",
+        "strain": "Je dicker der Draht, je weiter die Drehung und je kürzer die Biegestelle, desto grösser die Dehnung. Beim Draht vom Anfang wechselt sie zwischen 13.1 % länger und 13.1 % kürzer.",
+        "bars": "Wie oft ein Stahl das aushält, muss man messen. Die Werte hier stammen von S. Keshevan, Universität Waterloo, 1967. Er zog und stauchte 31 Stäbe aus weichem Stahl, bis sie brachen. Der am stärksten gedehnte hielt 5 Wechsel aus, der am schwächsten gedehnte 16 Millionen.",
+        "life": "Diese Formel von Basquin, Coffin und Manson geht durch die Messpunkte. Der erste Teil ist die Dehnung, die zurückfedert, der zweite die, die bleibt. Beim Draht vom Anfang sind 98 % von der bleibenden Art.",
+        "adding": "Hält ein Draht 20 gleiche Biegungen aus, verbraucht jede ein Zwanzigstel seiner Lebensdauer. So einfach rechnet die Regel von Palmgren und Miner, und sie zählt auch grosse und kleine Biegungen zusammen. Nach zehn Biegungen um 90° sind 46.6 % weg. Von da an bricht der Draht bei der 11. weiteren um 90° oder bei der 36. um 45°.",
+        "sum": "Jede Biegung trägt eins geteilt durch die Zahl bei, die der Draht von ihrer Art aushielte. Ist die Summe 1, bricht er. Die allererste Biegung beginnt am geraden Draht, ist also nur halb so weit und verbraucht 1.5 % statt 5.0 %.",
+        "debate": "Nicht alle Fachleute nennen das Ermüdung. Zwei Schadensgutachter untersuchten zerbogene Büroklammern und berichteten 2024 von kalt verformtem Metall und einem zähen Überlastbruch, nicht von einem Ermüdungsbruch. Bei so wenigen und so starken Biegungen ist man am Rand dessen, was das Wort meint."
+      },
+      "computed": {
+        "data": "Die vier Zahlen der Formel hat die Universität Waterloo an Keshevans Stäbe angepasst: 0.00428 und −0.1235 für den federnden Teil, 0.729 und −0.5814 für den bleibenden. Der Stahl heisst SAE 1015 und enthält 0.14 % Kohlenstoff.",
+        "bisect": "Die Formel sagt, bei welcher Dehnung der Stahl nach n Biegungen bricht. Gefragt ist das Umgekehrte. Der Computer halbiert dafür einen Bereich immer wieder, bis n feststeht. Eine Biegung ist hier der Weg von einem Ende zum anderen. Hin und her sind also zwei.",
+        "assumed": "Angenommen sind 1 mm Draht, eine Biegestelle von 6 mm und 90°. Der Draht einer Büroklammer ist kalt gezogen und härter als die Stäbe, und wie scharf er knickt, hängt von den Fingern ab. Ihre Klammer kann also früher oder später brechen, als die Seite sagt.",
+        "scatter": "Auch gleiche Stäbe brechen nicht gleich. 29 der 31 hielten zwischen halb und doppelt so lange, wie die Formel sagt. Zwei mit derselben Dehnung von 1.25 % brachen nach 1010 und nach 3300 Wechseln. Der am schwächsten gedehnte hielt rund siebenmal so lange wie berechnet.",
+        "left_out": "Nicht gerechnet: dass der Draht beim Biegen härter und warm wird; dass er sich in einem scharfen Knick abflacht; dass beim Biegen nach nur einer Seite jede Schicht immer nur gedehnt oder immer nur gestaucht ist, denn gerechnet wird das wie beim Biegen nach beiden Seiten mit gleich grosser Schwankung; ob zuerst grosse oder zuerst kleine Biegungen kommen, was in Wirklichkeit einen Unterschied macht; wo der Riss beginnt und wie schnell er wächst."
+      },
+      "sweet": {
+        "trick": "In diesem Modell kündigt nichts den Bruch an: Die zwanzigste Biegung sieht aus wie die zweite und verbraucht genau gleich viel. Die einundzwanzigste ist nur deshalb eine zu viel, weil zwanzig vor ihr da waren.",
+        "caption": "Biegungen bis zum Bruch, in diesem Modell, je nach Winkel. Der Draht ist 1 mm dick und wird auf 6 mm Länge nach beiden Seiten gebogen.",
+        "small": "Wer nur ein Drittel so weit biegt, kommt fast siebenmal so weit. Kleine Biegungen schaden viel weniger, aber auch sie zählen. Der dünnste Draht, so sanft wie möglich gebogen, bricht im Modell nach rund 730 000 Biegungen. Dabei federn rund drei Viertel seiner Dehnung jedes Mal zurück.",
+        "axles": "An Eisenbahnachsen hat August Wöhler das im 19. Jahrhundert planmässig untersucht, denn eine Achse unter Last biegt sich bei jeder Umdrehung ein wenig hin und her. Diagramme wie das auf dieser Seite heissen nach ihm Wöhlerkurven. Für manche Stähle nimmt man eine Grenze an, unter der sie nie ermüden. Ob es sie wirklich gibt, ist umstritten. Die Formel hier kennt keine.",
+        "comet": "1954 zerbrachen zwei Verkehrsflugzeuge vom Typ Comet in der Luft. In jedem Flug wird eine Kabine einmal aufgepumpt und wieder entlastet. In einem Wassertank wiederholte man das an einem dritten Rumpf, bis er nach 3057 Flügen aufriss, 1221 wirklichen und 1836 nachgeahmten. Der Riss ging von einem Bolzenloch bei einer Luke aus."
+      },
+      "symbols": {
+        "eps": "halbe Schwankung der Dehnung in der äussersten Schicht",
+        "d": "Dicke des Drahts",
+        "dphi": "Drehung bei einer Biegung, im Bogenmass",
+        "L": "Länge der Biegestelle",
+        "n": "Biegungen bis zum Bruch",
+        "epsE": "federnde Dehnung bei n = 1, hier 0.00428",
+        "b": "Exponent des federnden Teils, hier −0.1235",
+        "epsF": "bleibende Dehnung bei n = 1, hier 0.729",
+        "c": "Exponent des bleibenden Teils, hier −0.5814",
+        "D": "verbrauchter Anteil der Lebensdauer",
+        "ni": "Biegungen bis zum Bruch, wären alle wie die erste, wie die zweite und so weiter"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperclip": {
+          "twenty": {
+            "title": "Bei ±13.07 % Dehnung hält der Stahl 20 Biegungen",
+            "setting": "Der Draht vom Anfang nach 20 Biegungen; seine Dehnung ist ±13.09 %.",
+            "reads": "Die Biegungen bis zum Bruch bei der Dehnung aus der Tabelle. Der Draht oben ist nach 20 Biegungen fast am Ende.",
+            "why": "Prüft die Formel dort, wo die Büroklammer liegt, an der Tabelle der Universität Waterloo."
+          },
+          "long": {
+            "title": "Bei ±0.155 % Dehnung sind es 200 000",
+            "setting": "Draht 0.5 mm dick, Biegestelle 20 mm, 14° nach einer Seite und zurück; das gibt ±0.153 %.",
+            "reads": "Die Biegungen bis zum Bruch bei der Dehnung aus der Tabelle. Beim Draht oben ist die Dehnung etwas kleiner, darum hält er etwas länger.",
+            "why": "Prüft das andere Ende der Kurve, wo der federnde Teil überwiegt. Die Tabelle rundet die Dehnung auf drei Stellen; daher die Toleranz."
+          },
+          "scatter": {
+            "title": "29 von 31 Stäben liegen innerhalb des Faktors zwei",
+            "setting": "Alle 31 gemessenen Stäbe, die Punkte im Diagramm.",
+            "reads": "Wie viele Stäbe mindestens halb und höchstens doppelt so lange hielten, wie die Formel sagt.",
+            "why": "Prüft, wie weit man der Formel trauen darf: etwa auf das Doppelte oder die Hälfte.",
+            "step": "Die Quelle nennt Messwerte und Formel, nicht die Streuung. Gezählt ist hier, bei wie vielen Stäben die gemessene Dehnung zwischen den Formelwerten für die doppelte und die halbe Zahl liegt."
+          },
+          "strain": {
+            "title": "Dehnung der äussersten Schicht: ±13.09 %",
+            "setting": "Draht 1 mm dick, Biegestelle 6 mm, 90° nach beiden Seiten.",
+            "reads": "Die Dehnung; die Seite zeigt 13.1 %.",
+            "why": "Prüft die Geometrie: halbe Drahtdicke geteilt durch den Radius des Bogens, hier 3.8 mm."
+          },
+          "sum": {
+            "title": "Zehn Biegungen verbrauchen 46.6 %",
+            "setting": "Der Draht vom Anfang nach zehn Biegungen.",
+            "reads": "Die verbrauchte Lebensdauer in der Statuszeile und unter dem Balken.",
+            "why": "Prüft das Zusammenzählen, auch dass die erste Biegung nur halb so weit ist wie die anderen.",
+            "step": "Regel und Formel stehen in den Quellen, das Beispiel nicht. Die erste Biegung geht über 90°, neun weitere über 180°. Ihre Zahlen n₁ = 67.6 und n₂ = 19.9 sind hier mit dem Newton-Verfahren gefunden, auf der Seite durch Halbieren."
+          },
+          "one_side": {
+            "title": "Nach einer Seite und zurück: Bruch bei Biegung 68",
+            "setting": "Draht 1 mm dick, Biegestelle 6 mm, 90° nach einer Seite und wieder gerade.",
+            "reads": "Die Biegung, bei der der Draht bricht.",
+            "why": "Prüft, dass die Weite der Bewegung zählt, nicht der grösste Winkel. Halb so weit hält gut dreimal so lange.",
+            "step": "Jede Biegung geht über 90° statt 180°, die Dehnung ist also halb so gross. Aus der Formel folgt mit dem Newton-Verfahren n = 67.6, gebrochen ist der Draht bei der nächsten ganzen Zahl."
+          }
+        }
+      },
+      "symbols": {
+        "paperclip_eps": "halbe Schwankung der Dehnung in der äussersten Schicht",
+        "paperclip_n": "Biegungen bis zum Bruch nach der Formel",
+        "paperclip_d": "Dicke des Drahts",
+        "paperclip_L": "Länge der Biegestelle",
+        "paperclip_nbar": "gemessene Wechsel bis zum Bruch",
+        "paperclip_R": "Radius des Bogens",
+        "paperclip_D": "verbrauchter Anteil der Lebensdauer",
+        "paperclip_n1": "Biegungen bis zum Bruch, wären alle wie die erste",
+        "paperclip_n2": "Biegungen bis zum Bruch, wären alle wie die folgenden"
+      }
+    }
+  }
+}

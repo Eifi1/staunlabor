@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "dambreak": {
+      "at": {
+        "lake": "Derrière un mur s’étend un lac ; devant, un sol plat et sec. Tout à coup, le mur n’est plus là. Que fait l’eau ?",
+        "page": "Vous voyez ici le lac et le sol de profil. Deux petites pointes de flèche montrent ce qui bouge : l’une court vers l’avant avec l’eau, l’autre vers l’arrière, dans le lac, avec un creux. Une mire rouge et blanche mesure quand l’eau l’atteint et quelle profondeur elle y prend."
+      },
+      "view_scene": "Un lac de profil après la disparition de son mur : devant, l’eau court sur le sol vers une mire ; derrière, le lac s’abaisse",
+      "view_chart": "Diagramme : la profondeur de l’eau depuis la rupture, là où se dressait le mur et à la mire",
+      "view_trick": "L’eau sans frottement à trois instants superposés : les trois courbes passent par le même point, là où se dressait le mur",
+      "scene": {
+        "dip": "Creux : {{value}} m/s",
+        "front": "Front : {{value}} m/s",
+        "wall": "Ancien mur : {{value}} m",
+        "pole": "Mire : {{value}} m d’eau",
+        "axis": "Distance au mur en m"
+      },
+      "chart": {
+        "axis": "Secondes depuis la rupture",
+        "wall": "Profondeur à l’ancien mur, en m",
+        "pole": "Profondeur à la mire, en m"
+      },
+      "trick": {
+        "after": "{{value}} s",
+        "depth": "{{value}} m d’eau",
+        "wall": "Ici se dressait le mur",
+        "caption": "Le lac du début, 3, 6 et 9 s après la rupture, sans frottement. Les hauteurs sont fortement agrandies. Le creux va vers la gauche, le front vers la droite, le point reste."
+      },
+      "play": {
+        "title": "Enlevez le mur",
+        "hint": "Lancez l’eau. Regardez ensuite uniquement le point où se dressait le mur.",
+        "caption": "Les hauteurs sont dessinées quatre fois plus grandes que les largeurs. Chaque champ de la mire mesure 5 m. En tirets fins : le lac et le mur avant la rupture et, devant, l’eau telle qu’elle courrait sans frottement.",
+        "chart_caption": "Voilà ce que notent deux limnimètres. L’un saute à sa valeur dès le premier instant et y reste. L’autre ne monte qu’une fois le front à la mire.",
+        "time": "Temps depuis la rupture",
+        "time_hint": "L’écoulement s’arrête quand le front sans frottement serait à 400 m. Avec un lac plus profond, c’est plus tôt.",
+        "depth": "Profondeur du lac",
+        "depth_hint": "C’est la profondeur de l’eau derrière le mur. Quatre fois plus profond veut dire deux fois plus rapide.",
+        "drag": "Coefficient de frottement du sol",
+        "drag_hint": "À quel point le sol freine l’eau. Les valeurs usuelles vont de 0,002 à 0,01. À 0, rien ne la freine.",
+        "place": "Distance de la mire",
+        "place_hint": "C’est la distance de la mire devant le mur.",
+        "without_drag": "Sans frottement",
+        "with_drag": "Avec frottement",
+        "tiles": {
+          "arrival": "L’eau atteint la mire après",
+          "ideal_arrival": "Sans frottement, ce serait",
+          "ideal_front": "Vitesse du front sans frottement",
+          "place_speed": "Vitesse de l’eau à la mire",
+          "wall_speed": "Vitesse là où se dressait le mur",
+          "flow": "Débit par mètre de largeur",
+          "front": "Front maintenant à"
+        },
+        "status": {
+          "ready": "Le mur est encore debout. Derrière, l’eau est profonde de {{depth}} m.",
+          "coming": "{{time}} s après la rupture : le front a avancé de {{front}} m, le creux est entré de {{dip}} m dans le lac. L’eau atteint la mire après {{arrival}} s.",
+          "there": "{{time}} s après la rupture : à la mire, l’eau est profonde de {{depth}} m ; elle y est arrivée après {{arrival}} s. Là où se dressait le mur, il y a toujours {{wall}} m d’eau."
+        }
+      },
+      "model": {
+        "intro": "L’eau contre le mur perd son appui et se met à courir. L’appui manque alors à l’eau derrière elle, qui se met à courir aussi, et ainsi de suite. Cette nouvelle remonte dans le lac sous forme de creux, aussi vite que toute onde longue dans ce lac. Pour 20 m de profondeur, cela fait 14 m/s. Plus loin, le lac n’a encore rien remarqué.",
+        "sum": "Sans frottement, l’eau a partout la même somme entre le creux et le front : sa vitesse plus deux fois la vitesse des petites vagues à sa surface. Là où elle est moins profonde, elle doit donc être plus rapide. À droite figure la valeur dans le lac au repos.",
+        "front": "À la pointe, la profondeur est nulle, et l’eau y va donc deux fois plus vite que le creux : 28 m/s, environ 100 km/h. Une pierre qui tombe de la hauteur du plan d’eau n’arrive en bas qu’à 20 m/s. Le front est plus rapide parce que l’eau de derrière le pousse.",
+        "ritter": "Entre le creux et le front, la surface est un morceau de parabole qui s’élargit sans cesse. A. Ritter a publié cette solution en 1892. Là où se dressait le mur, x est nul ; il reste quatre neuvièmes de l’ancienne profondeur et deux tiers de c.",
+        "flow": "C’est le produit des deux : avec le lac du début, 83 m³ passent par seconde à travers chaque mètre de largeur. Dans le modèle, cela reste ainsi, car son lac n’a pas de fin vers l’arrière.",
+        "friction": "La pointe est mince, et le sol retient facilement une eau mince. Elle s’accumule en un nez arrondi. Avec le frottement que nous avons choisi au départ, l’eau atteint la mire, à 150 m, après 8,2 s au lieu de 5,4 s. En moyenne, le front va alors à 18 m/s.",
+        "measured": "Des expériences montrent que le front de Ritter est trop rapide. En cuve, il a avancé en moyenne à 1,14 à 1,74 fois c, et non deux fois. Des expériences plus anciennes l’ont trouvé jusqu’à 40 % seulement de la valeur de Ritter. Avec le lac du début, la moyenne est de 1,3 fois c. Avec un autre coefficient de frottement, ce serait une autre valeur.",
+        "link_dam": "Comment le lac poussait auparavant sur le mur :"
+      },
+      "computed": {
+        "shallow": "On calcule avec les équations des eaux peu profondes. Elles supposent que l’eau s’étend bien plus loin qu’elle n’est profonde et qu’en chaque lieu elle coule à la même vitesse du sol à la surface.",
+        "equations": "La première ligne dit qu’aucune eau ne se perd. La seconde dit qu’une surface inclinée entraîne l’eau et que le sol la freine, d’autant plus qu’elle est mince.",
+        "chanson": "Sans frottement, la formule de Ritter résout ces équations exactement. Avec frottement, la page suit une approximation de Hubert Chanson, de 2009. Derrière la pointe, tout reste comme chez Ritter. Dans la pointe, l’eau coule partout à la même vitesse, et l’inclinaison de la surface équilibre le frottement.",
+        "tip": "Voici l’arrondi de la pointe : une parabole couchée sur le côté.",
+        "speed": "La pointe arrondie doit contenir autant d’eau que la pointe aiguë de Ritter. On en tire v, que l’ordinateur trouve en divisant sans cesse l’intervalle par deux. Au début, v vaut 2, puis il baisse. La seconde ligne dit où se trouve le front.",
+        "assumed": "Sont supposés : le lac profond de 20 m, le coefficient de frottement de 0,005, pris dans la plage usuelle, et le mur qui disparaît en un instant.",
+        "left_out": "Ne sont pas calculés : le tout premier instant, où l’eau tombe plus qu’elle ne coule ; un mur qui cède lentement ou en partie seulement ; une vallée avec sa pente, ses courbes et ses rives ; la terre, les arbres et les maisons que l’eau emporte ; l’autre bout du lac. La page ne prédit rien pour un barrage réel.",
+        "link_jump": "S’il y a déjà de l’eau devant le mur, c’est une marche qui avance au lieu d’une pointe. Une telle marche existe aussi dans l’évier :",
+        "link_tsunami": "Une très longue vague en mer a la même vitesse √(g·h) :"
+      },
+      "sweet": {
+        "trick": "Le front s’éloigne, le creux s’éloigne, le lac se vide. Seul l’endroit où se dressait le mur ne change pas. Dès le premier instant, l’eau y est profonde de quatre neuvièmes de l’ancienne profondeur, ici 8,9 m sur 20.",
+        "why": "Sans frottement, l’image de l’eau garde sa forme et ne fait que s’élargir : après deux fois plus de temps, tout est deux fois plus loin. Seul le lieu à distance nulle reste où il est. Le frottement n’y change rien ici, car dans le modèle il ne freine que la pointe.",
+        "critical": "Autre chose y est particulier. L’eau coule à 9,3 m/s, exactement aussi vite que les petites vagues à sa surface. Aucune vague venue d’en bas ne peut donc remonter dans le lac contre l’eau. Ce qui se passe devant le mur ne change pas le débit dans ce modèle.",
+        "johnstown": "Combien une vraie vallée est différente, la rupture du barrage de South Fork, en Pennsylvanie, le montre : c’était en 1889, trois ans avant l’article de Ritter. Plus de 2000 personnes sont mortes. Près du barrage, l’eau était profonde d’environ 18 m. Sur un sol plat sans frottement, cela donnerait 96 km/h. Jusqu’à Johnstown, 22,5 km plus bas, le flot a mis 57 minutes, soit 24 km/h en moyenne. En chemin, il a emporté des arbres et des maisons et a été retenu un temps à un viaduc."
+      },
+      "symbols": {
+        "u": "vitesse de l’eau",
+        "h": "profondeur de l’eau",
+        "g": "accélération de la pesanteur, 9,81",
+        "c": "vitesse du creux, √(g·h₀)",
+        "h0": "profondeur du lac avant la rupture",
+        "x": "distance au mur, positive vers l’avant",
+        "t": "temps depuis la rupture",
+        "q": "débit par seconde et par mètre de largeur",
+        "cD": "coefficient de frottement du sol",
+        "xs": "position du front",
+        "v": "vitesse de l’eau dans la pointe, divisée par c",
+        "us": "vitesse de l’eau dans la pointe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dambreak": {
+          "front": {
+            "title": "Vitesse du front sans frottement : 28,0 m/s",
+            "setting": "Lac profond de 20 m, coefficient de frottement 0, 10 s après la rupture.",
+            "reads": "La vitesse du front sur le dessin.",
+            "why": "Vérifie le double de √(g·h₀). C’est ce que donnent Robert Dressler et le Coastal Wiki pour la solution de Ritter."
+          },
+          "dip": {
+            "title": "Le creux après 5 s : à 70 m dans le lac",
+            "setting": "Lac profond de 20 m, coefficient de frottement 0, 5 s après la rupture.",
+            "reads": "La position du creux ; la ligne d’état indique 70 m. Le signe moins veut dire : derrière le mur.",
+            "why": "Vérifie jusqu’où le lac est déjà au courant de la rupture. Le creux court à √(g·h₀)."
+          },
+          "wall": {
+            "title": "Profondeur là où se dressait le mur : 8,89 m",
+            "setting": "Lac profond de 20 m, coefficient de frottement 0, 10 s après la rupture.",
+            "reads": "La profondeur à l’ancien mur ; la page indique 8,9 m.",
+            "why": "Vérifie les quatre neuvièmes sur lesquels repose l’astuce. Ils valent à tout moment après la rupture."
+          },
+          "flow": {
+            "title": "Débit par mètre de largeur : 83,0 m²/s",
+            "setting": "Lac profond de 20 m, coefficient de frottement 0, 10 s après la rupture.",
+            "reads": "Le débit par mètre de largeur ; la page indique 83 m²/s.",
+            "why": "Vérifie combien d’eau s’écoule : 83 m³ par seconde sur chaque mètre de largeur."
+          },
+          "pole": {
+            "title": "Profondeur à 100 m devant le mur après 5 s : 0,73 m",
+            "setting": "Lac profond de 20 m, coefficient de frottement 0, mire à 100 m, 5 s après la rupture.",
+            "reads": "La profondeur à la mire ; la page indique 0,7 m.",
+            "why": "Vérifie la forme de la surface en un lieu entre le mur et le front."
+          },
+          "friction": {
+            "title": "Le front avec frottement après 11,9 s : à 208 m",
+            "setting": "Lac profond de 20 m, coefficient de frottement 0,005, 11,9 s après la rupture.",
+            "reads": "La position du front ; la page indique 208 m.",
+            "why": "Vérifie la pointe freinée à un instant qui se calcule à la main : l’eau de la pointe va alors exactement aussi vite que le creux, donc v = 1."
+          }
+        }
+      },
+      "symbols": {
+        "dambreak_uF": "vitesse du front",
+        "dambreak_xD": "position du creux, négative derrière le mur",
+        "dambreak_hW": "profondeur là où se dressait le mur",
+        "dambreak_g": "accélération de la pesanteur, 9,81",
+        "dambreak_h0": "profondeur du lac avant la rupture",
+        "dambreak_t": "temps depuis la rupture",
+        "dambreak_q": "débit par seconde et par mètre de largeur",
+        "dambreak_h": "profondeur de l’eau à la mire",
+        "dambreak_x": "distance de la mire au mur",
+        "dambreak_c": "vitesse du creux",
+        "dambreak_v": "vitesse de l’eau dans la pointe, divisée par c",
+        "dambreak_cD": "coefficient de frottement du sol",
+        "dambreak_xs": "position du front",
+        "dambreak_T": "temps en unités de √(h₀/g)"
+      }
+    }
+  }
+}

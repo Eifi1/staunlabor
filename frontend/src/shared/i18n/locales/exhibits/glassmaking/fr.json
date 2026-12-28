@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "glassmaking": {
+      "at": {
+        "sand": "Le verre est surtout fait de sable. Le sable seul donne aussi un verre, le verre de quartz. Mais un four de verrier ordinaire ne devient pas aussi chaud qu’il le faudrait. Les verriers y ajoutent donc de la soude et de la chaux.",
+        "page": "Voici un bac dans un four. Il contient un tas de sable, ou un bloc de verre de 10 cm de haut auquel on a mêlé de la soude, ou de la soude et de la chaux. Vous choisissez le mélange, la chaleur et la durée, et vous voyez si le bloc tient, s’affaisse ou s’étale."
+      },
+      "view_furnace": "Bac dans un four, vu de côté, avec des grains de sable, un bloc qui s’affaisse ou du verre étalé ; en pointillé, le bloc tel qu’il a été posé",
+      "view_network": "Morceau du réseau dessiné à plat : des atomes de silicium reliés par des atomes d’oxygène ; du sodium ou du calcium se tient aux ponts ouverts",
+      "view_chart": "Diagramme : la viscosité baisse avec la température, pour le sable seul à une chaleur bien plus grande que pour le verre à la soude",
+      "play": {
+        "title": "Mélanger et chauffer",
+        "hint": "Chauffez d’abord le sable seul, aussi fort que possible. Ajoutez ensuite la soude, puis la chaux.",
+        "recipe": "Dans le four",
+        "recipes": {
+          "sand": "Sable seul",
+          "soda": "Sable et soude",
+          "glass": "Sable, soude, chaux"
+        },
+        "span": "Temps à cette chaleur",
+        "spans": {
+          "second": "1 seconde",
+          "minute": "1 minute",
+          "hour": "1 heure",
+          "day": "1 jour"
+        },
+        "units": {
+          "second": "s",
+          "minute": "s",
+          "hour": "min",
+          "day": "h"
+        },
+        "days": "jours",
+        "years": "ans",
+        "temperature": "Four",
+        "soda": "Soude",
+        "soda_hint": "Sur 100 unités dans le verre, autant sont de l’oxyde de sodium, qui vient de la soude. Au-dessous de 13, le modèle ne vaut pas.",
+        "lime": "Chaux",
+        "lime_hint": "Sur 100 unités dans le verre, autant sont de l’oxyde de calcium, qui vient de la chaux.",
+        "caption": "Le bloc a 10 cm de haut et de large ; son verre est déjà mélangé. Dans le modèle, il est dès le début aussi chaud que le four jusqu’au cœur ; un vrai met pour cela plutôt une heure qu’une minute. Il glisse librement sur le fond du bac. Dès que son pied touche le bord, il est dessiné comme une flaque plate. Les couleurs de l’incandescence sont choisies librement.",
+        "status": {
+          "grains": "À {{celsius}} °C, le sable reste en grains. Ses cristaux ne fondent qu’à {{melts}} °C.",
+          "stiff": "À {{celsius}} °C, le verre est rigide. Ce mélange ne s’amollit que vers {{softens}} °C.",
+          "still": "Après {{time}} {{unit}}, le bloc a {{height}} cm de haut. On ne voit encore rien.",
+          "lump": "Après {{time}} {{unit}}, le bloc a {{height}} cm de haut. Il s’affaisse sous son propre poids.",
+          "pool": "Après {{time}} {{unit}}, le bloc s’est étalé et touche le bord du bac."
+        },
+        "tiles": {
+          "viscosity": "Viscosité",
+          "viscosity_sand": "Viscosité en verre de quartz",
+          "half": "Moitié moins haut après",
+          "softens": "Mou dès",
+          "works": "Façonnable dès",
+          "melts": "Fluide dès",
+          "broken": "Ponts ouverts",
+          "co2": "CO₂ par kg de verre"
+        }
+      },
+      "scene": {
+        "in": {
+          "sand": "Sable seul",
+          "soda": "Sable et soude",
+          "glass": "Sable, soude et chaux"
+        },
+        "furnace": "{{celsius}} °C, après {{time}}"
+      },
+      "network": {
+        "silicon": "silicium",
+        "oxygen": "oxygène",
+        "sodium": "sodium (soude)",
+        "calcium": "calcium (chaux)",
+        "water": {
+          "sand": "Sable seul : tous les ponts sont entiers.",
+          "soda": "Sable et soude : un tel verre se dissout dans l’eau ; seul le plus riche en sable ne le fait pas facilement.",
+          "glass": "Avec de la chaux : ce verre résiste bien mieux à l’eau."
+        },
+        "caption": "Le réseau est dessiné à plat et presque comme une grille ; le vrai est irrégulier et occupe l’espace. La part des ponts ouverts est juste. L’effet de l’eau vient des sources, le modèle ne le calcule pas."
+      },
+      "chart": {
+        "axis_y": "Viscosité en Pa·s",
+        "axis_x": "Température en °C",
+        "stiff": "rigide",
+        "soft": "mou",
+        "work": "façonnable",
+        "melt": "fluide",
+        "sand": "sable seul",
+        "caption": "En orange, votre mélange ; le point est votre four. En tirets, le sable seul, en verre de quartz ; le trait fin est la même soude sans chaux. Un repère plus haut sur l’axe veut dire mille fois plus visqueux."
+      },
+      "model": {
+        "sand": "Dans le sable, chaque atome de silicium est lié à quatre autres par des atomes d’oxygène. Ce réseau tient jusqu’à 1723 °C. Même fondu, il reste presque entier, et la masse est extrêmement visqueuse : à 1800 °C, le bloc a encore 9,9 cm de haut après une minute.",
+        "soda": "Au four, la soude dégage du dioxyde de carbone, et il reste de l’oxyde de sodium. Il ouvre des ponts dans le réseau : là où deux atomes de silicium étaient reliés, il y a maintenant deux bouts libres, et deux atomes de sodium à côté. Ainsi, le sable avec un bon quart d’oxyde de sodium en poids donne une masse fondue dès 789 °C, 934 degrés plus bas que le sable seul.",
+        "lime": "Le verre fait seulement de sable et de soude a un défaut : il se dissout dans l’eau. C’est pourquoi on ajoute de la chaux. Elle aussi ouvre des ponts, mais le verre résiste bien mieux à l’eau. Fenêtres et bouteilles sont faites de sable, de soude et de chaux, le plus souvent avec un peu d’oxyde de magnésium et d’aluminium.",
+        "cool": "En refroidissant, la masse devient de plus en plus visqueuse. Les atomes n’ont pas assez de temps pour se ranger en cristal. Le réseau se fige aussi désordonné qu’il est : c’est cela, le verre.",
+        "lump": "Le bloc montre la viscosité d’un verre. Chaque couche porte le verre au-dessus d’elle ; elle s’aplatit et s’élargit lentement, surtout au pied.",
+        "sinks": "Voici la hauteur du bloc après le temps t. Le verre à 13 mol% de soude et 10 mol% de chaux a encore 4,9 cm de haut après une minute à 900 °C.",
+        "link_windowglass": "Le vieux verre à vitre coule-t-il encore dans une pièce froide ? La réponse :"
+      },
+      "computed": {
+        "points": "Pour le verre à la soude, la page emploie un modèle d’A. Fluegel (2007). Il a exploité plus de 2200 mesures publiées et donne trois températures pour chaque mélange : là où la viscosité vaut environ 32, environ 4 millions et 10¹² Pa·s. Son modèle s’écarte typiquement de 9 à 17 °C des mesures ; certaines sont plus loin.",
+        "isokom": "Voici la première des trois, pour 10 puissance 1,5, soit environ 32 Pa·s. Plus il y a de soude et de chaux, plus elle est basse. Les deux autres ont la même forme, avec leurs propres nombres.",
+        "vft": "Une seule courbe de ce genre passe par les trois points. Elle donne la viscosité à toute autre température.",
+        "silica": "Pour le sable seul vaut une droite en 1/T, mesurée sur du verre de quartz de 1000 à 2300 °C.",
+        "range": "Au-delà, elle est prolongée : que le verre de quartz ne soit façonnable qu’à 2372 °C et fluide à 2923 °C n’y a pas été mesuré. Les verres de quartz diffèrent aussi : celui de la page s’amollit à 1745 °C, ailleurs on indique environ 1665 °C. Pour la température de recuisson, on trouve des valeurs d’environ 1140 à 1215 °C ; la page est à l’extrémité supérieure. Entre le sable seul et 13 mol% de soude, le modèle n’a pas de données ; le curseur commence donc là.",
+        "gas": "Voilà combien de dioxyde de carbone la soude et la chaux dégagent pour 1 kg de verre : 169 g pour le verre à 13 mol% de soude et 10 mol% de chaux. Les gaz du chauffage du four s’y ajoutent.",
+        "left_out": "Ne sont pas calculés : le temps qu’il faut au bloc pour être aussi chaud que le four à l’intérieur, le temps que mettent les grains de sable à se dissoudre, les bulles, la tension superficielle, le frottement sur le bac, les cristaux qui se forment dans un verre longtemps tenu au chaud et la vitesse à laquelle l’eau l’attaque. Un verre très fluide n’est freiné dans le modèle que par sa viscosité, pas par son inertie."
+      },
+      "sweet": {
+        "bridges": "Pas besoin de démonter le réseau pour le rendre liquide. Chaque unité d’oxyde de sodium ou de calcium ouvre exactement un pont. Avec 13 mol% de soude, cela fait 7,5 % de tous les ponts.",
+        "share": "À chaque atome de silicium reviennent deux ponts, car il partage chacun de ses quatre avec un voisin. D’où le 2 s en bas.",
+        "leverage": "Ces quelques ponts ouverts ont un effet énorme : à 1400 °C, ils rendent la masse, dans ce modèle, environ cent millions de fois moins visqueuse que le verre de quartz.",
+        "short": "La chaux fait deux choses. Quand le verre est très chaud, elle le rend plus fluide : avec 10 mol% de chaux, il est façonnable dès 1047 au lieu de 1129 °C. Mais en refroidissant il se fige plus tôt, à 556 au lieu de 509 °C. Le verrier a donc moins de marge, et la forme finie tient plus vite."
+      },
+      "symbols": {
+        "h": "hauteur du bloc après le temps t",
+        "H": "hauteur au départ, 0,1",
+        "K": "degré d’affaissement ; 0 au départ",
+        "rho": "masse volumique, 2500 avec soude, 2200 pour le verre de quartz",
+        "g": "accélération de la pesanteur, 9,81",
+        "t": "temps à cette chaleur",
+        "eta": "viscosité",
+        "T15": "température où la viscosité vaut environ 32 Pa·s",
+        "n": "part d’oxyde de sodium (de la soude)",
+        "c": "part d’oxyde de calcium (de la chaux)",
+        "s": "part de dioxyde de silicium (sable)",
+        "T": "température",
+        "A": "position de la courbe, tirée des trois points",
+        "B": "raideur de la courbe, tirée des trois points",
+        "T0": "température où la courbe monterait à l’infini, tirée des trois points",
+        "E": "barrière à l’écoulement, 587 400",
+        "R": "constante des gaz, 8,314",
+        "TK": "température au-dessus du zéro absolu",
+        "m": "dioxyde de carbone par kilogramme de verre",
+        "f": "part des ponts ouverts"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassmaking": {
+          "soda_hot": {
+            "title": "Mesuré : sable et soude à 1400 °C",
+            "setting": "20,2 mol% de soude, sans chaux, 1400 °C.",
+            "reads": "La puissance de dix de la viscosité en Pa·s.",
+            "why": "Vérifie la masse fluide contre une mesure de Bayreuth. Sont admis l’erreur du modèle, 17 °C, et l’incertitude de la mesure. Nous ne savons pas si cette mesure est déjà entrée dans le modèle."
+          },
+          "soda_cool": {
+            "title": "Mesuré : le même verre à 548,5 °C",
+            "setting": "20,2 mol% de soude, sans chaux, 548,5 °C.",
+            "reads": "La puissance de dix de la viscosité en Pa·s.",
+            "why": "Vérifie l’autre bout de la courbe : ici, le même verre est plus de cent millions de fois plus visqueux qu’à 1400 °C."
+          },
+          "bottle": {
+            "title": "Mesuré : le verre à bouteilles est fluide à 1467 °C",
+            "setting": "13 mol% de soude, 11,3 mol% de chaux.",
+            "reads": "La température où la viscosité vaut 10 Pa·s.",
+            "why": "Vérifie soude et chaux ensemble sur un vrai verre d’emballage. Il contient encore un peu plus de 1 mol% d’autres oxydes, que la page laisse de côté."
+          },
+          "quartz": {
+            "title": "Le verre de quartz se détend vers 1215 °C",
+            "setting": "Sable seul, 1215 °C.",
+            "reads": "La puissance de dix de la viscosité en Pa·s, en verre de quartz.",
+            "why": "Vérifie la droite du sable seul sur une valeur d’un autre laboratoire. À la température de recuisson, où les tensions disparaissent en quelques minutes, tout verre a 10¹² Pa·s. D’autres valeurs sont plus basses, jusqu’à environ 1140 °C ; là, le verre de quartz de la page serait plus de dix fois plus visqueux. Il se trouve donc à l’extrémité supérieure."
+          },
+          "bridges": {
+            "title": "Un pont sur sept est ouvert",
+            "setting": "13 mol% de soude, 10 mol% de chaux.",
+            "reads": "La part des ponts ouverts.",
+            "why": "Vérifie le réseau en comptant les atomes, sans la formule de la page.",
+            "step": "Pour 77 atomes de silicium, il y a 2 · 77 + 23 = 177 atomes d’oxygène. Les 77 ont 308 bras. Un pont prend deux bras, un bout libre un seul : cela fait 2 · 177 − 308 = 46 bouts libres, soit 46 bras sur 308, 14,9 %."
+          },
+          "sinks": {
+            "title": "Moitié moins haut après une minute",
+            "setting": "13 mol% de soude, 10 mol% de chaux, 900 °C, 1 minute.",
+            "reads": "La hauteur du bloc.",
+            "why": "Vérifie la formule du bloc en additionnant 2000 couches minces une à une.",
+            "step": "À 900 °C, η = 1,89 · 10⁴ Pa·s. Cela donne K = 2500 · 9,81 · 0,1 · 60 / (3 · 1,89 · 10⁴) = 2,60 et h = 10 cm · ln(3,60) / 2,60 = 4,93 cm. La somme des couches donne la même chose."
+          }
+        }
+      },
+      "symbols": {
+        "glassmaking_eta": "viscosité",
+        "glassmaking_T": "température",
+        "glassmaking_A": "position de la courbe, tirée des trois points",
+        "glassmaking_B": "raideur de la courbe, tirée des trois points",
+        "glassmaking_T0": "température où la courbe monterait à l’infini, tirée des trois points",
+        "glassmaking_E": "barrière à l’écoulement, 587 400",
+        "glassmaking_R": "constante des gaz, 8,314",
+        "glassmaking_TK": "température au-dessus du zéro absolu",
+        "glassmaking_f": "part des ponts ouverts",
+        "glassmaking_n": "part d’oxyde de sodium (de la soude)",
+        "glassmaking_c": "part d’oxyde de calcium (de la chaux)",
+        "glassmaking_s": "part de dioxyde de silicium (sable)",
+        "glassmaking_h": "hauteur du bloc après le temps t",
+        "glassmaking_H": "hauteur au départ, 0,1",
+        "glassmaking_K": "degré d’affaissement ; 0 au départ",
+        "glassmaking_rho": "masse volumique, 2500 avec soude, 2200 pour le verre de quartz",
+        "glassmaking_g": "accélération de la pesanteur, 9,81",
+        "glassmaking_t": "temps à cette chaleur"
+      }
+    }
+  }
+}

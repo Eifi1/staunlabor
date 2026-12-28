@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "pianoanswers": {
+      "at": {
+        "piano": "Pise el pedal derecho de un piano y los apagadores se separan de las cuerdas. Cante ahora una nota con fuerza hacia la caja y calle: el piano sigue sonando sin que nadie haya tocado una tecla.",
+        "sing": "Arriba ve los parciales de la voz, abajo las 88 teclas y sobre cada tecla una barra: con qué fuerza vibra su cuerda. Pulse «Cantar»: las barras crecen mientras suena la voz y después bajan despacio.",
+        "helmholtz": "Hermann von Helmholtz describe el experimento dos veces en su libro sobre las sensaciones sonoras: con una sola tecla bajada en silencio y con todos los apagadores levantados. Aquí puede ajustar ambos. En el segundo volvía incluso la vocal cantada."
+      },
+      "play": {
+        "title": "Cante dentro del piano",
+        "hint": "Cambie de vocal y fíjese en qué cuerda responde más. Cante después unos cents al lado de la tecla.",
+        "sing": "Cantar",
+        "stop": "Parar",
+        "voice": "Voz",
+        "voice_whistle": "silbido",
+        "voice_a": "«a»",
+        "voice_i": "«i»",
+        "voice_u": "«u»",
+        "free": "Cuerdas libres",
+        "free_pedal": "todas (pedal)",
+        "free_one": "solo una tecla",
+        "key": "Nota cantada",
+        "key_hint": "Contada como tecla, desde la izquierda. A4 es la tecla 49, con 440 Hz; C4 es el do central. Los nombres son internacionales: A es la, C es do, E es mi.",
+        "cents": "Desviación de la voz",
+        "cents_hint": "En cents (ct), centésimas de semitono. Con ±50 la voz queda justo entre dos teclas.",
+        "held": "Tecla bajada",
+        "held_hint": "Bajada despacio, sin golpe: solo esta cuerda queda libre.",
+        "sing_s": "Duración del canto",
+        "sing_hint": "El tiempo que la voz mantiene la nota, aquí del todo firme.",
+        "ring_s": "La cuerda resuena",
+        "ring_hint": "Hasta que su vibración cae a una décima parte, 20 dB. Klaus Wogram midió 3,4 s en la nota D3 de un piano vertical pequeño; aquí vale un mismo tiempo para todas las cuerdas.",
+        "sound_hint": "Ponga primero el volumen bajo y pulse luego «Cantar». Se oyen tonos sinusoidales puros: primero la voz, después las cuerdas. Lo fuerte que suena el piano frente a la voz lo hemos elegido nosotros.",
+        "caption": "En reposo, la imagen muestra el momento en que la voz calla. 0 dB: así vibra una cuerda afinada exactamente en la nota cantada e impulsada por el parcial más fuerte de la voz. Desde la línea discontinua, aquí se cuenta como respuesta; por debajo de −40 dB no se dibuja nada.",
+        "tuning_caption": "La cuerda de la tecla cantada, impulsada por un tono puro a su lado: cuántos decibelios le faltan para el acierto exacto. Línea discontinua: dónde está ahora su voz.",
+        "sung_tile": "Nota cantada",
+        "meets_tile": "Parcial de la voz que más despierta",
+        "gap_tile": "El parcial de la cuerda se aparta",
+        "tenth_tile": "Desvío que deja un décimo de la energía",
+        "status": {
+          "own": "Cuerdas que responden: {{number}}. La que más vibra es {{loudest}}, la de la nota cantada, con {{db}} dB.",
+          "other": "Cuerdas que responden: {{number}}. La que más vibra es {{loudest}}, con {{db}} dB: el parcial {{string_partial}} de la cuerda coincide con el parcial {{voice_partial}} de la voz. La cuerda de la nota cantada, {{own}}, llega a {{own_db}} dB.",
+          "none": "Ninguna cuerda llega a {{least}} dB. La que más se acerca es {{loudest}}, con {{db}} dB: ningún par fuerte de parciales coincide con bastante exactitud.",
+          "one_answers": "{{loudest}} responde con {{db}} dB: el parcial {{string_partial}} de la cuerda coincide con el parcial {{voice_partial}} de la voz.",
+          "one_silent": "{{loudest}} queda casi quieta, {{db}} dB: lo que más actúa es el parcial {{voice_partial}} de la voz sobre el parcial {{string_partial}} de la cuerda; entre ambos hay {{gap}} cents.",
+          "one_weak": "{{loudest}} queda casi quieta, {{db}} dB: lo que más actúa es el parcial {{voice_partial}} de la voz sobre el parcial {{string_partial}} de la cuerda. Pero incluso con un acierto exacto es demasiado débil para despertar esta cuerda."
+        }
+      },
+      "view": {
+        "piano": "Parciales de la voz, teclado y, sobre cada tecla, con qué fuerza vibra su cuerda",
+        "tuning": "Con qué fuerza vibra una cuerda cuando el tono está a su lado",
+        "voice": "Voz",
+        "stops": "la voz calla",
+        "sings": "canta desde hace {{seconds}} s",
+        "silent": "en silencio: {{seconds}} s",
+        "whole": "vibra entera",
+        "parts": "vibra por partes",
+        "beside": "tono al lado de la cuerda, cents"
+      },
+      "model": {
+        "intro": "Una nota cantada no es un tono, sino una serie: el fundamental f y sus múltiplos, los parciales. También una cuerda vibra en una serie de modos: entera, en dos mitades, en tres partes. Responde donde una frecuencia de una serie cae sobre una de la otra.",
+        "partials": "Los parciales de la cuerda están casi en los múltiplos. Como el acero es algo rígido, quedan un poco por encima.",
+        "pushes": "La voz sacude la tabla armónica, y la tabla el extremo de cada cuerda. Cada uno de estos empujones es minúsculo. Si llegan al compás de la cuerda, se suman. Si llegan a destiempo, los posteriores anulan a los anteriores.",
+        "gathered": "Esto se ha acumulado tras el tiempo de canto S, medido en segundos de empuje completo. Si se acierta exactamente, la distancia δ es cero y G es máxima.",
+        "fading": "La rapidez con que se apaga una cuerda se deduce del tiempo T en que su vibración cae a una décima parte.",
+        "level": "La barra de una cuerda: todos los pares de parciales juntos, comparados con una cuerda situada exactamente en la nota cantada. Las cuerdas agudas ganan más, porque los empujones van y vienen en ellas más a menudo.",
+        "voice": "La fuerza de los parciales procede del modelo de los tubos que hablan: con el mismo zumbido, la boca forma una a, una i o una u al realzar parciales distintos. El silbido tiene aquí uno solo.",
+        "left_out": "No se incluye: ninguna voz es tan firme como esta; una real oscila y roza así más cuerdas, cada una menos tiempo. La tabla armónica recoge aquí todos los tonos por igual. En realidad los parciales agudos se apagan antes, muchas teclas tienen dos o tres cuerdas, las más altas ni siquiera apagador, y las cuerdas también se despiertan entre sí. La página no calcula lo fuerte que se oye cada una en la sala."
+      },
+      "computed": {
+        "system": "En lugar de la propia vibración, la página calcula lo que se acumula en ella. Un empujón corre hasta el otro extremo de la cuerda, vuelve al cabo de lo que dura una oscilación, algo más débil, y se encuentra con el siguiente.",
+        "trips": "La suma de todas las idas y vueltas mientras se canta. En A3 son 440 en dos segundos; con buena aproximación, la suma da la fórmula G de arriba.",
+        "solved": "Para cada una de las 88 cuerdas y cada parcial de la voz hasta 5000 Hz, la página busca los dos parciales más próximos de la cuerda y los suma como suma de cuadrados. Cuando la voz calla, todas las barras bajan igual de rápido: 20 dB en el tiempo T."
+      },
+      "sweet": {
+        "answer": "El piano responde porque cada cuerda toma de su voz justo lo que ella misma puede vibrar y lo deja sonar cuando usted ya ha callado.",
+        "vowels": "Por eso no siempre responde más la cuerda de la nota que usted canta. En este modelo, el mismo A3 despierta sobre todo la cuerda A3 con una «i», A4 con una «u» y, con una «a», E4, cuya nota no ha cantado en absoluto. Cada vocal deja otra selección de cuerdas, y así vuelve también la vocal junto con la nota.",
+        "patience": "Y cuanto más resuena una cuerda, con más exactitud hay que acertarla. En A3, con diez segundos de canto, queda un décimo de la energía cuando el tono se aparta 28,6 cents y la cuerda resuena 0,3 s. Con 3,4 s bastan 2,5 cents, y con 10 s, 0,9 cents. Quien acumula durante mucho tiempo acaba anulado incluso por un error pequeño.",
+        "caption": "La misma cuerda A3 con tres tiempos de resonancia, impulsada diez segundos por un tono puro. En decibelios por debajo del acierto exacto.",
+        "sharp": "Con un canto largo, esto vale para cualquier cuerpo que vibre por simpatía: cuantas más oscilaciones N hace por sí solo hasta que le queda un décimo de la energía, más estrecha es la ventana Δf a cada lado. Helmholtz publica una tabla de ello.",
+        "third": "Por eso se nota también la afinación del piano. El quinto parcial de la voz forma con las octavas del fundamental una tercera mayor pura, pero la tercera de las teclas es 13,7 cents más ancha. Si canta A3 con «a», C♯6 queda casi quieta, con −38 dB, aunque sobre el papel sería el quinto parcial.",
+        "links": "Más sobre esto:"
+      },
+      "symbols": {
+        "fkn": "frecuencia del parcial n de la cuerda k",
+        "n": "número del parcial de la cuerda",
+        "fk": "tono más grave de la cuerda k",
+        "k": "tecla, contada desde la izquierda",
+        "B": "rigidez de la cuerda, sin unidad",
+        "G": "empujones acumulados",
+        "delta": "distancia entre los dos parciales, como ángulo por segundo",
+        "alpha": "rapidez con que se apaga la cuerda",
+        "S": "duración del canto",
+        "i": "unidad imaginaria",
+        "m": "número del parcial de la voz",
+        "f": "nota cantada",
+        "T": "resonancia hasta un décimo de la vibración",
+        "Lk": "barra de la cuerda k",
+        "Ak": "todos los pares de parciales juntos",
+        "am": "fuerza del parcial m; el más fuerte es 1",
+        "u": "velocidad con que vibra la cuerda",
+        "v": "velocidad con que la mueve el puente",
+        "j": "número de la ida y vuelta",
+        "Df": "error que deja un décimo de la energía",
+        "N": "oscilaciones hasta que queda un décimo de la energía"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pianoanswers": {
+          "shared": {
+            "title": "El armónico común",
+            "setting": "«a» en A4, solo E4 bajada, resonancia 0,3 s.",
+            "reads": "El tercer parcial de la voz y el cuarto de la cuerda están ambos en 1320 Hz.",
+            "why": "Comprueba que la página encuentra el par correcto. En ella ambos distan 3,8 cents, porque la cuerda está temperada y es algo rígida: con 3,4 s de resonancia, E4 se quedaría en −34 dB; por eso aquí es corta."
+          },
+          "undertone": {
+            "title": "Cantar una duodécima más abajo",
+            "setting": "«i» en F2, solo C4 bajada.",
+            "reads": "El parcial de la voz que despierta a C4: el tercero.",
+            "why": "Comprueba el experimento de Helmholtz con una astilla sobre la cuerda: salta más cuando suena una nota de la que la cuerda es un parcial. F (fa) está entre las que nombra."
+          },
+          "window": {
+            "title": "La tabla de Helmholtz: un octavo de tono",
+            "setting": "Silbido en A2, diez segundos, resonancia 0,691 s (se muestra 0,7).",
+            "reads": "Si un cuerpo cae a un décimo de la energía en 38 oscilaciones, también le queda un décimo cuando el tono se aparta un octavo de tono: 25 cents.",
+            "why": "Comprueba cómo se relacionan la resonancia y la precisión. La tabla está redondeada, por eso se permite un 1 %."
+          },
+          "third": {
+            "title": "La tercera que no acierta",
+            "setting": "«a» en A3, solo C♯6 bajada.",
+            "reads": "La tercera de las teclas es 13,69 cents más ancha que la pura, donde está el quinto parcial.",
+            "why": "Comprueba la posición de las cuerdas: en temperamento igual, mientras que la voz consta de múltiplos exactos."
+          },
+          "trips": {
+            "title": "Contado empujón a empujón",
+            "setting": "Silbido 10 cents por encima de A3, solo A3 bajada, dos segundos, resonancia 3,4 s.",
+            "reads": "La barra de A3: 17,0 dB por debajo de una cuerda acertada exactamente.",
+            "why": "Comprueba la fórmula de los empujones acumulados por un segundo camino.",
+            "step": "Helmholtz solo dice que deben acumularse muchísimos empujones pequeños. Aquí cada uno va y vuelve por separado, pierde un poco y cuenta con su fase; la misma suma para una cuerda en el tono silbado es el cero. La página toma los empujones como una corriente uniforme, por eso se permite un 0,1 %."
+          }
+        }
+      },
+      "symbols": {
+        "pianoanswers_m": "número del parcial de la voz",
+        "pianoanswers_f": "nota cantada",
+        "pianoanswers_T": "resonancia hasta un décimo de la vibración",
+        "pianoanswers_N": "oscilaciones hasta que queda un décimo de la energía",
+        "pianoanswers_S": "duración del canto",
+        "pianoanswers_j": "número de la ida y vuelta",
+        "pianoanswers_fs": "frecuencia común",
+        "pianoanswers_fC": "tono de la cuerda C4",
+        "pianoanswers_Delta": "tercera de las teclas sobre la pura",
+        "pianoanswers_L": "barra de A3",
+        "pianoanswers_P": "suma de los empujones",
+        "pianoanswers_s": "tono de la cuerda",
+        "pianoanswers_q": "lo que una ida y vuelta deja de un empujón"
+      }
+    }
+  }
+}

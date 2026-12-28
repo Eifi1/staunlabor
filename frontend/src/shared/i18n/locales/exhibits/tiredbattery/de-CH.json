@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "tiredbattery": {
+      "at": {
+        "torch": "Eine Taschenlampe geht aus. Man nimmt die Batterie heraus und setzt sie in eine Wanduhr ein: Die Uhr tickt weiter, als wäre nichts.",
+        "set": "Hier steht eine Batterie zwischen den beiden Geräten. Verbrauchen Sie ihre Ladung und sehen Sie, welches zuerst aufgibt. Stellen Sie auch ein, wie viel die Lampe braucht und wie kalt es in ihr ist."
+      },
+      "view_scene": "Eine Batterie zwischen einer Taschenlampe und einer Wanduhr",
+      "view_power": "Die Leistung der Batterie über dem Strom, mit dem Bedarf der Lampe",
+      "view_voltage": "Die Spannung über der Ladung, in Ruhe und in der Lampe",
+      "scene": {
+        "torch": "Taschenlampe",
+        "clock": "Wanduhr",
+        "lit": "leuchtet",
+        "dark": "dunkel",
+        "runs": "geht",
+        "stopped": "steht"
+      },
+      "power": {
+        "up": "Leistung",
+        "along": "Strom",
+        "need": "Lampe braucht {{power}} W",
+        "caption": "Die Kurve zeigt, was die Batterie bei jedem Strom abgibt. Blass: Dort liegt sie unter 0.8 V, und die Lampe gibt auf. Der Punkt ist die brennende Lampe. Liegt die kräftige Kurve ganz unter der gestrichelten Linie, bleibt es dunkel."
+      },
+      "voltage": {
+        "up": "Spannung",
+        "along": "Verbleibende Ladung",
+        "clock": "in der Uhr",
+        "torch": "in der Lampe"
+      },
+      "play": {
+        "title": "Eine Batterie, zwei Geräte",
+        "hint": "Lassen Sie die Ladung ablaufen, oder schieben Sie den Regler. Danach: Wie weit reicht dieselbe Batterie im Frost oder mit einer schwächeren Lampe?",
+        "caption": "Beide Geräte mit derselben Batterie: Was täten sie jetzt? Unter der Batterie stehen die Ladung und die Spannung in Ruhe, also ohne Gerät. Die Zeiger laufen nur zum Zeichen, dass die Uhr geht, nicht in echtem Tempo.",
+        "charge": "Verbleibende Ladung",
+        "power": "Leistung der Lampe",
+        "power_hint": "Was die Lampe der Batterie abverlangt. Ihre Elektronik hält das Licht gleich hell und braucht mindestens 0.8 V. Der Wert ist hier gewählt.",
+        "celsius": "Temperatur in der Lampe",
+        "celsius_hint": "Kälte erhöht den Widerstand in der Batterie. Die Uhr hängt im Zimmer, für sie gilt das nicht.",
+        "frost": "Frost",
+        "warm": "Zimmer",
+        "inner": "Widerstand in der Batterie",
+        "most": "Höchstens für die Lampe",
+        "heat": "Bleibt als Wärme in der Batterie",
+        "torch_left": "Lampe leuchtet noch",
+        "clock_left": "Uhr geht noch",
+        "clock_drop": "Die Uhr drückt die Spannung um",
+        "status": {
+          "both": "Ladung {{charge}} %: Die Lampe bekommt ihre {{need}} W bei {{under}} V. Mehr als {{most}} W gibt die Batterie nicht her. Auch die Uhr geht.",
+          "dark": "Ladung {{charge}} %: zu schwach für die Lampe. Sie braucht {{need}} W, und die Batterie gibt nur {{most}} W her. Die Uhr geht damit noch {{days}} d.",
+          "light": "Ladung {{charge}} %: Jetzt steht die Uhr. Unter 1.2 V geht sie nicht, und mehr als {{rest}} V hat die Batterie selbst in Ruhe nicht mehr. Der schwachen Lampe genügt das noch.",
+          "none": "Ladung {{charge}} %: Beide stehen still. Mehr als {{rest}} V hat die Batterie selbst in Ruhe nicht mehr, zu wenig für die Uhr, und mit {{most}} W gibt sie zu wenig Leistung für die Lampe."
+        }
+      },
+      "model": {
+        "intro": "In einer Batterie steckt nicht nur eine Spannung, sondern auch ein Widerstand: Der Strom muss durch die Batterie selbst hindurch. Man denkt sie sich als vollkommene Spannungsquelle mit einem Widerstand davor.",
+        "drop": "Je mehr Strom fliesst, desto mehr Spannung geht schon in der Batterie verloren. Ohne Strom misst man die volle Spannung, auch an einer müden Batterie.",
+        "power": "Die Leistung für das Gerät ist Spannung mal Strom. Der letzte Teil ist die Wärme, die in der Batterie bleibt. Sie wächst mit dem Quadrat des Stroms und frisst den Gewinn irgendwann auf: Mehr Strom bringt dann nicht mehr Leistung, sondern weniger.",
+        "most": "So viel kann die Batterie der Lampe höchstens geben, ohne unter 0.8 V zu fallen. Beim Verbrauchen sinkt die Spannung in Ruhe, und der Widerstand steigt: voll 0.45 Ω, halb leer 0.61 Ω, leer 0.90 Ω. Beides drückt die Grenze, von 1.40 W auf 0.27 W.",
+        "cold": "Kälte wirkt wie Alter. Energizer schreibt, dass sie die chemischen Vorgänge bremst und die Ionen im Elektrolyt träger macht; bei −20 °C ist der Widerstand einer frischen Batterie in ihrem Diagramm 2.7-mal so hoch wie bei 20 °C. In diesem Modell gibt dann selbst eine volle Batterie nur noch 0.52 W her. Die Ladung ist aber nicht verloren: Im Warmen kehrt die Leistung zurück.",
+        "chemistry": "Verbraucht werden in einer Alkalibatterie Zink und Braunstein. Aus Zink wird Zinkoxid, der Braunstein nimmt die Elektronen auf. Energizer führt den steigenden Widerstand auf Nebenprodukte zurück, die sich auf den Oberflächen der Elektroden bilden, und auf die knapper werdenden Stoffe."
+      },
+      "computed": {
+        "intro": "Die Kurven der Batterie sind gemessen, nicht berechnet. Texas Instruments hat 2004 eine AA-Batterie mit gleichbleibenden 330 mW geleert und die Spannung in Ruhe und unter Last aufgezeichnet. Wikipedia gibt beide Kurven für jedes Zehntel der Ladung an; dazwischen zieht diese Seite gerade Linien.",
+        "inner": "Der Widerstand folgt aus den beiden Spannungen: Was unter Last fehlt, geteilt durch den Strom. Dass er für stärkere und schwächere Ströme gleich bleibt, ist eine Annahme. Die 330 mW sind vermutlich am Ausgang des Wandlers gemessen, der die Spannung hochsetzt; die Batterie gab dann etwas mehr, und ihr Widerstand wäre etwas kleiner.",
+        "under": "Die Spannung in der brennenden Lampe. Sinkt sie, zieht die Elektronik mehr Strom, um die gleiche Leistung zu bekommen; das drückt die Spannung weiter. Bei einer vollen Batterie und 1 W sind es 1.22 V.",
+        "hours": "Die Leuchtdauer ist die Summe über 200 kleine Schritte der Ladung. Die ganze Ladung ist mit 2 Ah angesetzt: So viel gab eine AA-Batterie von Duracell laut Datenblatt bei 0.25 W ab, bis sie 0.8 V erreichte.",
+        "compared": "Wie gut trifft das zu? Bei 0.5 W hält die Lampe hier 3.8 h, die Batterie von Duracell schaffte 3.7 h. Bei 1 W sind es hier nur 0.5 h, dort etwa 0.9 h: So starke Lampen gehen im Modell zu früh aus. Und die Batterie von Texas Instruments selbst hielt bei 330 mW etwa 5.2 h statt 6.7 h. Batterien unterscheiden sich.",
+        "left_out": "Weggelassen ist, dass sich eine Batterie in der Pause erholt, dass sie bei kleinem Strom mehr Ladung abgibt und dass sie über Jahre auch von selbst etwas verliert. Eine ältere Lampe mit Glühbirne und ohne Elektronik ginge nicht plötzlich aus, sie würde immer dunkler."
+      },
+      "sweet": {
+        "answer": "Leer ist eine Batterie immer nur für ein bestimmtes Gerät: dann, wenn sie dessen Leistung nicht mehr bei genügend Spannung liefern kann. Für die Lampe mit 1 W ist das in diesem Modell schon der Fall, wenn noch 77 % der Ladung da sind; eine Batterie von Duracell hatte nach deren Diagramm dann noch rund 60 %. Die Uhr geht damit noch 370 Tage.",
+        "caption": "Dieselbe Batterie, voll am linken Rand, leer am rechten. In der Uhr behält sie fast ihre Spannung in Ruhe; in der Lampe mit 1 W bricht diese ein. Die Punkte zeigen, wo das Gerät stehen bleibt, die gestrichelten Linien, wie viel Volt es braucht.",
+        "torch": "Kurz bevor die Lampe ausgeht, zieht sie 1.25 A, und 41 % der Arbeit bleiben als Wärme in der Batterie. Einen Augenblick später kann keine Stromstärke mehr das Watt liefern, ohne dass die Spannung unter 0.8 V fällt. Die Uhr aber verlangt weniger als ein Viertausendstel davon. Sie drückt die Spannung um nicht einmal ein Zehntel Millivolt.",
+        "clock": "So lange reicht die Ladung. Gerechnet ist mit 150 µA und mindestens 1.2 V. Die Werte stehen im Datenblatt eines Uhrwerks mit zwei AA-Batterien, Pendel und Schlag; der Antrieb des Pendels ist darin nicht enthalten, und hier treibt eine einzige Batterie nur die Zeiger. 1.2 V hat sie in Ruhe, bis noch 10 % übrig sind. Eine frische Batterie reicht dafür 500 Tage. Sparsamere Uhrwerke gehen länger.",
+        "tester": "Darum täuscht ein Spannungsmesser an der ruhenden Batterie: Bei 77 % zeigt er in diesem Modell noch 1.37 V. Energizer rät, die Spannung unter Last zu messen, für eine Zelle mit 1.5 V über etwa 10 Ω.",
+        "links": "Woher die Spannung kommt, was sich in einer Batterie zum Aufladen bewegt, und was ein kleiner Verbrauch im Jahr ausmacht:"
+      },
+      "symbols": {
+        "V": "die Spannung, die das Gerät bekommt",
+        "V0": "die Spannung der Batterie in Ruhe",
+        "r": "der Widerstand in der Batterie",
+        "I": "der Strom",
+        "P": "die Leistung, die das Gerät bekommt",
+        "Vmin": "die Spannung, die die Lampe mindestens braucht, 0.8 V",
+        "VT": "die Spannung im Versuch, unter 330 mW",
+        "PT": "die Leistung im Versuch, 0.33 W",
+        "t": "die Zeit, die das Gerät läuft",
+        "Q": "die nutzbare Ladung; 1 Ah sind 3600 Coulomb",
+        "Pmax": "die grösste Leistung, die die Batterie der Lampe geben kann"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "tiredbattery_V": "die Spannung, die das Gerät bekommt",
+        "tiredbattery_V0": "die Spannung der Batterie in Ruhe",
+        "tiredbattery_r": "der Widerstand in der Batterie",
+        "tiredbattery_I": "der Strom",
+        "tiredbattery_P": "die Leistung, die das Gerät bekommt",
+        "tiredbattery_Vmin": "die Spannung, die die Lampe mindestens braucht, 0.8 V",
+        "tiredbattery_VT": "die Spannung im Versuch, unter 330 mW",
+        "tiredbattery_PT": "die Leistung im Versuch, 0.33 W",
+        "tiredbattery_t": "die Zeit, die das Gerät läuft",
+        "tiredbattery_Q": "die nutzbare Ladung; 1 Ah sind 3600 Coulomb",
+        "tiredbattery_f": "wie viel höher der Widerstand bei dieser Kälte ist als bei 20 °C",
+        "tiredbattery_Vm": "die mittlere Spannung in der Lampe"
+      },
+      "cases": {
+        "tiredbattery": {
+          "loaded": {
+            "title": "Halb leer unter 330 mW: 1.12 V",
+            "setting": "Ladung 50 %, eine Lampe mit 0.33 W, 20 °C.",
+            "reads": "Die Spannung in der Lampe.",
+            "why": "Prüft, ob die Seite die Messung wiedergibt. Ein unabhängiger Beweis ist es nicht: Der Widerstand stammt aus derselben Tabelle."
+          },
+          "tester": {
+            "title": "Ein Fünftel übrig, geprüft: 1.1 V",
+            "setting": "Ladung 20 %. An 10 Ω sind 1.1 V eine Leistung von 0.121 W; so viel zieht hier die Lampe.",
+            "reads": "Die Spannung in der Lampe.",
+            "why": "Vergleicht mit der Faustregel von Energizer. Diese Seite hat 1.17 V: eine andere Batterie, und die Quelle sagt «ungefähr»."
+          },
+          "half": {
+            "title": "Eine Lampe mit 0.5 W: 3.7 h",
+            "setting": "Volle Batterie, eine Lampe mit 0.5 W, 20 °C.",
+            "reads": "Wie lange die Lampe leuchtet, bis sie ausgeht.",
+            "why": "Vergleicht mit einer Batterie von Duracell bis 0.8 V, abgelesen aus dem Diagramm im Datenblatt. Diese Seite hat 3.79 h."
+          },
+          "dark": {
+            "title": "Wann die Lampe ausgeht: bei 77 %",
+            "setting": "Eine Lampe mit 1 W, 20 °C.",
+            "reads": "Die Ladung, die beim Ausgehen noch da ist.",
+            "why": "Prüft die Antwort der Seite: die Ladung, bei der 1 W gerade noch bei 0.8 V zu haben ist.",
+            "step": "Bei 80 % ist die linke Seite 0.8 · 0.58 = 0.464, die rechte 0.423: Es reicht. Bei 70 % sind es 0.432 und 0.509: Es reicht nicht. Der Überschuss fällt also von 0.041 auf −0.077 und ist nach 0.35 des Weges null, bei 76.5 %."
+          },
+          "frost": {
+            "title": "Volle Batterie im Frost: 1.2 Ω",
+            "setting": "Volle Batterie, −20 °C in der Lampe.",
+            "reads": "Der Widerstand in der Batterie.",
+            "why": "Prüft, wie die Seite die Kälte zum Widerstand hinzurechnet.",
+            "step": "Aus dem Versuch: (1.59 − 1.49) · 1.49 / 0.33 = 0.4515 Ω bei 20 °C. Im Diagramm von Energizer sind es 0.4 Ω bei −20 °C und 0.15 Ω bei 20 °C, also 2.67-mal so viel: 1.204 Ω."
+          },
+          "clock": {
+            "title": "Eine frische Batterie in der Uhr: 500 Tage",
+            "setting": "Volle Batterie.",
+            "reads": "Wie viele Tage die Uhr noch geht.",
+            "why": "Prüft die Laufzeit der Uhr. Das Datenblatt verspricht «≥ 6 Monate», aber für ein Werk mit zwei Batterien, das auch schlägt und ein Pendel antreibt. Übernommen sind nur seine 150 µA ohne Pendel und seine 1.2 V, hier für eine Batterie.",
+            "step": "Von 2 Ah sind 90 % brauchbar, bis die Spannung in Ruhe auf 1.2 V gefallen ist: 1.8 Ah. Geteilt durch 0.00015 A sind das 12000 h oder 500 Tage."
+          }
+        }
+      }
+    }
+  }
+}

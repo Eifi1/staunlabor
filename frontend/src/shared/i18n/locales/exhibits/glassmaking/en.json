@@ -1,0 +1,201 @@
+{
+  "experiments": {
+    "glassmaking": {
+      "at": {
+        "sand": "Glass is mostly sand. Sand alone gives a glass too, called quartz glass. But an ordinary glass furnace does not get as hot as that would need. So glassmakers add soda and lime.",
+        "page": "Here a tray stands in a furnace. In it lies a heap of sand, or a lump of glass 10 cm high with soda, or soda and lime, mixed in. You choose the mixture, the heat and the time, and see whether the lump stands, sinks or runs out."
+      },
+      "view_furnace": "Tray in a furnace from the side, with grains of sand, a sinking lump or glass that has run out; dashed, the lump as it was put in",
+      "view_network": "A piece of the network drawn flat: silicon atoms joined over oxygen atoms; sodium or calcium sits at the open bridges",
+      "view_chart": "Chart: the viscosity falls with temperature, for sand alone only at much greater heat than for glass with soda",
+      "play": {
+        "title": "Mix and heat",
+        "hint": "First heat the sand alone as far as it goes. Then add soda, and lime last.",
+        "recipe": "In the furnace",
+        "recipes": {
+          "sand": "Sand only",
+          "soda": "Sand and soda",
+          "glass": "Sand, soda, lime"
+        },
+        "span": "Time at this heat",
+        "spans": {
+          "second": "1 second",
+          "minute": "1 minute",
+          "hour": "1 hour",
+          "day": "1 day"
+        },
+        "units": {
+          "second": "s",
+          "minute": "s",
+          "hour": "min",
+          "day": "h"
+        },
+        "days": "days",
+        "years": "years",
+        "temperature": "Furnace",
+        "soda": "Soda",
+        "soda_hint": "So many of 100 units in the glass are sodium oxide, which comes from the soda. Below 13 the model does not hold.",
+        "lime": "Lime",
+        "lime_hint": "So many of 100 units in the glass are calcium oxide, which comes from the lime.",
+        "caption": "The lump is 10 cm high and wide, of glass that is already mixed. In the model it is as hot as the furnace all through from the start; a real one takes more like an hour than a minute for that. It slides freely on the tray. Once its foot reaches the wall, it is drawn as a flat pool. The colours of the glow are chosen freely.",
+        "status": {
+          "grains": "At {{celsius}} °C sand stays grains. Its crystals melt only at {{melts}} °C.",
+          "stiff": "At {{celsius}} °C the glass is rigid. This mixture gets soft only around {{softens}} °C.",
+          "still": "After {{time}} {{unit}} the lump is {{height}} cm high. There is nothing to see yet.",
+          "lump": "After {{time}} {{unit}} the lump is {{height}} cm high. It is sinking under its own weight.",
+          "pool": "After {{time}} {{unit}} the lump has run out and reaches the wall of the tray."
+        },
+        "tiles": {
+          "viscosity": "Viscosity",
+          "viscosity_sand": "Viscosity as quartz glass",
+          "half": "Half as high after",
+          "softens": "Soft from",
+          "works": "Workable from",
+          "melts": "Runny from",
+          "broken": "Open bridges",
+          "co2": "CO₂ per kg of glass"
+        }
+      },
+      "scene": {
+        "in": {
+          "sand": "Sand only",
+          "soda": "Sand and soda",
+          "glass": "Sand, soda and lime"
+        },
+        "furnace": "{{celsius}} °C, after {{time}}"
+      },
+      "network": {
+        "silicon": "silicon",
+        "oxygen": "oxygen",
+        "sodium": "sodium (soda)",
+        "calcium": "calcium (lime)",
+        "water": {
+          "sand": "Sand only: every bridge is whole.",
+          "soda": "Sand and soda: such glass dissolves in water; only the richest in sand does not do so readily.",
+          "glass": "With lime: this glass withstands water much better."
+        },
+        "caption": "The network is drawn flat and almost as a grid; the real one is irregular and fills space. The share of open bridges is right. What water does is what the sources say; the model does not compute it."
+      },
+      "chart": {
+        "axis_y": "Viscosity in Pa·s",
+        "axis_x": "Temperature in °C",
+        "stiff": "rigid",
+        "soft": "soft",
+        "work": "workable",
+        "melt": "runny",
+        "sand": "sand only",
+        "caption": "Orange is your mixture, the dot your furnace. Dashed is sand alone, as quartz glass; the thin line is the same soda without lime. One mark up the axis means a thousand times as viscous."
+      },
+      "model": {
+        "sand": "In sand every silicon atom is tied to four others over oxygen atoms. This network holds up to 1723 °C. Even molten it stays almost whole, and the melt is extremely viscous: at 1800 °C the lump is still 9.9 cm high after a minute.",
+        "soda": "In the furnace soda gives off carbon dioxide, and sodium oxide is left. It opens bridges in the network: where two silicon atoms were joined there are now two loose ends, with two sodium atoms beside them. So sand with a good quarter of sodium oxide by weight forms a melt from 789 °C, 934 degrees lower than sand alone.",
+        "lime": "Glass of sand and soda alone has a flaw: it dissolves in water. That is why lime is added. It opens bridges too, but the glass withstands water much better. Windows and bottles are sand, soda and lime, mostly with a little magnesium and aluminium oxide.",
+        "cool": "As the melt cools it gets ever more viscous. The atoms do not have enough time to arrange themselves into a crystal. The network sets as disordered as it is: that is glass.",
+        "lump": "The lump shows how viscous a glass is. Each layer carries the glass above it and slowly gets flatter and wider under it, most of all at the foot.",
+        "sinks": "This is how high the lump is after the time t. The glass with 13 mol% soda and 10 mol% lime is still 4.9 cm high after a minute at 900 °C.",
+        "link_windowglass": "Whether old window glass still flows in a cold room is shown by"
+      },
+      "computed": {
+        "points": "For glass with soda the page uses a model by A. Fluegel (2007). He evaluated more than 2200 published measurements and gives three temperatures for every mixture: where the viscosity is about 32, about 4 million and 10¹² Pa·s. Typically his model is 9 to 17 °C off the measurements; some lie further away.",
+        "isokom": "This is the first of the three, for 10 to the power 1.5, about 32 Pa·s. The more soda and lime, the lower it lies. The other two have the same form with numbers of their own.",
+        "vft": "Exactly one such curve passes through the three points. It gives the viscosity at every other temperature.",
+        "silica": "For sand alone a straight line over 1/T holds, measured on quartz glass from 1000 to 2300 °C.",
+        "range": "Above that it is extended: that quartz glass would be workable only at 2372 °C and runny at 2923 °C was not measured there. Quartz glasses also differ: the page’s gets soft at 1745 °C, elsewhere about 1665 °C is given. For the annealing point one finds values from about 1140 to 1215 °C; the page is at the upper end. Between sand alone and 13 mol% soda the model has no data, so the slider starts there.",
+        "gas": "This much carbon dioxide leaves the soda and the lime by the time 1 kg of glass is made: 169 g for the glass with 13 mol% soda and 10 mol% lime. The gas from heating the furnace comes on top.",
+        "left_out": "Not computed: how long the lump takes to get as hot inside as the furnace, how long the grains of sand take to dissolve in the melt, the bubbles, surface tension, friction on the tray, how glass kept warm for long forms crystals, and how fast water attacks it. Very runny glass is held back in the model only by its viscosity, not by its inertia."
+      },
+      "sweet": {
+        "bridges": "You do not have to take the network apart to make it liquid. Each unit of sodium oxide or calcium oxide opens exactly one bridge. With 13 mol% soda that is 7.5 % of all bridges.",
+        "share": "Two bridges belong to each silicon atom, since it shares each of its four with a neighbour. That is why 2 s stands below.",
+        "leverage": "These few open bridges have an enormous effect: at 1400 °C they make the melt in this model about a hundred million times less viscous than quartz glass.",
+        "short": "Lime does two things. While the glass is hot, it makes it runnier: with 10 mol% lime it is workable from 1047 instead of 1129 °C. But on cooling it sets earlier, at 556 instead of 509 °C. That leaves the glassmaker less leeway, and the finished shape holds sooner."
+      },
+      "symbols": {
+        "h": "height of the lump after the time t",
+        "H": "height at the start, 0.1",
+        "K": "how far it has sunk already; 0 at the start",
+        "rho": "density, 2500 with soda, 2200 for quartz glass",
+        "g": "acceleration of free fall, 9.81",
+        "t": "time at this heat",
+        "eta": "viscosity",
+        "T15": "temperature at which the viscosity is about 32 Pa·s",
+        "n": "share of sodium oxide (from soda)",
+        "c": "share of calcium oxide (from lime)",
+        "s": "share of silicon dioxide (sand)",
+        "T": "temperature",
+        "A": "where the curve lies, from the three points",
+        "B": "how steep the curve is, from the three points",
+        "T0": "temperature at which the curve would rise without end, from the three points",
+        "E": "barrier to flow, 587 400",
+        "R": "gas constant, 8.314",
+        "TK": "temperature above absolute zero",
+        "m": "carbon dioxide per kilogram of glass",
+        "f": "share of open bridges"
+      }
+    },
+    "checks": {
+      "cases": {
+        "glassmaking": {
+          "soda_hot": {
+            "title": "Measured: sand and soda at 1400 °C",
+            "setting": "20.2 mol% soda, no lime, 1400 °C.",
+            "reads": "The power of ten of the viscosity in Pa·s.",
+            "why": "Checks the runny melt against a measurement from Bayreuth. Allowed are the model's error of 17 °C and the measurement's uncertainty. Whether this measurement already went into the model we do not know."
+          },
+          "soda_cool": {
+            "title": "Measured: the same glass at 548.5 °C",
+            "setting": "20.2 mol% soda, no lime, 548.5 °C.",
+            "reads": "The power of ten of the viscosity in Pa·s.",
+            "why": "Checks the curve's other end: here the same glass is over a hundred million times as viscous as at 1400 °C."
+          },
+          "bottle": {
+            "title": "Measured: bottle glass turns runny at 1467 °C",
+            "setting": "13 mol% soda, 11.3 mol% lime.",
+            "reads": "The temperature at which the viscosity is 10 Pa·s.",
+            "why": "Checks soda and lime together on a real container glass. It holds a good 1 mol% of other oxides, which the page leaves out."
+          },
+          "quartz": {
+            "title": "Quartz glass relaxes around 1215 °C",
+            "setting": "Sand only, 1215 °C.",
+            "reads": "The power of ten of the viscosity in Pa·s, as quartz glass.",
+            "why": "Checks the straight line for sand alone against another laboratory’s figure. At the annealing point, where stresses vanish within minutes, every glass has 10¹² Pa·s. Other figures lie lower, down to about 1140 °C; there the page’s quartz glass would be more than ten times as viscous. So it stands at the upper end."
+          },
+          "bridges": {
+            "title": "One bridge in seven is open",
+            "setting": "13 mol% soda, 10 mol% lime.",
+            "reads": "The share of open bridges.",
+            "why": "Checks the network by counting atoms, without the page's formula.",
+            "step": "For 77 silicon atoms there are 2 · 77 + 23 = 177 oxygen atoms. The 77 have 308 arms. A bridge takes two arms, a loose end one: that makes 2 · 177 − 308 = 46 loose ends, so 46 of 308 arms, 14.9 %."
+          },
+          "sinks": {
+            "title": "Half as high after a minute",
+            "setting": "13 mol% soda, 10 mol% lime, 900 °C, 1 minute.",
+            "reads": "The height of the lump.",
+            "why": "Checks the lump's formula by adding up 2000 thin layers one by one.",
+            "step": "At 900 °C η = 1.89 · 10⁴ Pa·s. That gives K = 2500 · 9.81 · 0.1 · 60 / (3 · 1.89 · 10⁴) = 2.60 and h = 10 cm · ln(3.60) / 2.60 = 4.93 cm. The sum over the layers gives the same."
+          }
+        }
+      },
+      "symbols": {
+        "glassmaking_eta": "viscosity",
+        "glassmaking_T": "temperature",
+        "glassmaking_A": "where the curve lies, from the three points",
+        "glassmaking_B": "how steep the curve is, from the three points",
+        "glassmaking_T0": "temperature at which the curve would rise without end, from the three points",
+        "glassmaking_E": "barrier to flow, 587 400",
+        "glassmaking_R": "gas constant, 8.314",
+        "glassmaking_TK": "temperature above absolute zero",
+        "glassmaking_f": "share of open bridges",
+        "glassmaking_n": "share of sodium oxide (from soda)",
+        "glassmaking_c": "share of calcium oxide (from lime)",
+        "glassmaking_s": "share of silicon dioxide (sand)",
+        "glassmaking_h": "height of the lump after the time t",
+        "glassmaking_H": "height at the start, 0.1",
+        "glassmaking_K": "how far it has sunk already; 0 at the start",
+        "glassmaking_rho": "density, 2500 with soda, 2200 for quartz glass",
+        "glassmaking_g": "acceleration of free fall, 9.81",
+        "glassmaking_t": "time at this heat"
+      }
+    }
+  }
+}

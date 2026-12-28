@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "triplepoint": {
+      "view_scene": "Un plato de agua bajo una campana de vidrio con bomba y, al lado, un diagrama de temperatura y presión",
+      "view_halt": "Temperatura a lo largo del tiempo en tres recorridos que se detienen todos en 0,01 °C",
+      "scene": {
+        "pump": "Bomba",
+        "ice": "Hielo",
+        "liquid": "Agua",
+        "vapour": "Vapor",
+        "share_ice": "Hielo",
+        "share_liquid": "Agua líquida",
+        "share_vapour": "Ido como vapor"
+      },
+      "at": {
+        "jar": "Bajo una campana de vidrio hay un plato llano con agua. Una bomba extrae el aire. Al poco rato el agua burbujea, aunque nadie la calienta.",
+        "ice": "El agua que hierve se enfría cada vez más. Luego crece hielo encima, y debajo sigue hirviendo. Cierre la válvula y observe qué hace la temperatura.",
+        "model": "Aquí todo está calculado: las curvas, a partir de mediciones; el desarrollo, a partir del calor que se lleva el vapor."
+      },
+      "play": {
+        "title": "Vaciar la campana",
+        "hint": "Deje funcionar la bomba hasta que haya hielo y cierre entonces la válvula. El punto del diagrama muestra dónde está el agua.",
+        "caption": "A la izquierda, la campana; los puntos representan aire y después vapor, del que hay mucho menos de lo dibujado. El tiempo corre 30 veces más rápido. A la derecha, el camino del agua; el anillo es el punto triple. Cada cifra del eje de presión es diez veces la de abajo.",
+        "close": "Cerrar la válvula",
+        "open": "Abrir la válvula",
+        "halfway": "Medio congelada",
+        "leak": "Calor de la sala",
+        "leak_hint": "Cuánto calor entra en el plato por cada grado de diferencia con la sala, que está a 20 °C. Es un valor elegido.",
+        "water": "Agua",
+        "water_hint": "Agua nueva, y la campana vuelve a estar llena de aire. 10 g son unas dos cucharaditas.",
+        "start": "Temperatura inicial",
+        "start_hint": "El agua tibia hierve ya a una presión más alta. Después la campana vuelve a estar llena de aire.",
+        "pressure_tile": "Presión en la campana",
+        "celsius_tile": "Temperatura del agua",
+        "boils_tile": "A esta presión el agua hierve a",
+        "pump_tile": "Calor que se lleva el vapor",
+        "room_tile": "Calor de la sala",
+        "gone_tile": "Extraído como vapor",
+        "status": {
+          "air_open": "La bomba extrae aire. El agua hervirá en cuanto la presión baje a {{at}} mbar.",
+          "air_closed": "La válvula está cerrada y todavía hay aire en la campana. Nada hierve.",
+          "boils": "El agua hierve. El vapor se lleva calor, por eso se enfría.",
+          "boils_warm": "El agua hierve, pero no se congela: a 0,01 °C la sala aportaría más calor del que retira la bomba.",
+          "liquid_closed": "La válvula está cerrada y el agua deja de hervir. Solo el calor de la sala cambia aún la temperatura.",
+          "three_freezes": "El agua hierve y se congela a la vez. La temperatura se queda en 0,01 °C.",
+          "three_melts": "El agua hierve y el hielo se funde: la sala aporta más calor del que retira la bomba. La temperatura se queda en 0,01 °C.",
+          "three_closed": "La válvula está cerrada. El hielo se funde despacio y, mientras quede algo, la temperatura sigue en 0,01 °C.",
+          "three_rest": "La válvula está cerrada y no entra calor: hielo, agua y vapor siguen juntos tal como están.",
+          "ice_open": "Toda el agua está congelada. El hielo pasa ahora directamente a vapor, sin fundirse.",
+          "ice_closed": "La válvula está cerrada y todo es hielo. Solo el calor de la sala cambia aún la temperatura.",
+          "ice_cold": "El hielo está a −30 °C. Aquí termina el recorrido.",
+          "gone": "Casi toda el agua se ha extraído como vapor. Aquí termina el recorrido."
+        }
+      },
+      "model": {
+        "intro": "Del agua se escapan moléculas sin cesar, y otras vuelven. En un recipiente sin aire ambas cosas se equilibran a cierta presión: la presión de vapor. Cuanto más fría está el agua, menor es: 23,4 mbar a 20 °C, 6,1 mbar a 0,01 °C. Cuando la presión en la campana baja hasta ahí, el agua hierve. Desde entonces la bomba solo extrae vapor, y el agua lo repone.",
+        "pumped": "El vapor que la bomba retira cada segundo: siempre el mismo volumen, lleno de vapor a la presión de vapor del agua.",
+        "balance": "El calor que pierde el agua: el que se lleva el vapor menos el que aporta la sala. Si queda más de cero, el agua se enfría o se congela. A 0,01 °C el vapor se lleva aquí 12 W. Si la sala deja entrar más de 0,6 W por grado, no se congela nunca.",
+        "share": "Si no entra calor de fuera, un gramo de vapor basta para congelar 7,5 gramos de agua. Partiendo de 20 °C queda así un 85 % como hielo.",
+        "freedom_intro": "¿Por qué se detiene la temperatura? Para el agua pura, una regla de Gibbs dice cuánto se puede elegir todavía con libertad.",
+        "freedom": "Si solo hay agua, presión y temperatura son libres. Si hay agua y vapor, la temperatura fija la presión. Con hielo, agua y vapor ya nada es libre: hay un solo punto, 0,01 °C y 6,1 mbar.",
+        "hundredth": "Al aire, el hielo se funde a 0 °C; aquí, una centésima de grado más arriba. Falta el aire: su presión baja el punto de fusión 0,0075 grados, y el resto se debe al aire que se disuelve en el agua.",
+        "real": "En este modelo el primer hielo aparece al cabo de un minuto más o menos. En una demostración de la Rowan University tardó unos 6 o 7 minutos desde que se alcanzó el vacío. La bomba, la campana y el calor están elegidos aquí; una bomba real extrae menos por un tubo fino a baja presión."
+      },
+      "computed": {
+        "curves": "Las tres líneas del diagrama son fórmulas de la IAPWS, la asociación internacional para las propiedades del agua y del vapor. Se encuentran en el punto triple.",
+        "over_liquid": "La presión de vapor sobre el agua líquida. Vale del punto triple hacia arriba.",
+        "over_ice": "La presión de vapor sobre el hielo, por debajo del punto triple.",
+        "melting": "La presión a la que el hielo se funde a una temperatura dada. La línea es casi vertical: la presión apenas mueve el punto de fusión.",
+        "steps": "El programa lleva la cuenta de la masa del agua y de su calor, en pasos de un cuarto de segundo. El calor por gramo dice si es agua, hielo o ambas cosas.",
+        "left_out": "Se ha dejado fuera: algo de agua se evapora ya antes de hervir. En el fondo de un plato la presión es mayor, 1 mbar por cada centímetro de profundidad; por eso el agua real hierve primero arriba. El agua en reposo puede bajar de 0 °C antes de que se forme el primer hielo. Y las primeras burbujas son a menudo solo aire disuelto."
+      },
+      "sweet": {
+        "boil": "Sí. Hervir no significa estar caliente. El agua hierve en cuanto su propia presión de vapor iguala la presión de fuera. Si se quita el aire, basta con agua fría.",
+        "freeze": "Evaporarse requiere calor. Si nadie calienta, sale del agua misma, que se enfría con cada burbuja. A 0,01 °C llega el momento: el calor que se lleva ahora el vapor hace que el agua se congele. Hierve y se congela al mismo tiempo.",
+        "both": "Ese punto se llama punto triple. Solo a 0,01 °C y 6,1 mbar, 166 veces menos que la presión del aire, duran juntos hielo, agua y vapor. Más calor funde hielo, menos deja congelarse el agua, pero la temperatura no se mueve.",
+        "caption": "Tres recorridos calculados: extraer hasta que la mitad esté congelada y cerrar entonces la válvula. Con más calor de la sala la parada es más corta, pero siempre a 0,01 °C.",
+        "kelvin": "Un punto que por su naturaleza se ajusta con tanta precisión sirve de marca de referencia. De 1954 a 2019 el kelvin estuvo atado a él: el punto triple del agua era exactamente 273,16 K. Desde entonces una constante de la naturaleza fija el kelvin, y el punto triple se mide. En el cambio seguía en el mismo sitio, con una precisión de una diezmilésima de grado más o menos.",
+        "to_dryice": "El dióxido de carbono tiene su punto triple muy por encima de la presión del aire:",
+        "to_pressurecooker": "Más presión en vez de menos, y el agua se calienta a más de 100 °C:"
+      },
+      "symbols": {
+        "mdot": "vapor que se va cada segundo",
+        "S": "velocidad de bombeo, 1 L/s",
+        "pe": "presión de vapor del agua o del hielo",
+        "M": "masa de un mol de agua, 0,018015 kg",
+        "R": "constante de los gases",
+        "T": "temperatura sobre el cero absoluto",
+        "P": "calor que pierde el agua cada segundo",
+        "Lv": "calor para evaporar un gramo, 2500,8 J/g a 0 °C",
+        "k": "calor de la sala, por grado",
+        "Tr": "temperatura de la sala, 293,15 K",
+        "mi": "agua que se congela",
+        "mv": "agua que se evapora",
+        "Lf": "calor para fundir un gramo de hielo, 333,55 J/g",
+        "F": "cuántas magnitudes quedan libres",
+        "N": "cuántas formas hay: hielo, agua, vapor",
+        "pc": "presión en el punto crítico, 220,64 bar",
+        "Tc": "temperatura en el punto crítico, 647,096 K",
+        "tau": "distancia al punto crítico, como fracción",
+        "ai": "números ajustados, seis pares",
+        "pt": "presión en el punto triple, 611,657 Pa",
+        "Tt": "temperatura en el punto triple, 273,16 K",
+        "theta": "temperatura dividida por la del punto triple",
+        "bi": "números ajustados, tres pares",
+        "pm": "presión a la que se funde el hielo",
+        "ci": "números ajustados, tres pares"
+      }
+    },
+    "checks": {
+      "cases": {
+        "triplepoint": {
+          "triple": {
+            "title": "La presión en el punto triple",
+            "setting": "El inicio de la página, a los 200 segundos: hierve y se congela.",
+            "reads": "Lo medido son 611,657 Pa, es decir, 6,11657 mbar, con una precisión de 0,01 Pa.",
+            "why": "Comprueba que la curva sobre el agua termina justo donde empieza el hielo. Se admite la incertidumbre de la medición."
+          },
+          "boils": {
+            "title": "Hervir a temperatura ambiente",
+            "setting": "Agua a 20 °C tras 19 segundos de bombeo.",
+            "reads": "Una tabla de vapor da 2,336 kPa para 20 °C, es decir, 23,36 mbar.",
+            "why": "Comprueba a qué presión empieza a hervir el agua. Se admite un 0,2 %."
+          },
+          "ice": {
+            "title": "La presión de vapor del hielo frío",
+            "setting": "Hielo a −20 °C, sin calor de la sala.",
+            "reads": "Una fórmula de otra fuente da 103,1 Pa para 253,15 K, es decir, 1,031 mbar.",
+            "why": "Comprueba la curva sobre el hielo, por la que sigue el agua congelada. Se admite un 0,2 %."
+          },
+          "vapour": {
+            "title": "Cuánto vapor retira la bomba",
+            "setting": "El inicio de la página, a los 200 segundos.",
+            "reads": "Según la tabla de vapor, un metro cúbico de vapor pesa 4,855 g a 0 °C. A un litro por segundo son 4,855 mg/s.",
+            "why": "Comprueba el cálculo con un gas ideal. Se admite una milésima."
+          },
+          "left": {
+            "title": "Lo que queda como hielo",
+            "setting": "Agua a 20 °C sin calor de la sala, hasta que todo está congelado.",
+            "reads": "Las fuentes dan 2500,8 J/g para evaporar y 333,55 J/g para congelar. El balance da un 85,3 %.",
+            "why": "Comprueba todo el recorrido, paso a paso, con el balance de una vez. Se admite un 0,012 %, porque el recorrido solo se lee cada cuarto de segundo.",
+            "step": "Al enfriarse, el agua pierde dm y baja dT: m·c·dT = L·dm, donde L disminuye c − c_v por grado; sumado, da el primer factor. Al congelarse vale L_v·m_v = L_f·m_i, que da el segundo."
+          },
+          "limit": {
+            "title": "Cuándo ya no se congela",
+            "setting": "0,65 W/K de la sala, algo por encima del límite, a los 20 minutos: hierve, pero no hay hielo.",
+            "reads": "En el punto triple un litro de vapor pesa 4,852 mg y se lleva 2500,8 J/g. A 1 L/s son 12,13 W; entre 19,99 grados, 0,607 W/K.",
+            "why": "Comprueba el límite a partir del cual la página dice que no se congela.",
+            "step": "Solo se congela si en el punto triple el vapor se lleva más calor del que aporta la sala: S·ρ·L_v > k·(T_r − T_t). En el límite ambos son iguales; se despeja k."
+          }
+        }
+      },
+      "symbols": {
+        "triplepoint_pe": "presión de vapor",
+        "triplepoint_T": "temperatura sobre el cero absoluto",
+        "triplepoint_Lv": "calor para evaporar un gramo, 2500,8 J/g",
+        "triplepoint_rho": "masa de un litro de vapor",
+        "triplepoint_S": "velocidad de bombeo",
+        "triplepoint_AE": "números ajustados",
+        "triplepoint_mdot": "vapor que se va cada segundo",
+        "triplepoint_m": "hielo al final, agua al principio",
+        "triplepoint_Lf": "calor para fundir un gramo de hielo, 333,55 J/g",
+        "triplepoint_c": "calor por gramo y grado: agua 4,19, vapor 1,87",
+        "triplepoint_dT": "enfriamiento hasta el punto triple, 19,99 K",
+        "triplepoint_b": "número auxiliar",
+        "triplepoint_k": "calor de la sala, por grado",
+        "triplepoint_TrTt": "temperatura de la sala y del punto triple"
+      }
+    }
+  }
+}

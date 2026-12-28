@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "fallingapple": {
+      "at": {
+        "apple": "Une pomme pend à une branche, et quelqu’un la vise avec une balle. À l’instant précis où la balle quitte la main, la pomme se détache et tombe.",
+        "act": "Lancez en visant droit sur la pomme, puis changez la vitesse. Ensuite, laissez la pomme se détacher trop tard ou pas du tout, et ajoutez l’air.",
+        "known": "En physique, le problème s’appelle le plus souvent « le singe et le chasseur ». Dans les amphithéâtres, une bille part d’un canon à air vers une cible tenue par un électroaimant, qui la lâche à l’instant du tir."
+      },
+      "view_scene": "Le lancer vu de côté, avec la ligne de visée, la balle et la pomme",
+      "view_apple": "Le même lancer, vu par la pomme qui tombe",
+      "view_trick": "À quelle hauteur la balle passe au-dessus de la pomme, selon la vitesse",
+      "trick": {
+        "axis": "La balle passe à tant de mètres au-dessus de la pomme",
+        "speed": "vitesse du lancer en km/h",
+        "once": "tombe aussitôt, sans air",
+        "air": "tombe aussitôt, avec air",
+        "late": "tombe {{late}} s trop tard",
+        "stays": "reste accrochée",
+        "caption": "En visant droit sur la pomme, depuis l’endroit où la page commence. Zéro veut dire centre sur centre ; au-dessous de zéro, la balle passe trop bas."
+      },
+      "play": {
+        "title": "Lancer et toucher",
+        "hint": "« Lancer » fait partir la balle. Chaque changement d’un réglage remet la balle et la pomme en place.",
+        "launch": "Lancer",
+        "caption": "En tirets : la ligne de visée. Les deux traits verticaux montrent de combien la balle est tombée sous la ligne et la pomme sous la branche. Les points se suivent toutes les 0,1 s. Tout est à l’échelle, sauf la balle et la pomme, dessinées plus grandes ; l’arbre se trouve derrière la trajectoire.",
+        "caption_apple": "C’est ainsi que la pomme le voit : elle reste à sa place, et la balle vient vers elle. En tirets : la ligne de visée.",
+        "apple": "La pomme",
+        "apples": {
+          "falls": "tombe",
+          "stays": "reste"
+        },
+        "air": "Air",
+        "airs": {
+          "without": "sans",
+          "with": "avec"
+        },
+        "above_m": "Viser au-dessus de la pomme de",
+        "above_m_hint": "0 : droit sur la pomme",
+        "speed_m_s": "Vitesse du lancer",
+        "speed_m_s_hint": "à quelle vitesse la balle quitte la main",
+        "late_s": "Retard de la pomme",
+        "late_s_hint": "temps écoulé depuis que la balle a quitté la main",
+        "apart_m": "Distance de la pomme",
+        "apart_m_hint": "à l’horizontale, depuis la main",
+        "up_m": "Hauteur de la pomme",
+        "up_m_hint": "au-dessus de la main ; la main est à 1,5 m du sol",
+        "pass": "Sous la branche après",
+        "gap": "Balle au-dessus de la pomme",
+        "least": "Tir direct le plus lent, sans air",
+        "still": "Si elle restait : viser au-dessus, sans air",
+        "status": {
+          "ready_falls": "Prêt. La pomme se détache dès que la balle quitte la main.",
+          "ready_late": "Prêt. La pomme ne se détache que {{late}} s après que la balle a quitté la main.",
+          "ready_stays": "Prêt. La pomme reste sur sa branche.",
+          "hanging": "{{t}} s : la balle est {{ball}} m sous la ligne de visée, la pomme est accrochée.",
+          "falling": "{{t}} s : la balle est {{ball}} m sous la ligne de visée, la pomme {{apple}} m sous la branche.",
+          "hit": "Touchée après {{t}} s, à {{high}} m du sol.",
+          "under": "Manqué : la balle est passée {{gap}} m sous la pomme.",
+          "over": "Manqué : la balle est passée {{gap}} m au-dessus de la pomme.",
+          "short": "Manqué : la balle était au sol après {{t}} s, avant d’être sous la branche."
+        }
+      },
+      "model": {
+        "intro": "Sans pesanteur, la balle volerait sur la ligne de visée, et la pomme resterait en l’air. La pesanteur les tire toutes deux vers le bas aussi vite l’une que l’autre, même si la balle avance en plus. Après le même temps, il leur manque donc la même hauteur.",
+        "both": "La hauteur de la balle et celle de la pomme, sans air. La balle perd par rapport à la ligne de visée autant que la pomme par rapport à la branche. Quand la balle est sous la branche, en x = d, les deux hauteurs sont égales.",
+        "numbers": "Au départ, la pomme de cette page pend 4 m au-dessus de la main et à 9 m de distance. À 54 km/h, la balle y est après 0,66 s, et toutes deux sont alors tombées de 2,11 m. À 36 km/h, c’est 4,76 m, à 108 km/h seulement 0,53 m. Elle touche à chaque fois, seulement plus bas ou plus haut.",
+        "late": "À quelle hauteur la balle passe au-dessus de la pomme si celle-ci se détache avec un retard τ : la valeur est négative, donc au-dessous. La formule vaut sans air, et tant que la pomme se détache avant l’arrivée de la balle.",
+        "late_numbers": "Si la pomme se détache 0,2 s trop tard, la balle passe 1,09 m au-dessous. Avec 0,02 s déjà, c’est 13 cm, et elle passe à côté. Si la pomme reste accrochée, il manque 2,11 m : il faudrait alors viser 2,76 m au-dessus d’elle.",
+        "air": "Avec l’air, le compte n’est plus tout à fait juste. L’air freine plus la balle rapide que la pomme, et cela aussi dans sa chute. Dans ce modèle, à 54 km/h, la balle passe donc 13 cm au-dessus de la pomme. À 108 km/h, l’écart est si petit qu’elle touche."
+      },
+      "computed": {
+        "motion": "L’accélération de la balle : la pesanteur, et l’air, qui freine contre le sens du vol, avec le carré de la vitesse. Sans air, k est nul.",
+        "solved": "La balle est calculée par pas de 0,01 s, selon Runge et Kutta ; sans air, c’est exact. Pour la pomme, il existe une formule toute prête, même avec l’air. On compte comme touché quand la balle et la pomme se rencontrent, toutes deux à leur taille réelle.",
+        "least": "Le lancer direct le plus lent qui atteint encore la pomme au-dessus du sol, sans air. Pour le lancer du début de la page, c’est 33,5 km/h.",
+        "stays": "L’inclinaison qu’il faut sans air si la pomme reste accrochée ; c’est le plus plat de deux angles possibles. Si w est inférieur à zéro, la balle n’arrive pas jusqu’à la pomme.",
+        "chosen": "La balle est une balle de tennis : 57 g, rayon de 3,3 cm, coefficient de traînée 0,55 (R. Cross). La pomme pèse 118 g et mesure 6,3 cm, la moyenne de la variété Delbarstival dans une étude de l’Université de Téhéran ; comme coefficient de traînée, nous prenons celui d’une sphère, 0,47. La distance, la hauteur, la vitesse et la main à 1,5 m du sol sont notre choix.",
+        "left_out": "Sont laissés de côté le vent et l’effet, la secousse de la queue, les feuilles et les branches, et la question de savoir si l’on vise bien. Dans le modèle, les coefficients de traînée restent les mêmes à toute vitesse."
+      },
+      "sweet": {
+        "answer": "Droit sur la pomme. Dès que la balle quitte la main, toutes deux tombent de la même façon : la pomme s’éloigne de la branche, la balle de la ligne de visée. La vitesse décide seulement à quelle hauteur elles se rencontrent.",
+        "frame": "Imaginez que vous tombiez à côté de la pomme. Elle reste alors tranquille près de vous, et la balle vient droit sur elle, toujours à la même vitesse. C’est ce que montre le second dessin.",
+        "condition": "Trois choses doivent être réunies : la pomme se détache juste au moment du lancer, l’air ne gêne pas, et la balle est assez rapide pour que toutes deux se rencontrent au-dessus du sol.",
+        "weightless": "Qui tombe avec le reste ne sent plus son poids. C’est aussi le cas dans la station spatiale :",
+        "freekick": "Ici, on vise exprès à côté, et l’air amène le ballon dans le but :",
+        "rulerdrop": "Et le retard que l’on a soi-même quand quelque chose se met à tomber :"
+      },
+      "symbols": {
+        "yB": "hauteur de la balle au-dessus de la main",
+        "yA": "hauteur de la pomme au-dessus de la main",
+        "H": "hauteur de la branche au-dessus de la main",
+        "d": "distance horizontale de la main à la branche",
+        "x": "chemin horizontal de la balle",
+        "g": "accélération de la chute libre, 9,81 m/s²",
+        "t": "temps écoulé depuis le lancer",
+        "a": "hauteur de la balle au-dessus de la pomme quand elle est sous la branche",
+        "tau": "retard de la pomme",
+        "T": "temps jusqu’à ce que la balle soit sous la branche",
+        "vmin": "vitesse du tir direct le plus lent",
+        "L": "chemin de la main à la pomme, en ligne droite",
+        "h": "hauteur de la main au-dessus du sol, 1,5 m",
+        "theta": "angle du lancer au-dessus de l’horizontale",
+        "v": "vitesse du lancer",
+        "w": "grandeur auxiliaire sous la racine",
+        "vec_v": "vitesse de la balle",
+        "vec_g": "accélération de la chute libre, vers le bas",
+        "k": "effet de freinage de l’air sur la balle",
+        "rho": "masse volumique de l’air, 1,21 kg/m³",
+        "C": "coefficient de traînée",
+        "A": "section",
+        "m": "masse de la balle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fallingapple": {
+          "time": {
+            "title": "Sous la branche après 0,66 s",
+            "setting": "Le lancer du début de la page : 54 km/h, distance 9 m, hauteur 4 m, sans air.",
+            "reads": "Wikipédia : le chemin horizontal est x = v₀·t·cos θ.",
+            "why": "Vérifie quand la balle croise la verticale sous la branche. Permis : 10⁻⁹."
+          },
+          "meeting": {
+            "title": "Le point de rencontre : 1,89 m au-dessus de la main",
+            "setting": "Le même lancer.",
+            "reads": "Wikipédia : la hauteur est y = v₀·t·sin θ − ½·g·t², et la cible et le projectile tombent d’autant dans le même temps.",
+            "why": "Vérifie que la pomme est alors là où la formule place la balle. Permis : 10⁻⁹."
+          },
+          "angle": {
+            "title": "Une pomme qui reste : 36,9° d’inclinaison",
+            "setting": "La pomme reste accrochée ; on vise 2,76 m au-dessus d’elle.",
+            "reads": "Wikipédia : l’angle pour toucher un point à une vitesse donnée, le plus plat des deux.",
+            "why": "Vérifie de combien il faut viser au-dessus de la pomme d’après la page, sous forme d’angle. Permis : 10⁻⁹."
+          },
+          "fall": {
+            "title": "La pomme dans l’air : tombée de 2,54 m",
+            "setting": "Le premier lancer, mais avec l’air ; la balle met maintenant 0,72 s.",
+            "reads": "Wikipédia : le chemin de chute dans l’air, y = (v∞²/g)·ln cosh(g·t/v∞). Étude de Téhéran : 118,43 g, 63,38 mm.",
+            "why": "Vérifie la chute de la pomme jusqu’à l’instant où la balle est sous la branche. Permis : 10⁻⁹."
+          },
+          "late": {
+            "title": "0,2 s trop tard : 1,09 m au-dessous",
+            "setting": "Le premier lancer ; la pomme se détache 0,2 s après la balle.",
+            "reads": "Wikipédia : sans air, toutes deux tombent d’autant dans le même temps, à savoir ½·g·t².",
+            "why": "Vérifie à quelle distance sous la pomme passe la balle. Permis : 10⁻⁹.",
+            "step": "La balle est tombée de ½·g·T², la pomme de ½·g·(T − τ)² seulement. La différence est g·τ·(T − τ/2) = 9,81 · 0,2 · 0,557 m."
+          },
+          "air": {
+            "title": "Avec l’air : 13 cm au-dessus",
+            "setting": "Le premier lancer, mais avec l’air pour la balle et la pomme.",
+            "reads": "Wikipédia : l’air freine avec le carré de la vitesse. R. Cross : 0,55 comme coefficient de traînée d’une balle de tennis, rayon de 3,3 cm.",
+            "why": "Vérifie la trajectoire de la page par un second calcul, avec une autre méthode. Permis : un millionième.",
+            "step": "Le second calcul avance par pas de 0,00002 s, chacun avec la vitesse en son milieu, jusqu’à ce que la balle soit à 9 m. De sa hauteur, on retire celle de la pomme d’après la formule toute prête."
+          }
+        }
+      },
+      "symbols": {
+        "fallingapple_s": "chemin de chute de la pomme",
+        "fallingapple_u": "vitesse de chute la plus grande de la pomme",
+        "fallingapple_y": "hauteur au-dessus de la main",
+        "fallingapple_m": "masse de la pomme",
+        "fallingapple_d": "distance horizontale de la main à la branche",
+        "fallingapple_H": "hauteur de la branche au-dessus de la main",
+        "fallingapple_v": "vitesse du lancer",
+        "fallingapple_theta": "angle du lancer au-dessus de l’horizontale",
+        "fallingapple_g": "accélération de la chute libre, 9,81 m/s²",
+        "fallingapple_T": "temps jusqu’à ce que la balle soit sous la branche",
+        "fallingapple_a": "hauteur de la balle au-dessus de la pomme quand elle est sous la branche",
+        "fallingapple_k": "effet de freinage de l’air sur la balle",
+        "fallingapple_w": "grandeur auxiliaire sous la racine",
+        "fallingapple_rho": "masse volumique de l’air, 1,21 kg/m³",
+        "fallingapple_C": "coefficient de traînée",
+        "fallingapple_A": "section",
+        "fallingapple_tau": "retard de la pomme",
+        "fallingapple_vec_v": "vitesse de la balle",
+        "fallingapple_vec_g": "accélération de la chute libre, vers le bas"
+      }
+    }
+  }
+}

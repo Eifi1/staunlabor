@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "billionbeats": {
+      "at": {
+        "lives": "En la musaraña etrusca, que pesa 2 g, se contaron en reposo 835 latidos por minuto. En una ballena azul fueron 13, de media entre una inmersión y el rato en la superficie. En cambio, la musaraña más vieja que se conoce vivió 3,2 años y la ballena azul más vieja, 110.",
+        "page": "Aquí nacen dos animales al mismo tiempo. Deje correr los años y cuente cuántas veces laten los dos corazones, hasta la edad récord de su especie."
+      },
+      "view_race": "Dos líneas: los latidos de dos animales sumados a lo largo de los años; debajo, su pulso en rayas",
+      "view_herd": "Puntos: los latidos en la vida de 36 mamíferos y un ave según su peso",
+      "view_laws": "Dos gráficos, uno sobre otro: el pulso baja con el peso, la edad récord sube",
+      "view": {
+        "count": "{{beats}} mil millones",
+        "beats": "Latidos, miles de millones",
+        "years": "Años desde el nacimiento",
+        "strip": "El pulso: {{seconds}} segundos, cada raya un latido"
+      },
+      "who": {
+        "shrew": "Musaraña etrusca",
+        "mouse": "Ratón doméstico",
+        "guineapig": "Cobaya",
+        "cat": "Gato",
+        "sloth": "Perezoso de dos dedos",
+        "human": "Ser humano",
+        "dog": "Perro",
+        "donkey": "Asno",
+        "dromedary": "Dromedario",
+        "orca": "Orca",
+        "elephant": "Elefante africano",
+        "bluewhale": "Ballena azul",
+        "fowl": "Gallo bankiva"
+      },
+      "play": {
+        "title": "Dos vidas, latido a latido",
+        "hint": "Deje correr los años. La línea de la musaraña sube empinada y acaba pronto; la de la ballena azul sube despacio y durante mucho tiempo. Después elija otros animales.",
+        "caption": "Círculo: el primer animal; cuadrado: el segundo. A trazos queda lo que un corazón latió hasta la edad récord. Se calcula con el mismo pulso durante toda la vida, casi siempre el de reposo.",
+        "one": "Primer animal",
+        "other": "Segundo animal",
+        "years": "Tiempo transcurrido",
+        "years_hint": "Hasta la edad récord del animal que vive más.",
+        "status": {
+          "ready": "Ambos acaban de nacer. Latidos por minuto: {{one}} {{rate_one}}, {{other}} {{rate_other}}.",
+          "alive": "Tiempo: {{years}} años. {{one}}: {{beats_one}}; {{other}}: {{beats_other}} mil millones de latidos.",
+          "one_over": "Tiempo: {{years}} años. {{one}}: fin de la vida, con {{beats_one}} mil millones de latidos. {{other}}: {{beats_other}} hasta ahora.",
+          "done": "{{one}}: {{beats_one}}; {{other}}: {{beats_other}} mil millones de latidos. Los pulsos están en proporción de {{rates}} a 1; los latidos de una vida, de {{totals}} a 1."
+        },
+        "tiles": {
+          "rate": "Pulso",
+          "years": "Edad récord",
+          "total": "Latidos en la vida",
+          "per_minute": "/min",
+          "a": "años",
+          "billions": "mil millones"
+        }
+      },
+      "chart": {
+        "mass": "Peso corporal",
+        "rate": "Pulso, latidos por minuto",
+        "years": "Edad récord, años",
+        "herd_caption": "36 mamíferos (puntos) y un ave (anillo). A trazos, la media de los mamíferos, 1,43 mil millones; 32 de ellos están en la franja de la mitad al doble.",
+        "laws_caption": "Líneas: las leyes de Stahl y de Speakman. Puntos: los mismos 36 mamíferos. Una potencia de diez mide lo mismo en ambos gráficos, así se pueden comparar las pendientes."
+      },
+      "symbols": {
+        "N": "los latidos de una vida",
+        "f": "el pulso, medido casi siempre en reposo",
+        "L": "la edad récord en años (a)",
+        "M": "la masa del animal",
+        "mean": "la media geométrica de los latidos",
+        "N1": "los latidos en la vida del primer mamífero, y así sucesivamente"
+      },
+      "model": {
+        "intro": "Un corazón que late igual cada minuto ha latido al final tantas veces como minutos tuvo la vida, multiplicado por el pulso.",
+        "count": "Los latidos son el pulso por la duración de la vida. Un año tiene 525 960 minutos.",
+        "laws_intro": "¿Cómo dependen el pulso y la edad del peso? Para eso hay dos leyes que se han ajustado a muchos mamíferos.",
+        "pulse": "Ley de Stahl, de 1967: un mamífero 16 veces más pesado tiene la mitad del pulso.",
+        "life": "Ley de Speakman, de 2005, para las mayores edades conocidas, pasada aquí a kilogramos: un mamífero 16 veces más pesado llega a una edad 1,8 veces mayor.",
+        "product": "Las dos leyes multiplicadas: el peso se cancela casi por completo. Este paso es nuestro.",
+        "scatter": "Son leyes para el promedio; cada animal se desvía. Para el elefante africano, la primera da 27 latidos por minuto y se midieron 41,5. La segunda da 62 años y el récord es de 65."
+      },
+      "computed": {
+        "chosen": "Los pulsos vienen de una tabla de Storlund, Rosen y Trites (2021); las edades récord, de la base de datos AnAge. Se toma cada mamífero de la tabla que se midió despierto, cuya especie tiene edad récord en AnAge y cuyo peso difiere como mucho en un factor dos del de un adulto: 34 especies. Así quedan fuera los animales jóvenes, como un gorila de 13 kg.",
+        "added": "Se añaden la musaraña etrusca (Jürgens y otros, 1996) y el ser humano, con el pulso medio en reposo de 92 457 personas con un medidor en la muñeca (Quer y otros, 2020). El gallo bankiva, del que descienden nuestras gallinas, figura al lado y no cuenta en la media. Su pulso de 295 se midió con anestesia (Altimiras y otros, 2017).",
+        "mean": "La media geométrica: los 36 números multiplicados y luego la raíz de orden 36. El doble y la mitad quedan a la misma distancia. Son 1,43 mil millones de latidos.",
+        "levine": "En 1997, el investigador del corazón H. J. Levine obtuvo con sus animales 0,73 mil millones, con una dispersión de 0,56, y a partir del consumo de energía unos mil millones. Llamó a la cifra «notablemente constante» solo dentro de un orden de magnitud, es decir, de un factor diez.",
+        "left_out": "Mucho aquí es más tosco que la vida. Una edad récord es de un solo animal, a menudo de zoológico; la mayoría muere antes. El pulso en reposo no es la media de sueño, huida e inmersiones. Muchos pulsos de la tabla vienen de uno o dos animales, como los de la ballena azul y el dromedario. Los 13 de la ballena son la media de una inmersión corta de noche (8) y del rato en la superficie (25); al alimentarse en lo hondo tenía de 4 a 8, y luego arriba de 25 a 37. Según Storlund, no es seguro que los mamíferos marinos estuvieran en reposo al medirlos. AnAge considera dudosos los récords de la musaraña etrusca y del gato."
+      },
+      "sweet": {
+        "answer": "No el mismo número de veces, pero mucho más parejo de lo que haría pensar el pulso. Entre la musaraña y la ballena azul, el pulso difiere en un factor 64; los latidos de una vida, en 1,9. A un corazón rápido suele corresponderle una vida corta; a uno lento, una larga.",
+        "cancel": "De 2 g a 70 t el peso crece 35 millones de veces. Según las leyes, el pulso baja a una septuagésima séptima parte y la edad récord se multiplica por 38. Casi se compensa: queda más o menos la mitad de los latidos.",
+        "others": "De los 36 mamíferos, cuatro quedan fuera de la franja: la beluga (0,7) y el dromedario (0,4 mil millones) por debajo; el mono ardilla (3,7) y el ser humano (4,2) por encima. En el ser humano cuenta aquí el récord de 122,5 años; con 80 años son 2,7 mil millones. Los primates viven mucho para su peso. El gallo bankiva llega incluso a 4,7.",
+        "no_stock": "Eso no significa que un corazón tenga una reserva de latidos que se gasta: no se deduce del recuento. Levine sí consideraba predeterminada la duración de la vida, pero por el gasto de energía de las células; el pulso era para él solo su indicador. Dejó abierto si un pulso más lento alarga la vida humana. Un trabajo posterior no halló la relación con el gasto de energía: si se descuentan el peso y el parentesco, el metabolismo en reposo y la duración de la vida no guardan relación en los mamíferos placentarios ni en las aves (de Magalhães y otros, 2007).",
+        "shrew": "Por qué un cuerpo pequeño vive tan deprisa:",
+        "scaling": "Qué más cambia con el tamaño:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "billionbeats_N": "los latidos de una vida",
+        "billionbeats_f": "el pulso, medido casi siempre en reposo",
+        "billionbeats_L": "la edad récord en años (a)",
+        "billionbeats_M": "la masa del animal",
+        "billionbeats_mean": "la media geométrica de los latidos",
+        "billionbeats_N1": "los latidos en la vida del primer mamífero, y así sucesivamente",
+        "billionbeats_Mg": "la masa del animal en gramos",
+        "billionbeats_q": "cuántas veces más rápido late el primer corazón",
+        "billionbeats_f1": "el pulso en reposo de la musaraña etrusca",
+        "billionbeats_f2": "el pulso en reposo del ser humano",
+        "billionbeats_N12": "los latidos en la vida de la musaraña y de la ballena azul según las leyes",
+        "billionbeats_M12": "las masas de la musaraña y de la ballena azul"
+      },
+      "cases": {
+        "billionbeats": {
+          "mouse": {
+            "title": "El ratón doméstico: 710 latidos por minuto medidos",
+            "setting": "Ratón doméstico y ballena azul, a los 110 años.",
+            "reads": "El pulso que la ley de Stahl da a un mamífero de 17 g.",
+            "why": "Compara la ley con dos ratones reales. Da 667, un 6 % menos. No acierta tanto con todos los animales: en el elefante falta más de un tercio."
+          },
+          "elephant": {
+            "title": "El elefante africano: récord de 65 años",
+            "setting": "Musaraña etrusca y elefante africano, a los 65 años.",
+            "reads": "La edad que la ley de Speakman da a un mamífero de 6654 kg.",
+            "why": "Compara la ley con el récord de AnAge. Da 62,5 años, un 4 % menos. Con algunos animales se aleja mucho más: para el ser humano da 23,5 años en vez de 122,5."
+          },
+          "levine": {
+            "title": "Levine: unos mil millones de latidos",
+            "setting": "Musaraña etrusca y ballena azul, a los 110 años; se comparan los 36 mamíferos.",
+            "reads": "La media de los mamíferos, la línea a trazos en el gráfico de puntos.",
+            "why": "Compara la cifra principal de esta página con una independiente que Levine obtuvo del gasto de energía de las células. La nuestra es un 43 % mayor. Su recuento de animales dio solo 0,73 mil millones, con una dispersión de 0,56, más o menos la mitad del nuestro. Otros animales y otros récords dan otra media; el orden de magnitud se mantiene."
+          },
+          "twelve": {
+            "title": "Musaraña y ser humano: pulsos de 12 a 1",
+            "setting": "Musaraña etrusca y ser humano, a los 122,5 años.",
+            "reads": "La proporción entre los dos pulsos.",
+            "why": "Compara nuestra proporción con la de los investigadores que midieron el pulso de la musaraña. Aquí es 12,8, porque para el ser humano se usa la media más reciente de 65 latidos."
+          },
+          "whale": {
+            "title": "La ballena azul: 0,752 mil millones de latidos",
+            "setting": "Musaraña etrusca y ballena azul, a los 110 años.",
+            "reads": "Los latidos en la vida de la ballena azul.",
+            "why": "Comprueba el propio recuento, en el que se basan todas las cifras de esta página.",
+            "step": "13 latidos × 60 minutos × 24 horas × 365,25 días × 110 años = 752 122 800."
+          },
+          "cancel": {
+            "title": "De la musaraña a la ballena azul: la mitad de latidos según las leyes",
+            "setting": "Musaraña etrusca (2 g) y ballena azul (70 t), a los 110 años.",
+            "reads": "Los latidos de la ballena divididos por los de la musaraña, ambos según las dos leyes.",
+            "why": "Comprueba el truco de la página: que el peso se cancela casi por completo.",
+            "step": "70 000 kg entre 0,002 kg son 35 millones. Los exponentes −0,25 y 0,209 suman −0,041, y 35 000 000 elevado a −0,041 es 0,491."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "spamfilter": {
+      "view_balance": "A balance with the email’s words, and below it all words with their weights and the sum",
+      "view_all": "How often good mail and spam reach which sum, with the limit between them",
+      "at": {
+        "balance": "The words of an email lie on the balance. Each has a weight that the filter has learnt from old mail: words from spam lie on the right, words from good mail on the left. If the balance tips far enough to the right, the email goes to the spam folder.",
+        "try": "Add words or take some away. Then send the same email to a mailbox in a bank. There, “account” stands in many good emails."
+      },
+      "words": {
+        "prize": "prize",
+        "free": "free",
+        "click": "click",
+        "now": "now",
+        "account": "account",
+        "invoice": "invoice",
+        "regards": "regards",
+        "photos": "photos",
+        "meeting": "meeting",
+        "lunch": "lunch"
+      },
+      "view": {
+        "good": "good mail",
+        "spam": "spam",
+        "sum": "sum",
+        "limit": "limit {{limit}} %",
+        "chance": "Spam: {{chance}} %",
+        "spam_folder": "Spam folder",
+        "inbox": "Inbox",
+        "caption": "Filled bars belong to words of this email. The number beside them says how many times as often the word stands in spam as in good mail; below 1 means less often. When one side is much heavier, the balance is at its stop, and the sum goes on counting."
+      },
+      "all": {
+        "arrives": "arrives",
+        "sorted_out": "sorted out",
+        "axis": "sum of the weights",
+        "caption": "All emails that occur in this model: spam above, good mail below, and the taller the bar, the more often. The dot is your email. Good mail to the right of the dashed line is lost, spam to the left of it gets through."
+      },
+      "play": {
+        "title": "An email on the balance",
+        "hint": "Which words turn a spam email into an unsuspicious one? And what does another mailbox change?",
+        "words": "Words in the email",
+        "mailbox": "Mailbox",
+        "mailbox_private": "private",
+        "mailbox_bank": "at the bank",
+        "learned": "The filter has learnt from",
+        "learned_own": "this mailbox",
+        "learned_other": "the other one",
+        "limit": "Sort out when spam is likelier than",
+        "lost_tile": "good mail that is lost",
+        "missed_tile": "spam that gets through",
+        "status": {
+          "nothing": "No known word: the balance is level, and the email arrives.",
+          "spam": "By these words the email is spam with a probability of {{chance}} %. That is more than the limit of {{limit}} %, so it is sorted out.",
+          "good": "By these words the email is spam with a probability of {{chance}} %. That is not more than the limit of {{limit}} %, so it arrives."
+        }
+      },
+      "sweet": {
+        "answer": "By the mixture of its words. No single word gives spam away for certain, but each shifts the chances a little. The filter has read old mail and counted how often a word stands in spam and how often in good mail. It multiplies these ratios.",
+        "odds": "For the page’s first email: “click”, “now” and “account” speak for spam, “regards” speaks against it. Together the odds are about 19 to 1 for spam, which is 95.0 %.",
+        "own": "In the bank’s mailbox the same four words are not spam: 66.3 % is not enough for the limit of 90 %. There “account” stands in 65 of 100 good emails, in the private mailbox in only 6. So a filter should learn from the mail it sorts. If the private filter sorts the bank’s mail, it loses one good email in 14 in this model, the bank’s own only one in 154.",
+        "limit": "Every filter makes mistakes, and the limit decides which. In the private mailbox almost 20 % of the good mail is lost at 50 %, at 99 % only 0.09 %. In return 67.4 % of the spam then gets through instead of 7.6 %. A lost good email is usually worse than spam in the inbox, so the limit is set high.",
+        "naive": "The filter is called naive because it acts as if the words had nothing to do with one another. But two words that always come together say no more than one. If each is ten times as frequent in spam as in good mail, 90.9 % would be right. The filter counts both and arrives at 99.0 %. So it is often too sure of itself."
+      },
+      "model": {
+        "intro": "First the filter learns. Here it has read 100 emails of each kind and counted in how many of them a word stands.",
+        "share": "The share of emails with this word. The 1 and the 2 keep one word from deciding everything alone: “prize” stood in no good private email and in 40 spam emails. Without them every email with it would be spam for certain, with them the word weighs 41 to 1.",
+        "sum": "A word’s weight is the logarithm of its ratio. That turns multiplying into adding, as on a balance. A word that is equally frequent in both kinds weighs nothing.",
+        "chance": "The sum becomes the probability of spam. At nought it is 50 %: beforehand the filter assumes that there is as much spam as good mail.",
+        "history": "Such filters existed as early as 1996. Paul Graham described his own in 2002: it knew about 4000 emails of each kind, let through fewer than 5 of 1000 spam emails and sorted out no good one. That held for his own mail.",
+        "bayestest_link": "What an alarm is worth when spam is rare is shown by:",
+        "perceptron_link": "An artificial nerve cell can learn weights too:"
+      },
+      "computed": {
+        "counts": "The counts are invented so that they could fit a private mailbox and one in a bank. Nobody’s mail was read for them. What you set stays in your browser.",
+        "errors": "How often the filter errs is not tried out but counted. With ten words there are 1024 different emails. For each the page works out how often it occurs and whether it lies above the limit. Every word occurs independently of the others here. Real mail does not keep to that, and real filters know many more words.",
+        "left_out": "Left out is what it means when a word is missing, how often it stands in an email, who sends it and where its links lead. Spam also changes: whoever sends it can mix in harmless words.",
+        "table": {
+          "word": "Word",
+          "spam": "Spam",
+          "private": "Good mail, private",
+          "bank": "Good mail, bank",
+          "caption": "In so many of 100 emails each the word stood. Invented numbers."
+        }
+      },
+      "symbols": {
+        "share": "share of the emails with this word",
+        "n": "emails read in which it stood",
+        "N": "emails read of this kind, here 100",
+        "W": "sum of the weights",
+        "pS": "share of the spam emails with word i",
+        "pG": "share of the good emails with word i",
+        "P": "probability that the email is spam",
+        "e": "Euler’s number, 2.718",
+        "i": "number of a word that is in the email"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spamfilter": {
+          "fifteen": {
+            "title": "Fifteen words make 90.27 %",
+            "setting": "Nothing to set: these are Paul Graham’s words, not the page’s.",
+            "reads": "All probabilities multiplied, divided by the same plus the product of their opposites.",
+            "why": "Checks the adding up on a real spam email. Good and bad words are mixed in it, and the result is just above 90 %."
+          },
+          "two": {
+            "title": "Two suspicious words: 99.97 %",
+            "setting": "Nothing to set: these are Paul Graham’s words, not the page’s.",
+            "reads": "The same formula with 0.97 and 0.99.",
+            "why": "Checks how two strong hints reinforce each other."
+          },
+          "unseen": {
+            "title": "Never in good mail: 41 to 1",
+            "setting": "Only “prize”, private mailbox.",
+            "reads": "40 spam emails and no good one, each raised by 1.",
+            "why": "Checks what a word weighs that stood in no good email.",
+            "step": "The source gives the share as (s + 1)/(n + 2). With 100 emails each the 102 cancels: 41/1 = 41."
+          },
+          "private": {
+            "title": "The first email, private: 95.0 %",
+            "setting": "“click”, “now”, “account” and “regards”, private mailbox.",
+            "reads": "Four ratios multiplied, then turned into a probability.",
+            "why": "Checks the whole calculation on the first email.",
+            "step": "By hand: 51/13 · 56/26 · 36/7 · 31/71 = 18.97, and 18.97/19.97 = 95.0 %."
+          },
+          "bank": {
+            "title": "The same email at the bank: 66.3 %",
+            "setting": "The same four words, mailbox at the bank.",
+            "reads": "The same calculation with the bank’s counts.",
+            "why": "Checks that other mail gives other weights.",
+            "step": "By hand: 51/11 · 56/26 · 36/66 · 31/86 = 1.96, and 1.96/2.96 = 66.3 %."
+          },
+          "lost": {
+            "title": "Good mail lost: 1.87 %",
+            "setting": "Private mailbox, limit 90 %.",
+            "reads": "All emails whose odds are above 9 to 1, with their frequency in good mail.",
+            "why": "Checks the counting of all 1024 emails.",
+            "step": "The source multiplies the words’ shares. Here that is done for all 1024 emails with fractions instead of rounded logarithms."
+          }
+        }
+      },
+      "symbols": {
+        "spamfilter_P": "probability that the email is spam",
+        "spamfilter_p": "a single word’s probability of spam",
+        "spamfilter_F": "how many times as often the word stands in spam",
+        "spamfilter_pS": "share of the spam emails with the word",
+        "spamfilter_pG": "share of the good emails with the word",
+        "spamfilter_R": "spam to good mail, as odds",
+        "spamfilter_nS": "spam emails with the word, of 100",
+        "spamfilter_nG": "good emails with the word, of 100",
+        "spamfilter_L": "share of the good mail that is lost",
+        "spamfilter_W": "sum of an email’s weights",
+        "spamfilter_q": "the word’s share; if it is missing, the rest up to 1"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "ollie": {
+      "at": {
+        "jump": "Un skateboard bondit en l’air avec son rider, qui ne le tient nulle part. On le dirait collé à ses pieds. Pourtant, il commence par l’enfoncer : l’extrémité arrière frappe le sol.",
+        "act": "Faites-le sauter, au ralenti. Réglez la vitesse à laquelle l’extrémité arrière frappe et la force avec laquelle le pied avant appuie ensuite. La planche est-elle à plat tant que le rider est encore en l’air ?",
+        "history": "Ce saut s’appelle ollie, d’après le surnom d’Alan Gelfand, qui l’a montré en 1978 dans des bassins aux bords arrondis. Rodney Mullen l’a présenté sur sol plat en 1982. Cette page calcule pourquoi il réussit ; ce n’est pas un mode d’emploi."
+      },
+      "view_scene": "Skateboard et rider pendant le saut, de côté",
+      "view_heights": "Montée de la planche et du rider au fil du temps",
+      "view_trick": "Hauteur de la planche à plat selon l’appui du pied avant",
+      "heights": {
+        "axis": "Montée du centre de masse, cm",
+        "time": "secondes depuis le choc",
+        "board": "planche",
+        "rider": "rider",
+        "caption": "Dans le saut du début de la page, la planche monte plus que le centre de masse du rider : entre les deux, les jambes se plient. La hauteur de la planche se compte depuis le roulement, celle du rider depuis l’envol. À la ligne pointillée, la planche est à plat."
+      },
+      "trick": {
+        "axis": "Roues au-dessus du sol, planche à plat, cm",
+        "force": "appui du pied avant, N",
+        "taped": "avec grip",
+        "bare": "sans frottement",
+        "caption": "Pour le choc du début de la page. À gauche de chaque courbe, le pied appuie trop peu : la planche retombe avant d’être à plat. Le point est le saut de la page."
+      },
+      "play": {
+        "title": "Frapper et remettre à plat",
+        "hint": "Chaque curseur vaut pour le saut suivant. Si votre appareil demande moins de mouvement, vous voyez aussitôt le moment où la planche est à plat.",
+        "jump": "Sauter",
+        "caption": "À l’échelle, vu par quelqu’un qui roule à côté. Le point dans le rider est son centre de masse. Flèches : le choc du sol à l’arrière, puis l’appui du pied avant et le frottement qui tire la planche vers l’avant. Le corps et l’élan jusqu’au choc sont des esquisses.",
+        "tail_m_s": "Choc de l’extrémité arrière",
+        "tail_m_s_hint": "la vitesse à laquelle elle touche le sol",
+        "foot_n": "Appui du pied avant",
+        "foot_n_hint": "perpendiculaire à la planche, jusqu’à ce qu’elle soit à plat ; 10 N, c’est à peu près le poids de 1 kg",
+        "foot_m": "Pied avant devant le milieu",
+        "foot_m_hint": "plus en avant, le même appui fait tourner davantage",
+        "grip": "Coefficient de frottement",
+        "grip_hint": "chaussure sur grip ; 0 : parfaitement lisse",
+        "jump_m": "Saut du rider",
+        "jump_m_hint": "la montée de son centre de masse",
+        "blow": "Choc du sol",
+        "rise": "La planche monte ensuite à",
+        "turn": "Rotation ensuite",
+        "level": "À plat après",
+        "height": "Hauteur des roues alors",
+        "bare": "Hauteur sans frottement",
+        "status": {
+          "ready": "La planche roule, les deux pieds dessus.",
+          "popping": "Le pied arrière enfonce l’extrémité : la planche bascule autour des roues arrière.",
+          "pressed": "{{t}} s après le choc, l’avant à {{tilt}}°. Le pied avant le pousse vers le bas, le pied arrière est en l’air.",
+          "free": "{{t}} s après le choc, l’avant à {{tilt}}°. Aucun pied n’appuie, la planche continue de tourner.",
+          "fits": "À plat après {{t}} s, les roues à {{height}} cm du sol. Du centre de masse du rider à la planche, il y a {{legs}} cm : à cet instant, les jambes vont jusque-là.",
+          "tight": "À plat après {{t}} s, les roues à {{height}} cm du sol. Il reste au rider {{legs}} cm jusqu’à son centre de masse : les jambes ne se plient pas autant. Il devrait sauter plus haut.",
+          "far": "À plat après {{t}} s, les roues à {{height}} cm du sol. Jusqu’au centre de masse du rider, il y a {{legs}} cm : les jambes ne sont pas si longues, les pieds perdent la planche.",
+          "late": "À plat après {{t}} s, les roues à {{height}} cm du sol. Trop tard : le rider est déjà redescendu.",
+          "fell": "De retour au sol après {{t}} s, l’avant à {{tilt}}° : le pied avant n’a pas remis la planche à plat à temps.",
+          "untouched": "De retour au sol après {{t}} s, l’avant à {{tilt}}° : sans pied avant, la planche ne se remet pas à plat."
+        }
+      },
+      "model": {
+        "intro": "Le pied arrière fait basculer la planche autour des roues arrière. Quand l’extrémité touche le sol, le sol repousse. Ce choc agit derrière le centre de masse et fait donc deux choses : il lance toute la planche vers le haut et freine sa rotation.",
+        "shares": "Le choc P donne au centre de masse de la vitesse vers le haut, plus à une planche légère qu’à une lourde. Comme il agit à la distance L derrière le centre de masse, il enlève en même temps de la rotation.",
+        "blow": "Voilà la force du choc si l’extrémité rebondit avec la part e de sa vitesse. Pour e, la page prend 0,8, comme l’étude sur laquelle elle s’appuie.",
+        "numbers": "Dans le saut de cette page, l’extrémité frappe à 2,3 m/s. La planche est alors à 34°, et son centre de masse monte déjà à 1,8 m/s parce qu’elle tourne. Le choc de 2,7 N·s en fait 2,9 m/s. Des 634° de rotation par seconde, il en reste 167.",
+        "foot": "La planche vole maintenant, mais elle continue de tourner. Si aucun pied n’appuie, elle retombe dans ce modèle avec l’avant à 121°, au-delà de la verticale. Le pied avant la ramène, car il est devant le milieu et appuie. Ce faisant, il glisse vers l’avant, et le grip rugueux entraîne la planche.",
+        "force": "Voilà la force vers le haut qui vient du pied avant. Son appui est dirigé en partie vers le bas, le frottement en partie vers le haut. Si F est négative, la remise à plat coûte de la hauteur.",
+        "grip": "Avec un coefficient de frottement de 0,8, le pied ne soulève la planche que si elle est inclinée à plus de 51°. Dans le saut de cette page, elle atteint 40° au plus. Le frottement ne la soulève donc pas, il rend l’appui moins coûteux : sur 100 N d’appui, 76 sont alors dirigés vers le bas, et le frottement en rend 52.",
+        "rider": "Le rider saute pour son compte. Ici, son centre de masse monte de 20 cm, et la planche est à plat à 45 cm du sol. C’est possible parce qu’il replie les jambes : du centre de masse à la planche, il reste alors 82 cm. Les pieds montent avec la planche, ils ne la portent pas.",
+        "chosen": "La masse (2,377 kg), le moment d’inertie (0,122 kg·m²) et la forme de la planche, le coefficient de frottement et les limites des jambes (46,6 cm à 1,13 m) viennent d’une étude de l’université de technologie de Delft de 2023 et de son programme. La vitesse du choc, l’appui et la place du pied avant et le saut du rider sont notre choix."
+      },
+      "computed": {
+        "tilt": "Le pied avant freine la rotation régulièrement et l’inverse. La planche est à plat quand θ est nul, dans le saut de cette page après 0,26 s.",
+        "height": "La hauteur du centre de masse : un lancer, plus ce que le pied donne ou prend. L’intégrale compte chaque force avec le temps qui lui reste ensuite ; elle est calculée en 40 bandes.",
+        "catch": "Une fois la planche à plat, le pied arrière se pose et arrête la rotation. Cela aussi la pousse un peu vers le bas ; ensuite, elle vole librement dans ce modèle. Le rider a atterri quand son centre de masse est aussi bas qu’à l’envol.",
+        "left_out": "Laissé de côté : tout ce qui se passe d’avant en arrière, la planche reste toujours sous le rider ici ; la flexion du bois ; le fait qu’un vrai pied appuie tantôt plus, tantôt moins, et se déplace ; le fait que le frottement agit sur le dessus de la planche, 1,5 cm au-dessus du centre de masse.",
+        "study": "Avec un calcul bien plus complet, l’étude cherche l’ollie le plus haut : 88 cm pour la planche, 27 cm pour le centre de masse du rider. Son choc, 1082° par seconde, porterait la planche de cette page à 116 cm, plus que ne le permettent les jambes. Les deux sont calculés, pas mesurés."
+      },
+      "sweet": {
+        "answer": "Le coup de pied et le sol le lancent. Le pied arrière fait basculer la planche autour des roues arrière, et son milieu monte déjà. Quand l’extrémité frappe le sol, le rebond ajoute de la vitesse vers le haut et freine la rotation. Le pied avant la remet à plat, et les pieds repliés montent avec elle. Rien n’a besoin de coller.",
+        "force": "Tout dépend du pied avant. Si, dans le saut de cette page, il appuie avec moins de 6,2 N, la planche retombe avant d’être à plat. Elle monte le plus haut avec environ 16 N, à 46 cm. Avec 50 N, elle est à plat plus tôt, mais à 35 cm seulement : le pied la pousse vers le bas.",
+        "glue": "Sans aucun frottement, la planche de cette page arriverait à 32 au lieu de 45 cm. Le grip ne la retient donc pas au pied, il économise de la hauteur.",
+        "sweetspot": "Ce qu’un choc fait d’une tige, selon l’endroit où il tombe :",
+        "wheelie": "Une moto aussi se cabre autour de sa roue arrière :"
+      },
+      "symbols": {
+        "P": "choc du sol, une impulsion : force fois durée",
+        "m": "masse de la planche",
+        "L": "distance de l’extrémité arrière au centre de masse, le long du sol",
+        "I": "moment d’inertie de la planche autour de son axe transversal",
+        "u": "vitesse du centre de masse vers le haut, avant et après le choc",
+        "omega": "rotation de la planche, avant vers le haut, avant et après le choc",
+        "e": "part de sa vitesse avec laquelle l’extrémité rebondit",
+        "v": "vitesse de l’extrémité arrière au choc",
+        "F": "force du pied avant vers le haut",
+        "N": "appui du pied avant, perpendiculaire à la planche",
+        "mu": "coefficient de frottement entre chaussure et planche",
+        "theta": "inclinaison de la planche, avant vers le haut",
+        "theta1": "inclinaison au choc",
+        "omega1": "rotation après le choc",
+        "s": "distance du pied avant au milieu",
+        "t": "temps depuis le choc",
+        "y": "hauteur du centre de masse",
+        "y1": "hauteur du centre de masse au choc",
+        "u1": "vitesse vers le haut après le choc",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "tau": "moment où la force agit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ollie": {
+          "turning": {
+            "title": "Ce que le choc laisse de la rotation : 286° par seconde",
+            "setting": "Le choc de l’étude : la planche tourne à 1082° par seconde.",
+            "reads": "Étude : au choc, la rotation tombe de 1082 à 286° par seconde, calculée avec la loi du choc de Newton et e = 0,8.",
+            "why": "Vérifie le choc contre le calcul d’autres auteurs pour la même planche. Admis : 0,5 %."
+          },
+          "rise": {
+            "title": "La vitesse vers le haut : 5 m/s",
+            "setting": "Le même choc.",
+            "reads": "Étude : la vitesse vers le haut passe de 3 à 5 m/s.",
+            "why": "Vérifie le lancer. L’étude ne donne que des mètres par seconde entiers. Admis : 1 %."
+          },
+          "loss": {
+            "title": "Ce que le choc avale : 1,8 J",
+            "setting": "Le même choc.",
+            "reads": "Étude, tableau 1 : 2,377 kg, 0,122 kg·m², perte au choc 1,778 J.",
+            "why": "Vérifie l’énergie qui reste dans le sol et dans le bois. La masse, le moment d’inertie et la rotation de l’étude sont arrondis ; la page trouve 1,4 % de plus. Admis : 2 %."
+          },
+          "rider": {
+            "title": "Le rider à l’envol : 2,26 m/s",
+            "setting": "Le rider de l’étude : son centre de masse monte de 26,6 cm.",
+            "reads": "Étude, tableau 1 : hauteur du saut 0,266 m, vitesse maximale 2,261 m/s.",
+            "why": "Vérifie à quelle vitesse le rider part pour monter si haut. Admis : 1,5 %."
+          },
+          "kept": {
+            "title": "Ce que le choc ne peut pas changer : 2,92 kg·m²/s",
+            "setting": "Le saut de la page.",
+            "reads": "Wikipédia : le moment cinétique est conservé s’il n’y a pas de couple extérieur.",
+            "why": "Vérifie le moment cinétique autour de l’extrémité arrière avant et après le choc. Admis : 10⁻⁹.",
+            "step": "Le choc tombe exactement sur l’extrémité arrière ; autour de ce point, il n’a pas de bras de levier. Le moment cinétique autour de lui est la rotation fois le moment d’inertie, plus la masse fois la distance fois la vitesse vers le haut ; calculé à la main avant le choc, dans le modèle après."
+          },
+          "level": {
+            "title": "La hauteur à petits pas : 45 cm",
+            "setting": "Le saut de la page.",
+            "reads": "Étude : le frottement oriente la force du pied plus vers le haut que l’appui seul ; la planche descend donc moins pendant sa remise à plat.",
+            "why": "Vérifie formule et intégrale contre un calcul par pas d’un cent-millième de seconde. Admis : 0,1 %.",
+            "step": "À chaque pas, le pied enlève à la rotation 20 · 0,25/0,122 rad/s². La vitesse vers le haut change de 20 · (0,8 · sin θ − cos θ)/2,377 − 9,81 m/s². On additionne les deux jusqu’à ce que la planche soit à plat ; on retire la hauteur du centre de masse en roulant."
+          }
+        }
+      },
+      "symbols": {
+        "ollie_L": "distance de l’extrémité arrière au centre de masse",
+        "ollie_m": "masse de la planche",
+        "ollie_I": "moment d’inertie de la planche",
+        "ollie_P": "choc du sol",
+        "ollie_v": "vitesse de l’extrémité arrière au choc",
+        "ollie_g": "accélération de la pesanteur",
+        "ollie_omega1": "rotation après le choc",
+        "ollie_omega0": "rotation avant le choc",
+        "ollie_u0": "vitesse vers le haut avant le choc",
+        "ollie_u1": "vitesse vers le haut après le choc",
+        "ollie_W": "énergie perdue",
+        "ollie_e": "part de sa vitesse avec laquelle l’extrémité rebondit",
+        "ollie_uR": "vitesse du rider à l’envol",
+        "ollie_h": "montée de son centre de masse",
+        "ollie_y": "hauteur du centre de masse",
+        "ollie_N": "appui du pied avant",
+        "ollie_mu": "coefficient de frottement",
+        "ollie_theta": "inclinaison de la planche"
+      }
+    }
+  }
+}

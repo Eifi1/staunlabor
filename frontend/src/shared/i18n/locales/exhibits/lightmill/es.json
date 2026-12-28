@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lightmill": {
+      "at": {
+        "bulb": "Una bombilla de vidrio de la que se ha sacado casi todo el aire. Dentro, sobre una punta, hay una ruedecita de cuatro aspas, cada una negra por un lado y espejada por el otro. Cuando entra luz, gira, y las caras negras retroceden.",
+        "page": "Junto a la bombilla, el dibujo muestra una sola aspa vista de canto, con las dos fuerzas que la empujan. Debajo se ve de frente su cara negra. Deje entrar aire en la bombilla o sáquelo, y fíjese en cuándo gira la rueda."
+      },
+      "view_scene": "Una bombilla de vidrio con una rueda de cuatro aspas; al lado, un aspa vista de canto, a la que el gas empuja desde la cara negra y la luz desde el espejo",
+      "view_chart": "Gráfico: el empuje del gas crece con la presión, es máximo a unos pocos pascales y luego vuelve a bajar; el empuje de la luz es igual a cualquier presión",
+      "view_rim": "Tres aspas negras: a 100 Pa el gas solo empuja en un borde fino, a 3 Pa en uno ancho y a 0,1 Pa en toda la cara",
+      "scene": {
+        "gas": "Gas: {{n}} nN",
+        "light": "Luz: {{n}} nN",
+        "rim": "Empuja aquí:",
+        "rpm": "vueltas/min"
+      },
+      "chart": {
+        "gas": "empuje del gas en un aspa, en nN",
+        "light": "empuje de la luz, al revés",
+        "needed": "lo que retiene el cojinete",
+        "axis": "presión en la bombilla en Pa"
+      },
+      "rim": {
+        "caption": "En color: dónde empuja el gas, aproximadamente, y con qué fuerza, a pleno sol. A 100 Pa el borde mide solo 0,09 mm; aquí está dibujado más grueso."
+      },
+      "play": {
+        "title": "Vacíe la bombilla",
+        "hint": "Cambie la presión y observe con cuánto aire gira la rueda. Después ponga el rozamiento a 0 y saque todo el aire que pueda.",
+        "pressure": "Presión en la bombilla",
+        "pressure_hint": "El aire de fuera tiene unos 100 000 Pa.",
+        "light": "Luz",
+        "light_hint": "1000 W/m² es pleno sol. Aquí llega igual de todos los lados.",
+        "gap": "Negro más caliente que el espejo, a pleno sol",
+        "gap_hint": "Se han medido de 0,1 a 0,5 K. Cuanto mejor aísla el aspa, más es.",
+        "vane": "Diámetro de un aspa",
+        "vane_hint": "Los 15 mm los hemos elegido nosotros. Lo usual son plaquitas de cerca de 1 cm²; en redondo serían 11 mm.",
+        "friction": "Rozamiento en el cojinete",
+        "friction_hint": "1 nN·m es un valor supuesto. Con 0, la rueda gira sin rozamiento alguno.",
+        "to_end": "Velocidad final",
+        "caption": "La flecha del gas apunta a la cara negra; la de la luz, al espejo. Una fuerza diez veces mayor solo alarga la flecha un trozo. Los puntos representan el gas, no están contados. La rueda nunca se dibuja a más de 45 vueltas por minuto, pero el número es correcto.",
+        "chart_caption": "El punto es su molino. Las caras negras huyen donde el gas empuja más que la luz y el cojinete juntos. Donde la luz empuja más que el gas y el cojinete juntos, la rueda gira al revés. Cada raya vale diez veces la anterior.",
+        "tiles": {
+          "gas": "Empuje del gas",
+          "light": "Empuje de la luz",
+          "end": "Velocidad al final",
+          "settle": "Tiempo hasta dos tercios de ella",
+          "path": "Camino entre dos choques",
+          "best": "Presión a la que más empuja el gas"
+        },
+        "status": {
+          "flees": "El gas empuja {{times}} veces lo que empuja la luz. Las caras negras huyen, al final a {{rpm}} vueltas por minuto.",
+          "light_wins": "Aquí la luz empuja más que el resto de gas. Las caras negras van delante, al final a {{rpm}} vueltas por minuto.",
+          "dark": "A oscuras ninguna cara se calienta más que la otra, y al final la rueda se para.",
+          "too_thin": "Al final la rueda se para: hay demasiado poco gas para vencer el rozamiento.",
+          "too_dense": "Al final la rueda se para: en un gas tan denso solo recibe empuje el borde de las aspas, y no basta contra el rozamiento.",
+          "too_weak": "Al final la rueda se para y ninguna otra presión ayuda. Hace falta más luz, aspas más calientes o más grandes, o menos rozamiento."
+        }
+      },
+      "model": {
+        "intro": "La luz empuja de verdad. Pero empuja más al espejo que a la cara negra, porque en el espejo rebota y en el negro se queda. Si la luz moviera el molino, las caras negras tendrían que ir delante:",
+        "light": "Sobre el espejo la luz aprieta el doble; queda una vez I/c. A pleno sol son 3,3 μPa, y 0,59 nN en un aspa de 15 mm. Más no puede ser: aquí el negro se lo traga todo y el espejo lo devuelve todo.",
+        "link_lightsail": "Donde la luz sí sirve de propulsión:",
+        "warm": "Entonces, ¿qué empuja? El negro absorbe luz y se calienta algo más que el espejo. Las moléculas que lo tocan salen más rápidas y le dan un retroceso mayor. Pero eso solo no basta: delante de la cara caliente el gas es menos denso y chocan menos moléculas. En un gas denso, ambas cosas se compensan en el centro del aspa.",
+        "rim": "En el borde la cuenta no cuadra. Allí se encuentran moléculas de los dos lados, y el gas se desliza alrededor del canto, del lado frío al caliente. En una franja más o menos tan ancha como el camino de una molécula entre dos choques sobra algo de presión sobre la cara negra.",
+        "gas": "Así de fuerte empuja el gas un aspa, del lado caliente al frío. El número f crece cuanto más tenue es el aire, desde casi nada hasta 1,57. A 3 Pa y 0,5 K son 62 nN, unas cien veces lo que empuja la luz.",
+        "between": "Por eso hay una presión óptima. En un gas denso solo empuja el borde; en uno tenue, toda la cara, pero casi no quedan moléculas. En el modelo el empuje es máximo a unos 3 Pa, unas 34 000 veces menos que fuera. La rueda gira más rápido ya a 1,5 Pa, porque el aire más tenue también frena menos. Por debajo de 0,2 Pa y por encima de unos 200 Pa está parada; esos límites dependen del rozamiento que hemos supuesto.",
+        "history": "William Crookes construyó el molino en 1873 y creyó que lo movía la luz. En 1876 Arthur Schuster observó una fuerza sobre la bombilla en sentido contrario. El motor tenía que estar, pues, dentro de ella. En 1901 Piotr Lébedev mostró que en un vacío muy bueno las aspas no se mueven. Ese mismo año, con aparatos más finos, se midió también la presión de la luz."
+      },
+      "computed": {
+        "source": "Investigadores de la Universidad de Kioto calcularon en 2025 y 2026 cuánto empuja y cuánto frena un gas a un disco fino y redondo, desde el aire denso hasta casi el vacío. El modelo usa sus tablas para cada una de las cuatro aspas. Todo depende de un número que dice lo tenue que es el aire para el aspa:",
+        "thin": "κ es grande cuando las moléculas vuelan lejos antes de chocar. A 3 Pa son 2,2 mm.",
+        "end": "La rueda acelera hasta que el aire frena tanto como empuja el gas, descontados la luz y el cojinete. El número h es la resistencia del aire, de las mismas tablas. Escrito así vale cuando las caras negras huyen. A 3 Pa resultan 14 vueltas por minuto.",
+        "settles": "La velocidad se acerca al final cada vez más despacio. Pasado el tiempo τ falta aún algo más de un tercio; a 3 Pa, eso es a los 31 s.",
+        "assumed": "Se suponen tres cosas: que la diferencia de temperatura crece en proporción a la luz, que el cojinete frena igual a cualquier velocidad y que un aspa pesa lo que una lámina de mica de 0,1 mm.",
+        "real": "Una medición de 1876 solo encaja en parte: a 200 vueltas por minuto actuaban sobre las cuatro aspas unos 2 μN. Con 0,5 K el modelo no pasa de 21 vueltas a ninguna presión, ni siquiera sin rozamiento. Con 5 K son unas 200 a 1 Pa, con 1,8 μN. Fuerza y velocidad encajan, pues, entre sí, pero solo si aquellas aspas se calentaron mucho más que las que se midieron después.",
+        "left_out": "No se calculan el grosor de las aspas, la pared de vidrio cercana, el aire que un aspa lanza a la siguiente, las aspas cuadradas ni la luz de un solo lado. El cálculo de Kioto tiene un único número para la viscosidad del aire y para cómo conduce el calor. Hemos tomado la viscosidad; con la conducción del calor todas las presiones serían unas 1,4 veces mayores. Y si se enfría rápido un molinillo, gira un rato hacia atrás, porque entonces las caras negras son las más frías. La página no lo muestra."
+      },
+      "sweet": {
+        "trick": "El truco es la bombilla casi vacía. Con demasiado aire solo recibe empuje un borde finísimo. Con demasiado poco casi no queda quien empuje. Entre medias basta medio grado de diferencia para girar la rueda:",
+        "light_wins": "¿Y la luz? Ponga el rozamiento a 0 y baje a 0,001 Pa. Por debajo de 0,008 Pa la luz empuja en el modelo más que el gas, y la rueda gira al revés. Pero apenas arranca: a 0,001 Pa tarda ocho horas en alcanzar dos tercios de su velocidad final. Con el rozamiento supuesto no se movería, porque este retiene 21 veces lo que empuja la luz.",
+        "link_gasspeeds": "A qué velocidad van las moléculas que empujan:"
+      },
+      "symbols": {
+        "FL": "empuje de la luz en un aspa, hacia la cara negra",
+        "I": "luz sobre cada cara, como mucho 1000",
+        "c": "velocidad de la luz, 299 792 458",
+        "A": "superficie de un aspa",
+        "FG": "empuje del gas en un aspa, alejándola de la cara negra",
+        "p": "presión en la bombilla",
+        "L": "radio de un aspa, 0,0075",
+        "dT": "lo que la cara negra está más caliente",
+        "T": "temperatura del gas, 293,15",
+        "f": "número de la tabla, según κ",
+        "kappa": "lo tenue que es el aire para el aspa",
+        "mu": "viscosidad del aire, 0,0000182",
+        "v": "medida de la velocidad de las moléculas, 410",
+        "Rs": "constante del gas para el aire, 287",
+        "ne": "velocidad al final",
+        "a": "brazo del eje al centro de un aspa, 0,02",
+        "FB": "lo que retiene el cojinete por aspa",
+        "h": "resistencia del aire, de las tablas",
+        "M": "momento del rozamiento en el cojinete",
+        "n": "velocidad de la rueda",
+        "t": "tiempo",
+        "n0": "velocidad al principio",
+        "tau": "tiempo hasta que falta algo más de un tercio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightmill": {
+          "light": {
+            "title": "Empuje de la luz en un aspa: 0,59 nN",
+            "setting": "Pleno sol por todos los lados, aspas de 15 mm.",
+            "reads": "El empuje de la luz.",
+            "why": "Comprueba cuánto puede empujar la luz como mucho, y hacia dónde.",
+            "step": "Sobre el espejo la luz aprieta con 2 I/c, sobre el negro con I/c. Queda I/c: 1000 W/m² entre la velocidad de la luz, por 1,77 cm²."
+          },
+          "push": {
+            "title": "Empuje del gas con κ = 1: 45,4 nN",
+            "setting": "0,996 Pa, pleno sol, 0,5 K.",
+            "reads": "El empuje del gas.",
+            "why": "Comprueba la fuerza en una fila de la tabla de Kioto, donde f = 0,95034."
+          },
+          "thin": {
+            "title": "Casi sin aire: 0,075 nN",
+            "setting": "0,001 Pa, pleno sol, 0,5 K.",
+            "reads": "El empuje del gas.",
+            "why": "Comprueba el caso límite en que las moléculas no chocan entre sí. Allí f es exactamente π/2 y toda la cara recibe empuje. A 0,001 Pa falta aún media milésima."
+          },
+          "speed": {
+            "title": "Velocidad final sin rozamiento: 18,8 vueltas/min",
+            "setting": "1,99 Pa, pleno sol, 0,5 K, rozamiento 0.",
+            "reads": "La velocidad al final.",
+            "why": "Comprueba la resistencia del aire con un segundo artículo: el modelo la toma de la tabla de velocidades de 2026; el valor esperado, de la tabla de fuerzas de 2025.",
+            "step": "Con κ = 0,5 el gas empuja con 58,6 nN y la luz con 0,59 nN en contra. La resistencia h = 5,3814 lo equilibra a 3,9 cm/s, y en un brazo de 2 cm son 18,8 vueltas por minuto."
+          },
+          "dense": {
+            "title": "Arranque en gas denso: 23,4 s",
+            "setting": "300 Pa, aspas de 15 mm.",
+            "reads": "El tiempo hasta dos tercios de la velocidad final.",
+            "why": "Comprueba el caso límite del aire denso, que frena un disco con 16 μ L U, según Stokes. El modelo prolonga la tabla, que en su extremo queda aún un 1,2 % por debajo."
+          },
+          "best": {
+            "title": "Dónde empuja más el gas: ℓ/2L ≈ 0,1",
+            "setting": "3,26 Pa, aspas de 15 mm.",
+            "reads": "El camino entre dos choques, dividido por el diámetro del aspa.",
+            "why": "Comprueba el modelo con placas medidas en argón y helio. Da 0,14. La cumbre es plana: con 0,1 el gas empuja aún un 98 % de lo máximo. Por eso se admite un 40 % de desviación."
+          }
+        }
+      },
+      "symbols": {
+        "lightmill_FG": "empuje del gas en un aspa, alejándola de la cara negra",
+        "lightmill_FL": "empuje de la luz en un aspa, hacia la cara negra",
+        "lightmill_p": "presión en la bombilla",
+        "lightmill_L": "radio de un aspa, 0,0075",
+        "lightmill_dT": "lo que la cara negra está más caliente",
+        "lightmill_T": "temperatura del gas, 293,15",
+        "lightmill_a": "brazo del eje al centro de un aspa, 0,02",
+        "lightmill_mu": "viscosidad del aire, 0,0000182",
+        "lightmill_I": "luz sobre cada cara, como mucho 1000",
+        "lightmill_c": "velocidad de la luz, 299 792 458",
+        "lightmill_f": "número de la tabla, según κ",
+        "lightmill_n": "velocidad de la rueda",
+        "lightmill_h": "resistencia del aire, de las tablas",
+        "lightmill_v": "medida de la velocidad de las moléculas, 410",
+        "lightmill_tau": "tiempo hasta que falta algo más de un tercio",
+        "lightmill_sigma": "masa de un aspa por superficie, 0,28",
+        "lightmill_l": "camino de una molécula entre dos choques"
+      }
+    }
+  }
+}

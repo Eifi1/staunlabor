@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "blackout": {
+      "view_grid": "Villamos hálózat térképe: erőművek és az általuk ellátott helyek, köztük vezetékek a terhelésükkel",
+      "view_chart": "A fogyasztás ellátott része egy vezeték kiesése után, a beépített tartalék függvényében",
+      "percent": "{{value}}%",
+      "at": {
+        "grid": "Egy kitalált ország térképe: északon három erőmű áll, hat régiónak kell az áram, 14 vezeték köti össze őket. Minden vezetéknek van egy határa. Ha túllépik, a vezeték lekapcsol.",
+        "try": "Koppintson egy vezetékre: kiesik. Az áram azonnal a megmaradt utakra tér. Figyelje, mely vezetékek válnak pirossá, mert azok a következő körben eltűnnek."
+      },
+      "key": {
+        "station": "erőmű",
+        "town": "ellátva",
+        "dark": "sötét",
+        "over": "túlterhelt",
+        "off": "lekapcsolt",
+        "caption_load": "A számok azt mutatják, hogy egy vezeték a határának hány százalékát viszi. Minél vastagabb a vezeték, annál nagyobb a teljesítmény; a nyíl mutatja, merre folyik.",
+        "caption_power": "A számok megawattot jelentenek. Minél vastagabb a vezeték, annál nagyobb a teljesítmény; a nyíl mutatja, merre folyik."
+      },
+      "chart": {
+        "axis": "az egész hálózatba beépített tartalék",
+        "even": "mindenhol azonos tartalék",
+        "rule": "tartalék az N−1 szabály szerint",
+        "caption": "A fogyasztás ellátott része egy vezeték kiesése után, a kitalált országban, teljes fogyasztásnál. Átlag mind a 14 vezetékre, mindegyik egyformán valószínű."
+      },
+      "play": {
+        "title": "Egy vezeték kiesése",
+        "hint": "Koppintson egy vezetékre, vagy sorsoljon egyet. Aztán változtassa a fogyasztást és a tartalékot: mikor marad következmény nélkül a kiesés?",
+        "cut": "Kieső vezeték",
+        "cut_none": "egyik sem",
+        "cut_line": "A(z) {{line}} vezeték kiejtése",
+        "use": "Fogyasztás",
+        "use_hint": "Annak a teljes fogyasztásnak a része, amelyre a hálózat épült.",
+        "rule": "A tartalék elosztása",
+        "rules": {
+          "even": "Mindenhol azonos",
+          "rule": "N−1 szabály"
+        },
+        "reserve": "Tartalék",
+        "reserve_hint": {
+          "even": "Ennyivel vihet többet minden vezeték a saját terhénél, teljes fogyasztásnál.",
+          "rule": "Ráadás arra, amit egy vezetéknek a legrosszabb másik kiesésekor át kell vennie."
+        },
+        "acts": "Az irányítóközpont közbelép",
+        "acts_hint": "Mindenhol ugyanakkora részt vesz le a fogyasztásból, éppen eleget, és még mielőtt újabb vezeték kapcsolna le.",
+        "which": "Hálózat",
+        "grids": {
+          "country": "Kitalált ország",
+          "ring": "Gyűrű kettős vezetékekkel"
+        },
+        "shown": "Számok",
+        "shows": {
+          "load": "Terhelés",
+          "power": "Megawatt"
+        },
+        "draw": "Vezeték sorsolása",
+        "supplied_tile": "Ellátva a fogyasztásból",
+        "shed_tile": "Ennyi fogyasztást kellene azonnal levenni, hogy ne legyen folytatás",
+        "pulling_tile": "Vezetékek a(z) {{all}} közül, amelyek másokat is magukkal rántanak",
+        "built_tile": "Tartalék az egész hálózatban",
+        "status": {
+          "whole": "Minden vezeték üzemel. A legterheltebb a határának {{full}}%-át viszi.",
+          "about": "Mindjárt kiesik ez a vezeték: {{line}}.",
+          "round": "Lekapcsolt vezetékek: {{off}}. Túlterhelt: {{over}}. Ellátva a fogyasztásból: {{share}}%.",
+          "shed": "Kiesett vezeték: {{line}}. Az irányítóközpont azonnal leveszi a fogyasztás {{shed}}%-át, és más vezeték nem kapcsol le.",
+          "held": "Kiesett vezeték: {{line}}. Egyik másik sem lépi túl a határát, mindenki ellátva marad.",
+          "partly": "Kiesett vezeték: {{line}}. Utána lekapcsolt: {{more}}, körök: {{rounds}}. Ellátva marad a fogyasztásból: {{share}}%.",
+          "dark": "Kiesett vezeték: {{line}}. Utána lekapcsolt: {{more}}, körök: {{rounds}}. Az egész ország sötét."
+        }
+      },
+      "model": {
+        "intro": "Különleges berendezés nélkül az áramot nem lehet egy kiválasztott vezetékre küldeni. Egyszerre oszlik el minden úton, a rövideken több, a hosszúakon kevesebb folyik. Hogy egy vezeték mennyit visz, az helyenként egy számból következik, a fázisszögből: ez mondja meg, mennyivel jár ott előrébb a váltakozó feszültség.",
+        "flow": "Egy vezeték annál többet visz, minél jobban eltér a két végén a fázisszög, és minél rövidebb. Ez a nagy hálózatok szokásos egyszerűsített számítása; a vezeték reaktanciáját a hosszával arányosnak veszi.",
+        "balance": "Minden helyen kijön a számla: amit ott betáplálnak, az a vezetékeken elfolyik. Ahol fogyasztanak, ott P negatív.",
+        "rounds": "Ha kiesik egy vezeték, ugyanazok az egyenletek érvényesek nélküle, és minden vezeték mást visz. Amelyik a határa fölött van, lekapcsol, aztán újraszámoljuk, körről körre. Ha a hálózat részekre esik, minden rész csak annyit kap, amennyit az erőművei adnak; az erőmű nélküli rész sötét.",
+        "even": "Mindenhol azonos tartalék: minden vezeték ugyanakkora aránnyal vihet többet, mint egy hétköznapon teljes fogyasztásnál.",
+        "rule": "N−1 szabály: sorra kivesszük a többi vezetéket, egyszerre egyet. Mindegyiknek el kell bírnia a legtöbbet, ami így ráhárul. Ha akarjuk, ráadást is adunk hozzá.",
+        "shed": "Ha a fogyasztás és a termelés mindenhol ugyanakkora aránnyal csökken, minden vezeték terhe is annyival csökken. A legjobban túlterhelt vezeték mondja meg tehát, mennyit kell levenni. Ha egyik sem túlterhelt, akkor semmit.",
+        "left_out": "Nincs a modellben: a feszültség és összeomlása, a hálózati frekvencia, azok a percek, amíg egy forró vezeték belóg, a tévesen kioldó védelem és a maguktól leálló erőművek. A valódi áramszünetekben ezek is közrejátszanak. Egyetlen vezeték határát sem választottuk 100 MW alá.",
+        "mains_link": "Mi történik, ha nem egy vezeték, hanem egy erőmű esik ki:"
+      },
+      "symbols": {
+        "f": "teljesítmény az i helyről a j helyre menő vezetéken",
+        "theta": "fázisszög az i helyen, olyan mértékben, amelyben az egyenlethez nem kell további szorzó",
+        "x": "a vezeték hossza, a reaktanciája helyett",
+        "P": "az i helyen betáplált teljesítmény; negatív, ahol fogyasztják",
+        "u": "a vezeték határa",
+        "r": "tartalék, arányként",
+        "f_full": "teljesítmény a vezetéken teljes fogyasztásnál, ha minden vezeték üzemel",
+        "fk": "teljesítmény a vezetéken teljes fogyasztásnál, ha a k vezeték hiányzik",
+        "s": "a fogyasztás azonnal leveendő része",
+        "f_after": "teljesítmény a vezetéken közvetlenül a kiesés után"
+      },
+      "computed": {
+        "solve": "Minden helyre egy egyenlet jut, az országban tehát kilenc egyenlet kilenc szöggel. Kiküszöböléssel oldjuk meg őket, minden kör után újra, a hálózat minden összefüggő részére. Mivel csak a különbségek számítanak, részenként egy szöget nullának veszünk.",
+        "grid": "Az ország kitalált: 5100 MW három erőműből, ugyanennyi fogyasztás hat régióban, 98–132 km hosszú vezetékek. A gyűrű a tanulmányból való: két erőmű, négy hely, minden erőműhöz menő vezeték kettős.",
+        "sources": "Az egyenletek, a körök és a kétféle tartalék Bernstein, Bienstock, Hay, Uzunoglu és Zussman (2012) munkájában szerepel. Ők egy 14 968 csomópontos hálózaton számoltak velük, amelyet az Egyesült Államok nyugati és középső részének hálózataiból raktak össze. Hogy az irányítóközpont mindenhol ugyanakkora részt vesz le, azt mi választottuk."
+      },
+      "sweet": {
+        "answer": "Az áram nem azt a vezetéket keresi, amelyen még van hely. Egyszerre megy minden úton, a határaikra való tekintet nélkül. Ha egy út megszűnik, a többi megkapja a részét, akár elbírja, akár nem. Minden vezeték, amely emiatt lekapcsol, ugyanígy adja tovább a terhét: egy kiesésből lánc lesz.",
+        "neighbour": "Egy vezetéknek ezért a szomszédai miatt kell tartalék, nem maga miatt. A C erőműnek csak két vezetéke van. A B–C rendesen 610 MW-ot visz. Ha a C–F kiesik, a B–C-nek az erőmű mind a 2200 MW-ját el kell vinnie, 3,6-szer annyit. Itt 20% többlet nem segít.",
+        "spread": "Ugyanannyi vezeték, két kimenetel: az N−1 szabály szerint építve ennek a hálózatnak átlagosan 98% tartaléka van, és egyetlen kiesés sem ránt magával másik vezetéket. Ha ugyanezt a 98%-ot egyenletesen osztjuk el, a 14 vezetékből öt magával ránt másokat, és átlagosan 83% marad ellátva. Egyenletes elosztással 261% kellene. A szabály egy kiesés ellen véd, nem kettő ellen egyszerre.",
+        "italy": "2003. szeptember 28-án a svájci Lukmanier-hágó vezetéke mintegy 86%-ig volt terhelve, amikor az áram átugrott egy fára, és a vezeték lekapcsolt. A San Bernardino vezetéke ezután nagyjából 110%-on ment, ami körülbelül 15 percig volt megengedett. 24 perc múlva az is kiesett egy fánál. Mintegy 12 másodperccel később Olaszország elszakadt az európai hálózattól, két és fél perccel azután pedig összeomlott a hálózata.",
+        "late": "A vizsgálati jelentés szerint a hálózat előzőleg megfelelt az N−1 szabálynak, mert ellenintézkedések voltak előkészítve. Ezután azonban csak 300 MW-tal kevesebb importot kértek, és ez nem volt elég. A modellben „Az irányítóközpont közbelép” kapcsoló mutatja, mit ér az idejében való beavatkozás: 20% tartaléknál, teljes fogyasztásnál az E–H kiesése után elég a fogyasztás 0,1%-át levenni. Beavatkozás nélkül 7,8% marad ellátva."
+      }
+    },
+    "checks": {
+      "cases": {
+        "blackout": {
+          "twin": {
+            "title": "Az iker szinte mindent átvesz",
+            "setting": "A gyűrű, mindenhol 80% tartalék. A két A–C vezeték egyike kiesik. Állítsa a számokat megawattra.",
+            "reads": "Egy M erőműből álló gyűrűre a tanulmány megadja, mit visz az ikervezeték a kiesés után. Itt M = 2, és egy egység 1000 MW.",
+            "why": "Azt ellenőrzi, hogyan oszlik el újra a teljesítmény: 889 MW az A–C′ vezetéken 500 MW helyett. A többi a gyűrűn át érkezik."
+          },
+          "tie": {
+            "title": "Ilyen erős összekötő kell",
+            "setting": "A gyűrű az N−1 szabály szerint, ráadás nélkül. A két A–C vezeték egyike kiesik.",
+            "reads": "Hogy a gyűrű minden egyes kiesést túléljen, az összekötő vezetéknek a tanulmány szerint az egység kilencede kell.",
+            "why": "A szabályt olyan vezetéken ellenőrzi, amely rendesen semmit sem visz: a D–E-nek 111 MW kell, és e kiesés után 100%-ig terhelt."
+          },
+          "factor": {
+            "title": "Hétköznap 20% tartalékkal",
+            "setting": "Az ország teljes fogyasztásnál, mindenhol 20% tartalék, egy vezeték sem esik ki.",
+            "reads": "A határ a teher és egy biztonsági tényező szorzata, itt 1,2.",
+            "why": "A határokat ellenőrzi: minden vezeték a megengedett 83%-át viszi."
+          },
+          "rule": {
+            "title": "A szabály megállja a helyét",
+            "setting": "Az ország az N−1 szabály szerint, ráadás nélkül, teljes fogyasztásnál. A gomb a C–F-et ejti ki; mind a 14 vezetéket ellenőrizzük, egymás után.",
+            "reads": "Minden vezeték arra a legnagyobb teherre épült, amelyet egy másik kiesése hoz rá. Egyetlen esemény ne veszélyeztesse a biztonságos üzemet.",
+            "why": "A határokat és a köröket együtt ellenőrzi: az összes kiesés átlagában a teljes fogyasztás ellátva marad."
+          },
+          "shed": {
+            "title": "Amennyit az irányítóközpontnak le kell vennie",
+            "setting": "A gyűrű, mindenhol 20% tartalék. A két A–C vezeték egyike kiesik, az irányítóközpont közbelép.",
+            "reads": "A kiesés után az iker az egység 8/9 részét viszi. Határa a rendes terhének 1,2-szerese.",
+            "why": "A beavatkozást ellenőrzi: 32,5%-kal kevesebb fogyasztás, és más vezeték nem kapcsol le.",
+            "step": "Az iker rendesen 500 MW-ot visz, és 600 MW-ot vihet. A kiesés után 888,9 MW lenne. Minden ugyanabban az arányban csökken, tehát a fogyasztás 600/888,9 része marad."
+          },
+          "island": {
+            "title": "Egy erőmű elszigetelődik",
+            "setting": "Az ország teljes fogyasztásnál, mindenhol 200% tartalék. A C–F kiesik.",
+            "reads": "A hálózat minden részében a fogyasztást és a termelést a kettő közül a kisebbre hozzuk, minden helyen azonos szorzóval.",
+            "why": "A szétesett hálózatot ellenőrzi: a B–C is lekapcsol, a C erőmű már egyetlen vezetéken sem függ, és a fogyasztás 56,9%-a marad.",
+            "step": "A B–C 3 · 610 = 1830 MW-ot vihetne, de a C mind a 2200 MW-ját át kellene vennie. C nélkül A és B együtt az 5100 MW-ból 2900-at ad."
+          }
+        }
+      },
+      "symbols": {
+        "blackout_f": "teljesítmény az ikervezetéken a kiesés után",
+        "blackout_M": "az erőművek száma a gyűrűben",
+        "blackout_u": "a vezeték határa",
+        "blackout_E": "a tanulmány egysége, itt 1000 MW",
+        "blackout_a": "terhelés, a határ részeként",
+        "blackout_K": "biztonsági tényező, 1 meg a tartalék",
+        "blackout_Y": "a fogyasztás még ellátott része",
+        "blackout_s": "a fogyasztás azonnal leveendő része",
+        "blackout_P": "az A, B és C erőmű teljesítménye"
+      }
+    }
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "experiments": {
+    "missingsquare": {
+      "at": {
+        "task": "Sul tavolo ci sono quattro pezzi di cartone a quadretti: due triangoli e due pezzi a forma di L. Insieme sembrano un grande triangolo largo 13 quadretti e alto 5.",
+        "page": "Se si dispongono gli stessi pezzi in un altro modo, riappare lo stesso triangolo, ma ora un quadretto è vuoto. Sposti i pezzi e cerchi la differenza."
+      },
+      "view_pieces": "Due triangoli e i quadretti su un fondo quadrettato, insieme un grande triangolo; dopo lo spostamento un quadretto è vuoto e ha il bordo spesso",
+      "view_edge": "Il bordo inclinato delle due disposizioni rispetto a una linea retta tratteggiata, molto stirato: una piega sopra e una sotto, con mezzo quadretto ogni volta",
+      "play": {
+        "title": "Spostare i pezzi",
+        "hint": "Sposti i pezzi e conti i quadretti. Provi poi una figura più piccola e una più grande.",
+        "size": "Larghezza × altezza in quadretti",
+        "moved": "Spostamento",
+        "width": "Larghezza sulla carta",
+        "width_hint": "Così larga sarebbe tutta la figura sulla carta. Decide soltanto quanti millimetri misura un quadretto.",
+        "caption": "I numeri al bordo contano i quadretti. Fino a 13 × 5 i quadretti formano due pezzi; nelle figure più grandi ognuno si sposta da solo.",
+        "answer": "Il quadretto è nascosto nel bordo inclinato. In nessuna delle due disposizioni il bordo è dritto: nella prima rientra un poco, nell’altra sporge un poco.",
+        "edge_caption": "Il bordo inclinato delle due disposizioni, confrontato con una linea retta (tratteggiata). Le altezze sono molto stirate. Ciascuna delle due superfici vale mezzo quadretto; insieme sono quello vuoto.",
+        "status": {
+          "full": "Due triangoli e {{squares}} quadretti insieme sembrano un grande triangolo. Che cosa succede se si spostano?",
+          "moving": "Gli stessi pezzi vanno verso l’altra disposizione.",
+          "gap": "Gli stessi pezzi, ma un quadretto è vuoto: ci sono {{places}} posti per {{squares}} quadretti."
+        },
+        "tiles": {
+          "pieces": "Tutti i pezzi, in quadretti",
+          "triangle": "Vero triangolo, in quadretti",
+          "outline": "La figura così com’è, in quadretti",
+          "strip": "Larghezza della striscia"
+        }
+      },
+      "scene": {
+        "above": "l’altra: 1/{{wide}} di quadretto troppo alta",
+        "below": "la prima: 1/{{wide}} di quadretto troppo bassa",
+        "stretched": "altezze stirate {{times}} volte"
+      },
+      "model": {
+        "intro": "I due triangoli sembrano ugualmente ripidi. Lo si può calcolare, con il noto esempio di 13 per 5 quadretti.",
+        "slopes": "La pendenza è l’altezza divisa per la larghezza. Un triangolo ha 3/8 = 0,375, l’altro 2/5 = 0,4. È quasi lo stesso, ma non del tutto. Qui si chiamano il piatto e il ripido.",
+        "kink": "Perciò, dove i due si toccano, il bordo inclinato ha una piega di 1,245 gradi. Con il triangolo piatto nell’angolo acuto, il bordo passa sotto la linea retta. Con quello ripido lì, passa sopra.",
+        "area": "Tanto misurano tutti i pezzi insieme: 12 e 5 quadretti i triangoli, 15 il rettangolo, cioè 32. Un vero triangolo di 13 per 5 ne avrebbe 32,5. Già la prima figura è dunque troppo piccola di mezzo quadretto.",
+        "rectangles": "Sotto il triangolo superiore resta sempre un rettangolo. Prima misura 5 per 3 quadretti, cioè 15. Dopo lo spostamento misura 8 per 2, cioè 16. Ma per riempirlo ce ne sono solo 15.",
+        "answer": "Quindi non è sparito nulla. I pezzi hanno mantenuto la loro grandezza, ma la seconda figura è più grande della prima di un quadretto: il suo bordo inclinato passa un poco più all’esterno."
+      },
+      "computed": {
+        "off": "Tanto dista la piega dalla linea retta tra gli angoli, misurato in verticale. Con 13 per 5 è un tredicesimo di quadretto, sotto la linea nella prima disposizione e sopra nell’altra.",
+        "strip": "Tra la linea retta e ciascuno dei due bordi c’è un triangolo molto piatto, lungo quanto è larga la figura. Ognuno ha una superficie di mezzo quadretto, quindi tutta la striscia ne ha uno. Vale per tutte e sei le figure.",
+        "width": "Tanto è larga la striscia, misurata di traverso: la superficie di un quadretto, distribuita lungo il lato lungo della striscia. Quel lato è il bordo inclinato del triangolo più grande. Con quadretti di 20 mm, 13 per 5 dà solo 2,3 mm.",
+        "left_out": "Non sono calcolati: lo spessore delle linee, la precisione del taglio e il momento in cui l’occhio nota la piega. Nelle figure da 21 per 8 in su i quadretti sono sciolti, perché non abbiamo una fonte per un taglio in due pezzi."
+      },
+      "sweet": {
+        "trick": "Le due figure sembrano lo stesso triangolo, ma nessuna lo è. Tra i loro bordi inclinati c’è una striscia lunga e sottile, che ha esattamente la superficie del quadretto vuoto. Un buco si vede subito; una striscia larga 2,3 mm sfugge facilmente.",
+        "fibonacci": "I lati dei pezzi sono lunghi 2, 3, 5, 8 e 13 quadretti. Sono numeri di Fibonacci: ognuno è la somma dei due precedenti. Prendendo i successivi della serie, i due rettangoli differiscono di nuovo di un quadretto esatto.",
+        "larger": "Le figure grandi lo nascondono meglio. Con 5 per 2 la piega è di 8,13 gradi. Con 55 per 21 è di soli 0,07 gradi, e su una carta larga 26 cm la striscia è allora larga 0,13 mm. Il quadretto stesso lì misura 4,7 mm.",
+        "history": "Secondo Martin Gardner, il rompicapo fu inventato nel 1953 dal mago dilettante newyorkese Paul Curry. Uno simile, con una scacchiera tagliata, fu pubblicato dal matematico Oskar Schlömilch già nel 1868.",
+        "golden": "Più grande è la figura, più le due pendenze si avvicinano a 0,382. Questo numero appartiene alla sezione aurea. Con le sue lunghezze le pendenze sarebbero uguali e nessun quadretto resterebbe vuoto. Per saperne di più:"
+      },
+      "symbols": {
+        "m1": "pendenza del triangolo piatto",
+        "m2": "pendenza del triangolo ripido",
+        "b1": "larghezza del triangolo piatto, in quadretti",
+        "h1": "altezza del triangolo piatto, in quadretti",
+        "b2": "larghezza del triangolo ripido, in quadretti",
+        "h2": "altezza del triangolo ripido, in quadretti",
+        "A": "superficie di tutti i pezzi, in quadretti",
+        "d": "distanza della piega dalla linea retta, in quadretti",
+        "B": "larghezza di tutta la figura, in quadretti",
+        "H": "altezza di tutta la figura, in quadretti",
+        "S": "superficie della striscia, in quadretti",
+        "w": "larghezza della striscia",
+        "k": "lato di un quadretto",
+        "b": "larghezza del triangolo più grande, in quadretti",
+        "h": "altezza del triangolo più grande, in quadretti"
+      }
+    },
+    "checks": {
+      "cases": {
+        "missingsquare": {
+          "pieces": {
+            "title": "Tutti i pezzi hanno 32 quadretti",
+            "setting": "13 × 5, larga 26 cm, pezzi non spostati.",
+            "reads": "La superficie di tutti i pezzi, in quadretti.",
+            "why": "Verifica che già la prima figura non è un vero triangolo. Questo avrebbe 32,5 quadretti."
+          },
+          "hole": {
+            "title": "Con il buco sono 33",
+            "setting": "13 × 5, larga 26 cm, pezzi spostati.",
+            "reads": "La superficie della figura compreso il quadretto vuoto.",
+            "why": "Verifica che la seconda figura è più grande della prima di esattamente un quadretto."
+          },
+          "angle": {
+            "title": "La piega: 1,245 gradi",
+            "setting": "13 × 5, larga 26 cm, pezzi non spostati.",
+            "reads": "L’angolo tra le pendenze dei due triangoli.",
+            "why": "Verifica quanto è piegato il bordo inclinato. La fonte lo calcola per la scacchiera, che ha le stesse due pendenze."
+          },
+          "strip": {
+            "title": "La striscia vale un quadretto",
+            "setting": "13 × 5, larga 26 cm, pezzi spostati.",
+            "reads": "La superficie tra i bordi inclinati delle due disposizioni, in quadretti.",
+            "why": "Verifica la risposta alla domanda della pagina. È calcolata dai quattro angoli della striscia."
+          },
+          "width": {
+            "title": "La striscia è larga 2,34 mm",
+            "setting": "13 × 5, larga 26 cm, pezzi spostati.",
+            "reads": "La larghezza della striscia, misurata di traverso.",
+            "why": "Verifica quanto sottile è steso il quadretto. Le fonti danno la superficie e i lati della striscia, non la sua larghezza.",
+            "step": "Un quadretto è largo 260/13 = 20 mm. Il lato lungo della striscia misura √73 = 8,544 quadretti. Una superficie di 1 divisa per 8,544, per 20 mm, dà 2,341 mm."
+          },
+          "larger": {
+            "title": "Anche 34 × 13 ha un quadretto di troppo",
+            "setting": "34 × 13, larga 26 cm, pezzi spostati.",
+            "reads": "La superficie della figura compreso il quadretto vuoto.",
+            "why": "Verifica la regola dei numeri di Fibonacci su una figura più grande. La fonte dice che i due rettangoli differiscono sempre di 1.",
+            "step": "I triangoli hanno 21 · 8/2 = 84 e 13 · 5/2 = 32,5 quadretti, il rettangolo più grande 21 · 5 = 105. In tutto sono 221,5. Il rettangolo più piccolo ha 13 · 8 = 104, uno in meno."
+          }
+        }
+      },
+      "symbols": {
+        "missingsquare_A": "superficie di tutti i pezzi, in quadretti",
+        "missingsquare_Agap": "superficie della figura con il buco, in quadretti",
+        "missingsquare_b1": "larghezza del triangolo piatto",
+        "missingsquare_h1": "altezza del triangolo piatto",
+        "missingsquare_b2": "larghezza del triangolo ripido",
+        "missingsquare_h2": "altezza del triangolo ripido",
+        "missingsquare_delta": "angolo della piega",
+        "missingsquare_S": "superficie della striscia, in quadretti",
+        "missingsquare_w": "larghezza della striscia",
+        "missingsquare_k": "lato di un quadretto",
+        "missingsquare_b": "larghezza del triangolo più grande",
+        "missingsquare_h": "altezza del triangolo più grande"
+      }
+    }
+  }
+}

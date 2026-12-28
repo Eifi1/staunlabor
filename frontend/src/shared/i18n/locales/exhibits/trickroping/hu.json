@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "trickroping": {
+      "at": {
+        "rope": "A kötél az egyik végén lévő kis szemen fut át, és így hurkot alkot. A szemtől a kézig felfutó darabot a lasszóművészek küllőnek hívják.",
+        "spin": "A kéz kis kört ír le. Ha elég gyorsan forgat, a hurok kereken és majdnem vízszintesen lebeg alatta. Ha túl lassan, a hurok összecsukódik."
+      },
+      "view_scene": "A lasszó ferdén felülről: fent a kéz a kis körén, onnan a küllő le a szemig, alatta a forgó hurok",
+      "view_map": "A kötél mekkora része van a hurokban, a kéz sebessége szerint",
+      "view_pull": "A forgó hurok húzóereje és a küllőben szükséges húzóerő a hurok nagysága szerint",
+      "scene": {
+        "hand": "Kéz"
+      },
+      "chart": {
+        "share": "Kötél a hurokban (%)",
+        "speed": "fordulat másodpercenként",
+        "grows": "nő",
+        "shuts": "összecsukódik",
+        "pull": "Húzóerő (N)",
+        "spin": "ennyivel húz a forgás",
+        "carry": "ennyi kell a tehernek",
+        "caption": "A pont a mostani hurok. A folytonos vonalon megmarad, a színezett mezőben addig nő. A szaggatott vonal alatt és a mezőtől balra összecsukódik."
+      },
+      "play": {
+        "title": "A lasszó forgatása",
+        "hint": "A „Forgatás” a beállított hurokkal kezdődik. A kéz sebessége forgás közben is változtatható.",
+        "begin": "Forgatás",
+        "caption": "Fent a sötét pont a kéz, a küllőn lévő színes a szem; a szemközti jel mutatja, hogyan forog a kötél. A kéz negyed fordulattal a szem előtt jár. Ha a hurok mélyebben lóg, mint ameddig a kép ér, a küllő meg van szakítva.",
+        "per_second": "/s",
+        "starts": {
+          "large": "Nagy hurok (75 %)",
+          "small": "Kis hurok (45 %)"
+        },
+        "hand_hz": "A kéz sebessége",
+        "hand_hz_hint": "fordulat másodpercenként",
+        "start_share": "Kötél a hurokban induláskor",
+        "start_share_hint": "a többi a küllő",
+        "rope_m": "A kötél hossza",
+        "rope_m_hint": "hurok és küllő együtt",
+        "gram_per_m": "A kötél súlya",
+        "gram_per_m_hint": "csak azt változtatja, mennyire húzza a kezet",
+        "least": "A legkisebb sebesség ehhez a kötélhez",
+        "open": "Nyitva marad ennyivel",
+        "edge": "Összecsukódik ez alatt",
+        "angle": "A küllő dőlése",
+        "spin_n": "A forgás húzóereje",
+        "carry_n": "A tehernek kellő húzóerő",
+        "rope_speed": "A kötél sebessége",
+        "status": {
+          "ready": "A kötél {{share}} %-a van a hurokban. A kéz még nem forgat.",
+          "grows": "A forgás erősebben húz, mint amennyi a tehernek kell: a hurok nő, a kötél {{share}} %-a van benne.",
+          "shrinks": "A tehernek nagyobb húzóerő kell, mint amennyit a forgás ad: a hurok kisebb lesz, a kötél {{share}} %-a van benne.",
+          "open": "A hurok nyitva áll: a kötél {{share}} %-a, átmérője {{across}} m, a küllő dőlése {{angle}}°.",
+          "shut_slow": "Összecsukódott: a kéz túl lassan forgat. Ehhez a kötélhez másodpercenként legalább {{least}} fordulat kell.",
+          "shut_small": "Összecsukódott: a hurok túl kicsi volt. Ennél a sebességnél a kötél több mint {{edge}} %-ának benne kell lennie."
+        }
+      },
+      "model": {
+        "intro": "A modellben a hurok vízszintes kör, és a kéz pontosan a közepe fölött van. A kötél súrlódás nélkül csúszik át a szemen. Így számol Chris Tully és Kirk McDonald, a Princetoni Egyetem két fizikusa.",
+        "spin": "A forgó hurok minden darabja egyenesen menne tovább, és a kötél kényszeríti a körre. Ehhez kell ez a húzóerő a kötélben.",
+        "carry": "Ugyanez a húzóerő hat a küllőben. Felfelé mutató része tartja a hurkot és a szemet.",
+        "size": "A kettő együtt megadja, mekkora az a hurok, amelyik nyitva marad.",
+        "mass": "A kötél súlya közben kiesik: a nehéz kötél ugyanolyan hurkot alkot, mint a könnyű, csak erősebben húzza a kezet.",
+        "rope": "Az egész kötél a hurok kerületében és a küllőben van. Így a nagyság és a dőlés a kéz sebességéből következik.",
+        "least": "A kéznek másodpercenként legalább ennyit kell fordulnia. A 8,0 a legkisebb érték, amelyet a számítás a küllő összes dőlésére ad.",
+        "numbers": "4,6 m kötélnél ez másodpercenként 1,86 fordulat, 8 méternél 1,41 is elég. Másodpercenként 2 fordulatnál a 4,6 m kötélből való hurok a kötél 81 %-ával marad nyitva: átmérője 1,19 m, a küllő dőlése 43°. 2,5 fordulatnál 85 % és 63°.",
+        "tilt": "Nem fekszik egészen vízszintesen. Ha a küllő 45°-kal dől, Tully és McDonald számítása szerint a hurok dőlése körülbelül 7°.",
+        "hand": "A kéz kis köre nincs benne a modellben. A valóságban az hajtja a hurkot, mert a levegő fékezi: a kéz negyed fordulattal a szem előtt jár, és így húzza magával. Ezt a negyed fordulatot Carey Bunks írja le a lasszóról szóló könyvében.",
+        "dent": "A forgó hurok horpadása pontosan olyan gyorsan fut vissza a kötélen, amilyen gyorsan a kötél forog. Kívülről nézve egy helyben áll, mint a futó láncon:"
+      },
+      "computed": {
+        "balance": "Hogy a hurok hol marad nyitva, és hol billen át, azt a számítógép felezéssel keresi: egyre szűkebbre fogja azt a nagyságot, amelynél a két húzóerő egyenlő.",
+        "way": "Közben a hurok nő vagy zsugorodik. Az irány a két húzóerő különbségéből adódik. A gyorsasága feltevés: τ értéke 0,5 s.",
+        "steps": "Ezt az egyenletet a számítógép legfeljebb 5 ms hosszú lépésekben, Runge és Kutta módszerével oldja meg. A kötél 10 %-ánál kisebb hurok összecsukódottnak számít.",
+        "left_out": "Kimaradt: a levegő, és vele a kéz hajtása; a súrlódás a szemben, amely a hurkot az egyensúlyon kívül is megtarthatja; a küllő súlya; a kötél merevsége és az, hogy megcsavarodik. A szem éppen olyan nehéz, hogy a hurok kerek maradjon. A padló is hiányzik: a hosszú küllőn lógó hurok a valóságban hamar azon feküdne."
+      },
+      "sweet": {
+        "answer": "A forgás tartja nyitva. A hurok minden darabja kifelé igyekszik, és megfeszíti a kötelet. A súly ez ellen dolgozik: a szemen át kötelet húz a küllőbe, és így összehúzza a hurkot.",
+        "twice": "A hurok nagyságával mindkettő nő, de nem egyformán. Másodpercenként 2 fordulatnál és 4,6 m kötélnél a két húzóerő kétszer egyenlő:",
+        "caption": "A húzóerő a hurok nagysága szerint. A kötél 56 %-a alatt a teher győz, és a hurok összecsukódik. 56 % és 81 % között a forgás győz, és a hurok nő. 81 %-nál megmarad, mert azon túl a küllő olyan laposan áll, hogy a terhet már alig tartja.",
+        "large": "Ezért a modellben jobb nagy hurokkal kezdeni, mint kicsivel. Ha a kéz lassabban forgat, a két pont közeledik egymáshoz. Másodpercenként 1,86 fordulatnál találkoznak, ekkor a kötél 72 %-a van a hurokban. Még lassabban egyik hurok sem marad meg.",
+        "ropers": "A lasszóművészek hasonló számokat ismernek: körülbelül 4,6 m kötél, a küllő körülbelül 45°-kal dől, és olyan hosszú, mint a kerület negyede–ötöde. Pierre-Thomas Brun fizikus, aki pontosabb modellel és robottal vizsgálta a lasszót, másodpercenként körülbelül két fordulatot tanácsol, és azt, hogy a kötél 70–75 %-a legyen a hurokban. Ezek ökölszabályok; az összevetést nem szabad százalékra pontosan venni.",
+        "whirl": "A hurok nélküli zsinór is kitér, ha forgatják, de csak bizonyos alakokban:"
+      },
+      "symbols": {
+        "T": "húzóerő a kötélben",
+        "mu": "a kötél tömege méterenként",
+        "omega": "a hurok szögsebessége",
+        "r": "a hurok sugara",
+        "theta": "a küllő szöge a függőlegeshez",
+        "g": "nehézségi gyorsulás",
+        "S": "az egész kötél hossza",
+        "n0": "a kéz legkisebb fordulatszáma",
+        "q": "a kötélnek a hurokban lévő része",
+        "t": "idő",
+        "tau": "feltételezett idő, amely a változás gyorsaságát megszabja",
+        "T1": "a forgás húzóereje",
+        "T2": "a tehernek kellő húzóerő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trickroping": {
+          "radius": {
+            "title": "45°-kal dőlő küllő: 0,614 m sugár",
+            "setting": "4,73 m kötél, másodpercenként 2 fordulat.",
+            "reads": "Tully és McDonald: a hurok nagysága a szögsebességtől és a küllő szögétől függ, a (4) egyenletük szerint.",
+            "why": "A nyitott hurok nagyságát a képlettel veti össze. A kötél hossza úgy van választva, hogy a küllő 45°-kal dőljön."
+          },
+          "pull": {
+            "title": "Húzóerő a kötélben: 3,57 N",
+            "setting": "4,73 m kötél, méterenként 60 g, másodpercenként 2 fordulat.",
+            "reads": "Tully és McDonald: a hurokban a húzóerő a méterenkénti tömeg szorozva a kötél sebességének négyzetével, és a küllőben ugyanakkora.",
+            "why": "A küllőben a teherhez szükséges húzóerőt veti össze a forgás húzóerejével."
+          },
+          "tilt": {
+            "title": "Majdnem vízszintes: körülbelül 7° dőlés",
+            "setting": "4,73 m kötél, másodpercenként 2 fordulat, a küllő 45°-kal dől.",
+            "reads": "Tully és McDonald példája 45°-ra körülbelül 7°.",
+            "why": "A hurok dőlését a forrás példájával veti össze. A forrás egész fokra kerekít, ezért a tűrés fél fok."
+          },
+          "spoke": {
+            "title": "A küllő: a kerület negyede–ötöde",
+            "setting": "4,6 m kötél, másodpercenként 2 fordulat.",
+            "reads": "Bunks: a kezdő lasszója körülbelül 4,6 m hosszú, és a küllő a hurok kerületének negyede és ötöde között van. Brun: másodpercenként körülbelül két fordulat.",
+            "why": "A küllő és a hurok arányát egy lasszóművész ökölszabályával veti össze. A tűrés az ötödtől a negyedig ér."
+          },
+          "share": {
+            "title": "A kötél 70–75 %-a a hurokban",
+            "setting": "4,6 m kötél, másodpercenként 1,9 fordulat, kevéssel a legkisebb sebesség fölött; induláskor a kötél 75 %-a a hurokban.",
+            "reads": "A Live Science Brun, Audoly és Ribe munkájáról: az ideális lasszónak nagy hurka van, a kötél teljes hosszának 70–75 %-ával.",
+            "why": "A legkisebb sebességnél mért részt a kutatók tanácsával veti össze. Ők pontosabb modellel számolnak, és a tanácsuk nem kifejezetten a legkisebb sebességre szól; a tűrés 70-től 75 %-ig ér."
+          },
+          "slowest": {
+            "title": "A legkisebb sebesség: 1,86 fordulat másodpercenként",
+            "setting": "4,6 m kötél.",
+            "reads": "Tully és McDonald a küllő minden szögéhez megadja a hurok sugarát; Bunks 4,6 m kötelet mond egy lasszóhoz.",
+            "why": "Azt a legkisebb sebességet ellenőrzi, amelynél egy hurok nyitva marad.",
+            "step": "A kerület és a küllő együtt az egész kötél. A sugárra vonatkozó (4) egyenlettel minden szög a maga sebességét kívánja. A legkisebb 10 000 szög közül, 20° és 30° között, körülbelül 25°-nál van."
+          }
+        }
+      },
+      "symbols": {
+        "trickroping_T": "húzóerő a kötélben",
+        "trickroping_mu": "a kötél tömege méterenként",
+        "trickroping_omega": "a hurok szögsebessége",
+        "trickroping_r": "a hurok sugara",
+        "trickroping_theta": "a küllő szöge a függőlegeshez",
+        "trickroping_g": "nehézségi gyorsulás",
+        "trickroping_S": "az egész kötél hossza",
+        "trickroping_n0": "a kéz legkisebb fordulatszáma",
+        "trickroping_q": "a kötélnek a hurokban lévő része",
+        "trickroping_L": "a küllő hossza",
+        "trickroping_alpha": "a hurok dőlése",
+        "trickroping_e": "a szem tömege osztva a hurokéval",
+        "trickroping_l": "a küllő tömege osztva a hurokéval"
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "capturefish": {
+      "view": "À gauche le lac avec les poissons qui y restent après la pêche, à droite le filet avec ceux qui sont pris ; les poissons marqués sont colorés",
+      "axes": {
+        "lake": "encore dans le lac : {{fish}}",
+        "net": "dans le filet : {{fish}}",
+        "with_mark": "marqués : {{fish}}"
+      },
+      "at": {
+        "lake": "Dans un lac inventé nagent 1000 poissons, mais personne ne le sait. Le premier jour, on en pêche 100, on marque chacun et on le relâche. Quand ils se sont mêlés aux autres, un second filet remonte de nouveau 100 poissons. On compte seulement combien d’entre eux portent une marque.",
+        "do": "Remontez filet après filet : de combien les estimations se dispersent-elles ? Puis faites tomber des marques, ou laissez les poissons marqués éviter le filet. Un filet plus grand y remédie-t-il ?"
+      },
+      "play": {
+        "title": "Le second filet",
+        "hint": "Une fois lancé, les filets s’ajoutent, d’abord un à un, puis à plus grands pas. Avant chaque filet, tous les poissons sont de retour dans le lac.",
+        "caption": "À gauche le lac, à droite le filet. Rempli de couleur : marqué. Contour seul : a perdu sa marque et compte comme non marqué. Gris : jamais pris auparavant.",
+        "next": "Encore un filet",
+        "fish": "Poissons dans le lac",
+        "fish_hint": "Le nombre que personne ne connaît en réalité. L’estimation ne l’utilise pas.",
+        "marked": "Poissons marqués",
+        "caught": "Poissons dans le second filet",
+        "ready": "Les marqués entrent dans le filet",
+        "ready_hint": "Combien de fois plus facilement un poisson marqué est pris qu’un autre. À 1, tous sont pareils ; au-dessous, les marqués évitent le filet ; au-dessus, il les attire.",
+        "lost": "Marques perdues",
+        "lost_hint": "Part des marques qui tombent avant le second filet."
+      },
+      "status": {
+        "latest": "Filet {{number}} : {{found}} poissons marqués sur {{caught}}, ce qui donne {{fish}} poissons dans le lac.",
+        "none": "Filet {{number}} : aucun des {{caught}} poissons ne porte de marque. Pas d’estimation possible, car il faudrait diviser par zéro.",
+        "truth": "En vérité, il y en a {{fish}}."
+      },
+      "nets": {
+        "view": "Des colonnes pour les estimations de tous les filets jusqu’ici, une ligne pour ce qu’on attend à la longue et une ligne verticale au nombre vrai",
+        "truth": "en vérité : {{fish}}",
+        "axis": "poissons estimés",
+        "caption": "Colonnes : combien de fois les filets ont donné chaque nombre. Ligne : ce que donnent de très nombreux filets. Triangle : le dernier filet. Tout à droite se trouve tout ce qui atteint le triple, y compris les filets sans marque."
+      },
+      "figures": {
+        "many_title": "De très nombreux filets",
+        "mean": "Marques dans le filet, en moyenne",
+        "centre": "Estimation qui en résulte",
+        "low": "95 % du milieu : de",
+        "high": "95 % du milieu : à",
+        "no_end": "sans limite en haut : des filets sans marque en font partie",
+        "corrected_mean": "Estimation corrigée, en moyenne",
+        "held": "L’intervalle contient la vérité"
+      },
+      "own": {
+        "title": "Avec vos propres nombres",
+        "hint": "Pas besoin de poissons : des haricots dans un bocal conviennent. Marquez-en une poignée, mélangez bien, reprenez une poignée.",
+        "marked": "Marqués",
+        "caught": "Pris ensuite",
+        "found": "Dont marqués",
+        "result": "Résultat",
+        "estimate": "Estimation",
+        "no_mark": "aucune : il faudrait diviser par zéro",
+        "corrected": "Estimation corrigée",
+        "low": "Intervalle à 95 % : de",
+        "high": "Intervalle à 95 % : à"
+      },
+      "effort": {
+        "view": "Barres pour les 95 pour cent du milieu des estimations avec des filets de 100 à 500 poissons : avec 300 poissons marqués, elles sont bien plus courtes qu’avec 100",
+        "up": "poissons estimés",
+        "axis": "poissons dans le second filet",
+        "marked": "{{fish}} marqués",
+        "caption": "Dans le lac de 1000 poissons, tous aussi faciles à prendre : où se trouvent les 95 % du milieu des estimations."
+      },
+      "model": {
+        "intro": "La marque distingue une partie des poissons dont on connaît la taille. Si les marques sont bien réparties, leur part est la même dans le filet que dans le lac. On en tire le nombre de tous les poissons.",
+        "share": "La part des marques dans le filet est à peu près celle du lac. Résolue pour le nombre de tous les poissons, l’égalité donne l’estimation : marqués fois pris, divisés par les repris.",
+        "lean": "Cette estimation simple est en moyenne un peu trop grande, et sans une seule marque dans le filet elle n’existe pas. Une petite correction règle les deux.",
+        "corrected": "La correction de Chapman. Si tous les poissons sont aussi faciles à prendre, elle est exacte en moyenne quand marqués et pris dépassent ensemble le nombre de poissons du lac, et presque exacte sinon, dès qu’assez de marques reviennent.",
+        "swing": "Voilà de combien fluctue le nombre de marques dans le filet, par rapport à sa moyenne. Ce qui compte surtout, c’est combien de marques reviennent : pour deux fois moins de fluctuation, il en faut environ quatre fois plus.",
+        "swing_numbers": "Avec 100 marqués et 100 pris parmi 1000, 10 marques reviennent en moyenne, et leur nombre fluctue de 28 %. Avec 300 de chaque, il y en a 90, et il fluctue de 7 %.",
+        "range": "Chaque filet donne ainsi son propre intervalle, sans qu’on connaisse la vérité. Si tous les poissons sont aussi faciles à prendre et que chaque marque tient, il doit contenir le nombre vrai pour environ 95 filets sur 100 ; au départ de la page, c’est 96.",
+        "stray": "Si des marques tombent ou si les poissons marqués évitent le filet, les estimations se groupent autour d’un nombre faux. La formule vaut pour un filet petit par rapport au lac."
+      },
+      "symbols": {
+        "N": "nombre de tous les poissons du lac",
+        "M": "nombre de poissons marqués",
+        "C": "nombre de poissons dans le second filet",
+        "R": "nombre de poissons marqués dans le second filet",
+        "guess": "nombre estimé de tous les poissons",
+        "NC": "estimation corrigée du nombre de tous les poissons",
+        "s": "dispersion du nombre de marques dans le filet",
+        "mean": "nombre de marques dans le filet, en moyenne sur de nombreux filets",
+        "ends": "extrémités supérieure et inférieure de l’intervalle, en poissons",
+        "S": "tous les poissons qu’on a eus en main, moins un demi : M + C − R − ½",
+        "a": "poissons sans marque dans le filet, plus un demi : C − R + ½",
+        "b": "marqués qui ne sont pas dans le filet, plus un demi : M − R + ½",
+        "c": "marqués dans le filet, plus un demi : R + ½",
+        "sigma": "incertitude de l’estimation sur une échelle logarithmique, sans unité",
+        "v": "part des marques perdues",
+        "w": "combien de fois plus facilement un poisson marqué est pris"
+      },
+      "computed": {
+        "draw": "Un générateur aléatoire dans le navigateur remplit chaque filet poisson par poisson parmi ceux qui restent dans le lac. Aucun n’est pris deux fois. L’endroit où nage un poisson sur le dessin est décoratif ; le nombre de chaque sorte est calculé.",
+        "chances": "Pour la ligne et les chiffres sur de très nombreux filets, rien n’est tiré au sort : la chance de chaque nombre possible de marques est calculée exactement, poisson par poisson, puis les marques perdues sont retirées. Si tous sont aussi faciles à prendre, c’est la loi hypergéométrique.",
+        "left_out": "Beaucoup de ce qui rend un lac difficile est laissé de côté : les poissons qui meurent, éclosent ou s’en vont entre les filets, les marques qu’on ne voit pas et les poissons marqués encore groupés. En pratique, on pêche souvent plus de deux fois ; il existe d’autres méthodes pour cela."
+      },
+      "sweet": {
+        "answer": "On ne compte pas les poissons, mais les marques. Si 10 poissons sur 100 dans le filet portent une marque, c’est sans doute aussi le cas d’environ un sur dix dans le lac. Comme 100 marques s’y trouvent, il doit y nager quelque 1000 poissons. Ce n’est juste que si un poisson marqué se prend aussi facilement qu’un autre et garde sa marque.",
+        "scatter": "Un seul filet peut se tromper de beaucoup. Avec 100 poissons marqués et 100 pris, les 95 % du milieu des estimations se situent entre 625 et 2000, avec 300 de chaque entre 874 et 1169. Plus de marques aident autant qu’un filet plus grand.",
+        "lean": "La taille n’aide pas contre une erreur commune à tous les filets. Si, dans ce modèle, une marque sur cinq tombe, les estimations se groupent autour de 1250 au lieu de 1000 ; avec 300 poissons de chaque, les 95 % du milieu vont de 1071 à 1500, et la vérité n’en fait plus partie. Si les poissons marqués se prennent deux fois moins facilement, 1000 poissons deviennent environ 1850 avec 100 de chaque.",
+        "never": "C’est pourquoi les chercheurs donnent parfois deux marques à un animal : le nombre de ceux qui reviennent avec une seule révèle combien ont perdu les deux. Et ce qui n’entre jamais dans un filet n’apparaît pas dans le calcul : un filet ne retient que les poissons d’une certaine taille, personne ne compte les plus petits.",
+        "history": "Le biologiste des pêches danois C. G. J. Petersen fut le premier à appliquer la méthode à des animaux, en 1896. Avec la même idée, John Graunt avait estimé dès 1662 la population de Londres.",
+        "poll_link": "Qui interroge des gens passe lui aussi de quelques-uns à tous :",
+        "guess_link": "Sans marques, à l’œil seul :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "capturefish": {
+          "hares": {
+            "title": "Lièvres du Minnesota : 2383",
+            "setting": "948 animaux marqués, 421 pris ensuite, dont 167 marqués.",
+            "reads": "L’estimation corrigée.",
+            "why": "Vérifie la correction de Chapman sur un comptage de l’hiver 1932/33. La source donne des lièvres entiers, d’où un demi admis."
+          },
+          "turtles": {
+            "title": "Tortues : l’intervalle va jusqu’à 65",
+            "setting": "10 tortues marquées, 15 prises ensuite, dont 5 marquées.",
+            "reads": "L’extrémité supérieure de l’intervalle à 95 %.",
+            "why": "Vérifie l’intervalle là où il est très large : on en estime 30, l’intervalle à 95 % va de 22 à 65. La source arrondit à des animaux entiers, d’où 0,8 % admis."
+          },
+          "salamanders": {
+            "title": "Une mare dont on connaissait les salamandres",
+            "setting": "552 larves de salamandre tigrée marquées, 312 prises ensuite, dont 200 marquées.",
+            "reads": "L’estimation, comparée aux 875 animaux de la mare.",
+            "why": "Vérifie la méthode elle-même sur des animaux vivants dont le nombre était connu. Le hasard seul disperse ici de 3,5 % ; le double est admis. Une mare ne prouve pas que cela marche toujours aussi bien."
+          },
+          "thousand": {
+            "title": "500 échantillons de mille animaux",
+            "setting": "1000 animaux, 400 marqués, 400 à la seconde capture, tous aussi faciles à prendre.",
+            "reads": "Part des estimations inférieures à 910 ou supérieures à 1105.",
+            "why": "Vérifie la dispersion des estimations. Dans la source, 22 sur 500 tirées étaient en dehors. Un si petit nombre fluctue lui-même d’un cinquième ; le double est admis."
+          },
+          "lost": {
+            "title": "Une marque sur cinq perdue : 1250",
+            "setting": "1000 poissons, 100 marqués, 20 % des marques perdues, 100 dans le second filet.",
+            "reads": "« Estimation qui en résulte » pour de très nombreux filets.",
+            "why": "Vérifie ce que la source suppose : qu’aucune marque ne tombe. S’il en tombe, l’estimation est trop grande.",
+            "step": "Sur 100 marques, il en reste 80. Parmi 100 poissons sur 1000, il y en a en moyenne 100 · 80/1000 = 8. Mais on calcule avec les 100 marques posées : 100 · 100/8 = 1250."
+          },
+          "shy": {
+            "title": "Les marqués évitent le filet : 1900",
+            "setting": "1000 poissons, 100 marqués, deux fois moins faciles à prendre que les autres, 20 dans le second filet.",
+            "reads": "« Estimation qui en résulte » pour de très nombreux filets.",
+            "why": "Vérifie la condition la plus importante : que les animaux marqués et non marqués soient aussi faciles à prendre. La formule vaut pour un très petit filet ; avec 20 poissons, 1 % est admis.",
+            "step": "Deux fois moins faciles à prendre, c’est-à-dire que 100 marqués comptent comme 50 à la pêche. Leur part dans le filet est 50/(50 + 900). L’estimation est 100 divisé par cette part : 100 · 950/50 = 1900."
+          }
+        }
+      },
+      "symbols": {
+        "capturefish_N": "nombre estimé de tous les animaux",
+        "capturefish_NC": "estimation corrigée du nombre de tous les animaux",
+        "capturefish_Nplus": "extrémité supérieure de l’intervalle à 95 %, en animaux",
+        "capturefish_sigma": "incertitude de l’estimation sur une échelle logarithmique, sans unité",
+        "capturefish_P": "part des estimations hors des bornes"
+      }
+    }
+  }
+}

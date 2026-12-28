@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "granitefountain": {
+      "at": {
+        "ball": "Egy méter átmérőjű, 1,4 tonnás gránitgolyó ül egy pontosan hozzáillő tálban. Körös-körül víz buggyan ki a peremen. Tegye a kezét a golyóra, és tolja meg: megindul, és még sokáig forog, amikor a keze már rég nincs ott.",
+        "page": "Itt felvágva látja a tálat. Ön meglöki a golyót, leállítja a szivattyút, és megválasztja, mekkora a golyó és mennyi víz jön."
+      },
+      "view_scene": "A golyó a felvágott tálban, a vízréteggel és az alatta lévő nyomással",
+      "view_chart": "A réteg vastagsága aszerint, mennyit szállít a szivattyú",
+      "view_trick": "Hogyan csillapodik a forgás fél óra alatt",
+      "scene": {
+        "rpm": "{{n}} ford./perc",
+        "film": "réteg",
+        "dry": "nincs víz",
+        "mean": "átlagosan"
+      },
+      "chart": {
+        "creeping": "a víz tehetetlensége nélkül",
+        "inertia": "tehetetlenséggel (durva becslés)",
+        "measured": "egy 1 m-es golyón mérve",
+        "axis_flow": "szivattyú (L/min)",
+        "axis_film": "réteg (mm)"
+      },
+      "trick": {
+        "upright": "függőleges tengely (modell)",
+        "level": "vízszintes tengely (modell)",
+        "measured": "vízszintes tengely, Patraszban mérve",
+        "axis_time": "perc az elengedés után",
+        "axis_share": "forgás (%)",
+        "caption": "Ami a forgásból megmarad, miután a kéz elengedte, az egyméteres golyónál: fél óra múlva a modellben 61 % a függőleges és 7 % egy vízszintes tengely körül. Szaggatottan a valódi patraszi golyó, amely sokkal gyorsabban lassul: mintegy 40 fordulatot mértek, körülbelül öt percet. Pontozva a görbe úgy folytatódik, ahogy ez a törvény várni engedi."
+      },
+      "play": {
+        "title": "Meglökni és nézni",
+        "hint": "A „Meglökés” három másodpercig tolja a golyót az Ön erejével, valós időben. Utána az idő olyan gyorsan telik, ahogy Ön választja, amíg el nem múlik fél óra. A „Szivattyú ki” a kőre ülteti a golyót.",
+        "push": "Meglökés",
+        "pump_off": "Szivattyú ki",
+        "pump_on": "Szivattyú be",
+        "axis": "Forgás a tengely körül",
+        "axis_level": "vízszintes, mint a kerék",
+        "axis_upright": "függőleges, mint a búgócsiga",
+        "diameter_m": "A golyó átmérője",
+        "diameter_m_hint": "A kétszer akkora golyó nyolcszor annyit nyom. A jel: 1 m, 1,44 t.",
+        "flow_l_min": "Szivattyú",
+        "flow_l_min_hint": "Mennyi vizet nyom a szivattyú a tálba. A jel: 90 L/min.",
+        "push_n": "Az Ön ereje",
+        "push_n_hint": "Milyen erősen tol a keze, három másodpercig. A jel: 50 N, nagyjából 5 kg súlya.",
+        "caption": "A golyó, mindig egyforma nagyra rajzolva, a felvágott tálban. A foltjai vele forognak, a képen másodpercenként legfeljebb fél fordulatot. A kék a víz, a rétege a valóságosnál jóval vastagabbra rajzolva. A golyó alatti nyilak a nyomást mutatják, amely tartja; a golyón lévő nyíl az Ön keze.",
+        "chart_caption": "Milyen vastag lesz a réteg aszerint, mennyit szállít a szivattyú. A pontok az Ön beállítása. A világos sáv csak egyméteres átmérőnél jelenik meg: ott 0,30 ± 0,05 mm-t mértek; a hozzá tartozó vízhozam nincs megadva.",
+        "rpm_unit": "ford./perc",
+        "pump_stopped": "a szivattyú áll",
+        "tiles": {
+          "mass": "Tömeg",
+          "buoyancy": "A felhajtóerő tartja",
+          "mean": "Átlagos nyomás",
+          "film": "Réteg",
+          "estimate": "Réteg tehetetlenséggel",
+          "pushed": "Egy lökés után",
+          "hold": "Fékezőerő utána",
+          "tau": "Jó harmadára csökken"
+        },
+        "speeds": {
+          "1": "Valós idő",
+          "10": "Tízszeres",
+          "60": "1 perc másodpercenként"
+        },
+        "status": {
+          "dry": "Víz nélkül kő fekszik kövön. Az akár {{friction}} kN súrlódás ellen az Ön {{push}} N ereje semmit sem ér.",
+          "floating": "A golyó {{film}} mm vízen fekszik, átlagosan {{bar}} bar tartja. Lökje meg.",
+          "flooded": "Egyszerűen számolva a golyó {{film}} mm vízen fekszik, a tehetetlenséget is becsülve csak {{estimate}} mm-en. E becslés szerint {{most}} L/min fölött a több víz már nem emeli magasabbra.",
+          "pushing": "A keze {{push}} N erővel tol: {{rpm}} ford./perc.",
+          "running": "{{min}} perce kéz nélkül: a modellben a golyó még {{rpm}} ford./perccel forog."
+        }
+      },
+      "model": {
+        "float": "A golyó nem tud úszni. A gránit 2,75-ször olyan sűrű, mint a víz, és csak a tálban lévő süveg merül be: a felhajtóerő a súly 0,8 %-át tartja.",
+        "intro": "Egy szivattyú vizet nyom a tál alján lévő lyukon át. A víznek a golyó és a tál között kell a peremig jutnia, és mivel a rés olyan szűk, ehhez nyomás kell. Ez a nyomás emeli meg a golyót. Ha a golyó feljebb emelkedik, a rés tágul, a víz könnyebben elfolyik, a nyomás csökken, és a golyó visszasüllyed. Így a réteg magától beáll.",
+        "mean": "A levegőét meghaladó nyomásnak átlagosan akkorának kell lennie, mint a súly a tál nyílására elosztva. Ehhez nem számít, mennyi víz folyik.",
+        "mean_numbers": "Az egyméteres golyó tömege 1440 kg, a súlya 14,1 kN. A nyílás 0,26 m²-ére elosztva ez 0,55 bar.",
+        "pressure": "A lyuk közelében a legnagyobb a nyomás, a perem felé a levegőére csökken. A θ szöget a legmélyebb ponttól mérjük. Magában a lyukban a képlet nem érvényes.",
+        "film": "A tálra összegezve ez a nyomás pontosan a súlyt tartja. Ez szabja meg a réteg vastagságát.",
+        "film_numbers": "90 L/min mellett ez 0,31 mm. Egy ekkora golyón Patraszban 0,30 ± 0,05 mm-t mértek. Kétszer olyan vastag réteghez nyolcszor annyi víz kell.",
+        "size": "Egy kétméteres golyó nyolcszor annyit nyom, 11,5 t. Ugyanazzal a szivattyúval a rétege csak egyötödével vékonyabb; az átlagos nyomás kétszer akkora, 1,09 bar.",
+        "turning": "Forgás közben a golyó magával vonszolja a réteg vizét. Ez fékezi, annál erősebben, minél gyorsabban forog (c·ω). Az Ön keze a tengelytől R távolságban tol.",
+        "turning_numbers": "Három másodpercnyi 50 N után a golyó 5,0 ford./perccel forog, a felszíne 26 cm/s-mal fut. A víz ekkor 0,22 N erővel tartja vissza.",
+        "stone": "Ugyanez egy lapos talp alatt:"
+      },
+      "symbols": {
+        "W": "a golyó súlya",
+        "R": "a golyó sugara",
+        "rho": "a gránit sűrűsége, 2750 kg/m³",
+        "g": "nehézségi gyorsulás",
+        "mean": "átlagos túlnyomás a golyó alatt",
+        "theta_m": "szög a legmélyebb ponttól a tál pereméig, 35°",
+        "p": "a víz túlnyomása a θ szögnél",
+        "theta": "szög a legmélyebb ponttól",
+        "mu": "a víz viszkozitása, 1,00 mPa·s",
+        "Q": "a szivattyú vízhozama",
+        "h": "a réteg vastagsága",
+        "L": "puszta szám, a peremen 1",
+        "I": "a golyó tehetetlenségi nyomatéka",
+        "omega": "a golyó szögsebessége",
+        "t": "idő",
+        "F": "az Ön kezének ereje",
+        "c": "a réteg fékező nyomatéka szögsebességenként",
+        "M": "a golyó tömege",
+        "k": "puszta szám: ↑ a függőleges, → egy vízszintes tengelyre",
+        "K": "rövidítés, puszta szám",
+        "A": "a réteg teherbírása szorozva h³-nal, vízhozamonként",
+        "B": "a tehetetlenség szívása szorozva h²-tel, a vízhozam négyzetére",
+        "rho_w": "a víz sűrűsége, 1000 kg/m³",
+        "s0sm": "θ szinusza a lyuk szélén (0,05 rad) és a tál peremén"
+      },
+      "computed": {
+        "source": "A nyomás és a réteg Snoeijer és van der Weele „Physics of the granite sphere fountain” című cikkéből (2014) való, ahogy a sűrűség, a viszkozitás és a perem szöge is. Azt, hogy a réteg hogyan fékez egy golyót, csak nagyságrendben adják meg; itt a víz súrlódása az egész tálra van összegezve.",
+        "drag": "Minél közelebb van a nedves felület a tengelyhez, annál kisebb a k. A búgócsigaként forgó golyó alatt épp a tengely körül van: ott a víz 5,4-szer gyengébben fékez.",
+        "inertia": "A perem felé haladva a víz lassul. Bernoulli törvénye szerint ott kisebb a nyomás, ahol gyorsan fut, és ez lefelé húzza a golyót. A szerzők erre két sík korong közötti tagot adnak meg; itt a golyóra van összegezve.",
+        "inertia_numbers": "Az egyméteres golyónál 90 L/min mellett így 0,31 helyett 0,27 mm marad, és 125 L/min fölött a réteg újra vékonyodik. Ez durva becslés: függ a lyuk sugarától, amelyet itt 2,5 cm-nek vettünk, és közvetlenül a lyuknál a vákuuménál kisebb nyomást ad, ami nem lehetséges.",
+        "solved": "Ezek mind zárt képletek, időlépések nélkül. Ha a kéz elenged, a forgás exponenciálisan csökken.",
+        "left_out": "Kimaradt: a forgás, amelyet az elfolyó víz magával visz; a középponton kívüli lyuk, amely magától megforgatja a golyót; egy mélyedés a tálban; az érdesség, a fröccsenés és a levegő. A mutatott és a fékezéshez használt réteg a tehetetlenség nélküli. Ha a szivattyú leáll, a golyó azonnal a kövön fekszik, súrlódása a súlyának 0,6-szerese."
+      },
+      "sweet": {
+        "trick": "Kő a kövön akár 8,5 kN erővel tartaná a golyót. A réteggel kő már nem dörzsölődik kőhöz. Csak víz csúszik vízen, és ez az épp meglökött golyót 0,22 N erővel fékezi. A modellben a forgás vízszintes tengely körül 11 perc alatt csökken jó harmadára, a függőleges körül 61 perc alatt.",
+        "measured": "A valódi golyó sokkal gyorsabban lassul. Patraszban Snoeijer és van der Weele vízszintes tengely körül mintegy 40 fordulaton át követte, és a 11 perc helyett 220 s-ot talált, a harmadát. A réteg tehát egymagában csak a fékezés egy részét magyarázza. A szerzők rámutatnak, hogy a víz az egyik oldalon erősebben lép ki, mint a másikon; ez a modellből hiányzik. A függőleges tengely körül nem közölnek mérést."
+      }
+    },
+    "checks": {
+      "cases": {
+        "granitefountain": {
+          "virginia": {
+            "title": "A virginiai golyó: 27 tonna",
+            "setting": "Egy 2,65 m átmérőjű golyó.",
+            "reads": "Snoeijer és van der Weele: a virginiai Richmondban álló Grand Kugel 2,65 m átmérőjű, és körülbelül 27 tonna.",
+            "why": "Az oldalon mutatott tömeget ellenőrzi: 26,8 t. A forrás azt írja, „körülbelül”, és két számjegyet ad; 2 % a megengedett eltérés."
+          },
+          "weight": {
+            "title": "A nyomás tartja a súlyt",
+            "setting": "Az oldal golyója: 1 m, 90 L/min.",
+            "reads": "Snoeijer és van der Weele: a 26. egyenlet nyomása a tálra összegezve egyensúlyt tart a súllyal.",
+            "why": "Az oldalon a golyó alá rajzolt nyomást ellenőrzi: a lyuk szélétől (0,05 rad) a tál pereméig gyűrűnként összegezve 13 529 N. Ez a súly a képlet szerint a lyuk fölé eső rész nélkül. Megengedett: 10⁻⁹."
+          },
+          "film": {
+            "title": "A réteg: 0,31 mm",
+            "setting": "Az oldal golyója, 90 L/min.",
+            "reads": "Snoeijer és van der Weele: 1,5 L/s mellett a 28. egyenletük 0,31 mm-es réteget ad; 0,30 ± 0,05 mm-t mértek.",
+            "why": "Az oldal rétegét, 0,307 mm-t, veti össze a forrás számával. Az két számjegyű; 2 % a megengedett eltérés."
+          },
+          "thin": {
+            "title": "Kevesebb víz: 0,18 mm",
+            "setting": "Az oldal golyója, 18 L/min.",
+            "reads": "Snoeijer és van der Weele: 0,3 L/s mellett a 28. egyenlet körülbelül 0,18 mm-es rést ad.",
+            "why": "Azt ellenőrzi, hogyan nő a réteg a vízhozammal: ötödannyi vízzel 0,179 mm. Megengedett: 2 %."
+          },
+          "inertia": {
+            "title": "A víz tehetetlenségével: 0,2655 mm",
+            "setting": "Az oldal golyója, 90 L/min.",
+            "reads": "Snoeijer és van der Weele Armengol és szerzőtársai nyomán két korong közötti nyomást ad meg, egy Q²-tel növő, lefelé húzó tehetetlenségi taggal.",
+            "why": "Az oldal becslését ugyanazzal a gyűrűnként összegzett, felezéssel megoldott egyensúllyal veti össze. Megengedett: 10⁻⁶.",
+            "step": "A tag korongokra érvényes. Az r = R·sin θ helyettesítéssel kerül át a golyóra, a lyuk szélétől a tál pereméig összegezve; amit a réteg a 27. egyenlet szerint tart, mínusz ez a szívás, az a súly."
+          },
+          "turning": {
+            "title": "Tíz perccel a lökés után: 0,2149 rad/s",
+            "setting": "Az oldal golyója, 3 s-ig 50 N erővel tolva vízszintes tengely körül.",
+            "reads": "Snoeijer és van der Weele: a sebesség egyenletesen nő a rétegen át, a nyomaték pedig a nedves felületre összegzett súrlódás. A golyóra T ∼ μR⁴ω/h áll náluk, előtényező nélkül.",
+            "why": "Az oldal forgását a kézzel, kis lépésekben (Runge–Kutta) megoldott egyenlettel veti össze. Megengedett: 10⁻⁹.",
+            "step": "A golyó előtényezője: a μ·v/h súrlódás gyűrűnként összegezve a tálra, a vízszintes tengelytől mért átlagos távolsággal. Ehhez jön a kéz F·R nyomatéka, amíg tol."
+          }
+        }
+      },
+      "symbols": {
+        "granitefountain_rho": "a gránit sűrűsége, 2750 kg/m³",
+        "granitefountain_R": "a golyó sugara",
+        "granitefountain_h": "a réteg vastagsága",
+        "granitefountain_Q": "a szivattyú vízhozama",
+        "granitefountain_mu": "a víz viszkozitása, 1,00 mPa·s",
+        "granitefountain_theta_m": "szög a legmélyebb ponttól a tál pereméig, 35°",
+        "granitefountain_p": "a víz túlnyomása a θ szögnél",
+        "granitefountain_W": "a golyó súlya",
+        "granitefountain_M": "a golyó tömege",
+        "granitefountain_pi": "nyomáscsökkenés a víz tehetetlensége miatt",
+        "granitefountain_rho_w": "a víz sűrűsége, 1000 kg/m³",
+        "granitefountain_omega": "a golyó szögsebessége",
+        "granitefountain_t": "idő",
+        "granitefountain_F": "az Ön kezének ereje",
+        "granitefountain_c": "a réteg fékező nyomatéka szögsebességenként"
+      }
+    }
+  }
+}

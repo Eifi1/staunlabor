@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "faradaywaves": {
+      "at": {
+        "dish": "Un plat peu profond rempli d’eau est posé sur un vibreur qui le monte et le descend de nombreuses fois par seconde. Secouée doucement, l’eau reste lisse. Secouée plus fort, elle se couvre soudain de fines ondes immobiles, souvent en un motif régulier.",
+        "slow": "Ici, tout se passe au ralenti. Suivez une seule crête : après une montée et une descente du plat, c’est un creux, et ce n’est qu’après la deuxième qu’elle redevient une crête.",
+        "glass": "On voit les mêmes ondes, en fines rayures, sur le vin quand le verre chante."
+      },
+      "views": {
+        "scene": "Le plat secoué, en coupe, et sa surface vue d’en haut, au même instant",
+        "traces": "Quatre secousses du plat et, dessous, deux oscillations d’une onde",
+        "limit": "Avec quelle force il faut secouer pour que des ondes grandissent, selon la cadence",
+        "trick": "Ce que la secousse donne à une onde et lui prend : à la moitié de la cadence et à la cadence entière"
+      },
+      "scene": {
+        "side": "de côté",
+        "above": "d’en haut"
+      },
+      "traces": {
+        "dish": "plat : quatre fois de haut en bas",
+        "ripple": "onde en un point : deux fois"
+      },
+      "limit": {
+        "up": "secousse (g)",
+        "across": "secousses par seconde"
+      },
+      "trick": {
+        "half": "onde à la demi-cadence : que des gains",
+        "full": "onde à la cadence entière : tout s’annule"
+      },
+      "play": {
+        "title": "Secouer jusqu’à voir des ondes",
+        "hint": "Réglez la force et la rapidité de la secousse. Le changement agit aussitôt : les ondes grandissent ou s’éteignent à partir de là où elles en sont.",
+        "skip": "{{shakes}} secousses plus loin",
+        "liquid": "Dans le plat",
+        "liquids": {
+          "water": "eau",
+          "thin": "huile fluide",
+          "thick": "huile plus épaisse"
+        },
+        "just": "Juste au-dessus du seuil",
+        "shake": "Secousse",
+        "shake_hint": "la plus grande accélération du plat ; 1 g équivaut à la pesanteur terrestre",
+        "hz": "Secousses par seconde",
+        "hz_hint": "combien de fois par seconde le plat monte et descend entièrement",
+        "depth": "Profondeur",
+        "depth_hint": "la hauteur du liquide",
+        "ripple": "Les ondes oscillent à",
+        "wave": "De crête à crête",
+        "limit": "Seuil",
+        "stroke": "Le plat bouge de",
+        "damping": "Le frottement seul les réduit de moitié en",
+        "caption": "En coupe et d’en haut, au même instant et à la même échelle. Ralenti : {{pace}} secousses par seconde au lieu de {{hz}}. Le mouvement du plat est agrandi. Vues d’en haut, les crêtes ont une couleur et les creux l’autre.",
+        "patterns": {
+          "water_squares": "Rayleigh a vu des carrés sur l’eau en 1883, à 31 secousses par seconde ; pour d’autres cadences, la page les suppose.",
+          "thin_hexagons": "Dans une telle huile, on a vu des hexagones juste au-dessus du seuil, sous 25 secousses par seconde.",
+          "thin_squares": "Dans une telle huile, on a vu des carrés juste au-dessus du seuil, dès 25 secousses par seconde.",
+          "thick_hexagons": "Dans une telle huile, on a vu des hexagones juste au-dessus du seuil, sous 25 secousses par seconde.",
+          "thick_squares": "Dans une telle huile, on a vu des carrés juste au-dessus du seuil, entre 25 et 50 secousses par seconde.",
+          "thick_stripes": "Dans une telle huile, on a vu des bandes juste au-dessus du seuil, au-delà de 50 secousses par seconde."
+        },
+        "traces_caption": "En haut le plat, en bas l’onde en un point fixe. Les points montrent où ils en sont ; les hauteurs ne sont pas à l’échelle.",
+        "limit_caption": "Dans la zone colorée, des ondes grandissent ; au-dessous, la surface reste lisse. Le point est votre secousse. Sous 0,03 g, la ligne suit le bord.",
+        "limit_measured": "Les petits carrés sont des mesures, lues sur un graphique de Kudrolli et Gollub.",
+        "status": {
+          "ready": "Le plat est encore au repos, et la surface presque lisse.",
+          "growing": "Secousses du plat : {{shakes}}. Oscillations des ondes : {{swings}}. Les ondes grandissent et doublent toutes les {{double}} secousses.",
+          "full": "Secousses du plat : {{shakes}}. Oscillations des ondes : {{swings}}. Les ondes sont hautes ; ici, la page arrête leur croissance.",
+          "fading": "Secousses du plat : {{shakes}}. Oscillations des ondes : {{swings}}. Les ondes s’éteignent : pour grandir, il leur faut plus de {{limit}} g.",
+          "flat": "Secousses du plat : {{shakes}}. La surface reste presque lisse : pour des ondes, il faut plus de {{limit}} g."
+        }
+      },
+      "model": {
+        "intro": "Qui voyagerait avec le plat sentirait l’eau devenir plus lourde et plus légère en cadence, comme on le sent soi-même dans un ascenseur qui démarre et qui freine. Elle est la plus lourde quand le plat fait demi-tour en bas. C’est le poids qui ramène une crête vers le bas. La secousse ne pousse donc pas l’onde : elle change en cadence la force qui la ramène.",
+        "oscillator": "La hauteur d’une petite onde oscille comme un poids au bout d’un ressort dont la force augmente et diminue à la cadence du plat. Le frottement l’use.",
+        "own": "Voilà à quelle vitesse une onde oscille d’elle-même. La pesanteur et la tension superficielle la lissent, toutes deux d’autant plus fort qu’elle est courte. De toutes les ondes, celle qui grandit la première est celle dont l’oscillation propre est juste la moitié de la cadence.",
+        "lengths": "Dans 3 mm d’eau, 60 secousses par seconde donnent des ondes de 8,5 mm, mesurées de crête à crête. À 20 secousses, elles font 20,0 mm, à 100 secousses 5,9 mm. Au départ de la page, le plat lui-même ne s’écarte que de 0,03 mm de son milieu.",
+        "threshold": "Voilà avec quelle force il faut au moins secouer. En dessous, le frottement enlève plus que la secousse ne donne, et la surface reste lisse.",
+        "friction": "Sur cette page, c’est 0,13 g pour 3 mm d’eau à 60 secousses par seconde, 1,37 g pour l’huile fluide et 3,5 g pour la plus épaisse. Le fond freine aussi : à 20 secousses par seconde, il faut 0,17 g pour 2 mm d’eau, et seulement 0,015 g pour 10 mm.",
+        "patterns": "Bandes, carrés ou hexagones ? Ce modèle ne le dit pas. La page dessine ce qu’Arshad Kudrolli et Jerry Gollub ont vu en 1996 juste au-dessus du seuil dans 3 mm d’huile de silicone ; les limites entre les motifs sont approximatives. Avec des secousses bien plus fortes, ils sont devenus un désordre que la page ne montre pas.",
+        "history": "Michael Faraday a décrit la demi-cadence en 1831. Ludwig Matthiessen l’a contredit plus tard, et Lord Rayleigh a recompté en 1883 : son support faisait 31 secousses par seconde, l’eau 15,5 oscillations. Mais à partir de la longueur des ondes et de la profondeur, 0,68 mm seulement, il a calculé 20,8 au lieu de 15,5. Il soupçonnait le frottement. Avec ses mesures, notre modèle donne le même nombre, trop élevé : pour des couches aussi minces, il convient mal."
+      },
+      "computed": {
+        "closed": "La demi-cadence n’est pas mise au départ : dans nos tests, la première équation est calculée pas à pas, et l’onde qui grandit se retrouve à l’envers après chaque secousse. La page elle-même utilise des approximations du premier ordre, pour de petites ondes et des liquides fluides.",
+        "damping": "Le frottement a trois parts : au fond, dans tout le liquide et à la surface. La formule est de Hanns Walter Müller et de ses collègues.",
+        "growth": "Voilà à quelle vitesse les ondes grandissent si r est au-dessus de zéro ; sinon, elles s’éteignent. Au double du seuil, elles grandissent aussi vite que le frottement seul les amortirait.",
+        "tested": "Pour l’huile fluide, le seuil s’écarte d’au plus 5 % de la mesure en quatre points que nous avons lus sur le graphique de Kudrolli et Gollub. Pour la plus épaisse, nous n’avons pas de mesure ; face au calcul complet pour une huile profonde, il est trop bas d’un peu plus de 8 % au pire. La densité et la tension superficielle des huiles sont celles d’une huile de silicone semblable.",
+        "chosen": "Quelle hauteur les ondes atteignent à la fin, le calcul ne le dit pas. La page les arrête à un douzième de leur longueur et les fait partir d’un tremblement d’un vingtième de cette hauteur. Les deux sont choisis.",
+        "left_out": "Sont laissés de côté le bord du plat et les ondes qu’il envoie, un film sur l’eau, les gouttes qui s’échappent et tout ce qui se passe bien au-dessus du seuil."
+      },
+      "sweet": {
+        "answer": "Parce que la secousse aide l’onde à chaque demi-oscillation. L’onde retombe de la crête quand l’eau est lourde, et s’en va vers le creux quand elle est légère. Cela tient deux fois dans une oscillation : une fois pour la crête, une fois pour le creux. Une oscillation prend donc deux secousses.",
+        "why": "Que la surface revienne d’en haut ou d’en bas, c’est égal au poids ; il la lisse dans les deux cas. C’est pourquoi à chaque demi-oscillation correspond une secousse entière.",
+        "caption": "Pendant deux secousses. Au-dessus de la ligne, la secousse donne de l’énergie à l’onde ; au-dessous, elle lui en prend.",
+        "full": "Une onde à la cadence entière recevrait, dans cette approximation, autant qu’elle perd. Elle n’est pas tout à fait exclue : dans des couches très minces, où le fond freine beaucoup, on a aussi vu des ondes à la cadence entière.",
+        "start": "À partir d’une surface parfaitement lisse, rien ne démarrerait, car la secousse ne fait que renforcer ce qui est déjà là. En réalité, l’eau tremble toujours un peu.",
+        "pumping": "Tirer deux fois par oscillation, de sa propre main :",
+        "chladni": "Des motifs sur une plaque qui oscille à la cadence de ce qui l’entraîne :",
+        "kapitza": "Secouer par en dessous peut aussi retenir au lieu d’amplifier :"
+      },
+      "symbols": {
+        "zeta": "hauteur de l’onde au-dessus du niveau lisse",
+        "sigma": "amortissement par frottement",
+        "omega0": "oscillation propre de l’onde sans frottement, 2π fois les oscillations par seconde",
+        "a": "plus grande accélération du plat",
+        "k": "nombre d’onde, 2π divisé par la longueur de l’onde",
+        "h": "profondeur du liquide",
+        "Omega": "cadence du plat, 2π fois les secousses par seconde",
+        "t": "temps",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "T": "tension superficielle",
+        "rho": "densité du liquide",
+        "ac": "seuil : plus petite accélération à laquelle des ondes grandissent",
+        "X1": "part du frottement au fond",
+        "X2": "part du frottement dans tout le liquide",
+        "X3": "part du frottement à la surface",
+        "eps": "viscosité comparée à l’oscillation de l’onde, un nombre pur",
+        "nu": "viscosité divisée par la densité",
+        "c": "influence de la profondeur, 1 en liquide profond",
+        "r": "croissance des ondes : leur hauteur va comme e puissance r fois le temps"
+      }
+    },
+    "checks": {
+      "cases": {
+        "faradaywaves": {
+          "half": {
+            "title": "Le compte de Rayleigh : 15,5 sur 31",
+            "setting": "La barre de Rayleigh : 31 secousses par seconde. Le bouton règle 2 mm de profondeur, la plus petite de la page ; son eau faisait 0,68 mm.",
+            "reads": "Rayleigh : les ondes oscillent 15,5 fois par seconde, exactement deux fois moins que la barre.",
+            "why": "Vérifie l’onde dessinée : on compte combien de fois en deux secondes elle passe vers le haut par le niveau lisse. Toléré : 10⁻⁹."
+          },
+          "reckoned": {
+            "title": "Le calcul de Rayleigh : 20,8 oscillations par seconde",
+            "setting": "Des ondes de 8,48 mm sur 0,681 mm d’eau, sans frottement. Le bouton règle la cadence de Rayleigh et 2 mm de profondeur.",
+            "reads": "Rayleigh : la longueur et la profondeur donnent 20,8 oscillations par seconde ; cela aurait dû être 15,5, sans doute à cause du frottement.",
+            "why": "Vérifie la formule de l’oscillation propre avec la pesanteur, la tension superficielle et la profondeur : 20,9. Elle vérifie le calcul, pas la nature. Toléré : 0,5 %, car il prenait la tension superficielle et la pesanteur un peu autrement."
+          },
+          "slowest": {
+            "title": "L’onde la plus lente sur l’eau : 1,7 cm",
+            "setting": "10 mm d’eau, 27 secousses par seconde : le double de 0,23 m/s divisé par 1,7 cm.",
+            "reads": "Wikipédia : sur l’eau, les ondes de 1,7 cm sont les plus lentes, à 0,23 m/s.",
+            "why": "Vérifie quelle onde la page choisit pour une cadence, là où pesanteur et tension superficielle comptent autant : 17,1 mm. Toléré : 2 %, car la source ne donne que deux chiffres."
+          },
+          "oil": {
+            "title": "Le seuil dans l’huile fluide : 1,41 g",
+            "setting": "Huile de silicone de 0,1 cm²/s, 3 mm de profondeur, 60 secousses par seconde.",
+            "reads": "Kudrolli et Gollub, figure 2 : sous la ligne la plus basse, la surface reste lisse. Müller et ses collègues donnent les trois parts du frottement.",
+            "why": "Vérifie le frottement et le seuil sur une mesure : 1,37 g. Toléré : 5 %. Nous avons lu nous-mêmes la valeur de 1,41 g sur le graphique imprimé, à environ 3 % près."
+          },
+          "growth": {
+            "title": "À quelle vitesse les ondes grandissent : 3,44 par seconde",
+            "setting": "Le départ de la page : 3 mm d’eau, 60 secousses par seconde, 0,5 g.",
+            "reads": "Clamond et Rajchenbach : des ondes exactement accordées à la demi-cadence grandissent avec Fω/4 moins l’amortissement σ.",
+            "why": "Vérifie la croissance des ondes de la page pendant 20 secousses par la formule calculée à la main. Toléré : 10⁻⁹.",
+            "step": "Leur F vaut ici a·k·tanh(kh)/ω², car la tension superficielle tire aussi. Fω/4 devient donc a·k·tanh(kh)/(4ω). On en retire σ, la somme des trois parts du frottement de Müller fois ω/2. La longueur de l’onde, 8,5 mm, est celle de la page."
+          },
+          "fed": {
+            "title": "À la demi-cadence, toujours un gain : ½",
+            "setting": "Une onde qui oscille à la moitié de la cadence, pendant deux secousses.",
+            "reads": "Wikipédia : si un paramètre varie à environ deux fois la fréquence propre, l’oscillation s’y accroche et absorbe de l’énergie.",
+            "why": "Vérifie le dessin de l’astuce : en moyenne, la secousse donne la moitié de la plus grande valeur. Toléré : 10⁻⁹.",
+            "step": "Le poids ajouté va comme cos Ωt, la chute de l’onde comme sin(2ωt + 90°). À la demi-cadence, 2ω égale Ω, et le produit devient cos² Ωt. Il n’est jamais négatif, et sa moyenne est ½."
+          }
+        }
+      },
+      "symbols": {
+        "faradaywaves_lambda": "longueur de l’onde, de crête à crête",
+        "faradaywaves_k": "nombre d’onde, 2π divisé par la longueur",
+        "faradaywaves_h": "profondeur",
+        "faradaywaves_g": "accélération de la pesanteur",
+        "faradaywaves_T": "tension superficielle",
+        "faradaywaves_rho": "densité",
+        "faradaywaves_sigma": "amortissement par frottement",
+        "faradaywaves_omega": "oscillation de l’onde, 2π fois les oscillations par seconde",
+        "faradaywaves_a": "plus grande accélération du plat",
+        "faradaywaves_f": "oscillations de l’onde par seconde",
+        "faradaywaves_f0": "secousses du plat par seconde",
+        "faradaywaves_lambdam": "longueur de l’onde la plus lente",
+        "faradaywaves_cm": "sa vitesse",
+        "faradaywaves_ac": "seuil de la secousse",
+        "faradaywaves_r": "croissance des ondes",
+        "faradaywaves_Omega": "cadence du plat, 2π fois les secousses par seconde",
+        "faradaywaves_t": "temps"
+      }
+    }
+  }
+}

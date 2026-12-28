@@ -1,0 +1,209 @@
+{
+  "experiments": {
+    "seashell": {
+      "at": {
+        "shell": "Portez un gros coquillage à l’oreille : cela bruisse à l’intérieur, comme si la mer y était encore. Loin de toute plage, c’est pareil, et avec une tasse vide aussi.",
+        "you": "Vous voyez ici l’oreille à gauche et, contre elle, le coquillage déroulé dans toute sa longueur. Le bruit de la pièce entre par la fente entre le bord et la tête. Plus la couleur est forte, plus la pression de l’air y varie. La courbe du dessous montre ce qui devient plus fort à l’oreille et ce qui devient plus faible."
+      },
+      "view_ear": "À gauche l’oreille, contre elle le récipient avec une fente ; dessous, les fréquences plus fortes à l’oreille que dans la pièce et celles qui sont plus faibles",
+      "view_bands": "Le bruit à l’oreille en quatorze tiers d’octave, comparé au bruit de la pièce et au seuil d’audition",
+      "view_vessels": "Coquillage et gobelet comparés : le coquillage renforce plusieurs sons, le gobelet deux, très éloignés l’un de l’autre",
+      "scene": {
+        "ear": "Oreille",
+        "noise": "Bruit de la pièce",
+        "coiled": "enroulé",
+        "pressure": "Couleur : variation de pression à {{hz}} Hz",
+        "louder": "À l’oreille plus fort (+) ou plus faible (−), dB"
+      },
+      "chart": {
+        "at_ear": "à l’oreille",
+        "threshold": "seuil d’audition",
+        "room": "dans la pièce",
+        "shell": "Coquillage, 45 cm de long, 4,5 cm de large",
+        "cup": "Gobelet, 10 cm de fond, 7 cm de large",
+        "bands_caption": "Le bruit en tiers d’octave. Les barres colorées dépassent le seuil d’audition, les grises restent dessous : ces parties ne s’entendent pas."
+      },
+      "play": {
+        "title": "Portez-le à l’oreille",
+        "hint": "Laissez le coquillage basculer contre l’oreille : la fente s’ouvre et se ferme, et les sons se déplacent. Que reste-t-il si la pièce est tout à fait silencieuse ?",
+        "caption": "Le récipient et la courbe sont calculés, la tête et le coquillage enroulé sont des esquisses, et la fente est dessinée plus large. Le zéro est le bruit sans récipient. La courbe est coupée au-dessous de −30 dB.",
+        "pictures": {
+          "shell": "Coquillage",
+          "cup": "Gobelet",
+          "silent": "Chambre sourde"
+        },
+        "status": {
+          "silent": "Rien à entendre : la pièce est si silencieuse que même {{db}} dB de plus à {{hz}} Hz n’atteignent pas le seuil d’audition.",
+          "faint": "Le son le plus renforcé serait à {{hz}} Hz, de {{db}} dB. Mais la pièce est si calme qu’il reste sous le seuil d’audition.",
+          "none": "Aucun son ne ressort de 3 dB. Celui qui gagne le plus est à {{hz}} Hz, de {{db}} dB.",
+          "one": "À l’oreille, un son ressort du bruit : {{hz}} Hz, {{db}} dB plus fort que dans la pièce.",
+          "many": "À l’oreille, {{tones}} sons ressortent du bruit. Le plus fort est à {{hz}} Hz, {{db}} dB au-dessus de la pièce."
+        },
+        "vessel": "Quelle est la forme du récipient ?",
+        "vessels": {
+          "shell": "Cône (coquillage)",
+          "cup": "Cylindre (gobelet)"
+        },
+        "sliders": {
+          "opening_cm2": "Fente au bord",
+          "opening_cm2_hint": "La surface qui reste ouverte entre le bord et la tête.",
+          "room_db": "Bruit dans la pièce",
+          "room_db_hint": "Une pièce très calme a 20 à 30 dB, la chambre sourde de l’Université de Salford −12,4 dB (pondération A).",
+          "length_cm": "Longueur",
+          "length_cm_hint": "Pour le coquillage, mesurée déroulée, de la pointe à l’embouchure.",
+          "mouth_cm": "Largeur de l’embouchure",
+          "mouth_cm_hint": "D’un bord à l’autre de l’ouverture placée contre l’oreille.",
+          "skin_percent": "Ce qu’absorbe la peau",
+          "skin_percent_hint": "La part de l’énergie sonore que la peau et les cheveux absorbent devant l’embouchure. 10 % est notre hypothèse."
+        },
+        "tiles": {
+          "raised": "Sons renforcés",
+          "raised_note": "au moins 3 dB plus forts que dans la pièce, jusqu’à 2500 Hz",
+          "strongest": "Son le plus fort",
+          "strongest_note": "là où le bruit gagne le plus",
+          "louder": "Plus fort de",
+          "louder_note": "10 dB, c’est dix fois la puissance",
+          "lowest": "Son le plus grave",
+          "lowest_note": "le sommet le plus grave de la courbe",
+          "heard": "Parties audibles",
+          "heard_note": "sur {{all}} tiers d’octave entre 100 Hz et 2 kHz",
+          "volume": "Air dans le récipient",
+          "volume_note": "un cône contient un tiers du cylindre"
+        },
+        "sound_hint": "Baissez d’abord le volume. On entend un bruit artificiel jusqu’à 2500 Hz, filtré comme la courbe. Le niveau de la pièce ne s’entend pas ; si rien ne dépasse le seuil d’audition, tout reste muet. Rien n’est enregistré ni envoyé.",
+        "listen": "Que voulez-vous entendre ?",
+        "listens": {
+          "vessel": "Avec le récipient",
+          "bare": "Sans lui"
+        }
+      },
+      "sweet": {
+        "answer": "On entend la pièce. Il y a partout un léger bruit : la ventilation, la rue, des voix au loin. Presque toutes les hauteurs y sont à la fois. L’air du coquillage vibre très facilement à certaines d’entre elles, et celles-là deviennent plus fortes à l’oreille. D’autres arrivent plus faibles que sans coquillage. Il reste un bruit coloré.",
+        "silence": "Le coquillage ne produit donc aucun son, il ne fait que choisir. Placez-le dans la chambre sourde : la courbe reste la même, mais il n’y a plus rien à renforcer.",
+        "caption": "Coquillage et gobelet avec la même fente. Le gobelet renforce 355 Hz de 25,4 dB et 1797 Hz de 11,2 dB. Le coquillage renforce quatre sons d’au moins 3 dB : 313, 650, 1007 et 1375 Hz.",
+        "cup": "Une tasse y arrive aussi, elle sonne seulement autrement. Son son le plus grave ressort nettement, le suivant est plus de deux octaves plus haut : elle bourdonne plutôt. Dans le coquillage long et étroit, plusieurs sons se suivent de plus près et aucun ne s’impose autant : il bruisse plutôt.",
+        "swell": "Pourquoi pense-t-on à la mer ? Notre interprétation : la main n’est jamais tout à fait immobile. Quand la fente passe de 0,5 à 6 cm², le son le plus grave du coquillage va, dans le modèle, de 232 à 331 Hz. Le bruit devient plus clair et plus sombre, un peu comme des vagues qui vont et viennent."
+      },
+      "model": {
+        "spring": "Dans le gobelet et dans les récipients courts à fente étroite, l’air du récipient fait ressort pour le son le plus grave, et l’air de la fente oscille dessus comme une masse. C’est ainsi que sonne aussi une bouteille. Plus la fente est petite et le récipient grand, plus le son est grave.",
+        "lowest": "La formule de Helmholtz pour ce son. Elle vaut si le récipient est court par rapport à la longueur d’onde. Pour le long coquillage, elle donnerait environ 500 au lieu de 313 Hz : son son le plus grave est déjà la première onde stationnaire, rendue plus grave par la fente.",
+        "waves": "Au-dessus, des ondes stationnaires tiennent dans le récipient. Dans un coquillage s’enroule un conduit qui s’élargit vers l’embouchure. Saroj Kumar Rath et P. C. Naik le décrivent en 2009 comme un cône droit. Dans l’un de leurs coquillages, la spirale avait 3,6 cm de rayon au bout ouvert ; déroulée, cela fait 45 cm selon leur formule. C’est la longueur du nôtre.",
+        "series": "Quand le récipient est grand ouvert, le cône (f) a des sons à distances égales. Le cylindre (g) commence une octave plus bas et en saute un sur deux. Une fente étroite déplace tous les sons.",
+        "numbers": "Avec une fente de 3 cm², les sons du coquillage sont à 313, 650, 1007 et 1375 Hz, plus forts que dans la pièce de 12,1, 9,7, 6,5 et 3,6 dB. Entre les deux premiers, le bruit s’affaiblit de 14 dB au plus.",
+        "level": "Le niveau à l’oreille est celui de la pièce, plus ce que le récipient ajoute ou enlève à cette fréquence. Il n’amplifie pas comme un haut-parleur : il a besoin de la pièce.",
+        "body": "Et le sang dans les veines ? On dit souvent que c’est lui qu’on entend dans le coquillage. Wikipédia compte les bruits du corps parmi ce que l’on perçoit. L’acousticien Trevor Cox dit au contraire que, dans une chambre sourde, il n’entendrait rien avec le coquillage, faute de bruit ambiant. Notre modèle ne contient pas le corps ; il ne peut donc pas l’exclure.",
+        "real": "Nous n’avons pas trouvé de courbe mesurée d’un coquillage à l’oreille. Du coquillage de la collection de l’Université de l’Iowa, on dit qu’il a plusieurs résonances au-dessous de 300 Hz. Dans notre modèle, il y en a une au plus d’aussi grave. Nous ne savons pas pourquoi ; peut-être ce coquillage est-il plus long que notre cône, ou a-t-il plus de recoins.",
+        "to_bottles": "Comment l’air d’un récipient oscille comme un ressort, c’est ce que montre",
+        "to_pipes": "Des ondes stationnaires dans de longs tuyaux, il y en a dans",
+        "to_equalloud": "Pourquoi les sons graves doivent être plus forts pour être entendus, c’est ce que montre"
+      },
+      "computed": {
+        "source": "Tout est calculé pour chaque fréquence séparément, sans pas de temps. Le récipient et la fente se suivent : ce qui passe par la fente remplit le récipient.",
+        "series": "La pression à l’oreille divisée par la pression dans la pièce. Là où YZ approche −1, la fraction devient grande : c’est un son.",
+        "vessel": "La facilité avec laquelle l’air entre dans le cône (Y₁) et dans le cylindre (Y₂). Les pertes aux parois sont dans le nombre d’onde k ; pour le cône, nous prenons sa largeur moyenne.",
+        "opening": "La fente, calculée comme un trou rond de même surface : l’air qui s’y trouve et ses deux bouts. Celui du dehors rayonne aussi du son, c’est la perte R. Les nombres viennent de Neville Fletcher et d’autres (2006).",
+        "skin": "À Y s’ajoute la peau devant l’embouchure. Si elle absorbe la part a de l’énergie, on compte a/4 de la valeur d’une paroi ouverte. Nous cherchons les sons comme sommets de la courbe entre 60 et 2500 Hz.",
+        "noise": "Le bruit est aussi fort dans chaque tiers d’octave, donc dans chacun 14,8 dB plus faible que la pièce entière. Dans chacun, nous faisons la moyenne de ce qui arrive et la comparons au seuil de jeunes gens à l’ouïe fine (approximation d’Ernst Terhardt).",
+        "chosen": "Nos propres hypothèses sont : la largeur du coquillage, le bruit uniforme, une fente de 3 mm de profondeur, 10 % pour la peau, des parois de coquillage aussi rugueuses qu’un didgeridoo en bois (β = 12) et des parois de gobelet parfaitement lisses (β = 2,4).",
+        "left_out": "Ne sont pas dans le modèle : le conduit auditif avec sa propre résonance, présente aussi sans coquillage ; la courbure et les chambres du coquillage ; l’ombre de la tête ; les bruits du corps. Nous ne calculons pas au-dessus de 2500 Hz, car l’air des récipients larges oscille alors aussi en travers."
+      },
+      "symbols": {
+        "f1": "son le plus grave",
+        "c": "vitesse du son",
+        "A": "surface de la fente",
+        "V": "air dans le récipient",
+        "Le": "profondeur effective de la fente : un peu d’air devant et derrière oscille aussi",
+        "fn": "sons du cône",
+        "gn": "sons du cylindre",
+        "n": "numéro du son : 1, 2, 3…",
+        "L": "longueur du récipient",
+        "P": "niveau sonore à l’oreille et dans la pièce",
+        "p": "pression sonore à l’oreille et dans la pièce",
+        "lg": "logarithme de base 10",
+        "Y": "admittance de l’air du récipient, avec la peau",
+        "Z": "impédance de la fente",
+        "Y12": "admittance du cône et du cylindre",
+        "S": "surface de l’embouchure",
+        "k": "nombre d’onde avec les pertes à la paroi",
+        "beta": "rugosité de la paroi",
+        "d": "largeur moyenne du récipient",
+        "rho": "masse volumique de l’air",
+        "omega": "pulsation, 2π fois la fréquence",
+        "j": "unité imaginaire",
+        "t": "profondeur de la fente",
+        "D": "diamètre du trou rond",
+        "Zi": "inertie et rayonnement à un bout de la fente"
+      }
+    },
+    "checks": {
+      "cases": {
+        "seashell": {
+          "helmholtz": {
+            "title": "Un gobelet court, presque fermé",
+            "setting": "Gobelet de 5 cm de fond et 7 cm de large, fente de 0,5 cm².",
+            "reads": "La formule de Helmholtz : l’air de la fente sur le ressort de l’air du gobelet.",
+            "why": "Vérifie le son le plus grave dans le cas limite connu. La formule prend l’air du gobelet pour un seul ressort ; 5 % sont admis.",
+            "step": "La source ajoute 0,3 diamètre pour un bout du col. La fente a deux bouts ; on ajoute donc ici 0,6 diamètre à ses 3 mm."
+          },
+          "octave": {
+            "title": "Un cône grand ouvert : une octave",
+            "setting": "Coquillage de 60 cm de long et 3 cm de large, fente de 6 cm².",
+            "reads": "Un cône à pointe fermée sonne à peu près comme un tuyau ouvert : le deuxième son a une fréquence double.",
+            "why": "Distingue le cône du cylindre, où ce serait le triple. La fente est un peu plus étroite que l’embouchure ; 3 % sont donc admis."
+          },
+          "quarter": {
+            "title": "Un long tube, fermé d’un côté",
+            "setting": "Cylindre de 60 cm de long et 3 cm de large, fente de 6 cm².",
+            "reads": "Un quart de la longueur d’onde tient dans le tube, qui agit au bout ouvert comme s’il avait 0,3 diamètre de plus.",
+            "why": "Vérifie le cylindre comme tuyau bouché. La fente est un peu plus étroite que le tube ; 4 % sont donc admis."
+          },
+          "threshold": {
+            "title": "Le seuil d’audition à 1 kHz",
+            "setting": "La page telle qu’elle commence ; la barre à 1000 Hz.",
+            "reads": "La force que doit avoir un son de 1 kHz pour que de jeunes gens à l’ouïe fine l’entendent tout juste.",
+            "why": "Vérifie la ligne qui décide de ce qu’on entend."
+          },
+          "by_hand": {
+            "title": "Le gobelet à 500 Hz, recalculé",
+            "setting": "Gobelet de 10 cm de fond et 7 cm de large, fente de 3 cm², peau 10 %.",
+            "reads": "De combien 500 Hz sont plus faibles dans le gobelet que dans la pièce.",
+            "why": "Vérifie toute la chaîne, parois, peau et fente, par un second chemin.",
+            "step": "Les sources donnent parois et bouts un à un. Ici, on calcule avec des nombres réels : parties réelle et imaginaire à part, la tangente par l’angle double."
+          },
+          "silent": {
+            "title": "Pas de bruit, pas de mer",
+            "setting": "Le coquillage dans la chambre sourde, −12,4 dB.",
+            "reads": "Si le niveau à l’oreille est partout sous le seuil d’audition, zéro tiers d’octave est audible.",
+            "why": "Vérifie que le coquillage ne produit rien par lui-même. L’acousticien Trevor Cox prédit la même chose : sans bruit alentour, il n’y a rien à entendre."
+          }
+        }
+      },
+      "symbols": {
+        "seashell_c": "vitesse du son",
+        "seashell_L": "longueur du récipient",
+        "seashell_A": "surface de la fente",
+        "seashell_f1": "son le plus grave",
+        "seashell_V": "air dans le récipient",
+        "seashell_t": "profondeur de la fente",
+        "seashell_D": "diamètre du trou rond de même surface que la fente",
+        "seashell_f12": "les deux sons les plus graves",
+        "seashell_d": "largeur du tube",
+        "seashell_T": "seuil d’audition",
+        "seashell_fk": "fréquence",
+        "seashell_Y": "admittance de l’air du gobelet",
+        "seashell_YH": "admittance de la peau",
+        "seashell_Z": "impédance de la fente",
+        "seashell_S": "surface de l’embouchure",
+        "seashell_rho": "masse volumique de l’air",
+        "seashell_k": "nombre d’onde avec les pertes à la paroi",
+        "seashell_a": "part de l’énergie absorbée par la peau",
+        "seashell_j": "unité imaginaire",
+        "seashell_lg": "logarithme de base 10",
+        "seashell_N": "nombre de tiers d’octave audibles",
+        "seashell_PO": "niveau à l’oreille dans un tiers d’octave",
+        "seashell_PR": "niveau dans la pièce dans un tiers d’octave",
+        "seashell_p": "pression sonore à l’oreille et dans la pièce"
+      }
+    }
+  }
+}

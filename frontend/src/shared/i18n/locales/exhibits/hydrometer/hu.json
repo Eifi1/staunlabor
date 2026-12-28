@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "hydrometer": {
+      "at": {
+        "float": "Az egyik pohárban víz van, a másikban szőlőlé. Mindkettőben ugyanaz az úszó áll: lent vastag test, a talpában nehezékkel, fent vékony szár skálával. A lében magasabban áll. Ahol a felszín a szárat metszi, ott olvasható le, mennyi cukor van a lében.",
+        "set": "Tegye édesebbé a levet, hűtse vagy melegítse a két poharat, és válasszon vékonyabb vagy vastagabb szárat. A nagyító a felszínnél mutatja a skálát."
+      },
+      "view_scene": "Ugyanaz az úszó vízben és szőlőlében, a lében magasabban; mellette a skála a felszínnél, felnagyítva",
+      "view_stems": "Három szár skálája, 4, 6 és 8 mm vastagon: minél vékonyabb a szár, annál távolabb vannak a vonások",
+      "scene": {
+        "water": "Víz",
+        "juice": "Szőlőlé",
+        "lens": "A skála nagyítva",
+        "off": "A skála vége"
+      },
+      "stems": {
+        "name": "{{mm}} mm-es szár",
+        "ten": "10 °Oe: {{mm}} mm",
+        "last": "vége: {{last}} °Oe"
+      },
+      "play": {
+        "title": "Az édesebb lé magasabbra emel",
+        "hint": "Változtassa a cukrot, és figyelje, mennyire jön ki a szár a léből.",
+        "caption": "A szár színes vonása a nulla: 20 °C-os vízben pontosan a felszínnél áll. A poharakban a szélességeket kétszer akkorára rajzoltuk, mint a magasságokat. A nagyítóban minden kis vonás egy Oechsle-fok, vastag száron öt.",
+        "sugar": "Cukor a lében",
+        "stem": "A szár vastagsága",
+        "celsius": "A két pohár hőmérséklete",
+        "stem_hint": "Az úszó tömege mindig 40 g, és a szárra 170 mm skála fér. Mindkettőt mi választottuk.",
+        "celsius_hint": "A skála 20 °C-on érvényes.",
+        "reads": "Leolvasva a lében",
+        "sugar_read": "Cukor a leolvasás szerint",
+        "water_reads": "Leolvasva a vízben",
+        "density": "A lé sűrűsége 20 °C-on",
+        "displaced": "Kiszorított lé",
+        "degree": "Egy fok szélessége a felszínnél",
+        "alcohol": "Lehetséges alkohol a borban",
+        "status": {
+          "read": "A nulla {{mm}} mm-rel a lé fölött áll. Leolvasva: {{reads}} °Oechsle, azaz {{sugar}} g cukor literenként.",
+          "temperature": "{{celsius}} °C-on a leolvasás {{reads}} °Oechsle a helyes {{right}} helyett. Ebből {{sugar}} g cukorra következtetnénk literenként. Valójában {{real}} g van benne.",
+          "off": "A lé az egész skálát kiemeli. Ezen a száron a skála vége {{last}} °Oechsle."
+        }
+      },
+      "model": {
+        "intro": "Az úszó addig süllyed, amíg a kiszorított folyadék ugyanannyit nem nyom, mint ő maga. Ez Arkhimédész törvénye. A cukor sűrűbbé teszi a levet: egy liter többet nyom, mint egy liter víz. Az úszónak tehát kevesebbet kell kiszorítania, és magasabban áll.",
+        "float": "Az úszó tömege a folyadék sűrűsége szorozva a kiszorított térfogattal. A mi 40 g-os úszónk 40,1 cm³ vizet szorít ki, de csak 37,1 cm³ levet, ha literenként 180 g cukor van benne.",
+        "rise": "Amennyivel kevesebbet szorít ki, annyi jön ki a száron. Itt ez 2,9 cm³. Egy 6 mm vastag száron ez 104 mm.",
+        "degrees": "Az Oechsle-fok azt mondja meg, hány ezreddel sűrűbb a lé a víznél 20 °C-on. Literenként 180 g cukorral ez 79.",
+        "sugar": "Az úszó csak a sűrűséget ismeri, a cukrot nem. Mégis működik, mert a szőlőlében oldott anyag túlnyomórészt cukor. A savak és az ásványi anyagok is nyomnak egy keveset. Hogy melyik sűrűséghez mennyi cukor tartozik, azt táblázat adja meg.",
+        "harvest": "A szőlősgazdának ez fontos jel arra, mikor szüreteljen, a savtartalom és a szemek érettsége mellett. Svájc német nyelvű részén a borrendelet az ellenőrzött eredetmegjelölésű borokhoz legalább 15,8 °Brix értéket ír elő fehér szőlőnél, és 17,0 °Brix értéket vörösnél; a rendelet táblázata szerint ez 64,5 és 69,7 °Oechsle. A °Brix azt adja meg, hány gramm cukor van 100 g olyan tiszta cukoroldatban, amely ugyanolyan erősen töri a fényt. A szőlő átvételekor azonban nem úszóval mérnek, hanem refraktométerrel, amely a fénytörésből következtet a cukorra.",
+        "wine": "A kész borban a skála már nem érvényes. A cukorból alkohol lett, és az könnyebb a víznél."
+      },
+      "computed": {
+        "table": "A sűrűség, a cukor és a lehetséges alkohol a Nemzetközi Szőlészeti és Borászati Szervezet (OIV) szőlőmustra vonatkozó táblázatából való. Az oldal minden tizedik sort veszi, és köztük egyenesekkel számol. A táblázatok nem egyeznek teljesen: ugyanarra a lére a svájci rendelet 79,4 °Oechslét ad, az oldal 80,2-et. Egyes szövegek egyszerűen az 1000 fölötti grammokat számolják literenként. Ez majdnem 2 fokkal kevesebb, mert egy liter víz 20 °C-on csak 998 g.",
+        "warm": "A meleg lé kitágul és ritkább lesz, az úszó mélyebbre süllyed. Az üvege is tágul, de sokkal kevésbé. Az OIV megadja a vízre és a mustra, mennyivel tér el a leolvasás. A 180 g cukrot tartalmazó lében az úszó 30 °C-on 75,6 °Oechslét mutat 79,0 helyett, és ebből 171 g-ra következtetnénk.",
+        "correction": "Így adódik a 20 °C-os sűrűségből, mit mutat az úszó más hőmérsékleten. 20 °C alatt a korrekció negatív. Kissé magától a leolvasástól is függ. Ezért az oldal nyolcszor egymás után kiszámítja, utána már semmi sem változik.",
+        "left_out": "Kimaradt a lé, amely egy kicsit felkúszik a száron. A víz felületi feszültségével, 0,072 N/m-rel számolva egy 6 mm-es szárat nagyjából 5 mm-rel mélyebbre húz. Hogy ennek a peremnek melyik részén kell leolvasni, az a műszeren áll. Hiányoznak az erjedő lé gázbuborékai is. Azt pedig, hogyan édesedik a szőlő a tőkén, az oldal nem számítja ki."
+      },
+      "sweet": {
+        "answer": "Az úszó a levet méri le, és a cukor is benne van a súlyban. A trükk a vékony szár. A literenként 180 g cukrot tartalmazó lé nem egészen 8 %-kal sűrűbb a víznél. De az a kevés térfogat, amelyre az úszónak már nincs szüksége, mind a száron jön ki. Minél vékonyabb a szár, annál hosszabb ez a darab. Úgy nagyítja fel a különbséget, mint egy lupe.",
+        "caption": "Ugyanaz az úszó három szárral, a skála mindig 170 mm hosszú. A szélességeket kétszer akkorára rajzoltuk, mint a magasságokat. Lefelé a vonások sűrűsödnek.",
+        "degree": "Ilyen széles egy Oechsle-fok a száron. A fele olyan vastag szár keresztmetszete negyedakkora, és minden fok négyszer olyan széles lesz. Sűrűbb lében keskenyebb: 6 mm-es száron a nullánál 1,42 mm, 130 °Oechslénél 1,11 mm.",
+        "set": "Az ára a mérési tartomány. 4 mm-es száron a skála 56 °Oechsléig ér, 6 mm-esen 136-ig. Aki pontosan és széles tartományban akar mérni, annak több úszó kell: édes borokhoz és musthoz az OIV ötdarabos készletet ír elő, mindegyiket a sűrűség más-más szakaszára.",
+        "links": "Hogyan vizsgálta Arkhimédész felhajtóerővel az aranyat, miért süllyed el a búvár, és hogyan árulja el a fény a cukrot:"
+      },
+      "symbols": {
+        "m": "az úszó tömege, 40 g",
+        "rho": "a lé sűrűsége",
+        "rhoW": "a víz sűrűsége 20 °C-on, 0,998203",
+        "V": "a kiszorított térfogat",
+        "h": "milyen magasan áll a nulla a felszín fölött",
+        "A": "a szár keresztmetszete",
+        "n": "az Oechsle-fok",
+        "rhot": "a sűrűség, amelyet az úszó mutat",
+        "rho20": "a lé sűrűsége 20 °C-on",
+        "c": "a táblázat korrekciója",
+        "t": "a hőmérséklet",
+        "b": "egy fok szélessége a száron"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hydrometer": {
+          "table": {
+            "title": "Lé literenként 175 g cukorral: sűrűsége 1,0751",
+            "setting": "175 g cukor literenként, 20 °C.",
+            "reads": "A lé sűrűsége 20 °C-on.",
+            "why": "Az oldal egyeneseit az OIV táblázatának egy olyan sorával veti össze, amely az oldalon nem szerepel."
+          },
+          "swiss": {
+            "title": "A svájci borrendelet szerint: 79,4 °Oechsle",
+            "setting": "182,9 g cukor literenként. Mindkét táblázatban ez a 19,2 °Brix sora.",
+            "reads": "Az Oechsle-fok 20 °C-on.",
+            "why": "Két hivatalos táblázatot vet össze. Az oldal az OIV sűrűségével számol, és 80,2-et kap, majdnem 1 %-kal többet."
+          },
+          "alcohol": {
+            "title": "80 °Oechsléből 10,6 % alkohol lesz",
+            "setting": "182,5 g cukor literenként, ez 80,0 °Oechsle.",
+            "reads": "A lehetséges alkohol.",
+            "why": "Az OIV táblázatát a német Wikipédia adatával veti össze. Az oldal 10,8 %-ot kap. Hogy az élesztő mennyi alkoholt készít a cukorból, az feltevés, és a két forrás mást tesz fel."
+          },
+          "warm": {
+            "title": "27 °C-os lé: literenként 2,36 g-mal kevesebb",
+            "setting": "193,4 g cukor literenként, 27 °C. Az úszó 1,080 sűrűséget mutat.",
+            "reads": "A 20 °C-os és a mutatott sűrűség különbsége.",
+            "why": "Az OIV táblázatának egy olyan sorával veti össze, amely az oldal sorai között van. Az oldal egyenese 2,40-et ad."
+          },
+          "rise": {
+            "title": "Ennyire jön ki a szár: 109,5 mm",
+            "setting": "191,9 g cukor literenként, 20 °C, 6 mm-es szár.",
+            "reads": "A nulla magassága a lé fölött.",
+            "why": "Az utat ellenőrzi Arkhimédész törvényétől a szár vonásáig.",
+            "step": "40 g kiszorít 40 / 0,998203 = 40,072 cm³ vizet és 40 / 1,0818 = 36,975 cm³ levet. A különbség 3,097 cm³. A szár keresztmetszete π · 0,6² / 4 = 0,2827 cm²: 3,097 / 0,2827 = 10,95 cm."
+          },
+          "thin": {
+            "title": "Vastag száron egy fok csak 0,68 mm széles",
+            "setting": "191,9 g cukor literenként, 20 °C, 8 mm-es szár.",
+            "reads": "Egy fok szélessége a felszínnél.",
+            "why": "Azt ellenőrzi, hogy a kétszer olyan vastag szár negyedére nyomja össze a fokokat.",
+            "step": "4 mm-es, 0,12566 cm² keresztmetszetű száron egy fok 40 · 0,998203 / (1000 · 0,12566 · 1,0818²) = 0,2715 cm széles. 8 mm-nél a keresztmetszet négyszeres: 2,715 mm / 4 = 0,679 mm."
+          }
+        }
+      },
+      "symbols": {
+        "hydrometer_rho": "a lé sűrűsége",
+        "hydrometer_rhoW": "a víz sűrűsége 20 °C-on, 0,998203",
+        "hydrometer_s": "a cukor a lében",
+        "hydrometer_m": "az úszó tömege, 40 g",
+        "hydrometer_d": "a szár vastagsága",
+        "hydrometer_rho12": "a két szomszédos sor sűrűsége",
+        "hydrometer_s12": "a két szomszédos sor cukra",
+        "hydrometer_n": "az Oechsle-fok",
+        "hydrometer_a": "a lehetséges alkohol",
+        "hydrometer_a12": "a két szomszédos sor alkoholja",
+        "hydrometer_c": "a korrekció",
+        "hydrometer_rho20": "a sűrűség 20 °C-on",
+        "hydrometer_rhot": "a mutatott sűrűség",
+        "hydrometer_h": "milyen magasan áll a nulla a lé fölött",
+        "hydrometer_b": "egy fok szélessége a száron"
+      }
+    }
+  }
+}

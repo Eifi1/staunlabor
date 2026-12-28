@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "neutronbrake": {
+      "at": {
+        "neutron": "Un neutrón, una pieza de los núcleos atómicos sin carga eléctrica, atraviesa un material y choca con un núcleo tras otro. Recién salido de una fisión nuclear va a unos 20 000 km/s.",
+        "page": "Aquí usted elige el núcleo y mira choque a choque. En el plomo el neutrón rebota casi tan rápido como llegó. El núcleo del hidrógeno común pesa casi exactamente lo mismo que el neutrón: si este le da en el centro, se queda parado y el núcleo sigue volando en su lugar."
+      },
+      "view_hit": "Un neutrón choca con un núcleo atómico",
+      "view_journey": "Energía del neutrón después de cada choque",
+      "view_transfer": "Parte de la energía cedida según la masa del núcleo",
+      "play": {
+        "title": "Choque a choque",
+        "hint": "Haga chocar el neutrón con hidrógeno y luego con plomo. Después apunte usted: justo al centro.",
+        "again": "Nuevo neutrón",
+        "end": "Al final",
+        "nucleus": "Núcleo (masa, neutrón = 1)",
+        "nuclei": {
+          "hydrogen": "Hidrógeno (1)",
+          "deuterium": "Hidrógeno pesado (2)",
+          "carbon": "Carbono (12)",
+          "oxygen": "Oxígeno (16)",
+          "lead": "Plomo (207)"
+        },
+        "way": "Cómo da el neutrón",
+        "way_chance": "Al azar",
+        "way_aimed": "Apuntando",
+        "offset": "Distancia al centro",
+        "offset_hint": "0 da justo en el centro; con 1 las dos bolas solo se rozarían. Apuntando, todos los choques son iguales, algo que en la realidad nadie puede hacer.",
+        "hits": "Choques hasta ahora",
+        "hits_hint": "Deslice para saltarse choques.",
+        "loss_tile": "Pérdida por choque, de media",
+        "loss_aimed_tile": "Pérdida por choque",
+        "total_tile": "Choques de este neutrón hasta el final",
+        "mean_tile": "Choques, media de muchos neutrones",
+        "status": {
+          "start": "Todavía ningún choque: {{energy}}, {{speed}} km/s. Choques que le faltan a este neutrón hasta el final: {{total}}.",
+          "flying": "Tras el choque {{hits}} de {{total}}: {{energy}}, {{speed}} km/s. Es el {{share}} % de la velocidad inicial.",
+          "thermal": "Tras el choque {{hits}}, el último: {{energy}}, {{speed}} km/s. El neutrón se da ahora por frenado: no tiene más energía de la que corresponde al calor de una habitación.",
+          "stopped": "Un solo choque y el neutrón se queda parado. Toda su energía la tiene ahora el núcleo, igual de pesado."
+        }
+      },
+      "scene": {
+        "before": "Antes",
+        "after": "Después",
+        "neutron": "Neutrón",
+        "nucleus": "Núcleo:",
+        "caption": "Con rayas, el camino del neutrón antes del choque; en línea continua, los caminos de después, todos durante el mismo tiempo: cuanto más corta la huella, más lento. Antes de cada choque el neutrón se dibuja otra vez igual de rápido, por lento que ya sea. Cuanto más pesado el núcleo, mayor la bola; los núcleos no tienen este aspecto."
+      },
+      "journey": {
+        "hits": "Choques",
+        "warm": "Como una habitación: 0,025 eV",
+        "caption": "La energía de este neutrón tras cada choque; cada línea hacia arriba es mil veces más. Pálido, lo que falta. Con rayas, cómo baja de media en muchos neutrones. La escala acaba en 0,001 eV; lo que queda por debajo está en su base.",
+        "caption_aimed": "La energía de este neutrón tras cada choque; cada línea hacia arriba es mil veces más. Pálido, lo que falta. Apuntando, cada choque quita la misma parte. La escala acaba en 0,001 eV; allí está también un neutrón parado."
+      },
+      "transfer": {
+        "lost": "Energía cedida en un choque",
+        "mass": "Masa del núcleo (neutrón = 1)",
+        "caption": "Línea continua: dando en el centro. Con rayas: de media, cuando da el azar. H hidrógeno, D hidrógeno pesado, C carbono, O oxígeno, Pb plomo. Ningún núcleo es más ligero que el del hidrógeno; la parte izquierda vale para bolas."
+      },
+      "sweet": {
+        "equal": "No importa que el núcleo sea pesado, sino que pese lo mismo. Solo entonces un choque puede quitarle todo al neutrón. Un compañero cien veces más pesado le quita tan poco como uno cien veces más ligero, un 4 % como mucho.",
+        "why": "Un núcleo muy pesado apenas cede; el neutrón rebota como una pelota en la pared. Un compañero muy ligero sale disparado y solo puede llevarse poco. Si pesan lo mismo, los dos cambian de papel, como dos bolas de billar: una se queda y la otra sigue rodando.",
+        "count": "En este modelo un neutrón necesita de media estos choques hasta quedar frenado: 19 con hidrógeno, 26 con hidrógeno pesado, 116 con carbono, 152 con oxígeno, 1890 con plomo."
+      },
+      "model": {
+        "push": "En un choque elástico, el momento y la energía cinética de los dos juntos no cambian. Cuánto cede el neutrón depende solo de dos cosas: cuánto pesa el núcleo y cuán cerca del centro le da.",
+        "kept": "Esta parte de su energía conserva el neutrón: la menor si da en el centro (b = 0), toda si solo roza (b = 1). Con masas iguales α es cero; con plomo, 0,98.",
+        "chance": "En un material nadie apunta. El neutrón da en cualquier punto del disco del núcleo con la misma probabilidad, y así toda pérdida entre cero y la mayor posible es igual de probable.",
+        "mean": "De media se va la mitad de la mayor pérdida posible: el 50 % de la energía con hidrógeno, el 14 % con carbono, algo menos del 1 % con plomo.",
+        "water": "El agua frena, pues, por su hidrógeno: lo son dos de cada tres de sus átomos. Los núcleos de oxígeno le quitan al neutrón de media solo el 11 % por choque. También la parafina y muchos plásticos contienen mucho hidrógeno.",
+        "real": "En la realidad un núcleo pesado no es tan impotente como aquí. Un neutrón rápido puede excitarlo y perder así mucha más energía que con un simple rebote. Cuando ya es demasiado lento para eso, solo queda el rebote.",
+        "caught": "Frenado no significa desaparecido: también un neutrón lento sigue volando hasta que un núcleo lo captura. Y esta página cuenta choques, no centímetros; cuánto vuela entre dos depende del material.",
+        "to_cradle": "Bolas del mismo peso que se lo pasan todo:",
+        "to_reactor": "Qué hacen los neutrones en un reactor:",
+        "to_shielding": "Contra otra radiación el plomo sí ayuda:"
+      },
+      "computed": {
+        "system": "Aquí no hay ecuación diferencial, solo un cálculo tras otro: cada choque multiplica la energía por la parte que queda. El azar saca b² de manera uniforme entre 0 y 1. Se cuenta desde 2 MeV hasta 0,025 eV o menos, una ochentamillonésima parte.",
+        "decrement": "Como las partes se multiplican, se cuenta con logaritmos: ξ es cuánto baja de media el logaritmo de la energía por choque. Para el hidrógeno (α = 0) ξ = 1; para el plomo, 0,0096.",
+        "count": "N es la fórmula habitual; para el hidrógeno da 18,2. De media son algo más, porque el último choque casi siempre se pasa de la meta: 19,2. Aquí el añadido nunca supera un choque.",
+        "halving": "Una trampa: con hidrógeno un choque reduce la energía a la mitad de media, y con unas 26 mitades se llega. Sin embargo bastan de media 19 choques, porque algunos golpes de lleno quitan casi todo y ahorran muchos otros.",
+        "drawn": "Las bolas lisas son la imagen. En núcleos de verdad, toda pérdida hasta la mayor es igual de probable mientras el neutrón, visto desde el centro de masas común, salga igual de a menudo en todas las direcciones. La página lo supone a cualquier energía. Las masas están redondeadas a masas enteras de neutrón.",
+        "left_out": "Se deja fuera: que un neutrón puede excitar núcleos pesados y ser capturado, que los núcleos también se mueven, lo que cuenta al final del camino, y que el hidrógeno del agua está ligado en moléculas."
+      },
+      "symbols": {
+        "energies": "energía del neutrón antes y después del choque",
+        "E": "energía del neutrón antes del choque",
+        "b": "distancia al centro, de 0 a 1 (1: roce)",
+        "alpha": "menor parte de la energía que puede quedar",
+        "A": "masa del núcleo en masas de neutrón",
+        "loss": "energía perdida por choque, de media",
+        "xi": "bajada media de ln E por choque",
+        "N": "número de choques según la fórmula habitual",
+        "mean": "número de choques, media de muchos neutrones",
+        "ends": "energía al principio y en la meta"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "neutronbrake_E": "energía del neutrón antes del choque",
+        "neutronbrake_A": "masa del núcleo en masas de neutrón",
+        "neutronbrake_loss": "energía perdida por choque, de media",
+        "neutronbrake_xi": "bajada media de ln E por choque",
+        "neutronbrake_N": "número de choques según la fórmula habitual",
+        "neutronbrake_mean": "número de choques, media de muchos neutrones",
+        "neutronbrake_ends": "energía al principio y en la meta",
+        "neutronbrake_v": "velocidad del neutrón antes y después del choque",
+        "neutronbrake_speed": "velocidad del neutrón",
+        "neutronbrake_joule": "energía del neutrón (0,025 eV = 4,0·10⁻²¹ J)",
+        "neutronbrake_m": "masa del neutrón"
+      },
+      "cases": {
+        "neutronbrake": {
+          "kick": {
+            "title": "De vuelta del plomo",
+            "setting": "Plomo, apuntando al centro, un choque.",
+            "reads": "El núcleo pesa 207 veces más. El neutrón conserva 206/208 de su velocidad, el 99 %, y vuelve atrás.",
+            "why": "Comprueba el choque con la fórmula para dos bolas que chocan de frente. Solo el valor absoluto: el neutrón da la vuelta."
+          },
+          "half": {
+            "title": "La mitad con hidrógeno",
+            "setting": "Hidrógeno, al azar.",
+            "reads": "De media el neutrón pierde la mitad de su energía.",
+            "why": "Comprueba la pérdida media con la lección del MIT, que la obtiene de la distribución uniforme."
+          },
+          "hydrogen": {
+            "title": "18 choques con hidrógeno",
+            "setting": "Hidrógeno, al azar; la fórmula habitual.",
+            "reads": "De 2 MeV a 0,025 eV: ln 80 000 000 = 18,2, entre ξ = 1.",
+            "why": "Comprueba el número habitual de choques con la tabla de Wikipedia, que da choques enteros."
+          },
+          "carbon": {
+            "title": "114 choques con carbono",
+            "setting": "Carbono, al azar; la fórmula habitual.",
+            "reads": "Con A = 12, ξ = 0,158, y 18,2 entre 0,158 da 115,3.",
+            "why": "Comprueba la fórmula de ξ. La tabla toma ξ = 0,1589 y por eso da algo más de un choque menos."
+          },
+          "slow": {
+            "title": "La meta como velocidad",
+            "setting": "Un neutrón de exactamente 0,025 eV. No hay nada que ajustar.",
+            "reads": "De la energía y la masa sale la velocidad: 2,19 km/s.",
+            "why": "Comprueba el paso de energía a velocidad que muestra la línea de estado."
+          },
+          "mean": {
+            "title": "Un choque más de lo habitual",
+            "setting": "Hidrógeno, al azar, media de muchos neutrones.",
+            "reads": "A ln 80 000 000 = 18,2 se suma exactamente un choque: 19,2.",
+            "why": "Comprueba el añadido a la fórmula habitual donde se puede calcular a mano.",
+            "step": "Con masas iguales E′/E se reparte de manera uniforme entre 0 y 1. Entonces los choques, anotados uno tras otro sobre ln E, caen como sucesos al azar, uno por unidad de media. Por encima de la meta hay pues 18,2 de media, y se suma el choque que la rebasa."
+          }
+        }
+      }
+    }
+  }
+}

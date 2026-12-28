@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "hashing": {
+      "at": {
+        "task": "Le han enviado un archivo: un contrato, un programa, una foto. ¿Sigue exactamente como cuando salió? Compararlo todo carácter por carácter es pesado, y a menudo falta el original.",
+        "page": "Por eso los archivos tienen una huella: un procedimiento convierte un texto de cualquier longitud en un número de siempre 256 bits, es decir, 256 ceros y unos. Cambie abajo una sola letra y vea qué queda de la huella."
+      },
+      "view_prints": "Dos cuadrados de 256 casillas cada uno, las huellas de los dos textos, y un tercero que muestra las casillas en que se diferencian",
+      "view_course": "Gráfico: en cuántos bits se diferencian las dos huellas después de cada ronda, con una línea discontinua en la mitad",
+      "view_trail": "Dos paneles con una fila por ronda: los bits en que se diferencian las palabras nuevas A y E de los dos textos",
+      "view_search": "Gráfico: cuántos intentos hacen falta de media hasta que una huella corta aparece por segunda vez, según su longitud",
+      "play": {
+        "title": "Cambiar una letra",
+        "hint": "Escriba sus propios textos o elija un cambio. La huella se forma en 64 rondas; puede dejarlas pasar una a una.",
+        "text": "Texto 1",
+        "text_hint": "Como máximo {{most}} bytes. Una letra sin acento ocupa uno, una ü dos, un carácter chino tres.",
+        "changed": "Texto 2",
+        "change": "El texto 2 es el texto 1 con …",
+        "changes": {
+          "letter": "otra letra final",
+          "swap": "dos letras intercambiadas",
+          "stop": "un punto al final",
+          "none": "ningún cambio"
+        },
+        "rounds": "Rondas calculadas",
+        "rounds_hint": "Después de 64 rondas la huella está terminada. Antes se ve el cálculo por dentro.",
+        "caption_prints": "Cada casilla es un bit, rellena si es un uno. A la derecha están rellenas las casillas en que las dos huellas se diferencian.",
+        "hex_first": "Huella del texto 1, tal como se escribe",
+        "hex_second": "Huella del texto 2; en negrita: distinto de la otra",
+        "caption_course": "Cuántos bits se diferencian después de cada ronda. Línea discontinua: la mitad, 128 de 256.",
+        "status": {
+          "same": "Dos veces el mismo texto, dos veces la misma huella.",
+          "none": "Tras la ronda {{round}} de 64 aún no le ha tocado al lugar cambiado: ninguna diferencia.",
+          "some": "Tras la ronda {{round}} de 64, bits distintos: {{bits}} de 256.",
+          "full": "Terminado: {{bits}} de 256 bits son distintos, es decir, el {{share}} %. Los textos no son iguales."
+        },
+        "tiles": {
+          "bits": "Bits distintos",
+          "share": "Proporción",
+          "first_sum": "Suma de letras del texto 1",
+          "second_sum": "Suma de letras del texto 2"
+        }
+      },
+      "search": {
+        "title": "Buscar un doble",
+        "hint": "Acorte la huella a sus primeros bits. Entonces pronto aparece otro texto con la misma. La página prueba por orden los textos «1», «2», «3», etcétera.",
+        "caption": "Líneas: los intentos que hacen falta de media. Puntos: los que hicieron falta aquí. La escala de la izquierda va de diez en diez veces.",
+        "short": "Longitud en bits",
+        "short_hint": "Un bit más duplica el número de huellas posibles. La huella entera tiene 256 bits.",
+        "own": "Huella corta del texto 1:",
+        "match": "El número {{number}} tiene la misma. Esos son los intentos que hicieron falta; de media serían {{mean}}.",
+        "twins": "Una pareja cualquiera llega mucho antes: los números {{one}} y {{other}} coinciden, tras {{other}} intentos. De media serían {{mean}}."
+      },
+      "chart": {
+        "first": "Texto 1",
+        "second": "Texto 2",
+        "apart": "Diferencia",
+        "bits": "Bits distintos",
+        "rounds": "Rondas calculadas",
+        "word_a": "palabra nueva A",
+        "word_e": "palabra nueva E",
+        "tries": "Intentos",
+        "match": "igual que el texto 1",
+        "twins": "una pareja cualquiera",
+        "short": "Longitud de la huella en bits"
+      },
+      "model": {
+        "intro": "Se calcula con SHA-256, un procedimiento publicado por el NIST, el organismo de normas de Estados Unidos. No encierra ningún secreto: cualquiera puede calcular la huella de un texto y obtiene la misma.",
+        "words": "El texto se escribe como una serie de bits y se extiende a 64 palabras de 32 bits, una por ronda. Al lado hay otras ocho palabras, de a a h, que empiezan con números fijos. En cada ronda todas avanzan un lugar y dos se calculan de nuevo:",
+        "round": "Las sumas se desbordan: lo que pasa de 32 bits se pierde. Así, cada ronda añade una palabra del texto y la mezcla con todo lo anterior.",
+        "turns": "Girar y combinar reparte un bit cambiado entre tres lugares.",
+        "spread": "Un ejemplo: «Staunlabor» y «Staunlabos» se diferencian en un solo bit. Le toca en la ronda 3, y después hay 3 bits distintos. Tras la ronda 4 son 21, tras la ronda 5 son 61, tras la ronda 7 ya 127. El número no crece más, oscila en torno a la mitad.",
+        "half": "Más diferencia que la mitad volvería a ser un patrón: si todos los bits estuvieran invertidos, se sabría todo. Si cada bit es como echar una moneda al aire, de media 128 son distintos, y por lo general el número se aparta de ahí como mucho en unos 8.",
+        "exist": "Tiene que haber dobles, porque hay más textos que huellas. La cuestión es solo cuánto hay que buscar. O bien se busca un texto para una huella dada:",
+        "match": "Con 12 bits son 4096 intentos.",
+        "twins": "O bien basta una pareja cualquiera. Entonces cada texto nuevo cuenta frente a todos los anteriores, y va mucho más rápido: con 12 bits, tras 81 intentos de media.",
+        "whole": "La huella entera tiene 2²⁵⁶ posibilidades, un número de 78 cifras. Supongamos que alguien prueba un billón de textos por segundo: hasta la primera pareja tardaría de media más de 10¹⁹ años, un número de 20 cifras.",
+        "older": "Esto vale mientras no haya nada mejor que probar. Para SHA-1, un procedimiento más antiguo, se halló un atajo: en 2017 unos investigadores presentaron dos archivos distintos con la misma huella. Según Wikipedia, no se conoce ningún ataque así contra el SHA-256 completo.",
+        "link_birthday": "Por qué una pareja cualquiera llega tanto antes lo muestra"
+      },
+      "computed": {
+        "block": "Un texto de 55 bytes como máximo cabe en un bloque de 64 bytes, junto con una marca final y su longitud. Los archivos más largos se incorporan bloque a bloque; esta página se limita a uno para que se vea todo el cálculo.",
+        "look": "Al final se suman a las ocho palabras los números iniciales fijos. La página lo hace también después de cada ronda anterior. Esos estados intermedios son nuestra manera de mirar dentro del cálculo; solo el último es una huella SHA-256.",
+        "count": "Así cuenta la página cuántos bits son distintos después de r rondas.",
+        "search": "Para la búsqueda, la página calcula de verdad una huella tras otra. Las medias suponen que cada huella es como sacada por sorteo.",
+        "left_out": "No se muestran: archivos de varios bloques, las firmas digitales ni los procedimientos lentos a propósito para contraseñas."
+      },
+      "sweet": {
+        "answer": "Se nota en la huella: se calcula de nuevo y se compara con la que se anotó antes. Si es distinta, el archivo ha cambiado. Si es igual, el archivo también lo es, prácticamente con seguridad, y para ello no hizo falta el original.",
+        "trick": "El truco es la avalancha. Al principio, un bit cambiado está solo en dos palabras nuevas. Cada ronda construye con ellas las siguientes, y tras pocas rondas la diferencia está en todas partes. Por eso un cambio pequeño no parece pequeño, y nadie puede acercarse a tientas a la huella que desea.",
+        "caption": "La avalancha de sus dos textos, una fila por ronda, hasta la ronda elegida: relleno donde se diferencian los bits de las palabras nuevas.",
+        "sweep": "¿Es solo casualidad con este cambio? La página ha invertido uno a uno los {{flips}} bits del texto 1. Siempre fueron distintos entre {{low}} y {{high}} bits de la huella, {{mean}} de media.",
+        "trust": "Queda una condición: la huella anotada debe venir de un lugar en el que confíe. Quien cambia el archivo y también la huella de al lado pasa inadvertido.",
+        "passwords": "También las contraseñas se guardan como huellas, para que una lista robada no las revele enseguida. Pero SHA-256 solo es demasiado rápido para eso: se podrían probar demasiadas contraseñas. Se usan procedimientos lentos a propósito y se mezcla con cada contraseña un número aleatorio propio.",
+        "link_barcode": "La suma de las letras es la comprobación más sencilla, pero no nota que dos letras cambien de lugar: «Staunlabor» y «Staunlabro» suman ambos 1051. Una cifra de control que nota mucho de eso la muestra",
+        "link_blockchain": "Huellas que se sujetan unas a otras las encuentra aquí:"
+      },
+      "symbols": {
+        "words": "las ocho palabras antes de la ronda, de 32 bits cada una",
+        "fresh": "las dos palabras nuevas",
+        "wt": "palabra del texto a la que le toca en la ronda t",
+        "kt": "número fijo de la ronda t, de la raíz cúbica de un primo",
+        "ch": "elección: donde e tiene un uno vale el bit de f; si no, el de g",
+        "maj": "mayoría: el bit que está al menos dos veces en a, b y c",
+        "sums": "sumas intermedias",
+        "turned": "la palabra a, girada n lugares a la derecha; lo que sale por la derecha vuelve a entrar por la izquierda",
+        "xor": "o lo uno o lo otro: un uno donde los bits son distintos",
+        "nbar": "número medio de bits distintos",
+        "s": "desviación habitual respecto a él",
+        "n1": "intentos de media hasta que un texto tiene la huella dada",
+        "n2": "intentos de media hasta que dos textos coinciden",
+        "b": "longitud de la huella en bits",
+        "nr": "número de bits distintos después de r rondas",
+        "xy": "palabra número i del texto 1 y del texto 2 después de r rondas",
+        "hi": "número inicial fijo, de la raíz de un primo",
+        "ones": "cuenta los unos de una palabra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hashing": {
+          "abc": {
+            "title": "El ejemplo del organismo de normas: «abc»",
+            "setting": "El texto 1 es «abc», las 64 rondas.",
+            "reads": "Los ocho primeros caracteres de la huella del texto 1, ba7816bf, leídos como número.",
+            "why": "Comprueba todo el cálculo: el NIST ha publicado la huella de «abc». Un solo error en 64 rondas y ya nada coincidiría."
+          },
+          "empty": {
+            "title": "También la nada tiene huella",
+            "setting": "El texto 1 está vacío, las 64 rondas.",
+            "reads": "Los ocho primeros caracteres de la huella del texto 1, e3b0c442, leídos como número.",
+            "why": "Comprueba la marca final y la longitud: con el texto vacío, el bloque consta solo de ellas."
+          },
+          "halfway": {
+            "title": "En pleno cálculo: tras la ronda 32",
+            "setting": "El texto 1 es «abc», 32 rondas.",
+            "reads": "Los ocho primeros caracteres de la huella del texto 1 en la ronda 32, ddbd225c, leídos como número.",
+            "why": "Comprueba el control de las rondas: el NIST también ha publicado cada estado intermedio.",
+            "step": "El NIST da la palabra A tras la ronda 32 como 73b33bf5. Como al final, se suma el número inicial 6a09e667; resulta ddbd225c."
+          },
+          "half": {
+            "title": "La mitad de todos los bits: 128",
+            "setting": "El texto 1 es «Staunlabor», cada uno de sus 80 bits invertido una vez.",
+            "reads": "La media en la parte sobre el truco.",
+            "why": "Comprueba la avalancha: con un buen procedimiento cada bit cambia con probabilidad un medio. La media de 80 recuentos puede desviarse un 1,4 %.",
+            "step": "256 bits, cada uno distinto con probabilidad ½: de media 256 · ½ = 128."
+          },
+          "match": {
+            "title": "Un doble del texto 1: 4096 intentos",
+            "setting": "La huella acortada a 12 bits.",
+            "reads": "La media en la primera frase bajo el control de la longitud.",
+            "why": "Comprueba la línea superior del gráfico.",
+            "step": "Cada intento acierta con probabilidad 2⁻¹². Hasta el primer acierto hace falta de media el inverso: 4096."
+          },
+          "twins": {
+            "title": "Una pareja cualquiera: 81 intentos",
+            "setting": "La huella acortada a 12 bits.",
+            "reads": "La media en la segunda frase bajo el control de la longitud.",
+            "why": "Comprueba la línea inferior del gráfico, el problema del cumpleaños con 4096 días en el año.",
+            "step": "La página suma término a término; aquí está en su lugar la serie del matemático Ramanujan, con M = 4096. Da 80,88."
+          }
+        }
+      },
+      "symbols": {
+        "hashing_f0": "los primeros 32 bits de la huella",
+        "hashing_f32": "lo mismo después de 32 rondas",
+        "hashing_h0": "número inicial fijo, 6a09e667",
+        "hashing_a32": "palabra A después de la ronda 32",
+        "hashing_nbar": "número medio de bits distintos",
+        "hashing_n1": "intentos de media hasta un texto con una huella dada",
+        "hashing_n2": "intentos de media hasta una pareja igual cualquiera",
+        "hashing_b": "longitud de la huella en bits, aquí 12",
+        "hashing_m": "número de huellas posibles"
+      }
+    }
+  }
+}

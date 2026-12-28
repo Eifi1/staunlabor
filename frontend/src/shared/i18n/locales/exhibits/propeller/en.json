@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "propeller": {
+      "view_scene": "A propeller from the side: the stream comes in wide and slow and leaves narrow and fast",
+      "view_chart": "The least power over the propeller’s diameter, at a standstill and at 20 m/s",
+      "at": {
+        "scales": "A propeller pushes against a scale, and a meter shows its power. Then a larger one takes its place. The scale shows the same thrust, but the meter shows less, and the wind behind it has become gentler.",
+        "page": "On this page you choose how large a circle the blades sweep, how hard it should push and how fast the vehicle travels, in air or in water. The dots in the drawing are the air or the water on its way through."
+      },
+      "play": {
+        "title": "Same thrust, another disc",
+        "hint": "Enlarge the disc and watch the power and the speed behind the propeller.",
+        "caption": "The dots run from left to right, slower than in reality, and never faster than they do at 40 m/s. Far ahead, where the stream almost stands still, they are left out. The arrow is the thrust. The size of the disc is not to scale.",
+        "enlarge": "Disc times four",
+        "medium": "The propeller turns in",
+        "media": {
+          "air": "Air",
+          "water": "Sea water"
+        },
+        "diameter_m": "Diameter",
+        "diameter_m_hint": "The circle the blades sweep. Twice the diameter means four times the area.",
+        "thrust_n": "Thrust",
+        "thrust_n_hint": "The force with which the propeller pushes. On Earth 1000 N hold up about 100 kg.",
+        "speed_m_s": "Speed of travel",
+        "speed_m_s_hint": "How fast the vehicle is going. At 0 it hovers on the spot or is moored.",
+        "tiles": {
+          "power": "Least power",
+          "fourfold": "With four times the disc",
+          "useful": "Share that propels",
+          "flow": "Through the disc",
+          "area": "Area of the disc",
+          "density": "Density"
+        },
+        "status": {
+          "rest": "At a standstill this thrust costs at least {{power}}. With four times the disc it would be half: {{four}}.",
+          "moving": "At {{speed}} m/s this thrust costs at least {{power}}. Of that, {{useful}} % moves the vehicle; the rest stays behind in the jet.",
+          "fourfold": "With four times the disc it would be {{four}}.",
+          "spent": "A still larger disc would bring almost nothing here.",
+          "rough": "The jet is faster than 100 m/s: with air that fast the model becomes inaccurate.",
+          "nearly_all": "At {{speed}} m/s this thrust costs at least {{power}}. Almost all of it moves the vehicle."
+        }
+      },
+      "scene": {
+        "thrust": "Thrust",
+        "power": "at least",
+        "ahead": "far ahead",
+        "disc": "in the disc",
+        "behind": "far behind"
+      },
+      "chart": {
+        "power": "least power in kW",
+        "size": "diameter in m",
+        "rest": "at a standstill",
+        "cruise": "at 20 m/s",
+        "caption": "For 1000 N in air, both axes logarithmic. The dots belong to diameters of 2 m and 4 m, that is, to four times the disc."
+      },
+      "sweet": {
+        "air": "A propeller pushes by throwing air or water backwards. For the thrust, what counts is the mass per second times its speed. For the energy that goes off in the jet, the speed counts squared. So twice as much air at half the speed pushes just as hard and costs only half as much. At a standstill that takes four times the disc, because the air then also goes through more slowly.",
+        "rest": "At a standstill: the least power falls with the square root of the area. A denser medium helps in the same way. With a diameter of 2 m, 1000 N cost 11.4 kW in air and only 0.39 kW in sea water.",
+        "moving": "Under way the gain is smaller. At 20 m/s, 20 kW go into the travel alone, and no disc changes that. With 2 m it takes at least 25.2 kW in all, with 4 m still 21.5 kW.",
+        "ship": "Ships are slow and need a great deal of thrust, so size pays for them. The engine builder MAN works it out for an oil tanker of 80,000 tonnes deadweight sailing at 14.5 knots: the largest propeller that fits measures 7.2 m and needs 8820 kW. With 7.4 m it would be 8690 kW. The hull sets the limit: the propeller needs clearance from it and should stay fully under water even when the ship is empty."
+      },
+      "model": {
+        "intro": "The model replaces the propeller by a thin disc that pushes evenly on everything that flows through it. How many blades there are and how fast they turn does not come into it. So the result is a lower limit for any open propeller of that size.",
+        "thrust": "Top: what goes through the disc in a second is density times area times speed. Bottom: the thrust is this mass times all the speed it gains. Half of that, v, it already has in the disc; the other half is added behind it.",
+        "power": "The power has two parts. The first moves the vehicle, the second stays behind as a jet. Only the second is made smaller by a larger disc.",
+        "numbers": "As the page opens, with 2 m and 1000 N at a standstill, 44 kg of air go through in a second. In the disc the air moves at 11.4 m/s, far behind it at 22.8 m/s. With 4 m it is 88 kg a second, and far behind only 11.4 m/s remain.",
+        "helicopters": "For helicopters, what counts is how much weight comes on each square metre of the rotor’s circle. Fully loaded it is 14 kg for the light Robinson R22 and 71 kg for the heavy Mil Mi-26. To hover, the R22 needs at least 73 W for each kilogram in this model, the Mi-26 165 W.",
+        "atlas": "In 2013 the helicopter Atlas flew on muscle power alone, on four rotors of 20.4 m diameter each. It weighed 55 kg, plus the pilot. With 80 kg for him the model gives 851 W. The team had predicted 550 W on average and needed just over 700 W in flight. That it can be less than in the model is due to the ground close by: it helps the rotor, and this page does not reckon with that.",
+        "to_helicopter": "Why a helicopter needs another, small rotor at the back:",
+        "to_jetengine": "The same idea in an aeroplane, with a fan instead of a propeller:",
+        "to_windturbine": "A wind turbine is large because it takes power out of the wind instead of putting it in:",
+        "left_out": "Every real propeller needs more. The blades have drag, the jet spins, and something is lost at the tips. Larger blades are heavier and have more drag, so there is a best size for each purpose. Also missing are very fast air, bubbles of vapour in water, and the hull, in whose wake a ship’s propeller turns."
+      },
+      "computed": {
+        "system": "Given are thrust, area, speed of travel and density. Together the two equations for mass and thrust are quadratic in v, and only one solution is positive.",
+        "solved": "The speed added by the time the stream is in the disc. At a standstill V is zero and only the root remains. The faster the travel, the smaller v becomes.",
+        "browser": "The page works with this formula in the browser. The two ends of the stream and the speed in the disc come from the model. The passage in between is drawn: this is how the speed rises along the axis of an even tube of vortices."
+      },
+      "symbols": {
+        "flow": "mass that goes through the disc in a second",
+        "rho": "density of air or water",
+        "A": "area of the disc",
+        "V": "speed of travel",
+        "v": "speed added by the time the stream is in the disc",
+        "T": "thrust",
+        "P": "least power"
+      }
+    },
+    "checks": {
+      "cases": {
+        "propeller": {
+          "static": {
+            "title": "80 N at a standstill cost at least 860 W",
+            "setting": "A propeller 0.6 m across, 80 N, at a standstill, air at sea level",
+            "reads": "Power is thrust times the speed in the disc.",
+            "why": "Checks the power at a standstill against a textbook’s worked example. The measured propeller there needs 1.35 kW, clearly more than this minimum."
+          },
+          "flight": {
+            "title": "An aircraft propeller at 55 m/s",
+            "setting": "Diameter 2 m, 1800 N, 55 m/s, air of 1.18 kg/m³",
+            "reads": "Power is thrust times travel plus thrust times the speed added in the disc.",
+            "why": "Checks the power under way. Of the 106.4 kW, 99 kW move the aircraft."
+          },
+          "small": {
+            "title": "Two sizes: the small propeller",
+            "setting": "Diameter 1.5 m, 2000 N, 45 m/s, air of 1.10 kg/m³",
+            "reads": "Power is thrust times travel plus thrust times the speed added in the disc.",
+            "why": "Checks what the size does, together with the next example."
+          },
+          "large": {
+            "title": "Two sizes: the large propeller",
+            "setting": "Diameter 2.2 m, otherwise as the small one",
+            "reads": "Power is thrust times travel plus thrust times the speed added in the disc.",
+            "why": "Checks that the larger propeller needs 9.3 kW less. The textbook also names what stands against it: the blades’ drag, the speed of the tips, weight and ground clearance."
+          },
+          "boat": {
+            "title": "What a small boat’s propeller puts to use",
+            "setting": "Diameter 0.3 m, 1000 N, 4 m/s, sea water",
+            "reads": "The share that moves the boat depends only on the thrust in relation to area, density and the square of the speed.",
+            "why": "Checks the useful share in water with the formula from MIT lecture notes. The boat’s numbers are ours."
+          },
+          "fourfold": {
+            "title": "Four times the disc, half the power",
+            "setting": "Diameter 4 m instead of 2 m, 1000 N, at a standstill",
+            "reads": "Four times the area under the root makes half of the power.",
+            "why": "Checks the sentence this page is about.",
+            "step": "At a standstill the speed far behind is twice that in the disc. From this follows a power of 11.4 kW for 2 m. Four times the area halves it to 5.7 kW."
+          }
+        }
+      },
+      "symbols": {
+        "propeller_P": "least power",
+        "propeller_T": "thrust",
+        "propeller_rho": "density of air or water",
+        "propeller_A": "area of the disc",
+        "propeller_V": "speed of travel",
+        "propeller_v": "speed added by the time the stream is in the disc",
+        "propeller_eta": "share of the power that moves the vehicle",
+        "propeller_P4": "least power with four times the disc"
+      }
+    }
+  }
+}

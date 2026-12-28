@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "patina": {
+      "at": {
+        "roof": "Un tetto di rame nuovo ha una lucentezza rossastra. Presto diventa bruno e lo resta a lungo. Solo dopo anni o decenni diventa verde, e da allora il suo aspetto non cambia quasi più.",
+        "page": "Qui trecento anni passano in venti secondi. A sinistra c’è la casa, a destra una sezione molto ingrandita del suo tetto: in basso il rame, sopra uno strato bruno e uno verde, spessi insieme solo una frazione di millimetro."
+      },
+      "view_roof": "Casa con tetto di rame e sezione ingrandita del tetto: rame, strato bruno, strato verde",
+      "view_chart": "Grafico: rame perduto, strato bruno e strato verde in trecento anni; le curve salgono prima in fretta, poi più lentamente o non più",
+      "view_slower": "Barre: anni che servono all’aria di città per il 1°, 5°, 10°, 20° e 30° micrometro di rame; ogni barra è più alta della precedente",
+      "play": {
+        "title": "Far invecchiare il tetto",
+        "hint": "Faccia scorrere gli anni e osservi lo strato verde. Cambi poi luogo o lasci che la pioggia porti via più rame.",
+        "place": "Dove si trova la casa?",
+        "places": {
+          "industry": "Zona industriale",
+          "town": "Città",
+          "country": "Campagna"
+        },
+        "years": "Età del tetto",
+        "years_unit": "anni",
+        "runoff": "Rame portato via dalla pioggia",
+        "runoff_unit": "g/m² all’anno",
+        "runoff_hint": "A Stoccolma sono stati misurati da 1,0 a 1,5 g/m² all’anno. Qui si assume 1,3 per tutti e tre i luoghi; dove piove poco sarà probabilmente meno.",
+        "ratio": "Strato verde rispetto al bruno",
+        "ratio_hint": "Lo spessore dello strato verde diviso per quello del bruno. Su lamiera di rame pura e moderna è circa 1,1; su otto tetti antichi andava da 1,1 a 10,6.",
+        "caption": "A destra la sezione: la barra verticale accanto indica la scala, che cambia con lo spessore. Tratteggiato: fin dove arrivava il rame quando il tetto era nuovo. Le tinte sono scelte liberamente.",
+        "chart_caption": "La linea punteggiata è a 12 µm: da questo spessore lo strato verde nasconde del tutto il bruno. Si è misurato al massimo per poco più di dieci anni; tutto il resto è la stessa formula prolungata.",
+        "status": {
+          "fresh": "Il rame è nuovo e lucido. Che cosa ne farà l’aria?",
+          "darkens": "Anno {{years}}: il rame si scurisce. Lo strato bruno è spesso {{brown}} µm; da {{dark}} µm in poi non diventa più scuro.",
+          "brown": "Anno {{years}}: il bruno non è ancora nascosto. Lo strato verde che lo copre è spesso {{layer}} µm e deve arrivare a {{cover}} µm. Nel modello ci arriva dopo circa {{green}} anni.",
+          "brown_never": "Anno {{years}}: lo strato verde è spesso {{layer}} µm. Nel modello non arriva mai a {{cover}} µm, perché la pioggia porta via troppo rame.",
+          "green": "Anno {{years}}: il tetto è tutto verde. Il prossimo anno costerà altri {{coming}} µm di rame, di cui la pioggia ne porta via {{washed}} µm.",
+          "steady_green": "Anno {{years}}: il tetto è verde e lo strato non cresce più. Ciò che l’aria toglie ancora al rame lo porta via la pioggia.",
+          "steady_bare": "Anno {{years}}: lo strato non cresce più, la pioggia porta via tutto il nuovo. Il verde resta a {{layer}} µm; per coprire tutto ne servirebbero {{cover}} µm."
+        },
+        "tiles": {
+          "green": "Strato verde",
+          "brown": "Strato bruno",
+          "loss": "Rame perduto",
+          "coming": "Perdita del prossimo anno",
+          "covered": "Tutto verde dopo",
+          "steady": "Lo strato non cresce più dopo"
+        },
+        "never": "mai nel modello",
+        "beyond": "non in {{years}} anni"
+      },
+      "scene": {
+        "green": "strato verde: {{um}} µm",
+        "brown": "strato bruno: {{um}} µm",
+        "copper": "rame",
+        "once": "superficie iniziale; {{um}} µm perduti"
+      },
+      "chart": {
+        "loss": "rame perduto",
+        "green": "strato verde",
+        "brown": "strato bruno",
+        "axis_x": "età del tetto in anni"
+      },
+      "slower": {
+        "axis_y": "anni per quel solo micrometro",
+        "axis_x": "quale micrometro di rame",
+        "caption": "Quanto impiega nel modello l’aria di città per un singolo micrometro di rame: poco più di mezzo anno per il primo, quasi cinque anni per il trentesimo."
+      },
+      "model": {
+        "intro": "Aria, acqua e inquinamento trasformano il rame in superficie. Gran parte di ciò che si forma resta attaccata e protegge il rame sottostante: più ce n’è già, più lentamente si va avanti.",
+        "loss": "È il rame consumato dopo il tempo t. Poiché n è minore di 1, ogni anno costa meno del precedente: in città il primo 1,37 µm, il centesimo solo circa 0,2 µm.",
+        "brown": "Dapprima il rame si unisce all’ossigeno e forma cuprite, Cu₂O. Questo strato va dal bruno al nero e sta sempre direttamente sul metallo.",
+        "green": "Sopra cresce il verde. In aria con anidride solforosa è soprattutto brochantite, Cu₄SO₄(OH)₆: rame con zolfo, ossigeno e idrogeno dalla pioggia e dall’aria. È verde perché al suo rame mancano due elettroni; nella cuprite bruna ne manca solo uno.",
+        "balance": "Ciò che resta del rame consumato, tolta la parte della pioggia, sta nei due strati. Sono più spessi del rame da cui provengono: 1 µm di rame dà 1,64 µm di strato bruno o 4,0 µm di strato verde.",
+        "cover": "Ecco perché il tetto è prima bruno e poi verde: per il bruno pieno bastano 0,8 µm, che in città ci sono già nel primo semestre. Il verde deve essere spesso 12 µm perché non traspaia più nulla, e nel modello ci vogliono 34 anni.",
+        "verdigris": "Non è verderame, anche se spesso lo si chiama così. Il vero verderame si forma con l’acido acetico e si scioglie in acqua; la patina di un tetto quasi no.",
+        "others": "Al rame dunque la sua patina giova. La ruggine del ferro invece è friabile e protegge poco.",
+        "link_rust": "Come un altro metallo protegge il ferro lo mostra"
+      },
+      "computed": {
+        "places": "I tre luoghi sono misurati: in Macedonia del Nord lastre di rame sono rimaste all’aperto per anni e poi sono state pesate. A e n vengono dalle serie di Veles (industria; n = 0,76), Bitola (città; 0,673) e Demir Kapija (campagna; 0,631). Nel primo anno vi si perdono 1,12, 1,37 e 0,65 µm di rame.",
+        "swell": "Tanti micrometri di strato nascono da un micrometro di rame. M vale per la quantità di minerale che contiene una mole di rame.",
+        "split": "Il rapporto tra lo spessore dello strato verde e quello del bruno è lo stesso ogni anno; è una semplificazione. La pioggia porta via ogni anno la stessa quantità: 1,3 g/m² sono 0,15 µm di rame.",
+        "steady": "A questa età il rame perde solo quanto la pioggia porta via. Poi il modello lascia lo strato com’è. È una nostra ipotesi: con 1,3 g/m² portati via dalla pioggia, nessuno ha misurato queste lastre così a lungo. Se in campagna la pioggia porta via 1,6 g/m² o più, questa età arriva già nei primi dieci anni, e dopo il modello perde più rame delle lastre misurate.",
+        "numbers": "In città ci sono dopo 10 anni 5,6 µm di bruno e 6,2 µm di verde, dopo 100 anni 18 e 20 µm; dai 280 anni in poi si resta a 22 e 25 µm. Nella zona industriale il tetto è tutto verde dopo 26 anni. In campagna, se la pioggia porta via 1,3 g/m², il verde si ferma a 1,7 µm; se ne porta via solo 0,3 g/m², il tetto diventa comunque verde dopo 131 anni.",
+        "measured": "Questi anni sono approssimativi. I 12 µm sono noti a ±2 µm; il tetto in città diventa quindi tutto verde in un momento tra i 24 e i 46 anni. Un’associazione neozelandese di produttori di coperture indica come normali 10 anni in aria industriale, 5 al mare, 18 in ambiente moderato e più di 30 in ambiente mite; in alcuni luoghi secchi, dice, il rame può non cambiare mai. La Statua della Libertà, eretta nel 1886, nel 1906 era tutta verde. Il rame reale è quindi spesso più veloce del modello, probabilmente anche perché appare verde prima di essere del tutto coperto.",
+        "old": "Il rame antico contiene granelli estranei più grossi, e su otto tetti storici il verde era fino a 10,6 volte più spesso del bruno. Con questo rapporto al tetto in città bastano 3,7 µm di rame invece di 9,7 e nel modello è verde dopo 6 anni. Che il rame antico sia diventato verde prima lo ha trovato anche lo studio sul colore. Sugli otto tetti si sono misurati da 8,7 a 42,5 µm di verde; su una chiesa della città vecchia di Stoccolma, la cui lamiera era all’aperto da circa cento anni, 17,4 µm. Con il suo rapporto di 1,6 il modello darebbe in città 25 µm dopo 100 anni.",
+        "left_out": "Non calcolati: l’aria di mare e altri minerali verdi che si formano lì o in aria pulita; che il rapporto tra gli strati cambia nel tempo; fuliggine e polvere; la pendenza del tetto; striature e macchie. Le lastre sono state pesate con entrambe le facce, mentre un tetto si bagna solo da sopra. E quando le lastre di Veles furono esposte, nel 1984, l’aria probabilmente non era quella di oggi."
+      },
+      "sweet": {
+        "trick": "Il rame si protegge da solo. Ciò che si è già formato sta tra l’aria e il metallo, e attraverso uno strato più spesso passa meno. Perciò ogni micrometro in più richiede più tempo del precedente.",
+        "rate": "La stessa legge, vista dal ritmo: più rame C è già consumato, più lentamente si prosegue. Quando è il doppio, in città si va a 0,71 del ritmo.",
+        "half": "Con n = 0,5 sarebbe esattamente la metà: spessore doppio, ritmo dimezzato, come in uno strato che tutto deve attraversare. Che nelle misure n sia più grande si accorda con uno strato reale, che ha crepe e pori e di cui la pioggia porta via una parte.",
+        "link_ice": "Allo stesso modo si frena da sé il ghiaccio di un lago. Lo mostra"
+      },
+      "symbols": {
+        "C": "Rame consumato",
+        "A": "Perdita del primo anno",
+        "t": "Età del tetto (a: anni)",
+        "n": "Esponente ricavato dalle misure, minore di 1",
+        "b": "Spessore dello strato bruno",
+        "g": "Spessore dello strato verde",
+        "Zb": "Strato per rame nel bruno, 1,64",
+        "Zg": "Strato per rame nel verde, 4,0",
+        "r": "Rame che la pioggia porta via in un anno",
+        "tstar": "Età da cui lo strato non cresce più",
+        "Z": "Strato per rame",
+        "M": "Massa del minerale per mole di rame contenuto",
+        "MCu": "Massa molare del rame, 63,546",
+        "rho": "Densità del minerale: bruno 6,14, verde 3,97",
+        "rhoCu": "Densità del rame, 8,935"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "patina_C": "Rame consumato",
+        "patina_A": "Perdita del primo anno",
+        "patina_t": "Età del tetto (a: anni)",
+        "patina_n": "Esponente ricavato dalle misure, minore di 1",
+        "patina_g": "Spessore dello strato verde",
+        "patina_Zb": "Strato per rame nel bruno, 1,64",
+        "patina_Zg": "Strato per rame nel verde, 4,0",
+        "patina_r": "Rame che la pioggia porta via in un anno",
+        "patina_tstar": "Età da cui lo strato non cresce più",
+        "patina_q": "Strato verde rispetto al bruno, g/b",
+        "patina_H": "Rame che deve stare negli strati"
+      },
+      "cases": {
+        "patina": {
+          "town": {
+            "title": "Misurato a Bitola: 4,92 µm di rame in 6,5 anni",
+            "setting": "Città, 2384 giorni.",
+            "reads": "Il rame perduto.",
+            "why": "Verifica la curva di perdita sull’ultima lastra della serie, 440 mg/dm². La formula dello studio, usata qui, sta il 2 % sotto; è ammesso il 3 %."
+          },
+          "industry": {
+            "title": "Misurato a Veles: 5,35 µm di rame in 8,7 anni",
+            "setting": "Zona industriale, 3170 giorni.",
+            "reads": "Il rame perduto.",
+            "why": "Verifica la curva della zona industriale sull’ultima lastra, 477,77 mg/dm². Qui la formula dello studio è dell’8,3 % troppo alta; è ammesso il 10 %."
+          },
+          "layer": {
+            "title": "Dopo 20 anni in città: 9,1 µm di verde",
+            "setting": "Città, 1,3 g/m² all’anno, rapporto 1,1, 20 anni.",
+            "reads": "Lo spessore dello strato verde.",
+            "why": "Verifica tutto il calcolo dal rame allo strato, con le formule e le densità dei due minerali.",
+            "step": "Consumato: 1,365 · 20^0,673 = 10,25 µm. Nella pioggia: 20 · 0,1455 = 2,91 µm. Restano 7,34 µm. 1,1 · 7,34 / (1/1,638 + 1,1/4,005) = 9,1 µm."
+          },
+          "green": {
+            "title": "Lamiera nuova in città: verde dopo 33,6 anni",
+            "setting": "Città, 1,3 g/m² all’anno, rapporto 1,1, 20 anni.",
+            "reads": "L’età in cui lo strato verde è spesso 12 µm.",
+            "why": "Verifica la cifra principale della pagina. Questa età non è misurata; deriva da quattro fonti insieme.",
+            "step": "Servono 12/4,005 + 12/(1,1 · 1,638) = 9,65 µm di rame. Dopo 33,6 anni ne sono consumati 14,55 µm e 4,89 µm se ne sono andati con la pioggia: restano 9,65 µm."
+          },
+          "old": {
+            "title": "Con il rapporto di un tetto antico: verde dopo 6,0 anni",
+            "setting": "Città, 1,3 g/m² all’anno, rapporto 10,6, 20 anni.",
+            "reads": "L’età in cui lo strato verde è spesso 12 µm.",
+            "why": "Verifica quanto conta il rapporto tra gli strati. 10,6 è la media del Palazzo reale d’estate di Praga, con ±6,1.",
+            "step": "Servono 12/4,005 + 12/(10,6 · 1,638) = 3,69 µm di rame. Dopo 6,0 anni ne sono consumati 4,56 µm e 0,87 µm se ne sono andati con la pioggia: restano 3,69 µm."
+          },
+          "steady": {
+            "title": "In città lo strato cresce per 280 anni",
+            "setting": "Città, 1,3 g/m² all’anno, rapporto 1,1, 300 anni.",
+            "reads": "L’età da cui lo strato non cresce più.",
+            "why": "Verifica quando la perdita uguaglia ciò che la pioggia porta via. È calcolato ben oltre le misure.",
+            "step": "0,673 · 1,365 / 0,1455 = 6,316. 6,316 elevato a 1/0,327 = 280."
+          }
+        }
+      }
+    }
+  }
+}

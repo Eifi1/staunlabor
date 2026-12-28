@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "wheelbarrow": {
+      "view_scene": "Die Schubkarre von der Seite mit Last, Rad und Griffen und den Kräften als Pfeilen",
+      "view_chart": "Die Kraft der Hände über dem Platz der Last, für ebenen Boden, Stossen und Ziehen",
+      "at": {
+        "barrow": "Eine Schubkarre steht bereit, vorn das Rad, hinten die Griffe, dazwischen eine Kiste. Sie heben die Griffe an und spüren, wie schwer sie ist. Dann verschieben Sie die Kiste und heben noch einmal.",
+        "kerb": "Vor dem Rad liegt eine Kante, etwa ein Randstein. Sie können die Karre hinaufstossen oder umdrehen und sie rückwärts hinaufziehen."
+      },
+      "play": {
+        "title": "Last verschieben, heben, über die Kante",
+        "hint": "Schieben Sie die Last zum Rad und wieder zurück. Wählen Sie dann die Kante, stossend oder ziehend.",
+        "caption": "Massstäblich von der Seite. Die Pfeile sind Kräfte: das Gewicht, die Kraft der Hände und die Kraft, die das Rad stützt. Über dem Anderthalbfachen des Gewichts wächst ein Pfeil nicht mehr.",
+        "to_best": "Last an den besten Platz",
+        "way": "Unterwegs",
+        "ways": {
+          "level": "Ebener Boden",
+          "push": "Kante: stossen",
+          "pull": "Kante: ziehen"
+        },
+        "load_m": "Last hinter der Achse",
+        "load_m_hint": "Abstand des Schwerpunkts von Last und Karre zusammen von der Radachse. Bei 0 liegt er genau darüber.",
+        "total_kg": "Masse von Last und Karre",
+        "total_kg_hint": "Beides zusammen. Alle Kräfte wachsen im gleichen Verhältnis.",
+        "kerb_m": "Höhe der Kante",
+        "kerb_m_hint": "Zählt nur beim Stossen und Ziehen über die Kante.",
+        "wheel_m": "Radius des Rades",
+        "wheel_m_hint": "Ein grösseres Rad trifft flacher auf die Kante und kommt leichter hinauf.",
+        "hands_m": "Achse bis Hände",
+        "hands_m_hint": "Der Hebelarm der Hände. Je länger, desto weniger müssen sie heben.",
+        "handle_m": "Höhe der Griffe",
+        "handle_m_hint": "Über dem Boden. Zählt nur an der Kante.",
+        "hand": "Kraft der Hände",
+        "up": "Davon nach oben (minus: nach unten)",
+        "along": "Davon waagrecht",
+        "wheel": "Kraft am Rad",
+        "best_place": "Bester Platz hinter der Achse",
+        "best_force": "Kraft der Hände dort",
+        "status": {
+          "none": "Die Last liegt über der Achse oder beinahe: Das Rad trägt praktisch alles, die Hände fast nichts.",
+          "level": "Die Hände heben mit {{hand}} N, das sind {{share}} % des Gewichts. Den Rest trägt das Rad.",
+          "push": "Um das Rad über {{kerb}} cm zu stossen, brauchen die Hände {{hand}} N, {{share}} % des Gewichts.",
+          "pull": "Um das Rad über {{kerb}} cm zu ziehen, brauchen die Hände {{hand}} N, {{share}} % des Gewichts.",
+          "down": "Dabei müssen sie die Griffe mit {{down}} N niederhalten, sonst kippt die Karre nach vorn."
+        }
+      },
+      "scene": {
+        "hands": "Hände:",
+        "weight": "Gewicht:",
+        "wheel": "am Rad:"
+      },
+      "chart": {
+        "force": "Kraft der Hände in N",
+        "place": "Last hinter der Achse in cm",
+        "level": "ebener Boden",
+        "push": "Kante, stossen",
+        "pull": "Kante, ziehen",
+        "caption": "Die Schubkarre der Seite mit 60 kg, an einer Kante von 5 cm. Die Punkte zeigen, wo die Hände am wenigsten brauchen."
+      },
+      "sweet": {
+        "flat": "Auf ebenem Boden gehört die Last möglichst nah ans Rad. Der Boden trägt sie dort über das Rad, und den Händen bleibt wenig. Bei der Karre der Seite, 60 kg schwer, heben die Hände 188 N, wenn die Last 40 cm hinter der Achse liegt, und nur 47 N bei 10 cm. SafeWork SA, die Arbeitsschutzbehörde von Südaustralien, empfiehlt ebenfalls, den Grossteil der Last über der Achse zu halten.",
+        "kerb": "An einer Kante dreht sich das um: Was auf dem Rad liegt, muss mit dem Rad hinauf. Liegt die Last 10 cm hinter der Achse, braucht es zum Stossen über 5 cm in diesem Modell 685 N, mehr als das ganze Gewicht. Wer umdreht und zieht, braucht 408 N. Ganz ohne Umladen hilft also das Umdrehen: Beim Ziehen liegt der beste Platz weiter vorn, bei 34.8 cm, beim Stossen erst bei 74.5 cm. Am besten Platz sind es beide Male 389 N. Nur mit der Last weit hinten ist Stossen leichter: Bei 80 cm sind es 392 N gegen 448 N beim Ziehen.",
+        "china": "Bei den herkömmlichen chinesischen Schubkarren sass ein grosses Rad in der Mitte und trug die ganze Last. In der Zeichnung ist das der Platz 0."
+      },
+      "model": {
+        "intro": "Die Schubkarre ist ein Hebel, der sich um die Radachse dreht. Last und Hände sitzen auf derselben Seite, die Hände weiter aussen. Was zählt, ist Kraft mal Abstand von der Achse, das Drehmoment. Gerechnet wird mit dem gemeinsamen Schwerpunkt von Last und Karre.",
+        "lever": "Oben: Hände und Gewicht drehen gleich stark um die Achse, in entgegengesetztem Sinn. Unten: Was die Hände nicht heben, trägt das Rad.",
+        "lever_numbers": "Die Karre der Seite wiegt 588 N. Ihr Schwerpunkt liegt 40 cm hinter der Achse, die Hände greifen bei 1.25 m. Also heben die Hände 188 N, 32 % des Gewichts, und am Rad bleiben 400 N. Halb und halb wäre es, wenn der Schwerpunkt genau in der Mitte zwischen Achse und Händen läge.",
+        "to_forearm": "Ein Hebel, bei dem es umgekehrt ist und die Kraft viel grösser wird als die Last:",
+        "to_pulleys": "Weniger Kraft für mehr Weg, mit Seil und Rollen:",
+        "kerb_intro": "An der Kante löst sich das Rad vom Boden und berührt nur noch die Ecke. Weil es frei dreht, geht deren Kraft genau durch die Achse. Diese Kraft steht schräg, und ihren waagrechten Teil müssen die Hände aufbringen.",
+        "lean": "So schräg steht die Linie von der Ecke zur Achse. Je höher die Kante im Verhältnis zum Rad, desto schräger. Bei 5 cm und 20 cm Radius sind es 41.4°.",
+        "kerb": "Oben: Die Kräfte heben sich auf. Unten: die Drehmomente um die Achse. Weil die Griffe höher sind als die Achse, dreht auch die waagrechte Kraft: Plus gilt beim Stossen, es kippt die Karre nach vorn; minus beim Ziehen, es kippt sie nach hinten: Die Hände tragen mehr, das Rad weniger.",
+        "kerb_numbers": "Mit der Last bei 40 cm brauchen die Hände zum Stossen 493 N, davon 31 N nach oben, und zum Ziehen 390 N, davon 276 N nach oben. Bei 10 cm müssen sie beim Stossen die Griffe sogar mit 166 N niederhalten.",
+        "left_out": "Weggelassen: weicher Boden, in dem das Rad einsinkt; der Reifen, der an der Kante nachgibt; der Schwung eines Anlaufs; das Gleichgewicht zur Seite; eine hohe Last, deren Schwerpunkt beim Kippen wandert. Und das Modell zählt Newton, nicht Anstrengung: Ob Ziehen oder Stossen den Rücken mehr belastet, sagt es nicht."
+      },
+      "computed": {
+        "system": "Es braucht keine Zeitschritte. Gerechnet wird der Augenblick, in dem das Rad gerade den Boden verlässt: zwei Gleichungen für zwei Unbekannte, die Kraft der Hände nach oben und die waagrechte.",
+        "solved": "Die Lösung für die Kraft nach oben; das obere Zeichen gilt beim Stossen, das untere beim Ziehen. Auf ebenem Boden ist der Winkel null, und es bleibt der einfache Hebel.",
+        "best_intro": "Alle Paare aus beiden Kräften, die das Rad hinaufbringen, liegen auf einer Geraden. Am kürzesten ist die Kraft, die senkrecht auf der Linie von der Ecke zur Achse steht.",
+        "best": "Die kleinste Kraft hängt nur von Gewicht, Rad und Kante ab, nicht vom Stossen oder Ziehen. Der Platz der Last, der sie möglich macht, schon: oberes Zeichen beim Stossen, unteres beim Ziehen. Liegt er ausserhalb der Ladefläche von 90 cm, nimmt die Seite deren Ende.",
+        "browser": "Der Browser rechnet das bei jeder Bewegung eines Reglers neu."
+      },
+      "symbols": {
+        "Y": "Kraft der Hände nach oben",
+        "L": "Abstand der Hände von der Achse",
+        "m": "Masse von Last und Karre",
+        "g": "Fallbeschleunigung, 9.80665",
+        "a": "Abstand des Schwerpunkts von der Achse",
+        "N": "Kraft, mit der der Boden das Rad stützt",
+        "alpha": "Neigung der Linie von der Ecke zur Achse gegen die Senkrechte",
+        "r": "Radius des Rades",
+        "h": "Höhe der Kante",
+        "X": "waagrechte Kraft der Hände",
+        "H": "Höhe der Griffe über der Achse",
+        "Fmin": "kleinste Kraft der Hände",
+        "amin": "Platz der Last, an dem sie genügt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelbarrow": {
+          "book": {
+            "title": "Das Beispiel im Lehrbuch: 32.4 N",
+            "setting": "45 kg, der Schwerpunkt 7.5 cm hinter der Achse, die Hände bei 1.02 m, ebener Boden.",
+            "reads": "OpenStax, College Physics 2e, Beispiel 9.3: Hebelarm der Last 7.50 cm, der Hände 1.02 m, zusammen 45.0 kg. Die Lösung: 32.4 N.",
+            "why": "Prüft, was die Hände heben, gegen die gedruckte Lösung. Erlaubt sind 2.3 Promille: Das Buch rechnet mit 9.80 statt 9.80665 m/s² und rundet auf drei Stellen."
+          },
+          "ground": {
+            "title": "Was der Boden trägt: 409 N",
+            "setting": "Dieselbe Schubkarre: 45 kg, 7.5 cm, 1.02 m.",
+            "reads": "OpenStax, College Physics 2e, Beispiel 9.3, Teil b: Das Rad drückt mit 409 N auf den Boden.",
+            "why": "Prüft, was am Rad bleibt, gegen die gedruckte Lösung. Erlaubt sind 2 Promille, aus denselben Gründen."
+          },
+          "school": {
+            "title": "Eine zweite Karre: 98 N",
+            "setting": "25 kg, der Schwerpunkt 50 cm hinter der Achse, die Hände bei 1.25 m, ebener Boden.",
+            "reads": "schoolphysics: Schubkarre und Last haben zusammen 25 kg, der gemeinsame Schwerpunkt liegt 0.5 m von der Achse, die Griffe 1.25 m. Die Lösung: 98 N.",
+            "why": "Prüft den Hebel an einer Karre, deren Last weiter hinten liegt. Erlaubt sind 0.7 Promille: Die Quelle rechnet mit 9.8 m/s²."
+          },
+          "step": {
+            "title": "Ein Rad über die Stufe: 519 N",
+            "setting": "60 kg genau über der Achse, die Griffe so hoch wie die Achse, 20 cm; eine Kante von 5 cm, stossend.",
+            "reads": "Understanding Physics, Aufgabe 7.2.1: die kleinste waagrechte Kraft an der Achse, die ein Rad vom Radius R über eine Stufe der Höhe h hebt, hergeleitet aus den Drehmomenten um die Ecke der Stufe.",
+            "why": "Prüft die Kante gegen die Formel des Lehrbuchs. Mit Griffen auf Achshöhe geht der ganze Stoss durch die Achse, wie in der Aufgabe. Erlaubt sind 10⁻⁹."
+          },
+          "handles": {
+            "title": "Mit hohen Griffen gestossen: 493 N",
+            "setting": "Die Karre der Seite: 60 kg, Last bei 40 cm, Hände bei 1.25 m und 60 cm hoch, eine Kante von 5 cm, stossend.",
+            "reads": "OpenStax, 9.2: Im Gleichgewicht ist die Summe der äusseren Drehmomente null, um jeden Punkt. Understanding Physics: Im Augenblick des Abhebens ist das Drehmoment um die Ecke null.",
+            "why": "Prüft die Kraft der Hände auf einem zweiten Weg, über die Drehmomente um die Ecke. Erlaubt sind 10⁻⁹.",
+            "step": "Die Achse ist waagrecht 13.2 cm von der Ecke entfernt und liegt 15 cm höher. Die Drehmomente um die Ecke und um die Achse geben zwei Gleichungen: 492 N waagrecht, 31 N nach oben, zusammen 493 N."
+          },
+          "least": {
+            "title": "Die kleinste Kraft: 389 N",
+            "setting": "Dieselbe Karre rückwärts über dieselbe Kante gezogen, die Last am besten Platz, 34.8 cm hinter der Achse.",
+            "reads": "Understanding Physics: Im Augenblick des Abhebens ist das Drehmoment um die Ecke null. OpenStax, 9.2: Im Gleichgewicht ist die Summe der äusseren Drehmomente null.",
+            "why": "Prüft den besten Platz: Die Kraft dort muss die kleinste sein, die das Gleichgewicht zulässt. Erlaubt sind 10⁻⁹.",
+            "step": "Zwischen der Kraft der Ecke und dem Gewicht ist die Kraft der Hände am kleinsten, wenn sie senkrecht auf der Kraft der Ecke steht: Gewicht mal Sinus der Neigung, 588 N mal 0.661."
+          }
+        }
+      },
+      "symbols": {
+        "wheelbarrow_Y": "Kraft der Hände nach oben",
+        "wheelbarrow_X": "waagrechte Kraft der Hände",
+        "wheelbarrow_m": "Masse von Last und Karre",
+        "wheelbarrow_g": "Fallbeschleunigung",
+        "wheelbarrow_a": "Abstand des Schwerpunkts von der Achse",
+        "wheelbarrow_L": "Abstand der Hände von der Achse",
+        "wheelbarrow_r": "Radius des Rades",
+        "wheelbarrow_h": "Höhe der Kante",
+        "wheelbarrow_alpha": "Neigung der Linie von der Ecke zur Achse gegen die Senkrechte",
+        "wheelbarrow_N": "Kraft des Rades auf den Boden",
+        "wheelbarrow_H": "Höhe der Griffe über der Achse",
+        "wheelbarrow_d": "waagrechter Abstand der Achse von der Ecke, √(2rh − h²)",
+        "wheelbarrow_F": "Kraft der Hände zusammen",
+        "wheelbarrow_Fmin": "kleinste Kraft der Hände"
+      }
+    }
+  }
+}

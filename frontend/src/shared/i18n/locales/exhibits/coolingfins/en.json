@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "coolingfins": {
+      "at": {
+        "chip": "A processor’s chip is about as big as a thumbnail. All the electricity it uses turns to heat, here 65 W. So an aluminium plate of 5 by 5 cm lies on the chip, thin fins stand on the plate, and a small fan blows air between them.",
+        "page": "You decide how many fins there are, how high and how thick. Below them you read how hot the plate gets and how much air still comes through."
+      },
+      "view_comb": "The cooler, on the left from the front with fins, plate and chip, on the right from above with the air in the gaps",
+      "view_chart": "Chart: the plate’s warming against the number of fins. With the fan it falls to a best number and then rises again, in a steady wind it falls almost everywhere.",
+      "play": {
+        "title": "The comb on the chip",
+        "hint": "Put more fins on the chip until the plate gets no cooler. Then compare with the steady wind.",
+        "winds": {
+          "fan": "Small fan",
+          "steady": "Steady wind, 2 m/s"
+        },
+        "fins": "Number of fins",
+        "height_mm": "Height of the fins",
+        "thick_mm": "Thickness of a fin",
+        "power_w": "Heat from the chip",
+        "power_w_hint": "In the model twice the heat warms the plate twice as far above the air.",
+        "caption": "To scale; the redder, the hotter. Bottom left the plate’s temperature, right the air that gets through. The strokes are the air, slowed two hundred times. Real processors slow down when they get too hot, the model does not.",
+        "chart_caption": "How many degrees the plate is above the air. The dot is your cooler; a triangle at the top edge means hotter than the chart goes.",
+        "status": {
+          "few": "{{fins}} fins: the plate reaches {{plate}} °C. {{flow}} L of air get through each second but find too little surface. More fins would cool better.",
+          "good": "{{fins}} fins: the plate reaches {{plate}} °C. With this fan and fins of this height and thickness it gets hardly any cooler.",
+          "many": "{{fins}} fins: the plate reaches {{plate}} °C. The gaps are down to {{gap}} mm, and the fan gets {{flow}} L of air through each second. Fewer fins would cool better.",
+          "steady": "{{fins}} fins in the steady wind: the plate reaches {{plate}} °C. Pushing the air through the gaps takes {{drop}} Pa; the small fan could muster {{most}} Pa at most.",
+          "steady_strong": "{{fins}} fins in the steady wind: the plate reaches {{plate}} °C. That takes a pressure of {{drop}} Pa. The small fan can never do it, it gives {{most}} Pa at most."
+        },
+        "tiles": {
+          "plates": "Surface of the fins against the plate’s",
+          "bare": "What the plate as hot as this would shed without fins",
+          "gap": "Gap between two fins",
+          "drop": "Pressure the air needs",
+          "tip": "Tip of the fins",
+          "efficiency": "Efficiency of the fins"
+        }
+      },
+      "scene": {
+        "front": "from the front",
+        "above": "from above",
+        "chip": "chip: {{value}} W",
+        "speed": "in the gap {{value}} m/s"
+      },
+      "chart": {
+        "fan": "with the small fan",
+        "steady": "in the steady wind of 2 m/s",
+        "axis": "number of fins (upright: °C above the air)"
+      },
+      "model": {
+        "intro": "Air takes up heat poorly. With twenty fins, each square metre of this cooler passes only some 23 W to the air per degree of difference. For a small difference to be enough, it takes a lot of surface.",
+        "warming": "This is how much warmer than the air the cooler gets at the foot of the fins. Much surface helps as long as h stays large as well.",
+        "surface": "Twenty fins 5 cm high have forty times the plate’s surface.",
+        "choke": "But every fin makes the gaps narrower. The air rubs along the walls, and the fan can hardly push against that. In very narrow gaps the little air is soon as warm as the fins and takes up nothing more.",
+        "fin": "The efficiency says how much a fin gives off compared with one that would be as hot at its tip as at its foot.",
+        "thin": "Thin fins leave the air more room but conduct the heat upwards less well. Twenty fins of 0.2 mm have an efficiency of 55 %: their tips are only 43 °C warm, and the plate reaches 75 °C. At 1 mm it is 84 % and 58 °C. A good middle way in the model is 26 fins of 0.5 mm: 59 °C with a third less metal in the fins."
+      },
+      "computed": {
+        "intro": "Everything is in balance: the cooler gives off as much as the chip delivers. How much heat passes to the air is given by a formula that Teertstra and colleagues set up in 1999 for air between two plates:",
+        "nusselt": "The formula joins two limits: narrow gaps, in which the air gets as warm as the fins, and wide ones, in which only a thin layer along the wall gets warm.",
+        "fan": "Culham and Muzychka put the rest together in 2001: the pressure the air loses in the comb and what a 4 cm fan can still do. The more air it moves, the less pressure it has left. The air settles where the two pressures are equal; the page finds that point by halving.",
+        "pressure": "This is the pressure the comb costs the air: rubbing along the walls, plus squeezing in and spreading out behind.",
+        "measured": "Teertstra and colleagues measured a cooler with 15 fins. Their formula with the efficiency met it within 2.1 % on average and was 6 % off at most. In a later trial at the same laboratory the source heated only 5 % of the plate. The plate got much hotter in the middle than at the edge, and the formula was up to 19 % off.",
+        "assumed": "Assumed are air at 25 °C with the tabulated values for that temperature and aluminium that conducts 200 W per metre and degree. For fins 5 cm high and 1 mm thick Teertstra’s formula holds with the fan from 7 to 39 fins; with fewer it is used beyond its range.",
+        "left_out": "Not included: that the chip is much smaller than the plate, and the paste between them, so the chip itself is hotter than the plate; heat radiation; eddies; air that flows past the comb."
+      },
+      "sweet": {
+        "answer": "Many fins give much surface. With twenty the plate reaches 58 °C; without fins it would shed only 1.5 instead of 65 W at that temperature. But there is such a thing as too many: with forty the gaps are 0.26 mm wide, only 0.5 instead of 2.1 L of air get through each second, and the plate reaches 144 °C. For this fan and fins of 1 mm, twenty are best in the model. And why thin? Thin fins leave the air more room and need less metal. But fins that are too thin conduct the heat poorly up to their tips.",
+        "steady": "If it blew steadily at 2 m/s, forty would be best, at 38 °C. That would take some 420 Pa, and the small fan manages 44 at most.",
+        "hob": "How much that is: if we take 1.5 cm² for the chip, each square centimetre gives off 43 W. For a hob 18 cm across with 1500 W it is 6 W, so for its size the chip heats about seven times as hard.",
+        "link_pipe": "Where there is no room for fins, a pipe first carries the heat away:",
+        "link_lung": "The body, too, needs much surface in little space:"
+      },
+      "symbols": {
+        "dT": "Warming above the air",
+        "P": "Heat from the chip each second",
+        "h": "Heat passed to the air per area and degree",
+        "eta": "Efficiency of the fins",
+        "AR": "Surface of all fins",
+        "AG": "Surface of the plate between the fins",
+        "m": "How quickly the fin cools towards its tip",
+        "lambda": "Thermal conductivity of the aluminium, 200",
+        "L": "Length of the fins along the air",
+        "nu": "Kinematic viscosity of air",
+        "Pr": "Prandtl number of air, 0.73",
+        "v": "Speed of the air in the gap",
+        "lambdaL": "Thermal conductivity of air",
+        "pV": "Pressure the air loses in the comb",
+        "Q": "Air each second",
+        "rho": "Density of air",
+        "f": "Friction factor, larger in narrow gaps",
+        "AW": "Area of the walls the air rubs on",
+        "F": "Cross-section in front of the comb",
+        "K": "Loss at the way in and out",
+        "H": "Height of the fins",
+        "t": "Thickness of a fin",
+        "b": "Width of the gap",
+        "N1": "Limit of narrow gaps",
+        "N2": "Limit of wide gaps",
+        "R": "Reynolds number of the gap, times width over length"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingfins_dT": "Warming above the air",
+        "coolingfins_P": "Heat from the chip each second",
+        "coolingfins_h": "Heat passed to the air per area and degree",
+        "coolingfins_eta": "Efficiency of the fins",
+        "coolingfins_AR": "Surface of all fins",
+        "coolingfins_AG": "Surface of the plate between the fins",
+        "coolingfins_m": "How quickly the fin cools towards its tip",
+        "coolingfins_lambda": "Thermal conductivity of the aluminium, 200",
+        "coolingfins_L": "Length of the fins along the air",
+        "coolingfins_nu": "Kinematic viscosity of air",
+        "coolingfins_Pr": "Prandtl number of air, 0.73",
+        "coolingfins_v": "Speed of the air in the gap",
+        "coolingfins_lambdaL": "Thermal conductivity of air",
+        "coolingfins_pV": "Pressure the air loses in the comb",
+        "coolingfins_Q": "Air each second",
+        "coolingfins_rho": "Density of air",
+        "coolingfins_f": "Friction factor, larger in narrow gaps",
+        "coolingfins_AW": "Area of the walls the air rubs on",
+        "coolingfins_F": "Cross-section in front of the comb",
+        "coolingfins_K": "Loss at the way in and out",
+        "coolingfins_d": "Thickness of the plate",
+        "coolingfins_A": "Area of the plate",
+        "coolingfins_pL": "Pressure the fan still gives",
+        "coolingfins_Theta": "The fin’s warmth above the air, at the height y",
+        "coolingfins_y": "Height above the fin’s foot",
+        "coolingfins_P0": "Heat the plate gives off without fins",
+        "coolingfins_h0": "Heat passed on by the smooth plate per area and degree",
+        "coolingfins_V": "Speed of the wind in front of the cooler"
+      },
+      "cases": {
+        "coolingfins": {
+          "ten_fins": {
+            "title": "Ten fins in a steady wind: 36.2 K",
+            "setting": "10 fins, 25 mm high and 1 mm thick, 30 W, steady wind of 2 m/s.",
+            "reads": "How much warmer than the air the plate gets.",
+            "why": "Checks the heat transfer and the efficiency against an example worked by Culham and Muzychka. They do not give their values for the air; the model comes to 35.8 K, 2 % are allowed."
+          },
+          "pressure": {
+            "title": "25 fins in a steady wind: 33.4 Pa",
+            "setting": "25 fins, 25 mm high and 1 mm thick, 30 W, steady wind of 2 m/s.",
+            "reads": "The pressure the air needs.",
+            "why": "Checks the comb’s resistance against the same paper, which gives 3.41 mm of water. The model comes to 32.7 Pa, 3 % are allowed."
+          },
+          "fan_flow": {
+            "title": "Fan and 20 fins: 2.09 L of air each second",
+            "setting": "20 fins, 50 mm high and 1 mm thick, 30 W, small fan.",
+            "reads": "The air that gets through the comb.",
+            "why": "Checks where fan and comb settle. The paper gives a curve through its points for this: 0.835 m/s over 25 cm². The model comes to 2.11 L/s, 2 % are allowed."
+          },
+          "fan_warm": {
+            "title": "Fan and 15 fins: 17.96 K",
+            "setting": "15 fins, 50 mm high and 1 mm thick, 30 W, small fan.",
+            "reads": "How much warmer than the air the plate gets.",
+            "why": "Checks everything together: fan, resistance and heat. The model comes to 17.75 K, 2 % are allowed."
+          },
+          "tip": {
+            "title": "The tip of the fin: 57.3 °C",
+            "setting": "10 fins, 25 mm high and 1 mm thick, 30 W, steady wind of 2 m/s.",
+            "reads": "The temperature at the tip of the fins.",
+            "why": "Checks the fin’s closed formula against a calculation in slices.",
+            "step": "The fin is cut into 2000 slices and worked through from the tip, where no heat leaves. Then it is scaled so that ten feet and the plate between them carry 30 W together."
+          },
+          "bare": {
+            "title": "The same plate without fins: 2.18 W",
+            "setting": "10 fins, 25 mm high and 1 mm thick, 30 W, steady wind of 2 m/s.",
+            "reads": "The heat the plate would shed without fins if as hot.",
+            "why": "Checks the comparison with the smooth plate, worked by hand.",
+            "step": "At 2 m/s over 5 cm h₀ = 24.4 W/(m²·K). Times 25 cm² and 35.7 K gives 2.18 W."
+          }
+        }
+      }
+    }
+  }
+}

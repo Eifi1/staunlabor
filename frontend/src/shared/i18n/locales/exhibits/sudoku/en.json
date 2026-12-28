@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "sudoku": {
+      "at": {
+        "rule": "A Sudoku has 81 cells, and some are filled in already. Every row, every column and every box of three by three cells takes each digit from 1 to 9 exactly once.",
+        "page": "Here you watch a computer solve one, digit by digit. Sometimes it has to guess. It then finds out only later that it was wrong, and takes back everything up to that point. You choose how far it thinks ahead, and you can enter a puzzle of your own.",
+        "history": "Today’s form was most likely designed by the American Howard Garns, a retired architect. It first appeared in 1979, under the name “Number Place”. The name Sudoku comes from Japan."
+      },
+      "view_board": "Sudoku of 81 cells: the clues and the digits the search has set",
+      "view_trail": "Chart: how many cells were filled after each of the last steps",
+      "view_ways": "Bars for four puzzles and three ways of searching: how many digits are set up to the solution",
+      "trail_axis": "the last 200 steps",
+      "cell": {
+        "empty": "Row {{row}}, column {{column}}: empty",
+        "clue": "Row {{row}}, column {{column}}: {{digit}}, a clue",
+        "found": "Row {{row}}, column {{column}}: {{digit}}, set by the search"
+      },
+      "place": "Row {{row}}, column {{column}}",
+      "units": {
+        "row": "row {{number}}",
+        "column": "column {{number}}",
+        "box": "box {{number}}"
+      },
+      "puzzles": {
+        "easy": "Easy",
+        "medium": "Medium",
+        "hard": "17 clues",
+        "trap": "The trap",
+        "empty": "Empty"
+      },
+      "ways": {
+        "turn": "Line by line",
+        "fewest": "Tightest cell",
+        "think": "Thinking ahead"
+      },
+      "play": {
+        "title": "Watch the computer",
+        "hint": "Have the puzzle solved, slowly at first. Then choose another way of searching and compare how often the computer has to go back.",
+        "solve": "Solve it",
+        "clues_only": "Back to the clues",
+        "finish": "To the solution",
+        "puzzle": "Puzzle",
+        "way": "Where does it set the next digit?",
+        "pace": "Pace",
+        "paces": {
+          "slow": "To watch",
+          "fast": "Fast",
+          "full": "Very fast"
+        },
+        "board_caption": "Bold: clues. Coloured: set by the search, with a frame where several digits fitted. Red: a dead end, at a fast pace shown only on pausing.",
+        "trail_caption": "How many cells are filled. Every drop is a retreat from a dead end.",
+        "own": "A puzzle of your own: tap a cell, then a digit. Grey digits do not fit there.",
+        "pad": "Digit for the chosen cell",
+        "erase": "Delete the clue",
+        "given": "Clues",
+        "given_note": "at least 17 for exactly one solution",
+        "sets": "Digits set",
+        "sets_note": "all of them, the wrong ones too",
+        "tries": "Tries",
+        "tries_note": "digits in cells where several fitted",
+        "backs": "Taken back",
+        "backs_note": "because nothing went any further",
+        "ways_left": "Fill in what follows without guessing, then give every other cell one of the digits that still fit there: there are {{ways}} ways to do it.",
+        "ways_none": "This puzzle works out without a guess.",
+        "status": {
+          "start": "It starts from the clues.",
+          "turn": "{{place}}: {{digit}} is the smallest digit that fits here.",
+          "digit": "{{place}}: only {{digit}} still fits here.",
+          "place": "{{place}}: in {{unit}}, this is the only place left for {{digit}}.",
+          "guess": "{{place}}: {{many}} digits fit here. It tries {{digit}}.",
+          "next": "{{place}}: now it is the turn of {{digit}}.",
+          "back": "{{place}}: {{digit}} is taken back.",
+          "stuck": "Dead end. {{place}}: no digit fits here any more.",
+          "stuck_unit": "Dead end. In {{unit}} there is no place left for {{digit}}.",
+          "solved": "Solved. Digits set: {{sets}}, of which taken back: {{backs}}.",
+          "none_found": "Everything tried: this puzzle has no solution. Digits set: {{sets}}.",
+          "long": "{{sets}} digits set already, and still no solution. The search can go on.",
+          "full": "All 81 cells are filled, and everything is right.",
+          "one": "Clues: {{given}}. There is exactly one solution.",
+          "none": "Clues: {{given}}. There is no solution left, even if no two digits clash yet.",
+          "several": "Clues: {{given}}. There is more than one solution.",
+          "several_few": "Clues: {{given}}. There is more than one solution. Below 17 clues it is never the only one.",
+          "open": "Clues: {{given}}. How many solutions there are, the page has not found out in reasonable time."
+        }
+      },
+      "sweet": {
+        "answer": "This is how a computer solves a Sudoku: it sets a digit that fits by the rules and goes on until nothing works any more. Then it takes back the last digits, up to a cell where another one was possible, and tries that. It leaves nothing out. If there is a solution, it finds it sooner or later.",
+        "where": "The trick lies in where it sets the next digit. “Line by line” always takes the first empty cell. “Tightest cell” takes the one that the fewest digits fit into: a guess there is wrong less often. “Thinking ahead” also looks, before every guess, for a digit that has only one place left in a row, a column or a box.",
+        "caption": "Digits set up to the solution. From the left to the end of the longest bar the number grows tenfold five times. Grey: stopped after 100,000 digits.",
+        "hard": "On the puzzle “17 clues” the search line by line has not arrived even after 100,000 digits. With the tightest cell it takes 481 digits, with thinking ahead 127, and only 25 of those are tries.",
+        "trap": "“The trap” is built against the search line by line. Its first row is quite empty, and the solution there reads 987654321. Whoever begins with the small digits gets there last: after 100,000 digits the first cell still holds a 2. The tightest cell is little help either, it takes 45,267 digits. Whoever thinks ahead does not have to guess once.",
+        "link_queens": "The same way of searching, on a chessboard and drawn as a tree:"
+      },
+      "model": {
+        "rule": "Two equal digits may not stand in the same row, the same column or the same box. For each cell, then, only the cells it “sees” count.",
+        "peers": "Every cell sees 20 others: 8 in its row, 8 in its column and 4 more in its box. Tap a cell and they are shaded grey.",
+        "open": "A cell can take whatever none of these 20 holds. If a single digit is left, it is certain. If none is left, the search is in a dead end.",
+        "fillings": "This is how many ways there are, in the puzzle “17 clues”, to give every empty cell one of the digits that still fit there, once everything that follows without guessing is filled in. Going through them all is hopeless. But every digit set rules something out for 20 neighbours, and a dead end settles at one stroke all the ways that begin like that.",
+        "proper": "A proper Sudoku has exactly one solution. The same search can check that: let it run on after the first solution and see whether a second one comes.",
+        "seventeen": "For that, 17 clues can be enough, but not just any 17. Take away any one of them from the puzzle “17 clues”, and there are several solutions at once.",
+        "proof": "That 16 are never enough was announced by Gary McGuire, Bastian Tugemann and Gilles Civario in 2012. They had computers search every completed Sudoku for a puzzle with 16 clues, equivalent ones only once, and found none. This page does not work that out again."
+      },
+      "computed": {
+        "step": "One step sets a digit, takes one back or finds a dead end. With every digit it sets, the search remembers which others would be possible in that cell. On its retreat it takes back digit after digit, the last one first, until one of these is waiting. In computer science this is called backtracking.",
+        "balance": "At the end all 81 cells are full. The second line is for the puzzle “17 clues” with thinking ahead.",
+        "count": "The rules for thinking ahead come from a program by Peter Norvig. On the same puzzle he counts 25 possibilities in 9 cells, and it is as many here. Whether a puzzle of your own has exactly one solution, the page checks anew after every digit; after 10,000 digits set it gives up.",
+        "left_out": "Left out are finer arguments, for instance with two cells into which only the same two digits fit, and faster programs. People mostly solve Sudokus with arguments like these and do not like to guess."
+      },
+      "symbols": {
+        "n": "number of cells that one cell sees",
+        "M": "digits that fit into cell z",
+        "S": "digits that already stand in the 20 cells it sees",
+        "z": "an empty cell",
+        "P": "number of ways to fill the empty cells",
+        "m": "number of digits that fit into cell z",
+        "v": "number of clues",
+        "g": "digits set",
+        "r": "digits taken back"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sudoku": {
+          "peers": {
+            "title": "Twenty cells in sight",
+            "setting": "Puzzle “17 clues”, the cell in the middle chosen.",
+            "reads": "Counted are the cells shaded grey, on average over all 81 cells: 20 (Norvig).",
+            "why": "Checks the rows, columns and boxes on which the whole search rests."
+          },
+          "fillings": {
+            "title": "A number of 39 digits",
+            "setting": "Puzzle “17 clues”, before any search.",
+            "reads": "Norvig multiplies the number of possible digits of every cell and gets 4.628 · 10³⁸.",
+            "why": "Checks which digits fit into each cell: a single one too many or too few would give another number."
+          },
+          "guesses": {
+            "title": "25 tries are enough",
+            "setting": "Puzzle “17 clues”, thinking ahead, to the solution.",
+            "reads": "Norvig’s program looks at 25 possibilities on this puzzle.",
+            "why": "Checks the whole search: where it guesses, in which order, and when it turns back."
+          },
+          "easy": {
+            "title": "Without a single guess",
+            "setting": "Puzzle “Easy”, thinking ahead, to the solution.",
+            "reads": "Norvig solves this puzzle with the two rules alone, that is with 0 tries.",
+            "why": "Checks that the search does not guess where something is certain."
+          },
+          "trap": {
+            "title": "Nine, eight, seven …",
+            "setting": "Puzzle “The trap”, thinking ahead, to the solution.",
+            "reads": "The first row of the solution, read as one number: 987,654,321 (Wikipedia).",
+            "why": "Checks that the right solution stands there in the end."
+          },
+          "sixteen": {
+            "title": "Sixteen are never enough",
+            "setting": "Puzzle “17 clues”, one clue taken away.",
+            "reads": "Each of the 17 clues is left out once. Of the 17 puzzles with 16 clues none has exactly one solution (McGuire, Tugemann and Civario).",
+            "why": "Checks the counting of solutions against a proven theorem. The page does not prove the theorem itself."
+          }
+        }
+      },
+      "symbols": {
+        "sudoku_n": "number of cells that one cell sees",
+        "sudoku_p": "number of ways to fill the empty cells",
+        "sudoku_m": "number of digits that fit into cell z",
+        "sudoku_t": "tries: digits in cells where several fitted",
+        "sudoku_z": "first row of the solution as a number",
+        "sudoku_e": "puzzles with 16 clues and exactly one solution"
+      }
+    }
+  }
+}

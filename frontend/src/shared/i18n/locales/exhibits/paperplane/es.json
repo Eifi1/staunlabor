@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "paperplane": {
+      "at": {
+        "strip": "Una tira de papel de copia, de 5 cm de fondo y 15 cm de ancho, lanzada plana con la mano: da volteretas y cae al suelo dando tumbos.",
+        "clip": "Un pequeño clip en el borde delantero convierte el mismo papel en un avión. Si pesa poco, el avión cabecea o se pone boca arriba; si pesa demasiado, cae en picado.",
+        "picture": "Arriba ve usted el lanzamiento de lado, con la tira muy ampliada. Debajo la tira está quieta, y se ve dónde la levanta el aire en ese momento y dónde está su centro de masas."
+      },
+      "view_scene": "El lanzamiento de lado: la persona que lanza, la trayectoria y la tira de papel en vuelo",
+      "view_wing": "La tira de papel de lado, con el punto donde actúa la sustentación, el centro de masas y la dirección del aire que llega",
+      "view_trick": "El punto donde actúa la sustentación según el ángulo de ataque, y el centro de masas para tres pesos",
+      "wing": {
+        "wind": "aire que llega",
+        "lift": "sustentación",
+        "mass": "centro de masas",
+        "caption": "La tira sujeta, con el borde delantero a la derecha. La flecha muestra dónde y hacia qué lado empuja el aire, no con qué fuerza. Si empuja hacia arriba por delante del centro de masas, levanta el morro; por detrás, lo baja. A la derecha, el ángulo de ataque: de dónde llega el aire, medido desde la tira."
+      },
+      "trick": {
+        "axis_place": "distancia al borde delantero, % del fondo del ala",
+        "axis_wind": "ángulo de ataque",
+        "without": "sin clip",
+        "lift": "aquí actúa la sustentación",
+        "caption": "La curva muestra dónde actúa la sustentación; las líneas horizontales, dónde está el centro de masas: sin clip, con 0,5 g y con 1,0 g. En el punto coinciden los dos, y ahí planea el avión. En puntos, el ángulo en torno al cual se desprende la corriente."
+      },
+      "play": {
+        "title": "Lanzar y mirar",
+        "hint": "Ajuste el clip y lance. Los dos últimos vuelos quedan en la imagen, a trazos, para comparar.",
+        "throw": "Lanzar",
+        "caption": "De lado, la trayectoria a escala, la tira muy ampliada. Se suelta a 2 m del suelo. El punto en el borde delantero es el clip.",
+        "throws": {
+          "bare": "Sin clip",
+          "right": "Con 0,5 g",
+          "heavy": "Con 1 g",
+          "loop": "0,5 g, con fuerza"
+        },
+        "clip_g": "Clip en el morro",
+        "clip_g_hint": "La tira sola pesa 0,59 g.",
+        "speed_m_s": "Velocidad al lanzar",
+        "speed_m_s_hint": "2 m/s es un lanzamiento suave.",
+        "launch_deg": "Dirección al lanzar",
+        "launch_deg_hint": "0° es horizontal; por encima, hacia arriba.",
+        "mass": "Centro de masas tras el borde delantero",
+        "wind": "Ángulo de ataque en equilibrio",
+        "ratio": "Tasa de planeo en equilibrio",
+        "steady": "Velocidad en equilibrio",
+        "status": {
+          "ready": "Todo listo. El centro de masas está al {{mass}} % del fondo del ala, contado desde el borde delantero.",
+          "ahead": "Ángulo de ataque {{angle}}°: la sustentación actúa por delante del centro de masas, a un {{share}} % del fondo del ala.",
+          "back": "Ángulo de ataque {{angle}}°: la sustentación actúa por detrás del centro de masas, a un {{share}} % del fondo del ala.",
+          "level": "Ángulo de ataque {{angle}}°: la sustentación actúa justo en el centro de masas.",
+          "tumble": "Da volteretas, vueltas completas: {{turns}}.",
+          "over": "Se pone boca arriba.",
+          "dive": "Cae en picado y llega pronto al suelo.",
+          "stall": "Cabecea: con un ángulo de ataque de hasta {{angle}}° se desprende la corriente.",
+          "glide": "Planea sin que se desprenda la corriente.",
+          "before": "Aterriza a los {{time}} s, {{reach}} m más adelante.",
+          "behind": "Aterriza a los {{time}} s, {{reach}} m más atrás."
+        }
+      },
+      "model": {
+        "intro": "El avión es aquí una tira de papel plana y rígida con un peso en el borde delantero. Así la hicieron volar y la calcularon H. Li, T. Goodwill, Z. J. Wang y L. Ristroph en 2022. Dos puntos deciden: el centro de masas, en torno al cual gira, y el punto donde actúa el aire en conjunto, que aquí se llama para abreviar «sustentación».",
+        "mass": "Dónde está el centro de masas: la hoja sola lo tiene en el medio. El clip está medio fondo de ala por delante y lo lleva hacia allí. r se cuenta desde el medio, en fondos de ala.",
+        "lift": "Dónde actúa la sustentación, con ángulos de ataque pequeños, también desde el medio: cuanto menor el ángulo, más adelante. Los números están ajustados a momentos de giro medidos.",
+        "balance": "En equilibrio los dos puntos coinciden y nada hace girar el avión. Eso fija el ángulo, y el ángulo fija la tasa de planeo: tantos metros hacia delante por cada metro de altura.",
+        "numbers": "Con 0,5 g el centro de masas está al 27 % del fondo del ala desde el borde delantero. Ahí lo encuentra la sustentación a 7,8°; el avión avanza 3,8 m por cada metro de altura, a 1,8 m/s. Lanzado con suavidad y en horizontal, aterriza en el modelo a los 4,3 s y a 7,7 m. A partir de 0,88 g el centro de masas está tan adelante que la sustentación no lo alcanza con ningún ángulo: entonces solo queda bajar en vertical.",
+        "modes": "En el experimento la tira sin peso daba volteretas. Con el centro de masas al 36 % del borde delantero volaba inquieta, a saltos; al 26 % planeaba; al 19 % caía en picado. En el modelo también da volteretas sin clip, planea al 26 % y cae en picado al 19 %. Pero al 36 % aquí acaba boca arriba o da volteretas, en vez de seguir volando a saltos. También sin clip hay un equilibrio, cayendo plana a 90°, pero la tira no lo mantiene.",
+        "waves": "Quien lanza un poco más fuerte que la velocidad de planeo ve ondas: el avión rápido sube, se frena, baja y vuelve a ser rápido. Lanzado a 3 m/s, el avión con 0,5 g se vuelca boca arriba en el modelo y vuela así hacia atrás; aterriza 5,6 m por detrás de la mano. Puede hacerlo porque una placa plana vuela igual de bien boca arriba; un avión plegado no es igual por arriba y por abajo. A 5 m/s hace primero un rizo completo.",
+        "wave": "Lo que dura una onda si el ángulo de ataque no cambia, la onda es pequeña y nada frena: la sustentación crece con el cuadrado de la velocidad y devuelve el avión a su trayectoria. Para el avión con 0,5 g da 0,8 s; el cálculo completo, en el que también oscila el ángulo, da 0,7 s."
+      },
+      "computed": {
+        "steps": "La página calcula el vuelo en pasos de 2 ms según Runge y Kutta: lugar, inclinación y su cambio, a partir del peso, la sustentación, la resistencia y el aire que la tira arrastra consigo.",
+        "turning": "Lo que hace girar el avión: la fuerza del aire perpendicular a la tira por su distancia al centro de masas, menos lo que el aire frena el giro.",
+        "fitted": "La sustentación, la resistencia y su punto de acción son curvas que los investigadores ajustaron a medidas en un canal de agua; solo el rozamiento sin ángulo, con un coeficiente de 0,1, lo tomaron de experimentos anteriores. En torno a 14° pasan de corriente pegada a corriente desprendida.",
+        "kinds": "Las palabras bajo los controles siguen límites fijos: volteretas desde una vuelta completa, boca arriba desde 150°, picado si llega al suelo en menos de 1,3 s, cabeceo si el ángulo de ataque pasa de 14°, y si no, planeo. Sin clip, el lugar donde cae depende de menudencias del lanzamiento; una tira de verdad cae cada vez en otro sitio.",
+        "left_out": "Falta todo lo lateral, es decir, el balanceo y las curvas; también que el papel se doble, los extremos del ala, el pliegue y el cuerpo de un avión plegado, y la resistencia del clip. Este cuenta como un punto en el borde delantero; uno de verdad se extiende hacia atrás y tiene que pesar más. Robert Stengel cree que apenas se puede lanzar a mucho más de 5 m/s sin que el papel se deforme."
+      },
+      "sweet": {
+        "answer": "Al planear, el aire no actúa en el medio del ala, sino más o menos a un cuarto del borde delantero. Si el centro de masas está más atrás, el aire levanta el morro hasta que se desprende la corriente. El morro pesado lleva el centro de masas hacia delante, allí donde el aire sostiene.",
+        "moves": "El vuelo es estable porque la sustentación se desplaza. Si una sacudida levanta el morro, el ángulo crece y la sustentación se va hacia atrás: vuelve a bajar el morro. Si el morro baja, se va hacia delante y lo levanta. Por eso este avión no necesita cola.",
+        "folded": "Un avión plegado suele arreglarse sin clip: delante hay más capas de papel. También planean así las semillas de la trepadora Alsomitra macrocarpa, con el centro de masas cerca del cuarto y de 3 a 4 m hacia delante por cada metro de altura.",
+        "wing": "Por qué el aire levanta un ala lo muestra:"
+      },
+      "symbols": {
+        "r": "centro de masas, en fondos de ala por delante del medio",
+        "p": "punto donde actúa la sustentación, en fondos de ala por delante del medio",
+        "clip": "masa del clip",
+        "paper": "masa del papel, 0,59 g",
+        "alpha": "ángulo de ataque, el que forman la tira y el aire que llega",
+        "G": "tasa de planeo",
+        "cA": "coeficiente de sustentación",
+        "cW": "coeficiente de resistencia",
+        "T": "duración de una onda",
+        "v": "velocidad en equilibrio",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "I": "momento de inercia, con el aire arrastrado",
+        "omega": "cambio de la velocidad de giro",
+        "F": "fuerza del aire perpendicular a la tira",
+        "chord": "fondo del ala, 5,08 cm",
+        "MD": "momento de giro con que frena el aire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "paperplane": {
+          "best": {
+            "title": "La mejor tasa de planeo: 3,8",
+            "setting": "Clip de 0,46 g, el mejor peso en el modelo.",
+            "reads": "Li y otros: sus placas planeaban mejor con el centro de masas más o menos a un cuarto del borde delantero, y las mejores tasas de planeo estaban entre 3 y 4.",
+            "why": "Comprueba la tasa de planeo del modelo con el medio de lo medido, 3,5. Se admite un 10 %, que queda entre 3 y 4. Se midió con placas en agua; en equilibrio, la tasa del modelo no depende de en qué se planea."
+          },
+          "edge": {
+            "title": "Desde aquí solo picado: 0,30 por delante del medio",
+            "setting": "Clip de 0,88 g; el centro de masas está a 0,30 fondos de ala por delante del medio.",
+            "reads": "Li y otros: con el eje a unos 0,3 fondos por delante del medio se vuelve estable la postura sin ángulo de ataque. Un avión de papel con 0,24 planeó; uno con 0,31 cayó en picado.",
+            "why": "Comprueba el punto más adelantado en que actúa la sustentación: 0,299. Se admite un 1 %. La fórmula se ajustó a las mismas medidas; el caso comprueba sobre todo que está bien puesta."
+          },
+          "quarter": {
+            "title": "Un clip que pesa como el papel: un cuarto",
+            "setting": "Clip de 0,59 g, lo mismo que la tira.",
+            "reads": "Li y otros: la tira pesa 0,59 g y el peso añadido está en el borde delantero. Planea mejor lo que tiene el centro de masas cerca del cuarto.",
+            "why": "Comprueba el centro de masas con la cuenta a mano: 0,25. Se admite 10⁻⁹.",
+            "step": "El centro de dos masas iguales está a mitad de camino entre ellas. Una está en el medio de la tira, la otra medio fondo de ala por delante: así que un cuarto por delante."
+          },
+          "dive": {
+            "title": "La velocidad del picado: 5,8 m/s",
+            "setting": "Clip de 1 g.",
+            "reads": "Li y otros: sin ángulo de ataque queda un coeficiente de fricción de 0,1. La tira mide 5,1 cm por 15 cm y pesa 0,59 g.",
+            "why": "Comprueba la velocidad final de la caída vertical. Se admite un 0,6 %: en el modelo la corriente pegada pasa suavemente a desprendida, y por eso incluso a 0° falta una centésima de la fricción.",
+            "step": "A la velocidad final la resistencia iguala al peso: ½·ϱ·v²·A·0,1 = m·g. Con 1,59 g, 1,2 kg/m³ y 5,08 cm por 15,24 cm son 5,79 m/s. Desde 2 m de altura no se alcanza."
+          },
+          "slope": {
+            "title": "El dardo de Stengel: 11° hacia abajo",
+            "setting": "Tasa de planeo 5,2, la de un dardo plegado con una hoja entera. Se pone el avión de la página.",
+            "reads": "Stengel: con un ángulo de ataque de 9,3° la tasa de planeo del dardo de papel es la mejor, 5,2. Entonces baja planeando con 11° y 3,7 m/s.",
+            "why": "Comprueba la relación entre tasa de planeo y pendiente: 10,9°. Se admite un 2 %, la fuente da dos cifras."
+          },
+          "wave": {
+            "title": "El dardo de Stengel: una onda en 1,7 s",
+            "setting": "Velocidad de planeo 3,7 m/s, la del dardo plegado. Se pone el avión de la página.",
+            "reads": "Stengel: lanzado con un ángulo equivocado, el dardo oscila en torno a su trayectoria. Una oscilación dura 1,7 s y la onda es casi un seno.",
+            "why": "Comprueba la fórmula de la duración de una onda, que esta página deduce, con el cálculo por pasos de Stengel: 1,68 s. Se admite un 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "paperplane_G": "tasa de planeo",
+        "paperplane_alpha": "ángulo de ataque",
+        "paperplane_p": "punto donde actúa la sustentación, en fondos de ala por delante del medio",
+        "paperplane_v": "velocidad",
+        "paperplane_g": "aceleración de la gravedad",
+        "paperplane_cA": "coeficiente de sustentación",
+        "paperplane_cW": "coeficiente de resistencia",
+        "paperplane_r": "centro de masas, en fondos de ala por delante del medio",
+        "paperplane_mK": "masa del clip",
+        "paperplane_mP": "masa del papel",
+        "paperplane_m": "masa de papel y clip",
+        "paperplane_rho": "densidad del aire",
+        "paperplane_A": "superficie de la tira",
+        "paperplane_c0": "coeficiente de fricción sin ángulo de ataque, 0,1",
+        "paperplane_gamma": "pendiente de la trayectoria",
+        "paperplane_T": "duración de una onda"
+      }
+    }
+  }
+}

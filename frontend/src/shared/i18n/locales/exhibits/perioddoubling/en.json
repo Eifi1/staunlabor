@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "perioddoubling": {
+      "at": {
+        "task": "Insects live in a meadow, each for one summer only. If there are few, more hatch the next year. If there are too many, they eat up their own food, and the next year there are fewer. What does this lead to in the long run?",
+        "page": "There is just one knob here: how strongly the insects multiply. Turn it up slowly. At first all years are alike, then two numbers take turns, then four, then eight. Shortly after that, order is over."
+      },
+      "view_tree": "Chart: for every position of the knob, the numbers the insects end up at in the long run; one line that forks into two, four and more branches and then turns into a cloud",
+      "view_years": "Chart: how many insects there are in each of the first sixty years, one dot a year",
+      "play": {
+        "title": "Turn the knob",
+        "hint": "Drag the coloured line in the upper picture, tap beside it, or use the slider. You can also let the knob turn by itself.",
+        "part": "Section",
+        "parts": {
+          "whole": "Everything",
+          "forks": "Forks",
+          "window": "Window",
+          "branch": "One branch of it"
+        },
+        "growth": "Growth factor r",
+        "growth_hint": "How many insects hatch next year for each one alive today, as long as there is plenty of room and food. Within a section the knob can be turned more finely.",
+        "caption_tree": "Above every position of the knob stand the numbers that still occur after a long time. Dots on the line: the beat the knob gives right now.",
+        "caption_forks": "Here the forks are pulled apart; each follows the last one sooner.",
+        "caption_window": "In the middle of chaos a beat of three turns up, and forks in its turn.",
+        "caption_branch": "The middle one of the three branches, enlarged: it resembles the whole picture, upside down. The other two branches lie outside.",
+        "caption_years": "Every dot is a year, from the start at 20% on. Shaded: one beat, if it is no longer than 30 years. Near a fork it takes more than sixty years to settle in.",
+        "status": {
+          "one": "In the long run the years are alike: always {{high}}% of the maximum.",
+          "two": "A beat of two: a year at {{high}}% is followed by one at {{low}}%, always in turn.",
+          "many": "A beat of {{beat}} years: then the same numbers come round again, between {{low}}% and {{high}}%.",
+          "long": "No beat of {{beat}} years or less. But small differences shrink, which suggests a longer one.",
+          "none": "No beat of {{beat}} years or less: the numbers jump about between {{low}}% and {{high}}%, and small differences grow."
+        },
+        "tiles": {
+          "beat": "Beat in years",
+          "spread": "Small difference, times per year",
+          "low": "Smallest number in the long run",
+          "high": "Largest number in the long run"
+        }
+      },
+      "chart": {
+        "settled": "Insects in the long run, % of the maximum",
+        "growth": "Growth factor r",
+        "share": "Insects, % of the maximum",
+        "years": "Years since the start"
+      },
+      "model": {
+        "intro": "The model works with a share: 100% means so many insects that they eat everything bare and none hatch the year after. A single rule turns this year’s number into the next one’s. It is called the logistic map.",
+        "map": "Today’s number is multiplied by the growth factor and then by the share that is still free. An example with r = 2.8: 20% become 2.8 · 0.2 · 0.8 = 44.8%, the year after 69.2%, then 59.6%.",
+        "brake": "Within these three years the number already overshoots its target and falls back. The target is the number that yields itself.",
+        "rest": "At this share there are just as many insects the next year. For r = 2.8 it is 64.3%.",
+        "slope": "And if there are a few more? Then the deviation is m times as large the next year. The minus means that too many are followed by too few. Up to r = 3 the deviation gets smaller along the way. Beyond that it grows, and the number no longer comes to rest.",
+        "pair": "But it cannot run away either, because with many insects the food puts on the brake. So it is caught between two values that take turns. For r = 3.2 these are 51.3% and 79.9%.",
+        "on": "At r = 3.4495 the same happens to these two values: each splits in two. At r = 3.5 the beat goes 38.3, 82.7, 50.1 and 87.5%, then from the top. Eight, sixteen, thirty-two follow at ever shorter distances. At r = 3.57 all the doublings are done.",
+        "windows": "Beyond that it is mostly chaotic, but not everywhere. From r = 3.8284 on there is suddenly a beat of three, which doubles to six and twelve. We tried 431 positions of the knob from 3.57 to 4: at 41 of them the page found a beat of 64 years or less.",
+        "insects": "Does this happen in a real meadow? The biologist Robert May made the rule widely known in 1976. He also reports a comparison with 24 populations from nature, made with a related formula: they tended to lie in the calm region. Swings and chaos were seen rather in laboratory populations. He himself urges caution with this result.",
+        "tap": "A dripping tap has such beats too. In one experiment a tank ran empty in about two and a half days, and 1.17 million drops were counted. There was even dripping, beats of two, beats of four and chaos, but not in neat order as here: the tap went back to simpler beats several times. Whether that lies with the tap or with disturbances from outside, the experiment leaves open.",
+        "link_yeast": "A quantity that grows all the time instead of year by year does not overshoot. See"
+      },
+      "computed": {
+        "settle": "For every position of the knob the page first works out 10,000 years, so that the start is forgotten. Then it looks for a number that returns exactly after one, two, three years and so on up to 64, using Newton’s method.",
+        "cycle": "A beat only counts if it does not let deviations grow: the slopes of all its years, multiplied together, must lie between −1 and 1. Merely counting when numbers repeat would go wrong, because near a fork they hardly ever come fully to rest.",
+        "spread": "If there is no beat, the page averages over 1000 years by what factor a tiny difference is multiplied each year. Below 1 it vanishes, above 1 it grows. At r = 4 it doubles every year on average.",
+        "tree": "The upper picture is made of 308 columns. Each holds the numbers of 1000 years, darker where more of them fall.",
+        "left_out": "Not worked out: weather, enemies, years with more or less food, and several generations in one summer. Half insects occur as well, since the share may be any number. In chaos even the computer’s rounding error grows: after some fifty years the course drawn is one of many possible ones.",
+        "euler": "The same rule turns up when growth with a limit is worked out in time steps, by Euler’s method. A time step of length h corresponds to the knob at r = 1 + h: if the steps are too large, a calm solution starts to swing there too, and only the arithmetic is to blame."
+      },
+      "sweet": {
+        "trick": "The rule never changes, and no chance enters it. The knob only makes the overshooting stronger. At first it dies away, then it stays as a beat of two. Look only every second year, and you see one calm number again, and the story starts afresh, smaller and faster.",
+        "stages": "So fork follows fork. How much faster? The page has worked out where each beat begins and how far you must turn until it doubles:",
+        "table": {
+          "caption": "The stages on the road to chaos",
+          "beat": "Beat",
+          "from": "begins at r",
+          "length": "Length of stage",
+          "shorter": "times shorter"
+        },
+        "delta": "Each stage is about 4.67 times shorter than the last, and this ratio approaches a fixed number, the Feigenbaum constant. That is why infinitely many doublings fit into a short stretch, and after it no beat of this series is left. Chaos begins, with a few windows in it where a beat holds again.",
+        "everywhere": "The astonishing part: the number does not depend on our insects. It comes out for every rule of a large family whose curve has a single hump, rounded at the top. Mitchell Feigenbaum, after whom it is named, described this in the 1970s.",
+        "again": "Choose the section “One branch of it”: in the middle of chaos the whole picture is hidden once more, small and upside down.",
+        "link_chaos": "In chaos even careful measuring helps little: at r = 4, a difference of one millionth becomes more than a tenth after 17 years in the model. To watch two starts that are almost the same, see"
+      },
+      "symbols": {
+        "xn": "share of insects in year n, a number between 0 and 1",
+        "xnext": "share in the year after",
+        "r": "growth factor, the knob",
+        "xstar": "share that no longer changes",
+        "m": "factor by which a small deviation is multiplied in a year",
+        "xpm": "the two shares that take turns",
+        "mp": "factor for a small deviation over one whole beat",
+        "xs": "the shares within the beat, in turn",
+        "p": "length of the beat in years",
+        "q": "factor for a small deviation, on average per year",
+        "N": "number of years averaged over, here 1000",
+        "delta": "Feigenbaum constant",
+        "rk": "growth factor at fork number k",
+        "k": "number of the fork"
+      }
+    },
+    "checks": {
+      "cases": {
+        "perioddoubling": {
+          "first": {
+            "title": "Two years by hand: 69.24%",
+            "setting": "Growth factor 2.8, starting at 20%.",
+            "reads": "The third dot in the lower picture, two years after the start.",
+            "why": "Checks the rule itself: 2.8 · 0.2 · 0.8 = 0.448, then 2.8 · 0.448 · 0.552 = 0.6924."
+          },
+          "pair": {
+            "title": "The beat of two: 51.30%",
+            "setting": "Growth factor 3.2.",
+            "reads": "The smallest number in the long run.",
+            "why": "Checks where the years end up: for two values that take turns there is a formula."
+          },
+          "fork": {
+            "title": "From two to four: r = 3.4495",
+            "setting": "Growth factor 3.4495, just past the fork.",
+            "reads": "Where the beat of four begins, in the table under the trick.",
+            "why": "Checks the search for the forks: the second lies at exactly 1 + √6."
+          },
+          "ratio": {
+            "title": "The Feigenbaum constant: 4.669",
+            "setting": "Growth factor 3.5698, near the end of the forks.",
+            "reads": "The last number of the table under the trick.",
+            "why": "Checks the pace of the doublings: the ratio of the last two stages is already very near the known limit."
+          },
+          "window": {
+            "title": "The beat of three amid chaos: from 3.8284",
+            "setting": "Growth factor 3.8285, the first position in the window.",
+            "reads": "The beat in years.",
+            "why": "Checks the search for the beat where there is chaos all around: the window begins at exactly 1 + √8."
+          },
+          "chaos": {
+            "title": "A difference doubles: factor 2",
+            "setting": "Growth factor 4, the knob at its stop.",
+            "reads": "By what a small difference is multiplied each year.",
+            "why": "Checks the measure of chaos at the one place where it is known exactly. The page averages over 1000 years, so a tiny deviation remains."
+          }
+        }
+      },
+      "symbols": {
+        "perioddoubling_r": "growth factor",
+        "perioddoubling_xn": "insects in year n, as a share of the maximum",
+        "perioddoubling_xm": "smaller of the two values",
+        "perioddoubling_r2": "growth factor at the second fork",
+        "perioddoubling_delta": "Feigenbaum constant",
+        "perioddoubling_rk": "growth factor at fork number k",
+        "perioddoubling_r3": "growth factor where the window begins",
+        "perioddoubling_q": "factor for a small difference, on average per year",
+        "perioddoubling_lambda": "Lyapunov exponent, the logarithm of this factor"
+      }
+    }
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "loopingpendulum": {
+      "at": {
+        "string": "Egy 300 g tömegű bögre és egy 10 g tömegű csavaranya lóg egy zsinór két végén, a zsinór pedig egy ceruzán van átvetve. Az egyik oldalon lóg a bögre. A másik végén lévő anyát oldalra kitartjuk, úgyhogy a hozzá vezető zsinór vízszintes.",
+        "release": "Aztán elengedjük az anyát. A bögre zuhan. A harmincszor könnyebb anya átlendül a ceruza alatt, és pörögve körbejárja, a zsinór feltekeredik, a bögre pedig a padló fölött lógva marad."
+      },
+      "view_scene": "Egy ceruza a vége felől nézve, rajta zsinór: jobbra a bögre lóg a padló fölött, a másik végén az anya a pályájával",
+      "view_height": "A bögre magassága a padló fölött az idő során",
+      "view_pull": "Az anya húzása, amennyit a zsinór ezzel megtart, és a bögre súlya az idő során",
+      "scene": {
+        "turns": "{{n}} fordulat a ceruzán"
+      },
+      "chart": {
+        "mug": "a bögre",
+        "plain": "ha az anya csak egyenesen lógna",
+        "height": "Magasság a padló fölött (cm)",
+        "time": "Idő (s)",
+        "caption": "Ilyen magasan van a bögre a padló fölött. Szaggatottan ugyanez a bögre, ha az anya egyenesen lógna és nem pörögne körbe, levegő nélkül számolva. A függőleges vonal a képen látható pillanat.",
+        "holds": "ennyit tart meg a zsinór",
+        "weight": "a bögre súlya",
+        "nut": "az anya húzása",
+        "axes": "Erő (N) az idő (s) során"
+      },
+      "play": {
+        "title": "Elengedés",
+        "hint": "Az „Elengedés” lassítva szabadon engedi az anyát. Állítsa be a bögrét, a zsinórt, a ceruzát és a súrlódást, és hogy hol van az anya kezdetben; utána ismét fogva van.",
+        "release": "Elengedés",
+        "caption": "A ceruza végére nézünk. A színes vonal az anya útja. A zsinór és a magasságok méretarányosak, a ceruza, az anya és a bögre nagyobbra van rajzolva. Az anya a bögre zsinórja előtt repül el. Kezdetben annyi levegő van a bögre alatt, amennyi az anyához vezető zsinór kilenctizede.",
+        "starts": {
+          "side": "Anya oldalt",
+          "straight": "Anya egyenesen lóg",
+          "slippery": "Súrlódás nélkül"
+        },
+        "mug_g": "A bögre tömege",
+        "mug_g_hint": "Az anya 10 g",
+        "below_deg": "Az anya zsinórja a vízszintes alatt",
+        "below_deg_hint": "0° a vízszintes, 90°-nál az anya egyenesen lóg",
+        "mu": "Súrlódási együttható",
+        "mu_hint": "A 0,34-et sárkányzsinórra mérték alumíniumon; 0-nál a zsinór súrlódás nélkül csúszik",
+        "string_m": "Zsinór a ceruzától az anyáig",
+        "string_m_hint": "A padló vele mozog: ennek kilenctizedével van a bögre alatt",
+        "rod_mm": "A ceruza vastagsága",
+        "rod_mm_hint": "Vastagabb ceruzán ugyanaz a zsinór kevesebb fordulatot tesz",
+        "deepest": "Ennyit süllyed a bögre",
+        "stop": "Először megáll ennyi idő után",
+        "alone": "Nyugalomban az anya ennyi fordulattól tartaná meg",
+        "at_stop": "A bögre első megállásakor",
+        "at_end": "A végén (a bögre sosem állt meg)",
+        "stop_turns": "Fordulatok a ceruzán",
+        "pull": "Az anya húzása: a súlya szorozva ennyivel",
+        "grip": "A súrlódás ennyiszeresére növeli",
+        "nut_speed": "Az anya sebessége",
+        "given": "A bögre által leadott energia",
+        "heat": "Ebből hő a ceruzánál",
+        "nut_energy": "Ebből az anyában",
+        "mug_energy": "Ebből még a bögrében",
+        "air": "Ebből a levegőé",
+        "status": {
+          "ready": "Az anyát fogva tartják. A bögre alatt {{above}} cm levegő van.",
+          "sinks": "A bögre süllyed, sebessége {{speed}} m/s. A zsinór {{turns}} fordulatot tesz a ceruzán.",
+          "rises": "Az anya újra felhúzza a bögrét, sebessége {{speed}} m/s. A zsinór {{turns}} fordulatot tesz a ceruzán.",
+          "rests": "A bögre áll, {{above}} cm van alatta a padlóig. A zsinór {{turns}} fordulatot tesz a ceruzán.",
+          "held": "A bögre mozdulatlanul lóg, {{above}} cm van alatta a padlóig. A zsinór feltekeredett, {{turns}} fordulattal a ceruzán.",
+          "floor": "{{time}} s után a bögre a padlón van.",
+          "pencil": "{{time}} s után az anya a ceruzánál van, és a zsinór még csúszik. Itt ér véget a modell.",
+          "loose": "{{time}} s után a zsinór laza, vagy elválik a ceruzától. Itt ér véget a modell.",
+          "time": "{{time}} s után az anya még úton van. Az oldal eddig számol."
+        }
+      },
+      "model": {
+        "intro": "A zuhanó bögre zsinórt húz át a ceruzán, és az anyáig érő szabad darab rövidül. A zsinór húzása közben szinte pontosan a ceruza felé mutat, és nem fékezi a körbejárást. Ezért az anya egyre gyorsabban kering, mint aki piruett közben behúzza a karját.",
+        "pirouette": "Az anya perdülete a ceruza körül nagyjából ugyanaz marad, amíg a nehézségi erő és a levegő keveset számít: feleakkora zsinórral négyszer annyi fordulat másodpercenként.",
+        "pirouette_numbers": "Mialatt a bögre fékeződik, a szabad zsinór 23,5 cm-ről 11,5 cm-re rövidül, és az anya másodpercenként 3,3 helyett 11,6 fordulatot tesz.",
+        "to_platform": "A piruett, amelyet magunkon próbálhatunk ki:",
+        "pull": "A zsinórnak a pályáján kell tartania az anyát, és az anya ugyanolyan erősen húzza a zsinórt. Rövidebb zsinór, gyorsabb keringés: ez a húzás meredeken nő. Az anya súlya és a bögre mozgása a számításban még hozzáadódik.",
+        "capstan": "Ahol a zsinór a ceruzához ér, ott súrlódik. Amikor a bögre felé csúszik, erősebben húzza a bögrét, mint amennyire az anya a maga oldalán húz, és ez a szorzó minden további feltekert darabbal nő.",
+        "capstan_numbers": "0,34-os súrlódási együtthatóval egy teljes fordulat 8,5-szeresére növeli a húzást. Puszta súlyával az anya 1,6 fordulattól tartaná meg a bögrét.",
+        "to_capstan": "Ugyanez a súrlódás tartja a hajót a kikötőbaknál:",
+        "holds": "A bögre akkortól fékeződik, és akkor marad fenn, ha az anya húzása ezzel a szorzóval legalább a bögre súlyát eléri.",
+        "energy": "Az energia, amelyet a bögre süllyedés közben lead, a megálláskor az anyában van, hőként a ceruzánál, és a levegőben.",
+        "energy_numbers": "A bögre 1,38 J energiát ad le. Ebből 0,99 J lesz hő a ceruzánál, ez 71 %. Az anyának 0,36 J jut, és 8,4 m/s sebességgel repül. A kis maradék a levegőé.",
+        "measured": "Collin Dannheim és négy társa meg is mérte, 100 g és 10 g tömeggel egy alumíniumrúdon: a nehéz tömeg 0,37 m-t süllyedt, és 0,40 s után állt meg. Ez az oldal 0,38 m-t és 0,39 s-ot kap; ehhez a zsinór hosszát és a szöget az ábrájukról olvastuk le. A 0,34-os együttható is tőlük való. Ceruzára mért értéket nem találtunk."
+      },
+      "computed": {
+        "intro": "Három mennyiség elég: a szabad zsinór hossza, a szög, amelyen a zsinór a ceruzához simul, és a bögre sebessége. A zsinór nem nyúlik: amennyit a bögre süllyed és amennyi feltekeredik, az a szabad darabból hiányzik.",
+        "system": "Felül az anya a zsinór mentén, középen az anya rá merőlegesen, alul a bögre. A jel fölötti pont a másodpercenkénti változását jelenti. A két húzás között a fenti súrlódás áll, és mindenhol hozzáadódik a légellenállás.",
+        "solved": "Kész képlet erre nincs. Az oldal legfeljebb ezredmásodperces lépésekben számol, és minden megálláskor megnézi, tart-e a zsinór, vagy újra megcsúszik. Befejezi, ha az anya 1 cm-re van a ceruzától, ha a bögre leért, ha a zsinór meglazul, legkésőbb pedig 4 s után.",
+        "left_out": "Kimaradt: a zsinór súlya és nyúlása (a mért kísérletben a nehéz tömeg egy kicsit visszarugózott); az önmagára tekeredő zsinór; hogy az anyának kissé ferdén kell repülnie, hogy elférjen a bögre zsinórja mellett; hogy a nyugvó zsinór jobban tapadhat, mint a csúszó. A légellenállás becslés."
+      },
+      "sweet": {
+        "answer": "Mert két dolog egyszerre nő. Az anya egyre rövidebb zsinóron egyre gyorsabban pörög körbe, és egyre erősebben húz. A zsinór pedig egyre jobban körbeöleli a ceruzát, így a súrlódás megsokszorozza ezt a húzást.",
+        "both": "Kevéssel 0,3 s előtt az anya a súlya 11,3-szeresével húz, és a súrlódás ezt 2,73-szorosára növeli, összesen 31-szeresére. A bögre csak 30-szor olyan nehéz, mint az anya: a bögre lassul. 0,35 s és 47 cm után áll, 7 cm-rel a padló fölött, még mielőtt a zsinór egyszer teljesen körbeérne. Ekkor az anya a súlya 61-szeresével húz, és a súrlódás ezt 7,2-szeresére növeli.",
+        "caption": "Bal oldalon minden jel az alatta lévő tízszerese. Ahol a zsinór többet tart meg, mint a bögre súlya, ott a bögre lassulni kezd (első pontozott vonal). A másodiknál áll.",
+        "slippery": "Kell mindkettő? Súrlódás nélkül a modellben a bögre szintén megáll, 1 cm-rel a padló fölött, mert az anya ekkor a súlya 716-szorosával húz. De semmi sem fogja a zsinórt, és az anya újra felrántja a bögrét, egészen a kiindulópontja alá 7 cm-rel. Ha viszont az anya csak egyenesen lóg, semmi sem pörög, és a bögre 0,37 s után lent van. A pörgés fékez, a súrlódás megtart.",
+        "heavier": "A nehezebb bögre mélyebbre süllyed, de nem sokkal: a 100 g tömegű 38 cm-t, a 600 g tömegű 50 cm-t."
+      },
+      "symbols": {
+        "T1": "a zsinór húzása az anya oldalán",
+        "T2": "a zsinór húzása a bögre oldalán",
+        "mu": "súrlódási együttható",
+        "theta": "szög, amelyen a zsinór a ceruzához simul",
+        "M": "a bögre tömege",
+        "m": "az anya tömege",
+        "g": "nehézségi gyorsulás",
+        "l": "szabad zsinór a ceruzától az anyáig",
+        "spin": "az anya szögsebessége",
+        "s": "amennyit a bögre süllyed",
+        "Em": "az anya energiája, mozgás és magasság",
+        "Q": "hő a ceruzánál",
+        "W": "a levegőnek adott energia",
+        "u": "a bögre sebessége felfelé",
+        "R": "a ceruza sugara"
+      }
+    },
+    "checks": {
+      "cases": {
+        "loopingpendulum": {
+          "drop": {
+            "title": "Mérve: 0,37 m süllyedés",
+            "setting": "100 g és 10 g, 12,5 mm-es rúd, 0,34-os súrlódási együttható; 58,5 cm zsinór, 22,6°-kal a vízszintes alatt.",
+            "reads": "Dannheim és mások: a modelljükben a nehéz tömeg 0,37 m-t süllyed, és mérni is 0,37 m-t mértek.",
+            "why": "Az egész folyamatot egy kísérlettel veti össze. A zsinór hosszát és a szöget a cikk ábrájáról olvastuk le, a légellenállás pedig becslés, ezért 5 % eltérés megengedett."
+          },
+          "stop": {
+            "title": "Számolva: megállás 0,38 s után",
+            "setting": "Ugyanaz a kísérlet: 100 g és 10 g.",
+            "reads": "Dannheim és mások: a számításukban a nehéz tömeg 0,38 s után áll meg; mérni 0,40 s-ot mértek.",
+            "why": "Az első megállásig eltelt időt ellenőrzi, ugyanazokkal a leolvasott adatokkal."
+          },
+          "wound": {
+            "title": "Feltekeredve: 5,5 fordulat",
+            "setting": "Ugyanaz a kísérlet: 100 g és 10 g.",
+            "reads": "Dannheim és mások: a megálláskor még 0,196 m zsinór szabad, és 4,738 rad szögben simul a rúdhoz; minden további darab a rúdra tekeredik.",
+            "why": "Azt ellenőrzi, hányszor tekeredik fel a zsinór 1 cm-ig a rúdtól. 8 % eltérés megengedett, mert a zsinór hossza és a szög leolvasott."
+          },
+          "straight": {
+            "title": "Egyenesen lógó anya: 0,448 s a padlóig",
+            "setting": "100 g tömegű bögre, az anya egyenesen lóg, 54 cm a padlóig.",
+            "reads": "Dannheim és mások: ha mindkét tömeg függőlegesen lóg, a nehéz állandó gyorsulással süllyed, amely g-től, a súrlódási együtthatótól és a tömegek arányától függ.",
+            "why": "A súrlódást és az esést ellenőrzi a pörgés nélkül. A képlet a levegőt elhagyja, ezért 1 % eltérés megengedett."
+          },
+          "alone": {
+            "title": "A nyugvó anya 1,59 fordulattól tart meg",
+            "setting": "Bögre 300 g, anya 10 g, súrlódási együttható 0,34.",
+            "reads": "Wikipédia: amennyit a feltekert zsinór megtart, az exponenciálisan nő a súrlódási együtthatóval és a fordulatok számával.",
+            "why": "A ceruzánál fellépő súrlódást ellenőrzi önmagában."
+          },
+          "energy": {
+            "title": "Az energia kijön: 1,38 J",
+            "setting": "Az oldal kezdete: bögre 300 g, anya oldalt.",
+            "reads": "Dannheim és mások: a két oldal húzása különböző, mert a zsinór súrlódik a rúdon.",
+            "why": "A számítás lépéseit ellenőrzi: ha hiányozna egy erő, az összeg nem jönne ki.",
+            "step": "A megállásig a bögre a súlya és az útja szorzatát adta le, 2,943 N szorozva 0,470 m-rel. Ennyit kell kiadnia együtt az anya energiájának, a ceruzánál keletkezett hőnek (a két húzás különbsége szorozva a megcsúszott úttal) és a levegő ellen végzett munkának. Az oldal ezt a hármat külön-külön számolja."
+          }
+        }
+      },
+      "symbols": {
+        "loopingpendulum_m": "könnyű tömeg (itt az anya)",
+        "loopingpendulum_M": "nehéz tömeg (itt a bögre)",
+        "loopingpendulum_mu": "súrlódási együttható",
+        "loopingpendulum_g": "nehézségi gyorsulás",
+        "loopingpendulum_s": "amennyit a nehéz tömeg süllyed",
+        "loopingpendulum_l": "szabad zsinór a megálláskor",
+        "loopingpendulum_theta": "a rúdhoz simuló zsinór szöge a megálláskor",
+        "loopingpendulum_R": "a rúd sugara",
+        "loopingpendulum_t": "a megállásig eltelt idő",
+        "loopingpendulum_n": "fordulatok",
+        "loopingpendulum_a": "a bögre gyorsulása",
+        "loopingpendulum_tf": "idő a padlóig",
+        "loopingpendulum_h": "magasság a padló fölött",
+        "loopingpendulum_Em": "az anya energiája",
+        "loopingpendulum_Q": "hő a ceruzánál",
+        "loopingpendulum_W": "a levegőnek adott energia"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "stallcurrent": {
+      "at": {
+        "motor": "Un piccolo motore elettrico fa girare un tamburo. È alimentato a 12 V, e il tamburo tira sul suo albero con una coppia di 10 mN·m. Due ganasce possono tenerlo fermo senza che nessuno stacchi la corrente.",
+        "page": "Tenga fermo l’albero e osservi tre cose: la corrente scritta sopra il filo, la barra che mostra che fine fanno i 12 V e l’avvolgimento del motore, che cambia colore. L’orologio va veloce come nella realtà."
+      },
+      "view_motor": "Un motore collegato a una sorgente, con un tamburo e due ganasce; sotto, come si divide la tensione e quanto è caldo l’avvolgimento",
+      "view_chart": "Grafico: la corrente cala in linea retta quanto più veloce gira il motore; è massima da fermo",
+      "view_warm": "Grafico: temperatura dell’avvolgimento nei primi dieci secondi; tenuto fermo a 12 V sale fino a 100 °C, girando quasi per niente",
+      "rpm": "giri/min",
+      "scene": {
+        "winding": "avvolgimento {{n}} °C",
+        "back": "controtensione del motore: {{n}} V",
+        "rest": "il resto, spinge la corrente: {{n}} V"
+      },
+      "chart": {
+        "current": "corrente in ampere, secondo la velocità",
+        "lasting": "sopportabile a lungo: {{n}} A",
+        "axis_speed": "giri al minuto"
+      },
+      "warm": {
+        "held": "tenuto fermo, a 12 V",
+        "half": "tenuto fermo, a 6 V",
+        "turning": "in rotazione, a 12 V, carico 10 mN·m",
+        "axis": "tempo in secondi",
+        "caption": "Temperatura dell’avvolgimento in °C, a partire dal motore freddo. La linea continua finisce a 100 °C, dove il calcolo si ferma."
+      },
+      "play": {
+        "title": "Tenere fermo e lasciare",
+        "hint": "Tenga fermo il motore che gira e conti i secondi. La volta dopo lo lasci in tempo, oppure lo tenga fermo con meno tensione.",
+        "shaft": "L’albero",
+        "shafts": {
+          "free": "libero",
+          "held": "tenuto fermo"
+        },
+        "volts": "Tensione della sorgente",
+        "load_mnm": "Carico sull’albero",
+        "load_hint": "Con circa {{n}} mN·m il motore ora si fermerebbe da solo.",
+        "caption": "A sinistra la sorgente, al centro il motore aperto con il suo avvolgimento, a destra il tamburo, che qui gira cento volte più lento che nella realtà. Più corrente passa, più veloci corrono i trattini sui fili. La barra in basso mostra quanto è caldo l’avvolgimento, fino alla temperatura massima ammessa di 100 °C.",
+        "chart_caption": "Più lento gira il motore, più corrente passa; all’estrema sinistra è fermo. Il punto è il motore adesso. Se resta sopra la linea tratteggiata, col tempo l’avvolgimento supera i 100 °C.",
+        "not_soon": "non nel primo minuto",
+        "too_hot": "oltre 100 °C",
+        "tiles": {
+          "in": "Potenza assorbita",
+          "heat": "Di cui calore nell’avvolgimento",
+          "out": "Di cui per il carico",
+          "efficiency": "Rendimento",
+          "limit": "Da freddo a 100 °C",
+          "settled": "Avvolgimento dopo molto tempo"
+        },
+        "status": {
+          "turning": "Il motore gira. La sua controtensione annulla {{back}} dei {{volts}} V, e passano {{current}} A. L’avvolgimento è a {{temp}} °C.",
+          "over": "Il motore gira e passano {{current}} A. È più di quanto l’avvolgimento sopporti a lungo ({{lasting}} A). È a {{temp}} °C e col tempo supererebbe i {{limit}} °C.",
+          "held": "L’albero è fermo e non c’è controtensione. Tutti i {{volts}} V spingono la corrente: {{current}} A. Ne vengono {{heat}} W di calore, e l’avvolgimento è a {{temp}} °C.",
+          "cool": "L’albero è fermo e tutti i {{volts}} V spingono la corrente: {{current}} A. Ne vengono {{heat}} W di calore. L’avvolgimento è a {{temp}} °C; con così poca tensione resterebbe sotto i {{limit}} °C.",
+          "heavy": "Il carico è troppo grande: il motore è fermo anche se nessuno lo tiene. Tutti i {{volts}} V spingono la corrente, {{current}} A, e ne vengono {{heat}} W di calore. L’avvolgimento è a {{temp}} °C.",
+          "limit": "{{time}} s dopo la partenza a freddo l’avvolgimento è a {{limit}} °C, il massimo ammesso dalla scheda tecnica. La pagina si ferma qui; ripartendo, il motore è di nuovo freddo."
+        }
+      },
+      "model": {
+        "intro": "In un motore dei fili si muovono nel campo di un magnete. In essi nasce una tensione, proprio come in una dinamo. Si oppone alla sorgente e cresce con la velocità: per questo si chiama controtensione, o forza controelettromotrice. Solo ciò che resta della tensione della sorgente spinge la corrente:",
+        "current": "La corrente è la tensione rimasta divisa per la resistenza. A 4494 giri al minuto questo motore dà 11,0 V di controtensione. Di 12 V resta 1,0 V, e passano 0,45 A.",
+        "held": "Se l’albero è fermo, non c’è controtensione. Ora tutti i 12 V spingono la corrente attraverso la piccola resistenza di 2,18 Ω, e passano 5,5 A, dodici volte tanto quanto con il carico di 10 mN·m.",
+        "heat": "La corrente scalda il filo in cui passa. Il calore cresce con il quadrato della corrente: qui dodici volte la corrente dà circa 147 volte il calore.",
+        "square": "Quando il motore gira, 0,45 W diventano calore nell’avvolgimento e 4,7 W vanno al carico. Da fermo non muove più nulla, e tutti i 66 W diventano calore.",
+        "away": "Questo calore deve passare dall’avvolgimento alla carcassa, e ci vuole tempo: anche a 100 °C l’avvolgimento cede solo 24 W, mentre ne arrivano 51 W. All’inizio si scalda di 17 °C ogni secondo, e dopo 6,7 s nel modello è a 100 °C. Girando arriverebbe solo a 33 °C, anche dopo molto tempo.",
+        "insulation": "Ecco perché un motore bloccato si brucia: i fili dell’avvolgimento sono isolati l’uno dall’altro, e un isolante troppo caldo invecchia molto in fretta. Per questo motore la scheda tecnica indica 100 °C come temperatura massima; lì la pagina si ferma. Che cosa succede oltre non è calcolato.",
+        "link_dynamo": "La stessa tensione, questa volta voluta:"
+      },
+      "computed": {
+        "motor": "Il motore viene da un catalogo: un RE 25 di maxon da 12 V, pesante 130 g, secondo la scheda tecnica del 2005. Quanta corrente gli serve lo decide il carico:",
+        "load": "La coppia cresce con la corrente. Al carico si aggiunge l’attrito del motore stesso, che da solo richiede 0,026 A. Gira proprio alla velocità in cui passa questa corrente. Se non basta nemmeno tutta la tensione, si ferma.",
+        "copper": "Il rame caldo conduce peggio. A 100 °C l’avvolgimento ha il 29 % di resistenza in più che a 25 °C. Così la corrente del motore fermo scende da 5,5 a 4,3 A, e per fermarlo bastano 99 mN·m di carico invece di 128 mN·m.",
+        "warms": "Due serbatoi di calore, l’avvolgimento e la carcassa: il calore della corrente passa prima nella carcassa e poi nell’aria a 25 °C. Si calcola a passi di 0,05 s al massimo.",
+        "sheet": "Dalla scheda tecnica vengono la resistenza, la coppia per ampere, la corrente a vuoto e i dati sul calore. Da questi il modello ricava la corrente che l’avvolgimento sopporta a lungo, 1,25 A, e il rendimento migliore, 87 %. Entrambi si trovano anche nella scheda; gli esempi li confrontano.",
+        "assumed": "La scheda tecnica non dice quanto calore accumula la carcassa. Si suppone che siano 130 g di ferro. Nei primi secondi conta poco: quando l’avvolgimento tenuto fermo a 12 V arriva a 100 °C, la carcassa si è scaldata di meno di 2 °C.",
+        "left_out": "Non sono calcolati il breve avvio del motore, i magneti, che da caldi si indeboliscono un poco, e i punti dell’avvolgimento più caldi di altri. Tutta la resistenza è trattata come rame, anche se una parte sta nelle spazzole che portano la corrente all’avvolgimento.",
+        "mains": "I motori collegati alla rete in corrente alternata sono spesso costruiti in altro modo e qui non sono calcolati. Anche loro assorbono molta corrente finché stanno fermi. Per questo la luce può calare un attimo quando parte un grosso motore.",
+        "link_homopolar": "Da dove viene la forza di un motore:"
+      },
+      "sweet": {
+        "trick": "Un motore regola da sé la propria corrente. Se lo si carica di più, gira un po’ più lento. La sua controtensione cala e la corrente cresce proprio quanto il carico richiede. Questo freno agisce solo finché gira. Se lo si tiene fermo, sparisce.",
+        "voltage": "Con metà tensione nel motore fermo passa metà corrente e nasce un quarto del calore: dopo dieci secondi è solo a 52 °C. A 3,5 V, nel modello, questo motore potrebbe perfino restare fermo senza mai arrivare a 100 °C.",
+        "start": "Anche all’accensione un motore sta fermo un attimo e assorbe tutta la corrente. Poiché questo piccolo motore accelera molto in fretta, si scalda appena.",
+        "best": "Sfrutta meglio la corrente con un carico piccolo. A 8 mN·m, nel modello, l’87 % della potenza diventa movimento; è circa un sedicesimo del carico che ferma il motore freddo.",
+        "link_fuse": "Che cosa protegge i cavi da troppa corrente:"
+      },
+      "symbols": {
+        "I": "Corrente nell’avvolgimento",
+        "U": "Tensione della sorgente",
+        "k": "Controtensione per velocità angolare, 0,0234",
+        "omega": "Velocità angolare, 2π per i giri al secondo",
+        "R": "Resistenza dell’avvolgimento",
+        "P": "Calore al secondo",
+        "M": "Coppia del carico",
+        "Mf": "Coppia dell’attrito nel motore",
+        "kt": "Coppia per ampere, lo stesso numero di sopra, 0,0234",
+        "R25": "Resistenza a 25 °C, 2,18 Ω",
+        "alpha": "Aumento della resistenza per grado, 0,00385",
+        "T": "Temperatura dell’avvolgimento",
+        "TG": "Temperatura della carcassa",
+        "t": "Tempo",
+        "C": "Calore che scalda l’avvolgimento di un grado, 3,87",
+        "CG": "Lo stesso per la carcassa, 58,4 (supposto)",
+        "r": "Resistenza termica dall’avvolgimento alla carcassa, 3,1",
+        "rG": "Resistenza termica dalla carcassa all’aria, 14"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stallcurrent": {
+          "stall": {
+            "title": "Corrente del motore fermo: 5,5 A",
+            "setting": "12 V, l’albero tenuto fermo, il motore freddo.",
+            "reads": "La corrente sopra il filo.",
+            "why": "Verifica che senza controtensione solo la resistenza limiti la corrente. La scheda tecnica indica 5500 mA."
+          },
+          "idle": {
+            "title": "Velocità a vuoto: 4860 al minuto",
+            "setting": "12 V, l’albero libero, nessun carico.",
+            "reads": "La velocità accanto al tamburo.",
+            "why": "Verifica che il motore acceleri finché la controtensione annulla quasi la sorgente. Il valore di k è arrotondato, perciò è ammesso mezzo per cento di scarto."
+          },
+          "best": {
+            "title": "Rendimento migliore: 87 %",
+            "setting": "12 V, carico 8,25 mN·m, il motore freddo.",
+            "reads": "Il rendimento.",
+            "why": "Verifica come la potenza si divide tra movimento, attrito e calore. La scheda tecnica arrotonda al punto percentuale intero."
+          },
+          "lasting": {
+            "title": "Corrente che l’avvolgimento sopporta a lungo: 1,25 A",
+            "setting": "12 V, carico 28,6 mN·m: così passa quasi esattamente questa corrente.",
+            "reads": "La linea tratteggiata nel grafico.",
+            "why": "Verifica con quale corrente l’avvolgimento è proprio a 100 °C dopo molto tempo. La scheda tecnica indica 1250 mA."
+          },
+          "joule": {
+            "title": "Calore nel motore fermo: 66 W",
+            "setting": "12 V, l’albero tenuto fermo, il motore freddo.",
+            "reads": "Il calore nell’avvolgimento.",
+            "why": "Verifica la legge di Joule con tutta la tensione."
+          },
+          "time": {
+            "title": "Da freddo a 100 °C: 6,7 s",
+            "setting": "12 V, l’albero tenuto fermo finché la pagina si ferma.",
+            "reads": "Il tempo dopo il quale l’avvolgimento è a 100 °C.",
+            "why": "Verifica il calcolo a passi con un secondo metodo, più semplice. Questo tempo non è stato misurato.",
+            "step": "A ogni decimillesimo di secondo: calore che entra, 144 / R(T); calore che esce, la differenza con la carcassa diviso 3,1 K/W. Ciò che resta, diviso per 3,87 J/K, scalda l’avvolgimento. Dopo 67 025 di questi passi è a 100 °C."
+          }
+        }
+      },
+      "symbols": {
+        "stallcurrent_U": "Tensione della sorgente",
+        "stallcurrent_k": "Controtensione per velocità angolare, 0,0234",
+        "stallcurrent_I": "Corrente nell’avvolgimento",
+        "stallcurrent_P": "Calore al secondo",
+        "stallcurrent_T": "Temperatura dell’avvolgimento",
+        "stallcurrent_TG": "Temperatura della carcassa",
+        "stallcurrent_t": "Tempo",
+        "stallcurrent_C": "Calore che scalda l’avvolgimento di un grado, 3,87",
+        "stallcurrent_CG": "Lo stesso per la carcassa, 58,4 (supposto)",
+        "stallcurrent_r": "Resistenza termica dall’avvolgimento alla carcassa, 3,1",
+        "stallcurrent_rG": "Resistenza termica dalla carcassa all’aria, 14",
+        "stallcurrent_R": "Resistenza a 25 °C, 2,18 Ω",
+        "stallcurrent_RT": "Resistenza dell’avvolgimento alla temperatura T",
+        "stallcurrent_I0": "Corrente a vuoto, 0,026 A",
+        "stallcurrent_IA": "Corrente del motore fermo",
+        "stallcurrent_n0": "Velocità a vuoto",
+        "stallcurrent_eta": "Rendimento migliore",
+        "stallcurrent_Tm": "Temperatura massima dell’avvolgimento, 100 °C",
+        "stallcurrent_TU": "Temperatura dell’aria, 25 °C",
+        "stallcurrent_Rm": "Resistenza dell’avvolgimento a 100 °C, 2,81 Ω"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "hydrometer": {
+      "at": {
+        "float": "Un verre contient de l’eau, l’autre du jus de raisin. Le même flotteur se tient dans les deux : en bas un corps épais avec un poids dans le pied, en haut une tige fine avec une échelle. Dans le jus, il dépasse plus. Là où la surface coupe la tige, on lit combien de sucre contient le jus.",
+        "set": "Rendez le jus plus sucré, refroidissez ou chauffez les deux verres et choisissez une tige plus fine ou plus épaisse. La loupe montre l’échelle à la surface."
+      },
+      "view_scene": "Le même flotteur dans l’eau et dans le jus de raisin, plus haut dans le jus ; à côté, l’échelle à la surface, agrandie",
+      "view_stems": "Les échelles de trois tiges de 4, 6 et 8 mm d’épaisseur : plus la tige est fine, plus les traits sont écartés",
+      "scene": {
+        "water": "Eau",
+        "juice": "Jus de raisin",
+        "lens": "Échelle agrandie",
+        "off": "Fin de l’échelle"
+      },
+      "stems": {
+        "name": "Tige de {{mm}} mm",
+        "ten": "10 °Oe : {{mm}} mm",
+        "last": "jusqu’à {{last}} °Oe"
+      },
+      "play": {
+        "title": "Un jus plus sucré porte plus haut",
+        "hint": "Changez le sucre et regardez de combien la tige sort du jus.",
+        "caption": "Le trait coloré sur la tige est le zéro : dans l’eau à 20 °C, il est exactement à la surface. Dans les verres, les largeurs sont dessinées deux fois plus grandes que les hauteurs. Dans la loupe, chaque petit trait vaut un degré Oechsle, ou cinq si la tige est épaisse.",
+        "sugar": "Sucre dans le jus",
+        "stem": "Épaisseur de la tige",
+        "celsius": "Température des deux verres",
+        "stem_hint": "Le flotteur pèse toujours 40 g, et la tige porte 170 mm d’échelle. Nous avons choisi les deux.",
+        "celsius_hint": "L’échelle est juste à 20 °C.",
+        "reads": "Lu dans le jus",
+        "sugar_read": "Sucre d’après la lecture",
+        "water_reads": "Lu dans l’eau",
+        "density": "Densité du jus à 20 °C",
+        "displaced": "Jus déplacé",
+        "degree": "Largeur d’un degré à la surface",
+        "alcohol": "Alcool possible dans le vin",
+        "status": {
+          "read": "Le zéro est à {{mm}} mm au-dessus du jus. On lit {{reads}} °Oechsle, soit {{sugar}} g de sucre par litre.",
+          "temperature": "À {{celsius}} °C, on lit {{reads}} °Oechsle au lieu de {{right}}. On en déduirait {{sugar}} g de sucre par litre. Il y en a {{real}} g.",
+          "off": "Le jus soulève toute l’échelle hors du verre. Avec cette tige, elle s’arrête déjà à {{last}} °Oechsle."
+        }
+      },
+      "model": {
+        "intro": "Un flotteur s’enfonce jusqu’à ce que le liquide qu’il écarte pèse autant que lui. C’est le principe d’Archimède. Le sucre rend le jus plus dense : un litre pèse plus qu’un litre d’eau. Le flotteur doit donc en déplacer moins et se tient plus haut.",
+        "float": "La masse du flotteur est la densité du liquide multipliée par le volume déplacé. Notre flotteur de 40 g déplace 40,1 cm³ d’eau, mais seulement 37,1 cm³ de jus à 180 g de sucre par litre.",
+        "rise": "Ce qui n’est plus déplacé sort par la tige. Ici, ce sont 2,9 cm³. Sur une tige de 6 mm d’épaisseur, cela fait 104 mm.",
+        "degrees": "Les degrés Oechsle disent de combien de millièmes le jus est plus dense que l’eau à 20 °C. Avec 180 g de sucre par litre, il y en a 79.",
+        "sugar": "Le flotteur ne connaît que la densité, pas le sucre. Cela marche quand même, parce que ce qui est dissous dans le jus de raisin est surtout du sucre. Les acides et les minéraux pèsent un peu aussi. Un tableau dit quel sucre correspond à quelle densité.",
+        "harvest": "Pour la vigneronne, c’est un signe important du moment de vendanger, à côté de l’acidité et de la maturité des baies. En Suisse alémanique, l’ordonnance sur le vin exige pour les vins d’appellation d’origine contrôlée au moins 15,8 °Brix pour le raisin blanc et 17,0 °Brix pour le rouge ; d’après son tableau, cela fait 64,5 et 69,7 °Oechsle. Les °Brix indiquent combien de grammes de sucre contiennent 100 g d’une solution de sucre pur qui dévie la lumière aussi fortement. À la livraison du raisin, on ne mesure toutefois pas avec le flotteur, mais avec un réfractomètre, qui déduit le sucre de la façon dont le jus dévie la lumière.",
+        "wine": "Dans le vin fini, l’échelle n’est plus juste. Le sucre est devenu de l’alcool, plus léger que l’eau."
+      },
+      "computed": {
+        "table": "La densité, le sucre et l’alcool possible viennent d’un tableau pour le moût de raisin de l’Organisation internationale de la vigne et du vin (OIV). La page prend une ligne sur dix et trace des droites entre elles. Les tableaux ne sont pas tout à fait d’accord : pour le même jus, l’ordonnance suisse donne 79,4 °Oechsle, la page 80,2. Certains textes comptent simplement les grammes au-dessus de 1000 dans un litre. Cela donne presque 2 degrés de moins, car un litre d’eau à 20 °C ne pèse que 998 g.",
+        "warm": "Le jus chaud se dilate et devient moins dense, le flotteur s’enfonce davantage. Son verre se dilate aussi, mais bien moins. L’OIV indique pour l’eau et pour le moût de combien la lecture s’écarte. À 30 °C, le flotteur dans le jus à 180 g de sucre affiche 75,6 au lieu de 79,0 °Oechsle, et l’on en déduirait 171 g.",
+        "correction": "On passe ainsi de la densité à 20 °C à ce que le flotteur affiche à une autre température. Au-dessous de 20 °C, la correction est négative. Elle dépend un peu de la lecture elle-même. La page la calcule donc huit fois de suite ; ensuite, plus rien ne change.",
+        "left_out": "La page laisse de côté le jus qui grimpe un peu le long de la tige. Avec la tension superficielle de l’eau, 0,072 N/m, il enfonce une tige de 6 mm d’environ 5 mm de plus. L’endroit de ce bord où il faut lire est écrit sur l’appareil. Il manque aussi les bulles de gaz du jus qui fermente. Et la page ne calcule pas comment le raisin devient plus sucré sur le cep."
+      },
+      "sweet": {
+        "answer": "Le flotteur pèse le jus, et le sucre pèse avec lui. L’astuce, c’est la tige fine. Un jus à 180 g de sucre par litre n’est pas tout à fait 8 % plus dense que l’eau. Mais le peu de volume dont le flotteur n’a plus besoin doit sortir tout entier par la tige. Plus elle est fine, plus ce morceau est long. Elle agrandit la différence comme une loupe.",
+        "caption": "Le même flotteur avec trois tiges, l’échelle toujours longue de 170 mm. Les largeurs sont dessinées deux fois plus grandes que les hauteurs. Vers le bas, les traits se resserrent.",
+        "degree": "Voici la largeur d’un degré Oechsle sur la tige. Une tige deux fois plus fine a un quart de la section, et chaque degré devient quatre fois plus large. Dans un jus plus dense, il rétrécit : avec 6 mm, il mesure 1,42 mm au zéro et 1,11 mm à 130 °Oechsle.",
+        "set": "Le prix à payer est l’étendue. Avec 4 mm, l’échelle va jusqu’à 56 °Oechsle, avec 6 mm jusqu’à 136. Pour être précis et aller loin, il faut plusieurs flotteurs : pour les vins doux et le moût, l’OIV exige un jeu de cinq, chacun pour sa propre plage de densités.",
+        "links": "Comment Archimède a testé l’or par la poussée, pourquoi un ludion coule et comment la lumière trahit le sucre :"
+      },
+      "symbols": {
+        "m": "la masse du flotteur, 40 g",
+        "rho": "la densité du jus",
+        "rhoW": "la densité de l’eau à 20 °C, 0,998203",
+        "V": "le volume déplacé",
+        "h": "la hauteur du zéro au-dessus de la surface",
+        "A": "la section de la tige",
+        "n": "les degrés Oechsle",
+        "rhot": "la densité qu’affiche le flotteur",
+        "rho20": "la densité du jus à 20 °C",
+        "c": "la correction du tableau",
+        "t": "la température",
+        "b": "la largeur d’un degré sur la tige"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hydrometer": {
+          "table": {
+            "title": "Jus à 175 g de sucre par litre : densité 1,0751",
+            "setting": "175 g de sucre par litre, 20 °C.",
+            "reads": "La densité du jus à 20 °C.",
+            "why": "Compare les droites de la page avec une ligne du tableau de l’OIV que la page ne contient pas."
+          },
+          "swiss": {
+            "title": "D’après l’ordonnance suisse sur le vin : 79,4 °Oechsle",
+            "setting": "182,9 g de sucre par litre. Dans les deux tableaux, c’est la ligne de 19,2 °Brix.",
+            "reads": "Les degrés Oechsle à 20 °C.",
+            "why": "Compare deux tableaux officiels. La page prend la densité de l’OIV et trouve 80,2, presque 1 % de plus."
+          },
+          "alcohol": {
+            "title": "80 °Oechsle donnent 10,6 % d’alcool",
+            "setting": "182,5 g de sucre par litre, soit 80,0 °Oechsle.",
+            "reads": "L’alcool possible.",
+            "why": "Compare le tableau de l’OIV avec le chiffre de Wikipédia en allemand. La page trouve 10,8 %. Combien d’alcool la levure tire du sucre est une hypothèse, et les deux sources n’ont pas la même."
+          },
+          "warm": {
+            "title": "Jus à 27 °C : 2,36 g par litre de trop peu",
+            "setting": "193,4 g de sucre par litre à 27 °C. Le flotteur affiche une densité de 1,080.",
+            "reads": "L’écart entre la densité à 20 °C et celle qui est affichée.",
+            "why": "Compare avec une ligne du tableau de l’OIV située entre celles de la page. La droite de la page donne 2,40."
+          },
+          "rise": {
+            "title": "De combien la tige sort : 109,5 mm",
+            "setting": "191,9 g de sucre par litre, 20 °C, tige de 6 mm.",
+            "reads": "La hauteur du zéro au-dessus du jus.",
+            "why": "Vérifie le chemin du principe d’Archimède au trait sur la tige.",
+            "step": "40 g déplacent 40 / 0,998203 = 40,072 cm³ d’eau et 40 / 1,0818 = 36,975 cm³ de jus. L’écart est de 3,097 cm³. La section de la tige est π · 0,6² / 4 = 0,2827 cm² : 3,097 / 0,2827 = 10,95 cm."
+          },
+          "thin": {
+            "title": "Sur une tige épaisse, un degré ne fait que 0,68 mm",
+            "setting": "191,9 g de sucre par litre, 20 °C, tige de 8 mm.",
+            "reads": "La largeur d’un degré à la surface.",
+            "why": "Vérifie qu’une tige deux fois plus épaisse réduit les degrés à un quart.",
+            "step": "Avec une tige de 4 mm et 0,12566 cm², un degré mesure 40 · 0,998203 / (1000 · 0,12566 · 1,0818²) = 0,2715 cm. À 8 mm, la section est quatre fois plus grande : 2,715 mm / 4 = 0,679 mm."
+          }
+        }
+      },
+      "symbols": {
+        "hydrometer_rho": "la densité du jus",
+        "hydrometer_rhoW": "la densité de l’eau à 20 °C, 0,998203",
+        "hydrometer_s": "le sucre du jus",
+        "hydrometer_m": "la masse du flotteur, 40 g",
+        "hydrometer_d": "l’épaisseur de la tige",
+        "hydrometer_rho12": "les densités des deux lignes voisines",
+        "hydrometer_s12": "le sucre des deux lignes voisines",
+        "hydrometer_n": "les degrés Oechsle",
+        "hydrometer_a": "l’alcool possible",
+        "hydrometer_a12": "l’alcool des deux lignes voisines",
+        "hydrometer_c": "la correction",
+        "hydrometer_rho20": "la densité à 20 °C",
+        "hydrometer_rhot": "la densité affichée",
+        "hydrometer_h": "la hauteur du zéro au-dessus du jus",
+        "hydrometer_b": "la largeur d’un degré sur la tige"
+      }
+    }
+  }
+}

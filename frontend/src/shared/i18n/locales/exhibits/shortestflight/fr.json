@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "shortestflight": {
+      "at": {
+        "globe": "Devant vous se trouve un globe. Une épingle est plantée à Zurich, une autre à Tokyo, et un fil court de l’une à l’autre. À mi-chemin, votre doigt le retient. À côté, une carte du monde montre le même fil.",
+        "you": "Glissez le doigt vers le nord ou vers le sud et cherchez l’endroit où le fil est le plus court. Regardez ensuite la carte : qu’est devenu le plus court chemin ?"
+      },
+      "view_flight": "À gauche une carte du monde, à droite un globe ; sur les deux, le même fil entre deux villes, un anneau qui le retient et, en tirets, la ligne droite de la carte",
+      "view_chart": "Un graphique : la longueur du fil selon la latitude où le doigt le retient, une courbe avec un seul point le plus bas",
+      "towns": {
+        "zurich": "Zurich",
+        "tokyo": "Tokyo",
+        "san_francisco": "San Francisco",
+        "new_york": "New York",
+        "sydney": "Sydney",
+        "valparaiso": "Valparaíso",
+        "shanghai": "Shanghai",
+        "a": "A",
+        "b": "B"
+      },
+      "scene": {
+        "map": "Carte",
+        "globe": "Globe"
+      },
+      "play": {
+        "title": "Tendre le fil",
+        "hint": "Le fil en couleur est le même sur la carte et sur le globe. L’anneau est votre doigt : tirez-le vers le haut ou vers le bas, sur la carte ou sur le globe.",
+        "start": "De",
+        "goal": "À",
+        "tighten": "Tendre le fil",
+        "to_line": "Droite de la carte",
+        "caption": "Le globe est vu d’exactement au-dessus du milieu du plus court chemin. En tirets sur les deux images, la ligne qui est droite sur la carte : le chemin qui garde toujours le même cap.",
+        "finger": "Latitude du doigt",
+        "finger_hint": "À quelle distance au nord (plus) ou au sud (moins) de l’équateur le doigt retient le fil. Il reste sur le méridien à mi-chemin entre les deux longitudes.",
+        "string": "Votre fil",
+        "great": "Plus court chemin",
+        "line": "Ligne droite de la carte",
+        "furthest": "Plus court chemin : latitude la plus loin de l’équateur",
+        "leave": "Plus court chemin : cap au départ",
+        "arrive": "Plus court chemin : cap à l’arrivée",
+        "course": "Ligne droite de la carte : cap",
+        "status": {
+          "tight": "{{start}}–{{goal}} : le fil est tendu et mesure {{km}} km. Sur la boule, il n’y a pas plus court.",
+          "slack": "{{start}}–{{goal}} : votre fil mesure {{km}} km, {{more}} km de plus que nécessaire.",
+          "line": "La ligne droite de la carte mesure {{extra}} km de plus que le plus court chemin.",
+          "line_same": "Ici, la ligne droite de la carte est pratiquement aussi longue que le plus court chemin."
+        }
+      },
+      "chart": {
+        "km": "Longueur du fil, km",
+        "lat": "Latitude du doigt, nord",
+        "on_line": "Droite de la carte : {{km}} km",
+        "tight": "tendu : {{km}} km"
+      },
+      "sweet": {
+        "trick": "L’arc n’en est pas un. Vu d’exactement au-dessus, le fil tendu est droit, et c’est la ligne droite de la carte qui est courbe. La carte trompe parce qu’elle étire le nord et le sud : à 60° de latitude, la carte de Mercator dessine chaque kilomètre deux fois plus long qu’à l’équateur. Un chemin par le grand nord paraît donc long et il est court.",
+        "caption": "La longueur du fil de Zurich à Tokyo selon la latitude où le doigt le retient. Au point le plus bas, il est tendu.",
+        "why": "Voilà pourquoi les avions volent en arc : ce sont les plus courts chemins. De Zurich à Tokyo, il y a 9595 km. La ligne droite de la carte ferait 10 988 km, soit 1393 km ou environ 15 % de plus.",
+        "greenland": "Et le Groenland ? Le plus court chemin vers Tokyo n’y passe pas : il traverse la Sibérie et monte jusqu’à 65,8° nord. Celui qui passe par le Groenland, c’est le plus court chemin de Zurich à San Francisco. Il existe pourtant des vols vers Tokyo par le Groenland. Pendant la guerre froide, l’Union soviétique était fermée à la plupart, et beaucoup de compagnies passaient par Anchorage, en Alaska, pour s’y ravitailler. Depuis Zurich, cela ferait 13 296 km. Aujourd’hui aussi, beaucoup de compagnies n’ont pas le droit de survoler la Russie, et une route de Londres à Tokyo repasse donc par le Groenland."
+      },
+      "model": {
+        "intro": "La Terre est ici une boule de 6371 km de rayon. Un fil tendu à sa surface suit un grand cercle : un cercle dont le centre est celui de la Terre. Si l’on coupe la Terre le long du fil, la coupe passe par son centre.",
+        "great": "Voici la longueur du plus court chemin. On calcule d’abord l’angle entre les deux villes, vu du centre de la Terre. Multiplié par le rayon de la Terre, il donne la distance.",
+        "line": "Voici la longueur de la ligne droite de la carte. La carte de Mercator dessine chaque latitude à une hauteur y. Les deux hauteurs donnent le cap β, le même tout au long du chemin, et le cap donne la longueur. On appelle cette ligne une loxodromie.",
+        "numbers": "Plein est ou plein ouest, le long d’un parallèle, la fraction devient zéro sur zéro. La ligne mesure alors simplement R · cos φ · Δλ.",
+        "course": "Sur le plus court chemin, le cap tourne sans cesse, sauf à l’équateur et le long d’un méridien. Mais ce produit reste le même. Plus on est près du pôle, plus cos φ est petit et plus le cap pointe vers l’est ou l’ouest. Là où il pointe plein est ou plein ouest, le chemin est le plus loin de l’équateur.",
+        "course_numbers": "De Zurich à Tokyo, on part au cap 37°, vers le nord-est, et on arrive au cap 150°, depuis le nord-nord-ouest. La ligne droite de la carte garde 97° tout le temps. Un cap se compte depuis le nord dans le sens des aiguilles d’une montre : 90° est l’est, 180° le sud.",
+        "when": "Tous les arcs ne font pas gagner beaucoup. De Zurich à New York, c’est 302 km. De Tokyo à Sydney, c’est moins de 1 km, car le chemin va presque plein sud. À l’équateur et le long des méridiens, les deux lignes se confondent. On gagne beaucoup loin de l’équateur et sur de longs chemins vers l’est ou l’ouest : à 60° de latitude, un quart de tour de la Terre est 8,7 % plus long par la droite de la carte.",
+        "real": "Les vols réels ne suivent le fil qu’à peu près. Ils évitent les espaces aériens fermés et profitent du vent : entre Tokyo et Los Angeles, par exemple, il vaut la peine de voler vers l’est avec le courant-jet, même si le chemin est plus long, et vers l’ouest plutôt sur le grand cercle.",
+        "map": "Pourquoi aucune carte plate ne peut montrer correctement tous les chemins est expliqué ici :"
+      },
+      "computed": {
+        "string": "Votre doigt partage le fil en deux morceaux. Chacun est tendu et forme à lui seul un morceau de grand cercle. La page calcule les deux angles et les additionne.",
+        "length": "Voici la longueur du fil, du départ au doigt et du doigt à l’arrivée.",
+        "best": "Ici, le fil est tendu : à cette latitude, le grand cercle coupe le méridien du doigt. Entre Zurich et Tokyo, c’est 65,7°. Le bouton « Tendre le fil » y amène le doigt.",
+        "way": "C’est ainsi que la page trouve chaque point d’un morceau de fil. Les flèches vont du centre de la Terre aux deux bouts et sont mélangées de façon que la nouvelle flèche se termine de nouveau à la surface.",
+        "left_out": "Les villes sont leurs aéroports ; seules Valparaíso et Shanghai se trouvent là où les place l’exemple de la source. L’aplatissement de la Terre est laissé de côté : selon la source, les distances sur la boule sont justes à 1 % près. Le vent, les voies aériennes, les espaces aériens fermés et l’altitude de vol manquent aussi. Les côtes viennent des données du domaine public de Natural Earth et sont grossières."
+      },
+      "symbols": {
+        "d": "longueur du plus court chemin",
+        "c": "angle entre les deux villes, vu du centre de la Terre",
+        "phi12": "latitudes du départ et de l’arrivée",
+        "dlam": "différence des deux longitudes",
+        "R": "rayon de la Terre, 6371 km",
+        "phi": "latitude",
+        "l": "longueur de la ligne droite de la carte",
+        "alpha1": "cap au départ, depuis le nord dans le sens horaire",
+        "L": "longueur du fil",
+        "c12": "angles des deux morceaux de fil, vus du centre de la Terre",
+        "y": "hauteur d’une latitude sur la carte de Mercator, en rayons de la Terre dessinée",
+        "beta": "cap de la ligne droite, par rapport au nord",
+        "alpha": "cap à cet endroit, depuis le nord dans le sens horaire",
+        "phi1": "latitude du départ",
+        "phimax": "latitude où le cercle entier est le plus loin de l’équateur",
+        "phim": "latitude où le doigt touche le fil tendu",
+        "p": "flèche du centre de la Terre à un point du fil, longue d’un rayon terrestre",
+        "s": "part du morceau déjà parcourue, de 0 à 1",
+        "ab": "flèches du centre de la Terre aux deux bouts du morceau"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "shortestflight_d": "longueur du plus court chemin",
+        "shortestflight_c": "angle entre les deux villes, vu du centre de la Terre",
+        "shortestflight_phi12": "latitudes du départ et de l’arrivée",
+        "shortestflight_dlam": "différence des deux longitudes",
+        "shortestflight_R": "rayon de la Terre, 6371 km",
+        "shortestflight_phi": "latitude",
+        "shortestflight_l": "longueur de la ligne droite de la carte",
+        "shortestflight_alpha1": "cap au départ, depuis le nord dans le sens horaire",
+        "shortestflight_L": "longueur du fil",
+        "shortestflight_c12": "angles des deux morceaux de fil, vus du centre de la Terre",
+        "shortestflight_z": "part du cap vers l’est",
+        "shortestflight_n": "part du cap vers le nord",
+        "shortestflight_alpha0": "cap avec lequel le cercle coupe l’équateur",
+        "shortestflight_sigma": "chemin sur le cercle depuis l’équateur, en angle",
+        "shortestflight_phif": "latitude du doigt, 60°"
+      },
+      "cases": {
+        "shortestflight": {
+          "distance": {
+            "title": "Presque un demi-tour de la Terre",
+            "setting": "De Valparaíso à Shanghai.",
+            "reads": "168,56° · π / 180° · 6371 km = 18 743 km.",
+            "why": "Vérifie le plus court chemin avec l’exemple calculé de la source."
+          },
+          "course": {
+            "title": "Le cap au départ",
+            "setting": "De Valparaíso à Shanghai.",
+            "reads": "360° − 94,41° = 265,59°, presque plein ouest.",
+            "why": "Vérifie dans quelle direction part le fil tendu. La source compte négativement vers l’ouest, la page dans le sens horaire depuis le nord."
+          },
+          "sixty_great": {
+            "title": "Un quart de tour à 60° nord, tendu",
+            "setting": "De A, à 60° nord et 0° de longitude, à B, à 60° nord et 90° est.",
+            "reads": "2485 milles marins · 1,852 km = 4602 km. La page a 4605 km.",
+            "why": "Vérifie le plus court chemin entre deux lieux de même latitude. La Terre de la source est un peu plus petite, d’où les 0,1 % admis."
+          },
+          "sixty_line": {
+            "title": "Le même quart, droit sur la carte",
+            "setting": "De A, à 60° nord et 0° de longitude, à B, à 60° nord et 90° est.",
+            "reads": "2700 milles marins · 1,852 km = 5000 km. La page a 5004 km.",
+            "why": "Vérifie la ligne droite de la carte, ici le parallèle lui-même. Elle est 8,7 % plus longue que le plus court chemin. La source écrit 8,5 %, mais ses deux longueurs donnent 8,7 %."
+          },
+          "furthest": {
+            "title": "Le point de retour au sud",
+            "setting": "De Valparaíso à Shanghai.",
+            "reads": "sin φ = −cos 56,74° = −0,5484, donc φ = −33,26°.",
+            "why": "Vérifie la latitude la plus loin de l’équateur. Depuis Valparaíso, le chemin va d’abord encore un peu vers le sud.",
+            "step": "La source compte le chemin sur le cercle depuis l’équateur : il commence à σ = −96,76° et finit à 71,8°. Entre les deux se trouve −90°, le point le plus au sud. On y applique la formule de la source."
+          },
+          "string": {
+            "title": "Le fil avec un coude",
+            "setting": "De Zurich à Tokyo, le doigt à 60° nord.",
+            "reads": "4348 km + 5315 km = 9663 km.",
+            "why": "Vérifie, avec une deuxième formule, la longueur du fil quand le doigt le retient.",
+            "step": "La source donne l’angle entre deux lieux. On le calcule ici deux fois, de Zurich au doigt et du doigt à Tokyo, chaque fois sur la moitié de la différence de longitude, 65,92°. La page elle-même utilise une autre formule."
+          }
+        }
+      }
+    }
+  }
+}

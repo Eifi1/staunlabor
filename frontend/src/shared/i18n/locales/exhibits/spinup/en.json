@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "spinup": {
+      "at": {
+        "discs": "Two equal steel discs sit on the same axle, each 30 cm across and 2 kg heavy. Disc 1 makes 600 turns a minute, disc 2 stands still.",
+        "press": "You press the two together. They slip on each other, disc 1 slows down and disc 2 gets going, until both turn equally fast. A friction clutch takes hold in the same way."
+      },
+      "view_scene": "The two discs from the front, between them both from the side on their axle, below them a bar: where the energy of motion is",
+      "view_speed": "The speeds of the two discs over time",
+      "view_power": "The power of the rubbing over time, pressed three times with different force",
+      "scene": {
+        "first": "Disc 1",
+        "second": "Disc 2",
+        "heat": "Heat"
+      },
+      "chart": {
+        "speed": "Speed (rpm)",
+        "time": "this is how long they rub",
+        "power": "Heat per second (W)",
+        "caption": "The two speeds run straight towards each other until they are one. The coloured wedge between them is the slip: how much further one disc turns than the other. The upright line is the moment in the picture."
+      },
+      "play": {
+        "title": "Pressing them together",
+        "hint": "“Press” brings the two discs together, in slow motion. Set how hard they are pressed, how heavy the second disc is and how fast both turn beforehand; after a change the discs are apart again.",
+        "press": "Press",
+        "caption": "Left and right the discs, both seen from the same side; the coloured quarter shows them turning. In the middle both from the side: they move together, the arrows press, and where they rub the joint is coloured. The bar shows where the energy of the start is now. The heavier disc is drawn thicker, not to scale.",
+        "rpm": "rpm",
+        "starts": {
+          "still": "Disc 2 at rest",
+          "along": "Turns along at half speed",
+          "against": "Turns the other way"
+        },
+        "press_n": "Pressing force",
+        "press_n_hint": "coefficient of friction 0.25: 20 N give a torque of 0.5 N·m",
+        "second_kg": "Mass of disc 2",
+        "second_kg_hint": "disc 1 has 2 kg; both are the same size",
+        "first_rpm": "Speed of disc 1",
+        "first_rpm_hint": "before the pressing",
+        "second_rpm": "Speed of disc 2",
+        "second_rpm_hint": "before the pressing; with a minus it turns the other way",
+        "common": "In the end both turn at",
+        "time": "Time they rub",
+        "slipped": "Slip in turns",
+        "heat": "Heat",
+        "first_change": "Energy of disc 1 changes by",
+        "second_change": "Energy of disc 2 changes by",
+        "warming": "The steel gets warmer by",
+        "status": {
+          "ready_still": "Disc 1 turns at {{n1}} rpm, disc 2 stands still. They do not touch yet.",
+          "ready": "Disc 1 turns at {{n1}} rpm, disc 2 at {{n2}} rpm. They do not touch yet.",
+          "same": "Both already turn equally fast, at {{n}} rpm. Pressing changes nothing: nothing slips, nothing gets warm.",
+          "apart": "They do not touch yet: each turns as it did.",
+          "rubbing": "They rub: disc 1 turns at {{n1}} rpm, disc 2 at {{n2}} rpm, and {{heat}} J are heat already.",
+          "stopped": "After {{time}} s both stand still. All the energy of motion, {{heat}} J, is heat.",
+          "done": "After {{time}} s both turn at {{n}} rpm. {{share}} % of the energy of motion is heat: {{heat}} J."
+        }
+      },
+      "model": {
+        "intro": "In the model both discs are full steel discs of 15 cm radius. They touch with their whole faces, and nothing else slows them: no bearings, no air, no motor.",
+        "inertia": "The moment of inertia says how hard it is to set a disc turning: for a full disc, half the mass times the radius squared.",
+        "common": "The friction slows one disc exactly as strongly as it drives the other. So the angular momentum of the two together, moment of inertia times angular velocity, stays the same. From that follows how fast both turn in the end.",
+        "lost": "The angular momentum stays, the energy of motion does not. It grows with the square of the speed, and two discs at half the speed have together only half as much of it as one at full speed.",
+        "heat": "The heat: only the two moments of inertia count, and the square of the difference between the angular velocities. The pressing force does not appear.",
+        "share": "If disc 2 stood still, the share of the heat is as large as disc 2’s share of the whole moment of inertia.",
+        "numbers": "Equal discs: 50 %. A second disc of 6 kg: 75 %, one of 0.2 kg: 9.1 %. Even then more turns into heat than the resting disc gets as energy of motion: 4.0 J against 3.7 J.",
+        "torque": "The torque of the friction between two full discs that lie on each other equally firmly everywhere.",
+        "time": "This is how long they rub: the larger the torque, the shorter.",
+        "grip": "Pressed twice as hard, they are equally fast after 0.71 s instead of 1.41 s and slip by 3.5 turns instead of 7.1. Twice the torque over half the way gives the same heat, 22.2 J.",
+        "engine": "A motor that keeps its speed acts like a very heavy disc 1. Then, in the model, just as much turns into heat as the resting disc gets as energy of motion: again half of what the motor gives for it.",
+        "warm": "22.2 J is little: spread evenly over both discs, it makes the steel only 0.012 °C warmer. A hand does not feel that. At first, though, the heat sits in the rubbing faces, and for a short time they get warmer; by how much, the page does not work out."
+      },
+      "computed": {
+        "closed": "As long as the discs slip, the torque is always the same in the model. So both speeds change evenly, and everything stands in closed form, with no time steps.",
+        "system": "The same torque slows one disc and drives the other until both angular velocities are equal. If disc 2 is the faster one, the signs are reversed.",
+        "speeds": "angular velocities of the two discs",
+        "slip": "The heat is the torque times the angle by which the discs slip past each other.",
+        "left_out": "Left out: the friction in the bearings and of the air; that the coefficient of friction changes with speed and warmth (0.25 is used) and that the pressing force has to build up first; wear and noise; where in the discs the heat sits. A changing coefficient of friction would change how long they rub, but not the energy the motion loses."
+      },
+      "sweet": {
+        "answer": "It goes into the rubbing faces and turns into heat there. The torque on both discs is equally large, but disc 1 turns further meanwhile than disc 2: 10.6 turns against 3.5. So disc 1 gives away three times the energy that disc 2 gets, 33.3 J against 11.1 J. The rest, 22.2 J, stays in the rubbing.",
+        "grip": "Pressing harder does not help. More heat is made every second, but it is over sooner:",
+        "caption": "The heat made every second when the two equal discs are pressed with 10, 20 or 40 N. High and short or low and long: every triangle has the same area, 22.2 J.",
+        "less": "With the same two discs the only way to lose less is to keep the difference between the speeds small. If disc 2 already turns along at half the speed, a quarter of the heat is made, 5.6 J. If the equal discs turn against each other equally fast, everything turns into heat and both stop.",
+        "ballistic": "The same in a straight line: a ball sticks in a box full of sand, the momentum stays, the energy of motion does not."
+      },
+      "symbols": {
+        "I": "moment of inertia",
+        "m": "mass of the disc",
+        "R": "radius of the discs",
+        "I1": "moment of inertia of disc 1",
+        "I2": "moment of inertia of disc 2",
+        "w1": "angular velocity of disc 1 before the pressing",
+        "w2": "angular velocity of disc 2 before the pressing",
+        "w": "common angular velocity in the end",
+        "Q": "heat",
+        "E": "energy of motion before the pressing",
+        "T": "torque of the friction",
+        "mu": "coefficient of friction",
+        "F": "pressing force",
+        "t": "time they rub",
+        "phi": "angle by which the discs slip past each other"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spinup": {
+          "common": {
+            "title": "Two flywheels: 150 rpm",
+            "setting": "Disc 1 at 600 rpm, disc 2 at rest with 6 kg, three times the moment of inertia.",
+            "reads": "OpenStax: a flywheel turns without friction at 600 rpm; a second one at rest, with three times the moment of inertia, is dropped onto it. By conservation of angular momentum both turn at 150 rpm.",
+            "why": "Checks the common speed against a textbook’s example."
+          },
+          "lost": {
+            "title": "The same wheels: ¾ lost",
+            "setting": "Disc 1 at 600 rpm, disc 2 at rest with 6 kg.",
+            "reads": "OpenStax: three quarters of the initial kinetic energy is lost to the coupling of the two flywheels.",
+            "why": "Checks the share of the heat against the same example."
+          },
+          "time": {
+            "title": "Until both turn alike: 0.707 s",
+            "setting": "Two equal discs of 2 kg, 600 rpm against rest, pressed with 40 N: 1 N·m.",
+            "reads": "Gopinath and Mayuram: the clutch operation is complete when the two angular velocities are equal; the formula gives the time it takes. Wikipedia: the moment of inertia of a solid disc is ½·m·r².",
+            "why": "Checks the time they rub against the formula of a lecture on machine design."
+          },
+          "heat": {
+            "title": "Turning along at half speed: 5.55 J",
+            "setting": "Two equal discs of 2 kg, 600 and 300 rpm.",
+            "reads": "Gopinath and Mayuram: the energy a clutch absorbs while slipping depends only on the inertias and the angular velocities.",
+            "why": "Checks the heat when both discs are turning already."
+          },
+          "torque": {
+            "title": "Friction torque at 20 N: 0.5 N·m",
+            "setting": "Discs of 15 cm radius, pressed with 20 N.",
+            "reads": "Mechanics Map: the friction moment of a full circular face is two thirds times the coefficient of friction times the force times the radius. Gopinath and Mayuram reckon a clutch with a coefficient of friction of 0.25.",
+            "why": "Checks the torque of the friction."
+          },
+          "against": {
+            "title": "Against each other: all heat, 88.8 J",
+            "setting": "Two equal discs of 2 kg, both at 600 rpm but against each other.",
+            "reads": "Wikipedia: if two bodies stick together in a collision, they lose ½·mₐ·m_b/(mₐ + m_b)·|uₐ − u_b|² of kinetic energy.",
+            "why": "Checks the heat against the formula of a collision in which two bodies stick together.",
+            "step": "In turning, moments of inertia take the place of the masses and angular velocities that of the velocities. Between +600 and −600 rpm lie 1200 rpm, which is 125.7 rad/s; with 0.0225 kg·m² for each disc that gives 88.8 J, as much as both had before."
+          }
+        }
+      },
+      "symbols": {
+        "spinup_I1": "moment of inertia of disc 1",
+        "spinup_I2": "moment of inertia of disc 2",
+        "spinup_w1": "angular velocity of disc 1",
+        "spinup_w2": "angular velocity of disc 2",
+        "spinup_T": "torque of the friction",
+        "spinup_Q": "heat",
+        "spinup_n": "common speed",
+        "spinup_n1": "speed of disc 1",
+        "spinup_E": "energy of motion before the pressing",
+        "spinup_t": "time they rub",
+        "spinup_mu": "coefficient of friction",
+        "spinup_F": "pressing force",
+        "spinup_R": "radius of the discs"
+      }
+    }
+  }
+}

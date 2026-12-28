@@ -67,10 +67,10 @@ function fraction(prime: number, root: 2 | 3): number {
   while ((guess + 1n) ** power <= whole) guess += 1n;
   return Number(guess & 0xffffffffn) | 0;
 }
-const ROUND = Int32Array.from(PRIMES, (prime) => fraction(prime, 3));
-const START = Int32Array.from(PRIMES.slice(0, 8), (prime) => fraction(prime, 2));
+export const ROUND = Int32Array.from(PRIMES, (prime) => fraction(prime, 3));
+export const START = Int32Array.from(PRIMES.slice(0, 8), (prime) => fraction(prime, 2));
 
-const turn = (x: number, by: number) => (x >>> by) | (x << (32 - by));
+export const turn = (x: number, by: number) => (x >>> by) | (x << (32 - by));
 
 /** One 64-byte block of the message worked into the state (FIPS 180-4, § 6.2.2); `w` holds the block in its first 16 words. */
 function compress(state: Int32Array, w: Int32Array): void {

@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "lightcogwheel": {
+      "at": {
+        "light": "Eine Lampe leuchtet durch die Lücke eines Zahnrads zu einem Spiegel, der 8.6 km entfernt steht. Von dort kommt das Licht zurück, durch dasselbe Rad, ins Auge. Dreht das Rad langsam, kommt es noch durch dieselbe Lücke; dreht es schnell genug, steht inzwischen ein Zahn davor.",
+        "find": "So hat Hippolyte Fizeau 1849 das Licht gestoppt. Sie drehen sein Rad: Bei welcher Drehzahl geht der Stern im Fernrohr aus?"
+      },
+      "view_light": "Zahnrad, Spiegel und das Licht dazwischen, stark verlangsamt; unten der Stern, den das Auge sieht",
+      "view_chart": "Helligkeit des Sterns über den Umdrehungen je Sekunde",
+      "scene": {
+        "lamp": "Lampe",
+        "eye": "Auge",
+        "wheel": "Zahnrad",
+        "mirror": "Spiegel",
+        "out": "hin",
+        "back": "zurück",
+        "star": "Stern im Fernrohr: {{brightness}} %",
+        "turns": "{{turns}} Umdrehungen je Sekunde"
+      },
+      "chart": {
+        "up": "Helligkeit, % des hellsten Lichts",
+        "along": "Umdrehungen je Sekunde",
+        "fizeau": "Fizeaus Rad: bis {{most}}"
+      },
+      "play": {
+        "title": "Drehen Sie, bis es dunkel wird",
+        "hint": "Verstellen Sie die Drehzahl und achten Sie auf den Stern unten. Die Bewegung oben ist eine Zeitlupe und lässt sich anhalten.",
+        "caption": "Der Rand des Zahnrads, abgerollt: Die gefüllten Klötze sind Zähne, sie laufen nach unten durch den Strahl. Orange ist das Licht auf dem Hinweg, darunter in anderer Farbe das auf dem Rückweg. Alles ist stark verlangsamt und der Weg verkürzt; bei schnellem Rad läuft die Zeitlupe noch langsamer.",
+        "chart_caption": "Der Punkt ist Ihre Drehzahl. Im grauen Streifen ganz unten hält das Auge den Stern für erloschen; seine Höhe, 5 %, ist eine Annahme.",
+        "turns": "Umdrehungen",
+        "turns_hint": "Umdrehungen des Rads je Sekunde. Fizeaus Rad schaffte knapp 41.",
+        "distance": "Weg zum Spiegel",
+        "distance_hint": "Einfacher Weg. Bei Fizeau waren es 8.633 km, von Suresnes zum Montmartre.",
+        "teeth": "Zähne",
+        "teeth_hint": "Zähne am ganzen Rad, die Lücken gleich breit. Fizeaus Rad hatte 720.",
+        "travel": "Licht hin und zurück",
+        "tooth": "Von Lücke zu Zahn",
+        "widths": "Rad inzwischen weiter um Zahnbreiten",
+        "flashes": "Lichtblitze",
+        "blur": "Spielraum bei Dunkelheit Nr. {{order}}, ±",
+        "status": {
+          "exact": "Dunkelheit Nr. {{order}}: Aus dieser Drehzahl folgen {{speed}} km/s für das Licht. Das stimmt auf weniger als ein Zehntelprozent.",
+          "over": "Dunkelheit Nr. {{order}}: Der Stern scheint erloschen. Wer jetzt abliest, erhält für das Licht {{speed}} km/s, das sind {{error}} % zu viel.",
+          "under": "Dunkelheit Nr. {{order}}: Der Stern scheint erloschen. Wer jetzt abliest, erhält für das Licht {{speed}} km/s, das sind {{error}} % zu wenig.",
+          "never": "Das Licht ist zu früh zurück. Ganz dunkel würde es erst bei {{first}} Umdrehungen je Sekunde, hier geht es nur bis {{most}}. Es braucht einen längeren Weg oder mehr Zähne.",
+          "darker": "Bis das Licht zurück ist, ist das Rad um {{widths}} Zahnbreiten weiter. Ein Teil des Lichts trifft auf einen Zahn; dreht das Rad schneller, wird es dunkler.",
+          "brighter": "Bis das Licht zurück ist, ist das Rad um {{widths}} Zahnbreiten weiter. Ein Teil des Lichts kommt durch eine spätere Lücke; dreht das Rad schneller, wird es heller."
+        }
+      },
+      "model": {
+        "intro": "Licht ist so schnell, dass es für 8.6 km hin und zurück nur 58 Millionstelsekunden braucht. Das Rad ist die Uhr, die so kurze Zeiten misst: Es hat 720 Zähne und ebenso viele Lücken, und bei 12 Umdrehungen je Sekunde rückt schon nach 58 Millionstelsekunden ein Zahn an die Stelle der Lücke.",
+        "travel": "Die Zeit für hin und zurück ist der doppelte Weg, geteilt durch die Geschwindigkeit des Lichts.",
+        "tooth": "So lange dauert es, bis ein Zahn dort steht, wo eben noch eine Lücke war. Die 2 steht da, weil zu jedem Zahn eine Lücke gehört.",
+        "dark": "Sind beide Zeiten gleich, trifft alles Licht auf einen Zahn, und der Stern erlischt zum ersten Mal. Dann folgt die Geschwindigkeit des Lichts aus drei Dingen, die man zählen und messen kann.",
+        "history": "Fizeau sah die erste Dunkelheit bei etwa 12.6 Umdrehungen je Sekunde; beim Doppelten leuchtete der Stern wieder, beim Dreifachen verschwand er erneut. Mit 12.6 ergibt die Formel 313 274 km/s. Er selbst gab als Mittel aus 28 Beobachtungen einen Wert an, der rund 315 300 km/s entspricht. Heute gilt für das leere All 299 792 km/s, in Luft knapp 90 km/s weniger."
+      },
+      "computed": {
+        "intro": "Alles folgt aus einer Zahl: um wie viele Zahnbreiten das Rad weiter ist, wenn das Licht zurückkommt.",
+        "widths": "Bei einer ungeraden Zahl steht ein Zahn vor dem Licht, bei einer geraden eine Lücke.",
+        "brightness": "Dazwischen kommt ein Teil durch. «mod 2» heisst: der Rest nach dem Teilen durch 2. Die Helligkeit fällt und steigt geradlinig, weil sich Lücke und Lichtblitz gleichmässig übereinanderschieben. 1 ist das hellste Licht bei drehendem Rad.",
+        "left_out": "Nicht im Modell: Der Lichtfleck am Rad ist nicht unendlich klein, die Zähne streuen Licht, und die Luft flimmert. In Wirklichkeit sind die Spitzen der Kurve darum rund, und ganz dunkel wird es kaum. Gerechnet wird mit dem Licht in Luft, 0.03 % langsamer als im leeren All."
+      },
+      "sweet": {
+        "answer": "Man stoppt das Licht mit einem Zahnrad. Man dreht es schneller, bis das zurückkehrende Licht auf einen Zahn trifft und verschwindet. Dann hat das Licht für hin und zurück genau so lange gebraucht wie das Rad von einer Lücke zum nächsten Zahn, und diese Zeit kennt man aus der Drehzahl.",
+        "fizeau": "Schwierig ist der Augenblick der Dunkelheit. Mit dem heutigen Wert des Lichts läge die erste bei 12.05 Umdrehungen, nicht bei 12.6. In diesem Modell bleiben bei 12.6 noch 4.5 % des hellsten Lichts. Dass das Auge so wenig für dunkel hält, ist unsere Annahme, und sie ist so gewählt, dass Fizeaus Zahl gerade noch dazugehört. Bewiesen ist sein Fehler damit nicht erklärt: Auch Weg und Drehzahl waren nicht genau bekannt.",
+        "later": "Der Ausweg: weiterdrehen. Der dunkle Bereich ist jedes Mal gleich breit, die Drehzahl aber höher. Bei der ersten Dunkelheit liegt man in diesem Modell bis zu 5 % daneben, bei der zweiten, bei 36.2 Umdrehungen, noch bis zu 1.7 %.",
+        "order": "Bei der Dunkelheit Nr. k ist das Rad nicht um eine, sondern um 2k − 1 Zahnbreiten weiter. Die Nummer findet man, indem man vom stehenden Rad an mitzählt.",
+        "blur": "Um denselben Faktor schrumpft der Fehler, den das Auge macht.",
+        "cornu": "Alfred Cornu nutzte das von 1872 bis 1876: Er beobachtete bis zur 21. Dunkelheit, zuletzt über einen fast dreimal so langen Weg, und schätzte nicht die dunkelste Stelle, sondern las auf beiden Seiten davon ab. Sein Ergebnis, 300 400 km/s, lag noch 0.2 % zu hoch.",
+        "links": "Wie man es zuvor am Himmel gemessen hatte, und wie man heute mit der Laufzeit des Lichts Räume vermisst:"
+      },
+      "symbols": {
+        "c": "Geschwindigkeit des Lichts in Luft",
+        "d": "Weg vom Rad zum Spiegel",
+        "N": "Zahl der Zähne",
+        "f": "Umdrehungen des Rads je Sekunde",
+        "k": "Nummer der Dunkelheit, vom stehenden Rad an gezählt",
+        "w": "Zahnbreiten, um die das Rad weiter ist, wenn das Licht zurückkommt",
+        "t": "Zeit des Lichts für hin und zurück",
+        "tau": "Zeit, bis ein Zahn an der Stelle der Lücke steht",
+        "B": "Helligkeit als Anteil des hellsten Lichts",
+        "dc": "Fehler der gemessenen Geschwindigkeit",
+        "s": "Anteil des hellsten Lichts, den das Auge für dunkel hält, hier 0.05 (angenommen)"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lightcogwheel": {
+          "product": {
+            "title": "Fizeaus Zahlen, ausmultipliziert",
+            "setting": "12.6 Umdrehungen je Sekunde, 8.633 km, 720 Zähne. Geprüft wird die Geschwindigkeit in der Statuszeile.",
+            "reads": "Wikipedia rechnet mit der doppelten Drehzahl, bei der es wieder hell ist: 2 × 8633 m × 720 × 25.2/s = 313 274 304 m/s.",
+            "why": "Prüft die Formel, mit der die Seite aus der Drehzahl die Geschwindigkeit macht."
+          },
+          "error": {
+            "title": "Wie weit er danebenlag",
+            "setting": "Wieder 12.6 Umdrehungen. Geprüft wird die Abweichung in der Statuszeile.",
+            "reads": "Wikipedia: Fizeaus Wert war 4.5 % zu hoch.",
+            "why": "Prüft den Vergleich mit dem heutigen Wert. Die Seite vergleicht mit dem Licht in Luft, die Quelle mit dem leeren All; darum ist 1 % des Werts erlaubt."
+          },
+          "first": {
+            "title": "Die erste Dunkelheit",
+            "setting": "Fizeaus Rad und Weg. Geprüft wird, bei welcher Drehzahl das Modell die erste Dunkelheit hat.",
+            "reads": "Fizeau 1849: Die erste Verfinsterung tritt bei etwa 12.6 Umdrehungen je Sekunde ein.",
+            "why": "Hält das Modell mit dem heutigen Licht gegen seine Messung. Sie unterscheiden sich um gut 4 %, so viel, wie er danebenlag; erlaubt sind 5 %."
+          },
+          "marseille": {
+            "title": "Ein Rad für Marseille",
+            "setting": "360 Löcher statt Zähne, 2.423 km, 85.9 Umdrehungen. Geprüft wird die Drehzahl der ersten Dunkelheit.",
+            "reads": "Morizot und andere 2010: Das Rad muss nur mit etwa 85 Umdrehungen je Sekunde drehen.",
+            "why": "Prüft das Modell an einem anderen Rad und Weg. Gemessen haben sie am Ende ohne Zahnrad, weil es zu viel Licht streute."
+          },
+          "travel": {
+            "title": "So lange ist das Licht unterwegs",
+            "setting": "8.633 km zum Spiegel. Geprüft wird die Kachel «Licht hin und zurück».",
+            "reads": "Morizot und andere rechnen mit der Brechzahl 1.000296 für Luft.",
+            "why": "Prüft die Zeit, auf der alles beruht.",
+            "step": "Zweimal 8633 m, geteilt durch 299 792 458 m/s und mal 1.000296, ergibt 57.61 Millionstelsekunden."
+          },
+          "counted": {
+            "title": "Lichtblitze gezählt",
+            "setting": "6 Umdrehungen, 8.633 km, 720 Zähne. Geprüft wird die Helligkeit des Sterns.",
+            "reads": "Morizot und andere: Je schneller das Rad, desto mehr vom zurückkehrenden Licht schneidet der nächste Zahn ab.",
+            "why": "Prüft die Formel der Helligkeit, die in keiner der Quellen steht, durch Abzählen.",
+            "step": "20 000 Augenblicke werden gleichmässig über eine Lücke verteilt. Für jeden wird nachgesehen, ob nach 57.61 Millionstelsekunden wieder eine Lücke da ist. Bei 50.2 % ist es so."
+          }
+        }
+      },
+      "symbols": {
+        "lightcogwheel_c": "Geschwindigkeit des Lichts in Luft",
+        "lightcogwheel_d": "Weg vom Rad zum Spiegel",
+        "lightcogwheel_N": "Zahl der Zähne",
+        "lightcogwheel_f": "Umdrehungen des Rads je Sekunde",
+        "lightcogwheel_e": "Abweichung vom heutigen Wert, als Anteil",
+        "lightcogwheel_t": "Zeit des Lichts für hin und zurück",
+        "lightcogwheel_B": "Helligkeit als Anteil des hellsten Lichts",
+        "lightcogwheel_w": "Zahnbreiten, um die das Rad weiter ist, wenn das Licht zurückkommt"
+      }
+    }
+  }
+}

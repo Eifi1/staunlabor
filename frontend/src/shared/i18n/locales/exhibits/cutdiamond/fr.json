@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cutdiamond": {
+      "at": {
+        "stone": "Un brillant vu de côté et coupé par le milieu : en haut une table plate, de chaque côté une face inclinée et, dessous, deux faces plus raides qui se rejoignent en pointe. Une lampe lointaine l’éclaire d’en haut.",
+        "page": "Changez l’angle des faces inférieures et regardez où va la lumière. Balancez la lampe. Remplacez ensuite le diamant par du verre."
+      },
+      "view_stone": "Une pierre taillée en coupe ; des rayons de lumière y entrent par le haut, sont renvoyés par les faces et ressortent en couleurs",
+      "view_curve": "Diagramme : la part de la lumière qui ressort par le haut selon l’angle des faces inférieures ; pour le diamant, elle est élevée entre 33 et 43 degrés, puis chute",
+      "curve": {
+        "up": "Ressort par le haut, en % de la lumière",
+        "axis": "Angle des faces inférieures en degrés",
+        "tolkowsky": "Tolkowsky"
+      },
+      "stones": {
+        "diamond": "Diamant",
+        "zirconia": "Zircone cubique",
+        "glass": "Verre crown"
+      },
+      "play": {
+        "title": "Tailler la pierre",
+        "hint": "Rendez les faces inférieures d’abord plates, puis raides. Cherchez la zone où il s’échappe le moins de lumière par le bas.",
+        "pavilion": "Angle des faces inférieures",
+        "pavilion_hint": "Mesuré depuis l’horizontale. Repère à 40,75° : le choix de Marcel Tolkowsky en 1919.",
+        "lamp": "Lampe par rapport à la verticale",
+        "lamp_hint": "0° : juste au-dessus. Un signe moins veut dire que la lampe est à gauche.",
+        "stone": "La pierre est en",
+        "caption": "En gris, la lumière blanche ; le trait épais est le rayon marqué. Les nombres disent sous quelle inclinaison il touche une face les deux premières fois ; 0° serait de plein front. Dehors, trois lignes représentent le rouge, le jaune et le violet : plus elles sont pâles, moins il y a de lumière. Treize des rayons calculés sont dessinés.",
+        "curve_caption": "Ici, toutes les lampes jusqu’à 20° de la verticale comptent ensemble, où que soit la vôtre. Le point est votre angle. Les dents viennent de ce que la coupe n’a que cinq faces.",
+        "tiles": {
+          "critical": "Tout est renvoyé dès",
+          "first": "Premier impact",
+          "second": "Deuxième impact",
+          "out": "Le rayon sort à",
+          "spread": "Écart entre rouge et violet",
+          "height": "Hauteur de la pierre, sur sa largeur"
+        },
+        "status": {
+          "front": "Par le haut ressortent {{front}} % de la lumière, par le bas {{bottom}} % se perdent, et la surface en renvoie aussitôt {{gloss}} %. C’est en haut que le rayon marqué perd le plus de lumière d’un coup : {{share}} % à l’impact {{hit}}.",
+          "bottom": "Par le haut ressortent {{front}} % de la lumière, par le bas {{bottom}} % se perdent, et la surface en renvoie aussitôt {{gloss}} %. C’est en bas que le rayon marqué perd le plus de lumière d’un coup : {{share}} % à l’impact {{hit}}."
+        }
+      },
+      "model": {
+        "limit": "En passant de la pierre à l’air, la lumière s’écarte de la perpendiculaire à la face. Si elle arrive trop inclinée, il ne reste plus d’angle sous lequel elle pourrait sortir. Elle est alors entièrement renvoyée. C’est aussi ce qui retient la lumière dans un jet d’eau :",
+        "critical": "À partir de cet angle avec la perpendiculaire à la face, toute la lumière reste dedans. Plus une matière dévie la lumière, plus il est petit : 24,4° dans le diamant, 27,7° dans la zircone cubique, 41,1° dans le verre crown.",
+        "twice": "Prenons une lumière qui vient juste d’en haut. Elle traverse la table tout droit et touche l’une des faces inférieures, puis le plus souvent celle d’en face :",
+        "angles": "À 40,75°, cela fait 40,75° et 57,75°, bien au-dessus de 24,4° : le diamant ne laisse rien sortir. Au-delà de 51,9°, le second angle tombe sous 24,4° et la lumière s’échappe là.",
+        "back": "Après deux impacts, la lumière remonte. Si elle passe par la table, elle est déviée en sortant :",
+        "leaves": "Cela vaut entre 38,9° et 45° ; avec des faces inférieures un peu plus plates, la table renvoie elle aussi la lumière. À 40,75°, elle arrive à 17° et sort à 45°. C’est la sortie que cherchait Tolkowsky : il y voyait le meilleur équilibre entre beaucoup de lumière et beaucoup de couleur.",
+        "fire": "Le diamant dévie plus la lumière violette que la rouge. Les couleurs quittent donc la pierre dans des directions un peu différentes. C’est son « feu ». Avec une lumière juste d’en haut et 40,75°, le rouge et le violet du rayon marqué s’écartent de 1,05°, dans la zircone cubique même de 1,30°. Comment le verre sépare les couleurs :"
+      },
+      "computed": {
+        "section": "On calcule la coupe que Tolkowsky a dessinée en 1919 : la table occupe 53 % de la largeur de la pierre, les faces supérieures sont inclinées de 34,5°, sans bord et avec une pointe vive.",
+        "follow": "Sur chaque face supérieure éclairée tombent 40 rayons parallèles. Chacun est suivi de face en face jusqu’à ce qu’il en reste au plus un dix-millième, pendant 60 impacts au maximum. Ce qu’une face renvoie dépend de la façon dont la lumière vibre :",
+        "fresnel": "Ce sont les parts renvoyées pour la lumière qui vibre perpendiculairement au plan du dessin et pour celle qui vibre dans ce plan. Le reste sort. À l’entrée, il en va de même avec 1/n au lieu de n : de plein front sur la table, le diamant renvoie aussitôt 17 %, le verre crown 4 %.",
+        "colours": "Chaque rayon dessiné est calculé pour trois couleurs : rouge à 686,7 nm, jaune à 589,3 nm et violet à 430,8 nm.",
+        "cauchy": "B est choisi pour que le rouge et le violet diffèrent de la valeur connue : 0,044 dans le diamant, 0,060 dans la zircone cubique, 0,019 dans le verre crown.",
+        "curve": "Pour la courbe, onze lampes d’égale clarté vont de 20° à gauche à 20° à droite, une tous les 4°. Ce choix est une hypothèse.",
+        "left_out": "Un vrai brillant a 57 ou 58 faces, et la lumière quitte le plan de la coupe. Ne sont pas calculés non plus le bord de la pierre, la lumière de côté ou d’en bas, celle que la pierre absorbe, la saleté et la graisse sur les faces inférieures, ni la tête de celui qui regarde, qui fait de l’ombre."
+      },
+      "sweet": {
+        "answer": "Qu’est-ce qui fait scintiller le diamant ? La lumière entrée par le haut est renvoyée en bas et ressort par le haut, séparée en ses couleurs. Cela marche parce que le diamant renvoie toute la lumière dès 24,4° et parce que les faces inférieures ont la bonne inclinaison. Quand la pierre ou la lampe bouge, la lumière prend d’autres chemins, et les éclats sautent.",
+        "window": "Pour des lampes proches de la verticale, dans ce modèle, 71 % ressortent en moyenne par le haut à 40,75°. À 30°, c’est 50 %, à 50° encore 43 %, à 55° seulement 22 %. Trop plat, à 30° : la lumière inclinée de 15° touche la première face à 23,9° et sort en grande partie. Trop raide, à 52° : la lumière d’en haut passe la première face, mais touche la seconde à 24,0°.",
+        "glass": "Le verre ne retient la lumière qu’à partir de 41,1°. Dans la même taille, seuls 45 % en moyenne ressortent par le haut. Éclairé juste d’en haut, il suit encore : 67 % contre 75 % pour le diamant. Avec la lampe inclinée de 20°, c’est 25 % contre 64 %.",
+        "real": "En réalité, la limite est moins nette. Si autant de lumière vient de toutes les directions d’en haut, le modèle donne 45 % à 40,75° et 34 % à 50°. Et il n’y a pas un seul meilleur angle : des faces inférieures un peu trop raides se compensent parfois par des faces supérieures plus plates.",
+        "link_hard": "Pourquoi le même carbone est tantôt dur et clair, tantôt tendre et gris :"
+      },
+      "symbols": {
+        "critical": "angle à partir duquel tout est renvoyé",
+        "n": "indice de réfraction de la pierre",
+        "first": "angle au premier impact, avec la perpendiculaire à la face",
+        "second": "angle au deuxième impact, avec la perpendiculaire à la face",
+        "alpha": "angle des faces inférieures",
+        "out": "angle dehors, avec la perpendiculaire à la face",
+        "Rs": "part renvoyée, vibration perpendiculaire au plan du dessin",
+        "Rp": "part renvoyée, vibration dans le plan du dessin",
+        "theta": "angle dans la pierre, avec la perpendiculaire à la face",
+        "nl": "indice de réfraction à la longueur d’onde λ",
+        "nD": "indice de réfraction pour la lumière jaune",
+        "B": "à quel point l’indice dépend de la couleur",
+        "lambda": "longueur d’onde de la lumière",
+        "lambdaD": "longueur d’onde de la lumière jaune, 589,3"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cutdiamond": {
+          "critical": {
+            "title": "Tout est renvoyé dès 24° 26′",
+            "setting": "Diamant, 40,75°, lampe juste au-dessus.",
+            "reads": "L’angle à partir duquel tout est renvoyé.",
+            "why": "Vérifie l’indice de réfraction et l’angle limite. Tolkowsky a arrondi à la minute d’arc."
+          },
+          "height": {
+            "title": "Hauteur de la pierre : 59,3 % de la largeur",
+            "setting": "Diamant, 40,75°, lampe juste au-dessus.",
+            "reads": "La hauteur de la pierre.",
+            "why": "Vérifie la forme de la coupe. La valeur de Tolkowsky est la somme de deux parts arrondies."
+          },
+          "second": {
+            "title": "Le deuxième impact : 57,75°",
+            "setting": "Diamant, 40,75°, lampe juste au-dessus.",
+            "reads": "L’angle au deuxième impact.",
+            "why": "Vérifie le renvoi par la première face. Tolkowsky mesure l’angle avec la face, 32,25°, la page ce qui manque jusqu’à l’angle droit."
+          },
+          "leaving": {
+            "title": "Sortie à 45°",
+            "setting": "Diamant, 40,75°, lampe juste au-dessus.",
+            "reads": "L’angle auquel le rayon sort.",
+            "why": "Vérifie tout le chemin jusqu’à la sortie. Tolkowsky a arrondi à 17° l’angle dans la pierre."
+          },
+          "leak": {
+            "title": "Ici commence la fuite : lampe à 42,75°",
+            "setting": "Diamant, 40,75°, lampe à 42,75° à droite.",
+            "reads": "L’angle au premier impact ; il est égal à celui à partir duquel tout est renvoyé.",
+            "why": "Vérifie la réfraction à l’entrée. Avec une lampe encore plus inclinée, la lumière s’échappe dès la première face."
+          },
+          "spread": {
+            "title": "Rouge et violet : 1,05° d’écart",
+            "setting": "Diamant, 40,75°, lampe juste au-dessus.",
+            "reads": "L’écart entre le rouge et le violet.",
+            "why": "Vérifie les couleurs, de l’indice de réfraction à la sortie.",
+            "step": "Les deux couleurs arrivent à la table à 17°. Le violet, d’indice 2,451, sort à 45,8°, le rouge, d’indice 2,407, à 44,7°. Sans arrondir, l’écart est de 1,05°."
+          }
+        }
+      },
+      "symbols": {
+        "cutdiamond_critical": "angle à partir duquel tout est renvoyé",
+        "cutdiamond_n": "indice de réfraction de la pierre",
+        "cutdiamond_alpha": "angle des faces inférieures",
+        "cutdiamond_out": "angle dehors, avec la perpendiculaire à la face",
+        "cutdiamond_first": "angle au premier impact, avec la perpendiculaire à la face",
+        "cutdiamond_second": "angle au deuxième impact, avec la perpendiculaire à la face",
+        "cutdiamond_h": "hauteur de la pierre, en part de sa largeur",
+        "cutdiamond_t": "largeur de la table, en part de celle de la pierre, 0,53",
+        "cutdiamond_beta": "angle des faces supérieures inclinées, 34,5",
+        "cutdiamond_phi": "angle de la lampe avec la verticale",
+        "cutdiamond_delta": "angle entre le rouge et le violet",
+        "cutdiamond_nv": "indice de réfraction pour le violet, 2,451",
+        "cutdiamond_nr": "indice de réfraction pour le rouge, 2,407"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "lidar": {
+      "at": {
+        "robot": "Algunos robots aspiradores llevan encima una pequeña torre redonda. Dentro gira un láser. En cada dirección envía un breve destello de luz y espera a que vuelva el eco.",
+        "dots": "De cada tiempo sale un punto: a esta distancia, en esta dirección, hay algo. Tras una vuelta, los puntos dibujan las paredes, hasta donde la luz las ha alcanzado."
+      },
+      "view_room": "La habitación desde arriba con el escáner, el destello en su camino y los puntos que ha medido",
+      "view_times": "Para cada dirección, el tiempo hasta que volvió el eco",
+      "view_trip": "Dónde están tres destellos con el paso del tiempo, de camino a paredes a tres distancias y de vuelta",
+      "view_reach": "Desde qué distancia se ve todavía una superficie, según cuánta luz devuelve",
+      "scene": {
+        "scanner": "El escáner en la habitación"
+      },
+      "chart": {
+        "time": "Tiempo de ida y vuelta (ns)",
+        "direction": "Dirección (°)",
+        "caption": "El escáner no tiene más que esto: un tiempo para cada dirección. 0° es a la derecha en la imagen, 90° abajo. Donde no llegó eco hay un hueco.",
+        "away": "Distancia del destello al escáner (m)",
+        "since": "Tiempo desde el destello (ns)",
+        "reach": "Se ve todavía desde (m)",
+        "share": "Luz devuelta (%)"
+      },
+      "play": {
+        "title": "Mirar alrededor",
+        "hint": "«Escanear» manda el láser a dar una vuelta. Aquí tarda 12 s, un escáner real necesita una décima de segundo. Después ponga el escáner en otro sitio y vuelva a escanear: los puntos de los últimos 6 sitios se quedan. ¿Encuentra sitios desde los que se conozca todo? Tres pueden bastar.",
+        "scan": "Escanear",
+        "wipe": "Borrar los puntos",
+        "caption": "La habitación desde arriba, de 8 m por 5 m, con dos armarios y un tabique en el centro. Arrastre el escáner o toque un lugar de la habitación. Puntos: de aquí vino un eco. Cruces: puntos donde no hay nada. Anillos pequeños: sitios anteriores. Con un gran error del reloj, algunos puntos caen fuera de la imagen.",
+        "walls": "Mostrar las paredes",
+        "walls_hint": "Desactivado: solo ve lo que sabe el escáner",
+        "pane": "El tabique es",
+        "panes": {
+          "white": "blanco",
+          "black": "negro",
+          "glass": "de vidrio",
+          "mirror": "un espejo"
+        },
+        "x_m": "Distancia a la pared izquierda",
+        "x_m_hint": "Dónde está el escáner",
+        "y_m": "Distancia a la pared superior",
+        "y_m_hint": "Arriba en la imagen",
+        "error_ns": "Error del reloj",
+        "error_ns_hint": "Cuánto suele fallar una medida (desviación estándar)",
+        "reach_m": "Alcance sobre blanco",
+        "reach_m_hint": "Desde esta distancia el escáner ve todavía una pared blanca si le da de frente",
+        "tiles": {
+          "known": "Paredes y muebles conocidos",
+          "dots": "Puntos de una vuelta aquí",
+          "lost": "Destellos sin punto",
+          "ghosts": "Puntos donde no hay nada",
+          "error": "Error en la distancia",
+          "black": "Negro visible todavía desde"
+        },
+        "status": {
+          "ready": "Todavía ningún punto. El escáner no sabe nada de la habitación.",
+          "wall": "Dirección {{angle}}°: el eco vuelve a los {{time}} ns, es decir, {{m}} m.",
+          "behind": "Dirección {{angle}}°, a través del vidrio: el eco vuelve a los {{time}} ns, es decir, {{m}} m.",
+          "ghost": "Dirección {{angle}}°, por el espejo: el eco vuelve a los {{time}} ns. El escáner cree que son {{m}} m en línea recta.",
+          "faint": "Dirección {{angle}}°: el eco es demasiado débil, no hay punto.",
+          "known": "Sitios escaneados: {{places}}. Se conoce el {{share}} % de las paredes y los muebles.",
+          "all": "La última vez volvieron todos los destellos.",
+          "lost": "Sin punto la última vez: {{lost}} de 360 destellos.",
+          "ghosts": "Puntos de la última vez donde no hay nada: {{ghosts}}.",
+          "own": "Puntos de la última vez en el propio vidrio: {{own}}."
+        }
+      },
+      "model": {
+        "time": "El destello va y vuelve, es decir, recorre dos veces la distancia. Por eso solo cuenta la mitad del camino.",
+        "time_numbers": "En un nanosegundo, una milmillonésima de segundo, la luz avanza 30 cm. Si el eco vuelve a los 10 ns, la pared está a 1,5 m; a los 100 ns, a 15 m.",
+        "error": "Si el reloj se equivoca, también se equivoca la distancia, otra vez en la mitad del camino.",
+        "error_numbers": "Un error de 1 ns es un error de 15 cm. Una hoja de datos indica ±3 cm. Para eso el tiempo debe ser exacto a 0,2 ns, y así empieza la página.",
+        "reach": "Una superficie mate dispersa la luz hacia todos los lados. Desde el doble de distancia solo vuelve una cuarta parte. De ahí se deduce desde qué distancia ve todavía el escáner una superficie. Se compara con una pared blanca que devuelve el 90 % y recibe la luz de frente.",
+        "caption": "Línea continua: de frente. Discontinua: con 60° de inclinación. Los puntos son el negro (10 %) y el blanco (90 %), con el alcance que usted ha elegido.",
+        "black": "El negro devuelve aquí el 10 %, una novena parte que el blanco. Por eso se ve solo a un tercio de la distancia: con 9 m sobre blanco, desde 3 m. Desde el sitio inicial, con el tabique negro, 47 de 360 destellos se quedan sin punto. La hoja de datos de un escáner real muestra la misma proporción: blanco hasta 30 m, negro hasta 10 m.",
+        "glass": "El vidrio deja pasar casi toda la luz. Él mismo solo responde si el destello le llega casi de frente: en un experimento con una pared detrás se vio en un ángulo de 2°. Aquí son 2 de 360 destellos. Los demás miden lo que hay detrás del vidrio, y un robot puede no advertir el cristal.",
+        "mirror": "Un espejo desvía el destello. El escáner no lo sabe y pone el punto en línea recta, detrás del espejo. Si está a la izquierda, la pared izquierda aparece por segunda vez, a 10,1 m de la verdadera y fuera de la habitación.",
+        "places": "Desde el sitio inicial, con el tabique blanco, el 69 % de las paredes y los muebles recibe un punto. El resto queda a la sombra del tabique y de los armarios. Con un segundo sitio en la otra mitad, a 6,5 m de la izquierda, es el 94 %.",
+        "slam": "Esta página sabe dónde está el escáner. Un robot no lo sabe. Con los mismos puntos tiene que dibujar el plano y a la vez encontrar su lugar en él. La tarea se llama SLAM, por las siglas inglesas de localización y mapeo simultáneos.",
+        "to_bat": "Lo mismo con sonido en lugar de luz:",
+        "to_moon": "Lo mismo en el camino más largo:",
+        "to_cable": "Y en un cable:"
+      },
+      "computed": {
+        "rays": "Para cada uno de los 360 destellos la página busca la primera superficie en su camino. Al tiempo se le suma un error al azar, de una distribución normal con la anchura que usted elige.",
+        "dot": "La distancia y la dirección dan el punto en el plano. x cuenta hacia la derecha, y hacia abajo en la imagen.",
+        "strength": "Tantas veces más fuerte es este eco que el más débil que nota el escáner. Por debajo de 1 no hay punto.",
+        "pane": "El vidrio deja pasar el 92 %, una vez a la ida y otra a la vuelta. El espejo desvía el destello con el mismo ángulo. Que él mismo solo responda hasta 1° de la vertical a su superficie, como el vidrio, es una suposición de la página.",
+        "known": "Para la parte conocida, las paredes, el tabique y los armarios se dividen en trozos de unos 25 cm. Un trozo es conocido en cuanto un destello devuelto desde allí da un punto. Lo que solo se vio en el espejo no cuenta.",
+        "left_out": "Se deja fuera: que el robot tiene que encontrar su propio lugar, la anchura del haz, los bordes que dan dos ecos, la luz del día, la duración del destello, que el vidrio inclinado devuelve más luz, y todo lo que está por encima y por debajo del plano en que gira el láser."
+      },
+      "sweet": {
+        "answer": "Mide tiempos. En cada dirección sale un destello de luz, y un reloj corre hasta que vuelve el eco. El tiempo y la dirección dan juntos un punto, y todos los puntos juntos, el plano. Así no conoce colores ni objetos, solo distancias.",
+        "fast": "Lo difícil es el reloj. Para 3 m de ida y vuelta la luz necesita 20 ns. Si la pared está 1 cm más lejos, el tiempo cambia en 0,07 ns.",
+        "caption": "Tres destellos salen a la vez. Las barras son paredes a 1,5 m, 3 m y 4,5 m. Cuanto más lejos está la pared, más tarde vuelve el destello a cero.",
+        "still": "¿Y por qué puede girar el láser mientras tanto? Porque la luz es muy rápida. Un escáner con 32 000 medidas por segundo tiene 31 microsegundos de un destello al siguiente. Para 10 m de ida y vuelta la luz necesita 67 ns, más de 400 veces menos.",
+        "other": "No todos los robots aspiradores miden así. El escáner láser que Neato presentó en 2008 y puso más tarde en un robot aspirador no mide ningún tiempo. Mira el punto del láser desde un lado y calcula la distancia a partir del ángulo. Otros robots usan cámaras."
+      },
+      "symbols": {
+        "d": "distancia de la superficie",
+        "c": "velocidad de la luz, 0,2998 m/ns",
+        "t": "tiempo del destello al eco",
+        "dd": "error de la distancia",
+        "dt": "error del tiempo",
+        "R": "distancia desde la que todavía se ve esta superficie",
+        "Rw": "alcance sobre blanco",
+        "rho": "parte de la luz que devuelve la superficie",
+        "theta": "inclinación con que llega el destello, 0° es de frente",
+        "xy": "lugar del punto",
+        "x0": "lugar del escáner",
+        "phi": "dirección del destello",
+        "S": "fuerza del eco, el más débil que se nota es 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lidar": {
+          "time": {
+            "title": "2,5 m de ida y vuelta: 16,66 ns",
+            "setting": "Un objeto a 2,5 m.",
+            "reads": "Wikipedia: un objeto a 2,5 m retrasa la luz 16,66 ns.",
+            "why": "Comprueba el tiempo del que sale cada punto. La fuente calcula con 300 000 km/s y corta tras dos decimales; de ahí el margen del 0,15 %."
+          },
+          "black": {
+            "title": "Blanco hasta 30 m, negro hasta 10 m",
+            "setting": "Tabique negro, alcance de 30 m sobre blanco.",
+            "reads": "Hoja de datos del RPLIDAR S2: un objeto blanco (90 % de reflexión) hasta 30 m, uno negro (10 %) hasta 10 m.",
+            "why": "Comprueba cómo depende el alcance de la claridad. Se introducen los 30 m y las dos claridades; los 10 m se deducen de ellos."
+          },
+          "glass": {
+            "title": "El vidrio se muestra en 2°",
+            "setting": "Tabique de vidrio, el escáner en su sitio inicial.",
+            "reads": "Foster y otros: con una pared a una distancia parecida, el vidrio debería verse en 2°, y así fue en el experimento.",
+            "why": "Comprueba que, con un destello por grado, vuelven exactamente dos del propio vidrio. El límite de 1° a cada lado es de la misma fuente."
+          },
+          "clock": {
+            "title": "Para 3 cm el reloj debe ser exacto a 0,2 ns",
+            "setting": "El comienzo de la página.",
+            "reads": "Hoja de datos del RPLIDAR S2: exactitud de ±30 mm.",
+            "why": "Comprueba qué supone un error del reloj en la distancia.",
+            "step": "El camino es de ida y vuelta. 3 cm de distancia son 6 cm de camino, y la luz, a 0,2998 m/ns, los recorre en 0,2001 ns."
+          },
+          "mirror": {
+            "title": "La pared en el espejo: a 10,1 m",
+            "setting": "El tabique es un espejo, el reloj no tiene error.",
+            "reads": "Zhao y otros: el sensor no sabe nada del reflejo y sitúa el punto detrás del vidrio.",
+            "why": "Comprueba el rodeo por el espejo. Todos los puntos de la pared izquierda deben quedar en una línea del plano.",
+            "step": "Una imagen está tan lejos detrás del espejo como el objeto delante. El espejo está a 5,05 m de la pared izquierda, así que la imagen de la pared está a dos veces 5,05 m."
+          },
+          "slant": {
+            "title": "Con 60° de inclinación: 21,2 m en lugar de 30 m",
+            "setting": "Alcance de 30 m sobre blanco.",
+            "reads": "Guo: según la ley de Lambert, el eco disminuye con el coseno del ángulo, y con el cuadrado de la distancia.",
+            "why": "Comprueba cómo baja el alcance cuando la pared está inclinada.",
+            "step": "El coseno de 60° es un medio. La mitad del eco es tan fuerte como el eco entero si la distancia es menor en la raíz de 2: 30 m entre 1,414."
+          }
+        }
+      },
+      "symbols": {
+        "lidar_t": "tiempo del destello al eco",
+        "lidar_d": "distancia",
+        "lidar_c": "velocidad de la luz, 0,2998 m/ns",
+        "lidar_R": "distancia desde la que todavía se ve la superficie",
+        "lidar_Rw": "alcance sobre blanco",
+        "lidar_beta": "ángulo en que responde el propio vidrio",
+        "lidar_dt": "error del tiempo",
+        "lidar_dd": "error de la distancia",
+        "lidar_x": "lugar de la pared reflejada, desde la pared izquierda",
+        "lidar_xm": "lugar del espejo, desde la pared izquierda"
+      }
+    }
+  }
+}

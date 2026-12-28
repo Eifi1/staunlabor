@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "freereturn": {
+      "at": {
+        "apollo": "1970 áprilisában, útban a Hold felé, az Apollo–13 egyik oxigéntartálya tönkrement. Leszállásról többé szó sem lehetett. Az űrhajó azonban már a leszálláshoz vezető pályán járt, és onnan semmilyen út nem visz magától haza. Öt és fél órával később a legénység 34 másodpercre begyújtotta a holdkomp hajtóművét.",
+        "picture": "Itt Ön repül végig ezen az úton. A kép együtt forog a Holddal, ezért a Föld és a Hold áll benne, a pálya pedig nyolcasnak látszik. Az űrhajó először elvéti a Földet. Megtalálja a lökést, amely hazaviszi?"
+      },
+      "view_scene": "Az űrhajó útja a Földtől a Hold körül és vissza, alatta a Föld és a Hold közelről",
+      "view_chart": "Milyen távolságban ér az űrhajó a Földhöz, a lökés szerint",
+      "view_mirror": "A szabad visszatérés, tükre a Föld és a Hold közti egyenes; szaggatottan a leszállópálya",
+      "scene": {
+        "earth": "Föld",
+        "moon": "Hold",
+        "turn": "Leszállópálya",
+        "push": "Lökés",
+        "hour": "{{hour}} h az indulás után",
+        "moon_struck": "Hold: becsapódás",
+        "moon_height": "Hold: {{height}} km magasan",
+        "earth_never": "Föld: soha",
+        "earth_height": "Föld: {{height}} km magasan",
+        "earth_angle": "Föld: szög {{angle}}°",
+        "out": "oda",
+        "back": "vissza",
+        "caption": "Fent az egész út, a Föld és a Hold nagyobbra rajzolva a valóságosnál. Lent a két vége közelről, méretarányosan. Az óra a Föld és a Hold közelében lassabban jár."
+      },
+      "chart": {
+        "height": "Magasság a Föld felett, 1000 km",
+        "push": "Lökés, m/s",
+        "caption": "Milyen magasan ér az űrhajó a Földhöz. A függőleges vonal a hazavivő lökést jelöli, a pont az Önét. A szaggatott vonal alatt a talajba tart. Ahol a görbe hiányzik, ott az űrhajó a Holdba csapódik."
+      },
+      "play": {
+        "title": "Vigye haza az űrhajót",
+        "hint": "Indítsa el az űrhajót, és állítsa be a lökést. Másodpercenként néhány centiméter dönt.",
+        "home": "Irány haza",
+        "course": "Pálya",
+        "courses": {
+          "landing": "Leszállás",
+          "free": "Szabad visszatérés"
+        },
+        "push": "Lökés előre",
+        "push_hint": "Nulla alatt a lökés fékez.",
+        "push_at": "A lökés ideje",
+        "push_at_hint": "Az Apollo–13-nál a számítás kezdete után 58,8 h-val.",
+        "distance": "A Hold távolsága",
+        "distance_hint": "Átlagosan 384 400 km, az Apollo–13 idején mintegy 404 400 km.",
+        "aim": "A szabad visszatérés magassága a Hold felett",
+        "aim_hint": "Erről az útról ágazik le a leszállópálya.",
+        "needed_tile": "Szükséges lökés",
+        "needed_none": "ezen a skálán nincs ilyen",
+        "window_tile": "Mozgástér",
+        "flight_tile": "Repülési idő",
+        "alone_tile": "Hold nélkül visszaérne",
+        "launch_tile": "Sebesség induláskor",
+        "status": {
+          "home": "Hazaért: {{hours}} h után az űrhajó {{angle}}°-ban éri el a levegőt, a biztonságos tartományban.",
+          "steep": "Túl meredek: {{hours}} h után az űrhajó {{angle}}°-ban éri el a levegőt. Túl erősen fékeződne.",
+          "shallow": "Túl lapos: {{hours}} h után az űrhajó {{angle}}°-ban súrolja a levegőt. Lehet, hogy az nem fogja meg.",
+          "miss": "Elvétette: {{hours}} h után az űrhajó {{height}} km magasan elrepül a Föld mellett.",
+          "moon": "Becsapódás: {{hours}} h után az űrhajó a Holdba ütközik."
+        }
+      },
+      "model": {
+        "intro": "Kikapcsolt hajtóművel csak a Föld és a Hold vonzza az űrhajót. Az oldal a kettővel együtt forgó képben számol. Ebben két látszólagos erő is fellép, a centrifugális és a Coriolis-erő.",
+        "forces": "Az űrhajó gyorsulása: előbb a Coriolis- és a centrifugális erő, aztán a Föld és a Hold vonzása.",
+        "mirror_intro": "Ezeknek az egyenleteknek van egy szimmetriájuk. Ha egy utat a Föld és a Hold közti egyenesre tükrözünk, és az időt visszafelé futtatjuk, ismét lehetséges utat kapunk. A NASA munkatársa, A. J. Schwaniger 1963-ban erre építette a szabad visszatérés táblázatait.",
+        "mirror": "Minden úthoz tartozik a tükörképe, visszafelé berepülve.",
+        "air_intro": "A Föld közelében már szinte csak az ő vonzása számít. Az út legalacsonyabb pontjából következik, milyen meredeken és milyen gyorsan éri el az űrhajó a levegőt 122 km magasan.",
+        "air": "Az impulzusmomentum és az energia megmarad: összekötik a legalacsonyabb pontot a légkör szélével.",
+        "corridor": "Ezen az oldalon az 5,25° és 7,34° közti szög biztonságos, egy Apollo–11-ről szóló NASA-jelentés tartománya. Laposabban az űrhajó újra kirepülhet a levegőből, meredekebben a földi nehézségi gyorsulás több mint tizenkétszeresével fékeződik.",
+        "alone_intro": "Hold nélkül az űrhajó egy hosszú ellipszisen keringene a Föld körül.",
+        "alone": "Az indulási sebességből adódik a fél nagytengely, abból a keringési idő, itt 386 h, vagyis 6,4 helyett 16 nap.",
+        "real": "Ebben a modellben az űrhajónak 12,1 m/s kell, az Apollo–13-nak 11,5 m/s kellett. Teljesen nem egyezhetnek, mert a valódi út nem egy síkban feküdt. A Hold távolsága is számít: az átlagos távolságában a modell 15,3 m/s-ot kérne.",
+        "to_lagrange": "Egy ilyen, két égitesttel együtt forgó képben olyan helyek is vannak, ahol meg lehet állni:",
+        "to_moonlanding": "Mire építették valójában a holdkomp hajtóművét:"
+      },
+      "computed": {
+        "steps": "A pálya lépésről lépésre épül fel Runge és Kutta módszerével. A lépések a Föld és a Hold közelében rövidek, közöttük hosszúak. Az indulás 6555 km-re van a Föld középpontjától. 28 h után egy kis lökés a leszállópályára téríti az űrhajót, amely 117 km magasan visz el a Hold felett.",
+        "newton": "A szükséges lökést a Newton-módszer találja meg. Végigrepüli az utat, megméri, mennyire tér el az érkezés a 6,5°-tól, és javít a lökésen.",
+        "left_out": "Kimarad a Nap, a Föld lapultsága és a Hold pályájának ellipszise. Minden egy síkban van, és minden lökés egyetlen pillanat alatt, a repülés irányában hat. Az Apollo–13 a Hold után még egyszer begyújtotta a hajtóművet, így mintegy kilenc órával korábban ért haza."
+      },
+      "sweet": {
+        "mirror": "A trükk egy tükör. Aki a Hold mögött derékszögben metszi a Földtől a Holdon át húzott egyenest, az odaút tükörképén repül vissza, egészen a Földig. Hogy elérje a levegőt, és ne közvetlenül fölötte repüljön el, a szabad visszatérés 0,1°-nál kevésbé ferdén metszi. A leszállópálya csak 3°-kal ferdén metszi, és máris 14 500 km-rel elkerüli a Földet.",
+        "caption": "A szabad visszatérés, a Föld és a Hold közti egyenesre tükrözve. Szaggatottan a leszállópálya.",
+        "early": "Kis lökés is elég, mert napok maradnak, hogy hasson. Minél tovább várunk, annál többe kerül: ebben a modellben 28 h után 5 m/s, 58,8 h után 12 m/s, 76 h után, közvetlenül a Hold előtt 47 m/s. Az 58,8 h utáni lökésnek 7 cm/s-on belül kell pontosnak lennie.",
+        "moon": "A Hold nem tartja fogva az űrhajót, csak eltéríti. Nélküle is visszatérne, de csak 16 nap múlva."
+      },
+      "symbols": {
+        "place": "az űrhajó helye a közös középponttól, a Hold jobbra",
+        "omega": "a Föld és a Hold keringésének szögsebessége",
+        "mu": "gravitációs állandó szorozva a tömeggel, a Földre és a Holdra",
+        "mu_earth": "gravitációs állandó szorozva a Föld tömegével",
+        "bodies": "a Föld és a Hold helye az egyenesen",
+        "r": "az űrhajó távolsága a Földtől és a Holdtól",
+        "t": "idő, az egyenes metszésétől számítva",
+        "gamma": "a szög, amelyben az űrhajó a levegőt éri, a vízszinteshez képest",
+        "air": "távolság a Föld középpontjától és sebesség a légkör szélén",
+        "lowest": "távolság a Föld középpontjától és sebesség a legalacsonyabb ponton",
+        "a": "az ellipszis fél nagytengelye",
+        "start": "távolság a Föld középpontjától és sebesség induláskor",
+        "T": "keringési idő az ellipszisen",
+        "push": "a lökés egy javítás előtt és után",
+        "off": "mennyire tér el az érkezés a céltól, tömegre jutó impulzusmomentumként"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "freereturn_flight": "repülési idő a Földtől vissza a Földig",
+        "freereturn_start_speed": "sebesség a számítás kezdetén",
+        "freereturn_burnt_speed": "az Apollo–13 sebessége a Hold felé indító gyújtás végén",
+        "freereturn_burnt_far": "távolság a Föld középpontjától a gyújtás végén",
+        "freereturn_start_far": "távolság a Föld középpontjától a számítás kezdetén, 6555 km",
+        "freereturn_mu": "gravitációs állandó szorozva a Föld tömegével",
+        "freereturn_push": "a lökés, amely hazaviszi az űrhajót",
+        "freereturn_air_speed": "sebesség a légkör szélén, 122 km magasan",
+        "freereturn_half": "az ellipszis fél nagytengelye",
+        "freereturn_alone": "keringési idő Hold nélkül"
+      },
+      "cases": {
+        "freereturn": {
+          "transit": {
+            "title": "Szabad visszatérés: mintegy 139 h",
+            "setting": "Szabad visszatérés 200 km-rel a Hold felett, a Hold 384 400 km-re.",
+            "reads": "Schwaniger: ha az út néhány száz kilométerre halad el a Hold felett, a repülés mintegy 138–140 óráig tart.",
+            "why": "Az egész utat azzal a számítással veti össze, amely a szabad visszatérést ismertté tette. A megengedett eltérés a forrás tartománya."
+          },
+          "start_speed": {
+            "title": "Indulási sebesség: 10,97 km/s",
+            "setting": "Leszállópálya további lökés nélkül, a Hold 404 400 km-re.",
+            "reads": "A NASA táblázata: a Hold felé indító gyújtás végén az Apollo–13 182,445 tengeri mérföld magasan járt, 35 538,4 ft/s sebességgel.",
+            "why": "Azt ellenőrzi, hogy az űrhajó a megfelelő lendülettel indul-e. Az oldal 10,96 km/s-ot ad.",
+            "step": "A gyújtás végén az Apollo–13 már magasabban járt a számítás kezdeténél. Az energiamegmaradással számoljuk vissza a sebességét 6555 km-re a Föld középpontjától."
+          },
+          "rescue": {
+            "title": "A hazavivő lökés: 11,5 m/s",
+            "setting": "Leszállópálya további lökés nélkül, a Hold 404 400 km-re.",
+            "reads": "A NASA jelentése: 61 óra 29 perccel a felszállás után a holdkomp hajtóműve 38 ft/s-mal vitte vissza az űrhajót a szabad visszatérés útjára. A táblázatban 37,8 ft/s áll.",
+            "why": "Az oldal lényegét ellenőrzi. A modell 12,05 m/s-ot kér, 5%-kal többet. 6% megengedett, mert a valódi lökés az utat a síkból is kifordította. Hogy mennyire közeliek, a Hold távolságától függ."
+          },
+          "coast_home": {
+            "title": "149 h után újra itthon",
+            "setting": "Leszállópálya, 58,8 h után 12,05 m/s-os lökés.",
+            "reads": "A NASA jelentése: egyedül ezzel a lökéssel az űrhajó mintegy 152 óránál az Indiai-óceánra ért volna. Ez az idő a felszállástól számít; a Hold felé indító gyújtás 2 h 41 min 47 s után ért véget.",
+            "why": "Az egész hazautat ellenőrzi. A modellnek 154,5 h kell, 3%-kal több: magasabban halad el a Hold felett, amelynek pályája a modellben kör. 5% megengedett."
+          },
+          "air_speed": {
+            "title": "A légkör szélén: 11,04 km/s",
+            "setting": "Leszállópálya, 58,8 h után 12,05 m/s-os lökés.",
+            "reads": "A NASA táblázata: a kapszula 400 000 láb magasan, 36 210,6 ft/s sebességgel lépett a légkörbe.",
+            "why": "Az út végét ellenőrzi. Az oldal 11,01 km/s-ot ad. Fél százalék megengedett, mert az Apollo–13 a Hold után még egyszer gyorsított."
+          },
+          "no_moon": {
+            "title": "Kézzel: Hold nélkül 16 nap",
+            "setting": "Leszállópálya további lökés nélkül, a Hold 404 400 km-re.",
+            "reads": "Két képlet: v² = GM (2/r − 1/a) az ellipszisre és T = 2π √(a³/GM) a keringési idejére.",
+            "why": "A Hold nélküli időt ellenőrzi: 386,1 h. Ennyi ideig lenne különben úton az űrhajó ugyanazzal a lendülettel.",
+            "step": "Az oldal indulási sebességéből, 6555 km-re a Föld középpontjától, 269 200 km fél nagytengely adódik, abból a keringési idő."
+          }
+        }
+      }
+    }
+  }
+}

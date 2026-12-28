@@ -1,0 +1,128 @@
+{
+  "experiments": {
+    "wrongpresent": {
+      "at": {
+        "hat": "Tizenkét vendég meg akarja ajándékozni egymást. Mindenki felírja a nevét egy cédulára, a cédulák egy kalapba kerülnek, és mindenki húz egyet: akinek a neve rajta áll, az kap tőle ajándékot. Baj csak akkor van, ha valaki saját magát húzza. Ilyenkor a húzás nem sikerült, és mindenki elölről kezdi.",
+        "try": "Hívjon meg több vendéget, és előbb tippeljen: gyakrabban vagy ritkábban sikerül majd a húzás? Utána húzasson százszor."
+      },
+      "view_draw": "A vendégek a kihúzott cédulákkal; kiemelve, aki a saját nevét húzta",
+      "view_chart": "Diagram: mennyire valószínű, hogy ennyi vendég húzza a saját nevét",
+      "view_guests": "Diagram: annak esélye, hogy senki sem húzza a saját nevét, kettőtől tizenkét vendégig",
+      "chart": {
+        "axis": "Ennyi vendég húzza a saját nevét",
+        "chance": "kiszámított esély",
+        "played": "az Ön húzásai",
+        "caption": "Bal szélen a sikerült húzások: senki sem húzza a saját nevét. A rombuszok akkor jelennek meg, amikor újra húzat."
+      },
+      "guests": {
+        "axis": "vendégek száma",
+        "caption": "Annak esélye, hogy senki sem húzza a saját nevét. Ingadozik, de már hat vendégnél szinte megállapodik. A tengely 30 %-nál kezdődik, nem nullánál."
+      },
+      "play": {
+        "title": "Egy húzás",
+        "hint": "Húzasson a vendégekkel egymás után, indítson új húzást, vagy rögtön százat.",
+        "caption_numbers": "Minden kör egy vendég a számával, alatta a cédula, amelyet húzott. Bekeretezve: a vendég és a cédula száma megegyezik.",
+        "caption_dots": "Minden pont egy vendég. Szürke: még nem húzott. Nagy, szegélyezett: a saját nevét húzta.",
+        "guests": "Vendégek",
+        "guests_hint": "2-től 10 000-ig, annyi cédulával, ahány vendég van. Más szám törli az eddig számolt húzásokat.",
+        "again": "Új húzás",
+        "series": "{{rounds}} húzás",
+        "tally": "Sikerült húzások: {{worked}} / {{made}}. Saját nevek húzásonként, átlagosan: {{average}}.",
+        "nobody_tile": "Esély, hogy senki sem húzza magát",
+        "each_tile": "Egy vendég esélye, hogy magát húzza",
+        "average_tile": "Saját nevek húzásonként, átlagosan",
+        "draws_tile": "Húzások a sikerig, átlagosan",
+        "status": {
+          "running": "{{guests}} vendégből {{drawn}} már húzott. Saját név eddig: {{own}}.",
+          "nobody": "Sikerült: {{guests}} vendég közül senki sem húzta a saját nevét.",
+          "one": "Nem sikerült: {{guests}} vendég közül egy a saját nevét húzta. A száma: {{who}}.",
+          "several": "Nem sikerült: {{guests}} vendég közül {{own}} a saját nevét húzta."
+        }
+      },
+      "model": {
+        "intro": "A számítás jól összekevert cédulákkal dolgozik: a nevek minden lehetséges kiosztása egyformán valószínű. Addig húznak, amíg a kalap ki nem ürül, és senki sem tesz vissza cédulát.",
+        "sum": "A sikerült húzás esélye lépésről lépésre. A 100 %-ból le kell vonni minden vendég esélyét arra, hogy magát húzza: ez együtt újabb 100 %. Így a két saját nevet tartalmazó húzásokat kétszer vontuk le, ezért 50 % visszajön. Három saját névnél ez megint túl sok: 16,7 % lemegy, majd 4,2 % hozzájön, és így tovább. Minden további vendég hozzátesz egy lépést, de a lépések hamar parányivá válnak.",
+        "limit": "Az esély ehhez az értékhez közelít. Tíz és tízezer vendég között kevesebb mint egy százezred százalékponttal változik.",
+        "law": "Ennyire valószínű, hogy pontosan k vendég húzza a saját nevét, ha sok a vendég. Ezt a törvényt követik a ritka események, amikor átlagosan egy következik be: ez a Poisson-eloszlás.",
+        "until": "Átlagosan ennyiszer kell húzni, amíg senki sem húzza saját magát. Tíz próbálkozás után 99 % az esélye, hogy legalább egyszer sikerült.",
+        "circle": "Ismétlés nélkül is megy: az összekevert cédulákat körbe rakják, és mindenki a körben következőt ajándékozza meg. Így senkinek sem jut saját maga. Cserébe nem fordulhat elő minden kiosztás, például olyan sem, amelyben ketten egymást ajándékozzák meg (kivéve, ha csak két vendég van).",
+        "history": "A kérdés régi. Pierre Rémond de Montmort 1708-ban vetette fel egy szerencsejátékokról szóló könyvben, és 1713-ban oldotta meg, nagyjából egy időben Nicolaus Bernoullival. Gyakran kalapokkal mesélik el, amelyeket a ruhatár találomra ad vissza.",
+        "more": "Ugyanez az 1/e szám, még egy szerencsejáték sok embernek, és ugyanez az eloszlás egy balesetekkel teli évben:"
+      },
+      "computed": {
+        "draw": "Minden húzáshoz a böngésző egy véletlengenerátorral megkeveri a cédulákat, és vendégenként összehasonlít. A diagram rombuszai ilyen húzások. Az oszlopok és a csempék viszont az összes lehetséges kiosztásra vonatkozó számításból származnak.",
+        "exact": "A k saját név pontos esélye: k vendég magát húzza, a többi n − k közül pedig senki. Sok vendégnél elég az összeg első 26 tagja; a későbbiek már nem változtatnak a számítógépben tárolt számon.",
+        "left_out": "Kimaradt, ami igazi ünnepségeken megesik: aki magát húzza, rögtön visszateszi a cédulát és újra húz, a párok nem ajándékozhatják meg egymást, a cédulák összetapadnak. Mindez megváltoztatja az esélyeket."
+      },
+      "sweet": {
+        "balance": "Tízezer vendégnél valakit biztosan utolér, gondolnánk: olyan sokan húzhatják saját magukat! De minden vendéggel egy cédulával több is van a kalapban. Tíz vendégnél mindenki 1/10 eséllyel húzza magát, tízezernél már csak 1/10 000 eséllyel.",
+        "average": "Több vendég szorozva kisebb eséllyel: a kettő pontosan kiegyenlíti egymást. Sok húzás átlagában mindig egy vendég húzza saját magát, akárhányan vannak.",
+        "spread": "Átlagosan egy nem azt jelenti, hogy mindig egy. Tizenkét vendégnél a húzások 36,8 %-ában senki, ugyancsak 36,8 %-ában pontosan egy, a maradék 26,4 %-ában több vendég húzza magát. Ezek az arányok is szinte változatlanok, ha több vendég jön.",
+        "answer": "Mennyire valószínű tehát, hogy senki sem húzza a saját nevét? A húzások 36,8 %-ában, jó harmadában így lesz, és hat vendégtől kezdve ez bármekkora létszámra igaz. Csak egészen kis társaságban ingadozik: két vendégnél 50 %, háromnál 33,3 %."
+      },
+      "symbols": {
+        "p0": "annak esélye, hogy senki sem húzza a saját nevét",
+        "n": "a vendégek és a cédulák száma",
+        "e": "Euler-féle szám, 2,718",
+        "W": "húzások száma az első sikerültig, átlagosan",
+        "A": "a magukat húzó vendégek száma, átlagosan",
+        "i": "a lépés sorszáma nullától számolva",
+        "pk": "annak esélye, hogy pontosan k vendég húzza a saját nevét",
+        "k": "a saját nevüket húzó vendégek száma"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wrongpresent_p0": "annak esélye, hogy senki sem húzza a saját nevét",
+        "wrongpresent_n": "a vendégek és a cédulák száma",
+        "wrongpresent_e": "Euler-féle szám, 2,718",
+        "wrongpresent_W": "húzások száma az első sikerültig, átlagosan",
+        "wrongpresent_A": "a magukat húzó vendégek száma, átlagosan",
+        "wrongpresent_D": "azon kiosztások száma, amelyekben senkinél sincs a saját neve",
+        "wrongpresent_p2": "annak esélye, hogy pontosan ketten húzzák a saját nevüket",
+        "wrongpresent_D2": "azon kiosztások száma, amelyekben pontosan kettőnél van a saját neve"
+      },
+      "cases": {
+        "wrongpresent": {
+          "four": {
+            "title": "Négy vendég, kézzel megszámolva",
+            "setting": "4 vendég.",
+            "reads": "Wikipédia, „Derangement”: 24 kiosztásból 9-ben senkinél sincs a sajátja, ez 37,50 %.",
+            "why": "Az esélyt olyan kis társaságon ellenőrzi, amely egy papírlapon teljesen felírható."
+          },
+          "ten": {
+            "title": "Tíz vendég",
+            "setting": "10 vendég.",
+            "reads": "Wikipédia, „Derangement”: 1 334 961 sikerült kiosztás, összesen 10! = 3 628 800 közül. Ez 36,79 %.",
+            "why": "A címben szereplő két szám közül a kisebbet egy közzétett táblázattal ellenőrzi."
+          },
+          "two": {
+            "title": "Hét ajándék, kettő a helyén",
+            "setting": "7 vendég.",
+            "reads": "Wikipédia, „Rencontres numbers”: 924 kiosztás 7! = 5040 közül. Ez 18,33 %, a 2-es oszlop.",
+            "why": "A diagramnak nem az első oszlopát ellenőrzi."
+          },
+          "crowd": {
+            "title": "Tízezer vendég",
+            "setting": "10 000 vendég.",
+            "reads": "Wikipédia, „Rencontres numbers”: nagyon sok résztvevőnél az esély 1/e-hez közelít, ez 36,79 %.",
+            "why": "Azt ellenőrzi, hogy tízezer vendégnél nem nehezebb, mint tíznél."
+          },
+          "average": {
+            "title": "Átlagosan egy",
+            "setting": "100 vendég.",
+            "reads": "Wikipédia, „Rencontres numbers”: átlagosan pontosan 1 marad a saját helyén, akárhányan vannak.",
+            "why": "Azt ellenőrzi, hogy az oszlopok együtt ezt az átlagot adják-e. Az oldal az esélyekből számolja, nem az n · 1/n rövidítésből."
+          },
+          "until": {
+            "title": "Húzások a sikerig",
+            "setting": "4 vendég.",
+            "reads": "A Wikipédia „Derangement” és „Geometric distribution” szócikkeiből: átlagosan 24/9 húzás, azaz 2,67.",
+            "why": "Azt ellenőrzi, mennyi türelem kell egy kis társaságnak.",
+            "step": "Négy vendég közt egy húzás 9/24 eséllyel sikerül. A húzások nem tudnak egymásról, ezért átlagosan egy osztva ezzel az eséllyel, azaz 24/9 húzás kell."
+          }
+        }
+      }
+    }
+  }
+}

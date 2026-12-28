@@ -1,0 +1,138 @@
+{
+  "experiments": {
+    "badrandom": {
+      "view_cloud": "Un cubo pieno di punti, visto di sbieco dall’alto; i suoi tre spigoli portano i numeri 1, 2 e 3",
+      "view_slice": "Due quadrati con punti: con RANDU in strisce oblique, con MINSTD sparsi ovunque",
+      "at": {
+        "cube": "Un computer calcola numeri tra 0 e 1 che devono sembrare casuali. Tre numeri di fila danno un punto: il primo dice quanto verso destra, il secondo quanto all’indietro, il terzo quanto in alto. Così un cubo si riempie di punti.",
+        "turn": "Giri il cubo. Da quasi ogni direzione è pieno di nebbia. Solo da poche i punti si ordinano in strisce: stanno tutti su pochi piani, e Lei li vede di taglio."
+      },
+      "cloud": {
+        "caption": "Ogni punto sta per tre numeri di fila; le cifre 1, 2 e 3 ne indicano gli spigoli. Il disegno è senza prospettiva: ciò che sta dietro è grande uguale."
+      },
+      "play": {
+        "title": "Girare la nuvola di punti",
+        "hint": "Lasci girare il cubo, lo trascini Lei stesso o lo metta di taglio rispetto ai piani. Poi prenda un’altra macchina.",
+        "again": "Nuovo inizio",
+        "to_edge": "Di taglio",
+        "machine": "Macchina del caso",
+        "machine_randu": "RANDU",
+        "machine_minstd": "MINSTD",
+        "machine_tiny": "Mini",
+        "about_randu": "RANDU è stato usato soprattutto negli anni Sessanta e Settanta. Prende l’ultimo numero per 65539 e tiene il resto della divisione per 2147483648.",
+        "about_minstd": "MINSTD fu proposto nel 1988 come standard minimo. La ricetta è la stessa, solo con altri numeri: per 16807, resto della divisione per 2147483647.",
+        "about_tiny": "Mini moltiplica per 37, aggiunge 1 e tiene il resto della divisione per 128. Dopo 128 numeri ricomincia, e ogni altro punto cade su uno vecchio.",
+        "yaw": "Rotazione",
+        "tilt": "Inclinazione",
+        "tilt_hint": "A 90° si guarda esattamente dall’alto.",
+        "points": "Punti",
+        "planes_tile": "Piani con punti",
+        "gap_tile": "Distanza tra i piani, parte dello spigolo",
+        "most_tile": "Massimo di piani possibili",
+        "sixes_tile": "Quota di sei, equo sarebbe il 16,7 %",
+        "different_tile": "Punti diversi",
+        "period_tile": "Numeri prima di ricominciare",
+        "status": {
+          "striped": "Visto di taglio: {{points}} punti diversi su {{planes}} piani.",
+          "off": "Lo sguardo manca i piani di {{off}}°. Continui a girare.",
+          "steep": "Lo sguardo manca i piani di {{off}}°. Da così in alto girare non serve, solo inclinare meno.",
+          "fine": "Anche questi punti stanno su piani, al massimo su {{planes}}. La loro distanza è lo {{gap}} % dello spigolo: troppo poca per vederla."
+        }
+      },
+      "sweet": {
+        "answer": "Solo calcolando, no. Stesso inizio, stessi numeri: chi conosce la ricetta e l’ultimo numero conosce tutti i successivi. Una buona ricetta nasconde quest’ordine, una cattiva lo mostra appena si guarda dalla direzione giusta.",
+        "third": "In RANDU l’ordine sta in tre numeri di fila: il terzo è sei volte il secondo meno nove volte il primo, e di questo solo la parte dopo la virgola. Nell’immagine qui sotto ci sono solo punti il cui secondo numero è quasi esattamente un mezzo. Se poi si conosce anche il primo, al terzo non resta quasi scelta.",
+        "caption": "Una fetta sottile della nuvola: verso destra il primo numero, verso l’alto il terzo. Di 30 000 punti si vedono quelli il cui secondo numero sta tra 0,49 e 0,51.",
+        "why_hidden": "Perché non si nota? Contati uno per uno, i numeri non danno nell’occhio: circa un sesto sarebbero dei sei. E le strisce si vedono solo in un intervallo stretto: guardando circa 5° di lato, ogni piano si allarga già fino al successivo.",
+        "good": "Anche MINSTD ha dei piani, come ogni macchina di questo tipo. Ma sono 59 volte più fitti. Nel cubo non si vedono più, eppure i numeri si possono prevedere lo stesso."
+      },
+      "model": {
+        "intro": "Tutte e tre le macchine seguono una stessa ricetta, il generatore lineare congruenziale: moltiplicare, aggiungere, tenere il resto. Non succede altro, e niente di tutto ciò è caso.",
+        "recipe": "Così da un numero nasce il successivo. Diviso per m sta tra 0 e 1.",
+        "three": "Il fattore di RANDU è 65539, cioè 2¹⁶ + 3. Per un computer è comodo. Il prezzo si vede quando lo si applica due volte di fila:",
+        "square": "Due passi sono una moltiplicazione per a². Lì dentro 2³² è un multiplo di 2³¹ e sparisce dal resto. Rimane una regola breve per tre numeri di fila.",
+        "planes": "Divisa per m la regola dice: per ogni punto questa somma è un numero intero. Ogni intero dà un piano. Nel cubo c’è posto solo per i quindici da −5 a 9.",
+        "gap": "Questa è la distanza da un piano al successivo, misurata in spigoli del cubo: poco più di un undicesimo.",
+        "bound": "I punti di ogni macchina di questo tipo stanno al massimo su questo numero di piani. Il limite è di George Marsaglia. Per RANDU sarebbero 2344 invece di 15.",
+        "left_out": "Tralasciato: ci sono molte altre ricette, e apparecchi che misurano il loro caso invece di calcolarlo. Una ricetta supera o fallisce molte altre prove; qui si tratta solo dei piani nello spazio.",
+        "quantumdice_link": "Un caso che nessuno può calcolare, nemmeno conoscendo la ricetta:",
+        "runs_link": "Da che cosa si riconosce una serie casuale inventata:",
+        "poissonrain_link": "Perché il vero caso forma dei grumi:"
+      },
+      "computed": {
+        "exact": "La pagina calcola con numeri interi e quindi senza errori di arrotondamento. Per i piani conta quanti interi k diversi compaiono tra i punti mostrati.",
+        "edge": "Con questa rotazione e inclinazione lo sguardo sta esattamente nei piani di RANDU. Senza inclinazione sono 56,3°. Il pulsante risolve la stessa equazione per ogni macchina.",
+        "others": "Ogni macchina ha una regola propria con piccoli interi: 9, −6, 1 per RANDU, 90, −44, 631 per MINSTD, 2, 1, 1 per Mini. È quella i cui piani sono più distanti. La pagina parla di strisce appena un piano si allarga, lungo la profondità del cubo, di meno di metà della distanza; questa soglia è una nostra scelta.",
+        "sources": "La base sono Wikipedia, la successione A096555 dell’OEIS e un articolo di Guy Steele e Sebastiano Vigna (2020), da cui viene anche Mini. L’1 che gli si aggiunge è una nostra scelta. L’articolo di Marsaglia del 1968, «Random Numbers Fall Mainly in the Planes», non è stato letto nell’originale."
+      },
+      "symbols": {
+        "x": "n-esimo numero della macchina, un intero",
+        "u": "lo stesso numero diviso per m, tra 0 e 1",
+        "a": "fattore della macchina",
+        "c": "ciò che si aggiunge: 1 per Mini, altrimenti 0",
+        "m": "numero per cui si divide",
+        "mod": "resto della divisione",
+        "a_randu": "fattore di RANDU, 65539",
+        "k": "numero del piano, un intero",
+        "d": "distanza da piano a piano, in spigoli del cubo",
+        "N": "quantità di piani nel cubo",
+        "phi": "rotazione in gradi",
+        "theta": "inclinazione in gradi"
+      }
+    },
+    "checks": {
+      "cases": {
+        "badrandom": {
+          "sequence": {
+            "title": "Il 25º numero di RANDU",
+            "setting": "RANDU con l’inizio 1.",
+            "reads": "Moltiplicare 24 volte e tenere il resto.",
+            "why": "Controlla il calcolo numero per numero con la successione pubblicata."
+          },
+          "planes": {
+            "title": "RANDU: 15 piani",
+            "setting": "RANDU, 2000 punti.",
+            "reads": "Gli interi che trovano posto nel cubo.",
+            "why": "Controlla su quanti piani stanno davvero i punti mostrati."
+          },
+          "bound": {
+            "title": "Al massimo 2344 piani possibili",
+            "setting": "RANDU, m = 2³¹.",
+            "reads": "La radice cubica di 6 per m, arrotondata per difetto.",
+            "why": "Controlla il limite di Marsaglia con il valore della fonte."
+          },
+          "round": {
+            "title": "Mini si ripete dopo 128 numeri",
+            "setting": "Mini, 2000 punti.",
+            "reads": "Il giro è lungo quanto m.",
+            "why": "Controlla che tra 2000 punti solo 128 siano diversi. 37 e 1 soddisfano le tre condizioni della fonte."
+          },
+          "gap": {
+            "title": "Da piano a piano il 9,2 % dello spigolo",
+            "setting": "RANDU.",
+            "reads": "Uno diviso per la lunghezza della freccia (9, −6, 1).",
+            "why": "Controlla la distanza tra i piani.",
+            "step": "La regola della fonte, 9 volte il primo numero meno 6 volte il secondo più il terzo, dà la freccia (9, −6, 1), perpendicolare ai piani. La sua lunghezza è la radice di 81 + 36 + 1 = 118, la distanza uno diviso per questa lunghezza."
+          },
+          "edge": {
+            "title": "Senza inclinazione, di taglio a 56,31°",
+            "setting": "RANDU, rotazione 56,31°, inclinazione 0°.",
+            "reads": "La tangente della rotazione è 9 diviso 6.",
+            "why": "Controlla la direzione da cui appaiono le strisce.",
+            "step": "Lo sguardo sta nei piani quando è perpendicolare alla freccia (9, −6, 1). In orizzontale la sua direzione è (cos φ, sin φ, 0). Quindi 9 cos φ − 6 sin φ = 0."
+          }
+        }
+      },
+      "symbols": {
+        "badrandom_x": "n-esimo numero della macchina, un intero",
+        "badrandom_u": "lo stesso numero diviso per m, tra 0 e 1",
+        "badrandom_m": "numero per cui si divide",
+        "badrandom_k": "numero del piano, un intero",
+        "badrandom_d": "distanza da piano a piano, in spigoli del cubo",
+        "badrandom_N": "quantità di piani nel cubo",
+        "badrandom_phi": "rotazione in gradi",
+        "badrandom_P": "numeri prima che la macchina ricominci"
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "wheelbarrow": {
+      "view_scene": "La brouette de côté avec la charge, la roue et les poignées, les forces en flèches",
+      "view_chart": "La force des mains selon la place de la charge, sur sol plat, en poussant et en tirant",
+      "at": {
+        "barrow": "Une brouette est prête : la roue devant, les poignées derrière, une caisse entre les deux. Vous soulevez les poignées et sentez combien elle pèse. Puis vous déplacez la caisse et soulevez de nouveau.",
+        "kerb": "Devant la roue se trouve une bordure. Vous pouvez y monter la brouette en poussant, ou vous retourner et la tirer à reculons."
+      },
+      "play": {
+        "title": "Déplacer la charge, soulever, passer la bordure",
+        "hint": "Glissez la charge vers la roue, puis ramenez-la. Choisissez ensuite la bordure, en poussant ou en tirant.",
+        "caption": "De côté, à l’échelle. Les flèches sont des forces : le poids, la force des mains et celle qui soutient la roue. Au-delà d’une fois et demie le poids, une flèche ne grandit plus.",
+        "to_best": "Charge à la meilleure place",
+        "way": "En route",
+        "ways": {
+          "level": "Sol plat",
+          "push": "Bordure : pousser",
+          "pull": "Bordure : tirer"
+        },
+        "load_m": "Charge derrière l’axe",
+        "load_m_hint": "Distance entre l’axe de la roue et le centre de gravité commun de la charge et de la brouette. À 0, il est juste au-dessus.",
+        "total_kg": "Masse de la charge et de la brouette",
+        "total_kg_hint": "Les deux ensemble. Toutes les forces croissent dans la même proportion.",
+        "kerb_m": "Hauteur de la bordure",
+        "kerb_m_hint": "Ne compte que pour pousser ou tirer sur la bordure.",
+        "wheel_m": "Rayon de la roue",
+        "wheel_m_hint": "Une roue plus grande aborde la bordure moins en pente et monte plus facilement.",
+        "hands_m": "De l’axe aux mains",
+        "hands_m_hint": "Le bras de levier des mains. Plus il est long, moins elles ont à soulever.",
+        "handle_m": "Hauteur des poignées",
+        "handle_m_hint": "Au-dessus du sol. Ne compte que devant la bordure.",
+        "hand": "Force des mains",
+        "up": "Dont vers le haut (moins : vers le bas)",
+        "along": "Dont à l’horizontale",
+        "wheel": "Force sur la roue",
+        "best_place": "Meilleure place derrière l’axe",
+        "best_force": "Force des mains à cette place",
+        "status": {
+          "none": "La charge est au-dessus de l’axe ou presque : la roue porte pratiquement tout, les mains presque rien.",
+          "level": "Les mains soulèvent avec {{hand}} N, soit {{share}} % du poids. La roue porte le reste.",
+          "push": "Pour pousser la roue sur {{kerb}} cm, les mains ont besoin de {{hand}} N, soit {{share}} % du poids.",
+          "pull": "Pour tirer la roue sur {{kerb}} cm, les mains ont besoin de {{hand}} N, soit {{share}} % du poids.",
+          "down": "Elles doivent en plus retenir les poignées vers le bas avec {{down}} N, sinon la brouette bascule en avant."
+        }
+      },
+      "scene": {
+        "hands": "Mains :",
+        "weight": "Poids :",
+        "wheel": "Sur la roue :"
+      },
+      "chart": {
+        "force": "Force des mains en N",
+        "place": "Charge derrière l’axe en cm",
+        "level": "sol plat",
+        "push": "bordure, en poussant",
+        "pull": "bordure, en tirant",
+        "caption": "La brouette de la page, 60 kg, devant une bordure de 5 cm. Les points montrent où les mains ont le moins à fournir."
+      },
+      "sweet": {
+        "flat": "Sur sol plat, la charge doit être le plus près possible de la roue. Là, le sol la porte à travers la roue, et il reste peu aux mains. Avec la brouette de la page, 60 kg en tout, les mains soulèvent 188 N si la charge est à 40 cm derrière l’axe, et 47 N seulement à 10 cm. SafeWork SA, l’autorité de sécurité au travail d’Australie-Méridionale, recommande elle aussi de garder l’essentiel de la charge au-dessus de l’axe.",
+        "kerb": "Devant une bordure, c’est l’inverse : ce qui repose sur la roue doit monter avec elle. Avec la charge à 10 cm derrière l’axe, pousser sur 5 cm demande dans ce modèle 685 N, plus que tout le poids. Qui se retourne et tire n’a besoin que de 408 N. Se retourner aide donc sans déplacer la charge : en tirant, la meilleure place est plus en avant, à 34,8 cm ; en poussant, à 74,5 cm seulement. À la meilleure place, il faut 389 N dans les deux cas. Pousser n’est plus facile qu’avec la charge loin en arrière : à 80 cm, 392 N contre 448 N en tirant.",
+        "china": "Les brouettes chinoises traditionnelles avaient au milieu une grande roue qui portait toute la charge. Sur le dessin, c’est la place 0."
+      },
+      "model": {
+        "intro": "La brouette est un levier qui tourne autour de l’axe de la roue. La charge et les mains sont du même côté, les mains plus loin. Ce qui compte, c’est la force multipliée par la distance à l’axe, le moment de force. Le calcul prend le centre de gravité commun de la charge et de la brouette.",
+        "lever": "En haut : les mains et le poids font tourner aussi fort autour de l’axe, en sens contraires. En bas : ce que les mains ne soulèvent pas, la roue le porte.",
+        "lever_numbers": "La brouette de la page pèse 588 N. Son centre de gravité est à 40 cm derrière l’axe, les mains tiennent à 1,25 m. Les mains soulèvent donc 188 N, 32 % du poids, et il reste 400 N sur la roue. Ce serait moitié-moitié si le centre de gravité était juste à mi-chemin entre l’axe et les mains.",
+        "to_forearm": "Un levier où c’est l’inverse et où la force devient bien plus grande que la charge :",
+        "to_pulleys": "Moins de force pour plus de chemin, avec corde et poulies :",
+        "kerb_intro": "Devant la bordure, la roue quitte le sol et ne touche plus que le coin. Comme elle tourne librement, la force du coin passe exactement par l’axe. Cette force est inclinée, et les mains doivent fournir sa part horizontale.",
+        "lean": "Voilà l’inclinaison de la ligne du coin à l’axe. Plus la bordure est haute par rapport à la roue, plus elle penche. Avec 5 cm et un rayon de 20 cm, c’est 41,4°.",
+        "kerb": "En haut : les forces s’annulent. En bas : les moments autour de l’axe. Comme les poignées sont plus hautes que l’axe, la force horizontale fait tourner elle aussi : plus vaut en poussant, ce qui fait basculer la brouette en avant ; moins en tirant, ce qui la fait basculer en arrière : les mains portent plus, la roue moins.",
+        "kerb_numbers": "Avec la charge à 40 cm, les mains ont besoin de 493 N pour pousser, dont 31 N vers le haut, et de 390 N pour tirer, dont 276 N vers le haut. À 10 cm, en poussant, elles doivent même retenir les poignées vers le bas avec 166 N.",
+        "left_out": "Laissés de côté : le sol mou où la roue s’enfonce ; le pneu, qui cède sur la bordure ; l’élan ; l’équilibre latéral ; une charge haute, dont le centre de gravité se déplace quand la brouette bascule. Et le modèle compte des newtons, pas la fatigue : il ne dit pas si tirer ou pousser sollicite davantage le dos."
+      },
+      "computed": {
+        "system": "Aucun pas de temps n’est nécessaire. On calcule l’instant où la roue quitte juste le sol : deux équations pour deux inconnues, la force des mains vers le haut et la force horizontale.",
+        "solved": "La solution pour la force vers le haut ; le signe du haut vaut en poussant, celui du bas en tirant. Sur sol plat, l’angle est nul et il reste le simple levier.",
+        "best_intro": "Tous les couples des deux forces qui font monter la roue se trouvent sur une droite. La force la plus courte est perpendiculaire à la ligne du coin à l’axe.",
+        "best": "La plus petite force ne dépend que du poids, de la roue et de la bordure, pas du sens, pousser ou tirer. La place de la charge qui la rend possible, si : signe du haut en poussant, du bas en tirant. Si elle tombe hors du plateau de 90 cm, la page en prend le bout.",
+        "browser": "Le navigateur refait ce calcul à chaque mouvement d’un curseur."
+      },
+      "symbols": {
+        "Y": "force des mains vers le haut",
+        "L": "distance des mains à l’axe",
+        "m": "masse de la charge et de la brouette",
+        "g": "accélération de la chute libre, 9,80665",
+        "a": "distance du centre de gravité à l’axe",
+        "N": "force avec laquelle le sol soutient la roue",
+        "alpha": "inclinaison de la ligne du coin à l’axe par rapport à la verticale",
+        "r": "rayon de la roue",
+        "h": "hauteur de la bordure",
+        "X": "force horizontale des mains",
+        "H": "hauteur des poignées au-dessus de l’axe",
+        "Fmin": "plus petite force des mains",
+        "amin": "place de la charge où elle suffit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelbarrow": {
+          "book": {
+            "title": "L’exemple du manuel : 32,4 N",
+            "setting": "45 kg, le centre de gravité à 7,5 cm derrière l’axe, les mains à 1,02 m, sol plat.",
+            "reads": "OpenStax, College Physics 2e, exemple 9.3 : bras de levier de la charge 7,50 cm, des mains 1,02 m, 45,0 kg en tout. La solution : 32,4 N.",
+            "why": "Vérifie ce que les mains soulèvent avec la solution imprimée. On admet 2,3 pour mille : le livre prend 9,80 au lieu de 9,80665 m/s² et arrondit à trois chiffres."
+          },
+          "ground": {
+            "title": "Ce que porte le sol : 409 N",
+            "setting": "La même brouette : 45 kg, 7,5 cm, 1,02 m.",
+            "reads": "OpenStax, College Physics 2e, exemple 9.3, partie b : la roue appuie sur le sol avec 409 N.",
+            "why": "Vérifie ce qui reste sur la roue avec la solution imprimée. On admet 2 pour mille, pour les mêmes raisons."
+          },
+          "school": {
+            "title": "Une deuxième brouette : 98 N",
+            "setting": "25 kg, le centre de gravité à 50 cm derrière l’axe, les mains à 1,25 m, sol plat.",
+            "reads": "schoolphysics : brouette et charge ont ensemble 25 kg, le centre de gravité commun est à 0,5 m de l’axe, les poignées à 1,25 m. La solution : 98 N.",
+            "why": "Vérifie le levier sur une brouette dont la charge est plus en arrière. On admet 0,7 pour mille : la source prend 9,8 m/s²."
+          },
+          "step": {
+            "title": "Une roue sur la marche : 519 N",
+            "setting": "60 kg juste au-dessus de l’axe, les poignées à la hauteur de l’axe, 20 cm ; une bordure de 5 cm, en poussant.",
+            "reads": "Understanding Physics, problème 7.2.1 : la plus petite force horizontale à l’axe qui fait monter une roue de rayon R sur une marche de hauteur h, tirée des moments autour du coin de la marche.",
+            "why": "Vérifie la bordure avec la formule du manuel. Avec des poignées à la hauteur de l’axe, toute la poussée passe par l’axe, comme dans le problème. On admet 10⁻⁹."
+          },
+          "handles": {
+            "title": "Poussée par des poignées hautes : 493 N",
+            "setting": "La brouette de la page : 60 kg, charge à 40 cm, mains à 1,25 m et à 60 cm de haut, une bordure de 5 cm, en poussant.",
+            "reads": "OpenStax, 9.2 : à l’équilibre, la somme des moments extérieurs est nulle, autour de n’importe quel point. Understanding Physics : à l’instant du décollage, le moment autour du coin est nul.",
+            "why": "Vérifie la force des mains par un second chemin, celui des moments autour du coin. On admet 10⁻⁹.",
+            "step": "L’axe est à 13,2 cm du coin à l’horizontale et 15 cm plus haut. Les moments autour du coin et de l’axe donnent deux équations : 492 N à l’horizontale, 31 N vers le haut, ensemble 493 N."
+          },
+          "least": {
+            "title": "La plus petite force : 389 N",
+            "setting": "La même brouette tirée à reculons sur la même bordure, la charge à la meilleure place, 34,8 cm derrière l’axe.",
+            "reads": "Understanding Physics : à l’instant du décollage, le moment autour du coin est nul. OpenStax, 9.2 : à l’équilibre, la somme des moments extérieurs est nulle.",
+            "why": "Vérifie la meilleure place : la force y doit être la plus petite que permet l’équilibre. On admet 10⁻⁹.",
+            "step": "Entre la force du coin et le poids, la force des mains est la plus petite quand elle est perpendiculaire à celle du coin : le poids fois le sinus de l’inclinaison, 588 N fois 0,661."
+          }
+        }
+      },
+      "symbols": {
+        "wheelbarrow_Y": "force des mains vers le haut",
+        "wheelbarrow_X": "force horizontale des mains",
+        "wheelbarrow_m": "masse de la charge et de la brouette",
+        "wheelbarrow_g": "accélération de la chute libre",
+        "wheelbarrow_a": "distance du centre de gravité à l’axe",
+        "wheelbarrow_L": "distance des mains à l’axe",
+        "wheelbarrow_r": "rayon de la roue",
+        "wheelbarrow_h": "hauteur de la bordure",
+        "wheelbarrow_alpha": "inclinaison de la ligne du coin à l’axe par rapport à la verticale",
+        "wheelbarrow_N": "force de la roue sur le sol",
+        "wheelbarrow_H": "hauteur des poignées au-dessus de l’axe",
+        "wheelbarrow_d": "distance horizontale de l’axe au coin, √(2rh − h²)",
+        "wheelbarrow_F": "force totale des mains",
+        "wheelbarrow_Fmin": "plus petite force des mains"
+      }
+    }
+  }
+}

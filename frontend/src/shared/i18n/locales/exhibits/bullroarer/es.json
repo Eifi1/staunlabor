@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bullroarer": {
+      "at": {
+        "slat": "Una tablilla estrecha y plana cuelga de una cuerda. Quien la hace girar en círculo oye pronto un bramido grave que crece y se apaga. La bramadera, así se llama, no tiene tubo, ni cuerda que suene, ni piel.",
+        "you": "Hágala girar: a la izquierda la tablilla da vueltas; a la derecha la ve de canto, ralentizada, en el viento de su propia marcha. Gira sobre su propio eje largo. Cambie el brazo, el ancho de la tablilla y la cuerda, y escuche el tono.",
+        "sacred": "Muchas culturas antiguas usaban bramaderas en sus ceremonias. En muchas comunidades aborígenes de Australia es un instrumento sagrado que solo los iniciados pueden oír. Por eso aquí gira una tablilla sencilla, que no copia ninguna de las suyas."
+      },
+      "view_scene": "Una persona hace girar la tablilla en círculo; al lado, su sección en el viento y la torsión de la cuerda",
+      "view_chart": "El tono durante medio minuto",
+      "view_trick": "Una vuelta de la tablilla y las dos ondas de presión que produce",
+      "scene": {
+        "along": "a lo largo de la tablilla",
+        "cord": "cuerda: {{turns}} vueltas"
+      },
+      "chart": {
+        "tone": "tono (Hz)",
+        "free": "sin el tirón de la cuerda",
+        "time": "tiempo (s)",
+        "caption": "Intenso, lo que ya se ha oído; tenue, lo que falta. En cero la tablilla invierte su giro. Por debajo de unos 20 Hz ya no se oye ningún tono."
+      },
+      "trick": {
+        "wind": "viento",
+        "pressure": "presión ante la tablilla",
+        "turn": "una vuelta de la tablilla",
+        "caption": "Esquema: de plano contra el viento, la tablilla retiene más aire; de canto, casi nada. El punto marca siempre el mismo borde."
+      },
+      "play": {
+        "title": "Hacer girar la tablilla",
+        "hint": "La tablilla parte del reposo, con la cuerda retorcida a mano 5 vueltas. Cada nuevo ajuste empieza de nuevo el medio minuto.",
+        "caption": "El brazo y la cuerda van a su ritmo real. En el círculo de la derecha, la tablilla y sus ondas van {{slower}} veces más despacio; la distancia entre las ondas no está a escala. La barra muestra cuánto y hacia qué lado está retorcida la cuerda.",
+        "arm_rpm": "Ritmo del brazo",
+        "arm_rpm_hint": "vueltas por minuto; el tono se midió de 60 a 96, la intensidad de 72 a 120",
+        "width_mm": "Ancho de la tablilla",
+        "width_mm_hint": "medido de 40 a 100 mm",
+        "cord_mm": "Grosor de la cuerda",
+        "cord_mm_hint": "Una cuerda más gruesa se resiste más a la torsión, aquí con la cuarta potencia del grosor.",
+        "tone": "Tono sin el tirón de la cuerda",
+        "turns": "Tablilla sobre su eje largo",
+        "air": "Tablilla por el aire",
+        "edge": "Borde respecto al viento",
+        "level": "Nivel a 4 m",
+        "reach": "Se oye hasta, en silencio total",
+        "hold": "Vueltas de la cuerda que el aire puede sostener",
+        "every": "Tiempo entre dos inversiones",
+        "unheard": "a {{metres}} m, por debajo del umbral de audición",
+        "not_yet": "menos de dos inversiones en {{seconds}} s",
+        "sound_hint": "el tono de la tablilla a su altura real; unos auriculares reproducen mejor tonos tan graves que un teléfono",
+        "status": {
+          "ready": "Todo listo: la cuerda está retorcida {{twist}} vueltas y pone en marcha la tablilla. Sin su tirón, el tono llegaría a {{tone}} Hz.",
+          "slow": "A los {{t}} s: {{turns}} vueltas por segundo, demasiado lento para un tono audible. La cuerda está retorcida {{twist}} vueltas.",
+          "winding": "A los {{t}} s: {{turns}} vueltas por segundo, un tono de {{tone}} Hz. La tablilla retuerce la cuerda, ahora {{twist}} vueltas.",
+          "unwinding": "A los {{t}} s: {{turns}} vueltas por segundo, un tono de {{tone}} Hz. La cuerda impulsa la tablilla; aún está retorcida {{twist}} vueltas."
+        }
+      },
+      "model": {
+        "intro": "La tablilla hace dos cosas: da vueltas alrededor de la mano, una o dos por segundo, y al mismo tiempo gira sobre su eje largo, mucho más deprisa. Este segundo giro produce el tono. Lo mantiene el viento de la marcha, y para empezar basta un pequeño impulso de la cuerda retorcida.",
+        "turning": "Las veces que gira la tablilla en un segundo: más si el brazo va más rápido, menos si la tablilla es más ancha. Los números se midieron con tiras de aluminio en 70 cm de cordel (Fletcher, Tarnopolsky y Lai, 2002). Como la tablilla tiene dos caras iguales, cada media vuelta produce una onda sonora: el tono es el doble.",
+        "numbers": "Un brazo que da 90 vueltas por minuto arrastra la tablilla por el aire a 7,5 m/s. Una tablilla de 60 mm de ancho gira entonces 35 veces por segundo y brama a 70 Hz. Su borde va al 88 % de la velocidad del viento. Una estrecha, de 40 mm, llega a 110 Hz; una ancha, de 100 mm, a 38 Hz.",
+        "torque": "El momento medio del aire: nulo mientras la tablilla está quieta, impulsor mientras gira más despacio que ω₀, de freno por encima. Así encuentra ella misma su ritmo. En este modelo no arranca sola; el instrumento de madera sí lo hizo en el experimento, a unas 30 vueltas del brazo por minuto.",
+        "cord": "Con cada giro la cuerda se retuerce más y tira más fuerte hacia atrás. La tablilla se frena y el tono baja, hasta que el aire ya no puede con la cuerda. Entonces la cuerda lanza la tablilla al revés, y todo empieza en sentido contrario.",
+        "held": "Lo máximo que el aire puede mantener retorcida la cuerda. Su momento es mayor cuando la tablilla gira a la mitad de lo que giraría sin cuerda.",
+        "cord_numbers": "Con los valores del principio son 40 vueltas. El impulso lleva la tablilla más allá, hasta 63. Se invierte cada 4,4 s. Poco después la cuerda la impulsa, y por un instante el tono sube a 84 Hz, una quinta parte por encima de los 70 Hz.",
+        "chosen": "Estos números sobre la cuerda dependen de valores que hemos elegido: la rigidez de la cuerda, el peso de la tablilla y el número α, que la medición deja abierto. Están fijados para que la tablilla se invierta al cabo de unos segundos, como en el experimento. El tono sin el tirón de la cuerda no depende de ellos."
+      },
+      "computed": {
+        "motion": "La ecuación del movimiento: a la izquierda, la inercia de la tablilla; a la derecha, el impulso del aire y el tirón de la cuerda. Se resuelve para 30 s en pasos de 5 ms (Runge-Kutta de cuarto orden). El gráfico, el dibujo y el sonido siguen esta solución.",
+        "reach": "El nivel a 4 m aumenta con el ritmo del brazo; el ancho no lo cambia. Se midieron 60 dB a 72 y 72 dB a 120 vueltas por minuto. Al doble de distancia hay 6 dB menos. El tono se oye hasta que baja del umbral de audición de su altura (ISO 226).",
+        "paper": "El artículo da su medición también en otras dos fórmulas. No concuerdan con sus propios gráficos: con la primera, la tablilla del principio llegaría a 37 en vez de 70 Hz. Al pasar a la velocidad por el aire, los autores parecen haber multiplicado por la longitud del cordel en vez de dividir por ella. Por eso el artículo deduce también que el borde va más o menos a la mitad de la velocidad del aire; de los puntos medidos resulta cerca del 88 % para la tablilla del principio. Usamos la fórmula que pasa por los puntos medidos.",
+        "left_out": "Omitido: el brazo irregular, que hace latir el bramido al compás de las vueltas; el efecto Doppler, que sube y baja el tono un 2,2 % para quien está en el plano del círculo; el perfil de la tablilla; una cuerda que se vuelve más rígida al retorcerse; el viento, el suelo y los ruidos en el camino del sonido."
+      },
+      "sweet": {
+        "answer": "No suena la madera, sino el aire. El viento de la marcha hace girar la tablilla sobre su eje largo como un molino. Dos veces por vuelta queda de plano y empuja el aire por delante; dos veces lo corta. Son dos ondas de presión por vuelta: 35 vueltas por segundo dan 70 Hz.",
+        "glide": "El sube y baja viene de la cuerda. Se retuerce, frena la tablilla y al final la lanza de vuelta. Más ancha significa más grave, pero no más fuerte. Más rápido significa más fuerte y más agudo.",
+        "far": "¿Se oye a kilómetros? En este modelo, el tono del principio llega a unos 130 m en silencio total. A 120 vueltas por minuto son unos 690 m, y además con la tablilla más estrecha, 1,8 km, calculado más allá de lo medido. El cálculo vale para una tira de 33,5 cm de largo; el viento o el rumor de las hojas acortan la distancia.",
+        "aeolian": "También un alambre canta en el viento, sin girar; allí el tono lo hacen los remolinos que deja detrás:",
+        "flutter": "Que un viento constante avive cada vez más un giro puede pasarle también a un puente:"
+      },
+      "symbols": {
+        "f": "vueltas de la tablilla sobre su eje largo en un segundo",
+        "F": "vueltas del brazo en un segundo",
+        "W": "ancho de la tablilla",
+        "fT": "altura del tono",
+        "M": "momento del aire sobre la tablilla",
+        "alpha": "número para el efecto del aire, aquí 0,1 (elegido)",
+        "rho": "densidad del aire, 1,2 kg/m³",
+        "H": "longitud de la tablilla, 0,335 m",
+        "omega": "giro de la tablilla",
+        "omega0": "giro sin el tirón de la cuerda, 2π·f",
+        "thetah": "mayor torsión de la cuerda que el aire puede sostener",
+        "kappa": "rigidez de la cuerda a la torsión",
+        "I": "momento de inercia de la tablilla respecto a su eje largo",
+        "theta": "torsión de la cuerda",
+        "L4": "nivel sonoro a 4 m",
+        "r": "distancia hasta la que se oye el tono",
+        "Lh": "umbral de audición a esta altura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bullroarer": {
+          "narrow": {
+            "title": "Una tira estrecha: 59 vueltas por segundo",
+            "setting": "40 mm de ancho, 96 vueltas del brazo por minuto.",
+            "reads": "Fletcher, Tarnopolsky y Lai, figura 6: el punto está en unas 56,5 vueltas por segundo (leído por nosotros).",
+            "why": "Comprueba la fórmula con la tira más rápida que se midió. Es una recta por los doce puntos; uno solo queda algo apartado. Permitido: 5 %."
+          },
+          "wide": {
+            "title": "Una tira ancha: 11 vueltas por segundo",
+            "setting": "100 mm de ancho, 60 vueltas del brazo por minuto.",
+            "reads": "La misma figura: el punto está en unas 11 vueltas por segundo (leído por nosotros).",
+            "why": "Comprueba el extremo lento, donde el término −5 quita casi un tercio. Permitido: 5 %, la lectura."
+          },
+          "drone": {
+            "title": "La bramadera: 70 Hz",
+            "setting": "60 mm de ancho, 90 vueltas del brazo por minuto.",
+            "reads": "El mismo artículo: una bramadera del norte de Australia bramaba a unos 70 Hz con unas 90 vueltas por minuto, y giraba la mitad de veces, 35 por segundo.",
+            "why": "Comprueba el factor dos entre giro y tono. El ancho de aquella tablilla no se indica; 60 mm es el extremo superior de lo que el artículo llama típico. Permitido: 5 %."
+          },
+          "softer": {
+            "title": "Girada más despacio: 60 dB",
+            "setting": "72 vueltas del brazo por minuto.",
+            "reads": "El mismo artículo: a 4 m, 60 dB a 72 y 72 dB a 120 vueltas por minuto, cada uno con un margen de 1 dB aproximadamente.",
+            "why": "Comprueba cómo crece el nivel con el ritmo; está fijado a 120 vueltas. Permitido: 1 dB."
+          },
+          "held": {
+            "title": "El aire contra la cuerda: 40,1 vueltas",
+            "setting": "Los valores del principio de la página.",
+            "reads": "El mismo artículo: el aire impulsa con un momento proporcional a W³·ω·V y frena con uno proporcional a W⁴·ω². Wikipedia: un resorte retorcido tira en proporción a su torsión.",
+            "why": "Comprueba hasta dónde puede el aire sostener la cuerda. Permitido: 10⁻⁹.",
+            "step": "Impulso y freno se anulan en ω₀; juntos son α·ρ·H·W⁴·ω·(ω₀ − ω). Esto es máximo en ω₀/2. Igualado a κ·θ y dividido por 2π, da las vueltas."
+          },
+          "far": {
+            "title": "Un tono de 100 Hz: audible hasta 448 m",
+            "setting": "48 mm de ancho, 99 vueltas del brazo por minuto.",
+            "reads": "Wikipedia: el nivel baja 20·lg de la razón de las distancias. ISO 226: a 100 Hz el umbral de audición es de 26,5 dB.",
+            "why": "Comprueba el alcance con aire en calma sobre campo abierto. Permitido: 10⁻⁹.",
+            "step": "El nivel a 4 m es 72 + 54·lg(99/120) = 67,5 dB. Son 41 dB más que el umbral, y cada 20 dB multiplican la distancia por diez."
+          }
+        }
+      },
+      "symbols": {
+        "bullroarer_f": "vueltas de la tablilla en un segundo",
+        "bullroarer_F": "vueltas del brazo en un segundo",
+        "bullroarer_W": "ancho de la tablilla",
+        "bullroarer_fT": "altura del tono",
+        "bullroarer_L4": "nivel sonoro a 4 m",
+        "bullroarer_Nh": "vueltas de la cuerda que el aire puede sostener",
+        "bullroarer_alpha": "número para el efecto del aire, 0,1",
+        "bullroarer_rho": "densidad del aire, 1,2 kg/m³",
+        "bullroarer_H": "longitud de la tablilla, 0,335 m",
+        "bullroarer_omega0": "giro sin el tirón de la cuerda",
+        "bullroarer_kappa": "rigidez de la cuerda, 2,5·10⁻⁵ N·m/rad",
+        "bullroarer_r": "distancia hasta la que se oye el tono"
+      }
+    }
+  }
+}

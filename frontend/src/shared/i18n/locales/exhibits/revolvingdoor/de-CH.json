@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "revolvingdoor": {
+      "at": {
+        "doors": "Zwei Türen führen in dasselbe warme Haus: links eine gewöhnliche Tür, von der Seite gesehen, rechts eine Drehtür, von oben gesehen. Durch jede geht eine Person hinein.",
+        "page": "Die Balken darunter zählen, wie viel kalte Luft dabei hereinkommt. Gleich viel warme Luft verlässt das Haus, und die kalte muss geheizt werden. Verschieben Sie die Regler: Vor allem das offene Fenster oben im Treppenhaus verändert viel."
+      },
+      "view_doors": "Links ein Haus im Schnitt mit einer gewöhnlichen Tür, durch deren Spalt Luft strömt, rechts eine Drehtür von oben mit vier Kammern; darunter je ein Balken für die kalte Luft, die hereingekommen ist",
+      "view_chart": "Diagramm: Heizleistung für die Luft beider Türen; je kälter es draussen ist, desto mehr",
+      "view_measured": "Diagramm: Luft durch eine Drehtür je nach Temperaturunterschied, gerechnet als Linie, gemessen als Punkte",
+      "play": {
+        "title": "Zwei Türen, eine Person",
+        "hint": "Vergleichen Sie die beiden Balken. Schliessen Sie dann das Fenster im Treppenhaus (0 m), und lassen Sie die gewöhnliche Tür länger offen stehen.",
+        "shaft_m": "Offenes Fenster im Treppenhaus, Höhe",
+        "shaft_hint": "0 m: Oben ist alles dicht. Sonst steht dort eine Öffnung von 0.5 m² offen, von 3 m Höhe an.",
+        "outside_c": "Temperatur draussen",
+        "people_min": "Personen pro Minute",
+        "hold_s": "Gewöhnliche Tür steht ganz offen",
+        "hold_hint": "Für jede Person. Dazu kommen 3.7 s zum Öffnen und 3.7 s zum Schliessen.",
+        "rpm": "Drehzahl der Drehtür",
+        "rpm_hint": "Umdrehungen pro Minute. Jede Person braucht eine halbe Umdrehung.",
+        "caption": "Blaue Pfeile: kalte Luft strömt herein, orange: warme hinaus, je länger, desto schneller. Über der gestrichelten Linie strömt es hinaus, darunter herein. Rechts zeigt die Farbe jeder Kammer, wie warm ihre Luft ist; der Punkt ist die Person. Die Zahlen: kalte Luft, die bisher hereinkam.",
+        "chart_caption": "Heizleistung in kW, um die hereingekommene Luft auf 20 °C zu wärmen, mit den Personen, Türen und dem Fenster von oben.",
+        "status": {
+          "saves": "Personen pro Minute: {{people}}. Die Luft durch die gewöhnliche Tür kostet {{swing}} kW Heizleistung, durch die Drehtür {{revolving}} kW. Die Drehtür spart {{difference}} kW.",
+          "alike": "Personen pro Minute: {{people}}. Die Luft durch die gewöhnliche Tür kostet {{swing}} kW Heizleistung, durch die Drehtür {{revolving}} kW. Hier sind beide etwa gleich gut.",
+          "costs": "Personen pro Minute: {{people}}. Die Luft durch die gewöhnliche Tür kostet {{swing}} kW Heizleistung, durch die Drehtür {{revolving}} kW. Hier braucht die Drehtür {{difference}} kW mehr.",
+          "queue": "So viele kommen nicht durch: Pro Minute wollen {{people}} Personen hinein, die Drehtür nimmt bei dieser Drehzahl aber höchstens {{capacity}} auf, eine in jeder Kammer. Die anderen warten."
+        },
+        "tiles": {
+          "swing_m3": "Kalte Luft für eine Person, gewöhnliche Tür",
+          "revolving_m3": "Kalte Luft für eine Person allein, Drehtür",
+          "swing_kw": "Heizleistung, gewöhnliche Tür",
+          "revolving_kw": "Heizleistung, Drehtür",
+          "swing_min": "Alle Personen, gewöhnliche Tür",
+          "revolving_min": "Alle Personen, Drehtür",
+          "open": "Kalte Luft durch die ganz offene gewöhnliche Tür",
+          "neutral": "Hier wechselt die Richtung: Höhe über dem Boden",
+          "share": "Anteil der Kammerluft, den die Drehtür hinüberträgt",
+          "capacity": "So viele fasst die Drehtür höchstens"
+        }
+      },
+      "scene": {
+        "swing": "Gewöhnliche Tür",
+        "revolving": "Drehtür",
+        "outside": "draussen",
+        "inside": "drinnen"
+      },
+      "chart": {
+        "swing": "durch die gewöhnliche Tür",
+        "revolving": "durch die Drehtür",
+        "axis_x": "Temperatur draussen in °C"
+      },
+      "measured": {
+        "model": "gerechnet, unser Modell",
+        "points": "gemessen, Schutrum 1961",
+        "axis_x": "Temperaturunterschied in Grad",
+        "caption": "Luft in Litern pro Sekunde, die eine Drehtür von 2.1 m Durchmesser bei 5 Umdrehungen pro Minute hinüberträgt. Die Punkte sind aus einem Diagramm abgelesen."
+      },
+      "model": {
+        "intro": "Warme Luft ist leichter als kalte. Steht eine Tür offen, fliesst die schwere kalte Luft unten herein, und die warme zieht oben hinaus. In einem dichten Haus muss gleich viel hinaus, wie hereinkommt; dann wechselt die Richtung auf halber Höhe der Tür.",
+        "open": "So viel kalte Luft kommt durch eine offene Tür. Bei 0 °C draussen und 20 °C drinnen sind es 0.42 m³ in jeder Sekunde, also 25 m³ in einer Minute: ein Zimmer von 10 m² und 2.5 m Höhe.",
+        "stairwell": "Ist auch oben im Treppenhaus ein Fenster offen, wird das Haus zum Kamin: Die warme Luft entweicht oben, und durch die Tür kommt fast nur noch kalte herein. Liegt das Fenster 20 m hoch, strömt sie durch die ganze Tür, 1.48 m³ in der Sekunde, dreieinhalbmal so viel wie im dichten Haus.",
+        "drum": "Die Drehtür verbindet drinnen und draussen nie direkt: Immer steht ein Flügel dazwischen, der Kamin zieht nicht. Aber jede ihrer vier Kammern trägt Luft hinüber, wie ein Eimer Wasser. Draussen fliesst warme Luft aus der Kammer und kalte hinein, drinnen umgekehrt.",
+        "half_turn": "So viel kalte Luft kommt mit einer halben Umdrehung herein, der einer einzelnen Person. In der ganzen Tür haben 6.9 m³ Platz. Bei 5 Umdrehungen pro Minute und 0 °C trägt sie im Modell 59 % davon hinüber, das sind 2.0 m³ für eine halbe Umdrehung.",
+        "speed": "Dreht sie langsam, haben die Kammern Zeit, sich ganz zu füllen: Bei 2 Umdrehungen pro Minute kommen 3.2 m³ pro Person herein. Bei 10 sind es nur 1.1 m³, weil die Luft kaum nachkommt.",
+        "link_draft": "Warum ein hohes Haus zieht, zeigt"
+      },
+      "computed": {
+        "level": "In jeder Höhe treibt der Unterschied der Gewichte die Luft anders stark. Auf einer bestimmten Höhe über dem Boden, der neutralen Ebene, steht sie still. Darunter strömt sie herein, darüber hinaus.",
+        "speed": "So schnell ist die Luft in der Höhe y. Die neutrale Ebene wird gesucht, bis durch Tür und Fenster zusammen gleich viel hinausgeht wie hereinkommt. Beim Fenster in 20 m Höhe liegt sie 2.4 m über dem Boden, also über der Tür.",
+        "passage": "Der Flügel der gewöhnlichen Tür dreht sich in 3.7 s auf, steht offen und dreht sich in 3.7 s wieder zu. Zu jedem Zeitpunkt wird die Luft durch den Spalt gerechnet und zusammengezählt. Kommen viele Personen, bleibt die Tür offen; mehr als durch eine offene Tür kommt nie herein.",
+        "bay": "Dieser Teil der Kammerluft wird auf jeder Seite ausgetauscht. Zu Beginn fliesst die Luft wie durch eine offene Tür von der Grösse der Kammeröffnung, dann immer langsamer, je mehr schon getauscht ist. Dieser Ansatz ist unser eigener.",
+        "heat": "Die Heizleistung, um die hereinströmende Luft auf 20 °C zu wärmen. Bei 0 °C und 5 Personen pro Minute sind es mit dem Fenster in 20 m Höhe 26.8 kW für die gewöhnliche Tür und 4.4 kW für die Drehtür, bei −10 °C schon 51.5 und 7.9 kW.",
+        "measured": "Schutrum und andere massen 1961 an einer Drehtür dieser Grösse, bei leichtem Wind draussen (0.9 m/s) und bewegter Luft drinnen (0.18 m/s); beides lässt das Modell weg. Bei mehr als 5 Grad Unterschied rechnet es zwischen 5 % zu wenig und 26 % zu viel. Bei gleicher Temperatur auf beiden Seiten trug die echte Tür immer noch 70 L/s hinüber, im Modell nichts: Flügel und Wind rühren die Luft auch ohne Temperaturunterschied um. Eine Arbeit von 2009 an einem Modell im Massstab 1:10 kam zu einem anderen Schluss: Was die Drehung hinüberträgt, hänge gar nicht vom Temperaturunterschied ab.",
+        "ours": "Angenommen sind: 20 °C im ganzen Haus, ein Türflügel von 0.9 m auf 2 m, eine Öffnung von 0.5 m² oben, eine Drehtür, die nur dreht, wenn jemand kommt, und dass sich Personen erst dann eine halbe Umdrehung teilen, wenn die Tür dauernd dreht.",
+        "left_out": "Nicht gerechnet: Wind; Luft, die der Türflügel und die Person mitreissen (nach Kiel und Wilson zählt der Flügel ab 3 bis 5 Grad Unterschied nicht mehr); dass sich die Kammern weiter austauschen, während die Drehtür steht; dass der Raum abkühlt. Auch geschlossene Türen sind nicht ganz dicht: Bei einer modernen Drehtür wurden 20 bis 23 L/s gemessen, bei einem Druck von 75 Pa."
+      },
+      "sweet": {
+        "trick": "Eine Drehtür ist immer offen und immer zu. Am meisten bringt sie im Modell, wo das Haus wie ein Kamin zieht, denn diesen Zug unterbricht sie. Steht im Treppenhaus in 20 m Höhe ein Fenster offen, lässt eine Person im Modell durch die gewöhnliche Tür 12.4 m³ kalte Luft herein, durch die Drehtür 2.0 m³, sechsmal weniger.",
+        "tight": "Ist das Haus sonst dicht, schrumpft der Vorteil: 2.8 m³ gegen 2.0 m³. Und eine gewöhnliche Tür, die gleich wieder zufällt, ist im Modell ebenso gut wie die Drehtür. Schlecht wird sie, wenn sie offen steht.",
+        "crowd": "Für die Drehtür ist der Andrang gut: Sind bei 5 Umdrehungen pro Minute alle vier Kammern besetzt, 20 Personen pro Minute, kommt im Modell auf jede nur noch 1.0 m³ kalte Luft.",
+        "mit": "Das MIT warb auf Plakaten für seine Drehtüren: Durch gewöhnliche Türen werde achtmal so viel Luft ausgetauscht. Nach diesem Modell gibt es keine solche feste Zahl. Sie hängt davon ab, wie hoch und wie dicht das Haus ist, wie lange die Tür offen steht und wie viele kommen.",
+        "history": "Schon die Erfinder dachten an den Luftzug. H. Bockhacker aus Berlin erhielt 1881 ein Patent auf eine «Tür ohne Luftzug», Theophilus Van Kannel aus Philadelphia 1888 eines auf einen «Sturmtür-Aufbau» mit drei Flügeln.",
+        "link_bridge": "Wo ein Haus sonst Wärme verliert, zeigt"
+      },
+      "symbols": {
+        "Q": "Kalte Luft, die pro Sekunde hereinkommt",
+        "C": "Abzug für Reibung und die Einschnürung des Stroms, 0.6",
+        "W": "Breite der Tür, 0.9",
+        "H": "Höhe der Tür, 2",
+        "gp": "Fallbeschleunigung, verkleinert auf den Unterschied der Gewichte",
+        "g": "Fallbeschleunigung, 9.81",
+        "dT": "Temperaturunterschied zwischen drinnen und draussen",
+        "T": "Mittlere Temperatur von drinnen und draussen, absolut",
+        "V": "Kalte Luft, die mit einer halben Umdrehung hereinkommt",
+        "VD": "Luft in der ganzen Drehtür",
+        "eps": "Teil der Kammerluft, der auf einer Seite ausgetauscht wird",
+        "v": "Geschwindigkeit der Luft in der Höhe y",
+        "z": "Höhe der neutralen Ebene über dem Boden",
+        "y": "Höhe über dem Boden",
+        "QK": "Luft, die zu Beginn pro Sekunde durch die Kammeröffnung fliesst",
+        "t": "Zeit, in der die Kammer zu einer Seite offen steht",
+        "VK": "Luft in einer Kammer, ein Viertel der Drehtür",
+        "P": "Heizleistung",
+        "rho": "Dichte der Luft draussen",
+        "cp": "Wärme, die ein Kilogramm Luft pro Grad braucht, 1003.5",
+        "Vdot": "Kalte Luft, die im Mittel pro Sekunde hereinkommt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "revolvingdoor": {
+          "open": {
+            "title": "Offene Tür: 0.42 m³ in der Sekunde",
+            "setting": "Dichtes Haus, draussen 0 °C, gewöhnliche Tür ganz offen.",
+            "reads": "Die kalte Luft, die pro Sekunde durch die ganz offene gewöhnliche Tür kommt.",
+            "why": "Prüft, ob die Rechnung mit der neutralen Ebene im dichten Haus dasselbe ergibt wie die Formel für offene Türen in der Literatur."
+          },
+          "passage": {
+            "title": "Einmal auf und zu: 2.2 m³",
+            "setting": "Dichtes Haus, draussen 0 °C, die Tür steht 0.5 s ganz offen.",
+            "reads": "Die kalte Luft für eine Person durch die gewöhnliche Tür.",
+            "why": "Prüft das Zusammenzählen über Öffnen, Offenstehen und Schliessen mit der Formel von Kiel und Wilson, die dafür an einem Haus massen."
+          },
+          "stairwell": {
+            "title": "Fenster in 20 m Höhe: 1.48 m³ in der Sekunde",
+            "setting": "Draussen 0 °C, Fenster im Treppenhaus auf 20 m, gewöhnliche Tür ganz offen.",
+            "reads": "Die kalte Luft, die pro Sekunde durch die ganz offene gewöhnliche Tür kommt.",
+            "why": "Prüft die Suche nach der neutralen Ebene mit einem zweiten Verfahren. Gemessen ist dieser Wert nicht.",
+            "step": "Die Tür wird in 20 000 waagrechte Streifen geteilt, jeder mit seiner eigenen Geschwindigkeit. Bei z = 2.42 m kommt durch alle zusammen so viel herein, wie oben durch 0.5 m² entweicht."
+          },
+          "measured": {
+            "title": "Schutrum 1961: 306 L/s bei 22 Grad Unterschied",
+            "setting": "Draussen −2.2 °C, 5 Umdrehungen pro Minute, 20 Personen pro Minute, damit die Drehtür dauernd dreht.",
+            "reads": "Die kalte Luft aller Personen zusammen durch die Drehtür in einer Minute.",
+            "why": "Prüft unser eigenes Modell der Kammern an einer echten Drehtür dieser Grösse. Es rechnet hier 15 % zu viel; erlaubt sind 20 %. Der Messwert ist aus einem Diagramm abgelesen."
+          },
+          "capacity": {
+            "title": "1200 Personen in der Stunde",
+            "setting": "5 Umdrehungen pro Minute, vier Kammern, 20 Personen pro Minute.",
+            "reads": "Wie viele Personen die Drehtür pro Minute höchstens fasst.",
+            "why": "Prüft, von wann an die Drehtür nicht mehr alle aufnimmt: eine Person in jeder Kammer, wie in einer Arbeit der Technischen Hochschule Chalmers."
+          },
+          "heat": {
+            "title": "Heizen für die gewöhnliche Tür: 6.1 kW",
+            "setting": "Dichtes Haus, draussen 0 °C, 5 Personen pro Minute, die Tür steht je 2 s ganz offen.",
+            "reads": "Die Heizleistung für die Luft durch die gewöhnliche Tür.",
+            "why": "Prüft den Weg von Kubikmetern zu Kilowatt: Gewicht der Luft mal Wärme pro Kilogramm und Grad mal Unterschied.",
+            "step": "5 · 2.844 m³ in 60 s sind 0.2370 m³/s. Die Luft wiegt 101 325 / (287.05 · 273.15) = 1.2923 kg/m³. Mal 1003.5 mal 20 ergibt 6147 W."
+          }
+        }
+      },
+      "symbols": {
+        "revolvingdoor_q": "Kalte Luft, die pro Sekunde durch die offene Tür kommt",
+        "revolvingdoor_Cd": "Abzug für Reibung und die Einschnürung des Stroms, 0.6",
+        "revolvingdoor_A": "Fläche der Tür",
+        "revolvingdoor_gp": "Fallbeschleunigung, verkleinert auf den Unterschied der Gewichte, 0.693",
+        "revolvingdoor_H": "Höhe der Tür, 2",
+        "revolvingdoor_V": "Kalte Luft für eine Person",
+        "revolvingdoor_th": "Zeit, in der die Tür ganz offen steht",
+        "revolvingdoor_to": "Zeit zum Öffnen",
+        "revolvingdoor_tc": "Zeit zum Schliessen",
+        "revolvingdoor_W": "Breite der Tür, 0.9",
+        "revolvingdoor_v": "Geschwindigkeit in der Höhe y, hinaus negativ",
+        "revolvingdoor_At": "Öffnung oben im Treppenhaus, 0.5",
+        "revolvingdoor_Z": "Höhe dieser Öffnung",
+        "revolvingdoor_z": "Höhe der neutralen Ebene",
+        "revolvingdoor_Vdot": "Luft, die die Drehtür pro Minute hinüberträgt",
+        "revolvingdoor_dT": "Temperaturunterschied zwischen drinnen und draussen",
+        "revolvingdoor_N": "Personen pro Minute",
+        "revolvingdoor_P": "Heizleistung",
+        "revolvingdoor_p": "Luftdruck, 101 325",
+        "revolvingdoor_R": "Gaskonstante trockener Luft, 287.05",
+        "revolvingdoor_Ta": "Temperatur draussen, absolut, 273.15",
+        "revolvingdoor_cp": "Wärme, die ein Kilogramm Luft pro Grad braucht",
+        "revolvingdoor_Vsec": "Luft pro Sekunde, im Mittel"
+      }
+    }
+  }
+}

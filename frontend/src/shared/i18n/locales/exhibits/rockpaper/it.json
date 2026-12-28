@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "rockpaper": {
+      "view_game": "L’ultima mossa di entrambi e, sotto, il taccuino del computer",
+      "view_lead": "Il vantaggio del computer mano per mano, con la fascia del caso",
+      "view_habit": "Vantaggio medio dopo 30 mani, secondo la forza dell’abitudine",
+      "at": {
+        "game": "Il sasso batte le forbici, le forbici battono la carta, la carta batte il sasso. Qui gioca contro un computer. Sceglie sempre prima di lei e vede la sua mossa solo dopo.",
+        "try": "Giochi trenta mani, alla velocità che preferisce. Il computer tiene un taccuino: che cosa gioca dopo una vittoria, un pareggio, una sconfitta? Le sue mosse restano su questa pagina. Nulla viene salvato o inviato."
+      },
+      "items": {
+        "rock": "Sasso",
+        "paper": "Carta",
+        "scissors": "Forbici"
+      },
+      "view": {
+        "you": "Lei",
+        "computer": "Computer",
+        "next": "la prossima",
+        "round": "Mano {{round}}",
+        "draw": "pareggio",
+        "win": "vinta",
+        "loss": "persa",
+        "notebook": "Taccuino: la mossa dopo l’ultima",
+        "steps": {
+          "same": "uguale",
+          "up": "più forte",
+          "down": "più debole"
+        },
+        "after": {
+          "draw": "dopo un pareggio",
+          "win": "dopo una vittoria",
+          "loss": "dopo una sconfitta"
+        },
+        "caption": "«Più forte» è la mossa che avrebbe battuto la sua ultima, «più debole» quella che ne sarebbe stata battuta. I numeri contano quante volte l’ha fatto; più grande è il cerchio, maggiore è la sua quota nella riga. La riga incorniciata vale per la sua prossima mossa."
+      },
+      "lead": {
+        "computer": "computer in testa",
+        "you": "lei in testa",
+        "axis": "mani",
+        "caption": "Il vantaggio dopo ogni mano. Anche il puro caso resta per lo più nella fascia grigia: dopo 30 mani finisce fuori in circa 6 partite su 100. Chi guarda dopo ogni mano lo vede fuori più spesso, almeno una volta in circa 24 partite su 100."
+      },
+      "habit": {
+        "known": "abitudine nota",
+        "learnt": "appresa giocando",
+        "luck": "nella fascia del caso",
+        "axis": "mani per abitudine, %",
+        "caption": "Vantaggio medio del computer dopo 30 mani. Punti: impara l’abitudine solo giocando, 2000 partite sorteggiate ciascuno. Tratteggio: la conosce dall’inizio. Nella zona grigia finisce per lo più anche una singola partita senza alcuna abitudine."
+      },
+      "play": {
+        "title": "Trenta mani",
+        "hint": "Chi è in testa dopo trenta mani? E fin dove arriva il computer se lei sorteggia le mosse?",
+        "open": "Guardare le sue carte",
+        "open_hint": "Mostra la prossima mossa del computer. È già decisa.",
+        "habit": "Abitudine del sostituto",
+        "habit_hint": "Con questa frequenza ripete dopo una vittoria, gioca più forte dopo un pareggio, più debole dopo una sconfitta. Altrimenti sorteggia. Allo 0 % sorteggia sempre.",
+        "ten": "Sostituto: 10 mani",
+        "often": "Il sostituto in 2000 partite da 30 mani",
+        "lead_tile": "vantaggio medio del computer",
+        "computer_tile": "alla fine è avanti il computer",
+        "you_tile": "alla fine è avanti il sostituto",
+        "status": {
+          "start": "Il computer ha già scelto la sua prima mossa, a sorte. Tocca a lei.",
+          "round": "Mano {{round}}: lei {{you}}, computer {{computer}}, {{result}}.",
+          "draw": "pareggio",
+          "win": "vinta",
+          "loss": "persa",
+          "level": "Siete pari.",
+          "computer_within": "Vantaggio del computer: {{lead}}. È ancora nella fascia del caso.",
+          "computer_beyond": "Vantaggio del computer: {{lead}}. È più di quanto faccia di solito il puro caso.",
+          "you_within": "Il suo vantaggio: {{lead}}. È ancora nella fascia del caso.",
+          "you_beyond": "Il suo vantaggio: {{lead}}. È più di quanto faccia di solito il puro caso.",
+          "full": "Qui una partita non supera le 300 mani."
+        }
+      },
+      "sweet": {
+        "answer": "Sì, appena ha delle abitudini. Di lei il computer sa solo che cosa ha giocato dopo una vittoria, un pareggio e una sconfitta. Se lì qualcosa si ripete, gioca ciò che vince di più contro di essa.",
+        "people": "Tendenze simili esistono. In un esperimento del 2016, 31 studenti giocarono 225 mani ciascuno contro un computer che giocava in ordine casuale. Chi tira a sorte ripete la mossa in un terzo delle mani. Dopo sconfitte e pareggi loro ripetevano meno spesso, e dopo i pareggi sceglievano soprattutto quella più forte. Che dopo una vittoria ripetessero più spesso non era sicuro, e alcune delle tendenze erano piccole. Eppure nel 2020 un programma che ricordava diverse mosse indietro batté più del 95 % di 52 persone, in 300 mani ciascuna.",
+        "known": "Chi segue la sua abitudine in una quota h delle mani e altrimenti sorteggia perde in media h punti a mano contro chi la conosce. Al 50 % sono 15 punti in 30 mani.",
+        "learnt": "Il computer di questa pagina deve prima imparare l’abitudine. Perciò contro il sostituto al 50 % arriva in media solo a 9,6 punti, ma alla fine è avanti nel 95 % delle partite. Al 20 % sono 1,8 punti, ed è avanti nel 60 %. Trenta mani tradiscono quindi un’abitudine forte, di rado una debole.",
+        "safe": "Illeggibile è solo chi sorteggia, per esempio con un dado. Ma allora in media non vince nessuno. E chi legge può essere letto: guardi le carte del computer e potrà vincere ogni mano."
+      },
+      "model": {
+        "intro": "Le tre mosse stanno in cerchio: la carta batte il sasso, le forbici battono la carta, il sasso batte le forbici. Basta quindi annotare il passo da una mossa alla successiva.",
+        "step": "Il sasso vale 0, la carta 1, le forbici 2, e dopo le forbici torna il sasso. Il passo 0 significa uguale, 1 più forte, 2 più debole.",
+        "chain": "Il taccuino è una catena di Markov: ciò che segue vi dipende solo dallo stato attuale. Qui lo stato è l’esito dell’ultima mano. Questo computer non guarda più indietro.",
+        "reply": "Il computer prova ognuna delle sue tre mosse sulla riga che vale: quante volte avrebbe vinto, quante perso? Prende quella con la differenza maggiore; a parità decide la sorte. Non è sempre la mossa contro il suo passo più frequente.",
+        "luck": "Senza abitudine ogni mano porta +1, 0 o −1 con un terzo ciascuno. La varianza è 2/3 a mano, e le varianze si sommano. Dopo 30 mani due deviazioni standard sono 8,9 punti: il bordo della fascia grigia.",
+        "nature": "Lo stesso cerchio esiste in natura. I maschi della lucertola Uta stansburiana hanno tre colori di gola e, nella competizione per le femmine, l’arancione batte il blu, il blu il giallo e il giallo l’arancione. Anche ceppi di batteri intestinali si scacciano così in cerchio: i produttori di veleno i sensibili, i resistenti i produttori, i sensibili i resistenti.",
+        "dice_link": "Quattro dadi, ognuno battuto da un altro, in:",
+        "dilemma_link": "Un gioco in cui entrambi possono vincere o perdere:",
+        "pagerank_link": "Una catena di Markov ordina anche le pagine web:"
+      },
+      "computed": {
+        "lots": "Si conta, non si stima: nove numeri, tre righe di tre passi. Il suo browser calcola la mossa del computer dalle mani già giocate, prima della sua. Dove decide la sorte, viene da un generatore casuale che a ogni riavvio comincia diversamente.",
+        "stand_in": "Il sostituto è un giocatore inventato con una sola abitudine, di cui lei regola la forza. Segue le tendenze dell’esperimento del 2016, ma non è una misura. Le sue cifre vengono da 2000 partite sorteggiate e oscillano: il vantaggio medio senza abitudine di circa 0,1 punti.",
+        "left_out": "Manca molto di ciò che tradisce le persone: schemi su più mani, una preferenza per il sasso, un cambio d’abitudine a metà partita. Una vecchia mano conta quanto l’ultima. Se il computer non la batte, lei non è illeggibile, lo è solo per questo taccuino."
+      },
+      "symbols": {
+        "s": "passo da una mossa alla successiva: 0, 1 o 2",
+        "a": "la sua mossa nella mano i: 0, 1 o 2",
+        "i": "numero della mano",
+        "G": "punti che la mossa k avrebbe dato",
+        "won": "quante volte la riga ha il passo che k batte",
+        "lost": "quante volte la riga ha il passo che batte k",
+        "k": "mossa del computer, come passo dalla sua ultima; 3 vale di nuovo 0",
+        "sigma": "deviazione standard del vantaggio, punti",
+        "n": "mani giocate",
+        "D": "vantaggio medio di chi la conosce, punti",
+        "h": "quota di mani per abitudine, da 0 a 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rockpaper": {
+          "score": {
+            "title": "Il punteggio: 151",
+            "setting": "Nulla da impostare: è la partita di un altro programma.",
+            "reads": "Mani vinte meno mani perse; i pareggi non contano.",
+            "why": "Verifica il conteggio su una partita di 300 mani dell’esperimento del 2020."
+          },
+          "nogain": {
+            "title": "Contro la sorte nessuno guadagna",
+            "setting": "Sostituto con 0 % di abitudine, 30 mani.",
+            "reads": "Vittorie e sconfitte sono ugualmente frequenti; il vantaggio medio è zero.",
+            "why": "Verifica che il computer non legga nulla nel puro caso. La media di 2000 partite sorteggiate oscilla di circa 0,1."
+          },
+          "ahead": {
+            "title": "Avanti per caso: 45,6 %",
+            "setting": "Sostituto con 0 % di abitudine, 30 mani.",
+            "reads": "Tutti gli andamenti di 30 mani tranne quelli che finiscono pari; la metà di questi.",
+            "why": "Verifica quante volte il computer è avanti senza leggere nulla: in quasi metà delle partite.",
+            "step": "La fonte dà a ogni mossa un terzo. Quindi una mano porta +1, 0 o −1 con un terzo ciascuno. Nell’8,9 % dei casi finisce pari, il resto si divide."
+          },
+          "luck": {
+            "title": "Fin dove porta il caso: 8,9 punti",
+            "setting": "Sostituto con 0 % di abitudine, 30 mani.",
+            "reads": "Due deviazioni standard di 30 mani.",
+            "why": "Verifica il bordo della fascia grigia, con cui la pagina separa la lettura dalla fortuna.",
+            "step": "Una mano porta +1, 0 o −1 con un terzo ciascuno: la varianza è (1 + 0 + 1)/3 = 2/3. Secondo la fonte le varianze si sommano: 30 · 2/3 = 20, e 2 · √20 = 8,94."
+          },
+          "known": {
+            "title": "Mezza abitudine costa mezzo punto",
+            "setting": "Sostituto con 50 % di abitudine, 30 mani.",
+            "reads": "Quota di mani vinte meno quota di perse, se il computer conosce l’abitudine.",
+            "why": "Verifica la migliore risposta a una riga del taccuino. Nella partita il computer ottiene meno, perché deve prima imparare.",
+            "step": "Metà abitudine, metà sorte: su sei mosse 3 + 1 = 4 seguono il passo abituale, una ciascuno degli altri due. La migliore risposta vince contro 4 e perde contro 1: (4 − 1)/6 = 0,5."
+          },
+          "allhabit": {
+            "title": "Solo abitudine: 26,7 punti su 30",
+            "setting": "Sostituto con 100 % di abitudine, 30 mani.",
+            "reads": "Tutte le 30 mani meno quelle in cui il computer sorteggia ancora: la prima e in media altre 7/3.",
+            "why": "Verifica l’apprendimento stesso: dopo ognuno dei tre esiti al computer basta una volta.",
+            "step": "Una mano sorteggiata porta in media zero; tutte le altre le vince il computer. Sorteggia dove non ha mai visto la situazione. Quando vince, resta nella situazione «dopo una sconfitta». Contando le vie fin lì con un terzo ciascuna, sono 1 + 7/3 mani sorteggiate: 30 − 10/3 = 26,7."
+          }
+        }
+      },
+      "symbols": {
+        "rockpaper_D": "vantaggio, punti",
+        "rockpaper_W": "mani vinte",
+        "rockpaper_L": "mani perse",
+        "rockpaper_mean": "vantaggio medio del computer, punti",
+        "rockpaper_n": "mani giocate, 30",
+        "rockpaper_A": "quota di partite in cui il computer finisce avanti",
+        "rockpaper_T": "andamenti che finiscono pari",
+        "rockpaper_sigma": "deviazione standard del vantaggio, punti",
+        "rockpaper_g": "guadagno a mano, punti",
+        "rockpaper_won": "quota di mani che il computer vince",
+        "rockpaper_lost": "quota di mani che perde"
+      }
+    }
+  }
+}

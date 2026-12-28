@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "pegboard": {
+      "at": {
+        "board": "On a board, 9 by 9 nails stand in a square grid. A rubber band is stretched round some of them. How large is the area it encloses? The measure is the square between four neighbouring nails.",
+        "you": "Here you pull the band from nail to nail and count: how many nails are inside, how many on the band? Then you can cut the area into small triangles, or give every nail its piece of a disc. Both pictures show why counting is enough."
+      },
+      "views": {
+        "nails": "Pegboard: a rubber band round some nails, the nails inside filled, those on the band as rings",
+        "halves": "Pegboard: the area in the rubber band, cut into triangles with nails at their corners only",
+        "turns": "Pegboard: round every nail inside a whole disc, at every nail on the band only the piece that lies in the area"
+      },
+      "play": {
+        "title": "Stretching the band",
+        "hint": "Drag a numbered corner to another nail, or pull a new corner out of the middle of the band; a band takes no more than 20 corners. A corner that you pull straight disappears when you let go.",
+        "shapes": "Start with this shape",
+        "shape": {
+          "fish": "Fish",
+          "star": "Star",
+          "splinter": "Splinter",
+          "frame": "Frame",
+          "round": "Round shape"
+        },
+        "look": "Drawn in the area",
+        "looks": {
+          "nails": "Nails",
+          "halves": "Triangles",
+          "turns": "Pieces of discs"
+        },
+        "corner": "Corner number",
+        "corner_hint": "You move this corner with the two sliders below. The band must not touch itself, and a hole must stay inside the outer band: where that would fail, the corner stays put.",
+        "column": "Its column, from the left",
+        "row": "Its row, from below",
+        "again": "Draw a shape by lot",
+        "caption": {
+          "nails": "Filled: the nails inside. Rings: the nails on the band, also those it only passes. Circles with a number: its corners, which count as on the band too.",
+          "halves": "Every triangle has nails at its corners only, none inside and none on its sides. However different they look, each has an area of half a square.",
+          "turns": "A whole disc stands for a whole square, a half one for half a square. All pieces together make the area."
+        },
+        "circle": "Dashed: the circle of radius 4. It encloses 50.3 squares, the band round all the nails in it only 42.",
+        "status": {
+          "nails": "Inside {{inside}}, on the band {{band}}: {{inside}} + {{half}} − 1 = {{area}} squares.",
+          "hole": "Inside {{inside}}, on both bands {{band}}: {{inside}} + {{half}} − 1 + 1 = {{area}} squares. The hole brings the one back.",
+          "halves": "Number of small triangles: {{triangles}}. Each has half a square, which makes {{area}} together.",
+          "turns": "Whole discs: {{inside}}. With the pieces at the {{band}} nails on the band that makes {{area}} discs, as many as squares."
+        },
+        "tiles": {
+          "inside": "Nails inside",
+          "on_band": "Nails on the band",
+          "counted": "Area, counted",
+          "measured": "Area, worked out from the corners"
+        }
+      },
+      "model": {
+        "intro": "The band here is a polygon whose corners sit on nails and which touches itself nowhere. Nothing more is needed, its shape is free. The unit is the square between four nails.",
+        "rule": "The rule: count the nails inside, add half the nails on the band, and take away 1.",
+        "fish": "The fish at the start has 23 nails inside and 14 on the band. That makes 23 + 7 − 1 = 29 squares.",
+        "cut": "Cutting the area up shows why this is right. Join nails by straight lines that do not cross, until no more line fits. What is left are triangles with nails at their corners only.",
+        "half": "Each of these triangles has an area of exactly half a square. So the area is half the number of triangles.",
+        "why": "That holds for the splinter too, which is 10.6 nail spacings long. Put such a triangle together with a copy of it turned by 180°, and you get a parallelogram. With it the whole grid can be tiled without a gap, one to every nail. But there is also one square to every nail: parallelogram and square have the same area, and the triangle is half of it.",
+        "link_voronoi": "Another way of giving every point its piece of land is shown in",
+        "hole": "With a hole the rule changes. The hole is a second band inside the first, and the nails on both bands count as the edge.",
+        "holes": "Every hole adds one. With one hole, then, the two ones cancel.",
+        "frame": "The frame has 12 nails in the area and 32 on the two bands: 12 + 16 − 1 + 1 = 28. To check: the large square measures 36, the hole 8.",
+        "pick": "Georg Pick described the rule in 1899. Boards with nails and rubber bands, called geoboards, were brought into teaching by Caleb Gattegno in the 1950s."
+      },
+      "computed": {
+        "count": "The page goes through each of the 81 nails: is it on the band? If not, is it inside? To find out, it counts how often a line from the nail to the right crosses the band. If the number is odd, the nail is inside.",
+        "shoelace": "As a check it works the area out a second time without counting a nail, from the columns and rows of the corners alone. This formula also holds for corners that are not on nails. With a hole, the hole’s area is taken away.",
+        "both": "Both ways always lead to the same number. The last two values beside the board show it, whatever you do with the band.",
+        "lines": "For the triangles the page takes the shortest lines first. In another order the pieces would look different, but there would be just as many.",
+        "band": "The band here is a line through the middles of the nails. A real one is thick and runs round the outside of thick nails, so it encloses a little more. And the rule needs corners on nails: for a circle, counting gives only an estimate. In the circle of radius 4 round a nail there are 49 nails, those on its edge included; its area is 50.3.",
+        "solid": "For solids in space there is no such rule. John Reeve showed this in 1957 with four-sided solids that have grid points only at their four corners and still grow as large as one likes.",
+        "link_needle": "How counting even leads towards the number π is shown in"
+      },
+      "sweet": {
+        "turn": "What is a nail worth? Imagine standing on it and turning round once. Inside, you see area all around you: that is a whole turn. On a straight side of the band it is half a turn, at a corner the angle of that corner.",
+        "sum": "Add up all the angles and divide by 360°, and you get the area.",
+        "triangle": "The reason is the small triangles: a triangle’s three angles make 180°, half a turn, and the triangle has an area of half a square. Half a turn and half a square belong together in every triangle, and so in the whole area.",
+        "band": "Now it is clear, too, where the 1 comes from. If every nail on the band were worth half a turn, half their number would come out. But the band has to go round once completely, and for that its corners together lack exactly one whole turn.",
+        "hole": "Round a hole it is the other way about: its corners see more area than half a turn, together exactly one whole turn too much. That is why every hole adds one.",
+        "caption": "The fish with its pieces of discs: 23 whole ones, and at the 14 nails on the band six in all."
+      },
+      "symbols": {
+        "A": "area, in squares between four nails",
+        "i": "number of nails inside",
+        "b": "number of nails on the band, with a hole on both bands",
+        "T": "number of small triangles",
+        "h": "number of holes",
+        "xk": "column and row of corner number k; after the last comes the first again",
+        "p": "a nail inside or on the band",
+        "alpha": "angle under which nail p sees the area"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pegboard": {
+          "fish": {
+            "title": "The fish: 29 squares",
+            "setting": "Fish, with the nails drawn.",
+            "reads": "The area: 23 nails inside, 14 on the band.",
+            "why": "Checks the rule against the area worked out from the corners, which counts no nails."
+          },
+          "splinter": {
+            "title": "The splinter: half a square",
+            "setting": "Splinter, with the triangles drawn.",
+            "reads": "The area of a triangle with nails at its corners only.",
+            "why": "Checks that such a triangle has half a square even when it is long and thin."
+          },
+          "star": {
+            "title": "The star: 32 triangles",
+            "setting": "Star, with the triangles drawn.",
+            "reads": "The number of small triangles for an area of 16 squares: the square in the middle has 4, each of the four points 3.",
+            "why": "Checks the cutting up: no triangle is missing, and none is there twice."
+          },
+          "frame": {
+            "title": "The frame: 28 squares despite the hole",
+            "setting": "Frame, with the nails drawn.",
+            "reads": "The area between the two bands: 12 nails inside, 32 on the bands, one hole.",
+            "why": "Checks the rule with a hole against the area worked out from the corners of both bands."
+          },
+          "round": {
+            "title": "The round shape: 42 discs",
+            "setting": "Round shape, with the pieces of discs drawn.",
+            "reads": "All pieces of discs together: 37 whole ones and the angles at twelve corners.",
+            "why": "Checks the angles that are drawn: together they have to make the area.",
+            "step": "The angles of a polygon with n corners make (n − 2) · 180° together. That is (n − 2)/2 turns, five for twelve corners. 37 + 5 = 42."
+          },
+          "hole": {
+            "title": "The frame in pieces of discs: 28 discs",
+            "setting": "Frame, with the pieces of discs drawn.",
+            "reads": "All pieces of discs together: 12 whole ones, 24 nails on the outer band and 8 at the hole.",
+            "why": "Checks that the hole adds just as much as the outer band lacks.",
+            "step": "On the outer band the angles make 24/2 − 1 = 11 turns. At the hole the other side of the band counts: instead of 8/2 − 1 it is 8 − (8/2 − 1) = 8/2 + 1 = 5. Together 12 + 11 + 5 = 28."
+          }
+        }
+      },
+      "symbols": {
+        "pegboard_A": "area, in squares between four nails",
+        "pegboard_i": "number of nails inside",
+        "pegboard_b": "number of nails on the band, with a hole on both bands",
+        "pegboard_h": "number of holes",
+        "pegboard_T": "number of small triangles",
+        "pegboard_n": "number of corners; there is one at every nail on the band",
+        "pegboard_b1": "number of nails on the outer band",
+        "pegboard_b2": "number of nails on the edge of the hole"
+      }
+    }
+  }
+}

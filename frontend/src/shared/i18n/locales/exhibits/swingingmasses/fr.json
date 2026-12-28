@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "swingingmasses": {
+      "at": {
+        "string": "Un fil passe sur deux poulies. À un bout pend un poids de 160 g, à l’autre un poids de 100 g. Si on lâche les deux, le lourd descend et tire le léger jusqu’à sa poulie.",
+        "release": "Maintenant, on écarte le poids léger sur le côté, et alors seulement on le lâche. Il oscille. Le lourd, qui ne peut que monter et descendre, descend un peu, s’arrête, remonte et redescend."
+      },
+      "view_scene": "Deux poulies et un fil : à gauche le poids léger avec sa trajectoire, à droite le lourd et la hauteur d’où il est parti",
+      "view_height": "La hauteur du poids lourd au cours du temps",
+      "view_pull": "La traction du fil au cours du temps, comparée aux deux poids",
+      "view_balance": "Le poids lourd qui est en équilibre, pour chaque angle de lâcher",
+      "chart": {
+        "heavy": "le poids lourd",
+        "hanging": "si le léger pendait immobile",
+        "height": "Hauteur par rapport au départ (cm)",
+        "time": "Temps (s)",
+        "caption": "La hauteur du poids lourd au-dessus ou au-dessous de son départ (pointillé). En tirets, sa chute si le léger pendait immobile. Le trait vertical est l’instant de l’image.",
+        "pull": "traction du fil",
+        "heavy_weight": "ce que pèse le lourd",
+        "light_weight": "ce que pèse le léger",
+        "balance": "en équilibre avec 100 g qui oscillent",
+        "grams": "Poids lourd (g)",
+        "angle": "Angle au lâcher"
+      },
+      "play": {
+        "title": "Lâcher",
+        "hint": "« Lâcher » libère le poids léger. Réglez combien pèse l’autre, à quel angle on lâche le léger et avec combien de fil ; ensuite il est de nouveau tenu.",
+        "release": "Lâcher",
+        "caption": "La ligne de couleur est le chemin du poids léger. La ligne en tirets à droite est la hauteur d’où le lourd est parti, le nombre à côté dit de combien il s’en écarte à présent. Les longueurs de fil sont à l’échelle ; les poids et les poulies sont dessinés plus grands.",
+        "starts": {
+          "side": "Lâcher de côté",
+          "hanging": "Pendant immobile",
+          "one_path": "Toujours le même chemin",
+          "double": "Deux fois plus lourd",
+          "loops": "Boucles"
+        },
+        "heavy_g": "Poids lourd",
+        "heavy_g_hint": "Le léger fait 100 g",
+        "angle_deg": "Angle au lâcher",
+        "angle_deg_hint": "0° pend tout droit, 90° est à l’horizontale sur le côté",
+        "string_m": "Fil jusqu’au poids léger",
+        "string_m_hint": "Plus long : le même chemin, seulement plus grand et plus lent",
+        "whole_run": "Sur toute la durée de {{time}} s",
+        "deepest": "Le lourd descend sous son départ de",
+        "highest": "Le lourd monte au-dessus de son départ de",
+        "mean_pull": "Traction moyenne : le poids léger fois",
+        "most_pull": "Traction maximale : le poids léger fois",
+        "balance": "En équilibre à cet angle serait",
+        "hanging": "Pendant immobile, le léger serait à la poulie après",
+        "status": {
+          "ready": "Le poids léger est tenu, et les deux sont au repos.",
+          "sinks": "Le poids lourd descend à {{speed}} m/s. Le fil tire {{pull}} fois ce que pèse le léger.",
+          "rises": "Le poids lourd monte à {{speed}} m/s. Le fil tire {{pull}} fois ce que pèse le léger.",
+          "turns": "Le poids lourd est en ce moment presque arrêté. Le fil tire {{pull}} fois ce que pèse le léger.",
+          "pulley": "Après {{time}} s, le poids léger est à sa poulie et le lourd est en bas. Le modèle s’arrête ici.",
+          "top": "Après {{time}} s, le poids lourd est en haut, à sa poulie. Le modèle s’arrête ici.",
+          "time": "Après {{time}} s, le poids léger oscille encore, et le lourd n’est pas encore en bas. La page ne calcule pas plus longtemps."
+        }
+      },
+      "sweet": {
+        "answer": "Parce qu’un poids qui oscille tire plus fort sur le fil qu’un poids immobile. C’est en bas qu’il est le plus rapide, et là, le fil doit non seulement le porter, mais aussi le forcer à suivre sa trajectoire courbe. Il tire tout aussi fort le poids lourd vers le haut, à l’autre bout.",
+        "numbers": "Au lâcher, le fil ne tire que 0,62 fois ce que pèse le léger : le lourd descend. Après 0,19 s, c’est plus de 1,6 fois, donc plus que ce que pèse le lourd, et celui-ci est freiné. Presque tout en bas, c’est 3,5 fois. Après 0,32 s, le lourd s’arrête, 17 cm plus bas, puis remonte. Après 0,67 s, il est même 3 cm au-dessus de son départ, et tout recommence presque pareil.",
+        "caption": "Deux allers-retours : là où la traction dépasse la ligne supérieure en tirets, le poids lourd est tiré vers le haut ; là où elle est au-dessous, il cède. Les nombres à gauche sont des multiples du poids léger.",
+        "wider": "Plus il oscille largement, plus il retient. Lâchés à 20°, 100 g équilibrent 103 g ; à 45°, 116 g ; à 90°, 167 g et à 120°, 214 g. En équilibre veut dire ici que le poids léger va et vient toujours sur le même chemin. Si l’autre est un peu plus lourd ou plus léger, le chemin se déplace, et souvent il tient quand même.",
+        "balance_caption": "Le poids lourd avec lequel 100 g vont et viennent sur un seul chemin, selon l’angle au lâcher. Le point est à 90°.",
+        "runs_down": "Le modèle ignore les pertes. En réalité, l’air et les poulies prennent peu à peu de l’énergie à l’oscillation. Dans une expérience réellement construite, avec un contrepoids presque triple, le poids léger se rapprochait toujours plus de sa poulie. Il ne retient donc que tant qu’il oscille assez."
+      },
+      "model": {
+        "intro": "Le fil relie les deux poids : ce dont le lourd descend manque au fil du léger. Et il tire aussi fort aux deux bouts, car ici les poulies tournent sans frottement et ne pèsent rien.",
+        "hanging": "Si les deux pendent immobiles, le lourd accélère régulièrement. C’est la machine de George Atwood, de 1784. Avec 160 g et 100 g, cela fait 2,26 m/s², et après 0,64 s le léger est à sa poulie.",
+        "pull": "Voilà la force du fil à chaque instant. Deux choses comptent : de combien le poids léger est écarté, et à quelle vitesse il tourne. Comme aucune ne fait passer la traction sous zéro, le fil ne se détend jamais.",
+        "pull_numbers": "Avec 160 g contre 100 g : si le léger est lâché à 90°, le fil tire au premier instant 0,62 fois ce qu’il pèse ; s’il pend tout droit, 1,23 fois. Les deux sont trop peu contre 1,6. Seule la vitesse donne plus.",
+        "mean": "Un corps qui monte et descend et s’arrête encore et encore reçoit entre-temps, en moyenne, exactement autant de traction vers le haut que de poids vers le bas. Le lourd ne tombe donc pas si le léger tire en moyenne aussi fort que pèse le lourd.",
+        "small": "Cette règle vaut pour les petites oscillations : l’autre poids peut être plus lourd d’autant pour que le chemin reste le même. À 90°, elle donne 162 g, le calcul complet 167 g.",
+        "close": "Et si l’autre est encore plus lourd ? Alors il tire le léger plus près de la poulie. Sur ce cercle plus petit, le léger tourne plus vite et tire bien plus fort, comme quelqu’un qui ramène les bras dans une pirouette. 200 g l’amènent jusqu’à 10 cm ; là, la traction vaut 14 fois son poids et renvoie le lourd vers le haut. Avec 400 g, il heurte la poulie après 2,3 s dans le modèle.",
+        "paths": "Le chemin obtenu dépend du rapport des poids et du départ. Avec 166,5 g, le léger, lâché à 90°, oscille toujours sur le même chemin ; avec 239,4 g, ses boucles se referment après 5,8 s. Pour certains rapports et certains départs, le mouvement est chaotique, selon Wikipédia.",
+        "measured": "Olivier Pujol et cinq autres ont construit la machine. Pendant les 8 s qu’ils en montrent, une boule de laiton de 118 g qui oscillait a retenu un poids de 180 g. Une oscillation y durait 1,1 à 1,2 s ; cette page trouve 1,35 s pour le même départ. D’où vient cet écart, nous ne le savons pas. De vraies poulies rendent en outre le chemin asymétrique.",
+        "to_looping": "Sans poulie, avec un fil qui frotte sur un crayon, un poids encore bien plus léger retient l’autre :",
+        "to_pumping": "Inversement, on peut lancer un pendule en tirant sur son fil :"
+      },
+      "computed": {
+        "intro": "Deux grandeurs suffisent : la longueur du fil entre la poulie et le poids léger, et son angle avec la verticale. La place du lourd s’en déduit, car le fil ne s’étire pas.",
+        "system": "En haut : ce qui allonge et raccourcit le fil du poids léger. Son élan et son poids le tirent dehors, le lourd le ramène. En bas : comment l’angle change. Un point sur un signe veut dire son changement par seconde ; deux points, le changement de ce changement.",
+        "solved": "La page calcule par pas de 2 millièmes de seconde au plus, et plus courts quand le poids léger tourne vite. Elle s’arrête quand le léger est à 4 cm du centre de sa poulie, quand le lourd est à 10 cm sous la sienne, et au plus tard après 15 s. Elle trouve l’équilibre en cherchant le poids lourd qui est immobile juste au moment où le léger est tout en bas pour la première fois.",
+        "left_out": "Laissés de côté : la taille et la masse des poulies, le poids du fil, et tout frottement, aux poulies et dans l’air. Dans le dessin, le poids léger passe devant le fil et devant le lourd."
+      },
+      "symbols": {
+        "M": "masse du poids lourd",
+        "m": "masse du poids léger",
+        "g": "accélération de la pesanteur",
+        "a": "accélération du poids lourd vers le bas",
+        "T": "traction du fil",
+        "mean": "traction moyenne du fil",
+        "r": "fil de la poulie au poids léger",
+        "theta": "angle de ce fil avec la verticale",
+        "theta0": "angle au lâcher",
+        "spin": "vitesse à laquelle l’angle change"
+      }
+    },
+    "checks": {
+      "cases": {
+        "swingingmasses": {
+          "hanging": {
+            "title": "Pendant immobile : à la poulie après 0,637 s",
+            "setting": "160 g contre 100 g, les deux pendent tout droit ; 46 cm jusqu’à la fin du parcours.",
+            "reads": "Wikipédia : sans oscillation, on retrouve la machine d’Atwood ordinaire, dont l’accélération est g fois la différence sur la somme des masses.",
+            "why": "Vérifie la chute sans l’oscillation."
+          },
+          "one_path": {
+            "title": "Toujours le même chemin : 1,665 fois plus lourd",
+            "setting": "166,5 g contre 100 g, lâché à 90°.",
+            "reads": "Pour ce rapport et ce départ, Wikipédia montre un chemin en forme de sourire, sur lequel le poids va et vient.",
+            "why": "Vérifie l’équilibre de la page : elle cherche elle-même le rapport. Il est donné avec trois décimales, d’où le petit écart permis."
+          },
+          "loops": {
+            "title": "Les boucles se referment : de nouveau 0,5 m de fil",
+            "setting": "239,4 g contre 100 g, lâché à 90° avec 0,5 m de fil.",
+            "reads": "Wikipédia range le rapport 2,394 parmi les chemins qui se répètent : après un moment, la longueur du fil et l’angle sont de nouveau les mêmes.",
+            "why": "Vérifie le parcours là où le poids léger fait plusieurs fois le tour de la poulie et s’en approche : après environ 5,8 s, il doit être revenu à son départ."
+          },
+          "taut": {
+            "title": "Pendant immobile, le fil tire 1,23 fois plus",
+            "setting": "160 g contre 100 g, les deux pendent tout droit.",
+            "reads": "Wikipédia : sur chacun des deux poids n’agissent que son poids et la traction du fil, et les deux accélèrent de même.",
+            "why": "Vérifie que sans osciller le poids léger tire trop peu : 1,23 est moins que 1,6.",
+            "step": "L’accélération s’élimine des deux équations des deux poids. Il reste la traction : 2 fois 160 sur 260, en multiples du poids léger."
+          },
+          "mean": {
+            "title": "En oscillant, il tire en moyenne 1,6 fois plus",
+            "setting": "Le départ de la page : 160 g contre 100 g, lâché à 90°.",
+            "reads": "Wikipédia donne l’équation selon laquelle change le fil du poids léger ; la traction du fil y est contenue.",
+            "why": "C’est la réponse de la page, comptée : la traction est additionnée pas à pas. Le dernier arrêt n’est atteint qu’à un pas près, d’où le millième permis.",
+            "step": "Au début et à la fin, le poids lourd est immobile. Entre-temps, la traction et le poids l’ont donc accéléré autant, l’une vers le haut, l’autre vers le bas. En moyenne, la traction est ainsi aussi grande que son poids, 160 sur 100."
+          },
+          "small": {
+            "title": "Petite oscillation : 1,030 fois plus lourd",
+            "setting": "Lâché à 20°. L’autre poids est réglé à 110 g, le plus léger que connaît la page.",
+            "reads": "Wikipédia donne l’équation selon laquelle change le fil du poids léger.",
+            "why": "Vérifie la règle des petites oscillations contre la recherche complète. La règle néglige les puissances supérieures de l’angle, d’où le millième permis.",
+            "step": "Avec un fil toujours aussi long, l’angle oscille régulièrement. En moyenne, la vitesse ajoute à la traction la moitié du carré de l’angle, et le fil incliné en retire un quart. Il reste un quart : 0,349 au carré sur 4 fait 0,030."
+          }
+        }
+      },
+      "symbols": {
+        "swingingmasses_m": "masse du poids léger",
+        "swingingmasses_M": "masse du poids lourd",
+        "swingingmasses_g": "accélération de la pesanteur",
+        "swingingmasses_t": "temps jusqu’à la fin du parcours",
+        "swingingmasses_s": "chemin du poids lourd vers le bas",
+        "swingingmasses_r": "fil de la poulie au poids léger",
+        "swingingmasses_tau": "temps jusqu’à ce que le mouvement se répète",
+        "swingingmasses_T": "traction du fil",
+        "swingingmasses_mean": "traction moyenne du fil",
+        "swingingmasses_theta0": "angle au lâcher"
+      }
+    }
+  }
+}

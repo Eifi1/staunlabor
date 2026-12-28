@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "bullroarer": {
+      "at": {
+        "slat": "Keskeny, lapos deszka lóg egy zsinóron. Aki körbe forgatja, hamarosan mély búgást hall, amely erősödik és elhal. A zúgattyúnak, mert így hívják, nincs csöve, nincs zengő húrja és nincs bőre.",
+        "you": "Forgassa meg: balra a deszka köröz, jobbra lelassítva, az éle felől látja a menetszélben. A saját hossztengelye körül pörög. Változtassa a kart, a deszka szélességét és a zsinórt, és figyelje a hangot.",
+        "sacred": "Sok ősi kultúra használt zúgattyút szertartásokon. Ausztrália sok őslakos közösségében szent hangszer, amelyet csak a beavatottak hallhatnak. Ezért itt egyszerű deszka kering, amely egyiküket sem másolja."
+      },
+      "view_scene": "Egy ember körbe forgatja a deszkát, mellette a deszka keresztmetszete a szélben és a zsinór csavarodása",
+      "view_chart": "A hang fél percen át",
+      "view_trick": "A deszka egy fordulata és a két nyomáshullám, amelyet közben kelt",
+      "scene": {
+        "along": "a deszka hossza mentén",
+        "cord": "zsinór: {{turns}} fordulat"
+      },
+      "chart": {
+        "tone": "hang (Hz)",
+        "free": "a zsinór húzása nélkül",
+        "time": "idő (s)",
+        "caption": "Erős vonallal, ami már hallható volt, halványan, ami még jön. Nullánál a deszka forgásiránya megfordul. Nagyjából 20 Hz alatt már nem hallani hangot."
+      },
+      "trick": {
+        "wind": "szél",
+        "pressure": "nyomás a deszka előtt",
+        "turn": "a deszka egy fordulata",
+        "caption": "Vázlat: keresztben a deszka torlasztja fel leginkább a levegőt, élével alig. A pont mindig ugyanazt az élt jelöli."
+      },
+      "play": {
+        "title": "Forgassa a deszkát",
+        "hint": "A deszka nyugalomból indul, a zsinórt kézzel 5 fordulattal megcsavarták. Minden új beállítás elölről kezdi a fél percet.",
+        "caption": "A kar és a zsinór a valódi ütemében mozog. A jobb oldali körben a deszka és a hullámai {{slower}}-szor lassabbak; a hullámok távolsága nem méretarányos. A sáv azt mutatja, mennyire és merre csavarodott meg a zsinór.",
+        "arm_rpm": "A kar üteme",
+        "arm_rpm_hint": "körök percenként; a hangot 60 és 96, a hangerőt 72 és 120 között mérték",
+        "width_mm": "A deszka szélessége",
+        "width_mm_hint": "40 és 100 mm között mérték",
+        "cord_mm": "A zsinór vastagsága",
+        "cord_mm_hint": "A vastagabb zsinór jobban ellenáll a csavarásnak, itt a vastagság negyedik hatványával.",
+        "tone": "Hang a zsinór húzása nélkül",
+        "turns": "A deszka a hossztengelye körül",
+        "air": "A deszka a levegőben",
+        "edge": "Az él a menetszélhez képest",
+        "level": "Hangszint 4 m-en",
+        "reach": "Hallható eddig, teljes csendben",
+        "hold": "A zsinór ennyi fordulatát tudja tartani a levegő",
+        "every": "Idő két megfordulás között",
+        "unheard": "{{metres}} m-en a hallásküszöb alatt",
+        "not_yet": "{{seconds}} s alatt kevesebb mint két megfordulás",
+        "sound_hint": "a deszka hangja a valódi magasságában; ilyen mély hangokat a fejhallgató jobban visszaad, mint a telefon",
+        "status": {
+          "ready": "Kész: a zsinór {{twist}} fordulattal van megcsavarva, és beindítja a deszkát. A húzása nélkül a hang {{tone}} Hz lenne.",
+          "slow": "{{t}} s után: {{turns}} fordulat másodpercenként, túl lassú a hallható hanghoz. A zsinór {{twist}} fordulattal van megcsavarva.",
+          "winding": "{{t}} s után: {{turns}} fordulat másodpercenként, a hang {{tone}} Hz. A deszka csavarja a zsinórt, most {{twist}} fordulatnál tart.",
+          "unwinding": "{{t}} s után: {{turns}} fordulat másodpercenként, a hang {{tone}} Hz. A zsinór hajtja a deszkát; még {{twist}} fordulattal van megcsavarva."
+        }
+      },
+      "model": {
+        "intro": "A deszka két dolgot tesz: másodpercenként egyszer-kétszer megkerüli a kezet, és közben a hossztengelye körül pörög, sokkal gyorsabban. Ez a második forgás adja a hangot. A menetszél tartja fenn, és az induláshoz elég a megcsavart zsinór kis lökése.",
+        "turning": "Ennyiszer fordul meg a deszka másodpercenként: többször, ha a kar gyorsabban jár, ritkábban, ha a deszka szélesebb. A számokat 70 cm-es zsinóron forgatott alumíniumcsíkokon mérték (Fletcher, Tarnopolsky és Lai, 2002). Mivel a deszkának két egyforma lapja van, minden fél fordulat egy hanghullámot kelt: a hang kétszer olyan magas.",
+        "numbers": "A percenként 90 kört megtevő kar 7,5 m/s sebességgel húzza a deszkát a levegőben. A 60 mm széles deszka ekkor másodpercenként 35-ször fordul meg, és 70 Hz-en búg. Az éle a menetszél sebességének 88 %-ával halad. A keskeny, 40 mm-es deszka 110 Hz-ig jut, a széles, 100 mm-es 38 Hz-ig.",
+        "torque": "A levegő átlagos forgatónyomatéka: nulla, amíg a deszka áll, hajtó, amíg ω₀-nál lassabban forog, fölötte fékező. Így a deszka maga találja meg az ütemét. Ebben a modellben magától nem indul el; a fából készült hangszer a kísérletben igen, a kar percenként körülbelül 30 körénél.",
+        "cord": "Minden fordulattal jobban megcsavarodik a zsinór, és erősebben húz vissza. A deszka lassul, a hang mélyül, míg végül a levegő nem bír többé a zsinórral. Ekkor a zsinór visszapörgeti a deszkát, és minden elölről kezdődik, fordított irányban.",
+        "held": "Ennyire megcsavarva tudja legfeljebb megtartani a levegő a zsinórt. A forgatónyomatéka akkor a legnagyobb, amikor a deszka feleolyan gyorsan forog, mint zsinór nélkül.",
+        "cord_numbers": "A kezdeti értékekkel ez 40 fordulat. A lendület továbbviszi a deszkát, 63-ig. 4,4 s-onként fordul meg. Röviddel utána a zsinór hajtja, és a hang egy pillanatra 84 Hz-re emelkedik, egyötöddel a 70 Hz fölé.",
+        "chosen": "Ezek a zsinórról szóló számok általunk választott értékeken múlnak: a zsinór merevségén, a deszka súlyán és az α számon, amelyet a mérés nyitva hagy. Úgy állítottuk be őket, hogy a deszka néhány másodperc után megforduljon, mint a kísérletben. A zsinór húzása nélküli hang nem függ tőlük."
+      },
+      "computed": {
+        "motion": "A mozgásegyenlet: balra a deszka tehetetlensége, jobbra a levegő hajtása és a zsinór húzása. 30 s-ra oldjuk meg, 5 ms-os lépésekben (negyedrendű Runge–Kutta). A grafikon, a rajz és a hang ezt a megoldást követi.",
+        "reach": "A 4 m-en mért hangszint a kar ütemével nő, a szélesség nem változtat rajta; 72 körnél 60 dB-t, 120 körnél 72 dB-t mértek percenként. Kétszer akkora távolságban 6 dB-lel kevesebb. A hang addig hallható, míg az adott magasság hallásküszöbe alá nem süllyed (ISO 226).",
+        "paper": "A tanulmány két további képlettel is megadja a mérését. Ezek nem illenek a saját grafikonjaihoz: az első szerint a kezdeti deszka 70 helyett 37 Hz-re jutna. A levegőbeli sebességre átszámítva a szerzők a jelek szerint szoroztak a zsinór hosszával, ahelyett hogy osztottak volna vele. Ezért olvassa ki belőle a tanulmány azt is, hogy az él nagyjából fele olyan gyorsan halad, mint a levegő; a mért pontokból a kezdeti deszkára mintegy 88 % adódik. Mi azt a képletet használjuk, amely a mért pontokon halad át.",
+        "left_out": "Elhagytuk: az egyenetlen kart, amelytől a búgás a körök ütemében lüktet; a Doppler-hatást, amely a kör síkjában állónak 2,2 %-kal emeli és süllyeszti a hangot; a deszka profilját; a csavarodás közben merevedő zsinórt; a szelet, a talajt és a zajokat a hang útján."
+      },
+      "sweet": {
+        "answer": "Nem a fa szól, hanem a levegő. A menetszél szélkerékként forgatja a deszkát a hossztengelye körül. Fordulatonként kétszer keresztben áll, és maga előtt tolja a levegőt, kétszer pedig átszeli. Ez fordulatonként két nyomáshullám: másodpercenként 35 fordulat 70 Hz-et ad.",
+        "glide": "A hang emelkedése és süllyedése a zsinórtól jön. Megcsavarodik, fékezi a deszkát, végül visszapörgeti. A szélesebb mélyebbet jelent, de nem hangosabbat. A gyorsabb hangosabbat és magasabbat.",
+        "far": "Kilométerekre is elhallatszik? Ebben a modellben a kezdeti hang teljes csendben körülbelül 130 m-re jut. Percenként 120 körnél ez nagyjából 690 m, ha a deszka is a legkeskenyebb, 1,8 km, a mért tartományon túl számolva. A számítás 33,5 cm hosszú csíkra szól; a szél vagy a levelek susogása rövidíti a távolságot.",
+        "aeolian": "A drót is énekel a szélben, forgás nélkül; ott a mögötte keletkező örvények adják a hangot:",
+        "flutter": "Hogy az egyenletes szél egyre jobban felerősít egy forgó mozgást, egy híddal is megeshet:"
+      },
+      "symbols": {
+        "f": "a deszka fordulatai a hossztengelye körül másodpercenként",
+        "F": "a kar körei másodpercenként",
+        "W": "a deszka szélessége",
+        "fT": "a hang magassága",
+        "M": "a levegő forgatónyomatéka a deszkán",
+        "alpha": "a levegő hatásának száma, itt 0,1 (választott)",
+        "rho": "a levegő sűrűsége, 1,2 kg/m³",
+        "H": "a deszka hossza, 0,335 m",
+        "omega": "a deszka forgása",
+        "omega0": "forgás a zsinór húzása nélkül, 2π·f",
+        "thetah": "a zsinór legnagyobb csavarodása, amelyet a levegő megtarthat",
+        "kappa": "a zsinór merevsége a csavarással szemben",
+        "I": "a deszka tehetetlenségi nyomatéka a hossztengelye körül",
+        "theta": "a zsinór csavarodása",
+        "L4": "hangszint 4 m-en",
+        "r": "távolság, ameddig a hang hallható",
+        "Lh": "hallásküszöb ennél a magasságnál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bullroarer": {
+          "narrow": {
+            "title": "Keskeny csík: másodpercenként 59 fordulat",
+            "setting": "40 mm széles, a kar percenként 96 kört tesz meg.",
+            "reads": "Fletcher, Tarnopolsky és Lai, 6. ábra: a pont másodpercenként körülbelül 56,5 fordulatnál van (mi olvastuk le).",
+            "why": "A képletet a leggyorsabban forgó mért csíkon ellenőrzi. Egyenes mind a tizenkét ponton át; egy-egy pont kissé eltér tőle. Megengedett: 5 %."
+          },
+          "wide": {
+            "title": "Széles csík: másodpercenként 11 fordulat",
+            "setting": "100 mm széles, a kar percenként 60 kört tesz meg.",
+            "reads": "Ugyanaz az ábra: a pont másodpercenként körülbelül 11 fordulatnál van (mi olvastuk le).",
+            "why": "A lassú véget ellenőrzi, ahol a −5-ös tag majdnem egyharmadot vesz el. Megengedett: 5 %, a leolvasás."
+          },
+          "drone": {
+            "title": "A zúgattyú: 70 Hz",
+            "setting": "60 mm széles, a kar percenként 90 kört tesz meg.",
+            "reads": "Ugyanaz a tanulmány: egy észak-ausztráliai zúgattyú percenként körülbelül 90 körnél körülbelül 70 Hz-en búgott, és feleannyiszor, másodpercenként 35-ször fordult meg.",
+            "why": "A forgás és a hang közti kettes szorzót ellenőrzi. Annak a deszkának a szélességét nem adják meg; a 60 mm annak a felső vége, amit a tanulmány szokásosnak mond. Megengedett: 5 %."
+          },
+          "softer": {
+            "title": "Lassabban forgatva: 60 dB",
+            "setting": "A kar percenként 72 kört tesz meg.",
+            "reads": "Ugyanaz a tanulmány: 4 m-en 72 körnél 60 dB, 120 körnél 72 dB, mindkettő körülbelül 1 dB pontossággal.",
+            "why": "Azt ellenőrzi, hogyan nő a hangszint az ütemmel; 120 körnél van rögzítve. Megengedett: 1 dB."
+          },
+          "held": {
+            "title": "A levegő a zsinór ellen: 40,1 fordulat",
+            "setting": "Az oldal kezdeti értékei.",
+            "reads": "Ugyanaz a tanulmány: a levegő W³·ω·V-vel arányos nyomatékkal hajt, és W⁴·ω²-tel arányossal fékez. Wikipédia: a megcsavart rugó a csavarodásával arányosan húz vissza.",
+            "why": "Azt ellenőrzi, meddig tudja a levegő megtartani a zsinórt. Megengedett: 10⁻⁹.",
+            "step": "A hajtás és a fékezés ω₀-nál kioltja egymást; együtt α·ρ·H·W⁴·ω·(ω₀ − ω). Ez ω₀/2-nél a legnagyobb. κ·θ-val egyenlővé téve és 2π-vel osztva a fordulatokat adja."
+          },
+          "far": {
+            "title": "100 Hz-es hang: 448 m-ig hallható",
+            "setting": "48 mm széles, a kar percenként 99 kört tesz meg.",
+            "reads": "Wikipédia: a hangszint a távolságok arányának 20·lg-jével csökken. ISO 226: 100 Hz-nél a hallásküszöb 26,5 dB.",
+            "why": "A hatótávolságot ellenőrzi csendes levegőben, nyílt mező fölött. Megengedett: 10⁻⁹.",
+            "step": "A hangszint 4 m-en 72 + 54·lg(99/120) = 67,5 dB. Ez 41 dB-lel van a küszöb fölött, és minden 20 dB tízszeres távolságot jelent."
+          }
+        }
+      },
+      "symbols": {
+        "bullroarer_f": "a deszka fordulatai másodpercenként",
+        "bullroarer_F": "a kar körei másodpercenként",
+        "bullroarer_W": "a deszka szélessége",
+        "bullroarer_fT": "a hang magassága",
+        "bullroarer_L4": "hangszint 4 m-en",
+        "bullroarer_Nh": "a zsinór fordulatai, amelyeket a levegő megtarthat",
+        "bullroarer_alpha": "a levegő hatásának száma, 0,1",
+        "bullroarer_rho": "a levegő sűrűsége, 1,2 kg/m³",
+        "bullroarer_H": "a deszka hossza, 0,335 m",
+        "bullroarer_omega0": "forgás a zsinór húzása nélkül",
+        "bullroarer_kappa": "a zsinór merevsége, 2,5·10⁻⁵ N·m/rad",
+        "bullroarer_r": "távolság, ameddig a hang hallható"
+      }
+    }
+  }
+}
