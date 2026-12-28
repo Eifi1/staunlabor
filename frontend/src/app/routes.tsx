@@ -5,6 +5,7 @@ import { LoadingState, NotFoundPage } from "@eifi1/ui-kit";
 import { accountRouteElements, RequireSession } from "@eifi1/ui-kit/accounts";
 import { AccountFrame } from "@/features/account/account-frame";
 import { SiteLayout } from "@/features/site/site-layout";
+import { useHoldsSkeleton } from "./page-start";
 import { EXHIBIT_MODULES } from "@/features/experiments/exhibit-modules";
 import { EXHIBITS, EXHIBITS_PATH, QUESTIONS_PATH } from "@/features/experiments/exhibits";
 import { TOPICS_PATH } from "@/features/experiments/topics";
@@ -70,9 +71,15 @@ const PRIVATE_PAGES: Record<AccountPage, LazyPage> = {
  *  the kit's, in the site's frame. No terms page: the site has none. */
 const SIGNED_OUT_PAGES = accountRouteElements({ frame: AccountFrame, legal: { privacyHref: SITE_PATHS.privacy } });
 
-function Page({ children }: { children: ReactNode }) {
+/** While a page's chunk is fetched: under the skeleton for the first page, by itself later. */
+function PageLoading() {
   const { t } = useTranslation();
-  return <Suspense fallback={<LoadingState className="py-16" label={t("common.loading")} />}>{children}</Suspense>;
+  useHoldsSkeleton();
+  return <LoadingState className="py-16" label={t("common.loading")} />;
+}
+
+function Page({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<PageLoading />}>{children}</Suspense>;
 }
 
 export function AppRoutes() {

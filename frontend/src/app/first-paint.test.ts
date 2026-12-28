@@ -3,8 +3,11 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { applyPersistedTheme } from "@eifi1/ui-kit";
+import { render } from "@testing-library/react";
+import { createElement } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { STORAGE } from "@/shared/lib/storage-keys";
+import { useEndsSkeleton, useHoldsSkeleton } from "./page-start";
 import { exhibitPages, shellPage } from "../../link-pages";
 import { catalogue } from "../../whole-catalogue";
 
@@ -71,5 +74,41 @@ describe("the page before the app has started", () => {
     expect(root).toHaveClass("starting");
     // Before the app's own script and the root, so before anything is painted.
     expect(html.indexOf(SCRIPT)).toBeLessThan(html.indexOf('<div id="root">'));
+  });
+
+  it("draws a skeleton in the sent page, folded as the reader left the sidebar", () => {
+    expect(INDEX).toMatch(/<div id="skeleton" aria-hidden="true">/);
+    themed("dark", null, early);
+    expect(root).not.toHaveClass("folded");
+    themed("dark", null, () => {
+      localStorage.setItem(STORAGE.sidebar, "1");
+      early();
+    });
+    expect(root).toHaveClass("folded");
+  });
+});
+
+describe("the skeleton's end", () => {
+  const Waits = () => {
+    useHoldsSkeleton();
+    return null;
+  };
+  const App = ({ waits }: { waits: boolean }) => {
+    useEndsSkeleton();
+    return waits ? createElement(Waits) : null;
+  };
+
+  it("comes at once with a page that needs no chunk", () => {
+    root.classList.add("starting");
+    render(createElement(App, { waits: false }));
+    expect(root).not.toHaveClass("starting");
+  });
+
+  it("waits while a page's chunk is fetched, and comes with the page", () => {
+    root.classList.add("starting");
+    const { rerender } = render(createElement(App, { waits: true }));
+    expect(root).toHaveClass("starting");
+    rerender(createElement(App, { waits: false }));
+    expect(root).not.toHaveClass("starting");
   });
 });
